@@ -1,0 +1,411 @@
+{
+ "id": "torch-that-switches-itself-off",
+ "order": 1031,
+ "minutes": 15,
+ "topic": "power",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Kendini kapatan fener",
+  "en": "The torch that switches itself off"
+ },
+ "summary": {
+  "tr": "Düğmeye bir kez bas: fener iki saniye yanar, sonra söner ve pilden hiç akım çekmez.",
+  "en": "Press the button once: the torch shines for two seconds, goes out and then takes nothing from the battery."
+ },
+ "project": {
+  "format": 1,
+  "name": "The torch that switches itself off",
+  "items": [
+   {
+    "uid": "battery",
+    "item": "generic/battery-9v",
+    "at": [
+     44,
+     -5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     92,
+     4
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "button",
+    "item": "generic/push-button-6mm",
+    "at": [
+     99.11,
+     26.99
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     104.19,
+     41.28
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 100
+    }
+   },
+   {
+    "uid": "m1",
+    "item": "onsemi/fqp27p06",
+    "at": [
+     112.39,
+     10.76
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     119.43,
+     41.28
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 47000
+    }
+   },
+   {
+    "uid": "c1",
+    "item": "generic/capacitor-electrolytic",
+    "at": [
+     126.22,
+     23.26
+    ],
+    "rot": 0,
+    "props": {
+     "microfarads": 47
+    }
+   },
+   {
+    "uid": "r3",
+    "item": "generic/resistor",
+    "at": [
+     137.21,
+     41.28
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 470
+    }
+   },
+   {
+    "uid": "torch",
+    "item": "generic/led-5mm",
+    "at": [
+     146.34,
+     23.26
+    ],
+    "rot": 0,
+    "props": {
+     "color": "white"
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "battery",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "battery",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "a2"
+    ],
+    "to": [
+     "bb",
+     "L-2"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "a22"
+    ],
+    "to": [
+     "bb",
+     "L-18"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a10"
+    ],
+    "to": [
+     "bb",
+     "L+9"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "a13"
+    ],
+    "to": [
+     "bb",
+     "L+11"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "d8"
+    ],
+    "to": [
+     "bb",
+     "d14"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "b9"
+    ],
+    "to": [
+     "bb",
+     "c17"
+    ],
+    "color": "orange"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Artının yolundaki musluk",
+    "en": "A tap in the plus line"
+   },
+   "text": {
+    "tr": "P kanallı MOSFET, pilin artısı ile lambanın arasında durur. Kapısı (G) kaynağın (S) yaklaşık 3 V altına inince açılır. 47 kΩ kapıyı S'ye çeker, bu yüzden musluk kapalı başlar.",
+    "en": "The P-channel MOSFET sits between plus of the battery and the lamp. It opens when its gate (G) is about 3 V below its source (S). The 47 kΩ pulls the gate up to S, so the tap starts closed."
+   },
+   "pins": [
+    [
+     "m1",
+     "S"
+    ],
+    [
+     "m1",
+     "D"
+    ],
+    [
+     "m1",
+     "G"
+    ],
+    [
+     "r2",
+     "1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Düğmeye bas",
+    "en": "Press the button"
+   },
+   "text": {
+    "tr": "Düğme kapıyı 100 Ω üzerinden eksiye indirir ve kondansatörü 9 V'a doldurur. Lamba hemen yanar: (9 − 3,3) V / 470 Ω = 12 mA.",
+    "en": "The button brings the gate down to minus through 100 Ω and fills the capacitor to 9 V. The lamp lights at once: (9 − 3.3) V / 470 Ω = 12 mA."
+   },
+   "pins": [
+    [
+     "button",
+     "1"
+    ],
+    [
+     "button",
+     "3"
+    ],
+    [
+     "c1",
+     "+"
+    ],
+    [
+     "c1",
+     "-"
+    ],
+    [
+     "torch",
+     "A"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Bırak ve say",
+    "en": "Let go and count"
+   },
+   "text": {
+    "tr": "Kondansatör şimdi 47 kΩ üzerinden boşalır. 47.000 Ω × 0,000047 F = 2,2 s. 9 V'tan 3 V'a inmesi bunun 1,1 katı sürer, yani 2,4 saniye.",
+    "en": "Now the capacitor empties through the 47 kΩ. 47,000 Ω × 0.000047 F = 2.2 s. Falling from 9 V to 3 V takes 1.1 times as long, so 2.4 seconds."
+   },
+   "pins": [
+    [
+     "r2",
+     "1"
+    ],
+    [
+     "r2",
+     "2"
+    ],
+    [
+     "c1",
+     "-"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Sönünce sıfır akım",
+    "en": "Dark means no current"
+   },
+   "text": {
+    "tr": "MOSFET kapanınca pilden ne lambaya ne başka bir yere akım gider. Kapatmayı unuttuğun bir fener pilini böyle bitirmez.",
+    "en": "When the MOSFET closes, no current leaves the battery, neither to the lamp nor anywhere else. A torch you forgot to switch off cannot empty its battery this way."
+   },
+   "pins": [
+    [
+     "m1",
+     "S"
+    ],
+    [
+     "m1",
+     "D"
+    ]
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "ask": {
+    "tr": "Fener yaklaşık 24 saniye yansın istersen ne yaparsın?",
+    "en": "How do you make the torch shine for about 24 seconds?"
+   },
+   "answer": {
+    "tr": "Süre direnç × kondansatör ile büyür. 47 µF yerine 470 µF ya da 47 kΩ yerine 470 kΩ koy; ikisi de süreyi on katına çıkarır.",
+    "en": "The time grows with resistor × capacitor. Use 470 µF in place of 47 µF, or 470 kΩ in place of 47 kΩ; either makes it ten times as long."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.1,
+   "lit": {
+    "torch": false
+   },
+   "milliamps": {
+    "battery.+": [
+     -0.001,
+     0.001
+    ]
+   }
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.2,
+   "lit": {
+    "torch": true
+   },
+   "volts": {
+    "m1.G": [
+     0,
+     0.1
+    ]
+   },
+   "milliamps": {
+    "torch.A": [
+     11.5,
+     12.6
+    ]
+   }
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 1,
+   "lit": {
+    "torch": true
+   },
+   "volts": {
+    "m1.G": [
+     3,
+     3.5
+    ]
+   }
+  },
+  {
+   "run": 1,
+   "lit": {
+    "torch": true
+   }
+  },
+  {
+   "run": 0.7,
+   "lit": {
+    "torch": false
+   }
+  },
+  {
+   "run": 5,
+   "lit": {
+    "torch": false
+   },
+   "milliamps": {
+    "battery.+": [
+     -0.001,
+     0.001
+    ]
+   }
+  }
+ ]
+}

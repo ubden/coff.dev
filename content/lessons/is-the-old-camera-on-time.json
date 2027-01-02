@@ -1,0 +1,401 @@
+{
+ "id": "is-the-old-camera-on-time",
+ "order": 1071,
+ "minutes": 30,
+ "topic": "sensors",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Eski makine doğru çekiyor mu?",
+  "en": "Is the old camera on time?"
+ },
+ "summary": {
+  "tr": "Dedenin filmli makinesi 1/60 saniye diyor ama yıllar yayını yormuş olabilir. Bir fotodiyot perdenin gerçekten ne kadar açık kaldığını ölçer.",
+  "en": "Grandpa's film camera says 1/60 of a second, but its spring may be tired by now. A photodiode measures how long the shutter really stays open."
+ },
+ "project": {
+  "format": 1,
+  "name": "Is the old camera on time?",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "nano",
+    "item": "arduino/nano",
+    "at": [
+     13.145,
+     3.375
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "eye",
+    "item": "vishay/bpw34",
+    "at": [
+     58.1,
+     28.66
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r",
+    "item": "generic/resistor",
+    "at": [
+     57.91,
+     37.28
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 100000
+    }
+   },
+   {
+    "uid": "lcd",
+    "item": "generic/lcd1602-i2c",
+    "at": [
+     19.5,
+     76.3
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "b12"
+    ],
+    "to": [
+     "bb",
+     "L+10"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "b14"
+    ],
+    "to": [
+     "bb",
+     "L-12"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "a24"
+    ],
+    "to": [
+     "bb",
+     "L+20"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "lcd",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "L+5"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a26"
+    ],
+    "to": [
+     "bb",
+     "L-21"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "lcd",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "L-6"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "a5"
+    ],
+    "to": [
+     "bb",
+     "a22"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "a8"
+    ],
+    "to": [
+     "lcd",
+     "SDA"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "a9"
+    ],
+    "to": [
+     "lcd",
+     "SCL"
+    ],
+    "color": "white"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Işık kapısı: perde",
+    "en": "The shutter is a light gate"
+   },
+   "text": {
+    "tr": "Filmi çıkar, makinenin arka kapağını aç. Sensörü filmin yerine, perdenin tam arkasına tut; objektifin önüne parlak bir el feneri koy. Perde açılınca sensör ışığı görür, kapanınca görmez.",
+    "en": "Take the film out and open the back of the camera. Hold the sensor where the film was, right behind the shutter, and put a bright torch in front of the lens. The sensor sees light while the shutter is open and none when it is shut."
+   },
+   "pins": [
+    [
+     "eye",
+     "A"
+    ],
+    [
+     "eye",
+     "K"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "LDR neden olmaz?",
+    "en": "Why an LDR will not do"
+   },
+   "text": {
+    "tr": "LDR ışığa saniyenin yüzde biri ile onda biri arasında uyanır, perde ise o sırada çoktan kapanmıştır. BPW34 milyonda birkaç saniyede tepki verir. Bedeli şu: 1000 lükste yalnız 75 µA geçirir. Gece lambası için LDR hem daha ucuz hem daha kolaydır.",
+    "en": "An LDR needs between a hundredth and a tenth of a second to wake up, and by then the shutter is shut again. The BPW34 answers within a few millionths of a second. The price: it lets only 75 µA through at 1000 lux. For a night light an LDR is cheaper and easier."
+   },
+   "pins": [
+    [
+     "eye",
+     "A"
+    ],
+    [
+     "eye",
+     "K"
+    ],
+    [
+     "r",
+     "1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Küçük akımı gerilim yap",
+    "en": "Turn the tiny current into a voltage"
+   },
+   "text": {
+    "tr": "Fotodiyot ters durur: K artıya gelir, akımı ışık açar. Akım 100 kΩ'dan geçer; 30 µA olunca üstünde 0,00003 × 100.000 = 3 V birikir ve A1 bunu 1 sayar. Analog pinler de 0 ve 1 okuyabilir. 400 lüks yeter, yani yakından tutulan bir fener.",
+    "en": "The photodiode sits backwards: K goes to plus, and light opens the way. The current runs through 100 kΩ; at 30 µA there are 0.00003 × 100,000 = 3 V across it, and A1 takes that for a 1. Analog pins can read 0 and 1 too. It takes 400 lux, a torch held close."
+   },
+   "pins": [
+    [
+     "r",
+     "1"
+    ],
+    [
+     "r",
+     "2"
+    ],
+    [
+     "nano",
+     "A1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Süreyi ölç",
+    "en": "Time it"
+   },
+   "text": {
+    "tr": "Makineyi 1/60'a ayarla ve deklanşöre bas. pulseIn() pinin 1'de kaldığı süreyi milyonda bir saniye olarak verir. Ekranın üst satırı gerçek süreyi, alt satırı en yakın ayarı ve sapmayı yazar.",
+    "en": "Set the camera to 1/60 and press the release. pulseIn() gives the time the pin stayed at 1, in millionths of a second. The upper line of the display shows the real time, the lower one the nearest setting and how far off it is."
+   },
+   "pins": [
+    [
+     "nano",
+     "A1"
+    ],
+    [
+     "lcd",
+     "SDA"
+    ],
+    [
+     "lcd",
+     "SCL"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Ne kadar sapma çoktur?",
+    "en": "How much is too much?"
+   },
+   "text": {
+    "tr": "Renkli film yüzde 20 sapmayı affeder. Eski makinelerde yavaş süreler uzar, çünkü yağ koyulaşır. Yüzde 40 uzunsa makineyi atma: bir sonraki fotoğrafta diyaframı yarım adım kıs, aynı ışık düşer.",
+    "en": "Colour film forgives 20 percent. In old cameras the slow times grow longer, because the oil gets thick. If yours is 40 percent too long do not throw it away: close the aperture by half a stop for the next photo, and the same light falls on the film."
+   },
+   "pins": [
+    [
+     "lcd",
+     "SDA"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <Wire.h>\n#include <LiquidCrystal_I2C.h>\n\nconst int LIGHT_PIN = A1;\nconst int SETTINGS[] = {1, 2, 4, 8, 15, 30, 60, 125, 250, 500};   // 1/60 s için 60\n\nLiquidCrystal_I2C lcd(0x27, 16, 2);\n\n// en yakın ayar: gerçek süreye oranı 1 olmaya en yakın olan\nint nearest(float seconds) {\n  int best = SETTINGS[0];\n  for (int n : SETTINGS) {\n    if (fabs(log(seconds * n)) < fabs(log(seconds * best))) best = n;\n  }\n  return best;\n}\n\nvoid setup() {\n  pinMode(LIGHT_PIN, INPUT);\n  lcd.init();\n  lcd.backlight();\n  lcd.print(\"Bekliyorum\");\n}\n\nvoid loop() {\n  unsigned long micros = pulseIn(LIGHT_PIN, HIGH, 5000000);\n  if (micros == 0) return;             // 5 saniyede perde açılmadı\n\n  float seconds = micros / 1000000.0;\n  int setting = nearest(seconds);\n  int error = lround((seconds * setting - 1) * 100);\n\n  lcd.clear();\n  if (seconds < 0.4) {\n    lcd.print(\"1/\");\n    lcd.print(lround(1 / seconds));\n  } else {\n    lcd.print(seconds, 2);\n  }\n  lcd.print(\" s\");\n  lcd.setCursor(0, 1);\n  lcd.print(\"1/\");\n  lcd.print(setting);\n  lcd.print(error < 0 ? \": \" : \": +\");\n  lcd.print(error);\n  lcd.print(\" %\");\n}\n",
+  "en": "#include <Wire.h>\n#include <LiquidCrystal_I2C.h>\n\nconst int LIGHT_PIN = A1;\nconst int SETTINGS[] = {1, 2, 4, 8, 15, 30, 60, 125, 250, 500};   // 60 stands for 1/60 s\n\nLiquidCrystal_I2C lcd(0x27, 16, 2);\n\n// the nearest setting: the one whose ratio to the real time is closest to 1\nint nearest(float seconds) {\n  int best = SETTINGS[0];\n  for (int n : SETTINGS) {\n    if (fabs(log(seconds * n)) < fabs(log(seconds * best))) best = n;\n  }\n  return best;\n}\n\nvoid setup() {\n  pinMode(LIGHT_PIN, INPUT);\n  lcd.init();\n  lcd.backlight();\n  lcd.print(\"Waiting\");\n}\n\nvoid loop() {\n  unsigned long micros = pulseIn(LIGHT_PIN, HIGH, 5000000);\n  if (micros == 0) return;             // no shutter for 5 seconds\n\n  float seconds = micros / 1000000.0;\n  int setting = nearest(seconds);\n  int error = lround((seconds * setting - 1) * 100);\n\n  lcd.clear();\n  if (seconds < 0.4) {\n    lcd.print(\"1/\");\n    lcd.print(lround(1 / seconds));\n  } else {\n    lcd.print(seconds, 2);\n  }\n  lcd.print(\" s\");\n  lcd.setCursor(0, 1);\n  lcd.print(\"1/\");\n  lcd.print(setting);\n  lcd.print(error < 0 ? \": \" : \": +\");\n  lcd.print(error);\n  lcd.print(\" %\");\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Telefonunun ekranını ışık olarak kullandın, 1/60 yerine hep başka sayılar çıktı. Neden?",
+    "en": "You took the screen of your phone as the light and got a different number each time. Why?"
+   },
+   "answer": {
+    "tr": "Birçok ekran ve ucuz LED lamba saniyede yüzlerce kez yanıp söner, gözün bunu görmez. Fotodiyot görür: perde açıkken bile ışık kesilir ve pulseIn() yalnız bir parçayı ölçer. Pilli basit bir fener ya da güneş kesintisiz yanar.",
+    "en": "Many screens and cheap LED lamps go on and off hundreds of times a second, and your eye does not notice. The photodiode does: the light breaks off although the shutter is open, and pulseIn() times only a piece. The sun or a simple torch with a battery shines without a break."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "eye": {
+     "sense": {
+      "lux": 10
+     }
+    }
+   },
+   "run": 1.4,
+   "shows": {
+    "lcd": "Waiting"
+   },
+   "volts": {
+    "eye.A": [
+     0,
+     0.2
+    ]
+   }
+  },
+  {
+   "hold": {
+    "eye": {
+     "sense": {
+      "lux": 1000
+     }
+    }
+   },
+   "run": 0.016666666666666666
+  },
+  {
+   "hold": {
+    "eye": {
+     "sense": {
+      "lux": 10
+     }
+    }
+   },
+   "run": 0.1,
+   "shows": {
+    "lcd": [
+     "1/60 s",
+     "1/60: +0 %"
+    ]
+   }
+  },
+  {
+   "hold": {
+    "eye": {
+     "sense": {
+      "lux": 1000
+     }
+    }
+   },
+   "run": 0.0028
+  },
+  {
+   "hold": {
+    "eye": {
+     "sense": {
+      "lux": 10
+     }
+    }
+   },
+   "run": 0.1,
+   "shows": {
+    "lcd": "1/500: +40 %"
+   }
+  },
+  {
+   "hold": {
+    "eye": {
+     "sense": {
+      "lux": 1000
+     }
+    }
+   },
+   "run": 1.1
+  },
+  {
+   "hold": {
+    "eye": {
+     "sense": {
+      "lux": 10
+     }
+    }
+   },
+   "run": 0.1,
+   "shows": {
+    "lcd": [
+     "1.10 s",
+     "1/1: +10 %"
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,569 @@
+{
+ "id": "is-the-corner-damp-or-cold",
+ "order": 1078,
+ "minutes": 45,
+ "topic": "sensors",
+ "level": "middle",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Köşe nemli mi, soğuk mu?",
+  "en": "Is the corner damp or cold?"
+ },
+ "summary": {
+  "tr": "Odanın köşesi neden küfleniyor? Üç sensör havadaki suyu gramla karşılaştırır ve sızıntı mı, soğuk duvar mı olduğunu söyler.",
+  "en": "Why does the corner of the room get mouldy? Three sensors compare the water in the air in grams and tell a leak from a wall that is just cold."
+ },
+ "project": {
+  "format": 1,
+  "name": "Is the corner damp or cold?",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     52,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "d1",
+    "item": "wemos/d1-mini",
+    "at": [
+     0,
+     14
+    ],
+    "rot": 90
+   },
+   {
+    "uid": "mux",
+    "item": "adafruit/tca9548a-breakout",
+    "at": [
+     80.03,
+     10.64
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "oled",
+    "item": "generic/ssd1306-128x64-i2c",
+    "at": [
+     48.35,
+     78.3
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "room",
+    "item": "adafruit/si7021-breakout",
+    "at": [
+     87.3,
+     78.3
+    ],
+    "rot": 180
+   },
+   {
+    "uid": "wall",
+    "item": "adafruit/si7021-breakout",
+    "at": [
+     119.3,
+     78.3
+    ],
+    "rot": 180
+   },
+   {
+    "uid": "yard",
+    "item": "adafruit/si7021-breakout",
+    "at": [
+     91.3,
+     -39.78
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "d1",
+     "3V3"
+    ],
+    "to": [
+     "bb",
+     "R+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "d1",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "L-2"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "L+25"
+    ],
+    "to": [
+     "bb",
+     "R+25"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "L-24"
+    ],
+    "to": [
+     "bb",
+     "R-24"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "d1",
+     "D2"
+    ],
+    "to": [
+     "bb",
+     "b10"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "d1",
+     "D1"
+    ],
+    "to": [
+     "bb",
+     "a11"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "a10"
+    ],
+    "to": [
+     "oled",
+     "SDA"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "c11"
+    ],
+    "to": [
+     "oled",
+     "SCL"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "a16"
+    ],
+    "to": [
+     "room",
+     "SDA"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "a17"
+    ],
+    "to": [
+     "room",
+     "SCL"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "a18"
+    ],
+    "to": [
+     "wall",
+     "SDA"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "a19"
+    ],
+    "to": [
+     "wall",
+     "SCL"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "j19"
+    ],
+    "to": [
+     "yard",
+     "SDA"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "j18"
+    ],
+    "to": [
+     "yard",
+     "SCL"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "bb",
+     "a8"
+    ],
+    "to": [
+     "bb",
+     "L+5"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "oled",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "L+2"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "room",
+     "VIN"
+    ],
+    "to": [
+     "bb",
+     "L+21"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w18",
+    "from": [
+     "wall",
+     "VIN"
+    ],
+    "to": [
+     "bb",
+     "L+23"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w19",
+    "from": [
+     "yard",
+     "VIN"
+    ],
+    "to": [
+     "bb",
+     "R+10"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w20",
+    "from": [
+     "bb",
+     "a9"
+    ],
+    "to": [
+     "bb",
+     "L-8"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w21",
+    "from": [
+     "oled",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w22",
+    "from": [
+     "room",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "L-15"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w23",
+    "from": [
+     "wall",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "L-21"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w24",
+    "from": [
+     "yard",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "R-15"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Yüzde seni yanıltır",
+    "en": "Percent can fool you"
+   },
+   "text": {
+    "tr": "Köşe yüzde 80, odanın ortası yüzde 50 diyor. Köşede daha çok su mu var? Hayır: soğuk hava az su taşır, aynı su orada yüzdeyi büyütür. Bu yüzden program her yerde bir metreküp havadaki suyu gramla hesaplar.",
+    "en": "The corner says 80 percent and the middle of the room 50. Is there more water in the corner? No: cold air holds less water, so the same amount makes a bigger percentage there. That is why the program works out the grams of water in a cubic metre of air."
+   },
+   "pins": [
+    [
+     "room",
+     "VIN"
+    ],
+    [
+     "wall",
+     "VIN"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Aynı adres, üç kapı",
+    "en": "One address, three doors"
+   },
+   "text": {
+    "tr": "Si7021 nemi yüzde 3, sıcaklığı 0,4 °C hatayla ölçer ve yalnız 0,15 mA çeker. Kötü yanı adresidir: hep 0x40, değiştirilemez. TCA9548A bir santral gibi her an tek sensörün telini açar. Adresi değişen SHT31'den iki tanesi santralsiz de yeterdi; üçüncüsüne yine kapı gerekir.",
+    "en": "The Si7021 is right to 3 percent and 0.4 °C and takes only 0.15 mA. Its weak point is the address: always 0x40, nothing to change. The TCA9548A works like a switchboard and opens the wires of one sensor at a time. Two SHT31, whose address can be changed, would do without it; a third one needs a door again."
+   },
+   "pins": [
+    [
+     "mux",
+     "SDA"
+    ],
+    [
+     "mux",
+     "SCL"
+    ],
+    [
+     "mux",
+     "SD0"
+    ],
+    [
+     "mux",
+     "SC0"
+    ],
+    [
+     "mux",
+     "SD1"
+    ],
+    [
+     "mux",
+     "SC1"
+    ],
+    [
+     "mux",
+     "SD2"
+    ],
+    [
+     "mux",
+     "SC2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Üç yere koy",
+    "en": "Put them in three places"
+   },
+   "text": {
+    "tr": "Birini odanın ortasına, birini küflü köşeye duvara değmeden, birini pencerenin dışında yağmur almayan bir yere koy. I2C uzun kabloyu sevmez: her kabloyu iki metrenin altında tut.",
+    "en": "One goes to the middle of the room, one into the mouldy corner without touching the wall, and one outside the window where no rain falls. I2C does not like long cables: keep each one below two metres."
+   },
+   "pins": [
+    [
+     "room",
+     "SDA"
+    ],
+    [
+     "wall",
+     "SDA"
+    ],
+    [
+     "yard",
+     "SDA"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Ekranı oku",
+    "en": "Read the display"
+   },
+   "text": {
+    "tr": "Köşede odadan yüzde 15 fazla su varsa su duvardan geliyordur: boruya ya da çatıya baktır. Su aynı ama köşe yüzde 70'i geçmişse duvar soğuktur, küf orayı sever. Dışarının havası daha kuruysa beş dakika pencere aç; değilse köşenin önünü boşalt ve orayı ısıt.",
+    "en": "If the corner has 15 percent more water than the room, it comes out of the wall: have the pipe or the roof checked. If the water is the same but the corner is above 70 percent, the wall is cold, and mould loves that. When the air outside is drier, open the window for five minutes; if not, move the furniture away and warm the corner."
+   },
+   "pins": [
+    [
+     "oled",
+     "SDA"
+    ],
+    [
+     "oled",
+     "SCL"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <Wire.h>\n#include <Adafruit_GFX.h>\n#include <Adafruit_SSD1306.h>\n#include <Adafruit_Si7021.h>\n\nconst int SWITCHBOARD = 0x70;\nconst char* NAMES[] = {\"Oda\", \"Duvar\", \"Avlu\"};\nenum { ROOM, WALL, YARD };\n\nAdafruit_SSD1306 screen(128, 64, &Wire, -1);\nAdafruit_Si7021 sensor;              // üçü de aynı, bir nesne yeter\nfloat percent[3], grams[3], celsius[3];\n\nvoid openDoor(int door) {\n  Wire.beginTransmission(SWITCHBOARD);\n  Wire.write(1 << door);\n  Wire.endTransmission();\n}\n\n// Bir metreküp havadaki su, gram olarak (Magnus formülü)\nfloat waterIn(float t, float rh) {\n  float full = 6.112 * exp(17.62 * t / (243.12 + t));   // havanın taşıyabildiği en çok su buharı, hPa\n  return 216.7 * full * rh / 100 / (273.15 + t);\n}\n\nconst char* advice() {\n  if (grams[WALL] > grams[ROOM] * 1.15) return \"Duvardan su geliyor\";\n  if (percent[WALL] < 70) return \"Her yer iyi\";\n  if (grams[YARD] < grams[ROOM] - 1) return \"5 dakika pencere\";\n  return \"Duvar fazla serin\";\n}\n\nvoid setup() {\n  Wire.begin();                      // D1 mini: SDA D2, SCL D1\n  screen.begin(SSD1306_SWITCHCAPVCC, 0x3C);\n  screen.setTextColor(SSD1306_WHITE);\n  for (int i = 0; i < 3; i++) {\n    openDoor(i);\n    sensor.begin();\n  }\n  Serial.begin(115200);\n}\n\nvoid loop() {\n  screen.clearDisplay();\n  for (int i = 0; i < 3; i++) {\n    openDoor(i);\n    percent[i] = sensor.readHumidity();\n    celsius[i] = sensor.readTemperature();\n    grams[i] = waterIn(celsius[i], percent[i]);\n    screen.setCursor(0, i * 13);\n    screen.printf(\"%-5s %3.0fC %3.0f%% %4.1fg\", NAMES[i], celsius[i], percent[i], grams[i]);\n    Serial.printf(\"%.1f \", grams[i]);\n  }\n  Serial.println(advice());\n  screen.setCursor(0, 50);\n  screen.print(advice());\n  screen.display();\n  delay(1000);\n}\n",
+  "en": "#include <Wire.h>\n#include <Adafruit_GFX.h>\n#include <Adafruit_SSD1306.h>\n#include <Adafruit_Si7021.h>\n\nconst int SWITCHBOARD = 0x70;\nconst char* NAMES[] = {\"Room\", \"Wall\", \"Yard\"};\nenum { ROOM, WALL, YARD };\n\nAdafruit_SSD1306 screen(128, 64, &Wire, -1);\nAdafruit_Si7021 sensor;              // all three are alike, one object will do\nfloat percent[3], grams[3], celsius[3];\n\nvoid openDoor(int door) {\n  Wire.beginTransmission(SWITCHBOARD);\n  Wire.write(1 << door);\n  Wire.endTransmission();\n}\n\n// Water in a cubic metre of air in grams (formula of Magnus)\nfloat waterIn(float t, float rh) {\n  float full = 6.112 * exp(17.62 * t / (243.12 + t));   // the most vapour that air can hold, hPa\n  return 216.7 * full * rh / 100 / (273.15 + t);\n}\n\nconst char* advice() {\n  if (grams[WALL] > grams[ROOM] * 1.15) return \"Water from the wall\";\n  if (percent[WALL] < 70) return \"All is well\";\n  if (grams[YARD] < grams[ROOM] - 1) return \"Window, 5 minutes\";\n  return \"Warm that corner\";\n}\n\nvoid setup() {\n  Wire.begin();                      // D1 mini: SDA is D2, SCL is D1\n  screen.begin(SSD1306_SWITCHCAPVCC, 0x3C);\n  screen.setTextColor(SSD1306_WHITE);\n  for (int i = 0; i < 3; i++) {\n    openDoor(i);\n    sensor.begin();\n  }\n  Serial.begin(115200);\n}\n\nvoid loop() {\n  screen.clearDisplay();\n  for (int i = 0; i < 3; i++) {\n    openDoor(i);\n    percent[i] = sensor.readHumidity();\n    celsius[i] = sensor.readTemperature();\n    grams[i] = waterIn(celsius[i], percent[i]);\n    screen.setCursor(0, i * 13);\n    screen.printf(\"%-5s %3.0fC %3.0f%% %4.1fg\", NAMES[i], celsius[i], percent[i], grams[i]);\n    Serial.printf(\"%.1f \", grams[i]);\n  }\n  Serial.println(advice());\n  screen.setCursor(0, 50);\n  screen.print(advice());\n  screen.display();\n  delay(1000);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Küfü sildin, köşeye bir nem alma kutusu koydun. Ekran \"pencere aç\" diyorsa kutu işe yarar mı?",
+    "en": "You wiped the mould off and put a moisture absorber into the corner. The display says \"window\". Will the absorber help?"
+   },
+   "answer": {
+    "tr": "Çok az. 40 metreküplük bir odanın havasında 400 gram kadar su vardır ve yemek, duş, nefes her gün 2-3 litre daha ekler; kutu günde birkaç on gram toplar. Beş dakikalık bir pencere ise havanın yarısını kuru havayla değiştirir.",
+    "en": "Hardly. The air of a room of 40 cubic metres holds about 400 grams of water, and cooking, showers and breathing add 2 to 3 litres every day; the box collects a few tens of grams a day. Five minutes of open window swap half of the air for dry air."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "room": {
+     "sense": {
+      "celsius": 22,
+      "humidity": 50
+     }
+    },
+    "wall": {
+     "sense": {
+      "celsius": 18,
+      "humidity": 62
+     }
+    },
+    "yard": {
+     "sense": {
+      "celsius": 5,
+      "humidity": 90
+     }
+    }
+   },
+   "run": 0.8,
+   "said": "All is well",
+   "drawn": {
+    "oled": [
+     5,
+     25
+    ]
+   }
+  },
+  {
+   "hold": {
+    "wall": {
+     "sense": {
+      "celsius": 14,
+      "humidity": 80
+     }
+    }
+   },
+   "run": 1.2,
+   "said": "9.7 9.6 6.1 Window"
+  },
+  {
+   "hold": {
+    "yard": {
+     "sense": {
+      "celsius": 21,
+      "humidity": 70
+     }
+    }
+   },
+   "run": 1.2,
+   "said": "Warm that corner"
+  },
+  {
+   "hold": {
+    "wall": {
+     "sense": {
+      "celsius": 14,
+      "humidity": 97
+     }
+    }
+   },
+   "run": 1.2,
+   "said": "11.7 12.8 Water from the wall"
+  }
+ ]
+}

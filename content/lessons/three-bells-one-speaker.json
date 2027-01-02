@@ -1,0 +1,434 @@
+{
+ "id": "three-bells-one-speaker",
+ "order": 978,
+ "minutes": 30,
+ "topic": "sound",
+ "level": "middle",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Üç zil, bir buzzer",
+  "en": "Three bells, one buzzer"
+ },
+ "summary": {
+  "tr": "Kapı, fırın ve telefon aynı anda çalarsa ne duyarsın? Burada biri bitmeden öteki başlamaz: üç iş bir anahtarı sırayla alır.",
+  "en": "What do you hear when the door, the oven and the phone ring at once? Here none starts before the other has finished: three jobs take turns with one key."
+ },
+ "project": {
+  "format": 1,
+  "name": "Three bells, one buzzer",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-830",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "pico",
+    "item": "raspberry-pi/pico",
+    "at": [
+     16.79,
+     1.15
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "door",
+    "item": "generic/push-button-6mm",
+    "at": [
+     66.71,
+     23.14
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "oven",
+    "item": "generic/push-button-6mm",
+    "at": [
+     87.03,
+     23.14
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "phone",
+    "item": "generic/push-button-6mm",
+    "at": [
+     107.35,
+     23.14
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "buzzer",
+    "item": "seeed/grove-passive-buzzer",
+    "at": [
+     183.1,
+     15.385
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "j5"
+    ],
+    "to": [
+     "bb",
+     "R+3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "j3"
+    ],
+    "to": [
+     "bb",
+     "R-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "a3"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "a17"
+    ],
+    "to": [
+     "bb",
+     "a26"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a19"
+    ],
+    "to": [
+     "bb",
+     "a34"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "a20"
+    ],
+    "to": [
+     "bb",
+     "a42"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "a28"
+    ],
+    "to": [
+     "bb",
+     "L-22"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "L-24"
+    ],
+    "to": [
+     "bb",
+     "L-26"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "a36"
+    ],
+    "to": [
+     "bb",
+     "L-28"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "a44"
+    ],
+    "to": [
+     "bb",
+     "L-35"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "R+24"
+    ],
+    "to": [
+     "bb",
+     "R+26"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "R-24"
+    ],
+    "to": [
+     "bb",
+     "R-26"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "j20"
+    ],
+    "to": [
+     "buzzer",
+     "SIG"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "R+50"
+    ],
+    "to": [
+     "buzzer",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "bb",
+     "R-49"
+    ],
+    "to": [
+     "buzzer",
+     "GND"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Üç düğme, bir buzzer",
+    "en": "Three buttons, one buzzer"
+   },
+   "text": {
+    "tr": "Düğmeler GP13, GP14 ve GP15'e, buzzer modülü GP16'ya bağlı. Modülün içinde buzzer'ı süren bir transistör var.",
+    "en": "The buttons are on GP13, GP14 and GP15, the buzzer module on GP16. Inside the module a transistor drives the buzzer."
+   },
+   "pins": [
+    [
+     "door",
+     "1"
+    ],
+    [
+     "oven",
+     "1"
+    ],
+    [
+     "phone",
+     "1"
+    ],
+    [
+     "buzzer",
+     "SIG"
+    ],
+    [
+     "pico",
+     "GP16"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Üç iş",
+    "en": "Three tasks"
+   },
+   "text": {
+    "tr": "gather üç bell işini yan yana çalıştırır. Her biri kendi düğmesini bekler. await her seferinde sırayı ötekilere verir.",
+    "en": "gather runs three bell tasks side by side. Each waits for its own button, and each await hands the turn to the others."
+   }
+  },
+  {
+   "title": {
+    "tr": "Anahtar: Lock",
+    "en": "The key: Lock"
+   },
+   "text": {
+    "tr": "Buzzer bir tane. async with key: anahtarı alır, başkasındaysa bekler. Blok bitince anahtar kendiliğinden geri döner.",
+    "en": "There is only one buzzer. async with key: takes the key, or waits while somebody else has it. At the end of the block the key goes back by itself."
+   }
+  },
+  {
+   "title": {
+    "tr": "Üçüne birden bas",
+    "en": "Press all three"
+   },
+   "text": {
+    "tr": "Ezgiler art arda çalar. Sonra async with key: satırını if True: yap ve yeniden dene: notalar birbirine karışır.",
+    "en": "The tunes play one after the other. Then change the line async with key: into if True: and try again: the notes get mixed up."
+   },
+   "pins": [
+    [
+     "door",
+     "1"
+    ],
+    [
+     "oven",
+     "1"
+    ],
+    [
+     "phone",
+     "1"
+    ]
+   ]
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "import asyncio\nfrom machine import PWM, Pin\n\nbuzzer = PWM(Pin(16), freq=440, duty_u16=0)\nkey = asyncio.Lock()\n\n\nasync def play(notes):\n    for note in notes:\n        buzzer.freq(note)\n        buzzer.duty_u16(32768)\n        await asyncio.sleep_ms(200)\n        buzzer.duty_u16(0)\n        await asyncio.sleep_ms(50)\n\n\nasync def bell(name, pin, notes):\n    button = Pin(pin, Pin.IN, Pin.PULL_UP)\n    while True:\n        if not button.value():\n            if key.locked():\n                print(name, 'sıra bekliyor')\n            async with key:\n                print(name, 'çalıyor')\n                await play(notes)\n        await asyncio.sleep_ms(20)\n\n\nasync def main():\n    await asyncio.gather(\n        bell('Kapı', 13, (659, 523)),\n        bell('Fırın', 14, (880, 880, 880, 880)),\n        bell('Telefon', 15, (440, 587, 440, 587)),\n    )\n\n\nasyncio.run(main())\n",
+  "en": "import asyncio\nfrom machine import PWM, Pin\n\nbuzzer = PWM(Pin(16), freq=440, duty_u16=0)\nkey = asyncio.Lock()\n\n\nasync def play(notes):\n    for note in notes:\n        buzzer.freq(note)\n        buzzer.duty_u16(32768)\n        await asyncio.sleep_ms(200)\n        buzzer.duty_u16(0)\n        await asyncio.sleep_ms(50)\n\n\nasync def bell(name, pin, notes):\n    button = Pin(pin, Pin.IN, Pin.PULL_UP)\n    while True:\n        if not button.value():\n            if key.locked():\n                print(name, 'waits for its turn')\n            async with key:\n                print(name, 'rings')\n                await play(notes)\n        await asyncio.sleep_ms(20)\n\n\nasync def main():\n    await asyncio.gather(\n        bell('Door', 13, (659, 523)),\n        bell('Oven', 14, (880, 880, 880, 880)),\n        bell('Phone', 15, (440, 587, 440, 587)),\n    )\n\n\nasyncio.run(main())\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Aynı kilit başka nerede gerekir?",
+    "en": "Where else is such a lock useful?"
+   },
+   "answer": {
+    "tr": "İki işin aynı şeye birden dokunabildiği her yerde: bir ekranın farklı köşelerini çizen işler, aynı dosyaya yazanlar ya da aynı I2C hattını kullananlar.",
+    "en": "Wherever two tasks could touch the same thing at once: tasks that draw different corners of one display, write into one file or use the same I2C wires."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.2,
+   "sounds": {
+    "buzzer": false
+   }
+  },
+  {
+   "hold": {
+    "door": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.15,
+   "said": "Door rings",
+   "sounds": {
+    "buzzer": [
+     640,
+     680
+    ]
+   }
+  },
+  {
+   "hold": {
+    "door": {},
+    "oven": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1,
+   "said": "Oven waits for its turn",
+   "unsaid": "Oven rings"
+  },
+  {
+   "hold": {
+    "oven": {}
+   },
+   "run": 0.37,
+   "said": "Oven rings",
+   "sounds": {
+    "buzzer": [
+     860,
+     900
+    ]
+   }
+  },
+  {
+   "hold": {
+    "phone": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.18,
+   "said": "Phone waits for its turn",
+   "sounds": {
+    "buzzer": [
+     860,
+     900
+    ]
+   }
+  },
+  {
+   "hold": {
+    "phone": {}
+   },
+   "run": 0.8,
+   "said": "Phone rings",
+   "sounds": {
+    "buzzer": [
+     425,
+     455
+    ]
+   }
+  }
+ ]
+}

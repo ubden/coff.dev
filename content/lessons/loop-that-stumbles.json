@@ -1,0 +1,297 @@
+{
+ "id": "loop-that-stumbles",
+ "order": 973,
+ "minutes": 35,
+ "topic": "displays",
+ "level": "advanced",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Tökezleyen döngü",
+  "en": "The loop that stumbles"
+ },
+ "summary": {
+  "tr": "Turlar 1 ms'den kısadır ama arada biri 3 ms sürer. Suçlu Python'un çöpçüsü: belleği temizlerken her şeyi bekletir. Onu iş başında gör.",
+  "en": "The rounds are shorter than 1 ms, but now and then one takes 3 ms. It is the rubbish collector of Python: everything waits while it clears the memory. Watch it at work."
+ },
+ "project": {
+  "format": 1,
+  "name": "The loop that stumbles",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "pico",
+    "item": "raspberry-pi/pico",
+    "at": [
+     18.15,
+     1
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "thrifty",
+    "item": "generic/push-button-6mm",
+    "at": [
+     65.53,
+     22.99
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "oled",
+    "item": "generic/ssd1306-128x64-i2c",
+    "at": [
+     8.35,
+     72.3
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "j5"
+    ],
+    "to": [
+     "bb",
+     "R+3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "R+25"
+    ],
+    "to": [
+     "bb",
+     "L+25"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "a3"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "a20"
+    ],
+    "to": [
+     "bb",
+     "a25"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a27"
+    ],
+    "to": [
+     "bb",
+     "L-21"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "L-4"
+    ],
+    "to": [
+     "oled",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "L+5"
+    ],
+    "to": [
+     "oled",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "a7"
+    ],
+    "to": [
+     "oled",
+     "SCL"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "a6"
+    ],
+    "to": [
+     "oled",
+     "SDA"
+    ],
+    "color": "blue"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Ekran ve düğme",
+    "en": "Display and button"
+   },
+   "text": {
+    "tr": "OLED GP4 ve GP5'e, düğme GP15'e bağlı. Çizgi boş belleği gösterir: tepede çok, altta hiç. ssd1306.py dosyasını karta koy.",
+    "en": "The OLED is on GP4 and GP5, the button on GP15. The line shows the free memory: much at the top, none at the bottom. Put the file ssd1306.py on the board."
+   },
+   "pins": [
+    [
+     "oled",
+     "SDA"
+    ],
+    [
+     "oled",
+     "SCL"
+    ],
+    [
+     "thrifty",
+     "1"
+    ],
+    [
+     "pico",
+     "GP15"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Her metin yer tutar",
+    "en": "Each text takes room"
+   },
+   "text": {
+    "tr": "wasteful her turda yeni bir metin yapar ve hemen bırakır. Python onu hemen silmez, boş bellek azalır, çizgi iner.",
+    "en": "wasteful makes a new text in each round and drops it at once. Python does not clear it away at once, so the free memory shrinks and the line goes down."
+   }
+  },
+  {
+   "title": {
+    "tr": "Çöpçü gelir",
+    "en": "The collector comes"
+   },
+   "text": {
+    "tr": "Bellek bitince Python durur, kullanılmayan her şeyi toplar ve çizgi tepeye sıçrar. Testere dişi böyle oluşur. Üstteki sayı en uzun turdur.",
+    "en": "When the memory is used up Python stops, clears everything that nobody uses, and the line jumps up. That makes the saw teeth. The number on top is the longest round."
+   }
+  },
+  {
+   "title": {
+    "tr": "Düğmeyi basılı tut",
+    "en": "Hold the button"
+   },
+   "text": {
+    "tr": "sparing hep aynı bytearray'in içine yazar, yeni yer istemez. Çizgi çok daha az iner ve hiçbir tur uzamaz.",
+    "en": "sparing writes into the same bytearray each time and asks for no new room. The line falls far less and no round gets longer."
+   }
+  },
+  {
+   "title": {
+    "tr": "Ne işine yarar?",
+    "en": "What is it good for?"
+   },
+   "text": {
+    "tr": "Motora darbe, sese örnek yollayan döngüde 3 ms duyulur. Yeri baştan ayır ya da programın sonundaki gibi boş bir anda gc.collect() çağır: 3 ms'yi ne zaman ödeyeceğini sen seç.",
+    "en": "In a loop that sends steps to a motor or samples to a speaker 3 ms can be heard. Make the room once at the start, or call gc.collect() in a quiet moment, as the last line does: then you choose when to pay the 3 ms."
+   }
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "import gc\nfrom time import ticks_diff, ticks_us\nfrom machine import I2C, Pin\nfrom ssd1306 import SSD1306_I2C\n\noled = SSD1306_I2C(128, 64, I2C(0, sda=Pin(4), scl=Pin(5), freq=400_000))\nbutton = Pin(15, Pin.IN, Pin.PULL_UP)\nroom = bytearray(200)\n\n\ndef wasteful(number):\n    return 'x' * 200 + str(number)    # her turda yeni bir metin\n\n\ndef sparing(number):\n    room[number] = 120                # hep aynı yer\n\n\nall_memory = gc.mem_free() + gc.mem_alloc()\nwhile True:\n    work = wasteful if button.value() else sparing\n    longest = 0\n    oled.fill(0)\n    for x in range(128):\n        for number in range(10):\n            start = ticks_us()\n            work(number)\n            longest = max(longest, ticks_diff(ticks_us(), start))\n        oled.pixel(x, 63 - gc.mem_free() * 50 // all_memory, 1)\n    took = '{:.1f} ms'.format(longest / 1000)\n    oled.text(took, 0, 0)\n    oled.show()\n    print(work.__name__, 'en uzun tur', took)\n    gc.collect()    # ölçüm bitti, şimdi toplamak kimseyi bekletmez\n",
+  "en": "import gc\nfrom time import ticks_diff, ticks_us\nfrom machine import I2C, Pin\nfrom ssd1306 import SSD1306_I2C\n\noled = SSD1306_I2C(128, 64, I2C(0, sda=Pin(4), scl=Pin(5), freq=400_000))\nbutton = Pin(15, Pin.IN, Pin.PULL_UP)\nroom = bytearray(200)\n\n\ndef wasteful(number):\n    return 'x' * 200 + str(number)    # a new text in each round\n\n\ndef sparing(number):\n    room[number] = 120                # always the same room\n\n\nall_memory = gc.mem_free() + gc.mem_alloc()\nwhile True:\n    work = wasteful if button.value() else sparing\n    longest = 0\n    oled.fill(0)\n    for x in range(128):\n        for number in range(10):\n            start = ticks_us()\n            work(number)\n            longest = max(longest, ticks_diff(ticks_us(), start))\n        oled.pixel(x, 63 - gc.mem_free() * 50 // all_memory, 1)\n    took = '{:.1f} ms'.format(longest / 1000)\n    oled.text(took, 0, 0)\n    oled.show()\n    print(work.__name__, 'longest round', took)\n    gc.collect()    # measuring is over, now nobody has to wait for it\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Döngünün içinde 3.3 * x gibi bir kesirli hesap da bellek tutar mı?",
+    "en": "Does a calculation with a fraction, like 3.3 * x, take memory in a loop too?"
+   },
+   "answer": {
+    "tr": "Evet. Pico'da her yeni kesirli sayı bellekte 16 bayt ister. Küçük tam sayılar istemez; bu yüzden hızlı döngülerde tam sayı kullanılır.",
+    "en": "Yes. On a Pico each new number with a fraction asks for 16 bytes. Small whole numbers do not, which is why fast loops use them."
+   }
+  }
+ ],
+ "check": [
+  {
+   "until": [
+    "wasteful longest round",
+    " ms"
+   ],
+   "run": 3,
+   "unsaid": "round 0.",
+   "drawn": {
+    "oled": [
+     1,
+     6
+    ]
+   }
+  },
+  {
+   "hold": {
+    "thrifty": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 1,
+   "said": "sparing longest round 0.0 ms",
+   "unsaid": [
+    "sparing longest round 1",
+    "sparing longest round 2",
+    "sparing longest round 3"
+   ],
+   "changed": [
+    "oled"
+   ]
+  },
+  {
+   "hold": {
+    "thrifty": {}
+   },
+   "run": 1.5,
+   "said": "wasteful longest round"
+  }
+ ]
+}

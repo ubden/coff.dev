@@ -1,0 +1,1108 @@
+{
+ "id": "knight-rider-without-a-program",
+ "order": 1054,
+ "minutes": 35,
+ "topic": "light",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Programsız kara şimşek",
+  "en": "Knight rider without a program"
+ },
+ "summary": {
+  "tr": "Kırmızı ışık altı LED'de gidip gelir; düğme onu saniyede 2 adımdan 27 adıma kadar hızlandırır.",
+  "en": "A red light runs back and forth over six LEDs; the knob takes it from 2 to 27 steps a second."
+ },
+ "project": {
+  "format": 1,
+  "name": "Knight rider without a program",
+  "items": [
+   {
+    "uid": "adapter",
+    "item": "mean-well/sga12e05-p1j",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-830",
+    "at": [
+     142,
+     -30
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "speed",
+    "item": "generic/potentiometer",
+    "at": [
+     145.19,
+     -12.19
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 50000
+    }
+   },
+   {
+    "uid": "c1",
+    "item": "generic/capacitor-electrolytic",
+    "at": [
+     159.62,
+     -10.59
+    ],
+    "rot": 0,
+    "props": {
+     "microfarads": 10
+    }
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     150.29,
+     7.43
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 4700
+    }
+   },
+   {
+    "uid": "tick",
+    "item": "texas-instruments/sn74hc132n",
+    "at": [
+     174.62,
+     -11.59
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "count",
+    "item": "texas-instruments/cd74hc4017e",
+    "at": [
+     198.75,
+     -12.86
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "or",
+    "item": "texas-instruments/sn74hc32n",
+    "at": [
+     222.88,
+     -11.59
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "l1",
+    "item": "generic/led-5mm",
+    "at": [
+     240.7,
+     -10.59
+    ],
+    "rot": 0,
+    "props": {
+     "color": "red"
+    }
+   },
+   {
+    "uid": "l2",
+    "item": "generic/led-5mm",
+    "at": [
+     248.32,
+     -10.59
+    ],
+    "rot": 0,
+    "props": {
+     "color": "red"
+    }
+   },
+   {
+    "uid": "l3",
+    "item": "generic/led-5mm",
+    "at": [
+     255.94,
+     -10.59
+    ],
+    "rot": 0,
+    "props": {
+     "color": "red"
+    }
+   },
+   {
+    "uid": "l4",
+    "item": "generic/led-5mm",
+    "at": [
+     263.56,
+     -10.59
+    ],
+    "rot": 0,
+    "props": {
+     "color": "red"
+    }
+   },
+   {
+    "uid": "l5",
+    "item": "generic/led-5mm",
+    "at": [
+     271.18,
+     -10.59
+    ],
+    "rot": 0,
+    "props": {
+     "color": "red"
+    }
+   },
+   {
+    "uid": "l6",
+    "item": "generic/led-5mm",
+    "at": [
+     278.8,
+     -10.59
+    ],
+    "rot": 0,
+    "props": {
+     "color": "red"
+    }
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     282.37,
+     7.43
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 1000
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "adapter",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "adapter",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "L+49"
+    ],
+    "to": [
+     "bb",
+     "R+49"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "L-50"
+    ],
+    "to": [
+     "bb",
+     "R-50"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "j11"
+    ],
+    "to": [
+     "bb",
+     "R+8"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "a17"
+    ],
+    "to": [
+     "bb",
+     "L-13"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "b11"
+    ],
+    "to": [
+     "bb",
+     "b12"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "j20"
+    ],
+    "to": [
+     "bb",
+     "R+16"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "j30"
+    ],
+    "to": [
+     "bb",
+     "R+24"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "a8"
+    ],
+    "to": [
+     "bb",
+     "L-6"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "a14"
+    ],
+    "to": [
+     "bb",
+     "L-11"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "a15"
+    ],
+    "to": [
+     "bb",
+     "L-12"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "j16"
+    ],
+    "to": [
+     "bb",
+     "R-12"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "j15"
+    ],
+    "to": [
+     "bb",
+     "R-11"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "bb",
+     "j13"
+    ],
+    "to": [
+     "bb",
+     "R-10"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "bb",
+     "j12"
+    ],
+    "to": [
+     "bb",
+     "R-9"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "bb",
+     "a27"
+    ],
+    "to": [
+     "bb",
+     "L-21"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w18",
+    "from": [
+     "bb",
+     "j23"
+    ],
+    "to": [
+     "bb",
+     "R-18"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w19",
+    "from": [
+     "bb",
+     "j21"
+    ],
+    "to": [
+     "bb",
+     "R-17"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w20",
+    "from": [
+     "bb",
+     "a36"
+    ],
+    "to": [
+     "bb",
+     "L-29"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w21",
+    "from": [
+     "bb",
+     "a59"
+    ],
+    "to": [
+     "bb",
+     "L-48"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w22",
+    "from": [
+     "bb",
+     "d7"
+    ],
+    "to": [
+     "bb",
+     "d11"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w23",
+    "from": [
+     "bb",
+     "b13"
+    ],
+    "to": [
+     "bb",
+     "c4"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w24",
+    "from": [
+     "bb",
+     "d13"
+    ],
+    "to": [
+     "bb",
+     "d18"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w25",
+    "from": [
+     "bb",
+     "e18"
+    ],
+    "to": [
+     "bb",
+     "f18"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w26",
+    "from": [
+     "bb",
+     "h22"
+    ],
+    "to": [
+     "bb",
+     "h18"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w27",
+    "from": [
+     "bb",
+     "a22"
+    ],
+    "to": [
+     "bb",
+     "a39"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w28",
+    "from": [
+     "bb",
+     "c21"
+    ],
+    "to": [
+     "bb",
+     "d30"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w29",
+    "from": [
+     "bb",
+     "b31"
+    ],
+    "to": [
+     "bb",
+     "b28"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w30",
+    "from": [
+     "bb",
+     "e28"
+    ],
+    "to": [
+     "bb",
+     "f28"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w31",
+    "from": [
+     "bb",
+     "j25"
+    ],
+    "to": [
+     "bb",
+     "j28"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w32",
+    "from": [
+     "bb",
+     "b23"
+    ],
+    "to": [
+     "bb",
+     "c33"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w33",
+    "from": [
+     "bb",
+     "a34"
+    ],
+    "to": [
+     "bb",
+     "a29"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w34",
+    "from": [
+     "bb",
+     "e29"
+    ],
+    "to": [
+     "bb",
+     "f29"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w35",
+    "from": [
+     "bb",
+     "g27"
+    ],
+    "to": [
+     "bb",
+     "g29"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w36",
+    "from": [
+     "bb",
+     "d26"
+    ],
+    "to": [
+     "bb",
+     "b37"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w37",
+    "from": [
+     "bb",
+     "e37"
+    ],
+    "to": [
+     "bb",
+     "f37"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w38",
+    "from": [
+     "bb",
+     "j35"
+    ],
+    "to": [
+     "bb",
+     "j37"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w39",
+    "from": [
+     "bb",
+     "a25"
+    ],
+    "to": [
+     "bb",
+     "i34"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w40",
+    "from": [
+     "bb",
+     "h26"
+    ],
+    "to": [
+     "bb",
+     "i32"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w41",
+    "from": [
+     "bb",
+     "a24"
+    ],
+    "to": [
+     "bb",
+     "g31"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w42",
+    "from": [
+     "bb",
+     "a20"
+    ],
+    "to": [
+     "bb",
+     "b54"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w43",
+    "from": [
+     "bb",
+     "b32"
+    ],
+    "to": [
+     "bb",
+     "c42"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w44",
+    "from": [
+     "bb",
+     "d35"
+    ],
+    "to": [
+     "bb",
+     "c45"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w45",
+    "from": [
+     "bb",
+     "a48"
+    ],
+    "to": [
+     "bb",
+     "a41"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w46",
+    "from": [
+     "bb",
+     "e41"
+    ],
+    "to": [
+     "bb",
+     "f41"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w47",
+    "from": [
+     "bb",
+     "h36"
+    ],
+    "to": [
+     "bb",
+     "h41"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w48",
+    "from": [
+     "bb",
+     "d51"
+    ],
+    "to": [
+     "bb",
+     "d44"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w49",
+    "from": [
+     "bb",
+     "e44"
+    ],
+    "to": [
+     "bb",
+     "f44"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w50",
+    "from": [
+     "bb",
+     "h33"
+    ],
+    "to": [
+     "bb",
+     "h44"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w51",
+    "from": [
+     "bb",
+     "b40"
+    ],
+    "to": [
+     "bb",
+     "b43"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w52",
+    "from": [
+     "bb",
+     "a43"
+    ],
+    "to": [
+     "bb",
+     "a46"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w53",
+    "from": [
+     "bb",
+     "d46"
+    ],
+    "to": [
+     "bb",
+     "d49"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w54",
+    "from": [
+     "bb",
+     "a49"
+    ],
+    "to": [
+     "bb",
+     "a52"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w55",
+    "from": [
+     "bb",
+     "d52"
+    ],
+    "to": [
+     "bb",
+     "d55"
+    ],
+    "color": "blue"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Nabız",
+    "en": "The pulse"
+   },
+   "text": {
+    "tr": "74HC132 kondansatörü kendi çıkışından doldurup boşaltır. Bir tur 0,78 × R × 10 µF sürer: düğme sonda 4,7 kΩ ile 0,04 s, başta 54,7 kΩ ile 0,42 s.",
+    "en": "The 74HC132 fills and empties the capacitor from its own output. One round takes 0.78 × R × 10 µF: 0.04 s with 4.7 kΩ at the end of the knob, 0.42 s with 54.7 kΩ at its start."
+   },
+   "pins": [
+    [
+     "tick",
+     "1A"
+    ],
+    [
+     "tick",
+     "1Y"
+    ],
+    [
+     "c1",
+     "+"
+    ],
+    [
+     "speed",
+     "2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "On adım",
+    "en": "Ten steps"
+   },
+   "text": {
+    "tr": "74HC4017 her nabızda sıradaki çıkışını açar: 0, 1, 2 ... 9 ve yeniden 0. Aynı anda yalnız bir çıkışı açıktır.",
+    "en": "At every pulse the 74HC4017 switches on its next output: 0, 1, 2 ... 9 and then 0 again. Only one output is on at a time."
+   },
+   "pins": [
+    [
+     "count",
+     "CP"
+    ],
+    [
+     "count",
+     "0"
+    ],
+    [
+     "count",
+     "5"
+    ],
+    [
+     "count",
+     "9"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Gidiş ve dönüş",
+    "en": "There and back"
+   },
+   "text": {
+    "tr": "Altı LED için on adım var. İkinci LED hem 1'de (giderken) hem 9'da (dönerken) yanmalı. 74HC32'nin VEYA kapısı bunu yapar: iki girişinden biri açıksa çıkışı açıktır. 2 ile 8, 3 ile 7, 4 ile 6 da böyle birleşir.",
+    "en": "There are ten steps for six LEDs. The second LED has to light at 1 (on the way there) and at 9 (on the way back). An OR gate of the 74HC32 does it: its output is on if one of its two inputs is. 2 and 8, 3 and 7, 4 and 6 are joined the same way."
+   },
+   "pins": [
+    [
+     "or",
+     "1A"
+    ],
+    [
+     "or",
+     "1B"
+    ],
+    [
+     "or",
+     "1Y"
+    ],
+    [
+     "l2",
+     "A"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Tek direnç yeter",
+    "en": "One resistor is enough"
+   },
+   "text": {
+    "tr": "Aynı anda yalnız bir LED yandığı için hepsi tek bir 1 kΩ'u paylaşır: (5 − 1,9) V / 1000 Ω = 3,1 mA.",
+    "en": "Only one LED is lit at a time, so all of them share a single 1 kΩ: (5 − 1.9) V / 1000 Ω = 3.1 mA."
+   },
+   "pins": [
+    [
+     "l6",
+     "K"
+    ],
+    [
+     "r2",
+     "1"
+    ]
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "ask": {
+    "tr": "On adımla en çok kaç LED gidip gelebilir?",
+    "en": "How many LEDs can go back and forth with ten steps?"
+   },
+   "answer": {
+    "tr": "Altı. Uçtakiler bir kez, ortadakiler iki kez yanar: 2 + 2 × 4 = 10. Sekiz LED için 2 + 2 × 6 = 14 adım gerekir.",
+    "en": "Six. The ones at the ends light once, those in between twice: 2 + 2 × 4 = 10. Eight LEDs would need 2 + 2 × 6 = 14 steps."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "speed": {
+     "turned": 0
+    }
+   },
+   "run": 0.5,
+   "lit": {
+    "l1": true,
+    "l2": false,
+    "l3": false,
+    "l4": false,
+    "l5": false,
+    "l6": false
+   }
+  },
+  {
+   "run": 0.4,
+   "lit": {
+    "l1": false,
+    "l2": true,
+    "l3": false,
+    "l4": false,
+    "l5": false,
+    "l6": false
+   }
+  },
+  {
+   "run": 0.42,
+   "lit": {
+    "l1": false,
+    "l2": false,
+    "l3": true,
+    "l4": false,
+    "l5": false,
+    "l6": false
+   }
+  },
+  {
+   "run": 0.42,
+   "lit": {
+    "l1": false,
+    "l2": false,
+    "l3": false,
+    "l4": true,
+    "l5": false,
+    "l6": false
+   }
+  },
+  {
+   "run": 0.42,
+   "lit": {
+    "l1": false,
+    "l2": false,
+    "l3": false,
+    "l4": false,
+    "l5": true,
+    "l6": false
+   }
+  },
+  {
+   "run": 0.42,
+   "lit": {
+    "l1": false,
+    "l2": false,
+    "l3": false,
+    "l4": false,
+    "l5": false,
+    "l6": true
+   }
+  },
+  {
+   "run": 0.42,
+   "lit": {
+    "l1": false,
+    "l2": false,
+    "l3": false,
+    "l4": false,
+    "l5": true,
+    "l6": false
+   }
+  },
+  {
+   "run": 0.42,
+   "lit": {
+    "l1": false,
+    "l2": false,
+    "l3": false,
+    "l4": true,
+    "l5": false,
+    "l6": false
+   }
+  },
+  {
+   "run": 0.42,
+   "lit": {
+    "l1": false,
+    "l2": false,
+    "l3": true,
+    "l4": false,
+    "l5": false,
+    "l6": false
+   }
+  },
+  {
+   "run": 0.42,
+   "lit": {
+    "l1": false,
+    "l2": true,
+    "l3": false,
+    "l4": false,
+    "l5": false,
+    "l6": false
+   }
+  },
+  {
+   "run": 0.42,
+   "lit": {
+    "l1": true,
+    "l2": false,
+    "l3": false,
+    "l4": false,
+    "l5": false,
+    "l6": false
+   }
+  },
+  {
+   "hold": {
+    "speed": {
+     "turned": 1
+    }
+   },
+   "run": 1,
+   "hertz": {
+    "count.CP": [
+     25,
+     29
+    ]
+   }
+  }
+ ]
+}

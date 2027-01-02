@@ -1,0 +1,725 @@
+{
+ "id": "three-buttons-for-grandpa",
+ "order": 1099,
+ "minutes": 45,
+ "topic": "wireless",
+ "level": "middle",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Dedeye üç tuşlu kumanda",
+  "en": "Three buttons for grandpa"
+ },
+ "summary": {
+  "tr": "Televizyonun kumandasında elli tuş var, dedene üçü yeter. Bu kutu o üç tuşu gerçek kumandadan öğrenir ve fişi çekilse de unutmaz.",
+  "en": "The remote of the television has fifty buttons, and grandpa needs three. This box learns them from the real remote and does not forget them without power."
+ },
+ "project": {
+  "format": 1,
+  "name": "Three buttons for grandpa",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "nano",
+    "item": "arduino/nano",
+    "at": [
+     13.145,
+     3.375
+    ],
+    "rot": 270,
+    "feed": "charger"
+   },
+   {
+    "uid": "teach",
+    "item": "generic/push-button-6mm",
+    "at": [
+     45.21,
+     22.99
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     55.37,
+     39.82
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 220
+    }
+   },
+   {
+    "uid": "lamp",
+    "item": "generic/led-5mm",
+    "at": [
+     64.5,
+     19.26
+    ],
+    "rot": 0,
+    "props": {
+     "color": "green"
+    }
+   },
+   {
+    "uid": "emitter",
+    "item": "seeed/grove-ir-emitter",
+    "at": [
+     32,
+     -41.92
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "eye",
+    "item": "adafruit/ir-receiver-stemma",
+    "at": [
+     57.3,
+     -41.59
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "left",
+    "item": "adafruit/3490-arcade-button-30mm",
+    "at": [
+     -15,
+     78.3
+    ],
+    "rot": 180
+   },
+   {
+    "uid": "middle",
+    "item": "adafruit/3490-arcade-button-30mm",
+    "at": [
+     25,
+     78.3
+    ],
+    "rot": 180
+   },
+   {
+    "uid": "right",
+    "item": "adafruit/3490-arcade-button-30mm",
+    "at": [
+     65,
+     78.3
+    ],
+    "rot": 180
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "a12"
+    ],
+    "to": [
+     "bb",
+     "L+10"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "a14"
+    ],
+    "to": [
+     "bb",
+     "L-12"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "L+25"
+    ],
+    "to": [
+     "bb",
+     "R+25"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "L-24"
+    ],
+    "to": [
+     "bb",
+     "R-24"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "j10"
+    ],
+    "to": [
+     "emitter",
+     "SIG"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "R+10"
+    ],
+    "to": [
+     "emitter",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "R-11"
+    ],
+    "to": [
+     "emitter",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "j11"
+    ],
+    "to": [
+     "eye",
+     "SIG"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "R+14"
+    ],
+    "to": [
+     "eye",
+     "V+"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "R-15"
+    ],
+    "to": [
+     "eye",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "i9"
+    ],
+    "to": [
+     "bb",
+     "i17"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "a19"
+    ],
+    "to": [
+     "bb",
+     "L-16"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "b9"
+    ],
+    "to": [
+     "bb",
+     "b21"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "a26"
+    ],
+    "to": [
+     "bb",
+     "L-22"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "bb",
+     "L-1"
+    ],
+    "to": [
+     "left",
+     "LED-"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "bb",
+     "L+1"
+    ],
+    "to": [
+     "left",
+     "LED+"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "bb",
+     "L-8"
+    ],
+    "to": [
+     "middle",
+     "LED-"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w18",
+    "from": [
+     "bb",
+     "L+8"
+    ],
+    "to": [
+     "middle",
+     "LED+"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w19",
+    "from": [
+     "bb",
+     "L-18"
+    ],
+    "to": [
+     "right",
+     "LED-"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w20",
+    "from": [
+     "bb",
+     "L+18"
+    ],
+    "to": [
+     "right",
+     "LED+"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w21",
+    "from": [
+     "bb",
+     "a4"
+    ],
+    "to": [
+     "left",
+     "SW2"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w22",
+    "from": [
+     "bb",
+     "L-3"
+    ],
+    "to": [
+     "left",
+     "SW1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w23",
+    "from": [
+     "bb",
+     "a5"
+    ],
+    "to": [
+     "middle",
+     "SW2"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w24",
+    "from": [
+     "bb",
+     "L-10"
+    ],
+    "to": [
+     "middle",
+     "SW1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w25",
+    "from": [
+     "bb",
+     "a6"
+    ],
+    "to": [
+     "right",
+     "SW2"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w26",
+    "from": [
+     "bb",
+     "L-20"
+    ],
+    "to": [
+     "right",
+     "SW1"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Görünmez ışıkla konuşmak",
+    "en": "Talking with invisible light"
+   },
+   "text": {
+    "tr": "Kumandanın ucundaki LED, gözün görmediği kızılötesi ışık saçar. Telefonun kamerasından bakınca çoğu kez soluk mor görünür. Grove vericisinin içinde de böyle bir LED ve onu süren bir transistör vardır: LED yanarken 100 mA'den fazla akım geçer, Nano'nun pini ise en çok 20 mA taşıyabilir.",
+    "en": "The LED at the tip of a remote sends infrared light, which the eye cannot see. Through the camera of a phone it mostly looks pale purple. The Grove emitter holds such an LED and a transistor that drives it: more than 100 mA flow while it shines, but a pin of the Nano can only carry 20 mA."
+   },
+   "pins": [
+    [
+     "emitter",
+     "SIG"
+    ],
+    [
+     "emitter",
+     "VCC"
+    ],
+    [
+     "emitter",
+     "GND"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Neden 38.000 kez?",
+    "en": "Why 38,000 times?"
+   },
+   "text": {
+    "tr": "Güneş ve lambalar da kızılötesi saçar. Karışmasın diye kumanda ışığını saniyede 38.000 kez kırpar, alıcı da yalnız bu hızdaki ışığı duyar. Kırpışın uzun ve kısa araları 1 ve 0 demektir. Bir tuş 68 milisaniyede 32 bit yollar: önce cihazın adresi, sonra komut.",
+    "en": "The sun and lamps send infrared light as well. To stand out, a remote flickers 38,000 times a second, and the receiver only hears light of that speed. Long and short breaks in the flicker mean 1 and 0. One button sends 32 bits in 68 milliseconds: first the address of the device, then the command."
+   },
+   "pins": [
+    [
+     "eye",
+     "SIG"
+    ],
+    [
+     "eye",
+     "V+"
+    ],
+    [
+     "eye",
+     "GND"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Öğretmek",
+    "en": "Teaching it"
+   },
+   "text": {
+    "tr": "Küçük düğmeye bas, yeşil ışık yanar. Büyük tuşlardan birine bas, ışık kırpmaya başlar. Şimdi televizyonun kumandasını alıcıya tut ve istediğin tuşa bas: kod Nano'nun EEPROM belleğine yazılır, orası elektriksiz de yıllarca saklar.",
+    "en": "Press the small button and the green light comes on. Press one of the big buttons and the light starts to blink. Now hold the remote of the television to the receiver and press the button you want: the code goes into the EEPROM of the Nano, which keeps it for years without power."
+   },
+   "pins": [
+    [
+     "nano",
+     "D4"
+    ],
+    [
+     "lamp",
+     "A"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Büyük tuşlar",
+    "en": "Big buttons"
+   },
+   "text": {
+    "tr": "30 milimetrelik oyun makinesi tuşu titreyen parmakla bile kolay bulunur. İçinde 10 mA çeken mavi bir ışık vardır, direnci de içindedir; hep yanar ki tuş karanlıkta bulunsun. Ucuz, küçük düğmeler de olur, üstlerine büyük tahta kapaklar yapıştır. Tuşu basılı tutarsan kod saniyede dört kez gider, ses böyle yükselir.",
+    "en": "A 30 millimetre button from a game machine is easy to find even with a shaky finger. Inside is a blue light of 10 mA with its own resistor; it is always on, so that the button can be found in the dark. Cheap small buttons do as well with big wooden caps glued on. Hold a button down and the code goes out four times a second, and that is how the volume climbs."
+   },
+   "pins": [
+    [
+     "left",
+     "SW2"
+    ],
+    [
+     "middle",
+     "SW2"
+    ],
+    [
+     "right",
+     "SW2"
+    ],
+    [
+     "nano",
+     "A0"
+    ],
+    [
+     "nano",
+     "A1"
+    ],
+    [
+     "nano",
+     "A2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Kutusu ve sınırı",
+    "en": "The case and its limit"
+   },
+   "text": {
+    "tr": "Tahta kutunun üstüne üç delik aç, vericiyi öne baktır, küçük düğmeyi içeride bırak ki yanlışlıkla basılmasın. Program en yaygın iki dili, NEC ve Samsung'u konuşur. Kumandan başka bir dildeyse ışık öğrenmeden söner; öteki diller için IRremote kütüphanesinin örneklerine bak.",
+    "en": "Make three holes in the lid of a wooden box, let the emitter look out at the front, and leave the small button inside so that nobody presses it by mistake. The program speaks the two most common languages, NEC and Samsung. If your remote speaks another one, the light goes out without learning; look into the examples of the IRremote library for the others."
+   }
+  }
+ ],
+ "code": {
+  "tr": "#include <EEPROM.h>\n#include <IRremote.hpp>\n\nstruct Key {\n  byte language;              // 1: NEC, 2: Samsung, başka her şey: boş\n  unsigned int address;\n  unsigned int command;\n};\n\nconst int EYE = 2;\nconst int EMITTER = 3;\nconst int TEACH = 4;\nconst int LIGHT = A5;\nconst int buttons[] = {A0, A1, A2};\nKey keys[3];\n\nint pressedButton() {\n  for (int i = 0; i < 3; i++) {\n    if (digitalRead(buttons[i]) == LOW) return i;\n  }\n  return -1;\n}\n\nvoid learn(int n) {\n  IrReceiver.begin(EYE);\n  unsigned long start = millis();\n  bool done = false;\n  while (!done && millis() - start < 10000) {      // kumandayı 10 saniye bekle\n    digitalWrite(LIGHT, millis() / 150 % 2);\n    if (IrReceiver.decode()) {\n      Key heard;\n      heard.language = IrReceiver.decodedIRData.protocol == NEC ? 1 : IrReceiver.decodedIRData.protocol == SAMSUNG ? 2 : 0;\n      heard.address = IrReceiver.decodedIRData.address;\n      heard.command = IrReceiver.decodedIRData.command;\n      if (heard.language) {\n        keys[n] = heard;\n        EEPROM.put(n * sizeof(Key), heard);\n        Serial.print(\"öğrendim: 0x\");\n        Serial.println(heard.command, HEX);\n        done = true;\n      }\n      IrReceiver.resume();\n    }\n  }\n  IrReceiver.stop();                                // gönderirken kendi sesimizi dinlemeyelim\n  digitalWrite(LIGHT, LOW);\n  while (pressedButton() >= 0) delay(10);\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(TEACH, INPUT_PULLUP);\n  pinMode(LIGHT, OUTPUT);\n  for (int i = 0; i < 3; i++) {\n    pinMode(buttons[i], INPUT_PULLUP);\n    EEPROM.get(i * sizeof(Key), keys[i]);\n  }\n  IrSender.begin(EMITTER);\n}\n\nvoid loop() {\n  if (digitalRead(TEACH) == LOW) {\n    digitalWrite(LIGHT, HIGH);\n    while (pressedButton() < 0) delay(10);\n    learn(pressedButton());\n  }\n  int n = pressedButton();\n  if (n >= 0) {\n    digitalWrite(LIGHT, HIGH);\n    if (keys[n].language == 1) IrSender.sendNEC(keys[n].address, keys[n].command, 0);\n    if (keys[n].language == 2) IrSender.sendSamsung(keys[n].address, keys[n].command, 0);\n    delay(180);\n    digitalWrite(LIGHT, LOW);\n  }\n}\n",
+  "en": "#include <EEPROM.h>\n#include <IRremote.hpp>\n\nstruct Key {\n  byte language;              // 1: NEC, 2: Samsung, anything else: empty\n  unsigned int address;\n  unsigned int command;\n};\n\nconst int EYE = 2;\nconst int EMITTER = 3;\nconst int TEACH = 4;\nconst int LIGHT = A5;\nconst int buttons[] = {A0, A1, A2};\nKey keys[3];\n\nint pressedButton() {\n  for (int i = 0; i < 3; i++) {\n    if (digitalRead(buttons[i]) == LOW) return i;\n  }\n  return -1;\n}\n\nvoid learn(int n) {\n  IrReceiver.begin(EYE);\n  unsigned long start = millis();\n  bool done = false;\n  while (!done && millis() - start < 10000) {      // wait 10 seconds for the remote\n    digitalWrite(LIGHT, millis() / 150 % 2);\n    if (IrReceiver.decode()) {\n      Key heard;\n      heard.language = IrReceiver.decodedIRData.protocol == NEC ? 1 : IrReceiver.decodedIRData.protocol == SAMSUNG ? 2 : 0;\n      heard.address = IrReceiver.decodedIRData.address;\n      heard.command = IrReceiver.decodedIRData.command;\n      if (heard.language) {\n        keys[n] = heard;\n        EEPROM.put(n * sizeof(Key), heard);\n        Serial.print(\"learned: 0x\");\n        Serial.println(heard.command, HEX);\n        done = true;\n      }\n      IrReceiver.resume();\n    }\n  }\n  IrReceiver.stop();                                // do not listen to ourselves while sending\n  digitalWrite(LIGHT, LOW);\n  while (pressedButton() >= 0) delay(10);\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(TEACH, INPUT_PULLUP);\n  pinMode(LIGHT, OUTPUT);\n  for (int i = 0; i < 3; i++) {\n    pinMode(buttons[i], INPUT_PULLUP);\n    EEPROM.get(i * sizeof(Key), keys[i]);\n  }\n  IrSender.begin(EMITTER);\n}\n\nvoid loop() {\n  if (digitalRead(TEACH) == LOW) {\n    digitalWrite(LIGHT, HIGH);\n    while (pressedButton() < 0) delay(10);\n    learn(pressedButton());\n  }\n  int n = pressedButton();\n  if (n >= 0) {\n    digitalWrite(LIGHT, HIGH);\n    if (keys[n].language == 1) IrSender.sendNEC(keys[n].address, keys[n].command, 0);\n    if (keys[n].language == 2) IrSender.sendSamsung(keys[n].address, keys[n].command, 0);\n    delay(180);\n    digitalWrite(LIGHT, LOW);\n  }\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Program neden duyduğu bütün kırpışları değil de dili, adresi ve komutu saklıyor?",
+    "en": "Why does the program store the language, the address and the command, and not all the flickers it heard?"
+   },
+   "answer": {
+    "tr": "Duyduğu 67 uzun ve kısa süreyi olduğu gibi yazsaydı bir tuş 130 bayt tutardı, alıcının küçük ölçme hataları da içinde kalırdı. Anlamı saklamak 5 bayt tutar, kütüphane de kodu her seferinde tertemiz yeniden kurar. Notaları yazmakla ses kaydı yapmak arasındaki fark gibidir.",
+    "en": "If it stored the 67 long and short times as it heard them, one button would take 130 bytes, and the small errors of the receiver would stay inside. The meaning takes 5 bytes, and the library builds a clean code from it each time. It is the difference between writing down the notes and recording the sound."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.3,
+   "lit": {
+    "lamp": false
+   }
+  },
+  {
+   "hold": {
+    "teach": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1,
+   "lit": {
+    "lamp": true
+   }
+  },
+  {
+   "hold": {
+    "teach": {}
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "middle": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "middle": {}
+   },
+   "run": 0.2
+  },
+  {
+   "hold": {
+    "eye": {
+     "sense": {
+      "remote": 8
+     }
+    }
+   },
+   "run": 0.5,
+   "said": "learned: 0x15"
+  },
+  {
+   "hold": {
+    "eye": {
+     "sense": {
+      "remote": 0
+     }
+    }
+   },
+   "run": 0.3,
+   "lit": {
+    "lamp": false
+   }
+  },
+  {
+   "hold": {
+    "left": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.005,
+   "lit": {
+    "lamp": true
+   },
+   "hertz": {
+    "nano.D3": [
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "hold": {
+    "left": {}
+   },
+   "run": 0.5,
+   "lit": {
+    "lamp": false
+   }
+  },
+  {
+   "hold": {
+    "middle": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.005,
+   "lit": {
+    "lamp": true
+   },
+   "hertz": {
+    "nano.D3": [
+     37500,
+     38500
+    ]
+   }
+  },
+  {
+   "hold": {
+    "middle": {}
+   },
+   "run": 0.5,
+   "lit": {
+    "lamp": false
+   }
+  },
+  {
+   "hold": {
+    "nano": {
+     "pressed": [
+      "RESET"
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "nano": {
+     "pressed": []
+    }
+   },
+   "run": 2
+  },
+  {
+   "hold": {
+    "middle": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.005,
+   "lit": {
+    "lamp": true
+   },
+   "hertz": {
+    "nano.D3": [
+     37500,
+     38500
+    ]
+   }
+  }
+ ]
+}

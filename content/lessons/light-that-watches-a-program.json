@@ -1,0 +1,336 @@
+{
+ "id": "light-that-watches-a-program",
+ "order": 996,
+ "minutes": 35,
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Programın durum ışıkları",
+  "en": "Lights for your program"
+ },
+ "summary": {
+  "tr": "Ekranı olmayan bir Pi ne yaptığını ışıkla söyler: sarı çalışıyor, yeşil bitti, kırmızı bir şey ters gitti.",
+  "en": "A Pi without a screen tells with lights what it does: yellow is busy, green is done, red means something went wrong."
+ },
+ "project": {
+  "format": 1,
+  "name": "Lights for your program",
+  "items": [
+   {
+    "uid": "pi",
+    "item": "raspberry-pi/5",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     2.05,
+     -82.3
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     14.24,
+     -47.56
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 470
+    }
+   },
+   {
+    "uid": "failed",
+    "item": "generic/led-5mm",
+    "at": [
+     23.37,
+     -63.04
+    ],
+    "rot": 0,
+    "props": {
+     "color": "red"
+    }
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     34.56,
+     -47.56
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 470
+    }
+   },
+   {
+    "uid": "busy",
+    "item": "generic/led-5mm",
+    "at": [
+     43.69,
+     -63.04
+    ],
+    "rot": 0,
+    "props": {
+     "color": "yellow"
+    }
+   },
+   {
+    "uid": "r3",
+    "item": "generic/resistor",
+    "at": [
+     54.88,
+     -47.56
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 470
+    }
+   },
+   {
+    "uid": "done",
+    "item": "generic/led-5mm",
+    "at": [
+     64.01,
+     -63.04
+    ],
+    "rot": 0,
+    "props": {
+     "color": "green"
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "pi",
+     "GND3"
+    ],
+    "to": [
+     "bb",
+     "L-8"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "pi",
+     "GPIO17"
+    ],
+    "to": [
+     "bb",
+     "a4"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "a9"
+    ],
+    "to": [
+     "bb",
+     "L-6"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "pi",
+     "GPIO27"
+    ],
+    "to": [
+     "bb",
+     "a12"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a17"
+    ],
+    "to": [
+     "bb",
+     "L-13"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "pi",
+     "GPIO22"
+    ],
+    "to": [
+     "bb",
+     "a20"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "a25"
+    ],
+    "to": [
+     "bb",
+     "L-20"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Her ışığın bir adı var",
+    "en": "Every light has a name"
+   },
+   "text": {
+    "tr": "LEDBoard birçok LED'i bir arada tutar ve her birine ad verir: lights.busy, lights.done. Raspberry Pi 5'in bir pini rahatça 4 mA verir; 470 Ω ile LED'den yaklaşık 3 mA geçer.",
+    "en": "LEDBoard holds many LEDs together and gives each a name: lights.busy, lights.done. A pin of the Raspberry Pi 5 is happy to give 4 mA; with 470 Ω about 3 mA flow through an LED."
+   },
+   "pins": [
+    [
+     "failed",
+     "A"
+    ],
+    [
+     "busy",
+     "A"
+    ],
+    [
+     "done",
+     "A"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Işık kendi kendine çalışır",
+    "en": "The light works by itself"
+   },
+   "text": {
+    "tr": "pulse() arka planda sürer: sarı ışık nefes alır gibi parlayıp söner, program da o sırada işini yapar. Bunun için LEDBoard'a pwm=True yazılır.",
+    "en": "pulse() goes on in the background: the yellow light breathes while the program does its work. That is why LEDBoard needs pwm=True."
+   },
+   "pins": [
+    [
+     "busy",
+     "A"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Hata olsa da söyle",
+    "en": "Tell it when it fails"
+   },
+   "text": {
+    "tr": "try içindeki bir satır hata verirse Python except bölümüne atlar. Program durmaz, kırmızı yanıp söner. Hata yoksa else bölümü yeşili yakar.",
+    "en": "If a line inside try goes wrong, Python jumps to except. The program does not stop, and red flashes. Without an error the part under else lights green."
+   },
+   "pins": [
+    [
+     "failed",
+     "A"
+    ],
+    [
+     "done",
+     "A"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Dene",
+    "en": "Try it"
+   },
+   "text": {
+    "tr": "Terminale story.txt yaz: dosya kopyalanır. Sonra olmayan bir dosya yaz, örneğin poem.txt.",
+    "en": "Type story.txt in the terminal: the file is copied. Then type a file that does not exist, like poem.txt."
+   },
+   "pins": [
+    [
+     "failed",
+     "A"
+    ]
+   ]
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "import shutil\nimport time\nfrom pathlib import Path\nfrom gpiozero import LEDBoard\n\nHOME = Path.home()\nCOPIES = HOME / \"copies\"\nCOPIES.mkdir(exist_ok=True)\n(HOME / \"story.txt\").write_text(\"Bir varmış, bir yokmuş...\")\n\nlights = LEDBoard(failed=17, busy=27, done=22, pwm=True)\n\nwhile True:\n    name = input(\"Hangi dosya kopyalansın? \").strip()\n    lights.off()\n    lights.busy.pulse()\n    try:\n        time.sleep(2)  # büyük bir dosya böyle sürer\n        shutil.copy(HOME / name, COPIES / name)\n    except OSError as error:\n        lights.failed.blink(0.2, 0.2)\n        print(\"Olmadı:\", error.strerror)\n    else:\n        lights.done.on()\n        print(\"Kopyalandı:\", name)\n    lights.busy.off()\n",
+  "en": "import shutil\nimport time\nfrom pathlib import Path\nfrom gpiozero import LEDBoard\n\nHOME = Path.home()\nCOPIES = HOME / \"copies\"\nCOPIES.mkdir(exist_ok=True)\n(HOME / \"story.txt\").write_text(\"Once upon a time...\")\n\nlights = LEDBoard(failed=17, busy=27, done=22, pwm=True)\n\nwhile True:\n    name = input(\"Which file shall I copy? \").strip()\n    lights.off()\n    lights.busy.pulse()\n    try:\n        time.sleep(2)  # a large file takes this long\n        shutil.copy(HOME / name, COPIES / name)\n    except OSError as error:\n        lights.failed.blink(0.2, 0.2)\n        print(\"It failed:\", error.strerror)\n    else:\n        lights.done.on()\n        print(\"Copied:\", name)\n    lights.busy.off()\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "except OSError yerine yalnız except yazmak neden iyi değildir?",
+    "en": "Why is a bare except not as good as except OSError?"
+   },
+   "answer": {
+    "tr": "O zaman kendi yazım hatalarını da yakalar. Işık \"dosya yok\" der, oysa hata programın içindedir ve onu bulamazsın.",
+    "en": "It also catches your own typing mistakes. The light then says \"no such file\" while the fault is in the program, and you will not find it."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.5,
+   "said": "Which file shall I copy?",
+   "lit": {
+    "busy": false,
+    "done": false,
+    "failed": false
+   }
+  },
+  {
+   "send": "story.txt",
+   "run": 1,
+   "lit": {
+    "busy": true,
+    "done": false
+   },
+   "unsaid": "Copied"
+  },
+  {
+   "run": 1.3,
+   "said": "Copied: story.txt",
+   "lit": {
+    "busy": false,
+    "done": true,
+    "failed": false
+   }
+  },
+  {
+   "send": "poem.txt",
+   "run": 2.15,
+   "said": "It failed: No such file or directory",
+   "lit": {
+    "busy": false,
+    "done": false,
+    "failed": true
+   }
+  },
+  {
+   "run": 0.2,
+   "lit": {
+    "failed": false
+   }
+  }
+ ]
+}

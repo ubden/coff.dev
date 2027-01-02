@@ -1,0 +1,151 @@
+{
+ "id": "web-pages-from-functions",
+ "order": 979,
+ "minutes": 40,
+ "topic": "wireless",
+ "level": "advanced",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Her fonksiyon bir sayfa",
+  "en": "Each function is a page"
+ },
+ "summary": {
+  "tr": "Flask gibi web araçlarında bir fonksiyonun üstüne adres yazarsın, sayfa hazırdır. Aynısını birkaç satırda kendin yaz ve Pico'nun ışığını telefondan aç.",
+  "en": "In web tools like Flask you write an address above a function and the page is ready. Make the same thing yourself in a few lines and switch the light of the Pico from your phone."
+ },
+ "project": {
+  "format": 1,
+  "name": "Each function is a page",
+  "items": [
+   {
+    "uid": "pico",
+    "item": "raspberry-pi/pico-2-w",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": []
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Yalnız kart",
+    "en": "Only the board"
+   },
+   "text": {
+    "tr": "Pico 2 W'nin üstünde WiFi ve bir LED, çipinin içinde bir sıcaklık sensörü var; kablo gerekmez. Programa kendi WiFi'ının adını ve parolasını yaz. Kart ağa bağlanınca adresini yazar.",
+    "en": "The Pico 2 W has WiFi, an LED and a temperature sensor inside the chip, so no wires are needed. Write the name and password of your own WiFi into the program. Once the board is in the network it prints its address."
+   }
+  },
+  {
+   "title": {
+    "tr": "Adresi tarayıcıya yaz",
+    "en": "Open the address"
+   },
+   "text": {
+    "tr": "Aynı ağdaki telefonda adresi aç. Ana sayfa bütün sayfaların listesidir: yenisini eklersen o da kendiliğinden listeye girer.",
+    "en": "Open the address on a phone in the same network. The start page is a list of all pages: add a new one and it shows up there by itself."
+   }
+  },
+  {
+   "title": {
+    "tr": "@page('/lamp') ne yapar?",
+    "en": "What does @page('/lamp') do?"
+   },
+   "text": {
+    "tr": "page bir adres alır ve keep fonksiyonunu geri verir. keep altındaki fonksiyonu pages sözlüğüne o adresle koyar. Buna parametreli süsleyici denir.",
+    "en": "page takes an address and gives back the function keep. keep puts the function below it into the dictionary pages under that address. This is called a decorator with a parameter."
+   }
+  },
+  {
+   "title": {
+    "tr": "Tek kapı",
+    "en": "One door"
+   },
+   "text": {
+    "tr": "serve isteğin ilk satırından adresi alır: GET /lamp HTTP/1.1. Sözlükte varsa fonksiyonu çağırır, yoksa 404 der. Uzun if listesi gerekmez.",
+    "en": "serve takes the address from the first line of the request: GET /lamp HTTP/1.1. If the dictionary has it, its function is called, otherwise the answer is 404. No long list of ifs."
+   }
+  },
+  {
+   "title": {
+    "tr": "Kendi sayfanı ekle",
+    "en": "Add a page of your own"
+   },
+   "text": {
+    "tr": "Üç satır yeter: @page('/saat'), def ve return. serve'e hiç dokunmazsın.",
+    "en": "Three lines are enough: @page('/time'), def and return. You do not touch serve at all."
+   }
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "import asyncio\nimport network\nfrom time import sleep_ms\nfrom machine import ADC, Pin\n\nlamp = Pin('LED', Pin.OUT)\ninside = ADC(ADC.CORE_TEMP)\npages = {}\n\n\ndef page(address):\n    def keep(function):\n        pages[address] = function\n        return function\n    return keep\n\n\n@page('/')\ndef start():\n    links = ['<li><a href=\"{0}\">{0}</a></li>'.format(address) for address in sorted(pages)]\n    return '<h1>Pico</h1><ul>' + ''.join(links) + '</ul>'\n\n\n@page('/lamp')\ndef switch():\n    lamp.toggle()\n    return '<h1>Lamba: ' + ('açık' if lamp.value() else 'kapalı') + '</h1>'\n\n\n@page('/heat')\ndef chip_heat():\n    volts = inside.read_u16() * 3.3 / 65535\n    return '<h1>{:.0f} °C</h1>'.format(27 - (volts - 0.706) / 0.001721)\n\n\nasync def serve(reader, writer):\n    words = (await reader.readline()).decode().split()\n    while await reader.readline() not in (b'\\r\\n', b''):\n        pass\n    function = pages.get(words[1]) if len(words) > 1 else None\n    state, body = ('200 OK', function()) if function else ('404 Not Found', '<h1>404</h1>')\n    writer.write('HTTP/1.0 {}\\r\\nContent-Type: text/html; charset=utf-8\\r\\n\\r\\n{}'.format(state, body).encode())\n    await writer.drain()\n    writer.close()\n    await writer.wait_closed()\n\n\nasync def main():\n    await asyncio.start_server(serve, '0.0.0.0', 80)\n    while True:\n        await asyncio.sleep(60)\n\n\nwifi = network.WLAN(network.STA_IF)\nwifi.active(True)\nwifi.connect('Coff-WiFi', 'coffcoff')\nwhile not wifi.isconnected():\n    sleep_ms(200)\nprint('http://' + wifi.ifconfig()[0])\nasyncio.run(main())\n",
+  "en": "import asyncio\nimport network\nfrom time import sleep_ms\nfrom machine import ADC, Pin\n\nlamp = Pin('LED', Pin.OUT)\ninside = ADC(ADC.CORE_TEMP)\npages = {}\n\n\ndef page(address):\n    def keep(function):\n        pages[address] = function\n        return function\n    return keep\n\n\n@page('/')\ndef start():\n    links = ['<li><a href=\"{0}\">{0}</a></li>'.format(address) for address in sorted(pages)]\n    return '<h1>Pico</h1><ul>' + ''.join(links) + '</ul>'\n\n\n@page('/lamp')\ndef switch():\n    lamp.toggle()\n    return '<h1>Lamp: ' + ('on' if lamp.value() else 'off') + '</h1>'\n\n\n@page('/heat')\ndef chip_heat():\n    volts = inside.read_u16() * 3.3 / 65535\n    return '<h1>{:.0f} °C</h1>'.format(27 - (volts - 0.706) / 0.001721)\n\n\nasync def serve(reader, writer):\n    words = (await reader.readline()).decode().split()\n    while await reader.readline() not in (b'\\r\\n', b''):\n        pass\n    function = pages.get(words[1]) if len(words) > 1 else None\n    state, body = ('200 OK', function()) if function else ('404 Not Found', '<h1>404</h1>')\n    writer.write('HTTP/1.0 {}\\r\\nContent-Type: text/html; charset=utf-8\\r\\n\\r\\n{}'.format(state, body).encode())\n    await writer.drain()\n    writer.close()\n    await writer.wait_closed()\n\n\nasync def main():\n    await asyncio.start_server(serve, '0.0.0.0', 80)\n    while True:\n        await asyncio.sleep(60)\n\n\nwifi = network.WLAN(network.STA_IF)\nwifi.active(True)\nwifi.connect('Coff-WiFi', 'coffcoff')\nwhile not wifi.isconnected():\n    sleep_ms(200)\nprint('http://' + wifi.ifconfig()[0])\nasyncio.run(main())\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "404 sayfasında yanlış adresi de göstersek kötü mü olur?",
+    "en": "Would it be bad to show the wrong address on the 404 page?"
+   },
+   "answer": {
+    "tr": "Evet, olduğu gibi yazarsan. Birisi adresin içine HTML ya da program parçası koyup sana link yollayabilir, tarayıcın da onu çalıştırır. Dışarıdan gelen metin sayfaya konmadan temizlenir.",
+    "en": "Yes, if you copy it as it is. Somebody could send you a link with HTML or a piece of program inside, and your browser would run it. Text from outside has to be cleaned before it goes into a page."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 6,
+   "said": "http://192.168.1.100"
+  },
+  {
+   "visit": {
+    "address": "http://192.168.1.100/"
+   },
+   "run": 1,
+   "page": [
+    "/heat",
+    "/lamp"
+   ]
+  },
+  {
+   "visit": {
+    "address": "http://192.168.1.100/lamp"
+   },
+   "run": 1,
+   "page": "Lamp: on",
+   "lit": {
+    "pico": true
+   }
+  },
+  {
+   "visit": {
+    "address": "http://192.168.1.100/lamp"
+   },
+   "run": 1,
+   "page": "Lamp: off",
+   "lit": {
+    "pico": false
+   }
+  },
+  {
+   "visit": {
+    "address": "http://192.168.1.100/heat"
+   },
+   "run": 1,
+   "page": "°C"
+  },
+  {
+   "visit": {
+    "address": "http://192.168.1.100/cake"
+   },
+   "run": 1,
+   "page": "404"
+  }
+ ]
+}

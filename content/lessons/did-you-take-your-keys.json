@@ -1,0 +1,446 @@
+{
+ "id": "did-you-take-your-keys",
+ "order": 997,
+ "minutes": 30,
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Anahtarını aldın mı?",
+  "en": "Did you take your keys?"
+ },
+ "summary": {
+  "tr": "Kapı açılınca anahtarların hâlâ askıdaysa kırmızı ışık yanıp söner. Programda ne if ne de döngü var: parçalar birbirine bağlanır.",
+  "en": "If the door opens while your keys still hang on the hook, a red light flashes. The program has no if and no loop: the parts are connected to each other."
+ },
+ "project": {
+  "format": 1,
+  "name": "Did you take your keys?",
+  "items": [
+   {
+    "uid": "pi",
+    "item": "raspberry-pi/zero-w",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     -9.45,
+     -82.3
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "door",
+    "item": "adafruit/door-sensor-magnetic",
+    "at": [
+     -8.75,
+     -154.3
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "hook",
+    "item": "omron/ss-5gl",
+    "at": [
+     30.55,
+     -116.9
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     35.76,
+     -47.56
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 330
+    }
+   },
+   {
+    "uid": "warning",
+    "item": "generic/led-5mm",
+    "at": [
+     44.89,
+     -63.04
+    ],
+    "rot": 0,
+    "props": {
+     "color": "red"
+    }
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     53.54,
+     -47.56
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 330
+    }
+   },
+   {
+    "uid": "ready",
+    "item": "generic/led-5mm",
+    "at": [
+     62.67,
+     -63.04
+    ],
+    "rot": 0,
+    "props": {
+     "color": "green"
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "pi",
+     "GND3"
+    ],
+    "to": [
+     "bb",
+     "L-6"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "R-1"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "door",
+     "1"
+    ],
+    "to": [
+     "bb",
+     "j4"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "door",
+     "2"
+    ],
+    "to": [
+     "bb",
+     "R-5"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "f4"
+    ],
+    "to": [
+     "bb",
+     "e4"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "pi",
+     "GPIO4"
+    ],
+    "to": [
+     "bb",
+     "a4"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "hook",
+     "COM"
+    ],
+    "to": [
+     "bb",
+     "R-10"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "hook",
+     "NO"
+    ],
+    "to": [
+     "bb",
+     "j15"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "f15"
+    ],
+    "to": [
+     "bb",
+     "e15"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "pi",
+     "GPIO18"
+    ],
+    "to": [
+     "bb",
+     "a15"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "pi",
+     "GPIO17"
+    ],
+    "to": [
+     "bb",
+     "a17"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "a22"
+    ],
+    "to": [
+     "bb",
+     "L-17"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "pi",
+     "GPIO22"
+    ],
+    "to": [
+     "bb",
+     "a24"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "a29"
+    ],
+    "to": [
+     "bb",
+     "L-23"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Kapı ve askı",
+    "en": "The door and the hook"
+   },
+   "text": {
+    "tr": "Mıknatıslı sensörün bir yarısını kapıya, öbür yarısını çerçeveye yapıştır: kapı kapalıyken iki teli birleşir. Kollu sınır anahtarını askının altına koy: evinin anahtarları asılıyken ağırlıkları kola basar.",
+    "en": "Stick one half of the magnet sensor on the door and the other half on the frame: while the door is shut its two wires are joined. Put the switch with the lever under the hook, so the weight of your keys presses it."
+   },
+   "pins": [
+    [
+     "door",
+     "1"
+    ],
+    [
+     "door",
+     "2"
+    ],
+    [
+     "hook",
+     "COM"
+    ],
+    [
+     "hook",
+     "NO"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Kaynak bağla",
+    "en": "Connect a source"
+   },
+   "text": {
+    "tr": "gpiozero'da her parçanın value değeri vardır. ready.source = ... satırı LED'e \"değerini hep buradan al\" der. Gerisini arka plandaki bir iş parçacığı yapar.",
+    "en": "In gpiozero every part has a value. The line ready.source = ... tells the LED: \"always take your value from here\". A thread in the background does the rest."
+   },
+   "pins": [
+    [
+     "ready",
+     "A"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Ve, değil",
+    "en": "And, not"
+   },
+   "text": {
+    "tr": "all_values, hepsi doğruysa 1 verir. negated tersini alır. \"Kapı kapalı değil VE askı dolu\" tek satırda yazılır.",
+    "en": "all_values gives 1 if all of them are true. negated turns a value around. \"Door not shut AND keys on the hook\" fits into one line."
+   },
+   "pins": [
+    [
+     "pi",
+     "GPIO4"
+    ],
+    [
+     "pi",
+     "GPIO18"
+    ],
+    [
+     "warning",
+     "A"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Yanıp sönme",
+    "en": "The flashing"
+   },
+   "text": {
+    "tr": "alternating_values sırayla 1 ve 0 verir. source_delay = 0.3 olunca LED yeni değerini 0,3 saniyede bir alır: 0,3 saniye yanar, 0,3 saniye söner.",
+    "en": "alternating_values gives 1 and 0 in turn. With source_delay = 0.3 the LED takes a new value every 0.3 seconds: on for 0.3 seconds, off for 0.3 seconds."
+   },
+   "pins": [
+    [
+     "warning",
+     "A"
+    ]
+   ]
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "from signal import pause\nfrom gpiozero import LED, Button\nfrom gpiozero.tools import all_values, alternating_values, negated\n\nshut = Button(4)   # kapı kapalı\nkeys = Button(18)  # anahtarlar askıda\nwarning = LED(17)\nready = LED(22)\n\nwarning.source_delay = 0.3\nwarning.source = all_values(negated(shut), keys, alternating_values(True))\nready.source = all_values(negated(shut), negated(keys))\n\npause()\n",
+  "en": "from signal import pause\nfrom gpiozero import LED, Button\nfrom gpiozero.tools import all_values, alternating_values, negated\n\nshut = Button(4)   # the door is shut\nkeys = Button(18)  # the keys hang on the hook\nwarning = LED(17)\nready = LED(22)\n\nwarning.source_delay = 0.3\nwarning.source = all_values(negated(shut), keys, alternating_values(True))\nready.source = all_values(negated(shut), negated(keys))\n\npause()\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Telefonun için ikinci bir askı ekle: ikisinden biri askıda kaldıysa ışık yansın. Hangi araç gerekir?",
+    "en": "Add a second hook for your phone: the light comes on if one of the two still hangs there. Which tool do you need?"
+   },
+   "answer": {
+    "tr": "any_values(keys, phone). Biri bile doğruysa 1 verir; \"veya\" demektir.",
+    "en": "any_values(keys, phone). It gives 1 as soon as one of them is true; it means \"or\"."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "door": {
+     "closed": [
+      0
+     ]
+    },
+    "hook": {
+     "closed": [
+      1
+     ]
+    }
+   },
+   "run": 1,
+   "lit": {
+    "warning": false,
+    "ready": false
+   }
+  },
+  {
+   "hold": {
+    "door": {}
+   },
+   "run": 0.35,
+   "lit": {
+    "warning": true,
+    "ready": false
+   }
+  },
+  {
+   "run": 0.3,
+   "lit": {
+    "warning": false,
+    "ready": false
+   }
+  },
+  {
+   "run": 0.3,
+   "lit": {
+    "warning": true,
+    "ready": false
+   }
+  },
+  {
+   "hold": {
+    "hook": {}
+   },
+   "run": 1,
+   "lit": {
+    "warning": false,
+    "ready": true
+   }
+  },
+  {
+   "hold": {
+    "door": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.7,
+   "lit": {
+    "warning": false,
+    "ready": false
+   }
+  }
+ ]
+}

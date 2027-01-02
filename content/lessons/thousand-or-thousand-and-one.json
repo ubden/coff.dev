@@ -1,0 +1,280 @@
+{
+ "id": "thousand-or-thousand-and-one",
+ "order": 975,
+ "minutes": 45,
+ "topic": "sound",
+ "level": "advanced",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "1000 mi, 1001 mi?",
+  "en": "1000 or 1001?"
+ },
+ "summary": {
+  "tr": "Kulağın 1000 Hz ile 1001 Hz'i ayıramaz. Pico'nun PIO'su tek bir dalgayı 0,03 mikrosaniyelik adımlarla ölçer ve ayırır.",
+  "en": "Your ear cannot tell 1000 Hz from 1001 Hz. The PIO of the Pico measures a single wave in steps of 0.03 microseconds, and it can."
+ },
+ "project": {
+  "format": 1,
+  "name": "1000 or 1001?",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-830",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "gen",
+    "item": "uni-t/utg932e",
+    "at": [
+     -246,
+     -16
+    ],
+    "rot": 0,
+    "props": {
+     "shape": "square",
+     "hertz": 1000,
+     "volts": 3.3,
+     "middle": 1.65,
+     "shape2": "square",
+     "hertz2": 1001,
+     "volts2": 3.3,
+     "middle2": 1.65
+    }
+   },
+   {
+    "uid": "choose",
+    "item": "generic/slide-switch",
+    "at": [
+     10.71,
+     23.81
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     15.91,
+     34.89
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 1000
+    }
+   },
+   {
+    "uid": "pico",
+    "item": "raspberry-pi/pico",
+    "at": [
+     49.81,
+     1.15
+    ],
+    "rot": 270
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "gen",
+     "CH1"
+    ],
+    "to": [
+     "bb",
+     "a5"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "gen",
+     "CH2"
+    ],
+    "to": [
+     "bb",
+     "a7"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "gen",
+     "GND1"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "gen",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "L-2"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a10"
+    ],
+    "to": [
+     "bb",
+     "a17"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "a16"
+    ],
+    "to": [
+     "bb",
+     "L-12"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "İki ses, bir anahtar",
+    "en": "Two tones, one switch"
+   },
+   "text": {
+    "tr": "Sinyal üreteci 1. kanaldan 1000 Hz, 2. kanaldan 1001 Hz verir, ikisi de 0 ile 3,3 V arası kare dalga. Anahtar birini seçer. 1 kΩ pini korur, toprak ortaktır.",
+    "en": "The signal generator gives 1000 Hz on channel 1 and 1001 Hz on channel 2, both as square waves between 0 and 3.3 V. The switch picks one. The 1 kΩ protects the pin, and the grounds are joined."
+   },
+   "pins": [
+    [
+     "gen",
+     "CH1"
+    ],
+    [
+     "gen",
+     "CH2"
+    ],
+    [
+     "gen",
+     "GND1"
+    ],
+    [
+     "choose",
+     "2"
+    ],
+    [
+     "r1",
+     "2"
+    ],
+    [
+     "pico",
+     "GP2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Dalganın başını bekle",
+    "en": "Wait for the start of a wave"
+   },
+   "text": {
+    "tr": "İki wait satırı pinin 0'dan 1'e çıktığı anı yakalar. Sonra x en büyük sayıyla dolar: 0'ın bütün bitleri ters çevrilir.",
+    "en": "The two wait lines catch the moment when the pin goes from 0 to 1. Then x gets the largest number there is: all bits of 0 turned around."
+   }
+  },
+  {
+   "title": {
+    "tr": "Sayarak bekle",
+    "en": "Count while you wait"
+   },
+   "text": {
+    "tr": "up döngüsü pin 1 iken, down döngüsü 0 iken döner. Her dönüş tam iki vuruş sürer ve x'i bir azaltır. Dalga yeniden çıkınca sayım biter.",
+    "en": "The loop up runs while the pin is 1, the loop down while it is 0. Each round takes exactly two ticks and takes one off x. When the wave rises again the counting ends."
+   }
+  },
+  {
+   "title": {
+    "tr": "Frekansa çevir",
+    "en": "Turn it into a frequency"
+   },
+   "text": {
+    "tr": "62,5 MHz'te saniyede 62 500 000 vuruş var. 1000 Hz'in bir dalgası 62 500 vuruş sürer, 1001 Hz'inki 62 438. Frekans = saat / vuruş.",
+    "en": "At 62.5 MHz there are 62,500,000 ticks in a second. One wave of 1000 Hz lasts 62,500 ticks, one of 1001 Hz 62,438. Frequency = clock / ticks."
+   }
+  },
+  {
+   "title": {
+    "tr": "Anahtarı oynat",
+    "en": "Move the switch"
+   },
+   "text": {
+    "tr": "Sayı hemen değişir. Yarım saniye içindeki darbeleri saysaydık ikisinde de 500 kadar bulurduk. Kısa bir işi ölçmek için darbeyi değil, süreyi say.",
+    "en": "The number changes at once. Counting pulses for half a second would give about 500 for both. For something short, do not count the pulses, count the time."
+   },
+   "pins": [
+    [
+     "choose",
+     "2"
+    ]
+   ]
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "from time import sleep_ms\nfrom machine import Pin\nfrom rp2 import PIO, StateMachine, asm_pio\n\nCLOCK = 62_500_000\n\n\n@asm_pio()\ndef one_wave():\n    wait(0, pin, 0)\n    wait(1, pin, 0)          # dalga şimdi başladı\n    mov(x, invert(null))     # «x = 4294967295»\n    label('up')\n    jmp(x_dec, 'look')       # x'i bir azalt\n    label('look')\n    jmp(pin, 'up')           # pin hâlâ 1 mi?\n    label('down')\n    jmp(pin, 'done')         # pin yine 1: dalga bitti\n    jmp(x_dec, 'down')\n    label('done')\n    mov(isr, invert(x))      # kaç kez azaldı?\n    push(noblock)\n\n\nmeter = StateMachine(0, one_wave, freq=CLOCK, in_base=Pin(2), jmp_pin=Pin(2))\nmeter.active(1)\n\nwhile True:\n    while meter.rx_fifo():\n        meter.get()          # eski ölçümleri at\n    ticks = 2 * meter.get() + 2\n    print('{:.1f} Hz'.format(CLOCK / ticks))\n    sleep_ms(200)\n",
+  "en": "from time import sleep_ms\nfrom machine import Pin\nfrom rp2 import PIO, StateMachine, asm_pio\n\nCLOCK = 62_500_000\n\n\n@asm_pio()\ndef one_wave():\n    wait(0, pin, 0)\n    wait(1, pin, 0)          # the wave begins now\n    mov(x, invert(null))     # «x = 4294967295»\n    label('up')\n    jmp(x_dec, 'look')       # take one off x\n    label('look')\n    jmp(pin, 'up')           # is the pin still 1?\n    label('down')\n    jmp(pin, 'done')         # 1 again: the wave is over\n    jmp(x_dec, 'down')\n    label('done')\n    mov(isr, invert(x))      # how many were taken off?\n    push(noblock)\n\n\nmeter = StateMachine(0, one_wave, freq=CLOCK, in_base=Pin(2), jmp_pin=Pin(2))\nmeter.active(1)\n\nwhile True:\n    while meter.rx_fifo():\n        meter.get()          # throw old results away\n    ticks = 2 * meter.get() + 2\n    print('{:.1f} Hz'.format(CLOCK / ticks))\n    sleep_ms(200)\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "2 * sayı + 2 nereden geliyor?",
+    "en": "Where does 2 * number + 2 come from?"
+   },
+   "answer": {
+    "tr": "PIO'da her satır tam bir vuruş sürer. Bir dönüşte iki satır var, bu yüzden 2 ile çarparız. Baştaki mov ile en sondaki jmp da birer vuruş alır: + 2.",
+    "en": "In the PIO each line takes exactly one tick. One round has two lines, so we multiply by 2. The mov at the start and the very last jmp take one tick each: + 2."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.5,
+   "said": "1000.0 Hz",
+   "unsaid": "1001"
+  },
+  {
+   "hold": {
+    "choose": {
+     "closed": [
+      1
+     ]
+    }
+   },
+   "run": 0.6,
+   "said": "1001.0 Hz"
+  },
+  {
+   "hold": {
+    "choose": {}
+   },
+   "run": 0.5,
+   "said": "1000.0 Hz"
+  }
+ ]
+}

@@ -1,0 +1,709 @@
+{
+ "id": "bass-or-treble",
+ "order": 1050,
+ "minutes": 25,
+ "topic": "sound",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Bas mı, tiz mi?",
+  "en": "Bass or treble?"
+ },
+ "summary": {
+  "tr": "Aynı direnç ve kondansatör, yerleri değişince kalın ya da ince sesleri geçirir; iki LED hangisinin geldiğini söyler.",
+  "en": "The same resistor and capacitor let low or high tones through, depending on their order; two LEDs tell which one came."
+ },
+ "project": {
+  "format": 1,
+  "name": "Bass or treble?",
+  "items": [
+   {
+    "uid": "adapter",
+    "item": "mean-well/sga12e05-p1j",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-830",
+    "at": [
+     142,
+     -30
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "tone",
+    "item": "uni-t/utg932e",
+    "at": [
+     21.55,
+     44.6
+    ],
+    "rot": 0,
+    "props": {
+     "shape": "sine",
+     "hertz": 200,
+     "volts": 4,
+     "middle": 2.5,
+     "shape2": "sine",
+     "hertz2": 6000,
+     "volts2": 4,
+     "middle2": 2.5
+    }
+   },
+   {
+    "uid": "choice",
+    "item": "generic/slide-switch",
+    "at": [
+     145.09,
+     -6.19
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     157.91,
+     7.43
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 10000
+    }
+   },
+   {
+    "uid": "c1",
+    "item": "generic/capacitor-ceramic",
+    "at": [
+     167.39,
+     -9.59
+    ],
+    "rot": 0,
+    "props": {
+     "nanofarads": 10
+    }
+   },
+   {
+    "uid": "c2",
+    "item": "generic/capacitor-ceramic",
+    "at": [
+     180.09,
+     -9.59
+    ],
+    "rot": 0,
+    "props": {
+     "nanofarads": 10
+    }
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     183.31,
+     7.43
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 10000
+    }
+   },
+   {
+    "uid": "r3",
+    "item": "generic/resistor",
+    "at": [
+     196.01,
+     7.43
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 3300
+    }
+   },
+   {
+    "uid": "r4",
+    "item": "generic/resistor",
+    "at": [
+     206.17,
+     4.89
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 1600
+    }
+   },
+   {
+    "uid": "r5",
+    "item": "generic/resistor",
+    "at": [
+     216.33,
+     7.43
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 5100
+    }
+   },
+   {
+    "uid": "chip",
+    "item": "texas-instruments/tlc393cp",
+    "at": [
+     234.31,
+     -7.78
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "r6",
+    "item": "generic/resistor",
+    "at": [
+     251.89,
+     7.43
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 470
+    }
+   },
+   {
+    "uid": "bass",
+    "item": "generic/led-5mm",
+    "at": [
+     261.02,
+     -10.59
+    ],
+    "rot": 0,
+    "props": {
+     "color": "red"
+    }
+   },
+   {
+    "uid": "r7",
+    "item": "generic/resistor",
+    "at": [
+     272.21,
+     7.43
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 470
+    }
+   },
+   {
+    "uid": "treble",
+    "item": "generic/led-5mm",
+    "at": [
+     281.34,
+     -10.59
+    ],
+    "rot": 0,
+    "props": {
+     "color": "yellow"
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "adapter",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "adapter",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "L+49"
+    ],
+    "to": [
+     "bb",
+     "R+49"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "L-50"
+    ],
+    "to": [
+     "bb",
+     "R-50"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a21"
+    ],
+    "to": [
+     "bb",
+     "L+16"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "j36"
+    ],
+    "to": [
+     "bb",
+     "R+29"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "a43"
+    ],
+    "to": [
+     "bb",
+     "L+35"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "a51"
+    ],
+    "to": [
+     "bb",
+     "L+41"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "tone",
+     "GND1"
+    ],
+    "to": [
+     "bb",
+     "L-32"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "tone",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "L-34"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "a11"
+    ],
+    "to": [
+     "bb",
+     "L-8"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "a33"
+    ],
+    "to": [
+     "bb",
+     "L-26"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "a39"
+    ],
+    "to": [
+     "bb",
+     "L-31"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "tone",
+     "CH1"
+    ],
+    "to": [
+     "bb",
+     "b2"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "tone",
+     "CH2"
+    ],
+    "to": [
+     "bb",
+     "a4"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "bb",
+     "d3"
+    ],
+    "to": [
+     "bb",
+     "d6"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "bb",
+     "c6"
+    ],
+    "to": [
+     "bb",
+     "c15"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w18",
+    "from": [
+     "bb",
+     "a10"
+    ],
+    "to": [
+     "bb",
+     "b37"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w19",
+    "from": [
+     "bb",
+     "d16"
+    ],
+    "to": [
+     "bb",
+     "g38"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w20",
+    "from": [
+     "bb",
+     "e20"
+    ],
+    "to": [
+     "bb",
+     "e29"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w21",
+    "from": [
+     "bb",
+     "d25"
+    ],
+    "to": [
+     "bb",
+     "b38"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w22",
+    "from": [
+     "bb",
+     "d38"
+    ],
+    "to": [
+     "bb",
+     "d40"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w23",
+    "from": [
+     "bb",
+     "e40"
+    ],
+    "to": [
+     "bb",
+     "f40"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w24",
+    "from": [
+     "bb",
+     "h39"
+    ],
+    "to": [
+     "bb",
+     "h40"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w25",
+    "from": [
+     "bb",
+     "d36"
+    ],
+    "to": [
+     "bb",
+     "b48"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w26",
+    "from": [
+     "bb",
+     "d56"
+    ],
+    "to": [
+     "bb",
+     "d49"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w27",
+    "from": [
+     "bb",
+     "e49"
+    ],
+    "to": [
+     "bb",
+     "f49"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w28",
+    "from": [
+     "bb",
+     "h37"
+    ],
+    "to": [
+     "bb",
+     "h49"
+    ],
+    "color": "purple"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "İki ton",
+    "en": "Two tones"
+   },
+   "text": {
+    "tr": "Sinyal üretecinin bir kanalı 200 Hz, öbürü 6000 Hz verir. İkisi de 2,5 V'un 2 V üstüne ve altına sallanır. Anahtar birini seçer.",
+    "en": "One channel of the signal generator gives 200 Hz, the other 6000 Hz. Both swing 2 V above and below 2.5 V. The switch picks one."
+   },
+   "pins": [
+    [
+     "tone",
+     "CH1"
+    ],
+    [
+     "tone",
+     "CH2"
+    ],
+    [
+     "choice",
+     "2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Alçak geçiren",
+    "en": "For low tones"
+   },
+   "text": {
+    "tr": "Önce direnç, sonra GND'ye kondansatör: hızlı sallanan gerilimi kondansatör yutar. Sınır 1 / (6,28 × 10.000 Ω × 10 nF) = yaklaşık 1600 Hz'dir. 6000 Hz'in 2 V'u 0,5 V'a iner.",
+    "en": "First the resistor, then the capacitor to GND: the capacitor swallows quick swings. The border is 1 / (6.28 × 10,000 Ω × 10 nF) = about 1600 Hz. At 6000 Hz the 2 V shrink to 0.5 V."
+   },
+   "pins": [
+    [
+     "r1",
+     "1"
+    ],
+    [
+     "r1",
+     "2"
+    ],
+    [
+     "c1",
+     "1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Yüksek geçiren",
+    "en": "For high tones"
+   },
+   "text": {
+    "tr": "Önce kondansatör, sonra direnç: yavaş değişim kondansatörden geçemez. 200 Hz'in 2 V'undan 0,25 V kalır. Direnç orta gerilime, 2,55 V'a bağlıdır.",
+    "en": "First the capacitor, then the resistor: slow changes cannot pass the capacitor. At 200 Hz only 0.25 V of the 2 V are left. The resistor leads to the middle voltage, 2.55 V."
+   },
+   "pins": [
+    [
+     "c2",
+     "1"
+    ],
+    [
+     "c2",
+     "2"
+    ],
+    [
+     "r2",
+     "1"
+    ],
+    [
+     "r2",
+     "2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Eşik",
+    "en": "The threshold"
+   },
+   "text": {
+    "tr": "TLC393 iki sonucu 3,35 V ile, yani ortanın 0,8 V üstüyle karşılaştırır. Yalnız süzgeçten geçen ton oraya ulaşır ve kendi LED'ini yakar: kırmızı bas, sarı tiz.",
+    "en": "The TLC393 compares both results with 3.35 V, which is 0.8 V above the middle. Only the tone that got through its filter reaches it and lights its LED: red for bass, yellow for treble."
+   },
+   "pins": [
+    [
+     "r4",
+     "1"
+    ],
+    [
+     "chip",
+     "1OUT"
+    ],
+    [
+     "chip",
+     "2OUT"
+    ],
+    [
+     "bass",
+     "K"
+    ],
+    [
+     "treble",
+     "K"
+    ]
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "ask": {
+    "tr": "Hoparlör kutularında bu süzgeçler ne yapar?",
+    "en": "What do these filters do in a loudspeaker box?"
+   },
+   "answer": {
+    "tr": "Kalın sesleri büyük, ince sesleri küçük hoparlöre gönderirler. Orada direnç yerine bobin kullanılır, çünkü direnç gücü ısıya çevirirdi.",
+    "en": "They send low tones to the big speaker and high ones to the small one. There a coil takes the place of the resistor, because a resistor would turn the power into heat."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.04,
+   "lit": {
+    "bass": true,
+    "treble": false
+   },
+   "hertz": {
+    "choice.2": [
+     190,
+     210
+    ]
+   },
+   "volts": {
+    "r4.1": [
+     3.25,
+     3.45
+    ]
+   }
+  },
+  {
+   "hold": {
+    "choice": {
+     "closed": [
+      1
+     ]
+    }
+   },
+   "run": 0.04,
+   "lit": {
+    "bass": false,
+    "treble": true
+   },
+   "hertz": {
+    "choice.2": [
+     5700,
+     6300
+    ]
+   }
+  }
+ ]
+}

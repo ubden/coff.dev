@@ -1,0 +1,315 @@
+{
+ "id": "logbook-that-waits-for-its-card",
+ "order": 969,
+ "minutes": 40,
+ "topic": "sensors",
+ "level": "advanced",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Kartını bekleyen günlük",
+  "en": "A logbook that waits for its card"
+ },
+ "summary": {
+  "tr": "Hava ölçümleri hafıza kartına yazılır. Kartı bilgisayara takmak için çıkar: satırlar bellekte bekler, kart dönünce yazılır.",
+  "en": "The weather goes onto a memory card. Take the card out to read it on your computer: new lines wait in memory and are written when it comes back."
+ },
+ "project": {
+  "format": 1,
+  "name": "A logbook that waits for its card",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "feather",
+    "item": "adafruit/feather-rp2040-adalogger",
+    "at": [
+     -0.04,
+     14.45
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "air",
+    "item": "adafruit/bme280-breakout",
+    "at": [
+     54.7,
+     20.8
+    ],
+    "rot": 180
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "a3"
+    ],
+    "to": [
+     "bb",
+     "L+2"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "a5"
+    ],
+    "to": [
+     "bb",
+     "L-3"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "L+25"
+    ],
+    "to": [
+     "bb",
+     "R+25"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "L-24"
+    ],
+    "to": [
+     "bb",
+     "R-24"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "i27"
+    ],
+    "to": [
+     "bb",
+     "R+22"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "i25"
+    ],
+    "to": [
+     "bb",
+     "R-20"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "j17"
+    ],
+    "to": [
+     "bb",
+     "j22"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "j16"
+    ],
+    "to": [
+     "bb",
+     "j24"
+    ],
+    "color": "yellow"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Sensör",
+    "en": "The sensor"
+   },
+   "text": {
+    "tr": "BME280 sıcaklığı, basıncı ve nemi ölçer; SDA ve SCL pinlerine bağlanır, 3,3 V ile beslenir. Hafıza kartının yuvası Feather'ın üstündedir. bme280_float.py ve sdcard.py dosyalarını Feather'a yükle.",
+    "en": "The BME280 measures temperature, pressure and humidity; it goes to SDA and SCL and runs on 3.3 V. The slot for the memory card is on the Feather itself. Put the files bme280_float.py and sdcard.py on the Feather."
+   },
+   "pins": [
+    [
+     "air",
+     "VIN"
+    ],
+    [
+     "air",
+     "GND"
+    ],
+    [
+     "air",
+     "SCK"
+    ],
+    [
+     "air",
+     "SDI"
+    ],
+    [
+     "feather",
+     "SDA"
+    ],
+    [
+     "feather",
+     "SCL"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Kendi with'ini yaz",
+    "en": "Write your own with"
+   },
+   "text": {
+    "tr": "__enter__ kartı takar, __exit__ çıkarır. with Card(): bloğu nasıl biterse bitsin, hata ile bile, kart temiz bırakılır.",
+    "en": "__enter__ mounts the card, __exit__ unmounts it. However the block with Card(): ends, even with an error, the card is left clean."
+   }
+  },
+  {
+   "title": {
+    "tr": "Satırlar bekler",
+    "en": "The lines wait"
+   },
+   "text": {
+    "tr": "Her ölçüm önce waiting listesine girer. Yazma başarılıysa liste boşalır; kart yoksa OSError gelir ve liste olduğu gibi kalır.",
+    "en": "Each measurement first goes into the list waiting. If the writing works the list is emptied; without a card an OSError comes and the list stays as it is."
+   }
+  },
+  {
+   "title": {
+    "tr": "Her açılışta yeni dosya",
+    "en": "A new file at each start"
+   },
+   "text": {
+    "tr": "Program karttaki LOG dosyalarını sayar ve bir sonraki numarayı seçer: LOG001.CSV, LOG002.CSV. Dosyayı Excel gibi bir programla aç.",
+    "en": "The program counts the LOG files on the card and takes the next number: LOG001.CSV, LOG002.CSV. Open them with a program like Excel."
+   }
+  },
+  {
+   "title": {
+    "tr": "Kartı çıkar",
+    "en": "Take the card out"
+   },
+   "text": {
+    "tr": "Kartı çıkar, bekle, geri tak: 100 satıra, yani 200 saniyeye kadar hiçbiri kaybolmaz. Bir saatte 1800 satır birikip belleği doldurmasın diye sonra en eskiler atılır.",
+    "en": "Take the card out, wait, put it back: up to 100 lines, which is 200 seconds, none is lost. In an hour 1800 would pile up and fill the memory, so after 100 the oldest go."
+   }
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "import os\nfrom time import sleep_ms, ticks_ms\nfrom machine import I2C, SPI, Pin\nfrom bme280_float import BME280\nfrom sdcard import SDCard\n\nair = BME280(i2c=I2C(1, sda=Pin(2), scl=Pin(3)), address=0x77)\nspi = SPI(0, sck=Pin(18), mosi=Pin(19), miso=Pin(20))\nselect = Pin(23, Pin.OUT, value=1)\n\n\nclass Card:\n    def __enter__(self):\n        os.mount(SDCard(spi, select), '/sd')\n\n    def __exit__(self, *error):\n        os.umount('/sd')\n\n\nname = None\nwaiting = []\n\nwhile True:\n    degrees, pascal, humidity = air.read_compensated_data()\n    waiting.append('{},{:.1f},{:.0f},{:.0f}'.format(ticks_ms() // 1000, degrees, pascal / 100, humidity))\n    del waiting[:-100]\n    try:\n        with Card():\n            if name is None:\n                logs = [entry for entry in os.listdir('/sd') if entry.startswith('LOG')]\n                name = '/sd/LOG{:03}.CSV'.format(len(logs) + 1)\n            with open(name, 'a') as file:\n                for line in waiting:\n                    file.write(line + '\\n')\n        print(name, '<-', len(waiting), 'satır, son:', waiting[-1])\n        waiting.clear()\n    except OSError:\n        print('Kart yok, bekleyen satır:', len(waiting))\n    sleep_ms(2000)\n",
+  "en": "import os\nfrom time import sleep_ms, ticks_ms\nfrom machine import I2C, SPI, Pin\nfrom bme280_float import BME280\nfrom sdcard import SDCard\n\nair = BME280(i2c=I2C(1, sda=Pin(2), scl=Pin(3)), address=0x77)\nspi = SPI(0, sck=Pin(18), mosi=Pin(19), miso=Pin(20))\nselect = Pin(23, Pin.OUT, value=1)\n\n\nclass Card:\n    def __enter__(self):\n        os.mount(SDCard(spi, select), '/sd')\n\n    def __exit__(self, *error):\n        os.umount('/sd')\n\n\nname = None\nwaiting = []\n\nwhile True:\n    degrees, pascal, humidity = air.read_compensated_data()\n    waiting.append('{},{:.1f},{:.0f},{:.0f}'.format(ticks_ms() // 1000, degrees, pascal / 100, humidity))\n    del waiting[:-100]\n    try:\n        with Card():\n            if name is None:\n                logs = [entry for entry in os.listdir('/sd') if entry.startswith('LOG')]\n                name = '/sd/LOG{:03}.CSV'.format(len(logs) + 1)\n            with open(name, 'a') as file:\n                for line in waiting:\n                    file.write(line + '\\n')\n        print(name, '<-', len(waiting), 'lines, the last:', waiting[-1])\n        waiting.clear()\n    except OSError:\n        print('No card, lines waiting:', len(waiting))\n    sleep_ms(2000)\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Kart her yazmadan sonra umount ile bırakılıyor. Dosyayı hep açık tutsaydık ne kaybedebilirdik?",
+    "en": "The card is unmounted after each writing. What could we lose if the file stayed open all the time?"
+   },
+   "answer": {
+    "tr": "Son satırlar belki daha karta gitmemiş olurdu, çünkü dosya sistemi onları biriktirir. Kart o anda çıkarsa kaybolur, hatta dosya bozulabilir.",
+    "en": "The last lines might not be on the card yet, because the file system collects them first. Pull the card at that moment and they are gone, or the file is broken."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "air": {
+     "sense": {
+      "celsius": 21.5,
+      "humidity": 40,
+      "hectopascal": 1013
+     }
+    }
+   },
+   "run": 0.5,
+   "said": [
+    "LOG001.CSV <- 1 lines, the last: 0,21.5,1013,40"
+   ]
+  },
+  {
+   "hold": {
+    "air": {
+     "sense": {
+      "celsius": 18,
+      "humidity": 55,
+      "hectopascal": 1005
+     }
+    }
+   },
+   "run": 2,
+   "said": "18.0,1005,55"
+  },
+  {
+   "hold": {
+    "feather": {
+     "sense": {
+      "cardOut": 1
+     }
+    }
+   },
+   "run": 4,
+   "said": [
+    "No card, lines waiting: 1",
+    "No card, lines waiting: 2"
+   ],
+   "noted": "There is no memory card in the slot"
+  },
+  {
+   "hold": {
+    "feather": {
+     "sense": {
+      "cardOut": 0
+     }
+    }
+   },
+   "run": 2,
+   "said": "LOG001.CSV <- 3 lines"
+  },
+  {
+   "hold": {
+    "feather": {
+     "pressed": [
+      "RESET"
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "feather": {}
+   },
+   "run": 0.8,
+   "said": "LOG002.CSV <- 1 lines"
+  }
+ ]
+}

@@ -1,0 +1,551 @@
+{
+ "id": "hall-lamp-from-bricks",
+ "order": 1082,
+ "minutes": 20,
+ "topic": "light",
+ "level": "first",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Programsız koridor lambası",
+  "en": "A hall lamp without a program"
+ },
+ "summary": {
+  "tr": "Yalnız karanlıkta ve yalnız biri geçerken yanar. Kararı bir kart değil, VE adlı küçük bir kapı verir.",
+  "en": "It comes on only in the dark and only when somebody walks by. No board decides that, but a small gate called AND."
+ },
+ "project": {
+  "format": 1,
+  "name": "A hall lamp without a program",
+  "items": [
+   {
+    "uid": "and",
+    "item": "seeed/grove-and",
+    "at": [
+     70,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "move",
+    "item": "seeed/grove-adjustable-pir",
+    "at": [
+     0,
+     -26
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "dark",
+    "item": "generic/ldr-module-lm393",
+    "at": [
+     2,
+     26
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "switch",
+    "item": "sparkfun/mosfet-power-controller",
+    "at": [
+     142,
+     4
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "mini",
+    "item": "generic/breadboard-170",
+    "at": [
+     134,
+     58
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r",
+    "item": "generic/resistor",
+    "at": [
+     153.71,
+     65.61
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 12
+    }
+   },
+   {
+    "uid": "lamp",
+    "item": "adafruit/518-led-1w",
+    "at": [
+     206,
+     50
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "battery",
+    "item": "generic/battery-aa-3",
+    "at": [
+     20,
+     66
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "move",
+     "SIG"
+    ],
+    "to": [
+     "and",
+     "IN1"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "and",
+     "V1"
+    ],
+    "to": [
+     "move",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "and",
+     "G1"
+    ],
+    "to": [
+     "move",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "dark",
+     "DO"
+    ],
+    "to": [
+     "and",
+     "IN2"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "and",
+     "V2"
+    ],
+    "to": [
+     "dark",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "and",
+     "G2"
+    ],
+    "to": [
+     "dark",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "and",
+     "OUT"
+    ],
+    "to": [
+     "switch",
+     "IN+"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "battery",
+     "+"
+    ],
+    "to": [
+     "mini",
+     "a2"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "battery",
+     "-"
+    ],
+    "to": [
+     "mini",
+     "a4"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "mini",
+     "e2"
+    ],
+    "to": [
+     "mini",
+     "f2"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "mini",
+     "e4"
+    ],
+    "to": [
+     "mini",
+     "f4"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "mini",
+     "j2"
+    ],
+    "to": [
+     "and",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "mini",
+     "j4"
+    ],
+    "to": [
+     "and",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "mini",
+     "b2"
+    ],
+    "to": [
+     "switch",
+     "B+"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "mini",
+     "b4"
+    ],
+    "to": [
+     "switch",
+     "B-"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "switch",
+     "OUT+"
+    ],
+    "to": [
+     "lamp",
+     "A"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "switch",
+     "OUT-"
+    ],
+    "to": [
+     "mini",
+     "j8"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w18",
+    "from": [
+     "mini",
+     "g12"
+    ],
+    "to": [
+     "lamp",
+     "K"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Hareketi gören göz",
+    "en": "An eye for movement"
+   },
+   "text": {
+    "tr": "Adjustable PIR yürüyen birinin sıcaklığını sezer ve SIG'i 1 yapar. Arkasındaki iki vida, ne kadar uzağı göreceğini (en çok 3 m) ve 1'de ne kadar kalacağını ayarlar. Kıpırdamadan oturan birini görmez; bir okuma lambası için uygun değildir.",
+    "en": "The Adjustable PIR senses the warmth of somebody who walks by and makes SIG 1. Two screws on its back set how far it sees, 3 m at most, and how long it stays at 1. It does not notice anybody who sits still, so it is no good for a reading lamp."
+   },
+   "pins": [
+    [
+     "move",
+     "SIG"
+    ],
+    [
+     "move",
+     "VCC"
+    ],
+    [
+     "move",
+     "GND"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Karanlığı gören göz",
+    "en": "An eye for the dark"
+   },
+   "text": {
+    "tr": "LDR modülü karanlıkta DO'yu 1 yapar. Akşam, lambanın yanmasını istediğin loşlukta üstündeki vidayı yeşil ışık tam sönene kadar çevir. Yaklaşık 3 mA çekip durur, yani üç kalem pil bir ay kadar dayanır. Şarjlı pil takma: üçünün verdiği 3,6 V bu lambaya yetmez.",
+    "en": "The LDR module makes DO 1 in the dark. In the evening, when it is as dim as you want, turn its screw until the green light just goes out. It takes about 3 mA all the time, so three AA cells last a month. Do not use rechargeable ones: three of them give 3.6 V, too little for this lamp."
+   },
+   "pins": [
+    [
+     "dark",
+     "DO"
+    ],
+    [
+     "dark",
+     "VCC"
+    ],
+    [
+     "dark",
+     "GND"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "VE kapısı",
+    "en": "The gate called AND"
+   },
+   "text": {
+    "tr": "Çıkışı yalnız iki girişi birden 1 iken 1'dir: karanlık VE hareket. İki sensör gücünü de aynı kablodan alır. Çipin kendisi (74HC08) on kat daha ucuzdur ama breadboard ister; bu modül kabloları takıp çıkararak öğrenmek için güzeldir.",
+    "en": "Its output is 1 only while both inputs are 1: dark AND movement. Both sensors get their power from the same cables. The bare chip, a 74HC08, costs a tenth but wants a breadboard; this module is great for learning, because you just plug and unplug."
+   },
+   "pins": [
+    [
+     "and",
+     "IN1"
+    ],
+    [
+     "and",
+     "IN2"
+    ],
+    [
+     "and",
+     "OUT"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Lambayı MOSFET açar",
+    "en": "The MOSFET lights the lamp"
+   },
+   "text": {
+    "tr": "Kapı en çok 20 mA verebilir, lamba 110 mA ister. Kapı yalnız \"aç\" der, pilin akımını MOSFET geçirir. 12 Ω sınırı koyar: 4,5 V'un 3,2'sini LED alır, kalan 1,3 V dirence düşer: 1,3 ÷ 12 = 0,11 A. Modülün OUT- ucu GND değildir, MOSFET ikisinin arasındadır.",
+    "en": "The gate can give 20 mA at most, and the lamp wants 110 mA. So the gate only says \"on\", and the MOSFET lets the current of the battery pass. 12 Ω set the limit: of the 4.5 V the LED takes 3.2 V, which leaves 1.3 V for the resistor: 1.3 ÷ 12 = 0.11 A. OUT- of the module is not GND, the MOSFET sits between the two."
+   },
+   "pins": [
+    [
+     "switch",
+     "IN+"
+    ],
+    [
+     "switch",
+     "B+"
+    ],
+    [
+     "switch",
+     "OUT+"
+    ],
+    [
+     "switch",
+     "OUT-"
+    ],
+    [
+     "r",
+     "1"
+    ],
+    [
+     "r",
+     "2"
+    ],
+    [
+     "lamp",
+     "A"
+    ],
+    [
+     "lamp",
+     "K"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Yerine koy",
+    "en": "Put it up"
+   },
+   "text": {
+    "tr": "PIR'i göğüs hizasına, lambayı yere bakacak biçimde tavana yakın as. Lambanın ışığı LDR'ye düşmesin: düşerse \"aydınlık oldu\" der, lamba söner, yine karanlık olur ve lamba durmadan yanıp söner.",
+    "en": "Hang the PIR at the height of your chest and the lamp near the ceiling, facing down. Keep the light of the lamp away from the LDR: otherwise it says \"it is bright now\", the lamp goes out, it is dark again, and the lamp blinks without end."
+   },
+   "pins": [
+    [
+     "lamp",
+     "A"
+    ],
+    [
+     "dark",
+     "DO"
+    ]
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "ask": {
+    "tr": "Gündüz de yansın, ama yalnız biri geçerken istiyorsun. Hangi kabloyu çıkarırsın?",
+    "en": "You want it to come on by day too, but only when somebody walks by. Which cable do you pull out?"
+   },
+   "answer": {
+    "tr": "Çıkarmak yetmez: boş giriş 0 sayılır ve VE iki tane 1 ister, lamba hiç yanmaz. IN2'yi DO'dan ayır ve VCC'ye bağla: o giriş artık hep 1'dir, sözü yalnız PIR söyler. VE yerine VEYA modülü taksaydın, karanlıkta hep yanar, gündüz yalnız biri geçince yanardı.",
+    "en": "Pulling one out is not enough: an empty input counts as 0, AND wants two ones, and the lamp never comes on. Take IN2 off DO and join it to VCC: that input is now always 1, and only the PIR decides. With an OR module in its place the lamp would be on all through the dark, and by day only when somebody walks by."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "dark": {
+     "sense": {
+      "lux": 200
+     }
+    },
+    "move": {
+     "sense": {
+      "motion": 1
+     }
+    }
+   },
+   "run": 0.5,
+   "lit": {
+    "lamp": false
+   }
+  },
+  {
+   "hold": {
+    "dark": {
+     "sense": {
+      "lux": 2
+     }
+    },
+    "move": {
+     "sense": {
+      "motion": 0
+     }
+    }
+   },
+   "run": 4,
+   "lit": {
+    "lamp": false
+   }
+  },
+  {
+   "hold": {
+    "dark": {
+     "sense": {
+      "lux": 2
+     }
+    },
+    "move": {
+     "sense": {
+      "motion": 1
+     }
+    }
+   },
+   "run": 0.5,
+   "lit": {
+    "lamp": true
+   },
+   "milliamps": {
+    "lamp.A": [
+     70,
+     130
+    ]
+   }
+  },
+  {
+   "hold": {
+    "dark": {
+     "sense": {
+      "lux": 2
+     }
+    },
+    "move": {
+     "sense": {
+      "motion": 0
+     }
+    }
+   },
+   "run": 1,
+   "lit": {
+    "lamp": true
+   }
+  },
+  {
+   "run": 3,
+   "lit": {
+    "lamp": false
+   }
+  }
+ ]
+}

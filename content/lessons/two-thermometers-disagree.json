@@ -1,0 +1,336 @@
+{
+ "id": "two-thermometers-disagree",
+ "order": 1005,
+ "minutes": 40,
+ "added": "2027-01-02",
+ "title": {
+  "tr": "İki termometre anlaşamıyor",
+  "en": "Two thermometers disagree"
+ },
+ "summary": {
+  "tr": "Yan yana duran iki sensör farklı sayı söyler. Program farkı hesaplar ve ucuz olanı iyi olana göre düzeltir.",
+  "en": "Two sensors side by side say different numbers. The program works out the difference and corrects the cheap one by the good one."
+ },
+ "project": {
+  "format": 1,
+  "name": "Two thermometers disagree",
+  "items": [
+   {
+    "uid": "pi",
+    "item": "raspberry-pi/3-model-b-plus",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     11.5,
+     -82.3
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "cheap",
+    "item": "generic/dht11-module",
+    "at": [
+     24.91,
+     -80.74
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "button",
+    "item": "generic/push-button-6mm",
+    "at": [
+     69.41,
+     -59.31
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "good",
+    "item": "sparkfun/bme280-breakout",
+    "at": [
+     -27.2,
+     -61.31
+    ],
+    "rot": 180
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "pi",
+     "3V3_1"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "pi",
+     "GND3"
+    ],
+    "to": [
+     "bb",
+     "L-9"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "a6"
+    ],
+    "to": [
+     "bb",
+     "L-4"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "pi",
+     "GPIO17"
+    ],
+    "to": [
+     "bb",
+     "a7"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a8"
+    ],
+    "to": [
+     "bb",
+     "L+5"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "good",
+     "3V3"
+    ],
+    "to": [
+     "bb",
+     "L+2"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "good",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "pi",
+     "GPIO2"
+    ],
+    "to": [
+     "good",
+     "SDA"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "pi",
+     "GPIO3"
+    ],
+    "to": [
+     "good",
+     "SCL"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "pi",
+     "GPIO27"
+    ],
+    "to": [
+     "bb",
+     "a22"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "a24"
+    ],
+    "to": [
+     "bb",
+     "L-19"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "İki sensör yan yana",
+    "en": "Side by side"
+   },
+   "text": {
+    "tr": "DHT11 sıcaklıkta 2 derece yanılabilir, BME280 ise en çok 1 derece. Aynı havayı ölçsünler diye onları birbirine yakın koy.",
+    "en": "A DHT11 may be wrong by 2 degrees, a BME280 by 1 degree at most. Put them close together so that they measure the same air."
+   },
+   "pins": [
+    [
+     "cheap",
+     "DATA"
+    ],
+    [
+     "good",
+     "SDA"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "İki ayrı hata",
+    "en": "Two kinds of error"
+   },
+   "text": {
+    "tr": "Hep aynı yönde olan fark kaymadır; çıkarınca gider. Bir o yana bir bu yana oynayan kısım ise gürültüdür; onu yalnız çok ölçümün ortalaması azaltır.",
+    "en": "A difference that always goes the same way is an offset; you can take it away. The part that jumps up and down is noise; only the mean of many measurements makes it smaller."
+   },
+   "pins": [
+    [
+     "cheap",
+     "DATA"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Son on fark",
+    "en": "The last ten differences"
+   },
+   "text": {
+    "tr": "deque(maxlen=10) en yeni on değeri tutar, en eskisini kendisi atar. statistics, ortalamayı ve sapmayı hazır verir.",
+    "en": "deque(maxlen=10) keeps the newest ten values and drops the oldest by itself. statistics gives the mean and the deviation."
+   },
+   "pins": [
+    [
+     "good",
+     "SCL"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Düzelt",
+    "en": "Correct it"
+   },
+   "text": {
+    "tr": "Sayılar oturunca düğmeye bas. Program ortalama farkı saklar ve DHT11'den hep çıkarır. BME280'i söküp başka yerde kullansan da DHT11 artık daha doğru söyler.",
+    "en": "Press the button when the numbers are steady. The program keeps the mean difference and always takes it off the DHT11. You may remove the BME280 afterwards, and the DHT11 still tells better numbers."
+   },
+   "pins": [
+    [
+     "button",
+     "2"
+    ]
+   ]
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "import statistics\nimport time\nfrom collections import deque\nimport adafruit_dht\nimport board\nfrom adafruit_bme280 import basic as adafruit_bme280\nfrom gpiozero import Button\n\ncheap = adafruit_dht.DHT11(board.D17, use_pulseio=False)\ngood = adafruit_bme280.Adafruit_BME280_I2C(board.I2C(), address=0x77)\nbutton = Button(27)\n\ndifferences = deque(maxlen=10)\noffset = 0\n\nwhile True:\n    try:\n        a = cheap.temperature\n    except RuntimeError:  # DHT11 arada bir cevap vermez\n        time.sleep(2)\n        continue\n    b = good.temperature\n    differences.append(a - b)\n    print(f\"DHT11 {a - offset:.1f}  BME280 {b:.1f}\", end=\"\")\n    if len(differences) >= 3:\n        mean = statistics.mean(differences)\n        print(f\"  ham fark {mean:+.1f} ± {statistics.stdev(differences):.1f}\", end=\"\")\n        if button.is_pressed:\n            offset = mean\n            print(\"  düzeltildi\", end=\"\")\n    print()\n    time.sleep(1)\n",
+  "en": "import statistics\nimport time\nfrom collections import deque\nimport adafruit_dht\nimport board\nfrom adafruit_bme280 import basic as adafruit_bme280\nfrom gpiozero import Button\n\ncheap = adafruit_dht.DHT11(board.D17, use_pulseio=False)\ngood = adafruit_bme280.Adafruit_BME280_I2C(board.I2C(), address=0x77)\nbutton = Button(27)\n\ndifferences = deque(maxlen=10)\noffset = 0\n\nwhile True:\n    try:\n        a = cheap.temperature\n    except RuntimeError:  # a DHT11 does not answer every time\n        time.sleep(2)\n        continue\n    b = good.temperature\n    differences.append(a - b)\n    print(f\"DHT11 {a - offset:.1f}  BME280 {b:.1f}\", end=\"\")\n    if len(differences) >= 3:\n        mean = statistics.mean(differences)\n        print(f\"  raw difference {mean:+.1f} ± {statistics.stdev(differences):.1f}\", end=\"\")\n        if button.is_pressed:\n            offset = mean\n            print(\"  corrected\", end=\"\")\n    print()\n    time.sleep(1)\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Düzeltmeden sonra DHT11 her sıcaklıkta doğru mu söyler?",
+    "en": "After the correction, is the DHT11 right at every temperature?"
+   },
+   "answer": {
+    "tr": "Kesin değil. Fark 20 derecede ölçüldü, 40 derecede başka olabilir. Emin olmak için ikinci bir sıcaklıkta daha karşılaştır.",
+    "en": "Not for sure. The difference was measured at 20 degrees and may be another one at 40. Compare them at a second temperature to be certain."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "cheap": {
+     "sense": {
+      "celsius": 23
+     }
+    },
+    "good": {
+     "sense": {
+      "celsius": 21.4
+     }
+    }
+   },
+   "run": 5,
+   "said": [
+    "DHT11 23.0  BME280 21.4",
+    "raw difference +1.6 ± 0.0"
+   ]
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 1.5,
+   "said": "corrected"
+  },
+  {
+   "hold": {
+    "button": {},
+    "cheap": {
+     "sense": {
+      "celsius": 25
+     }
+    },
+    "good": {
+     "sense": {
+      "celsius": 23.4
+     }
+    }
+   },
+   "run": 3,
+   "said": "DHT11 23.4  BME280 23.4",
+   "unsaid": "corrected"
+  }
+ ]
+}

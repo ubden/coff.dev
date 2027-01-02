@@ -1,0 +1,452 @@
+{
+ "id": "divider-that-does-not-give-way",
+ "order": 1041,
+ "minutes": 15,
+ "topic": "power",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Yük altında çökmeyen gerilim",
+  "en": "A voltage that does not collapse"
+ },
+ "summary": {
+  "tr": "Gerilim bölücü bir LED'i bile taşıyamaz; araya bir op-amp girince 4,5 V yerinde kalır.",
+  "en": "A voltage divider cannot even carry an LED; with an op-amp in between, the 4.5 V stay where they are."
+ },
+ "project": {
+  "format": 1,
+  "name": "A voltage that does not collapse",
+  "items": [
+   {
+    "uid": "battery",
+    "item": "generic/battery-9v",
+    "at": [
+     44,
+     -5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     92,
+     4
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     99.11,
+     41.28
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 47000
+    }
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     109.27,
+     38.74
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 47000
+    }
+   },
+   {
+    "uid": "chip",
+    "item": "texas-instruments/lm2904p",
+    "at": [
+     124.71,
+     26.07
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "choice",
+    "item": "generic/slide-switch",
+    "at": [
+     134.55,
+     27.66
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r3",
+    "item": "generic/resistor",
+    "at": [
+     144.83,
+     41.28
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 1000
+    }
+   },
+   {
+    "uid": "light",
+    "item": "generic/led-5mm",
+    "at": [
+     153.96,
+     23.26
+    ],
+    "rot": 0,
+    "props": {
+     "color": "green"
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "battery",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "battery",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "L+24"
+    ],
+    "to": [
+     "bb",
+     "R+24"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "L-25"
+    ],
+    "to": [
+     "bb",
+     "R-25"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a2"
+    ],
+    "to": [
+     "bb",
+     "L+2"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "j12"
+    ],
+    "to": [
+     "bb",
+     "R+10"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "a10"
+    ],
+    "to": [
+     "bb",
+     "L-9"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "a15"
+    ],
+    "to": [
+     "bb",
+     "L-12"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "j15"
+    ],
+    "to": [
+     "bb",
+     "R-12"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "a25"
+    ],
+    "to": [
+     "bb",
+     "L-21"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "a6"
+    ],
+    "to": [
+     "bb",
+     "a14"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "d14"
+    ],
+    "to": [
+     "bb",
+     "d17"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "d12"
+    ],
+    "to": [
+     "bb",
+     "d13"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "c12"
+    ],
+    "to": [
+     "bb",
+     "b19"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "bb",
+     "h13"
+    ],
+    "to": [
+     "bb",
+     "h14"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "bb",
+     "d18"
+    ],
+    "to": [
+     "bb",
+     "d20"
+    ],
+    "color": "orange"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Kâğıt üstünde 4,5 V",
+    "en": "4.5 V on paper"
+   },
+   "text": {
+    "tr": "İki 47 kΩ 9 V'u ikiye böler: ortada 4,5 V olmalı. Ama anahtar LED'i doğrudan oraya bağlar bağlamaz gerilim 2 V'a çöker ve LED neredeyse hiç yanmaz.",
+    "en": "Two resistors of 47 kΩ split the 9 V in half: the middle should be at 4.5 V. But as soon as the switch connects the LED there, the voltage collapses to 2 V and the LED hardly glows at all."
+   },
+   "pins": [
+    [
+     "r1",
+     "2"
+    ],
+    [
+     "r2",
+     "1"
+    ],
+    [
+     "choice",
+     "1"
+    ],
+    [
+     "light",
+     "A"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Neden çöküyor?",
+    "en": "Why does it collapse?"
+   },
+   "text": {
+    "tr": "LED'in akımı üstteki 47 kΩ'dan geçmek zorunda. Oradan 9 V ile bile en çok 9 V / 47.000 Ω = 0,19 mA geçebilir; LED ise birkaç mA ister.",
+    "en": "The current of the LED has to come through the upper 47 kΩ. Even with all 9 V only 9 V / 47,000 Ω = 0.19 mA can pass there, and an LED wants a few mA."
+   },
+   "pins": [
+    [
+     "r1",
+     "1"
+    ],
+    [
+     "r1",
+     "2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Takipçi",
+    "en": "The follower"
+   },
+   "text": {
+    "tr": "LM2904'ün çıkışı eksi girişine bağlı: çıkışını artı girişiyle aynı yapana kadar ayarlar. Girişi neredeyse hiç akım almaz, çıkışı ise pilden besleyerek 10 mA verebilir.",
+    "en": "The output of the LM2904 is joined to its minus input: it moves the output until it equals the plus input. The input takes almost no current, but the output can give 10 mA, straight from the battery."
+   },
+   "pins": [
+    [
+     "chip",
+     "IN1+"
+    ],
+    [
+     "chip",
+     "IN1-"
+    ],
+    [
+     "chip",
+     "OUT1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Anahtarı çevir",
+    "en": "Move the switch"
+   },
+   "text": {
+    "tr": "Şimdi LED çipin çıkışında: (4,5 − 2) V / 1000 Ω = 2,5 mA alır ve yanar. Bölücünün ortası 4,5 V'ta kalır, çünkü artık kimse ondan akım istemiyor.",
+    "en": "Now the LED hangs on the output of the chip: it gets (4.5 − 2) V / 1000 Ω = 2.5 mA and shines. The middle of the divider stays at 4.5 V, because nobody asks it for current any more."
+   },
+   "pins": [
+    [
+     "choice",
+     "3"
+    ],
+    [
+     "choice",
+     "2"
+    ],
+    [
+     "light",
+     "A"
+    ]
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "ask": {
+    "tr": "Bölücüyü iki 100 Ω ile kursan op-amp'sız da olur muydu?",
+    "en": "Would it work without the op-amp if the divider had two 100 Ω?"
+   },
+   "answer": {
+    "tr": "Evet, gerilim az düşerdi. Ama bölücü boştayken bile 9 V / 200 Ω = 45 mA çeker ve 9 V'luk pili yarım günde bitirirdi. Op-amp 1 mA ile aynı işi yapar.",
+    "en": "Yes, the voltage would drop only a little. But the divider itself would always take 9 V / 200 Ω = 45 mA and empty a 9 V battery within half a day. The op-amp does the same job with 1 mA."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.1,
+   "lit": {
+    "light": false
+   },
+   "volts": {
+    "r1.2": [
+     1.8,
+     2.2
+    ]
+   }
+  },
+  {
+   "hold": {
+    "choice": {
+     "closed": [
+      1
+     ]
+    }
+   },
+   "run": 0.1,
+   "lit": {
+    "light": true
+   },
+   "volts": {
+    "r1.2": [
+     4.45,
+     4.55
+    ],
+    "chip.OUT1": [
+     4.45,
+     4.55
+    ]
+   },
+   "milliamps": {
+    "light.A": [
+     2.2,
+     2.7
+    ]
+   }
+  }
+ ]
+}

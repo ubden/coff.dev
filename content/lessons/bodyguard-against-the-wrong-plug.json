@@ -1,0 +1,453 @@
+{
+ "id": "bodyguard-against-the-wrong-plug",
+ "order": 1036,
+ "minutes": 25,
+ "topic": "power",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Yanlış fişe karşı koruma",
+  "en": "A bodyguard against the wrong plug"
+ },
+ "summary": {
+  "tr": "5 V'luk bir devreye 9 V gelirse bir tristör araya girer ve gerilimi 2 V'un altına çeker.",
+  "en": "When a 5 V circuit gets 9 V, a thyristor steps in and pulls the voltage below 2 V."
+ },
+ "project": {
+  "format": 1,
+  "name": "A bodyguard against the wrong plug",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     156,
+     104
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "supply",
+    "item": "korad/ka3005d",
+    "at": [
+     0,
+     26.15
+    ],
+    "rot": 0,
+    "props": {
+     "volts": 9,
+     "milliamps": 2000
+    }
+   },
+   {
+    "uid": "adapter",
+    "item": "mean-well/sga12e05-p1j",
+    "at": [
+     -2.6,
+     198.15
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "plug",
+    "item": "generic/toggle-switch",
+    "at": [
+     173.6,
+     184.3
+    ],
+    "rot": 180
+   },
+   {
+    "uid": "fuse",
+    "item": "bourns/mf-r050",
+    "at": [
+     164.79,
+     118.26
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     178.35,
+     141.28
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 150
+    }
+   },
+   {
+    "uid": "q1",
+    "item": "bourns/tic106d",
+    "at": [
+     181.47,
+     110.76
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     188.51,
+     138.74
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 100
+    }
+   },
+   {
+    "uid": "z1",
+    "item": "vishay/1n4734a",
+    "at": [
+     198.67,
+     141.43
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r3",
+    "item": "generic/resistor",
+    "at": [
+     216.45,
+     141.28
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 330
+    }
+   },
+   {
+    "uid": "toy",
+    "item": "generic/led-5mm",
+    "at": [
+     225.58,
+     123.26
+    ],
+    "rot": 0,
+    "props": {
+     "color": "green"
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "adapter",
+     "+"
+    ],
+    "to": [
+     "plug",
+     "1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "supply",
+     "+"
+    ],
+    "to": [
+     "plug",
+     "3"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "adapter",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "supply",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "L-2"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "plug",
+     "2"
+    ],
+    "to": [
+     "bb",
+     "a3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "a5"
+    ],
+    "to": [
+     "bb",
+     "L+5"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "a11"
+    ],
+    "to": [
+     "bb",
+     "L+9"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "a20"
+    ],
+    "to": [
+     "bb",
+     "L+17"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "a23"
+    ],
+    "to": [
+     "bb",
+     "L+20"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "a8"
+    ],
+    "to": [
+     "bb",
+     "L-6"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "a10"
+    ],
+    "to": [
+     "bb",
+     "L-8"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "a28"
+    ],
+    "to": [
+     "bb",
+     "L-24"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Korunacak devre",
+    "en": "The circuit to protect"
+   },
+   "text": {
+    "tr": "Yeşil LED burada 5 V'luk bir kartın yerini tutar. Başta doğru adaptör bağlı: kartın hattında 5 V var.",
+    "en": "The green LED stands for a 5 V board here. At first the correct adapter is connected: the line of the board has 5 V."
+   },
+   "pins": [
+    [
+     "plug",
+     "1"
+    ],
+    [
+     "toy",
+     "A"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Gözcü: Zener diyot",
+    "en": "The lookout: a Zener diode"
+   },
+   "text": {
+    "tr": "1N4734A, 5 V'ta yalnız 1 mA geçirir; gerilim yükselince akımı hızla artar. Bu akım 150 Ω'dan geçer ve orada gerilim yapar. Hat 6,1 V'a varınca bu gerilim 0,6 V olur ve tristör kapısından (G) açılır.",
+    "en": "At 5 V the 1N4734A lets only 1 mA through, but its current grows quickly as the voltage climbs. This current flows through 150 Ω and makes a voltage there. When the line reaches 6.1 V, it is 0.6 V, and that opens the thyristor at its gate (G)."
+   },
+   "pins": [
+    [
+     "z1",
+     "K"
+    ],
+    [
+     "z1",
+     "A"
+    ],
+    [
+     "r1",
+     "2"
+    ],
+    [
+     "q1",
+     "G"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Koruma atlar",
+    "en": "The guard jumps in"
+   },
+   "text": {
+    "tr": "Anahtarı çevir: masadaki güç kaynağı 9 V'ta unutulmuş. Tristör açılır, hattı eksiye bağlar ve kart 9 V yerine 1,6 V görür. Güç kaynağı 2 A sınırına dayanır.",
+    "en": "Move the switch: the bench supply was left at 9 V. The thyristor opens, joins the line to minus, and the board sees 1.6 V and not 9 V. The supply runs into its limit of 2 A."
+   },
+   "pins": [
+    [
+     "plug",
+     "3"
+    ],
+    [
+     "q1",
+     "A"
+    ],
+    [
+     "q1",
+     "K"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Sigorta işi bitirir",
+    "en": "The fuse finishes the job"
+   },
+   "text": {
+    "tr": "Tristör açık kalır, çünkü içinden akım geçiyor. Birkaç saniyede MF-R050 ısınır, direnci çok büyür ve akım 2 A'den 0,1 A'e düşer. Gücü kesip soğumasını beklersen devre yeniden çalışır.",
+    "en": "The thyristor stays open, because current flows through it. Within a few seconds the MF-R050 gets hot, its resistance grows a lot, and the current falls from 2 A to 0.1 A. Cut the power, let it cool down, and the circuit works again."
+   },
+   "pins": [
+    [
+     "fuse",
+     "1"
+    ],
+    [
+     "fuse",
+     "2"
+    ]
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "ask": {
+    "tr": "Sigorta tek başına kartı neden koruyamaz?",
+    "en": "Why can the fuse not protect the board alone?"
+   },
+   "answer": {
+    "tr": "Sigorta gerilime değil akıma bakar ve saniyeler ister. Kartın çipleri 9 V ile ondan çok önce bozulur; tristör ise hattı bir anda aşağı çeker.",
+    "en": "The fuse watches the current, not the voltage, and it takes seconds. With 9 V the chips of the board are gone long before; the thyristor pulls the line down at once."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.1,
+   "lit": {
+    "toy": true
+   },
+   "volts": {
+    "q1.A": [
+     4.95,
+     5
+    ]
+   },
+   "milliamps": {
+    "q1.A": [
+     -0.1,
+     0.1
+    ]
+   }
+  },
+  {
+   "hold": {
+    "plug": {
+     "closed": [
+      1
+     ]
+    }
+   },
+   "run": 0.1,
+   "noted": "current limit",
+   "lit": {
+    "toy": false
+   },
+   "volts": {
+    "q1.A": [
+     1.3,
+     2
+    ]
+   },
+   "milliamps": {
+    "q1.A": [
+     1900,
+     2010
+    ]
+   }
+  },
+  {
+   "run": 9,
+   "noted": "The fuse has tripped",
+   "lit": {
+    "toy": false
+   },
+   "volts": {
+    "q1.A": [
+     1,
+     2
+    ]
+   },
+   "milliamps": {
+    "q1.A": [
+     60,
+     150
+    ]
+   }
+  }
+ ]
+}

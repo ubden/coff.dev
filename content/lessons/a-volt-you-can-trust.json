@@ -1,0 +1,362 @@
+{
+ "id": "a-volt-you-can-trust",
+ "order": 1046,
+ "minutes": 15,
+ "topic": "power",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Güvenebileceğin volt",
+  "en": "A volt you can trust"
+ },
+ "summary": {
+  "tr": "LM4040 besleme 9 V da olsa 12 V da olsa 5,00 V verir; Zener diyot aynı sınavda şaşar.",
+  "en": "The LM4040 gives 5.00 V from 9 V and from 12 V; in the same test a Zener diode strays."
+ },
+ "project": {
+  "format": 1,
+  "name": "A volt you can trust",
+  "items": [
+   {
+    "uid": "battery",
+    "item": "generic/battery-9v",
+    "at": [
+     44,
+     -5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     92,
+     4
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "adapter",
+    "item": "mean-well/gst25a12-p1j",
+    "at": [
+     -55,
+     78.3
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "choice",
+    "item": "generic/slide-switch",
+    "at": [
+     101.53,
+     27.66
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     114.35,
+     41.28
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 1000
+    }
+   },
+   {
+    "uid": "ruler",
+    "item": "texas-instruments/lm4040ciz-5-0",
+    "at": [
+     122.26,
+     23.26
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     139.75,
+     41.28
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 1000
+    }
+   },
+   {
+    "uid": "zener",
+    "item": "vishay/1n4733a",
+    "at": [
+     149.91,
+     36.35
+    ],
+    "rot": 180
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "battery",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "battery",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "a4"
+    ],
+    "to": [
+     "bb",
+     "L+3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "adapter",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "a6"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "adapter",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "L-7"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "d5"
+    ],
+    "to": [
+     "bb",
+     "d8"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "c8"
+    ],
+    "to": [
+     "bb",
+     "c18"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "a13"
+    ],
+    "to": [
+     "bb",
+     "L-11"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "a26"
+    ],
+    "to": [
+     "bb",
+     "L-22"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "İki aday",
+    "en": "Two candidates"
+   },
+   "text": {
+    "tr": "Solda 5 V'luk referans çipi LM4040, sağda 5,1 V'luk bir Zener diyot var. İkisi de 1 kΩ üzerinden beslenir ve kendi gerilimini tutmaya çalışır.",
+    "en": "On the left is the 5 V reference chip LM4040, on the right a Zener diode for 5.1 V. Both are fed through 1 kΩ and try to keep their own voltage."
+   },
+   "pins": [
+    [
+     "ruler",
+     "CATHODE"
+    ],
+    [
+     "zener",
+     "K"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "9 V ile ölç",
+    "en": "Measure with 9 V"
+   },
+   "text": {
+    "tr": "Dirençten (9 − 5) V / 1000 Ω = 4 mA geçer. Ölçü aleti LM4040'ta 5,00 V, Zener'de yalnız 4,3 V gösterir. Zener'in üstünde yazan 5,1 V, 49 mA için geçerlidir.",
+    "en": "(9 − 5) V / 1000 Ω = 4 mA flow through the resistor. The meter shows 5.00 V at the LM4040 but only 4.3 V at the Zener. The 5.1 V on its label are meant for 49 mA."
+   },
+   "pins": [
+    [
+     "r1",
+     "2"
+    ],
+    [
+     "r2",
+     "2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "12 V'a geç",
+    "en": "Change to 12 V"
+   },
+   "text": {
+    "tr": "Anahtarı çevir: akım 7 mA olur. Zener 4,46 V'a çıkar, yani 160 mV oynar. LM4040 ise yalnız 1 mV kıpırdar.",
+    "en": "Move the switch: the current becomes 7 mA. The Zener climbs to 4.46 V, a change of 160 mV. The LM4040 moves by only 1 mV."
+   },
+   "pins": [
+    [
+     "choice",
+     "1"
+    ],
+    [
+     "choice",
+     "3"
+    ],
+    [
+     "choice",
+     "2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Ne işe yarar?",
+    "en": "What is it good for?"
+   },
+   "text": {
+    "tr": "Gerilim ölçen her devrenin güvenilir bir cetvele ihtiyacı vardır. Ölçü aletini de bununla sınayabilirsin: 4,97 ile 5,03 V arasını göstermeli.",
+    "en": "Every circuit that measures volts needs a ruler it can trust. You can test your meter with it too: it should show between 4.97 and 5.03 V."
+   },
+   "pins": [
+    [
+     "ruler",
+     "CATHODE"
+    ],
+    [
+     "ruler",
+     "ANODE"
+    ]
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "ask": {
+    "tr": "LM4040 ile bir motoru 5 V'tan besleyebilir misin?",
+    "en": "Can you feed a motor with 5 V from the LM4040?"
+   },
+   "answer": {
+    "tr": "Hayır. Yük, 1 kΩ'dan geçen 4 mA'den fazlasını alamaz; alırsa gerilim çöker. Referans ölçmek içindir, güç için regülatör kullanılır.",
+    "en": "No. The load can never get more than the 4 mA that come through the 1 kΩ, or the voltage collapses. A reference is for measuring; for power you use a regulator."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.1,
+   "volts": {
+    "choice.2": [
+     8.9,
+     9.1
+    ],
+    "ruler.CATHODE": [
+     4.98,
+     5.02
+    ],
+    "zener.K": [
+     4.2,
+     4.4
+    ]
+   },
+   "milliamps": {
+    "ruler.CATHODE": [
+     3.8,
+     4.2
+    ]
+   }
+  },
+  {
+   "hold": {
+    "choice": {
+     "closed": [
+      1
+     ]
+    }
+   },
+   "run": 0.1,
+   "volts": {
+    "choice.2": [
+     11.9,
+     12.1
+    ],
+    "ruler.CATHODE": [
+     4.98,
+     5.02
+    ],
+    "zener.K": [
+     4.41,
+     4.6
+    ]
+   },
+   "milliamps": {
+    "ruler.CATHODE": [
+     6.8,
+     7.2
+    ]
+   }
+  }
+ ]
+}

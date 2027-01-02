@@ -1,0 +1,293 @@
+{
+ "id": "settings-that-survive-a-power-cut",
+ "order": 967,
+ "minutes": 35,
+ "topic": "light",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Ayarını unutmayan lamba",
+  "en": "The lamp that keeps its settings"
+ },
+ "summary": {
+  "tr": "Lambaya adını ve parlaklığını yaz, fişi çek, yeniden tak: ikisi de durur. Dosya bozulsa bile lamba açılır.",
+  "en": "Give the lamp a name and a brightness, pull the plug, put it back: both are still there. Even with a broken file the lamp comes on."
+ },
+ "project": {
+  "format": 1,
+  "name": "The lamp that keeps its settings",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "pico",
+    "item": "raspberry-pi/pico-2",
+    "at": [
+     18.15,
+     1
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     60.45,
+     39.82
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 470
+    }
+   },
+   {
+    "uid": "lamp",
+    "item": "generic/led-5mm",
+    "at": [
+     69.58,
+     19.26
+    ],
+    "rot": 0,
+    "props": {
+     "color": "yellow"
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "b20"
+    ],
+    "to": [
+     "bb",
+     "b23"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "a3"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "a28"
+    ],
+    "to": [
+     "bb",
+     "L-22"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Lambayı bağla",
+    "en": "Connect the lamp"
+   },
+   "text": {
+    "tr": "Sarı LED 470 Ω ile GP15'e bağlı. PWM onu parlak ya da kısık yakar.",
+    "en": "The yellow LED goes to GP15 through 470 Ω. PWM makes it bright or dim."
+   },
+   "pins": [
+    [
+     "lamp",
+     "A"
+    ],
+    [
+     "lamp",
+     "K"
+    ],
+    [
+     "pico",
+     "GP15"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Önce hazır ayarlar",
+    "en": "Start from the defaults"
+   },
+   "text": {
+    "tr": "DEFAULTS sözlüğü her ayarın ilk halini tutar. Dosyadakiler onun üstüne yazılır: dosyada eksik bir ayar varsa hazırı kalır.",
+    "en": "The dictionary DEFAULTS holds the first value of each setting. What is in the file goes on top of it: a setting that the file lacks keeps its default."
+   }
+  },
+  {
+   "title": {
+    "tr": "Yaz",
+    "en": "Type"
+   },
+   "text": {
+    "tr": "Seri ekrana brightness 80 ya da name Ada yaz. type(...) hazır ayarın türüne bakar ve yazdığını sayıya ya da metne çevirir.",
+    "en": "Type brightness 80 or name Ada into the serial monitor. type(...) looks at the default and turns your words into a number or a text."
+   }
+  },
+  {
+   "title": {
+    "tr": "Önce yedek, sonra ad değiştir",
+    "en": "A new file first, then rename"
+   },
+   "text": {
+    "tr": "Elektrik tam yazarken giderse yarım dosya kalır. Bu yüzden önce settings.new yazılır, bitince rename onu eskisinin yerine koyar.",
+    "en": "If the power goes while the board is writing, half a file is left. So it writes settings.new first, and rename puts it in the place of the old one when it is done."
+   }
+  },
+  {
+   "title": {
+    "tr": "Boz ve dene",
+    "en": "Break it and see"
+   },
+   "text": {
+    "tr": "spoil yaz, sonra kartı yeniden başlat. json yarım dosyayı okuyamaz, except hazır ayarlarla devam eder.",
+    "en": "Type spoil, then restart the board. json cannot read half a file, and except goes on with the defaults."
+   }
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "import json\nimport os\nfrom machine import PWM, Pin\n\nFILE = 'settings.json'\nDEFAULTS = {'name': 'Lamba', 'brightness': 20}\n\nlamp = PWM(Pin(15), freq=1000)\n\n\ndef load():\n    found = DEFAULTS.copy()\n    try:\n        with open(FILE) as file:\n            found.update(json.load(file))\n    except (OSError, ValueError) as error:\n        print('Hazır ayarlar kullanılıyor:', error)\n    return found\n\n\ndef save():\n    with open('settings.new', 'w') as file:\n        json.dump(settings, file)\n    os.rename('settings.new', FILE)\n\n\nsettings = load()\nwhile True:\n    print(settings)\n    percent = min(100, max(0, settings['brightness']))    # 500 yazan olursa diye\n    lamp.duty_u16(percent * 65535 // 100)\n    words = input().split()\n    if words == ['spoil']:\n        with open(FILE, 'w') as file:\n            file.write('{\"name\": \"A')\n        print('Dosyayı bozdum, kartı yeniden başlat')\n    elif len(words) == 2 and words[0] in DEFAULTS:\n        name, value = words\n        try:\n            settings[name] = type(DEFAULTS[name])(value)\n            save()\n        except ValueError:\n            print('Buraya sayı yazmalısın')\n    else:\n        print('Bildiğim ayarlar:', ', '.join(DEFAULTS))\n",
+  "en": "import json\nimport os\nfrom machine import PWM, Pin\n\nFILE = 'settings.json'\nDEFAULTS = {'name': 'Lamp', 'brightness': 20}\n\nlamp = PWM(Pin(15), freq=1000)\n\n\ndef load():\n    found = DEFAULTS.copy()\n    try:\n        with open(FILE) as file:\n            found.update(json.load(file))\n    except (OSError, ValueError) as error:\n        print('Using the defaults:', error)\n    return found\n\n\ndef save():\n    with open('settings.new', 'w') as file:\n        json.dump(settings, file)\n    os.rename('settings.new', FILE)\n\n\nsettings = load()\nwhile True:\n    print(settings)\n    percent = min(100, max(0, settings['brightness']))    # in case somebody types 500\n    lamp.duty_u16(percent * 65535 // 100)\n    words = input().split()\n    if words == ['spoil']:\n        with open(FILE, 'w') as file:\n            file.write('{\"name\": \"A')\n        print('I broke the file, now restart the board')\n    elif len(words) == 2 and words[0] in DEFAULTS:\n        name, value = words\n        try:\n            settings[name] = type(DEFAULTS[name])(value)\n            save()\n        except ValueError:\n            print('This one needs a number')\n    else:\n        print('Settings that I know:', ', '.join(DEFAULTS))\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Flash belleğin bir yerine yaklaşık 100 000 kez yazılabilir. Ayarı her saniye kaydetsen ne olur?",
+    "en": "One place of the flash can be written about 100,000 times. What if you save the settings every second?"
+   },
+   "answer": {
+    "tr": "100 000 saniye yalnız 28 saattir. Kart yazıları başka yerlere dağıttığı için daha uzun dayanır ama yine eskir. Yalnız ayar değişince kaydet.",
+    "en": "100,000 seconds are only 28 hours. The board spreads the writing over other places and lasts longer, but it still wears out. Save only when a setting changes."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.3,
+   "said": [
+    "Using the defaults",
+    "'brightness': 20"
+   ],
+   "lit": {
+    "lamp": true
+   }
+  },
+  {
+   "send": "brightness 500",
+   "run": 0.3,
+   "said": "'brightness': 500",
+   "volts": {
+    "pico.GP15": [
+     3.2,
+     3.3
+    ]
+   }
+  },
+  {
+   "send": "brightness 80",
+   "run": 0.3,
+   "said": "'brightness': 80",
+   "volts": {
+    "pico.GP15": [
+     2.5,
+     2.8
+    ]
+   }
+  },
+  {
+   "send": "name Ada",
+   "run": 0.3,
+   "said": "'name': 'Ada'"
+  },
+  {
+   "send": "brightness much",
+   "run": 0.3,
+   "said": "needs a number"
+  },
+  {
+   "send": "colour red",
+   "run": 0.3,
+   "said": "Settings that I know:"
+  },
+  {
+   "hold": {
+    "pico": {
+     "pressed": [
+      "RESET"
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "pico": {}
+   },
+   "run": 0.5,
+   "said": [
+    "'Ada'"
+   ],
+   "unsaid": "Using the defaults",
+   "volts": {
+    "pico.GP15": [
+     2.5,
+     2.8
+    ]
+   }
+  },
+  {
+   "send": "spoil",
+   "run": 0.3,
+   "said": "I broke the file"
+  },
+  {
+   "hold": {
+    "pico": {
+     "pressed": [
+      "RESET"
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "pico": {}
+   },
+   "run": 0.5,
+   "said": [
+    "Using the defaults: syntax error in JSON",
+    "'brightness': 20"
+   ],
+   "lit": {
+    "lamp": true
+   },
+   "volts": {
+    "pico.GP15": [
+     0.6,
+     0.75
+    ]
+   }
+  }
+ ]
+}

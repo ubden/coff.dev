@@ -1,0 +1,290 @@
+{
+ "id": "an-arm-that-knows-its-limits",
+ "order": 956,
+ "minutes": 30,
+ "topic": "motors",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Sınırını bilen kol",
+  "en": "An arm that knows its limits"
+ },
+ "summary": {
+  "tr": "arm.angle = 500 yazsan da servo zorlanmaz: property, değeri önce sınıfa sorar. Açıyı seri ekrandan yaz, kol gitsin.",
+  "en": "Even arm.angle = 500 does not hurt the servo: a property asks the class first. Type an angle in the serial monitor and the arm goes there."
+ },
+ "project": {
+  "format": 1,
+  "name": "An arm that knows its limits",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-830",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "pico",
+    "item": "raspberry-pi/pico-2",
+    "at": [
+     16.79,
+     1.15
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "battery",
+    "item": "generic/battery-aa-4",
+    "at": [
+     3.8,
+     -75.72
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "servo",
+    "item": "towerpro/mg90d",
+    "at": [
+     104.45,
+     -69
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "battery",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "R-28"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "battery",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "R+27"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "R+38"
+    ],
+    "to": [
+     "servo",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "R-37"
+    ],
+    "to": [
+     "servo",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "j20"
+    ],
+    "to": [
+     "servo",
+     "Signal"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "j18"
+    ],
+    "to": [
+     "bb",
+     "R-15"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "R-24"
+    ],
+    "to": [
+     "bb",
+     "R-26"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Servo pillerle çalışır",
+    "en": "The servo runs on batteries"
+   },
+   "text": {
+    "tr": "Servo kalkarken kartın verebileceğinden çok akım çeker. Gücü dört AA pilden alır; pillerin eksi ucu kartın GND'sine de bağlıdır ki işaret anlaşılsın.",
+    "en": "When it starts, a servo takes more current than the board can give. So it runs on four AA batteries; their minus also joins GND of the board so that the signal makes sense."
+   },
+   "pins": [
+    [
+     "servo",
+     "VCC"
+    ],
+    [
+     "servo",
+     "GND"
+    ],
+    [
+     "battery",
+     "+"
+    ],
+    [
+     "battery",
+     "-"
+    ],
+    [
+     "pico",
+     "GND7"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Darbe açıdır",
+    "en": "The pulse is the angle"
+   },
+   "text": {
+    "tr": "Bu servo 0 ile 90 derece arası döner: 1 ms uzunluğundaki darbe 0, 2 ms uzunluğundaki 90 derecedir. Her derece 11,1 µs ekler.",
+    "en": "This servo turns from 0 to 90 degrees: a pulse of 1 ms is 0, one of 2 ms is 90 degrees. Each degree adds 11.1 µs."
+   },
+   "pins": [
+    [
+     "servo",
+     "Signal"
+    ],
+    [
+     "pico",
+     "GP16"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Eşittir işaretine bekçi",
+    "en": "A guard at the equals sign"
+   },
+   "text": {
+    "tr": "@property ve @angle.setter, arm.angle = ... yazdığında gizlice bir fonksiyon çağırır. O fonksiyon sayıyı 0 ile 90 arasına çeker.",
+    "en": "With @property and @angle.setter, writing arm.angle = ... secretly calls a function. That function brings the number back to between 0 and 90."
+   }
+  },
+  {
+   "title": {
+    "tr": "Yanlış yaz",
+    "en": "Type something wrong"
+   },
+   "text": {
+    "tr": "Önce 45, sonra 500, sonra da \"sağa\" yaz. 500 için kol 90'da durur; \"sağa\" sayı değildir, except bunu sana kibarca söyler.",
+    "en": "Type 45, then 500, then \"left\". For 500 the arm stops at 90; \"left\" is not a number, and except tells you so politely."
+   }
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "from machine import Pin, PWM\n\n\nclass Arm:\n    def __init__(self, pin, most=90):\n        self._pwm = PWM(Pin(pin), freq=50)\n        self._most = most\n        self.angle = 0\n\n    @property\n    def angle(self):\n        return self._angle\n\n    @angle.setter\n    def angle(self, wanted):\n        self._angle = max(0, min(self._most, wanted))\n        # 1 ms = 0 derece, 2 ms = en büyük açı\n        self._pwm.duty_ns(1_000_000 + 1_000_000 * self._angle // self._most)\n\n\narm = Arm(16)\n\nwhile True:\n    text = input('Açı: ')\n    try:\n        arm.angle = int(text)\n        print('Kol', arm.angle, 'derecede')\n    except ValueError:\n        print('Bu bir sayı değil:', text)\n",
+  "en": "from machine import Pin, PWM\n\n\nclass Arm:\n    def __init__(self, pin, most=90):\n        self._pwm = PWM(Pin(pin), freq=50)\n        self._most = most\n        self.angle = 0\n\n    @property\n    def angle(self):\n        return self._angle\n\n    @angle.setter\n    def angle(self, wanted):\n        self._angle = max(0, min(self._most, wanted))\n        # 1 ms = 0 degrees, 2 ms = the largest angle\n        self._pwm.duty_ns(1_000_000 + 1_000_000 * self._angle // self._most)\n\n\narm = Arm(16)\n\nwhile True:\n    text = input('Angle: ')\n    try:\n        arm.angle = int(text)\n        print('The arm is at', arm.angle, 'degrees')\n    except ValueError:\n        print('That is not a number:', text)\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Programın başka bir yerinde arm.angle += 10 yazarsan ne olur?",
+    "en": "What does arm.angle += 10 do somewhere else in the program?"
+   },
+   "answer": {
+    "tr": "Önce açı okunur, 10 eklenir, sonuç yine bekçiden geçer. 85 derecedeyken 95 değil 90 olur.",
+    "en": "It reads the angle, adds 10 and sends the result past the guard again. From 85 you get 90, not 95."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.5,
+   "said": "Angle:",
+   "degrees": {
+    "servo": [
+     -2,
+     2
+    ]
+   }
+  },
+  {
+   "send": "45",
+   "run": 0.6,
+   "said": "The arm is at 45 degrees",
+   "degrees": {
+    "servo": [
+     43,
+     47
+    ]
+   }
+  },
+  {
+   "send": "500",
+   "run": 0.6,
+   "said": "The arm is at 90 degrees",
+   "degrees": {
+    "servo": [
+     88,
+     92
+    ]
+   }
+  },
+  {
+   "send": "left",
+   "run": 0.3,
+   "said": "That is not a number: left",
+   "degrees": {
+    "servo": [
+     88,
+     92
+    ]
+   }
+  },
+  {
+   "send": "-20",
+   "run": 0.8,
+   "said": "The arm is at 0 degrees",
+   "degrees": {
+    "servo": [
+     -2,
+     2
+    ]
+   }
+  }
+ ]
+}

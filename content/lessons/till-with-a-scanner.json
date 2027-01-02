@@ -1,0 +1,377 @@
+{
+ "id": "till-with-a-scanner",
+ "order": 1011,
+ "minutes": 45,
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Barkodlu kasa",
+  "en": "A till with barcodes"
+ },
+ "summary": {
+  "tr": "Barkod okuyucu aslında hızlı yazan bir klavyedir. Kod gelir, program fiyatı dosyada bulur, ekran toplamı gösterir.",
+  "en": "A barcode scanner is really a keyboard that types fast. The code arrives, the program finds the price in a file and the display shows the total."
+ },
+ "project": {
+  "format": 1,
+  "name": "A till with barcodes",
+  "items": [
+   {
+    "uid": "pi",
+    "item": "raspberry-pi/zero-2-w",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-170",
+    "at": [
+     -71.7,
+     -2.15
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "show",
+    "item": "pimoroni/four-letter-phat",
+    "at": [
+     89.1,
+     0.65
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "pay",
+    "item": "generic/push-button-6mm",
+    "at": [
+     -51.99,
+     11.49
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "beep",
+    "item": "generic/buzzer-module-low-trigger",
+    "at": [
+     38.55,
+     -47
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "pi",
+     "5V_1"
+    ],
+    "to": [
+     "show",
+     "5V"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "pi",
+     "3V3_1"
+    ],
+    "to": [
+     "show",
+     "3V3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "pi",
+     "GPIO2"
+    ],
+    "to": [
+     "show",
+     "SDA"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "pi",
+     "GPIO3"
+    ],
+    "to": [
+     "show",
+     "SCL"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "pi",
+     "GND1"
+    ],
+    "to": [
+     "show",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "pi",
+     "3V3_2"
+    ],
+    "to": [
+     "beep",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "pi",
+     "GPIO24"
+    ],
+    "to": [
+     "beep",
+     "IO"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "pi",
+     "GND4"
+    ],
+    "to": [
+     "beep",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "pi",
+     "GPIO17"
+    ],
+    "to": [
+     "bb",
+     "j8"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "pi",
+     "GND3"
+    ],
+    "to": [
+     "bb",
+     "j10"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Ekranı tak",
+    "en": "Put on the display"
+   },
+   "text": {
+    "tr": "Four Letter pHAT, Pi'nin pinlerine doğrudan da oturur. Burada beş telle bağlı, çünkü düğme ve buzzer için pinler boş kalmalı. I2C ile konuşur, adresi 0x70'tir.",
+    "en": "The Four Letter pHAT can sit right on the pins of the Pi. Here it hangs on five wires, so that pins stay free for the button and the buzzer. It talks over I2C and its address is 0x70."
+   },
+   "pins": [
+    [
+     "show",
+     "SDA"
+    ],
+    [
+     "show",
+     "SCL"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Okuyucu bir klavyedir",
+    "en": "The scanner is a keyboard"
+   },
+   "text": {
+    "tr": "USB okuyucuyu küçük bir OTG adaptörüyle Pi'ye tak. Kodu okuyunca 13 rakamı ve Enter'ı yazar, input() de onu alır. Okuyucun yoksa rakamları kendin yaz.",
+    "en": "Plug a USB scanner into the Pi with a small OTG adapter. When it reads a code it types 13 digits and Enter, and input() takes them. Without a scanner you type the digits yourself."
+   },
+   "pins": [
+    [
+     "pi",
+     "5V_1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Son rakam bir denetçidir",
+    "en": "The last digit is a guard"
+   },
+   "text": {
+    "tr": "Rakamları sırayla 1 ve 3 ile çarpıp topla. Doğru bir barkodda sonuç 10'a tam bölünür. Yanlış okunan tek bir rakam toplamı bozar ve kasa iki kez öter.",
+    "en": "Multiply the digits by 1 and 3 in turn and add them up. With a correct barcode the sum can be divided by 10. One wrong digit breaks that, and the till beeps twice."
+   },
+   "pins": [
+    [
+     "beep",
+     "IO"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Çubukları seç",
+    "en": "Choose the bars"
+   },
+   "text": {
+    "tr": "Ekranın her harfi 14 çubuktur ve çip her harf için 16 bit saklar. Her bit bir çubuğu yakar: 0x01 üstteki çubuktur, 0x4000 ise noktadır. Dört yer 99,99'a kadar yeter.",
+    "en": "Each letter of the display has 14 bars, and the chip keeps 16 bits for each. Each bit lights one bar: 0x01 is the bar at the top and 0x4000 the dot. Four places are enough up to 99.99."
+   },
+   "pins": [
+    [
+     "show",
+     "SDA"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Öde",
+    "en": "Pay"
+   },
+   "text": {
+    "tr": "Düğme fişi yazar ve toplamı sıfırlar. Ürünleri ve fiyatları prices.csv dosyasında değiştir.",
+    "en": "The button prints the receipt and sets the total back to zero. Change the goods and prices in the file prices.csv."
+   },
+   "pins": [
+    [
+     "pay",
+     "2"
+    ]
+   ]
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "import csv\nfrom pathlib import Path\nfrom gpiozero import Button, Buzzer\nfrom smbus2 import SMBus\n\nDISPLAY = 0x70\nBARS = [0x3F, 0x06, 0xDB, 0xCF, 0xE6, 0xED, 0xFD, 0x07, 0xFF, 0xEF]  # 0'dan 9'a\nFILE = Path.home() / \"prices.csv\"\n\nbuzzer = Buzzer(24, active_high=False)\npay = Button(17)\nbus = SMBus(1)\nfor order in (0x21, 0x81, 0xE8):  # saat, ekran açık, orta parlaklık\n    bus.write_byte(DISPLAY, order)\n\nif not FILE.exists():\n    FILE.write_text(\"\"\"8690000000012,süt,1.25\n8690000000029,ekmek,0.90\n8690000000036,peynir,4.75\n\"\"\")\nwith open(FILE, newline=\"\") as file:\n    GOODS = {code: (name, round(float(price) * 100)) for code, name, price in csv.reader(file)}\n\nreceipt = []\n\ndef show(cents):\n    data = []\n    for place, digit in enumerate(f\"{cents / 100:5.2f}\".replace(\".\", \"\")):\n        bars = 0 if digit == \" \" else BARS[int(digit)]\n        if place == 1:\n            bars |= 0x4000\n        data += [bars & 255, bars >> 8]\n    bus.write_i2c_block_data(DISPLAY, 0, data)\n\ndef correct(code):\n    if len(code) != 13 or not code.isdigit():\n        return False\n    return sum(int(digit) * (3 if place % 2 else 1) for place, digit in enumerate(code)) % 10 == 0\n\ndef print_receipt():\n    for name, price in receipt:\n        print(f\"{name:10} {price / 100:6.2f}\")\n    print(f\"{'TOPLAM':10} {sum(price for _, price in receipt) / 100:6.2f}\")\n    receipt.clear()\n    show(0)\n\npay.when_pressed = print_receipt\nshow(0)\nwhile True:\n    code = input().strip()\n    if correct(code) and code in GOODS:\n        receipt.append(GOODS[code])\n        show(sum(price for _, price in receipt))\n        print(GOODS[code][0])\n        buzzer.beep(0.1, 0.1, n=1)\n    else:\n        buzzer.beep(0.3, 0.1, n=2)\n        print(\"Bu kodu bilmiyorum\")\n",
+  "en": "import csv\nfrom pathlib import Path\nfrom gpiozero import Button, Buzzer\nfrom smbus2 import SMBus\n\nDISPLAY = 0x70\nBARS = [0x3F, 0x06, 0xDB, 0xCF, 0xE6, 0xED, 0xFD, 0x07, 0xFF, 0xEF]  # from 0 to 9\nFILE = Path.home() / \"prices.csv\"\n\nbuzzer = Buzzer(24, active_high=False)\npay = Button(17)\nbus = SMBus(1)\nfor order in (0x21, 0x81, 0xE8):  # clock, display on, medium brightness\n    bus.write_byte(DISPLAY, order)\n\nif not FILE.exists():\n    FILE.write_text(\"\"\"8690000000012,milk,1.25\n8690000000029,bread,0.90\n8690000000036,cheese,4.75\n\"\"\")\nwith open(FILE, newline=\"\") as file:\n    GOODS = {code: (name, round(float(price) * 100)) for code, name, price in csv.reader(file)}\n\nreceipt = []\n\ndef show(cents):\n    data = []\n    for place, digit in enumerate(f\"{cents / 100:5.2f}\".replace(\".\", \"\")):\n        bars = 0 if digit == \" \" else BARS[int(digit)]\n        if place == 1:\n            bars |= 0x4000\n        data += [bars & 255, bars >> 8]\n    bus.write_i2c_block_data(DISPLAY, 0, data)\n\ndef correct(code):\n    if len(code) != 13 or not code.isdigit():\n        return False\n    return sum(int(digit) * (3 if place % 2 else 1) for place, digit in enumerate(code)) % 10 == 0\n\ndef print_receipt():\n    for name, price in receipt:\n        print(f\"{name:10} {price / 100:6.2f}\")\n    print(f\"{'TOTAL':10} {sum(price for _, price in receipt) / 100:6.2f}\")\n    receipt.clear()\n    show(0)\n\npay.when_pressed = print_receipt\nshow(0)\nwhile True:\n    code = input().strip()\n    if correct(code) and code in GOODS:\n        receipt.append(GOODS[code])\n        show(sum(price for _, price in receipt))\n        print(GOODS[code][0])\n        buzzer.beep(0.1, 0.1, n=1)\n    else:\n        buzzer.beep(0.3, 0.1, n=2)\n        print(\"I do not know this code\")\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Fiyatlar neden kuruş olarak tam sayı tutulur?",
+    "en": "Why are the prices kept in cents as whole numbers?"
+   },
+   "answer": {
+    "tr": "Bilgisayar 0,10 gibi ondalık sayıları tam yazamaz: 0.1 + 0.2 sonucu 0.30000000000000004 çıkar. Kuruşlarla toplama hep doğrudur.",
+    "en": "A computer cannot write decimals like 0.10 exactly: 0.1 + 0.2 gives 0.30000000000000004. With whole cents the sum is always right."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.5,
+   "lit": {
+    "show.0a": false,
+    "show.1a": true,
+    "show.1dp": true,
+    "show.3a": true
+   },
+   "sounds": {
+    "beep": false
+   }
+  },
+  {
+   "send": "8690000000012",
+   "run": 0.05,
+   "said": "milk",
+   "sounds": {
+    "beep": [
+     2000,
+     2600
+    ]
+   }
+  },
+  {
+   "run": 0.3,
+   "lit": {
+    "show.1a": false,
+    "show.1b": true,
+    "show.1dp": true,
+    "show.2a": true,
+    "show.2c": false,
+    "show.3c": true
+   },
+   "sounds": {
+    "beep": false
+   }
+  },
+  {
+   "send": "8690000000021",
+   "run": 1,
+   "said": "I do not know this code"
+  },
+  {
+   "send": "8690000000029",
+   "run": 0.5,
+   "said": "bread"
+  },
+  {
+   "hold": {
+    "pay": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.3,
+   "said": [
+    "milk",
+    "1.25",
+    "bread",
+    "0.90",
+    "TOTAL",
+    "2.15"
+   ],
+   "lit": {
+    "show.1a": true,
+    "show.3a": true
+   }
+  },
+  {
+   "hold": {
+    "pay": {}
+   },
+   "run": 0.2
+  },
+  {
+   "send": "8690000000012",
+   "run": 0.5,
+   "said": "milk",
+   "lit": {
+    "show.1a": false,
+    "show.1b": true,
+    "show.1dp": true
+   }
+  }
+ ]
+}

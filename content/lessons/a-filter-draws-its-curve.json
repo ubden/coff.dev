@@ -1,0 +1,467 @@
+{
+ "id": "a-filter-draws-its-curve",
+ "order": 1066,
+ "minutes": 40,
+ "topic": "sensors",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Filtre eğrisini çiziyor",
+  "en": "A filter draws its curve"
+ },
+ "summary": {
+  "tr": "AD9833 yedi dalga dener, Uno her birinden ne kadarının geçtiğini ölçer: yavaşlar geçer, hızlılar söner.",
+  "en": "The AD9833 tries seven waves and the Uno measures how much of each comes through: slow ones pass, quick ones fade."
+ },
+ "project": {
+  "format": 1,
+  "name": "A filter draws its curve",
+  "items": [
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -52
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "wave",
+    "item": "generic/ad9833-module",
+    "at": [
+     93.76,
+     -39.34
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     110.35,
+     -14.72
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 10000
+    }
+   },
+   {
+    "uid": "choice",
+    "item": "generic/slide-switch",
+    "at": [
+     122.93,
+     -28.34
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "c1",
+    "item": "generic/capacitor-ceramic",
+    "at": [
+     140.15,
+     -31.74
+    ],
+    "rot": 0,
+    "props": {
+     "nanofarads": 100
+    }
+   },
+   {
+    "uid": "c2",
+    "item": "generic/capacitor-ceramic",
+    "at": [
+     150.31,
+     -31.74
+    ],
+    "rot": 0,
+    "props": {
+     "nanofarads": 10
+    }
+   },
+   {
+    "uid": "go",
+    "item": "generic/push-button-6mm",
+    "at": [
+     161.15,
+     -29.01
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "uno",
+     "5V"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "uno",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "a3"
+    ],
+    "to": [
+     "bb",
+     "L+3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "a4"
+    ],
+    "to": [
+     "bb",
+     "L-4"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a21"
+    ],
+    "to": [
+     "bb",
+     "L-18"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "a25"
+    ],
+    "to": [
+     "bb",
+     "L-21"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "a30"
+    ],
+    "to": [
+     "bb",
+     "L-24"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "uno",
+     "D11"
+    ],
+    "to": [
+     "bb",
+     "b5"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "uno",
+     "D13"
+    ],
+    "to": [
+     "bb",
+     "c6"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "uno",
+     "D10"
+    ],
+    "to": [
+     "bb",
+     "a7"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "d12"
+    ],
+    "to": [
+     "bb",
+     "d15"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "c14"
+    ],
+    "to": [
+     "bb",
+     "c20"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "a16"
+    ],
+    "to": [
+     "bb",
+     "a24"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "uno",
+     "A0"
+    ],
+    "to": [
+     "bb",
+     "a12"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "uno",
+     "D4"
+    ],
+    "to": [
+     "bb",
+     "b28"
+    ],
+    "color": "white"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Dalga üreten çip",
+    "en": "A chip that makes waves"
+   },
+   "text": {
+    "tr": "AD9833, söylediğin frekansta düzgün bir sinüs dalgası yapar. Dalga 0,6 V yüksektir; Uno frekansı D10, D11 ve D13'ten gönderir.",
+    "en": "The AD9833 makes a clean sine wave of the frequency you tell it. The wave is 0.6 V high; the Uno sends the frequency over D10, D11 and D13."
+   },
+   "pins": [
+    [
+     "wave",
+     "OUT"
+    ],
+    [
+     "wave",
+     "DAT"
+    ],
+    [
+     "wave",
+     "CLK"
+    ],
+    [
+     "wave",
+     "FNC"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Filtre",
+    "en": "The filter"
+   },
+   "text": {
+    "tr": "Kondansatör 10 kΩ üzerinden dolar. Yavaş dalgaya yetişir, hızlı dalgaya yetişemez. Sınır: 1 / (6,28 × 10 000 Ω × 0,0000001 F) = 159 Hz.",
+    "en": "The capacitor fills through the 10 kΩ. It keeps up with a slow wave but not with a quick one. The limit: 1 / (6.28 × 10 000 Ω × 0.0000001 F) = 159 Hz."
+   },
+   "pins": [
+    [
+     "r1",
+     "1"
+    ],
+    [
+     "r1",
+     "2"
+    ],
+    [
+     "choice",
+     "2"
+    ],
+    [
+     "c1",
+     "1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Ölç",
+    "en": "Measure"
+   },
+   "text": {
+    "tr": "Uno 60 ms boyunca A0'ı okur, en büyük ve en küçük değeri tutar. Aradaki fark dalganın yüksekliğidir. 20 Hz'in yüksekliği yüzde 100 sayılır.",
+    "en": "For 60 ms the Uno reads A0 and keeps the largest and the smallest value. The difference is the height of the wave. The height at 20 Hz counts as 100 percent."
+   },
+   "pins": [
+    [
+     "uno",
+     "A0"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Eğriyi oku",
+    "en": "Read the curve"
+   },
+   "text": {
+    "tr": "Düğmeye bas, seri pencerede eğri belirir. 160 Hz'te yüzde 70 kalır: sınırın anlamı budur. Ondan sonra frekans iki katına çıktıkça yükseklik yaklaşık yarıya iner.",
+    "en": "Press the button and the curve appears in the serial window. At 160 Hz 70 percent are left: that is what the limit means. Beyond it the height roughly halves each time the frequency doubles."
+   },
+   "pins": [
+    [
+     "go",
+     "1"
+    ],
+    [
+     "uno",
+     "D4"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Sınırı kaydır",
+    "en": "Move the limit"
+   },
+   "text": {
+    "tr": "Anahtarı çevir: 10 nF on kat küçüktür, sınır 1590 Hz olur. Yeniden ölç; 1280 Hz artık yüzde 12 değil, yüzde 77 geçer.",
+    "en": "Move the switch: 10 nF are ten times less, and the limit becomes 1590 Hz. Measure again; at 1280 Hz now 77 percent come through and not 12."
+   },
+   "pins": [
+    [
+     "choice",
+     "3"
+    ],
+    [
+     "c2",
+     "1"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <MD_AD9833.h>\n\nconst int GO_KEY = 4;\nMD_AD9833 wave(10);\n\n// Dalganın tepesi ile dibi arası\nint waveHeight() {\n  int low = 1023, high = 0;\n  unsigned long start = millis();\n  while (millis() - start < 60) {\n    int now = analogRead(A0);\n    low = min(low, now);\n    high = max(high, now);\n  }\n  return high - low;\n}\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(GO_KEY, INPUT_PULLUP);\n  analogReference(INTERNAL);  // Dalga 0,65 V'u geçmez, 1,1 V'luk cetvel yeter\n  wave.begin();\n  wave.setMode(MD_AD9833::MODE_SINE);\n  Serial.println(\"Düğmeye bas.\");\n}\n\nvoid loop() {\n  if (digitalRead(GO_KEY) == HIGH) return;\n  int full = 0;\n  for (int hertz = 20; hertz <= 1280; hertz *= 2) {\n    wave.setFrequency(MD_AD9833::CHAN_0, hertz);\n    delay(20);\n    int height = waveHeight();\n    if (hertz == 20) full = height;  // En yavaş dalga yüzde yüz sayılır\n    int percent = 100L * height / full;\n    Serial.print(hertz);\n    Serial.print(\" Hz\\t\");\n    for (int i = 0; i < percent; i += 5) Serial.print('#');\n    Serial.print(' ');\n    Serial.println(percent);\n  }\n  Serial.println();\n}\n",
+  "en": "#include <MD_AD9833.h>\n\nconst int GO_KEY = 4;\nMD_AD9833 wave(10);\n\n// From the top of the wave to its bottom\nint waveHeight() {\n  int low = 1023, high = 0;\n  unsigned long start = millis();\n  while (millis() - start < 60) {\n    int now = analogRead(A0);\n    low = min(low, now);\n    high = max(high, now);\n  }\n  return high - low;\n}\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(GO_KEY, INPUT_PULLUP);\n  analogReference(INTERNAL);  // The wave stays below 0.65 V, so a ruler of 1.1 V will do\n  wave.begin();\n  wave.setMode(MD_AD9833::MODE_SINE);\n  Serial.println(\"Press the button.\");\n}\n\nvoid loop() {\n  if (digitalRead(GO_KEY) == HIGH) return;\n  int full = 0;\n  for (int hertz = 20; hertz <= 1280; hertz *= 2) {\n    wave.setFrequency(MD_AD9833::CHAN_0, hertz);\n    delay(20);\n    int height = waveHeight();\n    if (hertz == 20) full = height;  // The slowest wave counts as a hundred percent\n    int percent = 100L * height / full;\n    Serial.print(hertz);\n    Serial.print(\" Hz\\t\");\n    for (int i = 0; i < percent; i += 5) Serial.print('#');\n    Serial.print(' ');\n    Serial.println(percent);\n  }\n  Serial.println();\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "159 Hz'lik sınırı yaklaşık iki katına nasıl çıkarırsın?",
+    "en": "How could you about double the limit of 159 Hz?"
+   },
+   "answer": {
+    "tr": "Direnci ya da kondansatörü yarıya indir: 10 kΩ yerine 4,7 kΩ takarsan sınır 339 Hz olur. Sınırı ikisinin çarpımı belirler.",
+    "en": "Halve the resistor or the capacitor: with 4.7 kΩ in place of the 10 kΩ the limit becomes 339 Hz. What counts is the product of the two."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.2,
+   "said": "Press the button."
+  },
+  {
+   "hold": {
+    "go": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "go": {}
+   },
+   "run": 0.8,
+   "said": [
+    "160 Hz\t############## 70",
+    "1280 Hz\t### 12"
+   ]
+  },
+  {
+   "hold": {
+    "choice": {
+     "closed": [
+      1
+     ]
+    },
+    "go": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "choice": {
+     "closed": [
+      1
+     ]
+    },
+    "go": {}
+   },
+   "run": 0.8,
+   "said": "1280 Hz\t################ 77"
+  }
+ ]
+}

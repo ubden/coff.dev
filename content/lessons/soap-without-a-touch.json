@@ -1,0 +1,409 @@
+{
+ "id": "soap-without-a-touch",
+ "order": 1088,
+ "minutes": 45,
+ "topic": "motors",
+ "level": "middle",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Dokunmadan sabun",
+  "en": "Soap without a touch"
+ },
+ "summary": {
+  "tr": "Elini şişenin altına tut, motor pompaya senin yerine basar. Her ele yalnız bir damla düşer, elini orada unutsan bile.",
+  "en": "Hold your hand under the bottle and a motor presses the pump for you. Each hand gets one portion, even if you leave it there."
+ },
+ "project": {
+  "format": 1,
+  "name": "Soap without a touch",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0,
+    "feed": "computer"
+   },
+   {
+    "uid": "eye",
+    "item": "adafruit/vl6180x-breakout",
+    "at": [
+     103.3,
+     77.8
+    ],
+    "rot": 180
+   },
+   {
+    "uid": "press",
+    "item": "dsservo/ds3115",
+    "at": [
+     122,
+     -103.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "supply",
+    "item": "mean-well/sga12e05-p1j",
+    "at": [
+     188,
+     -24
+    ],
+    "rot": 180
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "uno",
+     "5V"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "uno",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "eye",
+     "VIN"
+    ],
+    "to": [
+     "bb",
+     "L+6"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "eye",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "L-11"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "uno",
+     "A5"
+    ],
+    "to": [
+     "eye",
+     "SCL"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "uno",
+     "A4"
+    ],
+    "to": [
+     "eye",
+     "SDA"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "supply",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "R+25"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "supply",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "R-25"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "L-23"
+    ],
+    "to": [
+     "bb",
+     "R-23"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "press",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "R+15"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "press",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "R-14"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "uno",
+     "D9"
+    ],
+    "to": [
+     "press",
+     "Signal"
+    ],
+    "color": "orange"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Burnunun dibini gören göz",
+    "en": "An eye for very close things"
+   },
+   "text": {
+    "tr": "VL6180X bir ışık çakar ve geri gelmesini bekler. İlk 10 santimetreyi milimetreyle ölçer, daha uzağı görmez. Burada bu iyidir: lavaboyu ve yoldan geçeni değil, yalnız eli görür. HC-SR04 ise ilk 2 santimetrede kördür. Az akım ister: saniyede 10 ölçümde 1,7 mA.",
+    "en": "The VL6180X sends a flash of light and waits for it to come back. It measures the first 10 centimetres to the millimetre and sees nothing further away. Here that is good: it notices the hand and not the basin or people who pass. An HC-SR04 is blind in the first 2 centimetres. It needs little: 1.7 mA at 10 measurements a second."
+   },
+   "pins": [
+    [
+     "eye",
+     "SDA"
+    ],
+    [
+     "eye",
+     "SCL"
+    ],
+    [
+     "eye",
+     "VIN"
+    ],
+    [
+     "eye",
+     "GND"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Hangi servo basabilir?",
+    "en": "Which servo is strong enough?"
+   },
+   "text": {
+    "tr": "Pompanın başına mutfak tartısının üstünde bas: çoğu 1,5 kilo ister. Servo ipi 2 santimetrelik bir kolla çekerse 1,5 × 2 = 3 kg·cm gerekir. SG90 en çok 1,8 verir, takılır. DS3115'in 15'i bol bol yeter; elinde MG996R varsa o da olur.",
+    "en": "Press the pump on a kitchen scale: most want 1.5 kilos. If the servo pulls the string with an arm of 2 centimetres, it needs 1.5 × 2 = 3 kg·cm. An SG90 gives 1.8 at most and gets stuck. The 15 of a DS3115 are plenty; if you have an MG996R, that will do too."
+   },
+   "pins": [
+    [
+     "press",
+     "VCC"
+    ],
+    [
+     "press",
+     "GND"
+    ],
+    [
+     "press",
+     "Signal"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Güçlü motora ayrı kaynak",
+    "en": "A strong motor needs a real supply"
+   },
+   "text": {
+    "tr": "Takılan servo 1,6 A çeker; Uno'nun 5V pini bunu taşıyamaz. 5 V'luk adaptör üstteki rayı ve servoyu besler, alttaki ray Uno'dan gelir. İki artı birbirine değmez, iki GND ise birleşir: yoksa servo sinyali anlamaz.",
+    "en": "When this servo is blocked it takes 1.6 A, too much for the 5V pin of the Uno. The adapter of 5 V feeds the upper rail with the servo, and the lower rail comes from the Uno. The two plus rails never touch, but the two GND are joined, or the servo would not understand the signal."
+   },
+   "pins": [
+    [
+     "supply",
+     "+"
+    ],
+    [
+     "supply",
+     "-"
+    ],
+    [
+     "uno",
+     "5V"
+    ],
+    [
+     "uno",
+     "GND2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Bir ele bir damla",
+    "en": "One portion for one hand"
+   },
+   "text": {
+    "tr": "Program eli görünce bir kez basar ve given değişkenini true yapar. El yarım saniye yok olana kadar bir daha basmaz. Basmadan önce attach, bitince detach çalışır: servo boşta vızıldamaz ve akım çekmez.",
+    "en": "When the program sees a hand, it presses once and sets given to true. It does not press again until the hand has been away for half a second. It calls attach before the push and detach after it, so the servo does not hum and takes no current while it rests."
+   },
+   "pins": [
+    [
+     "press",
+     "Signal"
+    ],
+    [
+     "uno",
+     "D9"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Kutuyu kur",
+    "en": "Build it"
+   },
+   "text": {
+    "tr": "Şişeyi dar bir tahta kutuya sıkıştır. İpi pompanın başından geçirip servonun koluna bağla, sensörü musluk ucunun yanına yüzü aşağı bakacak biçimde tak. Camını şeffaf bantla kapatma, ışık banttan geri döner. Parmağını pompanın altına sokma: bu servo acıtır.",
+    "en": "Wedge the bottle into a narrow wooden box. Lead a string over the head of the pump to the arm of the servo, and fix the sensor beside the spout, looking down. Do not cover it with tape, the light would bounce back from it. Keep fingers out from under the pump: this servo hurts."
+   }
+  }
+ ],
+ "code": {
+  "tr": "#include <Wire.h>\n#include <Servo.h>\n#include <Adafruit_VL6180X.h>\n\nconst int SERVO_PIN = 9;\nconst int UP = 10, DOWN = 75;      // kolun iki ucu, derece\nconst int HAND = 80;               // mm; bundan yakını eldir\n\nAdafruit_VL6180X eye;\nServo arm;\nbool given = false;                // bu el sabununu aldı mı?\nunsigned long lastSeen = 0;\nint portions = 0;\n\nbool handIsThere() {\n  int mm = eye.readRange();\n  return eye.readRangeStatus() == VL6180X_ERROR_NONE && mm < HAND;\n}\n\nvoid giveSoap() {\n  arm.attach(SERVO_PIN, 500, 2500);\n  for (int a = UP; a <= DOWN; a += 5) {   // yavaş bas, sabun sıçramasın\n    arm.write(a);\n    delay(25);\n  }\n  delay(200);\n  arm.write(UP);\n  delay(400);\n  arm.detach();\n}\n\nvoid setup() {\n  Serial.begin(9600);\n  if (!eye.begin()) {\n    Serial.println(\"VL6180X yok, kabloları denetle\");\n    while (true) delay(100);\n  }\n  arm.attach(SERVO_PIN, 500, 2500);\n  arm.write(UP);\n  delay(400);\n  arm.detach();\n}\n\nvoid loop() {\n  if (handIsThere()) {\n    lastSeen = millis();\n    if (!given) {\n      given = true;\n      giveSoap();\n      portions++;\n      Serial.print(\"sabun \");\n      Serial.println(portions);\n      lastSeen = millis();\n    }\n  } else if (millis() - lastSeen > 500) {\n    given = false;\n  }\n  delay(20);\n}\n",
+  "en": "#include <Wire.h>\n#include <Servo.h>\n#include <Adafruit_VL6180X.h>\n\nconst int SERVO_PIN = 9;\nconst int UP = 10, DOWN = 75;      // the two ends of the arm, in degrees\nconst int HAND = 80;               // mm; anything closer is a hand\n\nAdafruit_VL6180X eye;\nServo arm;\nbool given = false;                // has this hand got its soap?\nunsigned long lastSeen = 0;\nint portions = 0;\n\nbool handIsThere() {\n  int mm = eye.readRange();\n  return eye.readRangeStatus() == VL6180X_ERROR_NONE && mm < HAND;\n}\n\nvoid giveSoap() {\n  arm.attach(SERVO_PIN, 500, 2500);\n  for (int a = UP; a <= DOWN; a += 5) {   // press slowly, so that nothing splashes\n    arm.write(a);\n    delay(25);\n  }\n  delay(200);\n  arm.write(UP);\n  delay(400);\n  arm.detach();\n}\n\nvoid setup() {\n  Serial.begin(9600);\n  if (!eye.begin()) {\n    Serial.println(\"No VL6180X, check the wires\");\n    while (true) delay(100);\n  }\n  arm.attach(SERVO_PIN, 500, 2500);\n  arm.write(UP);\n  delay(400);\n  arm.detach();\n}\n\nvoid loop() {\n  if (handIsThere()) {\n    lastSeen = millis();\n    if (!given) {\n      given = true;\n      giveSoap();\n      portions++;\n      Serial.print(\"soap \");\n      Serial.println(portions);\n      lastSeen = millis();\n    }\n  } else if (millis() - lastSeen > 500) {\n    given = false;\n  }\n  delay(20);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Sabun şişesi bitince bunu kim haber verir?",
+    "en": "Who tells you that the bottle is empty?"
+   },
+   "answer": {
+    "tr": "Program zaten sayıyor: portions. 300 mililitrelik bir şişe, her basışta 1,5 mililitre verirse 200 kez yeter. 180'de bir LED yak ve şişeyi değiştirince sayacı düğmeyle sıfırla. Sayıyı EEPROM'a yazarsan elektrik kesilince de unutulmaz.",
+    "en": "The program already counts: portions. A bottle of 300 millilitres that gives 1.5 with each push lasts 200 times. Light an LED at 180 and set the count back with a button when you change the bottle. Written into the EEPROM the number also survives a power cut."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "eye": {
+     "sense": {
+      "centimetres": 30
+     }
+    }
+   },
+   "run": 0.8,
+   "degrees": {
+    "press": [
+     5,
+     15
+    ]
+   },
+   "unsaid": "soap"
+  },
+  {
+   "hold": {
+    "eye": {
+     "sense": {
+      "centimetres": 5
+     }
+    }
+   },
+   "run": 0.5,
+   "degrees": {
+    "press": [
+     55,
+     80
+    ]
+   }
+  },
+  {
+   "run": 1.6,
+   "said": "soap 1",
+   "unsaid": "soap 2",
+   "degrees": {
+    "press": [
+     5,
+     15
+    ]
+   }
+  },
+  {
+   "hold": {
+    "eye": {
+     "sense": {
+      "centimetres": 30
+     }
+    }
+   },
+   "run": 0.8
+  },
+  {
+   "hold": {
+    "eye": {
+     "sense": {
+      "centimetres": 4
+     }
+    }
+   },
+   "run": 1.3,
+   "said": "soap 2"
+  }
+ ]
+}

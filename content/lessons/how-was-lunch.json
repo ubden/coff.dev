@@ -1,0 +1,376 @@
+{
+ "id": "how-was-lunch",
+ "order": 999,
+ "minutes": 35,
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Yemek nasıldı?",
+  "en": "How was lunch?"
+ },
+ "summary": {
+  "tr": "Yemekhane çıkışında üç düğme: iyi, orta, kötü. Her oy saatiyle dosyaya yazılır ve günün sonucu çubuklarla görünür.",
+  "en": "Three buttons at the door of the canteen: good, so-so, bad. Every vote goes into a file with its time, and bars show the result of the day."
+ },
+ "project": {
+  "format": 1,
+  "name": "How was lunch?",
+  "items": [
+   {
+    "uid": "pi",
+    "item": "raspberry-pi/3-model-b-plus",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     1.5,
+     -82.3
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "good",
+    "item": "generic/push-button-6mm",
+    "at": [
+     16.23,
+     -59.31
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "soso",
+    "item": "generic/push-button-6mm",
+    "at": [
+     34.01,
+     -59.31
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bad",
+    "item": "generic/push-button-6mm",
+    "at": [
+     51.79,
+     -59.31
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     61.95,
+     -47.56
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 330
+    }
+   },
+   {
+    "uid": "thanks",
+    "item": "generic/led-5mm",
+    "at": [
+     71.08,
+     -63.04
+    ],
+    "rot": 0,
+    "props": {
+     "color": "green"
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "pi",
+     "GND3"
+    ],
+    "to": [
+     "bb",
+     "L-8"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "pi",
+     "GPIO22"
+    ],
+    "to": [
+     "bb",
+     "a5"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "a7"
+    ],
+    "to": [
+     "bb",
+     "L-5"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "pi",
+     "GPIO23"
+    ],
+    "to": [
+     "bb",
+     "a12"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a14"
+    ],
+    "to": [
+     "bb",
+     "L-10"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "pi",
+     "GPIO24"
+    ],
+    "to": [
+     "bb",
+     "a19"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "a21"
+    ],
+    "to": [
+     "bb",
+     "L-16"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "pi",
+     "GPIO17"
+    ],
+    "to": [
+     "bb",
+     "a23"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "a28"
+    ],
+    "to": [
+     "bb",
+     "L-22"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Üç düğme",
+    "en": "Three buttons"
+   },
+   "text": {
+    "tr": "Düğmeler GPIO22, GPIO23 ve GPIO24'e gider. Yanlarına gülen, düz ve üzgün bir yüz çiz.",
+    "en": "The buttons go to GPIO22, GPIO23 and GPIO24. Draw a happy, a plain and a sad face next to them."
+   },
+   "pins": [
+    [
+     "good",
+     "2"
+    ],
+    [
+     "soso",
+     "2"
+    ],
+    [
+     "bad",
+     "2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Oy bir satırdır",
+    "en": "A vote is a line"
+   },
+   "text": {
+    "tr": "Dosya \"a\" ile açılır: yeni satır sona eklenir, eskiler silinmez. Program kapansa da oylar kartta kalır.",
+    "en": "The file is opened with \"a\": a new line goes to the end and the old ones stay. The votes are on the card even if the program stops."
+   },
+   "pins": [
+    [
+     "pi",
+     "5V_1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Aynı kişi on kez basmasın",
+    "en": "One person, one vote"
+   },
+   "text": {
+    "tr": "Oydan sonra ışık yanar ve düğmeler 2 saniye dinlenir. Bu, arka arkaya basmayı yavaşlatır; yine de bir anket hiçbir zaman tam güvenilir değildir.",
+    "en": "After a vote the light comes on and the buttons rest for 2 seconds. That slows down repeated pressing; still, no survey is completely reliable."
+   },
+   "pins": [
+    [
+     "thanks",
+     "A"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Say ve çiz",
+    "en": "Count and draw"
+   },
+   "text": {
+    "tr": "Counter bir listede her şeyin kaç kez geçtiğini sayar. Yüzde, o oyun sayısı bölü bütün oylardır. Dosyayı sonra bir tablo programında da açabilirsin.",
+    "en": "Counter counts how often each thing is in a list. The percentage is the number of those votes divided by all votes. You can open the file in a spreadsheet later."
+   },
+   "pins": [
+    [
+     "good",
+     "2"
+    ],
+    [
+     "soso",
+     "2"
+    ],
+    [
+     "bad",
+     "2"
+    ]
+   ]
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "import csv\nfrom collections import Counter\nfrom datetime import datetime\nfrom pathlib import Path\nfrom time import sleep\nfrom gpiozero import LED, Button\n\nFILE = Path.home() / \"lunch.csv\"\nNAMES = {\"good\": \"iyi \", \"soso\": \"orta\", \"bad\": \"kötü  \"}\nbuttons = {\"good\": Button(22), \"soso\": Button(23), \"bad\": Button(24)}\nthanks = LED(17)\n\ndef save(vote):\n    with open(FILE, \"a\", newline=\"\") as file:\n        now = datetime.now()\n        csv.writer(file).writerow([now.date(), f\"{now:%H:%M}\", vote])\n\ndef show():\n    today = str(datetime.now().date())\n    with open(FILE, newline=\"\") as file:\n        votes = Counter(vote for day, clock, vote in csv.reader(file) if day == today)\n    for vote, name in NAMES.items():\n        part = votes[vote] / sum(votes.values())\n        print(f\"{name} {part:4.0%} {'#' * round(part * 20)}\")\n    print()\n\nwhile True:\n    for vote, button in buttons.items():\n        if button.is_pressed:\n            save(vote)\n            show()\n            thanks.on()\n            sleep(2)\n            thanks.off()\n    sleep(0.02)\n",
+  "en": "import csv\nfrom collections import Counter\nfrom datetime import datetime\nfrom pathlib import Path\nfrom time import sleep\nfrom gpiozero import LED, Button\n\nFILE = Path.home() / \"lunch.csv\"\nNAMES = {\"good\": \"good \", \"soso\": \"so-so\", \"bad\": \"bad  \"}\nbuttons = {\"good\": Button(22), \"soso\": Button(23), \"bad\": Button(24)}\nthanks = LED(17)\n\ndef save(vote):\n    with open(FILE, \"a\", newline=\"\") as file:\n        now = datetime.now()\n        csv.writer(file).writerow([now.date(), f\"{now:%H:%M}\", vote])\n\ndef show():\n    today = str(datetime.now().date())\n    with open(FILE, newline=\"\") as file:\n        votes = Counter(vote for day, clock, vote in csv.reader(file) if day == today)\n    for vote, name in NAMES.items():\n        part = votes[vote] / sum(votes.values())\n        print(f\"{name} {part:4.0%} {'#' * round(part * 20)}\")\n    print()\n\nwhile True:\n    for vote, button in buttons.items():\n        if button.is_pressed:\n            save(vote)\n            show()\n            thanks.on()\n            sleep(2)\n            thanks.off()\n    sleep(0.02)\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "10 kişi \"iyi\" dedi, oran %100. Bu, yemeği herkes sevdi demek midir?",
+    "en": "10 people pressed \"good\", so it is 100 %. Did everybody like the meal?"
+   },
+   "answer": {
+    "tr": "Hayır. Yalnız düğmeye basanları bilirsin. 200 kişi yediyse 190'ının ne düşündüğünü bu dosya söylemez.",
+    "en": "No. You only know those who pressed. If 200 people ate, this file does not tell what 190 of them think."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.3,
+   "lit": {
+    "thanks": false
+   }
+  },
+  {
+   "hold": {
+    "good": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.3,
+   "lit": {
+    "thanks": true
+   },
+   "said": [
+    "good  100%",
+    "bad     0%"
+   ]
+  },
+  {
+   "hold": {
+    "good": {}
+   },
+   "run": 2.1,
+   "lit": {
+    "thanks": false
+   }
+  },
+  {
+   "hold": {
+    "bad": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.3,
+   "said": [
+    "good   50% ##########",
+    "bad    50% ##########"
+   ]
+  },
+  {
+   "hold": {
+    "bad": {}
+   },
+   "run": 2.1
+  },
+  {
+   "hold": {
+    "good": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.3,
+   "said": [
+    "good   67%",
+    "so-so   0%",
+    "bad    33%"
+   ]
+  },
+  {
+   "hold": {
+    "good": {}
+   },
+   "run": 0.5,
+   "lit": {
+    "thanks": true
+   }
+  }
+ ]
+}

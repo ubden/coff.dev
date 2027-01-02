@@ -1,0 +1,311 @@
+{
+ "id": "diary-that-spares-the-card",
+ "order": 1016,
+ "minutes": 35,
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Kartı yormayan günlük",
+  "en": "A diary that spares the card"
+ },
+ "summary": {
+  "tr": "Her saniye ölçer ama hafıza kartına yalnız on ölçümde bir yazar. Program biterken elinde kalanı da kaydeder.",
+  "en": "It measures every second but writes to the memory card only after ten measurements. When the program ends it saves what is left."
+ },
+ "project": {
+  "format": 1,
+  "name": "A diary that spares the card",
+  "items": [
+   {
+    "uid": "pi",
+    "item": "raspberry-pi/zero-w",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     -9.45,
+     -82.3
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "air",
+    "item": "sparkfun/tmp102-breakout",
+    "at": [
+     2.07,
+     -65.31
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     33.22,
+     -47.56
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 330
+    }
+   },
+   {
+    "uid": "pen",
+    "item": "generic/led-5mm",
+    "at": [
+     42.35,
+     -63.04
+    ],
+    "rot": 0,
+    "props": {
+     "color": "yellow"
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "pi",
+     "3V3_1"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "pi",
+     "GND3"
+    ],
+    "to": [
+     "bb",
+     "L-10"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "a4"
+    ],
+    "to": [
+     "bb",
+     "L-2"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "a5"
+    ],
+    "to": [
+     "bb",
+     "L+3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "pi",
+     "GPIO2"
+    ],
+    "to": [
+     "bb",
+     "a6"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "pi",
+     "GPIO3"
+    ],
+    "to": [
+     "bb",
+     "a7"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "a9"
+    ],
+    "to": [
+     "bb",
+     "L-6"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "pi",
+     "GPIO17"
+    ],
+    "to": [
+     "bb",
+     "a16"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "a21"
+    ],
+    "to": [
+     "bb",
+     "L-16"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Kartın ömrü",
+    "en": "The life of a card"
+   },
+   "text": {
+    "tr": "Hafıza kartının her yeri ancak belli sayıda yazılabilir. Saniyede bir yazmak günde 86 400 yazma demektir. Onar onar yazınca bu 8640 olur.",
+    "en": "Every place on a memory card can only be written a limited number of times. Once a second means 86,400 writes a day. Ten at a time makes that 8640."
+   },
+   "pins": [
+    [
+     "pi",
+     "5V_1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Sensörü oku",
+    "en": "Read the sensor"
+   },
+   "text": {
+    "tr": "TMP102 sıcaklığı iki baytta verir. ADD0 GND'deyken adresi 0x48'dir. Sayının üst 12 biti işe yarar ve bir basamak 0,0625 derecedir.",
+    "en": "The TMP102 gives the temperature in two bytes. With ADD0 at GND its address is 0x48. The upper 12 bits count, and one step is 0.0625 degrees."
+   },
+   "pins": [
+    [
+     "air",
+     "SDA"
+    ],
+    [
+     "air",
+     "SCL"
+    ],
+    [
+     "air",
+     "ADD0"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Önce biriktir",
+    "en": "Collect first"
+   },
+   "text": {
+    "tr": "Satırlar önce rows listesinde, yani hafızada durur. On olunca hepsi birden karta gider ve ışık kısa yanar. Elektrik birden giderse on satır kadar veri kaybolur.",
+    "en": "The rows first wait in the list rows, in memory. When there are ten, all go to the card at once and the light flashes. If the power fails, about ten rows are lost."
+   },
+   "pins": [
+    [
+     "pen",
+     "A"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Düzgün bitir",
+    "en": "End it properly"
+   },
+   "text": {
+    "tr": "Ctrl+C'ye basınca Python KeyboardInterrupt verir, Pi kapanırken ise program SIGTERM alır. İkisinde de finally bölümü çalışır ve kalan satırları yazar.",
+    "en": "With Ctrl+C Python raises KeyboardInterrupt, and when the Pi shuts down the program gets SIGTERM. In both cases the part under finally runs and writes the rows that are left."
+   },
+   "pins": [
+    [
+     "pen",
+     "A"
+    ],
+    [
+     "pi",
+     "GPIO17"
+    ]
+   ]
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "import signal\nimport struct\nimport sys\nimport time\nfrom datetime import datetime\nfrom pathlib import Path\nfrom gpiozero import LED\nfrom smbus2 import SMBus\n\nFILE = Path.home() / \"warmth.csv\"\nTOGETHER = 10\npen = LED(17)\nrows = []\n\ndef celsius(bus):\n    raw = bytes(bus.read_i2c_block_data(0x48, 0, 2))\n    return (struct.unpack(\">h\", raw)[0] >> 4) * 0.0625\n\ndef write():\n    with open(FILE, \"a\") as file:\n        file.writelines(rows)\n    print(len(rows), \"satır yazıldı\")\n    rows.clear()\n\ndef stop(number, frame):\n    sys.exit()\n\nsignal.signal(signal.SIGTERM, stop)  # Pi kapanırken gelir\n\ntry:\n    with SMBus(1) as bus:\n        while True:\n            rows.append(f\"{datetime.now():%H:%M:%S},{celsius(bus):.2f}\\n\")\n            if len(rows) == TOGETHER:\n                write()\n                pen.blink(on_time=0.5, n=1)\n            time.sleep(1)\nfinally:\n    write()\n",
+  "en": "import signal\nimport struct\nimport sys\nimport time\nfrom datetime import datetime\nfrom pathlib import Path\nfrom gpiozero import LED\nfrom smbus2 import SMBus\n\nFILE = Path.home() / \"warmth.csv\"\nTOGETHER = 10\npen = LED(17)\nrows = []\n\ndef celsius(bus):\n    raw = bytes(bus.read_i2c_block_data(0x48, 0, 2))\n    return (struct.unpack(\">h\", raw)[0] >> 4) * 0.0625\n\ndef write():\n    with open(FILE, \"a\") as file:\n        file.writelines(rows)\n    print(len(rows), \"rows written\")\n    rows.clear()\n\ndef stop(number, frame):\n    sys.exit()\n\nsignal.signal(signal.SIGTERM, stop)  # comes when the Pi shuts down\n\ntry:\n    with SMBus(1) as bus:\n        while True:\n            rows.append(f\"{datetime.now():%H:%M:%S},{celsius(bus):.2f}\\n\")\n            if len(rows) == TOGETHER:\n                write()\n                pen.blink(on_time=0.5, n=1)\n            time.sleep(1)\nfinally:\n    write()\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Neden 10 yerine 10 000 satır biriktirmeyelim?",
+    "en": "Why not collect 10,000 rows instead of 10?"
+   },
+   "answer": {
+    "tr": "Kart daha az yorulur ama elektrik kesilirse yaklaşık üç saatlik ölçüm kaybolur. Sayı, kartın ömrü ile kaybetmeyi göze aldığın veri arasında bir seçimdir.",
+    "en": "The card has less work, but a power cut costs you almost three hours of data. The number is a choice between the life of the card and how much you can afford to lose."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "air": {
+     "sense": {
+      "celsius": 21.5
+     }
+    }
+   },
+   "run": 8.5,
+   "unsaid": "written",
+   "lit": {
+    "pen": false
+   }
+  },
+  {
+   "run": 0.8,
+   "said": "10 rows written",
+   "lit": {
+    "pen": true
+   }
+  },
+  {
+   "run": 2.9,
+   "unsaid": "written",
+   "lit": {
+    "pen": false
+   }
+  },
+  {
+   "send": "\u0003",
+   "run": 0.3,
+   "said": "3 rows written"
+  }
+ ]
+}

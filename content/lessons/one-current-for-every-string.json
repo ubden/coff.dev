@@ -1,0 +1,418 @@
+{
+ "id": "one-current-for-every-string",
+ "order": 1040,
+ "minutes": 15,
+ "topic": "light",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Her LED dizisine aynı akım",
+  "en": "The same current for every string"
+ },
+ "summary": {
+  "tr": "Diziden LED çıkar ya da ekle: LM317LZ akımı 10,4 mA'de tutar, hesabı yeniden yapman gerekmez.",
+  "en": "Take LEDs out of the string or put them back: the LM317LZ holds 10.4 mA, and you never calculate again."
+ },
+ "project": {
+  "format": 1,
+  "name": "The same current for every string",
+  "items": [
+   {
+    "uid": "adapter",
+    "item": "mean-well/gst25a12-p1j",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     176,
+     -14
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "reg",
+    "item": "texas-instruments/lm317lz",
+    "at": [
+     188.48,
+     5.26
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     190.73,
+     23.28
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 120
+    }
+   },
+   {
+    "uid": "led1",
+    "item": "generic/led-5mm",
+    "at": [
+     202.4,
+     5.26
+    ],
+    "rot": 0,
+    "props": {
+     "color": "red"
+    }
+   },
+   {
+    "uid": "led2",
+    "item": "generic/led-5mm",
+    "at": [
+     212.56,
+     5.26
+    ],
+    "rot": 0,
+    "props": {
+     "color": "red"
+    }
+   },
+   {
+    "uid": "led3",
+    "item": "generic/led-5mm",
+    "at": [
+     222.72,
+     5.26
+    ],
+    "rot": 0,
+    "props": {
+     "color": "red"
+    }
+   },
+   {
+    "uid": "dip",
+    "item": "generic/dip-switch-2",
+    "at": [
+     239.77,
+     8.26
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "adapter",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "adapter",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "reg",
+     "IN"
+    ],
+    "to": [
+     "bb",
+     "L+5"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "a19"
+    ],
+    "to": [
+     "bb",
+     "L-16"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "reg",
+     "ADJ"
+    ],
+    "to": [
+     "bb",
+     "d9"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "a9"
+    ],
+    "to": [
+     "bb",
+     "a10"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "c11"
+    ],
+    "to": [
+     "bb",
+     "c14"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "d15"
+    ],
+    "to": [
+     "bb",
+     "d18"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "b14"
+    ],
+    "to": [
+     "bb",
+     "b25"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "b18"
+    ],
+    "to": [
+     "bb",
+     "g25"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "c18"
+    ],
+    "to": [
+     "bb",
+     "h26"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "b19"
+    ],
+    "to": [
+     "bb",
+     "a26"
+    ],
+    "color": "green"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Gerilim değil akım ayarla",
+    "en": "Set the current, not the voltage"
+   },
+   "text": {
+    "tr": "LM317LZ, OUT ile ADJ bacağı arasında hep 1,25 V tutmaya çalışır. Araya 120 Ω koyarsan oradan hep 1,25 V / 120 Ω = 10,4 mA geçer. Bu akımın tek yolu LED'lerdir.",
+    "en": "The LM317LZ always tries to keep 1.25 V between its legs OUT and ADJ. Put 120 Ω between them and 1.25 V / 120 Ω = 10.4 mA always flow there. The only way on for this current is through the LEDs."
+   },
+   "pins": [
+    [
+     "reg",
+     "OUT"
+    ],
+    [
+     "reg",
+     "ADJ"
+    ],
+    [
+     "r1",
+     "1"
+    ],
+    [
+     "r1",
+     "2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Üç LED",
+    "en": "Three LEDs"
+   },
+   "text": {
+    "tr": "Üç kırmızı LED arka arkaya yaklaşık 6 V tutar. Regülatör 12 V'un kalanını üstüne alır.",
+    "en": "Three red LEDs in a row keep about 6 V. The regulator takes what is left of the 12 V."
+   },
+   "pins": [
+    [
+     "led1",
+     "A"
+    ],
+    [
+     "led2",
+     "A"
+    ],
+    [
+     "led3",
+     "A"
+    ],
+    [
+     "led3",
+     "K"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "LED'leri kısa devre et",
+    "en": "Bridge the LEDs"
+   },
+   "text": {
+    "tr": "DIP anahtarının her kolu bir LED'in iki bacağını birleştirir ve onu söndürür. Öbür LED'ler ne parlar ne kısılır: akım hâlâ 10,4 mA. Regülatör yerine tek bir direnç olsaydı akım 17 mA'e çıkardı.",
+    "en": "Each lever of the DIP switch joins the two legs of one LED and puts it out. The others get neither brighter nor weaker: the current is still 10.4 mA. With a single resistor in place of the regulator it would have grown to 17 mA."
+   },
+   "pins": [
+    [
+     "dip",
+     "1A"
+    ],
+    [
+     "dip",
+     "1B"
+    ],
+    [
+     "dip",
+     "2A"
+    ],
+    [
+     "dip",
+     "2B"
+    ]
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "ask": {
+    "tr": "Bu devreye arka arkaya en çok kaç kırmızı LED bağlayabilirsin?",
+    "en": "How many red LEDs in a row can this circuit drive at most?"
+   },
+   "answer": {
+    "tr": "Regülatör kendine yaklaşık 1,7 V, direnç 1,25 V ister. 12 − 2,95 = 9 V kalır; 2 V'luk dört LED sığar.",
+    "en": "The regulator needs about 1.7 V for itself and the resistor 1.25 V. 12 − 2.95 = 9 V are left, which is enough for four LEDs of 2 V."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.1,
+   "lit": {
+    "led1": true,
+    "led2": true,
+    "led3": true
+   },
+   "milliamps": {
+    "led1.A": [
+     10.2,
+     10.6
+    ]
+   }
+  },
+  {
+   "hold": {
+    "dip": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1,
+   "lit": {
+    "led1": true,
+    "led2": false,
+    "led3": true
+   },
+   "milliamps": {
+    "led1.A": [
+     10.2,
+     10.6
+    ]
+   }
+  },
+  {
+   "hold": {
+    "dip": {
+     "closed": [
+      0,
+      1
+     ]
+    }
+   },
+   "run": 0.1,
+   "lit": {
+    "led1": true,
+    "led2": false,
+    "led3": false
+   },
+   "milliamps": {
+    "led1.A": [
+     10.2,
+     10.6
+    ]
+   }
+  },
+  {
+   "hold": {
+    "dip": {}
+   },
+   "run": 0.1,
+   "lit": {
+    "led2": true,
+    "led3": true
+   }
+  }
+ ]
+}

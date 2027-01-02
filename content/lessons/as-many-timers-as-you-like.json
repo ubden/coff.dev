@@ -1,0 +1,230 @@
+{
+ "id": "as-many-timers-as-you-like",
+ "order": 972,
+ "minutes": 30,
+ "topic": "sound",
+ "level": "middle",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "İstediğin kadar zamanlayıcı",
+  "en": "As many timers as you like"
+ },
+ "summary": {
+  "tr": "\"çay 180\" yaz, \"yumurta 360\" yaz, hamur için bir tane daha. Kart hepsini bekler ama her an yalnız birine bakar: ilk bitecek olana.",
+  "en": "Type \"tea 180\", type \"egg 360\", add one for the dough. The board waits for all of them, yet looks at only one: the one that ends first."
+ },
+ "project": {
+  "format": 1,
+  "name": "As many timers as you like",
+  "items": [
+   {
+    "uid": "metro",
+    "item": "adafruit/metro-esp32-s3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "buzzer",
+    "item": "seeed/grove-buzzer",
+    "at": [
+     94.08,
+     46.67
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "metro",
+     "3V3"
+    ],
+    "to": [
+     "buzzer",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "metro",
+     "GND2"
+    ],
+    "to": [
+     "buzzer",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "metro",
+     "A0"
+    ],
+    "to": [
+     "buzzer",
+     "SIG"
+    ],
+    "color": "yellow"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Buzzer'ı bağla",
+    "en": "Connect the buzzer"
+   },
+   "text": {
+    "tr": "Modülün VCC'si 3V3'e, GND'si GND'ye, SIG'i A0'a (GPIO14) gider. Buzzer'ın akımını modüldeki transistör taşır, pin yalnız onu açar.",
+    "en": "VCC of the module goes to 3V3, GND to GND, SIG to A0 (GPIO14). A transistor on the module carries the current of the buzzer, the pin only switches it."
+   },
+   "pins": [
+    [
+     "buzzer",
+     "VCC"
+    ],
+    [
+     "buzzer",
+     "GND"
+    ],
+    [
+     "buzzer",
+     "SIG"
+    ],
+    [
+     "metro",
+     "A0"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Saniye yaz",
+    "en": "Type seconds"
+   },
+   "text": {
+    "tr": "Seri ekrana ad ve saniye yaz: tea 180. Denemek için küçük sayılar ver. Yalnız Enter'a basarsan kalanları görürsün.",
+    "en": "Type a name and the seconds into the serial monitor: tea 180. Use small numbers to try it. Press only Enter to see what is left."
+   }
+  },
+  {
+   "title": {
+    "tr": "Yığın ağacı",
+    "en": "The heap"
+   },
+   "text": {
+    "tr": "heappush zamanlayıcıyı öyle bir yere koyar ki en erken biten hep timers[0]'da durur. Bütün listeyi sıralamaktan çok daha az iştir.",
+    "en": "heappush puts a timer in such a place that the one that ends first is always at timers[0]. That is much less work than sorting the whole list."
+   }
+  },
+  {
+   "title": {
+    "tr": "Tek bir soru",
+    "en": "One question"
+   },
+   "text": {
+    "tr": "Döngü yalnız timers[0]'ın zamanı geldi mi diye bakar. 3 zamanlayıcıda da 3000 zamanlayıcıda da tek soru yeter.",
+    "en": "The loop only asks if the time of timers[0] has come. One question is enough for 3 timers and for 3000."
+   }
+  },
+  {
+   "title": {
+    "tr": "Beklemeden oku",
+    "en": "Read without waiting"
+   },
+   "text": {
+    "tr": "input() sen yazana kadar her şeyi durdururdu. poll(20) ise yazılan bir satır var mı diye bakar, 20 ms sonra döngüyü bırakır.",
+    "en": "input() would stop everything until you type. poll(20) looks for a line and lets the loop go on after 20 ms."
+   }
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "import heapq\nimport select\nimport sys\nfrom time import sleep_ms, time\nfrom machine import Pin\n\nbuzzer = Pin(14, Pin.OUT, value=0)\ntyped = select.poll()\ntyped.register(sys.stdin, select.POLLIN)\ntimers = []    # (bitiş zamanı, ad)\n\nprint('Ad ve saniye yaz, örneğin: çay 180')\nwhile True:\n    if typed.poll(20):\n        words = sys.stdin.readline().split()\n        if len(words) == 2 and words[1].isdigit():\n            heapq.heappush(timers, (time() + int(words[1]), words[0]))\n        for end, name in sorted(timers):\n            print('{:5} s sonra'.format(end - time()), name)\n    if timers and time() >= timers[0][0]:\n        end, name = heapq.heappop(timers)\n        print('***', name, 'hazır')\n        for _ in range(3):\n            buzzer.on()\n            sleep_ms(150)\n            buzzer.off()\n            sleep_ms(100)\n",
+  "en": "import heapq\nimport select\nimport sys\nfrom time import sleep_ms, time\nfrom machine import Pin\n\nbuzzer = Pin(14, Pin.OUT, value=0)\ntyped = select.poll()\ntyped.register(sys.stdin, select.POLLIN)\ntimers = []    # (time of the end, name)\n\nprint('Type a name and seconds, for example: tea 180')\nwhile True:\n    if typed.poll(20):\n        words = sys.stdin.readline().split()\n        if len(words) == 2 and words[1].isdigit():\n            heapq.heappush(timers, (time() + int(words[1]), words[0]))\n        for end, name in sorted(timers):\n            print('{:5} s left for'.format(end - time()), name)\n    if timers and time() >= timers[0][0]:\n        end, name = heapq.heappop(timers)\n        print('***', name, 'is ready')\n        for _ in range(3):\n            buzzer.on()\n            sleep_ms(150)\n            buzzer.off()\n            sleep_ms(100)\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "İki zamanlayıcı aynı saniyede biterse hangisi önce çalar?",
+    "en": "If two timers end in the same second, which one rings first?"
+   },
+   "answer": {
+    "tr": "Demetler soldan karşılaştırılır. Zaman eşitse adlara bakılır, alfabede önde olan kazanır. İkisi de çalar, biri ötekinden bir saniyeden kısa süre sonra.",
+    "en": "Tuples are compared from the left. With equal times the names decide, and the one earlier in the alphabet wins. Both ring, less than a second apart."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.3,
+   "said": "Type a name and seconds"
+  },
+  {
+   "send": "tea 5",
+   "run": 0.3,
+   "said": [
+    "5 s left for tea"
+   ]
+  },
+  {
+   "send": "egg 2",
+   "run": 0.3,
+   "said": [
+    "2 s left for egg",
+    "5 s left for tea"
+   ],
+   "unsaid": "ready"
+  },
+  {
+   "until": [
+    "*** egg is ready"
+   ],
+   "run": 2.5,
+   "unsaid": "tea is ready"
+  },
+  {
+   "run": 0.1,
+   "sounds": {
+    "buzzer": [
+     2000,
+     2600
+    ]
+   }
+  },
+  {
+   "run": 0.8,
+   "sounds": {
+    "buzzer": false
+   }
+  },
+  {
+   "send": "",
+   "run": 0.3,
+   "said": "s left for tea",
+   "unsaid": "left for egg"
+  },
+  {
+   "until": [
+    "*** tea is ready"
+   ],
+   "run": 2.5
+  },
+  {
+   "run": 0.1,
+   "sounds": {
+    "buzzer": [
+     2000,
+     2600
+    ]
+   }
+  }
+ ]
+}

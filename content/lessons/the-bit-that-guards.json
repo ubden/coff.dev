@@ -1,0 +1,953 @@
+{
+ "id": "the-bit-that-guards",
+ "order": 1057,
+ "minutes": 25,
+ "topic": "light",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Hatayı yakalayan bit",
+  "en": "The bit that catches mistakes"
+ },
+ "summary": {
+  "tr": "Dört bitlik mesaja bir bekçi eklenir; yolda bir kablo koparsa alıcı bunu anlar ve kırmızı lambayı yakar.",
+  "en": "A guard joins a message of four bits; if a wire breaks on the way, the receiver notices and lights the red lamp."
+ },
+ "project": {
+  "format": 1,
+  "name": "The bit that catches mistakes",
+  "items": [
+   {
+    "uid": "battery",
+    "item": "generic/battery-aa-4",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-830",
+    "at": [
+     92,
+     4
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "d0",
+    "item": "generic/slide-switch",
+    "at": [
+     92.55,
+     27.81
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "d1",
+    "item": "generic/slide-switch",
+    "at": [
+     105.25,
+     27.81
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "d2",
+    "item": "generic/slide-switch",
+    "at": [
+     117.95,
+     27.81
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "d3",
+    "item": "generic/slide-switch",
+    "at": [
+     130.65,
+     27.81
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "sender",
+    "item": "texas-instruments/cd74hc280e",
+    "at": [
+     155.1,
+     22.41
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "cable",
+    "item": "generic/slide-switch",
+    "at": [
+     173.83,
+     27.81
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "reader",
+    "item": "texas-instruments/cd74hc280e",
+    "at": [
+     195.74,
+     22.41
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     212.05,
+     41.43
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 1000
+    }
+   },
+   {
+    "uid": "wrong",
+    "item": "generic/led-5mm",
+    "at": [
+     221.18,
+     23.41
+    ],
+    "rot": 0,
+    "props": {
+     "color": "red"
+    }
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     229.83,
+     41.43
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 1000
+    }
+   },
+   {
+    "uid": "good",
+    "item": "generic/led-5mm",
+    "at": [
+     238.96,
+     23.41
+    ],
+    "rot": 0,
+    "props": {
+     "color": "green"
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "battery",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "battery",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "L+49"
+    ],
+    "to": [
+     "bb",
+     "R+49"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "L-50"
+    ],
+    "to": [
+     "bb",
+     "R-50"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a1"
+    ],
+    "to": [
+     "bb",
+     "L-2"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "a6"
+    ],
+    "to": [
+     "bb",
+     "L-4"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "a11"
+    ],
+    "to": [
+     "bb",
+     "L-8"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "a16"
+    ],
+    "to": [
+     "bb",
+     "L-12"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "a29"
+    ],
+    "to": [
+     "bb",
+     "L-23"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "j25"
+    ],
+    "to": [
+     "bb",
+     "R-20"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "j24"
+    ],
+    "to": [
+     "bb",
+     "R-19"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "a23"
+    ],
+    "to": [
+     "bb",
+     "L-18"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "a24"
+    ],
+    "to": [
+     "bb",
+     "L-19"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "a26"
+    ],
+    "to": [
+     "bb",
+     "L-20"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "bb",
+     "a35"
+    ],
+    "to": [
+     "bb",
+     "L-28"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "bb",
+     "a45"
+    ],
+    "to": [
+     "bb",
+     "L-36"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "bb",
+     "j41"
+    ],
+    "to": [
+     "bb",
+     "R-33"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w18",
+    "from": [
+     "bb",
+     "j40"
+    ],
+    "to": [
+     "bb",
+     "R-32"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w19",
+    "from": [
+     "bb",
+     "a40"
+    ],
+    "to": [
+     "bb",
+     "L-32"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w20",
+    "from": [
+     "bb",
+     "a42"
+    ],
+    "to": [
+     "bb",
+     "L-34"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w21",
+    "from": [
+     "bb",
+     "a52"
+    ],
+    "to": [
+     "bb",
+     "L-42"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w22",
+    "from": [
+     "bb",
+     "a59"
+    ],
+    "to": [
+     "bb",
+     "L-48"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w23",
+    "from": [
+     "bb",
+     "a3"
+    ],
+    "to": [
+     "bb",
+     "L+3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w24",
+    "from": [
+     "bb",
+     "a8"
+    ],
+    "to": [
+     "bb",
+     "L+6"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w25",
+    "from": [
+     "bb",
+     "a13"
+    ],
+    "to": [
+     "bb",
+     "L+10"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w26",
+    "from": [
+     "bb",
+     "a18"
+    ],
+    "to": [
+     "bb",
+     "L+14"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w27",
+    "from": [
+     "bb",
+     "j23"
+    ],
+    "to": [
+     "bb",
+     "R+18"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w28",
+    "from": [
+     "bb",
+     "j39"
+    ],
+    "to": [
+     "bb",
+     "R+31"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w29",
+    "from": [
+     "bb",
+     "b2"
+    ],
+    "to": [
+     "bb",
+     "b20"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w30",
+    "from": [
+     "bb",
+     "e20"
+    ],
+    "to": [
+     "bb",
+     "f20"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w31",
+    "from": [
+     "bb",
+     "g29"
+    ],
+    "to": [
+     "bb",
+     "g20"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w32",
+    "from": [
+     "bb",
+     "b7"
+    ],
+    "to": [
+     "bb",
+     "a21"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w33",
+    "from": [
+     "bb",
+     "e21"
+    ],
+    "to": [
+     "bb",
+     "f21"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w34",
+    "from": [
+     "bb",
+     "h28"
+    ],
+    "to": [
+     "bb",
+     "h21"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w35",
+    "from": [
+     "bb",
+     "d12"
+    ],
+    "to": [
+     "bb",
+     "c22"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w36",
+    "from": [
+     "bb",
+     "e22"
+    ],
+    "to": [
+     "bb",
+     "f22"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w37",
+    "from": [
+     "bb",
+     "i27"
+    ],
+    "to": [
+     "bb",
+     "i22"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w38",
+    "from": [
+     "bb",
+     "b17"
+    ],
+    "to": [
+     "bb",
+     "h26"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w39",
+    "from": [
+     "bb",
+     "h29"
+    ],
+    "to": [
+     "bb",
+     "g45"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w40",
+    "from": [
+     "bb",
+     "a7"
+    ],
+    "to": [
+     "bb",
+     "a33"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w41",
+    "from": [
+     "bb",
+     "d34"
+    ],
+    "to": [
+     "bb",
+     "d37"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w42",
+    "from": [
+     "bb",
+     "e37"
+    ],
+    "to": [
+     "bb",
+     "f37"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w43",
+    "from": [
+     "bb",
+     "g44"
+    ],
+    "to": [
+     "bb",
+     "g37"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w44",
+    "from": [
+     "bb",
+     "j27"
+    ],
+    "to": [
+     "bb",
+     "j43"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w45",
+    "from": [
+     "bb",
+     "i26"
+    ],
+    "to": [
+     "bb",
+     "i42"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w46",
+    "from": [
+     "bb",
+     "c28"
+    ],
+    "to": [
+     "bb",
+     "a39"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w47",
+    "from": [
+     "bb",
+     "d44"
+    ],
+    "to": [
+     "bb",
+     "d47"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w48",
+    "from": [
+     "bb",
+     "b43"
+    ],
+    "to": [
+     "bb",
+     "c54"
+    ],
+    "color": "orange"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Mesaj",
+    "en": "The message"
+   },
+   "text": {
+    "tr": "Soldaki dört anahtar dört bittir: sola 0, sağa 1. Dört kablo onları sağdaki alıcıya taşır.",
+    "en": "The four switches on the left are four bits: left is 0, right is 1. Four wires carry them to the receiver on the right."
+   },
+   "pins": [
+    [
+     "d0",
+     "2"
+    ],
+    [
+     "d1",
+     "2"
+    ],
+    [
+     "d2",
+     "2"
+    ],
+    [
+     "d3",
+     "2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Bekçi",
+    "en": "The guard"
+   },
+   "text": {
+    "tr": "Gönderendeki 74HC280 1'leri sayar. Sayı tekse ΣO çıkışı 1 olur ve beşinci kabloyla gider. Böylece yola çıkan 1'lerin sayısı hep çifttir.",
+    "en": "The 74HC280 of the sender counts the ones. If their number is odd, its output ΣO is 1 and goes along on a fifth wire. So the number of ones that leave is always even."
+   },
+   "pins": [
+    [
+     "sender",
+     "I0"
+    ],
+    [
+     "sender",
+     "ΣO"
+    ],
+    [
+     "reader",
+     "I6"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Alıcı yeniden sayar",
+    "en": "The receiver counts again"
+   },
+   "text": {
+    "tr": "Alıcıdaki aynı çip beş kabloyu sayar. Çiftse yeşil, tekse kırmızı yanar. Tek sayı, yolda bir bitin değiştiği anlamına gelir.",
+    "en": "The same chip at the receiver counts all five wires. Green lights for even, red for odd. An odd number means that one bit changed on the way."
+   },
+   "pins": [
+    [
+     "reader",
+     "ΣE"
+    ],
+    [
+     "reader",
+     "ΣO"
+    ],
+    [
+     "good",
+     "A"
+    ],
+    [
+     "wrong",
+     "A"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Kabloyu kopar",
+    "en": "Break a wire"
+   },
+   "text": {
+    "tr": "Ortadaki anahtar ikinci bitin kablosunu keser ve alıcı orada hep 0 görür. İkinci bit 1 ise kırmızı yanar. Zaten 0 ise hiçbir şey değişmez, mesaj da bozulmamıştır.",
+    "en": "The switch in the middle cuts the wire of the second bit, and the receiver always sees 0 there. If the bit is 1, red lights up. If it is 0 anyway, nothing changes, and the message is not damaged either."
+   },
+   "pins": [
+    [
+     "cable",
+     "1"
+    ],
+    [
+     "cable",
+     "2"
+    ],
+    [
+     "reader",
+     "I1"
+    ]
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "ask": {
+    "tr": "İki bit birden bozulursa bekçi bunu görür mü?",
+    "en": "Does the guard notice when two bits change at once?"
+   },
+   "answer": {
+    "tr": "Hayır, 1'lerin sayısı yine çift kalır. Bu yüzden önemli veriler birden çok bekçiyle korunur, CRC gibi.",
+    "en": "No, the number of ones stays even. That is why important data gets more than one guard, for example a CRC."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.1,
+   "lit": {
+    "wrong": false,
+    "good": true
+   },
+   "volts": {
+    "reader.I6": [
+     0,
+     0.5
+    ]
+   }
+  },
+  {
+   "hold": {
+    "d1": {
+     "closed": [
+      1
+     ]
+    }
+   },
+   "run": 0.1,
+   "lit": {
+    "wrong": false,
+    "good": true
+   },
+   "volts": {
+    "reader.I6": [
+     5,
+     6
+    ]
+   }
+  },
+  {
+   "hold": {
+    "cable": {
+     "closed": [
+      1
+     ]
+    }
+   },
+   "run": 0.1,
+   "lit": {
+    "wrong": true,
+    "good": false
+   }
+  },
+  {
+   "hold": {
+    "d1": {}
+   },
+   "run": 0.1,
+   "lit": {
+    "wrong": false,
+    "good": true
+   }
+  },
+  {
+   "hold": {
+    "cable": {},
+    "d0": {
+     "closed": [
+      1
+     ]
+    },
+    "d3": {
+     "closed": [
+      1
+     ]
+    }
+   },
+   "run": 0.1,
+   "lit": {
+    "wrong": false,
+    "good": true
+   },
+   "volts": {
+    "reader.I6": [
+     0,
+     0.5
+    ]
+   }
+  },
+  {
+   "hold": {
+    "d0": {},
+    "d3": {},
+    "d2": {
+     "closed": [
+      1
+     ]
+    }
+   },
+   "run": 0.1,
+   "lit": {
+    "wrong": false,
+    "good": true
+   },
+   "volts": {
+    "reader.I6": [
+     5,
+     6
+    ]
+   }
+  }
+ ]
+}

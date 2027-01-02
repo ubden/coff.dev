@@ -1,0 +1,449 @@
+{
+ "id": "greenhouse-that-opens-its-roof",
+ "order": 1091,
+ "minutes": 60,
+ "topic": "motors",
+ "level": "middle",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Çatısını açan sera",
+  "en": "A greenhouse that opens its roof"
+ },
+ "summary": {
+  "tr": "Güneş çıkınca kapalı sera bir saatte fırına döner. Bu kapak hava ısındıkça azar azar açılır, soğuk gecede sımsıkı kapanır.",
+  "en": "In the sun a closed greenhouse turns into an oven within an hour. This lid opens bit by bit as the air gets warmer and shuts tight on a cold night."
+ },
+ "project": {
+  "format": 1,
+  "name": "A greenhouse that opens its roof",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     62,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "esp",
+    "item": "doit/esp32-devkit-v1",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0,
+    "feed": "charger"
+   },
+   {
+    "uid": "air",
+    "item": "adafruit/sht30-weatherproof-probe",
+    "at": [
+     83,
+     -118.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "lid",
+    "item": "dsservo/ds3218",
+    "at": [
+     112,
+     79.8
+    ],
+    "rot": 180
+   },
+   {
+    "uid": "supply",
+    "item": "mean-well/sga12e05-p1j",
+    "at": [
+     -88,
+     84
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "esp",
+     "3V3"
+    ],
+    "to": [
+     "bb",
+     "R+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "esp",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "R-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "L-25"
+    ],
+    "to": [
+     "bb",
+     "R-25"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "supply",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "L+4"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "supply",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "L-4"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "L+20"
+    ],
+    "to": [
+     "lid",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "L-21"
+    ],
+    "to": [
+     "lid",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "esp",
+     "D18"
+    ],
+    "to": [
+     "bb",
+     "a14"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "c14"
+    ],
+    "to": [
+     "lid",
+     "Signal"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "R+8"
+    ],
+    "to": [
+     "air",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "R-9"
+    ],
+    "to": [
+     "air",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "esp",
+     "D22"
+    ],
+    "to": [
+     "bb",
+     "f6"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "j6"
+    ],
+    "to": [
+     "air",
+     "SCL"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "esp",
+     "D21"
+    ],
+    "to": [
+     "bb",
+     "f12"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "bb",
+     "j12"
+    ],
+    "to": [
+     "air",
+     "SDA"
+    ],
+    "color": "blue"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Islanmaya dayanan sensör",
+    "en": "A sensor that may get wet"
+   },
+   "text": {
+    "tr": "Bu SHT30 delikli metal bir kılıfın içindedir: nemli hava girer, damla dışarıda kalır. Sıcaklığı 0,2 derece, nemi yüzde 2 hatayla ölçer ve 1 mA bile çekmez. Kılıf ıslakken nem yüzde 100'de takılır. Kuru bir odada üçte bir fiyatına bir DHT22 yeter.",
+    "en": "This SHT30 sits inside a metal mesh: damp air gets in, drops stay out. It is right to 0.2 degrees and 2 percent of humidity and takes less than 1 mA. While the mesh is wet the humidity sticks at 100 percent. In a dry room a DHT22 for a third of the price will do."
+   },
+   "pins": [
+    [
+     "air",
+     "VCC"
+    ],
+    [
+     "air",
+     "GND"
+    ],
+    [
+     "air",
+     "SCL"
+    ],
+    [
+     "air",
+     "SDA"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Servo kapağı kaldırabilir mi?",
+    "en": "Can the servo lift the lid?"
+   },
+   "text": {
+    "tr": "Kapak 2 kilo ve bir kenarından menteşeli: öbür kenarını kaldırmak için yarısı, 1 kilo yeter. 5 santimetrelik kolla 1 × 5 = 5 kg·cm eder. DS3218 5 V'ta 18 verir; geri kalanı rüzgâr içindir. 9 gramlık SG90 burada dişlisini kırar.",
+    "en": "The lid weighs 2 kilos and has a hinge at one edge: lifting the other edge takes half of that, 1 kilo. With an arm of 5 centimetres this makes 1 × 5 = 5 kg·cm. The DS3218 gives 18 at 5 V; the rest is for the wind. A small SG90 would break its gears here."
+   },
+   "pins": [
+    [
+     "lid",
+     "VCC"
+    ],
+    [
+     "lid",
+     "GND"
+    ],
+    [
+     "lid",
+     "Signal"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Aç ya da kapa değil, biraz aç",
+    "en": "Not open or shut, but a little"
+   },
+   "text": {
+    "tr": "22 derecede kapalı, 30 derecede tam açık; 26 derecede yarım. Hava yüzde 85'ten nemliyse kapak en az üçte bir aralanır, yoksa yapraklar küflenir. 8 derecenin altında ise nem ne olursa olsun kapanır.",
+    "en": "Shut at 22 degrees, wide open at 30, and half open at 26. When the air is more humid than 85 percent the lid opens by at least a third, or the leaves go mouldy. Below 8 degrees it shuts, whatever the humidity says."
+   }
+  },
+  {
+   "title": {
+    "tr": "Yavaş git, boşuna kıpırdama",
+    "en": "Go slowly, do not fidget"
+   },
+   "text": {
+    "tr": "Kapak derece derece yürür: 90 derecelik yol iki saniye sürer, hiçbir şey çarpmaz ve motorun akımı sıçramaz. Program 3 dereceden küçük değişikliklere aldırmaz; yoksa her bulutta kıpırdanır, dişlileri bir yazda eskitirdi.",
+    "en": "The lid walks degree by degree: 90 degrees take two seconds, nothing slams and the current of the motor does not jump. The program ignores changes below 3 degrees; otherwise the lid would stir with every cloud and wear its gears out in one summer."
+   },
+   "pins": [
+    [
+     "esp",
+     "D18"
+    ],
+    [
+     "lid",
+     "Signal"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Servoya kendi adaptörü",
+    "en": "An adapter for the servo alone"
+   },
+   "text": {
+    "tr": "Sıkışan servo 5 V'ta 1,8 A ister, kart USB'den bu kadarını aktaramaz. Servo bu yüzden kendi adaptöründen, kart USB şarj aletinden beslenir, yalnız iki GND birleşir. Adaptörler evde, prizde kalsın; seraya yalnız 5 V'luk kabloları uzat ve kartı kapaklı bir kutuya koy.",
+    "en": "At 5 V a servo that is stuck wants 1.8 A, more than the board can pass on from USB. So the servo lives from an adapter of its own and the board from a USB charger, and only the two GND are joined. Leave both chargers in the house, lead only the cables with 5 V to the greenhouse and put the board into a box with a lid."
+   },
+   "pins": [
+    [
+     "supply",
+     "+"
+    ],
+    [
+     "supply",
+     "-"
+    ],
+    [
+     "esp",
+     "GND2"
+    ]
+   ]
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "from time import sleep_ms\nfrom machine import I2C, PWM, Pin\n\nAIR = 0x44\nSHUT, OPEN = 20, 110            # servo açıları\nCOOL, HOT = 22, 30              # bu iki sıcaklık arasında azar azar açılır\nDAMP = 85                       # yüzde\nFROST = 8\n\ni2c = I2C(0, scl=Pin(22), sda=Pin(21), freq=100000)\nmotor = PWM(Pin(18), freq=50)\nplace = SHUT\n\n\ndef pulse(angle):               # 0-180 derece, 0,5-2,5 ms\n    microseconds = 500 + angle * 2000 // 180\n    motor.duty_u16(microseconds * 65535 // 20000)\n\n\ndef go(target):\n    global place\n    step = 1 if target > place else -1\n    while place != target:\n        place += step\n        pulse(place)\n        sleep_ms(20)\n\n\ndef measure():\n    i2c.writeto(AIR, b\"\\x24\\x00\")\n    sleep_ms(20)\n    raw = i2c.readfrom(AIR, 6)\n    celsius = 175 * (raw[0] << 8 | raw[1]) / 65535 - 45\n    humidity = 100 * (raw[3] << 8 | raw[4]) / 65535\n    return celsius, humidity\n\n\ndef how_far(celsius, humidity):  # 0 kapalı, 1 tam açık\n    if celsius < FROST:\n        return 0\n    part = (celsius - COOL) / (HOT - COOL)\n    if humidity > DAMP:\n        part = max(part, 1 / 3)\n    return min(1, max(0, part))\n\n\npulse(SHUT)\nsleep_ms(500)\nwhile True:\n    celsius, humidity = measure()\n    part = how_far(celsius, humidity)\n    target = round(SHUT + part * (OPEN - SHUT))\n    if abs(target - place) > 3 or (target == SHUT and place != SHUT):\n        print(\"{:.0f} C, %{:.0f}: {:.0f}/100 açık\".format(celsius, humidity, part * 100))\n        go(target)\n    sleep_ms(300)\n",
+  "en": "from time import sleep_ms\nfrom machine import I2C, PWM, Pin\n\nAIR = 0x44\nSHUT, OPEN = 20, 110            # angles of the servo\nCOOL, HOT = 22, 30              # between these two it opens bit by bit\nDAMP = 85                       # percent\nFROST = 8\n\ni2c = I2C(0, scl=Pin(22), sda=Pin(21), freq=100000)\nmotor = PWM(Pin(18), freq=50)\nplace = SHUT\n\n\ndef pulse(angle):               # 0 to 180 degrees, 0.5 to 2.5 ms\n    microseconds = 500 + angle * 2000 // 180\n    motor.duty_u16(microseconds * 65535 // 20000)\n\n\ndef go(target):\n    global place\n    step = 1 if target > place else -1\n    while place != target:\n        place += step\n        pulse(place)\n        sleep_ms(20)\n\n\ndef measure():\n    i2c.writeto(AIR, b\"\\x24\\x00\")\n    sleep_ms(20)\n    raw = i2c.readfrom(AIR, 6)\n    celsius = 175 * (raw[0] << 8 | raw[1]) / 65535 - 45\n    humidity = 100 * (raw[3] << 8 | raw[4]) / 65535\n    return celsius, humidity\n\n\ndef how_far(celsius, humidity):  # 0 is shut, 1 is wide open\n    if celsius < FROST:\n        return 0\n    part = (celsius - COOL) / (HOT - COOL)\n    if humidity > DAMP:\n        part = max(part, 1 / 3)\n    return min(1, max(0, part))\n\n\npulse(SHUT)\nsleep_ms(500)\nwhile True:\n    celsius, humidity = measure()\n    part = how_far(celsius, humidity)\n    target = round(SHUT + part * (OPEN - SHUT))\n    if abs(target - place) > 3 or (target == SHUT and place != SHUT):\n        print(\"{:.0f} C, %{:.0f}: {:.0f}/100 open\".format(celsius, humidity, part * 100))\n        go(target)\n    sleep_ms(300)\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Adaptörün fişi öğlen çekilirse sera ne olur, daha iyisi nasıl yapılır?",
+    "en": "What happens to the greenhouse when somebody pulls the plug at noon, and how could it be safer?"
+   },
+   "answer": {
+    "tr": "Kapak olduğu yerde kalır; kapalıysa içerisi 50 dereceyi bulur. Gerçek seralarda içi mumla dolu bir silindir vardır: mum ısınınca genleşir ve kapağı elektriksiz iter. Akım gidince kapağı açan bir yay da iş görür. Canlılarla uğraşırken hep \"ya durursa?\" diye sor.",
+    "en": "The lid stays where it is, and if that is shut, it gets 50 degrees hot inside. Real greenhouses have a cylinder filled with wax: the wax swells in the heat and pushes the lid up without electricity. A spring that opens the lid when the power fails works too. With living things always ask: and what if it stops?"
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "air": {
+     "sense": {
+      "celsius": 18,
+      "humidity": 60
+     }
+    }
+   },
+   "run": 1.2,
+   "degrees": {
+    "lid": [
+     17,
+     23
+    ]
+   },
+   "unsaid": "open"
+  },
+  {
+   "hold": {
+    "air": {
+     "sense": {
+      "celsius": 26,
+      "humidity": 60
+     }
+    }
+   },
+   "run": 1.8,
+   "said": "50/100 open",
+   "degrees": {
+    "lid": [
+     62,
+     68
+    ]
+   }
+  },
+  {
+   "hold": {
+    "air": {
+     "sense": {
+      "celsius": 18,
+      "humidity": 95
+     }
+    }
+   },
+   "run": 1.2,
+   "said": "33/100 open",
+   "degrees": {
+    "lid": [
+     47,
+     53
+    ]
+   }
+  },
+  {
+   "hold": {
+    "air": {
+     "sense": {
+      "celsius": 5,
+      "humidity": 95
+     }
+    }
+   },
+   "run": 1.6,
+   "said": "0/100 open",
+   "degrees": {
+    "lid": [
+     17,
+     23
+    ]
+   }
+  }
+ ]
+}

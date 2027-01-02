@@ -1,0 +1,383 @@
+{
+ "id": "helper-in-the-background",
+ "order": 992,
+ "minutes": 30,
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Arka plandaki yardımcı",
+  "en": "A helper in the background"
+ },
+ "summary": {
+  "tr": "Termometre her ölçümde programı 0,75 saniye bekletir. Ölçme işini bir yardımcıya ver, düğme hemen cevap versin.",
+  "en": "The thermometer makes the program wait 0.75 seconds each time. Give the measuring to a helper and the button answers at once."
+ },
+ "project": {
+  "format": 1,
+  "name": "A helper in the background",
+  "items": [
+   {
+    "uid": "pi",
+    "item": "raspberry-pi/4-model-b",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     2,
+     -82.3
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "probe",
+    "item": "analog-devices/ds18b20",
+    "at": [
+     11.59,
+     -64.34
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "pull",
+    "item": "generic/resistor",
+    "at": [
+     14.19,
+     -50.1
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 4700
+    }
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     37.05,
+     -47.56
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 470
+    }
+   },
+   {
+    "uid": "lamp",
+    "item": "generic/led-5mm",
+    "at": [
+     46.18,
+     -63.04
+    ],
+    "rot": 0,
+    "props": {
+     "color": "yellow"
+    }
+   },
+   {
+    "uid": "button",
+    "item": "generic/push-button-6mm",
+    "at": [
+     64.99,
+     -59.31
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "pi",
+     "3V3_1"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "pi",
+     "GND3"
+    ],
+    "to": [
+     "bb",
+     "L-6"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "a3"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "pi",
+     "GPIO4"
+    ],
+    "to": [
+     "bb",
+     "a4"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a5"
+    ],
+    "to": [
+     "bb",
+     "L+3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "a8"
+    ],
+    "to": [
+     "bb",
+     "L+5"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "pi",
+     "GPIO17"
+    ],
+    "to": [
+     "bb",
+     "a13"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "a18"
+    ],
+    "to": [
+     "bb",
+     "L-14"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "pi",
+     "GPIO27"
+    ],
+    "to": [
+     "bb",
+     "a24"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "a26"
+    ],
+    "to": [
+     "bb",
+     "L-20"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Yavaş bir parça",
+    "en": "A slow part"
+   },
+   "text": {
+    "tr": "DS18B20 bir ölçümü 0,75 saniyede bitirir. O sırada get_temperature satırı bekler, program başka hiçbir şey yapmaz.",
+    "en": "The DS18B20 needs 0.75 seconds for one measurement. The line with get_temperature waits for it, and the program does nothing else."
+   },
+   "pins": [
+    [
+     "probe",
+     "DQ"
+    ],
+    [
+     "pull",
+     "1"
+    ],
+    [
+     "pi",
+     "GPIO4"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Hızlı bir iş",
+    "en": "A quick job"
+   },
+   "text": {
+    "tr": "Düğmeye basınca lamba hemen yanmalıdır. 0,1 saniyeden uzun gecikmeyi insan fark eder.",
+    "en": "The lamp has to light as soon as the button is pressed. People notice a delay of more than 0.1 seconds."
+   },
+   "pins": [
+    [
+     "button",
+     "2"
+    ],
+    [
+     "lamp",
+     "A"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Yardımcıyı başlat",
+    "en": "Start the helper"
+   },
+   "text": {
+    "tr": "Thread, aynı programın içinde ikinci bir iş parçacığı açar. O ölçer ve bekler, asıl program ise düğmeye bakmayı sürdürür. İkisi sonucu latest değişkeninde paylaşır.",
+    "en": "Thread starts a second line of work inside the same program. It measures and waits, while the main program keeps looking at the button. Both share the result in the variable latest."
+   },
+   "pins": [
+    [
+     "probe",
+     "DQ"
+    ],
+    [
+     "button",
+     "2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Yardımsız dene",
+    "en": "Try it without help"
+   },
+   "text": {
+    "tr": "HELPER = False yaz ve düğmeye yeniden bas. Lamba artık geç yanar, kısa basışları kaçırır.",
+    "en": "Write HELPER = False and press the button again. Now the lamp is late and misses short presses."
+   },
+   "pins": [
+    [
+     "lamp",
+     "A"
+    ],
+    [
+     "button",
+     "2"
+    ]
+   ]
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "import threading\nimport time\nfrom gpiozero import LED, Button\nfrom w1thermsensor import W1ThermSensor\n\nHELPER = True\n\nlamp = LED(17)\nbutton = Button(27)\nprobe = W1ThermSensor()\nlatest = None\n\ndef measure():\n    global latest\n    latest = probe.get_temperature()  # 0,75 saniye sürer\n\ndef helper():\n    while True:\n        measure()\n\nif HELPER:\n    threading.Thread(target=helper, daemon=True).start()  # daemon: asıl program bitince o da biter\n\nshown = None\nwhile True:\n    lamp.value = button.is_pressed\n    if not HELPER:\n        measure()\n    if latest != shown:\n        shown = latest\n        print(f\"{shown:.1f} °C\")\n    time.sleep(0.01)\n",
+  "en": "import threading\nimport time\nfrom gpiozero import LED, Button\nfrom w1thermsensor import W1ThermSensor\n\nHELPER = True\n\nlamp = LED(17)\nbutton = Button(27)\nprobe = W1ThermSensor()\nlatest = None\n\ndef measure():\n    global latest\n    latest = probe.get_temperature()  # takes 0.75 seconds\n\ndef helper():\n    while True:\n        measure()\n\nif HELPER:\n    threading.Thread(target=helper, daemon=True).start()  # daemon: it ends with the main program\n\nshown = None\nwhile True:\n    lamp.value = button.is_pressed\n    if not HELPER:\n        measure()\n    if latest != shown:\n        shown = latest\n        print(f\"{shown:.1f} °C\")\n    time.sleep(0.01)\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Yardımcı ile program gerçekten aynı anda mı çalışır?",
+    "en": "Do the helper and the program really run at the same moment?"
+   },
+   "answer": {
+    "tr": "Hayır. Python iş parçacıklarını sırayla çalıştırır. Yardımcı burada zamanın çoğunu bekleyerek geçirdiği için sıra hep asıl programdadır.",
+    "en": "No. Python lets its threads take turns. It works here because the helper spends nearly all its time waiting, so the turn belongs to the main program."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "probe": {
+     "sense": {
+      "celsius": 24
+     }
+    }
+   },
+   "run": 1,
+   "said": "24.0 °C",
+   "lit": {
+    "lamp": false
+   }
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.06,
+   "lit": {
+    "lamp": true
+   }
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 0.06,
+   "lit": {
+    "lamp": false
+   }
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    },
+    "probe": {
+     "sense": {
+      "celsius": 27.5
+     }
+    }
+   },
+   "run": 0.06,
+   "lit": {
+    "lamp": true
+   }
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 1.8,
+   "lit": {
+    "lamp": false
+   },
+   "said": "27.5 °C"
+  }
+ ]
+}

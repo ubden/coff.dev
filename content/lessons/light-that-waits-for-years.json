@@ -1,0 +1,335 @@
+{
+ "id": "light-that-waits-for-years",
+ "order": 1101,
+ "minutes": 20,
+ "topic": "power",
+ "level": "first",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Yıllarca bekleyen ışık",
+  "en": "A light that waits for years"
+ },
+ "summary": {
+  "tr": "Gece kalkınca yerdeki kırmızı ışık iki saniye yolunu gösterir. Kart yok, iki AA pil yıllarca yeter.",
+  "en": "When you get up at night, a red light near the floor shows you the way for two seconds. There is no board, and two AA cells last for years."
+ },
+ "project": {
+  "format": 1,
+  "name": "A light that waits for years",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "pir",
+    "item": "adafruit/bs612-mini-pir",
+    "at": [
+     21.7,
+     13.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     32.51,
+     37.28
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 150
+    }
+   },
+   {
+    "uid": "lamp",
+    "item": "generic/led-5mm",
+    "at": [
+     41.64,
+     19.26
+    ],
+    "rot": 0,
+    "props": {
+     "color": "red"
+    }
+   },
+   {
+    "uid": "cells",
+    "item": "generic/battery-aa-2",
+    "at": [
+     -3.1,
+     76.3
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "a8"
+    ],
+    "to": [
+     "bb",
+     "L-6"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "a9"
+    ],
+    "to": [
+     "bb",
+     "L+7"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "a10"
+    ],
+    "to": [
+     "bb",
+     "L-9"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "a11"
+    ],
+    "to": [
+     "bb",
+     "L+10"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a13"
+    ],
+    "to": [
+     "bb",
+     "L-12"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "a17"
+    ],
+    "to": [
+     "bb",
+     "L-15"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "cells",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "L+21"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "cells",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "L-20"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Küçücük bir bekçi",
+    "en": "A tiny watchman"
+   },
+   "text": {
+    "tr": "BS612, 9 milimetrelik bir kutuya hem ısı gözünü hem çipini sığdırır. İnsanın sıcaklığını 5 metreden görür ve REL ucunu 2 saniye açar. En güzel yanı açlığıdır: beklerken 0,0095 mA çeker. Zayıf yanı gerilimidir, en çok 3,7 V'a dayanır; 5 V verme. Bildik HC-SR501 daha ucuzdur, ama 5 V ister ve beş kat çok çeker.",
+    "en": "The BS612 fits an eye for heat and its chip into a can of 9 millimetres. It sees the warmth of a person from 5 metres and switches its pin REL on for 2 seconds. Its best side is its small hunger: while it waits it takes 0.0095 mA. Its weak side is the voltage, 3.7 V is the most it stands; never give it 5 V. The well-known HC-SR501 is cheaper, but it needs 5 V and takes five times as much."
+   },
+   "pins": [
+    [
+     "pir",
+     "VDD"
+    ],
+    [
+     "pir",
+     "VSS"
+    ],
+    [
+     "pir",
+     "REL"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Boş bacak bırakma",
+    "en": "No pin stays free"
+   },
+   "text": {
+    "tr": "SENS ve ONTIME uçları GND'ye gider: en duyarlı gözü ve en kısa süreyi seçerler. OEN ise artıya gider, çünkü \"açabilirsin\" izni odur. Boşta bırakılan bir giriş havadaki elektriği dinler ve ışık kendi kendine yanıp söner.",
+    "en": "SENS and ONTIME go to GND: that picks the most sensitive eye and the shortest time. OEN goes to plus, because it is the permission to switch on. An input that stays free listens to the electricity in the air, and the light would come on by itself."
+   },
+   "pins": [
+    [
+     "pir",
+     "SENS"
+    ],
+    [
+     "pir",
+     "ONTIME"
+    ],
+    [
+     "pir",
+     "OEN"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Neden kırmızı ve sönük?",
+    "en": "Why red and dim?"
+   },
+   "text": {
+    "tr": "Karanlığa alışan gözün yarım saatte kazandığını bir beyaz ışık bir anda siler. Kırmızıyı ise karanlıkta gören hücreler neredeyse hiç görmez, bu yüzden gece gemicileri de onu kullanır. LED 1,8 V alır, kalan 1,2 V dirençte ve sensörün içinde kalır: 5 mA kadar akar, sensörün ucu 10 mA'ya kadar verir.",
+    "en": "What the eye gains in half an hour of darkness, a white light wipes out in a moment. The cells that see in the dark hardly notice red, and that is why sailors use it at night as well. The LED keeps 1.8 V, and 1.2 V are left for the resistor and the inside of the sensor: about 5 mA flow, and the pin can give up to 10 mA."
+   },
+   "pins": [
+    [
+     "r1",
+     "1"
+    ],
+    [
+     "lamp",
+     "A"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Pil ne kadar yeter?",
+    "en": "How long do the cells last?"
+   },
+   "text": {
+    "tr": "Beklemek günde 24 × 0,0095 = 0,23 mAh eder. Günde 100 kez yanmak 100 × 2 saniye × 5 mA = 0,28 mAh ekler. AA pilde 2500 mAh vardır: 2500 ÷ 0,51 = 4900 gün, yani 13 yıl. Pil kendiliğinden ondan önce yaşlanır. Bir Uno 50 mA ile aynı pili iki günde bitirirdi.",
+    "en": "Waiting takes 24 × 0.0095 = 0.23 mAh a day. Shining 100 times a day adds 100 × 2 seconds × 5 mA = 0.28 mAh. An AA cell holds 2500 mAh: 2500 ÷ 0.51 = 4900 days, and that is 13 years. The cells grow old before that by themselves. An Uno with its 50 mA would empty them in two days."
+   },
+   "pins": [
+    [
+     "cells",
+     "+"
+    ],
+    [
+     "cells",
+     "-"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Yerine koy",
+    "en": "Put it in its place"
+   },
+   "text": {
+    "tr": "Karton kutuyu yerden bir karış yukarıya, yatağa değil koridora bakacak biçimde yapıştır. Mercek kapağını takmayı unutma, camın ya da kalın plastiğin arkasına koyma: ikisi de ısıyı keser. Güneşin vurduğu yer ve kalorifer onu şaşırtır.",
+    "en": "Fix the cardboard box a hand above the floor, looking along the corridor and not at the bed. Do not forget the lens cap, and do not put the sensor behind glass or thick plastic: both of them stop the heat. Sunny spots and radiators confuse it."
+   }
+  }
+ ],
+ "questions": [
+  {
+   "ask": {
+    "tr": "Günde 100 kez yerine 10 kez yansa pil on kat uzun mu dayanır?",
+    "en": "If it shines 10 times a day and not 100 times, do the cells last ten times as long?"
+   },
+   "answer": {
+    "tr": "Hayır, iki katını bile bulmaz: 0,23 + 0,03 = 0,26 mAh eder. Artık akımın çoğunu beklemek yer. Pille çalışan her şeyde önce şunu sor: hiçbir şey yapmazken ne kadar çekiyor? Televizyonun kumandası yılda yalnız birkaç dakika çalışır, kalan zamanı uyumayı iyi bildiği için pili iki yıl yeter.",
+    "en": "No, not even twice as long: 0.23 + 0.03 = 0.26 mAh. Now waiting takes most of it. With everything that runs on cells, ask this first: how much does it take while it does nothing? The remote of a television works for a few minutes a year, and its cells last for two years because it sleeps so well."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.5,
+   "lit": {
+    "lamp": false
+   },
+   "milliamps": {
+    "cells.-": [
+     0.008,
+     0.011
+    ]
+   }
+  },
+  {
+   "hold": {
+    "pir": {
+     "sense": {
+      "motion": 1
+     }
+    }
+   },
+   "run": 0.5,
+   "lit": {
+    "lamp": true
+   },
+   "milliamps": {
+    "lamp.A": [
+     4,
+     5.5
+    ]
+   }
+  },
+  {
+   "hold": {
+    "pir": {
+     "sense": {
+      "motion": 0
+     }
+    }
+   },
+   "run": 1,
+   "lit": {
+    "lamp": true
+   }
+  },
+  {
+   "run": 1.5,
+   "lit": {
+    "lamp": false
+   }
+  }
+ ]
+}

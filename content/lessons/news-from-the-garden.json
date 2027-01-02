@@ -1,0 +1,342 @@
+{
+ "id": "news-from-the-garden",
+ "order": 1013,
+ "minutes": 50,
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Bahçeden haber",
+  "en": "News from the garden"
+ },
+ "summary": {
+  "tr": "Pille çalışabilen küçük bir ESP32 bahçede ölçer. Evdeki Raspberry Pi haberleri toplar, saklar ve web sayfasında gösterir.",
+  "en": "A small ESP32, which can run on batteries, measures in the garden. The Raspberry Pi in the house collects the news, keeps it and shows it on a web page."
+ },
+ "project": {
+  "format": 1,
+  "name": "News from the garden",
+  "items": [
+   {
+    "uid": "pi",
+    "item": "raspberry-pi/4-model-b",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     2,
+     -82.3
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     29.43,
+     -47.56
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 470
+    }
+   },
+   {
+    "uid": "fresh",
+    "item": "generic/led-5mm",
+    "at": [
+     38.56,
+     -63.04
+    ],
+    "rot": 0,
+    "props": {
+     "color": "green"
+    }
+   },
+   {
+    "uid": "garden",
+    "item": "doit/esp32-devkit-v1",
+    "at": [
+     148,
+     3.275
+    ],
+    "rot": 0,
+    "language": "python",
+    "code": "import dht\nimport network\nimport requests\nimport time\nfrom machine import Pin\n\nPI = \"http://raspberrypi.local:5000/news\"\n\nsensor = dht.DHT11(Pin(4))\nwifi = network.WLAN(network.STA_IF)\nwifi.active(True)\nwifi.connect(\"Coff-WiFi\", \"coffcoff\")\nwhile not wifi.isconnected():\n    time.sleep(0.2)\n\nwhile True:\n    sensor.measure()\n    news = {\"place\": \"garden\", \"celsius\": sensor.temperature(), \"humidity\": sensor.humidity()}\n    try:\n        requests.post(PI, json=news).close()\n    except OSError:\n        print(\"the Pi does not answer\")\n    time.sleep(5)\n"
+   },
+   {
+    "uid": "air",
+    "item": "generic/dht11-module",
+    "at": [
+     206.33,
+     13.75
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "pi",
+     "GPIO17"
+    ],
+    "to": [
+     "bb",
+     "a10"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "pi",
+     "GND3"
+    ],
+    "to": [
+     "bb",
+     "L-8"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "a15"
+    ],
+    "to": [
+     "bb",
+     "L-11"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "garden",
+     "3V3"
+    ],
+    "to": [
+     "air",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "garden",
+     "GND2"
+    ],
+    "to": [
+     "air",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "garden",
+     "D4"
+    ],
+    "to": [
+     "air",
+     "DATA"
+    ],
+    "color": "yellow"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "İş bölümü",
+    "en": "Who does what"
+   },
+   "text": {
+    "tr": "ESP32 ucuzdur, az güç harcar ve sensörleri kolayca okur. Pi ise çok şey saklar ve aynı anda birçok kişiye sayfa gösterir. Aralarında tel yoktur, yalnız Wi-Fi vardır.",
+    "en": "An ESP32 is cheap, needs little power and reads sensors easily. A Pi stores a lot and shows pages to many people at once. There is no wire between them, only Wi-Fi."
+   },
+   "pins": [
+    [
+     "garden",
+     "3V3"
+    ],
+    [
+     "pi",
+     "5V_1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Bahçedeki kart",
+    "en": "The board in the garden"
+   },
+   "text": {
+    "tr": "DHT11'in verisi D4'e gider. ESP32'nin programı beş saniyede bir ölçer ve sonucu Pi'ye yollar. Kendi ağının adını ve parolasını bu programa yaz.",
+    "en": "The data of the DHT11 goes to D4. The program of the ESP32 measures every five seconds and sends the result to the Pi. Write the name and the password of your network into this program."
+   },
+   "pins": [
+    [
+     "air",
+     "DATA"
+    ],
+    [
+     "garden",
+     "D4"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Paket nasıl görünür?",
+    "en": "What a parcel looks like"
+   },
+   "text": {
+    "tr": "ESP32 küçük bir metin yollar: {\"place\": \"garden\", \"celsius\": 18, \"humidity\": 62}. Buna JSON denir; her dil onu okuyabilir. POST, \"sana bir şey getirdim\" demektir.",
+    "en": "The ESP32 sends a short text: {\"place\": \"garden\", \"celsius\": 18, \"humidity\": 62}. That is JSON, and every language can read it. POST means \"I bring you something\"."
+   },
+   "pins": [
+    [
+     "pi",
+     "5V_1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Haber kesilirse",
+    "en": "When the news stops"
+   },
+   "text": {
+    "tr": "Yeşil ışık her haberde 8 saniye yanar. Haber beş saniyede bir geldiği için hep yanık kalır. Bahçedeki kart susarsa söner ve sen anlarsın.",
+    "en": "The green light is on for 8 seconds after each piece of news. News comes every five seconds, so it stays on. If the board in the garden goes silent, the light goes out and you know."
+   },
+   "pins": [
+    [
+     "fresh",
+     "A"
+    ],
+    [
+     "r1",
+     "1"
+    ],
+    [
+     "pi",
+     "GPIO17"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Sayfayı aç",
+    "en": "Open the page"
+   },
+   "text": {
+    "tr": "Telefonunda http://raspberrypi.local:5000 adresini aç. Tablo her açılışta yenidir. İkinci bir ESP32'ye \"place\": \"attic\" yaz, tabloda kendi satırı çıkar.",
+    "en": "Open http://raspberrypi.local:5000 on your phone. The table is fresh each time. Give a second ESP32 \"place\": \"attic\", and it gets a row of its own."
+   },
+   "pins": [
+    [
+     "garden",
+     "D4"
+    ]
+   ]
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "import csv\nfrom datetime import datetime\nfrom pathlib import Path\nfrom flask import Flask, render_template_string, request\nfrom gpiozero import LED\n\nFILE = Path.home() / \"garden.csv\"\napp = Flask(__name__)\nfresh = LED(17)\nplaces = {}  # her yerin son haberi\n\nPAGE = \"\"\"<!doctype html><meta name=\"viewport\" content=\"width=device-width\">\n<h1>Haberler</h1>\n<table>\n{% for name, news in places.items() %}\n<tr><td>{{ name }}<td>{{ news.celsius }} °C<td>{{ news.humidity }} %<td>{{ news.clock }}\n{% else %}\n<tr><td>Daha haber yok\n{% endfor %}\n</table>\"\"\"\n\n@app.post(\"/news\")\ndef news_arrives():\n    news = request.get_json()\n    news[\"clock\"] = f\"{datetime.now():%H:%M:%S}\"\n    places[news[\"place\"]] = news\n    fresh.blink(on_time=8, n=1)  # 8 saniye yanar, yeni haber süreyi baştan başlatır\n    with open(FILE, \"a\", newline=\"\") as file:\n        csv.writer(file).writerow([news[\"clock\"], news[\"place\"], news[\"celsius\"], news[\"humidity\"]])\n    return \"ok\"\n\n@app.get(\"/\")\ndef page():\n    return render_template_string(PAGE, places=places)\n\napp.run(host=\"0.0.0.0\", port=5000)\n",
+  "en": "import csv\nfrom datetime import datetime\nfrom pathlib import Path\nfrom flask import Flask, render_template_string, request\nfrom gpiozero import LED\n\nFILE = Path.home() / \"garden.csv\"\napp = Flask(__name__)\nfresh = LED(17)\nplaces = {}  # the latest news of each place\n\nPAGE = \"\"\"<!doctype html><meta name=\"viewport\" content=\"width=device-width\">\n<h1>News</h1>\n<table>\n{% for name, news in places.items() %}\n<tr><td>{{ name }}<td>{{ news.celsius }} °C<td>{{ news.humidity }} %<td>{{ news.clock }}\n{% else %}\n<tr><td>No news yet\n{% endfor %}\n</table>\"\"\"\n\n@app.post(\"/news\")\ndef news_arrives():\n    news = request.get_json()\n    news[\"clock\"] = f\"{datetime.now():%H:%M:%S}\"\n    places[news[\"place\"]] = news\n    fresh.blink(on_time=8, n=1)  # on for 8 seconds, news starts the time again\n    with open(FILE, \"a\", newline=\"\") as file:\n        csv.writer(file).writerow([news[\"clock\"], news[\"place\"], news[\"celsius\"], news[\"humidity\"]])\n    return \"ok\"\n\n@app.get(\"/\")\ndef page():\n    return render_template_string(PAGE, places=places)\n\napp.run(host=\"0.0.0.0\", port=5000)\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Pi neden ESP32'ye sormaz da ESP32 Pi'ye yollar?",
+    "en": "Why does the ESP32 send its news, and the Pi does not ask for it?"
+   },
+   "answer": {
+    "tr": "Pilli bir kart zamanın çoğunda uyur ve o sırada soruları duymaz. Uyanınca haberini kendi bırakır ve yeniden uyur. Pi ise hep açıktır.",
+    "en": "A board on batteries sleeps most of the time and cannot hear questions then. When it wakes up it leaves its news and sleeps again. The Pi is always on."
+   }
+  }
+ ],
+ "check": [
+  {
+   "visit": {
+    "address": "http://raspberrypi.local:5000/"
+   },
+   "page": "No news yet",
+   "hold": {
+    "air": {
+     "sense": {
+      "celsius": 18,
+      "humidity": 62
+     }
+    }
+   },
+   "run": 0.5
+  },
+  {
+   "run": 6,
+   "lit": {
+    "fresh": true
+   }
+  },
+  {
+   "visit": {
+    "address": "http://raspberrypi.local:5000/"
+   },
+   "page": [
+    "garden",
+    "18 °C",
+    "62 %"
+   ],
+   "hold": {
+    "air": {
+     "sense": {
+      "celsius": 24,
+      "humidity": 40
+     }
+    }
+   },
+   "run": 1
+  },
+  {
+   "run": 6
+  },
+  {
+   "visit": {
+    "address": "http://raspberrypi.local:5000/"
+   },
+   "page": [
+    "24 °C",
+    "40 %"
+   ],
+   "run": 1,
+   "lit": {
+    "fresh": true
+   }
+  },
+  {
+   "hold": {
+    "garden": {
+     "pressed": [
+      "RESET"
+     ]
+    }
+   },
+   "run": 9,
+   "lit": {
+    "fresh": false
+   }
+  }
+ ]
+}

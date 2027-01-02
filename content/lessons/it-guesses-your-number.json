@@ -1,0 +1,161 @@
+{
+ "id": "it-guesses-your-number",
+ "order": 980,
+ "minutes": 15,
+ "topic": "light",
+ "level": "first",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Aklındaki sayıyı bulur",
+  "en": "It guesses your number"
+ },
+ "summary": {
+  "tr": "1 ile 100 arasında bir sayı tut. Kart en çok 7 soruda bulur, çünkü her cevapla kalan sayıların yarısını atar.",
+  "en": "Think of a number from 1 to 100. The board finds it with at most 7 questions, because each answer throws away half of the numbers that are left."
+ },
+ "project": {
+  "format": 1,
+  "name": "It guesses your number",
+  "items": [
+   {
+    "uid": "one",
+    "item": "waveshare/rp2350-one",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": []
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Bir sayı tut",
+    "en": "Think of a number"
+   },
+   "text": {
+    "tr": "Kablo yok, yalnız kart. Seri ekranda soruya cevap ver: sayın büyükse b, küçükse k, doğruysa e yaz.",
+    "en": "No wires, only the board. Answer in the serial monitor: h if your number is higher, l if it is lower, y for yes."
+   }
+  },
+  {
+   "title": {
+    "tr": "Hep ortadan sor",
+    "en": "Always ask in the middle"
+   },
+   "text": {
+    "tr": "low ve high kalan sayıların iki ucudur. Program ikisinin tam ortasını sorar: 100 sayıdan 50, 25, 12 sayı kalır.",
+    "en": "low and high are the two ends of what is left. The program asks for the number in the middle: of 100 numbers 50 are left, then 25, then 12."
+   }
+  },
+  {
+   "title": {
+    "tr": "Ucu taşı",
+    "en": "Move an end"
+   },
+   "text": {
+    "tr": "Sayın daha büyükse bütün küçükler gider: low = middle + 1. Küçükse high = middle - 1.",
+    "en": "If your number is higher, all the smaller ones are out: low = middle + 1. If it is lower, high = middle - 1."
+   }
+  },
+  {
+   "title": {
+    "tr": "Hile yapma",
+    "en": "Do not cheat"
+   },
+   "text": {
+    "tr": "Arada sayını değiştirirsen uçlar birbirini geçer. Program bunu fark eder ve ışık kırmızı yanar. Bulunca yeşil yanar.",
+    "en": "If you change your number on the way, the ends pass each other. The program notices and the light turns red. Green means found."
+   }
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "from machine import Pin\nfrom neopixel import NeoPixel\n\nlight = NeoPixel(Pin(16), 1)    # bulunca kırmızı yanarsa renklerin ilk iki sayısını değiştir\n\n\ndef show(colour):\n    light[0] = colour\n    light.write()\n\n\nwhile True:\n    low, high, questions = 1, 100, 0\n    print('1 ile 100 arasında bir sayı tut.')\n    while low <= high:\n        middle = (low + high) // 2\n        answer = input('{}? '.format(middle))\n        if answer not in ('b', 'k', 'e'):\n            print('b, k ya da e yaz')\n            continue\n        questions += 1\n        if answer == 'b':\n            low = middle + 1\n        elif answer == 'k':\n            high = middle - 1\n        else:\n            print('Buldum, soru sayısı:', questions)\n            show((0, 40, 0))\n            break\n    else:\n        print('Böyle bir sayı yok. Sayını değiştirdin.')\n        show((40, 0, 0))\n",
+  "en": "from machine import Pin\nfrom neopixel import NeoPixel\n\nlight = NeoPixel(Pin(16), 1)    # if it lights red when found, swap the first two numbers of the colours\n\n\ndef show(colour):\n    light[0] = colour\n    light.write()\n\n\nwhile True:\n    low, high, questions = 1, 100, 0\n    print('Think of a number from 1 to 100.')\n    while low <= high:\n        middle = (low + high) // 2\n        answer = input('{}? '.format(middle))\n        if answer not in ('h', 'l', 'y'):\n            print('Type h, l or y')\n            continue\n        questions += 1\n        if answer == 'h':\n            low = middle + 1\n        elif answer == 'l':\n            high = middle - 1\n        else:\n            print('Found it, questions:', questions)\n            show((0, 40, 0))\n            break\n    else:\n        print('There is no such number. You changed it.')\n        show((40, 0, 0))\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Bir milyon sayı arasından bulmak için kaç soru gerekir?",
+    "en": "How many questions for a number out of a million?"
+   },
+   "answer": {
+    "tr": "Yalnız 20. Her soru sayıyı ikiye böler ve 2'yi 20 kez çarparsan 1 048 576 eder. Sözlükte kelime ararken sen de buna benzer bir şey yaparsın.",
+    "en": "Only 20. Each question cuts the numbers in half, and 2 multiplied 20 times is 1,048,576. You do something like this when you look up a word in a dictionary."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.3,
+   "said": [
+    "Think of a number",
+    "50?"
+   ]
+  },
+  {
+   "send": "h",
+   "run": 0.2,
+   "said": "75?"
+  },
+  {
+   "send": "maybe",
+   "run": 0.2,
+   "said": [
+    "Type h, l or y",
+    "75?"
+   ]
+  },
+  {
+   "send": "l",
+   "run": 0.2,
+   "said": "62?"
+  },
+  {
+   "send": "y",
+   "run": 0.3,
+   "said": [
+    "Found it, questions: 3",
+    "50?"
+   ],
+   "lit": {
+    "one.0": "#00ff00"
+   }
+  },
+  {
+   "send": "h",
+   "run": 0.1
+  },
+  {
+   "send": "h",
+   "run": 0.1
+  },
+  {
+   "send": "h",
+   "run": 0.1
+  },
+  {
+   "send": "h",
+   "run": 0.1
+  },
+  {
+   "send": "h",
+   "run": 0.1
+  },
+  {
+   "send": "h",
+   "run": 0.1
+  },
+  {
+   "send": "h",
+   "run": 0.3,
+   "said": "You changed it.",
+   "lit": {
+    "one.0": "#ff0000"
+   }
+  }
+ ]
+}

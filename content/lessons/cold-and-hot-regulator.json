@@ -1,0 +1,446 @@
+{
+ "id": "cold-and-hot-regulator",
+ "order": 1038,
+ "minutes": 20,
+ "topic": "power",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Sıcak ve soğuk regülatör",
+  "en": "The hot and the cool regulator"
+ },
+ "summary": {
+  "tr": "İkisi de 12 V'tan 5 V yapar; biri farkı ısıya çevirir, öbürü adaptörden yarı akım çeker.",
+  "en": "Both make 5 V from 12 V; one turns the difference into heat, the other takes half the current from the adapter."
+ },
+ "project": {
+  "format": 1,
+  "name": "The hot and the cool regulator",
+  "items": [
+   {
+    "uid": "adapter",
+    "item": "mean-well/gst25a12-p1j",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     176,
+     -14
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "hot",
+    "item": "stmicroelectronics/l7805cv",
+    "at": [
+     186.23,
+     -7.24
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "c1",
+    "item": "generic/capacitor-electrolytic",
+    "at": [
+     202.6,
+     5.26
+    ],
+    "rot": 0,
+    "props": {
+     "microfarads": 10
+    }
+   },
+   {
+    "uid": "cold",
+    "item": "pololu/d24v5f5",
+    "at": [
+     220.54,
+     5.53
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "c2",
+    "item": "generic/capacitor-electrolytic",
+    "at": [
+     240.7,
+     5.26
+    ],
+    "rot": 0,
+    "props": {
+     "microfarads": 100
+    }
+   },
+   {
+    "uid": "choice",
+    "item": "generic/toggle-switch",
+    "at": [
+     197.6,
+     64.3
+    ],
+    "rot": 180
+   },
+   {
+    "uid": "fan",
+    "item": "sunon/mf40100v1-1000u-a99",
+    "at": [
+     224,
+     64.3
+    ],
+    "rot": 180
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "adapter",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "adapter",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "hot",
+     "IN"
+    ],
+    "to": [
+     "bb",
+     "L+3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "cold",
+     "VIN"
+    ],
+    "to": [
+     "bb",
+     "L+15"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a25"
+    ],
+    "to": [
+     "bb",
+     "L+21"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "hot",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "L-4"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "a11"
+    ],
+    "to": [
+     "bb",
+     "L-9"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "cold",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "L-16"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "a26"
+    ],
+    "to": [
+     "bb",
+     "L-22"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "fan",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "L-17"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "hot",
+     "OUT"
+    ],
+    "to": [
+     "bb",
+     "d10"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "hot",
+     "OUT"
+    ],
+    "to": [
+     "choice",
+     "1"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "cold",
+     "VOUT"
+    ],
+    "to": [
+     "choice",
+     "3"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "choice",
+     "2"
+    ],
+    "to": [
+     "fan",
+     "+"
+    ],
+    "color": "red"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Bir fan, iki regülatör",
+    "en": "One fan, two regulators"
+   },
+   "text": {
+    "tr": "İki regülatörün girişi de 12 V'ta. Anahtar fanı birinden öbürüne geçirir. Fan her ikisinde de 5 V alır ve dakikada yaklaşık 6900 devirle döner.",
+    "en": "The inputs of both regulators are at 12 V. The switch moves the fan from one to the other. It gets 5 V from either and turns about 6900 times a minute."
+   },
+   "pins": [
+    [
+     "hot",
+     "OUT"
+    ],
+    [
+     "cold",
+     "VOUT"
+    ],
+    [
+     "choice",
+     "2"
+    ],
+    [
+     "fan",
+     "+"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "L7805: fazlayı yakar",
+    "en": "L7805: burns the rest"
+   },
+   "text": {
+    "tr": "Fana giden 0,13 A, 7805'in içinden de geçer ve orada 12 − 5 = 7 V bırakır. 7 V × 0,13 A = 0,9 W ısı eder; fanın aldığı güç ise yalnız 5 V × 0,13 A = 0,65 W.",
+    "en": "The 0.13 A of the fan also flow through the 7805 and leave 12 − 5 = 7 V there. 7 V × 0.13 A = 0.9 W of heat, while the fan itself only gets 5 V × 0.13 A = 0.65 W."
+   },
+   "pins": [
+    [
+     "hot",
+     "IN"
+    ],
+    [
+     "hot",
+     "GND"
+    ],
+    [
+     "hot",
+     "OUT"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "D24V5F5: dilim dilim alır",
+    "en": "D24V5F5: takes it in slices"
+   },
+   "text": {
+    "tr": "Küçük yeşil kart girişi saniyede yüz binlerce kez açıp kapatır ve akımı bir bobinle düzler. Anahtarı çevir: aynı fan için 130 mA yerine yalnız 60 mA çeker.",
+    "en": "The small green board switches its input on and off hundreds of thousands of times a second and smooths the current with a coil. Move the switch: for the same fan it takes only 60 mA, not 130 mA."
+   },
+   "pins": [
+    [
+     "cold",
+     "VIN"
+    ],
+    [
+     "cold",
+     "VOUT"
+    ],
+    [
+     "choice",
+     "3"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Gücü hesapla",
+    "en": "Work out the power"
+   },
+   "text": {
+    "tr": "Giren 12 V × 0,06 A = 0,72 W, çıkan 0,65 W. Yani gücün onda dokuzu fana ulaşır ve kart soğuk kalır. Adaptörden ayrıca 8 mA geçer: 7805 boştayken de bunu kendine harcar.",
+    "en": "In go 12 V × 0.06 A = 0.72 W, out come 0.65 W. So nine tenths of the power reach the fan and the board stays cool. The adapter gives 8 mA more: the 7805 uses them for itself even when idle."
+   },
+   "pins": [
+    [
+     "adapter",
+     "+"
+    ],
+    [
+     "cold",
+     "VIN"
+    ]
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "ask": {
+    "tr": "Ucuz ve basit 7805 ne zaman yine de iyi bir seçimdir?",
+    "en": "When is the cheap and simple 7805 still a good choice?"
+   },
+   "answer": {
+    "tr": "Akım küçükse ya da giriş çıkıştan pek yüksek değilse. 10 mA'de aynı 7 V yalnız 0,07 W ısı eder. Çıkışı da çok düzgündür, ses ve ölçüm devreleri bunu sever.",
+    "en": "When the current is small or the input is not much higher than the output. At 10 mA the same 7 V make only 0.07 W of heat. Its output is also very smooth, which sound and measuring circuits like."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.5,
+   "rpm": {
+    "fan": [
+     6500,
+     7200
+    ]
+   },
+   "volts": {
+    "hot.OUT": [
+     4.95,
+     5.02
+    ]
+   },
+   "milliamps": {
+    "hot.IN": [
+     130,
+     145
+    ],
+    "fan.+": [
+     125,
+     136
+    ],
+    "cold.VIN": [
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "hold": {
+    "choice": {
+     "closed": [
+      1
+     ]
+    }
+   },
+   "run": 0.5,
+   "rpm": {
+    "fan": [
+     6500,
+     7200
+    ]
+   },
+   "volts": {
+    "cold.VOUT": [
+     4.95,
+     5.02
+    ]
+   },
+   "milliamps": {
+    "cold.VIN": [
+     56,
+     65
+    ],
+    "fan.+": [
+     125,
+     136
+    ],
+    "hot.IN": [
+     7,
+     9
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,900 @@
+{
+ "id": "traffic-light-without-a-program",
+ "order": 1055,
+ "minutes": 30,
+ "topic": "light",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Programsız trafik ışığı",
+  "en": "A traffic light without a program"
+ },
+ "summary": {
+  "tr": "Bir zamanlayıcı, bir sayıcı ve bir VEYA çipi gerçek sırayı oynar: kırmızı, kırmızı-sarı, yeşil, sarı.",
+  "en": "A timer, a counter and an OR chip play the real order: red, red and yellow, green, yellow."
+ },
+ "project": {
+  "format": 1,
+  "name": "A traffic light without a program",
+  "items": [
+   {
+    "uid": "battery",
+    "item": "generic/battery-9v",
+    "at": [
+     44,
+     -5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-830",
+    "at": [
+     92,
+     4
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "tick",
+    "item": "texas-instruments/tlc555cp",
+    "at": [
+     115.73,
+     26.22
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     118.07,
+     21.11
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 10000
+    }
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     110.45,
+     23.65
+    ],
+    "rot": 180,
+    "props": {
+     "ohms": 68000
+    }
+   },
+   {
+    "uid": "c1",
+    "item": "generic/capacitor-electrolytic",
+    "at": [
+     102,
+     23.41
+    ],
+    "rot": 0,
+    "props": {
+     "microfarads": 10
+    }
+   },
+   {
+    "uid": "count",
+    "item": "texas-instruments/cd4017be",
+    "at": [
+     143.67,
+     21.14
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "or",
+    "item": "texas-instruments/cd4072be",
+    "at": [
+     170.34,
+     22.41
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "r3",
+    "item": "generic/resistor",
+    "at": [
+     189.19,
+     41.43
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 1500
+    }
+   },
+   {
+    "uid": "red",
+    "item": "generic/led-5mm",
+    "at": [
+     198.32,
+     23.41
+    ],
+    "rot": 0,
+    "props": {
+     "color": "red"
+    }
+   },
+   {
+    "uid": "r4",
+    "item": "generic/resistor",
+    "at": [
+     206.97,
+     41.43
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 1500
+    }
+   },
+   {
+    "uid": "yellow",
+    "item": "generic/led-5mm",
+    "at": [
+     216.1,
+     23.41
+    ],
+    "rot": 0,
+    "props": {
+     "color": "yellow"
+    }
+   },
+   {
+    "uid": "r5",
+    "item": "generic/resistor",
+    "at": [
+     224.75,
+     41.43
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 1500
+    }
+   },
+   {
+    "uid": "green",
+    "item": "generic/led-5mm",
+    "at": [
+     233.88,
+     23.41
+    ],
+    "rot": 0,
+    "props": {
+     "color": "green"
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "battery",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "battery",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "L+49"
+    ],
+    "to": [
+     "bb",
+     "R+49"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "L-50"
+    ],
+    "to": [
+     "bb",
+     "R-50"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "j9"
+    ],
+    "to": [
+     "bb",
+     "R+6"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "a12"
+    ],
+    "to": [
+     "bb",
+     "L+9"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "j14"
+    ],
+    "to": [
+     "bb",
+     "R+10"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "j18"
+    ],
+    "to": [
+     "bb",
+     "R+14"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "j29"
+    ],
+    "to": [
+     "bb",
+     "R+23"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "a9"
+    ],
+    "to": [
+     "bb",
+     "L-6"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "a5"
+    ],
+    "to": [
+     "bb",
+     "L-3"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "a25"
+    ],
+    "to": [
+     "bb",
+     "L-20"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "j21"
+    ],
+    "to": [
+     "bb",
+     "R-16"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "j19"
+    ],
+    "to": [
+     "bb",
+     "R-15"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "bb",
+     "a35"
+    ],
+    "to": [
+     "bb",
+     "L-28"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "bb",
+     "a32"
+    ],
+    "to": [
+     "bb",
+     "L-25"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "bb",
+     "a33"
+    ],
+    "to": [
+     "bb",
+     "L-26"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w18",
+    "from": [
+     "bb",
+     "a43"
+    ],
+    "to": [
+     "bb",
+     "L-35"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w19",
+    "from": [
+     "bb",
+     "a50"
+    ],
+    "to": [
+     "bb",
+     "L-41"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w20",
+    "from": [
+     "bb",
+     "a57"
+    ],
+    "to": [
+     "bb",
+     "L-46"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w21",
+    "from": [
+     "bb",
+     "i7"
+    ],
+    "to": [
+     "bb",
+     "i10"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w22",
+    "from": [
+     "bb",
+     "b4"
+    ],
+    "to": [
+     "bb",
+     "b10"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w23",
+    "from": [
+     "bb",
+     "d10"
+    ],
+    "to": [
+     "bb",
+     "d13"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w24",
+    "from": [
+     "bb",
+     "e13"
+    ],
+    "to": [
+     "bb",
+     "f13"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w25",
+    "from": [
+     "bb",
+     "i11"
+    ],
+    "to": [
+     "bb",
+     "i13"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w26",
+    "from": [
+     "bb",
+     "c11"
+    ],
+    "to": [
+     "bb",
+     "g20"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w27",
+    "from": [
+     "bb",
+     "c38"
+    ],
+    "to": [
+     "bb",
+     "c37"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w28",
+    "from": [
+     "bb",
+     "e37"
+    ],
+    "to": [
+     "bb",
+     "f37"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w29",
+    "from": [
+     "bb",
+     "g22"
+    ],
+    "to": [
+     "bb",
+     "g37"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w30",
+    "from": [
+     "bb",
+     "g24"
+    ],
+    "to": [
+     "bb",
+     "b30"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w31",
+    "from": [
+     "bb",
+     "a31"
+    ],
+    "to": [
+     "bb",
+     "a27"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w32",
+    "from": [
+     "bb",
+     "e27"
+    ],
+    "to": [
+     "bb",
+     "f27"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w33",
+    "from": [
+     "bb",
+     "i23"
+    ],
+    "to": [
+     "bb",
+     "i27"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w34",
+    "from": [
+     "bb",
+     "d29"
+    ],
+    "to": [
+     "bb",
+     "a45"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w35",
+    "from": [
+     "bb",
+     "b18"
+    ],
+    "to": [
+     "bb",
+     "b28"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w36",
+    "from": [
+     "bb",
+     "e28"
+    ],
+    "to": [
+     "bb",
+     "f28"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w37",
+    "from": [
+     "bb",
+     "g34"
+    ],
+    "to": [
+     "bb",
+     "g28"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w38",
+    "from": [
+     "bb",
+     "d22"
+    ],
+    "to": [
+     "bb",
+     "d26"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w39",
+    "from": [
+     "bb",
+     "e26"
+    ],
+    "to": [
+     "bb",
+     "f26"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w40",
+    "from": [
+     "bb",
+     "j33"
+    ],
+    "to": [
+     "bb",
+     "j26"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w41",
+    "from": [
+     "bb",
+     "a23"
+    ],
+    "to": [
+     "bb",
+     "h32"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w42",
+    "from": [
+     "bb",
+     "g25"
+    ],
+    "to": [
+     "bb",
+     "h31"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w43",
+    "from": [
+     "bb",
+     "d52"
+    ],
+    "to": [
+     "bb",
+     "c41"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w44",
+    "from": [
+     "bb",
+     "e41"
+    ],
+    "to": [
+     "bb",
+     "f41"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w45",
+    "from": [
+     "bb",
+     "i30"
+    ],
+    "to": [
+     "bb",
+     "g41"
+    ],
+    "color": "green"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Saniyede bir nabız",
+    "en": "One pulse a second"
+   },
+   "text": {
+    "tr": "TLC555 0,69 × (10 kΩ + 2 × 68 kΩ) × 10 µF = 1 saniyede bir nabız verir. CD4017 her nabızda bir adım atar; on adımda tur biter.",
+    "en": "The TLC555 gives a pulse every 0.69 × (10 kΩ + 2 × 68 kΩ) × 10 µF = 1 second. At every pulse the CD4017 goes one step further; ten steps make one round."
+   },
+   "pins": [
+    [
+     "tick",
+     "OUT"
+    ],
+    [
+     "count",
+     "CLOCK"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Kırmızı bedava",
+    "en": "Red comes for free"
+   },
+   "text": {
+    "tr": "CD4017'nin CARRY OUT bacağı 0'dan 4'e kadar olan adımlarda açık, sonraki beşinde kapalıdır. Kırmızı LED doğrudan ona bağlanır: 5 saniye.",
+    "en": "The leg CARRY OUT of the CD4017 is on during steps 0 to 4 and off during the next five. The red LED hangs right on it: 5 seconds."
+   },
+   "pins": [
+    [
+     "count",
+     "VDD"
+    ],
+    [
+     "r3",
+     "1"
+    ],
+    [
+     "red",
+     "A"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Uzun adımlar yap",
+    "en": "Make long steps"
+   },
+   "text": {
+    "tr": "CD4072'nin her VEYA kapısının dört girişi var, biri açıksa çıkış açıktır. 5, 6, 7 ve 8 birleşince yeşil 4 saniye yanar.",
+    "en": "Each OR gate of the CD4072 has four inputs; if one is on, the output is on. With 5, 6, 7 and 8 joined, green is lit for 4 seconds."
+   },
+   "pins": [
+    [
+     "or",
+     "E"
+    ],
+    [
+     "or",
+     "F"
+    ],
+    [
+     "or",
+     "G"
+    ],
+    [
+     "or",
+     "H"
+    ],
+    [
+     "or",
+     "K"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Sarı iki kez",
+    "en": "Yellow twice"
+   },
+   "text": {
+    "tr": "Sarı 4. adımda kırmızıyla birlikte (\"hazırlan\"), 9. adımda yalnız (\"dur\") yanar. İkinci kapı bu iki adımı birleştirir, boş iki girişi GND'ye bağlıdır.",
+    "en": "Yellow lights in step 4 together with red (\"get ready\") and in step 9 alone (\"stop\"). The second gate joins these two steps; its two spare inputs go to GND."
+   },
+   "pins": [
+    [
+     "or",
+     "A"
+    ],
+    [
+     "or",
+     "B"
+    ],
+    [
+     "or",
+     "J"
+    ],
+    [
+     "yellow",
+     "A"
+    ]
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "ask": {
+    "tr": "Bütün ışıkları iki kat uzatmak için ne yaparsın?",
+    "en": "How do you make all lights last twice as long?"
+   },
+   "answer": {
+    "tr": "Yalnız nabzı yavaşlat: 10 µF yerine 22 µF koy. Sıra ve oranlar aynı kalır, tur 22 saniye olur.",
+    "en": "Only slow down the pulse: take 22 µF and not 10 µF. The order and the shares stay the same and a round takes 22 seconds."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.5,
+   "lit": {
+    "red": true,
+    "yellow": false,
+    "green": false
+   }
+  },
+  {
+   "run": 4.4,
+   "lit": {
+    "red": true,
+    "yellow": true,
+    "green": false
+   }
+  },
+  {
+   "run": 1,
+   "lit": {
+    "red": false,
+    "yellow": false,
+    "green": true
+   }
+  },
+  {
+   "run": 1,
+   "lit": {
+    "red": false,
+    "yellow": false,
+    "green": true
+   }
+  },
+  {
+   "run": 1,
+   "lit": {
+    "red": false,
+    "yellow": false,
+    "green": true
+   }
+  },
+  {
+   "run": 1,
+   "lit": {
+    "red": false,
+    "yellow": false,
+    "green": true
+   }
+  },
+  {
+   "run": 1,
+   "lit": {
+    "red": false,
+    "yellow": true,
+    "green": false
+   }
+  },
+  {
+   "run": 1,
+   "lit": {
+    "red": true,
+    "yellow": false,
+    "green": false
+   }
+  }
+ ]
+}

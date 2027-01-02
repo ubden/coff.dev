@@ -1,0 +1,678 @@
+{
+ "id": "three-plants-one-class",
+ "order": 1012,
+ "minutes": 45,
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Üç saksı, tek tarif",
+  "en": "Three plants, one recipe"
+ },
+ "summary": {
+  "tr": "Kaktüs kuru, nane ıslak toprak sever. Bir sınıf bir kez yazılır, her saksı kendi sınırıyla ondan üretilir.",
+  "en": "A cactus likes dry soil, mint likes it wet. You write one class once, and every pot is made from it with a limit of its own."
+ },
+ "project": {
+  "format": 1,
+  "name": "Three plants, one recipe",
+  "items": [
+   {
+    "uid": "pi",
+    "item": "raspberry-pi/5",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     2.05,
+     -82.3
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "adc",
+    "item": "microchip/mcp3208-ci-p",
+    "at": [
+     65.24,
+     -65.31
+    ],
+    "rot": 90
+   },
+   {
+    "uid": "r4",
+    "item": "generic/resistor",
+    "at": [
+     57.42,
+     -47.56
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 1000
+    }
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     11.7,
+     -47.56
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 470
+    }
+   },
+   {
+    "uid": "l1",
+    "item": "generic/led-5mm",
+    "at": [
+     20.83,
+     -63.04
+    ],
+    "rot": 0,
+    "props": {
+     "color": "red"
+    }
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     26.94,
+     -47.56
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 470
+    }
+   },
+   {
+    "uid": "l2",
+    "item": "generic/led-5mm",
+    "at": [
+     36.07,
+     -63.04
+    ],
+    "rot": 0,
+    "props": {
+     "color": "red"
+    }
+   },
+   {
+    "uid": "r3",
+    "item": "generic/resistor",
+    "at": [
+     42.18,
+     -47.56
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 470
+    }
+   },
+   {
+    "uid": "l3",
+    "item": "generic/led-5mm",
+    "at": [
+     51.31,
+     -63.04
+    ],
+    "rot": 0,
+    "props": {
+     "color": "red"
+    }
+   },
+   {
+    "uid": "s1",
+    "item": "adafruit/simple-soil-moisture",
+    "at": [
+     129.3,
+     -111.1
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "s2",
+    "item": "adafruit/simple-soil-moisture",
+    "at": [
+     129.3,
+     -81.1
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "s3",
+    "item": "adafruit/simple-soil-moisture",
+    "at": [
+     129.3,
+     -51.1
+    ],
+    "rot": 270
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "pi",
+     "3V3_1"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "pi",
+     "GND3"
+    ],
+    "to": [
+     "bb",
+     "L-9"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "pi",
+     "GPIO17"
+    ],
+    "to": [
+     "bb",
+     "a3"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "a8"
+    ],
+    "to": [
+     "bb",
+     "L-5"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "pi",
+     "GPIO27"
+    ],
+    "to": [
+     "bb",
+     "a9"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "a14"
+    ],
+    "to": [
+     "bb",
+     "L-10"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "pi",
+     "GPIO22"
+    ],
+    "to": [
+     "bb",
+     "a15"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "a20"
+    ],
+    "to": [
+     "bb",
+     "L-15"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "pi",
+     "GPIO9"
+    ],
+    "to": [
+     "bb",
+     "a21"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "a22"
+    ],
+    "to": [
+     "bb",
+     "L-17"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "pi",
+     "GPIO8"
+    ],
+    "to": [
+     "bb",
+     "a23"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "pi",
+     "GPIO10"
+    ],
+    "to": [
+     "bb",
+     "a24"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "pi",
+     "GPIO11"
+    ],
+    "to": [
+     "bb",
+     "a26"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "a27"
+    ],
+    "to": [
+     "bb",
+     "L-21"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "bb",
+     "a28"
+    ],
+    "to": [
+     "bb",
+     "L+22"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "bb",
+     "a29"
+    ],
+    "to": [
+     "bb",
+     "L+23"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "bb",
+     "L+2"
+    ],
+    "to": [
+     "bb",
+     "R+2"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w18",
+    "from": [
+     "bb",
+     "L-1"
+    ],
+    "to": [
+     "bb",
+     "R-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w19",
+    "from": [
+     "s1",
+     "3V"
+    ],
+    "to": [
+     "bb",
+     "R+22"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w20",
+    "from": [
+     "s1",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "R-22"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w21",
+    "from": [
+     "s1",
+     "OUT"
+    ],
+    "to": [
+     "bb",
+     "j29"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w22",
+    "from": [
+     "s2",
+     "3V"
+    ],
+    "to": [
+     "bb",
+     "R+23"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w23",
+    "from": [
+     "s2",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "R-23"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w24",
+    "from": [
+     "s2",
+     "OUT"
+    ],
+    "to": [
+     "bb",
+     "j28"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w25",
+    "from": [
+     "s3",
+     "3V"
+    ],
+    "to": [
+     "bb",
+     "R+24"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w26",
+    "from": [
+     "s3",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "R-24"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w27",
+    "from": [
+     "s3",
+     "OUT"
+    ],
+    "to": [
+     "bb",
+     "j27"
+    ],
+    "color": "blue"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Sekiz girişli ölçer",
+    "en": "A meter with eight inputs"
+   },
+   "text": {
+    "tr": "Pi gerilim ölçemez, MCP3208 ölçer: 0 ile 3,3 V arasını 4096 parçaya böler ve SPI ile gönderir. 1 kΩ, eski bir program GPIO9'u çıkış yaparsa çipi korur.",
+    "en": "The Pi cannot measure a voltage, but the MCP3208 can: it cuts 0 to 3.3 V into 4096 parts and sends the number over SPI. 1 kΩ protects the chip if an old program makes GPIO9 an output."
+   },
+   "pins": [
+    [
+     "adc",
+     "CH0"
+    ],
+    [
+     "adc",
+     "CH1"
+    ],
+    [
+     "adc",
+     "CH2"
+    ],
+    [
+     "adc",
+     "VREF"
+    ],
+    [
+     "r4",
+     "1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Toprak sensörü",
+    "en": "The soil sensor"
+   },
+   "text": {
+    "tr": "Üç çatal CH0, CH1 ve CH2'ye gider. Islak toprak elektriği daha iyi geçirir, çıkış yükselir. Kuru toprakta değer 0,05, ıslakta 0,7 civarıdır. Kendi toprağını önce kuru, sonra sulayıp ölç.",
+    "en": "The three forks go to CH0, CH1 and CH2. Wet soil lets more current through and the output rises. In dry soil the value is about 0.05, in wet soil about 0.7. Measure your own soil first dry and then watered."
+   },
+   "pins": [
+    [
+     "s1",
+     "OUT"
+    ],
+    [
+     "s2",
+     "OUT"
+    ],
+    [
+     "s3",
+     "OUT"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Kalıbı yaz",
+    "en": "Write the mould"
+   },
+   "text": {
+    "tr": "class bir kalıptır: her saksının adı, sensörü, ışığı ve sınırı olur. look(), bir saksının yapacağı işi bir kez anlatır. @dataclass, değerleri yerine koyan satırları senin için yazar.",
+    "en": "A class is a mould: every pot has a name, a sensor, a light and a limit. look() tells once what one pot does. @dataclass writes the lines that put the values in place."
+   },
+   "pins": [
+    [
+     "l1",
+     "A"
+    ],
+    [
+     "l2",
+     "A"
+    ],
+    [
+     "l3",
+     "A"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Dördüncü saksı",
+    "en": "A fourth pot"
+   },
+   "text": {
+    "tr": "Listeye bir satır ekle, sensörünü CH3'e tak. Programın geri kalanına dokunmazsın; kalıbın faydası budur.",
+    "en": "Add one line to the list and connect its sensor to CH3. You do not touch the rest of the program, and that is what the mould is good for."
+   },
+   "pins": [
+    [
+     "adc",
+     "CH3"
+    ]
+   ]
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "from dataclasses import dataclass\nfrom time import sleep\nfrom gpiozero import LED, MCP3208\n\n@dataclass\nclass Plant:\n    name: str\n    sensor: MCP3208\n    light: LED\n    limit: float  # bundan kuruysa susuzdur\n\n    def look(self):\n        wet = self.sensor.value\n        thirsty = wet < self.limit\n        self.light.value = thirsty\n        return f\"{self.name} {wet:.2f}{'!' if thirsty else ' '}\"\n\nplants = [\n    Plant(\"kaktüs\", MCP3208(0), LED(17), limit=0.10),\n    Plant(\"fesleğen\", MCP3208(1), LED(27), limit=0.35),\n    Plant(\"nane\", MCP3208(2), LED(22), limit=0.50),\n]\n\nwhile True:\n    print(\"  \".join(plant.look() for plant in plants))\n    sleep(1)\n",
+  "en": "from dataclasses import dataclass\nfrom time import sleep\nfrom gpiozero import LED, MCP3208\n\n@dataclass\nclass Plant:\n    name: str\n    sensor: MCP3208\n    light: LED\n    limit: float  # drier than this means thirsty\n\n    def look(self):\n        wet = self.sensor.value\n        thirsty = wet < self.limit\n        self.light.value = thirsty\n        return f\"{self.name} {wet:.2f}{'!' if thirsty else ' '}\"\n\nplants = [\n    Plant(\"cactus\", MCP3208(0), LED(17), limit=0.10),\n    Plant(\"basil\", MCP3208(1), LED(27), limit=0.35),\n    Plant(\"mint\", MCP3208(2), LED(22), limit=0.50),\n]\n\nwhile True:\n    print(\"  \".join(plant.look() for plant in plants))\n    sleep(1)\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Üç sensör de 0,40 gösteriyor. Hangi ışıklar yanar?",
+    "en": "All three sensors say 0.40. Which lights are on?"
+   },
+   "answer": {
+    "tr": "Yalnız nanenin ışığı: 0,40, onun 0,50 sınırının altındadır. Kaktüs 0,10, fesleğen 0,35 ile yetinir.",
+    "en": "Only the light of the mint: 0.40 is below its limit of 0.50. The cactus is content with 0.10 and the basil with 0.35."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "s1": {
+     "sense": {
+      "moisture": 20
+     }
+    },
+    "s2": {
+     "sense": {
+      "moisture": 60
+     }
+    },
+    "s3": {
+     "sense": {
+      "moisture": 70
+     }
+    }
+   },
+   "run": 1.3,
+   "lit": {
+    "l1": false,
+    "l2": false,
+    "l3": false
+   },
+   "said": "cactus 0.24"
+  },
+  {
+   "hold": {
+    "s1": {
+     "sense": {
+      "moisture": 35
+     }
+    },
+    "s2": {
+     "sense": {
+      "moisture": 35
+     }
+    },
+    "s3": {
+     "sense": {
+      "moisture": 35
+     }
+    }
+   },
+   "run": 1.3,
+   "lit": {
+    "l1": false,
+    "l2": false,
+    "l3": true
+   },
+   "said": "mint 0.38!"
+  },
+  {
+   "hold": {
+    "s1": {
+     "sense": {
+      "moisture": 2
+     }
+    },
+    "s2": {
+     "sense": {
+      "moisture": 10
+     }
+    },
+    "s3": {
+     "sense": {
+      "moisture": 80
+     }
+    }
+   },
+   "run": 1.3,
+   "lit": {
+    "l1": true,
+    "l2": true,
+    "l3": false
+   }
+  }
+ ]
+}

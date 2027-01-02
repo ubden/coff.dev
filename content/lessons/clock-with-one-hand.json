@@ -1,0 +1,362 @@
+{
+ "id": "clock-with-one-hand",
+ "order": 995,
+ "minutes": 40,
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Tek ibreli saat",
+  "en": "A clock with one hand"
+ },
+ "summary": {
+  "tr": "Servonun ibresi saati gösterir, düğmeye basınca üç saniyeliğine dakikayı gösterir. Servo gücünü pillerden alır.",
+  "en": "The hand of a servo shows the hour, and after a press the minute for three seconds. The servo takes its power from batteries."
+ },
+ "project": {
+  "format": 1,
+  "name": "A clock with one hand",
+  "items": [
+   {
+    "uid": "pi",
+    "item": "raspberry-pi/3-model-b-plus",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     1.5,
+     -82.3
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "button",
+    "item": "generic/push-button-6mm",
+    "at": [
+     54.33,
+     -59.31
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "hand",
+    "item": "towerpro/sg90",
+    "at": [
+     46.5,
+     -162.3
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "cells",
+    "item": "generic/battery-aa-4",
+    "at": [
+     -37.25,
+     -160.02
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "cells",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "R+3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "cells",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "R-2"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "hand",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "R+17"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "hand",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "R-16"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "hand",
+     "Signal"
+    ],
+    "to": [
+     "bb",
+     "j28"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "f28"
+    ],
+    "to": [
+     "bb",
+     "e28"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "pi",
+     "GPIO18"
+    ],
+    "to": [
+     "bb",
+     "a28"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "R-25"
+    ],
+    "to": [
+     "bb",
+     "L-25"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "pi",
+     "GND3"
+    ],
+    "to": [
+     "bb",
+     "L-6"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "pi",
+     "GPIO23"
+    ],
+    "to": [
+     "bb",
+     "a20"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "a22"
+    ],
+    "to": [
+     "bb",
+     "L-17"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Servoya ayrı güç",
+    "en": "Power of its own"
+   },
+   "text": {
+    "tr": "SG90 dönmeye başlarken 500 mA'den fazla çekebilir. Bunu Pi'nin 5 V pininden alırsan gerilim düşer ve Pi yeniden başlayabilir. Dört AA pil servoyu besler.",
+    "en": "An SG90 can take more than 500 mA when it starts to turn. From the 5 V pin of the Pi that makes the voltage drop, and the Pi may restart. Four AA batteries feed the servo."
+   },
+   "pins": [
+    [
+     "cells",
+     "+"
+    ],
+    [
+     "hand",
+     "VCC"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "GND ortak olsun",
+    "en": "One ground for both"
+   },
+   "text": {
+    "tr": "Pillerin eksisi Pi'nin GND pinine de bağlanır. Yoksa servo, GPIO18'deki sinyalin neye göre yüksek olduğunu bilemez. Pillerin artısı Pi'ye hiç bağlanmaz.",
+    "en": "The minus of the batteries also goes to GND of the Pi. Otherwise the servo cannot tell what the signal of GPIO18 is high against. The plus of the batteries never goes to the Pi."
+   },
+   "pins": [
+    [
+     "cells",
+     "-"
+    ],
+    [
+     "hand",
+     "GND"
+    ],
+    [
+     "pi",
+     "GND3"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Kadranı çiz",
+    "en": "Draw the face"
+   },
+   "text": {
+    "tr": "Yarım daire biçiminde bir karton kes ve soldan sağa 0'dan 12'ye kadar yaz. 180 derece 12 saate bölünür: her saat 15 derecedir. Saat 12'de ibre yeniden sola atlar.",
+    "en": "Cut a half circle out of cardboard and write 0 to 12 on it from left to right. 180 degrees for 12 hours: every hour is 15 degrees. At 12 the hand jumps back to the left."
+   },
+   "pins": [
+    [
+     "hand",
+     "Signal"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Dakikayı sor",
+    "en": "Ask for the minute"
+   },
+   "text": {
+    "tr": "GPIO23'teki düğmeye basınca ibre dakikayı gösterir. O zaman kadrandaki her sayı 5 dakikadır: 4'ün üstünde duruyorsa 20 dakika geçmiştir.",
+    "en": "Press the button on GPIO23 and the hand shows the minute. Each number on the face is then 5 minutes: if the hand stands on 4, it is 20 minutes past."
+   },
+   "pins": [
+    [
+     "pi",
+     "GPIO23"
+    ],
+    [
+     "button",
+     "2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Titremeyi durdur",
+    "en": "Stop the trembling"
+   },
+   "text": {
+    "tr": "Linux aynı anda çok iş yapar, bu yüzden servonun darbelerini tam zamanında veremez; program bunu bir uyarıyla söyler ve ibre titrer. Dönünce detach() sinyali keser, ibre yerinde durur.",
+    "en": "Linux does many things at once and cannot send the pulses for the servo exactly in time; the program says so in a warning, and the hand trembles. After the turn detach() ends the signal and the hand stays where it is."
+   },
+   "pins": [
+    [
+     "pi",
+     "GPIO18"
+    ],
+    [
+     "hand",
+     "Signal"
+    ]
+   ]
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "from datetime import datetime, timedelta, timezone\nfrom time import sleep\nfrom gpiozero import AngularServo, Button\n\nHOME = timezone(timedelta(hours=3))  # Türkiye Greenwich'ten 3 saat ileridedir\nbutton = Button(23)\nhand = AngularServo(18, initial_angle=None, min_angle=0, max_angle=180,\n                    min_pulse_width=0.0005, max_pulse_width=0.0024)\n\ndef point(part):  # 0 sol uç, 1 sağ uç\n    hand.angle = 180 - 180 * part\n    sleep(0.8)\n    hand.detach()\n\nwhile True:\n    now = datetime.now(HOME)\n    print(f\"{now:%H:%M}\")\n    point((now.hour % 12 + now.minute / 60) / 12)\n    if button.wait_for_press(timeout=60):\n        point(now.minute / 60)\n        sleep(3)\n",
+  "en": "from datetime import datetime, timedelta, timezone\nfrom time import sleep\nfrom gpiozero import AngularServo, Button\n\nHOME = timezone(timedelta(hours=3))  # Turkey is 3 hours ahead of Greenwich\nbutton = Button(23)\nhand = AngularServo(18, initial_angle=None, min_angle=0, max_angle=180,\n                    min_pulse_width=0.0005, max_pulse_width=0.0024)\n\ndef point(part):  # 0 is the left end, 1 the right end\n    hand.angle = 180 - 180 * part\n    sleep(0.8)\n    hand.detach()\n\nwhile True:\n    now = datetime.now(HOME)\n    print(f\"{now:%H:%M}\")\n    point((now.hour % 12 + now.minute / 60) / 12)\n    if button.wait_for_press(timeout=60):\n        point(now.minute / 60)\n        sleep(3)\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Saat 15.00'te ibre kaç derece döner?",
+    "en": "How far does the hand turn at 3 pm?"
+   },
+   "answer": {
+    "tr": "15.00, kadranda 3'tür. Soldan 3 × 15 = 45 derece; servonun açısı 180 - 45 = 135 derecedir.",
+    "en": "3 pm is 3 on the face. That is 3 × 15 = 45 degrees from the left; the angle of the servo is 180 - 45 = 135 degrees."
+   }
+  }
+ ],
+ "check": [
+  {
+   "clock": "2027-03-14T12:20:00Z",
+   "run": 1.5,
+   "said": "15:20",
+   "degrees": {
+    "hand": [
+     126,
+     134
+    ]
+   }
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.2
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 1.2,
+   "degrees": {
+    "hand": [
+     115,
+     125
+    ]
+   }
+  },
+  {
+   "run": 4,
+   "degrees": {
+    "hand": [
+     126,
+     134
+    ]
+   }
+  }
+ ]
+}

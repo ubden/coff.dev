@@ -1,0 +1,250 @@
+{
+ "id": "lamp-that-knows-the-sunset",
+ "order": 1008,
+ "minutes": 40,
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Gün batımını bilen lamba",
+  "en": "The lamp that knows sunset"
+ },
+ "summary": {
+  "tr": "Işık sensörü yok. Lamba, bulunduğun yerde güneşin bugün kaçta batacağını hesaplar ve o dakikada yanar.",
+  "en": "There is no light sensor. The lamp works out when the sun sets today where you live, and comes on in that minute."
+ },
+ "project": {
+  "format": 1,
+  "name": "The lamp that knows sunset",
+  "items": [
+   {
+    "uid": "pi",
+    "item": "raspberry-pi/zero-w",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     -9.45,
+     -82.3
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     7.82,
+     -47.56
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 330
+    }
+   },
+   {
+    "uid": "lamp",
+    "item": "generic/led-5mm",
+    "at": [
+     16.95,
+     -63.04
+    ],
+    "rot": 0,
+    "props": {
+     "color": "yellow"
+    }
+   },
+   {
+    "uid": "button",
+    "item": "generic/push-button-6mm",
+    "at": [
+     43.38,
+     -59.31
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "pi",
+     "GPIO17"
+    ],
+    "to": [
+     "bb",
+     "a6"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "pi",
+     "GND3"
+    ],
+    "to": [
+     "bb",
+     "L-4"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "a11"
+    ],
+    "to": [
+     "bb",
+     "L-8"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "pi",
+     "GPIO27"
+    ],
+    "to": [
+     "bb",
+     "a20"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a22"
+    ],
+    "to": [
+     "bb",
+     "L-17"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Yerini yaz",
+    "en": "Write where you are"
+   },
+   "text": {
+    "tr": "Enlem ve boylamı bir harita uygulamasından al. Programdaki sayılar Ankara içindir: 39,93 kuzey, 32,86 doğu. ZONE, Greenwich'ten kaç saat ileride olduğundur.",
+    "en": "Take latitude and longitude from a map app. The numbers in the program are for Ankara: 39.93 north, 32.86 east. ZONE is how many hours you are ahead of Greenwich."
+   },
+   "pins": [
+    [
+     "pi",
+     "5V_1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Öğle ne zaman?",
+    "en": "When is noon?"
+   },
+   "text": {
+    "tr": "Öğle, güneşin en yüksekte olduğu andır ve saat tam 12'ye denk gelmez. Dünya bir saatte 15 derece döner, yani boylamın her derecesi 4 dakika eder. Program önce senin yerindeki öğleyi bulur.",
+    "en": "Noon is the moment when the sun is highest, and that is not at 12 sharp. The Earth turns 15 degrees in an hour, so every degree of longitude makes 4 minutes. The program first finds noon at your place."
+   },
+   "pins": [
+    [
+     "lamp",
+     "A"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Gün ne kadar uzun?",
+    "en": "How long is the day?"
+   },
+   "text": {
+    "tr": "Dünyanın ekseni 23,44 derece eğiktir. Bu yüzden yazın günler uzar. half, öğleden batıma kadar geçen dakikadır; sonuç gerçek saatten en çok birkaç dakika sapar.",
+    "en": "The axis of the Earth is tilted by 23.44 degrees. That is why days are long in summer. half is the time from noon to sunset in minutes; the result is off by a few minutes at most."
+   },
+   "pins": [
+    [
+     "lamp",
+     "A"
+    ],
+    [
+     "r1",
+     "1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Bütün yılı gör",
+    "en": "See the whole year"
+   },
+   "text": {
+    "tr": "Düğmeye bas: her ayın 21'inde güneşin doğuş ve batış saati yazılır. Bir sensör yarını bilmez, hesap bilir.",
+    "en": "Press the button: you get sunrise and sunset for the 21st of every month. A sensor does not know tomorrow, but arithmetic does."
+   },
+   "pins": [
+    [
+     "button",
+     "2"
+    ]
+   ]
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "from datetime import date, datetime, timedelta, timezone\nfrom math import acos, cos, degrees, pi, radians, sin\nfrom time import sleep\nfrom gpiozero import LED, Button\n\nLATITUDE, LONGITUDE, ZONE = 39.93, 32.86, 3\nlamp = LED(17)\nbutton = Button(27)\n\ndef sun(day):\n    \"\"\"Doğuş ve batış, gece yarısından beri dakika\"\"\"\n    turn = 2 * pi * (day.timetuple().tm_yday - 81) / 365\n    tilt = radians(23.44) * sin(turn)\n    late = 9.87 * sin(2 * turn) - 7.53 * cos(turn) - 1.5 * sin(turn)\n    noon = 12 * 60 + 60 * ZONE - 4 * LONGITUDE - late\n    place = radians(LATITUDE)\n    # -0,83 derece: güneşin üst kenarı ufka değer\n    height = sin(radians(-0.83)) - sin(place) * sin(tilt)\n    half = 4 * degrees(acos(height / (cos(place) * cos(tilt))))\n    return noon - half, noon + half\n\ndef clock(minutes):\n    return f\"{int(minutes // 60):02}:{int(minutes % 60):02}\"\n\ndef whole_year():\n    for month in range(1, 13):\n        up, down = sun(date(2027, month, 21))\n        print(f\"21.{month:02}  {clock(up)} - {clock(down)}\")\n\nbutton.when_pressed = whole_year\nhome = timezone(timedelta(hours=ZONE))\ntold = None\nwhile True:\n    now = datetime.now(home)\n    up, down = sun(now.date())\n    if now.date() != told:\n        told = now.date()\n        print(f\"{told}  {clock(up)} - {clock(down)}\")\n    minutes = now.hour * 60 + now.minute + now.second / 60\n    lamp.value = not up < minutes < down\n    sleep(1)\n",
+  "en": "from datetime import date, datetime, timedelta, timezone\nfrom math import acos, cos, degrees, pi, radians, sin\nfrom time import sleep\nfrom gpiozero import LED, Button\n\nLATITUDE, LONGITUDE, ZONE = 39.93, 32.86, 3\nlamp = LED(17)\nbutton = Button(27)\n\ndef sun(day):\n    \"\"\"Sunrise and sunset in minutes after midnight\"\"\"\n    turn = 2 * pi * (day.timetuple().tm_yday - 81) / 365\n    tilt = radians(23.44) * sin(turn)\n    late = 9.87 * sin(2 * turn) - 7.53 * cos(turn) - 1.5 * sin(turn)\n    noon = 12 * 60 + 60 * ZONE - 4 * LONGITUDE - late\n    place = radians(LATITUDE)\n    # -0.83 degrees: the upper edge of the sun touches the horizon\n    height = sin(radians(-0.83)) - sin(place) * sin(tilt)\n    half = 4 * degrees(acos(height / (cos(place) * cos(tilt))))\n    return noon - half, noon + half\n\ndef clock(minutes):\n    return f\"{int(minutes // 60):02}:{int(minutes % 60):02}\"\n\ndef whole_year():\n    for month in range(1, 13):\n        up, down = sun(date(2027, month, 21))\n        print(f\"21.{month:02}  {clock(up)} - {clock(down)}\")\n\nbutton.when_pressed = whole_year\nhome = timezone(timedelta(hours=ZONE))\ntold = None\nwhile True:\n    now = datetime.now(home)\n    up, down = sun(now.date())\n    if now.date() != told:\n        told = now.date()\n        print(f\"{told}  {clock(up)} - {clock(down)}\")\n    minutes = now.hour * 60 + now.minute + now.second / 60\n    lamp.value = not up < minutes < down\n    sleep(1)\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Ankara'da 21 Haziran'da gün, 21 Aralık'takinden ne kadar uzundur?",
+    "en": "In Ankara, how much longer is the day on 21 June than on 21 December?"
+   },
+   "answer": {
+    "tr": "Haziranda 05.19 ile 20.20 arası 15 saat 1 dakika, aralıkta 08.07 ile 17.27 arası 9 saat 20 dakikadır. Fark 5 saat 41 dakika.",
+    "en": "In June it is 15 hours 1 minute, from 05:19 to 20:20; in December 9 hours 20 minutes, from 08:07 to 17:27. The difference is 5 hours 41 minutes."
+   }
+  }
+ ],
+ "check": [
+  {
+   "clock": "2027-06-21T17:20:05Z",
+   "run": 1.5,
+   "said": "2027-06-21  05:19 - 20:20",
+   "lit": {
+    "lamp": false
+   }
+  },
+  {
+   "run": 56,
+   "lit": {
+    "lamp": true
+   }
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.5,
+   "said": [
+    "21.06  05:19 - 20:20",
+    "21.12  08:07 - 17:27"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,361 @@
+{
+ "id": "light-meter-with-a-stopwatch",
+ "order": 994,
+ "minutes": 30,
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Kronometreyle ışık ölçmek",
+  "en": "Measuring light with a stopwatch"
+ },
+ "summary": {
+  "tr": "Raspberry Pi bir gerilimi ölçemez, ama süre tutabilir. Kondansatör ışıkta çabuk, karanlıkta yavaş dolar.",
+  "en": "A Raspberry Pi cannot measure a voltage, but it can take the time. A capacitor fills quickly in bright light and slowly in the dark."
+ },
+ "project": {
+  "format": 1,
+  "name": "Measuring light with a stopwatch",
+  "items": [
+   {
+    "uid": "pi",
+    "item": "raspberry-pi/zero-2-w",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     -9.45,
+     -82.3
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "ldr",
+    "item": "generic/ldr-5mm",
+    "at": [
+     2.06,
+     -62.04
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "cup",
+    "item": "generic/capacitor-electrolytic",
+    "at": [
+     14.61,
+     -63.04
+    ],
+    "rot": 0,
+    "props": {
+     "microfarads": 1
+    }
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     15.44,
+     -47.56
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 330
+    }
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     38.3,
+     -47.56
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 330
+    }
+   },
+   {
+    "uid": "lamp",
+    "item": "generic/led-5mm",
+    "at": [
+     47.43,
+     -63.04
+    ],
+    "rot": 0,
+    "props": {
+     "color": "yellow"
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "pi",
+     "3V3_1"
+    ],
+    "to": [
+     "bb",
+     "L+3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "pi",
+     "GND3"
+    ],
+    "to": [
+     "bb",
+     "L-6"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "a4"
+    ],
+    "to": [
+     "bb",
+     "L+2"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "b5"
+    ],
+    "to": [
+     "bb",
+     "b9"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a10"
+    ],
+    "to": [
+     "bb",
+     "L-7"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "pi",
+     "GPIO18"
+    ],
+    "to": [
+     "bb",
+     "a13"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "pi",
+     "GPIO17"
+    ],
+    "to": [
+     "bb",
+     "a18"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "a23"
+    ],
+    "to": [
+     "bb",
+     "L-18"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Yalnız 0 ve 1",
+    "en": "Only 0 and 1"
+   },
+   "text": {
+    "tr": "Pi'nin pinleri gerilimi ölçmez, yalnız \"düşük\" ya da \"yüksek\" der. Arduino'daki A0 gibi bir pini yoktur.",
+    "en": "The pins of a Pi do not measure a voltage, they only say \"low\" or \"high\". There is no pin like A0 of an Arduino."
+   },
+   "pins": [
+    [
+     "pi",
+     "GPIO18"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Bardak ve musluk",
+    "en": "A cup and a tap"
+   },
+   "text": {
+    "tr": "Kondansatör bir bardak, ışık sensörü (LDR) bir musluktur. Işık çok olunca LDR'nin direnci düşer ve bardak çabuk dolar. Kondansatörün eksi bacağı GND'ye gelsin.",
+    "en": "The capacitor is a cup, the light sensor (LDR) is a tap. In bright light the resistance of the LDR is low and the cup fills quickly. The minus leg of the capacitor goes to GND."
+   },
+   "pins": [
+    [
+     "ldr",
+     "1"
+    ],
+    [
+     "ldr",
+     "2"
+    ],
+    [
+     "cup",
+     "+"
+    ],
+    [
+     "cup",
+     "-"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Boşalt, bırak, say",
+    "en": "Empty it, let go, count"
+   },
+   "text": {
+    "tr": "LightSensor önce GPIO18 ile bardağı boşaltır, sonra bırakır ve pin \"yüksek\" olana kadar geçen süreyi ölçer. 330 Ω, boşalırken akan akımı sınırlar.",
+    "en": "LightSensor empties the cup with GPIO18, lets go and measures how long the pin takes to become \"high\". 330 Ω limit the current while the cup gets empty."
+   },
+   "pins": [
+    [
+     "r1",
+     "1"
+    ],
+    [
+     "r1",
+     "2"
+    ],
+    [
+     "pi",
+     "GPIO18"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Gece lambası",
+    "en": "A lamp for the night"
+   },
+   "text": {
+    "tr": "value karanlıkta 0, aydınlıkta 1'dir. 0,5'in altında lamba yanar. Elinle sensörün üstünü kapat ve dene.",
+    "en": "value is 0 in the dark and 1 in bright light. Below 0.5 the lamp comes on. Cover the sensor with your hand and try it."
+   },
+   "pins": [
+    [
+     "ldr",
+     "1"
+    ],
+    [
+     "lamp",
+     "A"
+    ]
+   ]
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "from time import sleep\nfrom gpiozero import LED, LightSensor\n\nlamp = LED(17)\nsensor = LightSensor(18, charge_time_limit=0.01, threshold=0.5)  # en çok 0,01 saniye bekler\n\nsensor.when_dark = lamp.on\nsensor.when_light = lamp.off\n\nwhile True:\n    light = sensor.value\n    print(f\"{light:.2f}\", \"#\" * round(light * 20))\n    sleep(0.5)\n",
+  "en": "from time import sleep\nfrom gpiozero import LED, LightSensor\n\nlamp = LED(17)\nsensor = LightSensor(18, charge_time_limit=0.01, threshold=0.5)  # waits 0.01 seconds at most\n\nsensor.when_dark = lamp.on\nsensor.when_light = lamp.off\n\nwhile True:\n    light = sensor.value\n    print(f\"{light:.2f}\", \"#\" * round(light * 20))\n    sleep(0.5)\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Çok loş bir yerde değer hep 0 çıkıyor. 10 µF'lık bir kondansatör işe yarar mı?",
+    "en": "In a very dim place the value is always 0. Would a capacitor of 10 µF help?"
+   },
+   "answer": {
+    "tr": "Hayır, daha büyük bardak daha da yavaş dolar. 0,1 µF dene ya da charge_time_limit değerini büyüt.",
+    "en": "No, a larger cup fills even more slowly. Try 0.1 µF, or a larger charge_time_limit."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "ldr": {
+     "turned": 0.9
+    }
+   },
+   "run": 1.5,
+   "lit": {
+    "lamp": false
+   },
+   "said": "1.00 ####################"
+  },
+  {
+   "hold": {
+    "ldr": {
+     "turned": 0.4
+    }
+   },
+   "run": 1.5,
+   "lit": {
+    "lamp": false
+   },
+   "said": "0.8"
+  },
+  {
+   "hold": {
+    "ldr": {
+     "turned": 0.2
+    }
+   },
+   "run": 1.5,
+   "lit": {
+    "lamp": true
+   },
+   "unsaid": "0.00"
+  },
+  {
+   "hold": {
+    "ldr": {
+     "turned": 0
+    }
+   },
+   "run": 1.5,
+   "lit": {
+    "lamp": true
+   },
+   "said": "0.00"
+  },
+  {
+   "hold": {
+    "ldr": {
+     "turned": 0.9
+    }
+   },
+   "run": 1.5,
+   "lit": {
+    "lamp": false
+   }
+  }
+ ]
+}

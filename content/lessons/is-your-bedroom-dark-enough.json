@@ -1,0 +1,435 @@
+{
+ "id": "is-your-bedroom-dark-enough",
+ "order": 1073,
+ "minutes": 30,
+ "topic": "sensors",
+ "level": "middle",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Odan yeterince karanlık mı?",
+  "en": "Is your bedroom dark enough?"
+ },
+ "summary": {
+  "tr": "Işığı kapat, düğmeye bas: sensör gözünün zor seçtiği ışığı bile sayıya çevirir ve odanın uykuya uygun olup olmadığını söyler.",
+  "en": "Switch off the lamp and press the button: the sensor turns even light your eye can hardly make out into a number, and says whether the room is fit for sleep."
+ },
+ "project": {
+  "format": 1,
+  "name": "Is your bedroom dark enough?",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-830",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "pico",
+    "item": "raspberry-pi/pico-2",
+    "at": [
+     16.79,
+     1.15
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "button",
+    "item": "generic/push-button-6mm",
+    "at": [
+     127.67,
+     23.14
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "light",
+    "item": "adafruit/veml7700-breakout",
+    "at": [
+     89.85,
+     76.6
+    ],
+    "rot": 180
+   },
+   {
+    "uid": "oled",
+    "item": "generic/ssd1306-128x64-i2c",
+    "at": [
+     23.9,
+     76.6
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "j5"
+    ],
+    "to": [
+     "bb",
+     "R+3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "a3"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "R+18"
+    ],
+    "to": [
+     "bb",
+     "L+18"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "L+25"
+    ],
+    "to": [
+     "bb",
+     "L+26"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "L-25"
+    ],
+    "to": [
+     "bb",
+     "L-26"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "a6"
+    ],
+    "to": [
+     "oled",
+     "SDA"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "b7"
+    ],
+    "to": [
+     "oled",
+     "SCL"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "b6"
+    ],
+    "to": [
+     "light",
+     "SDA"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "a7"
+    ],
+    "to": [
+     "light",
+     "SCL"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "b20"
+    ],
+    "to": [
+     "bb",
+     "b50"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "a52"
+    ],
+    "to": [
+     "bb",
+     "L-42"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "oled",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "L-6"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "light",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "L-29"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "oled",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "L+11"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "light",
+     "VIN"
+    ],
+    "to": [
+     "bb",
+     "L+34"
+    ],
+    "color": "red"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Aydan güneşe",
+    "en": "From the moon to the sun"
+   },
+   "text": {
+    "tr": "VEML7700 ışığı gözün gördüğü gibi, lüks olarak ölçer: 0,004 lükslük yıldız ışığından 140.000 lükslük yaz güneşine kadar. Çektiği akım 0,045 mA'dir. Yalnız \"lambayı yak\" diyen bir gece lambası için ise bir LDR yeter.",
+    "en": "A VEML7700 measures light the way an eye sees it, in lux: from starlight of 0.004 lux to summer sun of 140,000 lux. It takes only 0.045 mA. For a night light that just has to know when to come on, an LDR will do."
+   },
+   "pins": [
+    [
+     "light",
+     "VIN"
+    ],
+    [
+     "light",
+     "GND"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Uzun süre bak",
+    "en": "Look for a long time"
+   },
+   "text": {
+    "tr": "Karanlıkta fotoğraf makinesi perdesini uzun açar. Program da sensöre bunu söyler: 800 milisaniye ışık topla ve sonucu iki katına çıkar. Her adım o zaman 0,0042 lükstür. Bu ayarla en çok 275 lüks ölçülür, sonrası için süre kısaltılmalıdır.",
+    "en": "In the dark a camera keeps its shutter open for longer. The program tells the sensor the same: gather light for 800 milliseconds and double the result. Each step is then 0.0042 lux. With this setting it can measure 275 lux at most; beyond that the time has to be shorter."
+   },
+   "pins": [
+    [
+     "light",
+     "SCL"
+    ],
+    [
+     "light",
+     "SDA"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Kütüphane yok, dört satır var",
+    "en": "No library, just four lines"
+   },
+   "text": {
+    "tr": "MicroPython'da bu sensörün hazır kütüphanesi yoktur, gerekmez de. Çipin içinde numaralı kutular vardır: 0 numaraya ayar yazılır, 4 numaradan sonuç okunur. Her kutu iki bayttır, küçük olanı önce gelir.",
+    "en": "MicroPython has no ready library for this sensor, and none is needed. There are numbered boxes inside the chip: the setting goes into number 0, the result comes from number 4. Each box holds two bytes, the smaller one first."
+   },
+   "pins": [
+    [
+     "pico",
+     "GP4"
+    ],
+    [
+     "pico",
+     "GP5"
+    ],
+    [
+     "light",
+     "SDA"
+    ],
+    [
+     "light",
+     "SCL"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Kendi ışığını ölçme",
+    "en": "Do not measure your own light"
+   },
+   "text": {
+    "tr": "Küçük ekran bile karanlık odada bir lükse yakın ışık saçar. Bu yüzden düğmeye basınca önce ekran kararır, sonra ölçüm başlar. Sensörü yastığının yanına, yüzü tavana bakacak biçimde koy.",
+    "en": "In a dark room even this small display gives off close to one lux. So after you press the button the display goes dark first, and only then the measurement starts. Put the sensor next to your pillow, facing the ceiling."
+   },
+   "pins": [
+    [
+     "oled",
+     "VCC"
+    ],
+    [
+     "button",
+     "1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Sonucu oku",
+    "en": "Read the result"
+   },
+   "text": {
+    "tr": "Uyku araştırmacıları 1 lüksün altını önerir. Dolunay 0,3 lüks verir; kapının altından sızan koridor ışığı 2, sokak lambası 5 lüks olabilir. Kırmızı ya da mavi bir bekleme ışığı ekranda bir şey değiştirmese bile gözünü rahatsız ediyorsa üstüne bant yapıştır.",
+    "en": "Sleep researchers advise less than 1 lux. A full moon gives 0.3 lux; light from the hall under the door can be 2 and a street lamp 5 lux. If a small standby light bothers your eyes although the number hardly changes, put a piece of tape over it."
+   },
+   "pins": [
+    [
+     "light",
+     "VIN"
+    ]
+   ]
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "from time import sleep_ms\nfrom machine import I2C, Pin\nimport ssd1306\n\nLIGHT = 0x10            # sensörün I2C adresi\nSETTING = 0x08C0        # 2 kat büyüt, 800 ms topla\nASLEEP = 1\nSTEP = 0.0042           # bu ayarda bir adım kaç lüks\n\ni2c = I2C(0, sda=Pin(4), scl=Pin(5), freq=400000)\nscreen = ssd1306.SSD1306_I2C(128, 64, i2c)\nbutton = Pin(15, Pin.IN, Pin.PULL_UP)\n\n\ndef set_sensor(value):\n    i2c.writeto_mem(LIGHT, 0, bytes([value & 255, value >> 8]))\n\n\ndef measure():\n    set_sensor(SETTING)\n    sleep_ms(1000)\n    low, high = i2c.readfrom_mem(LIGHT, 4, 2)\n    set_sensor(SETTING | ASLEEP)\n    return (high * 256 + low) * STEP\n\n\ndef judge(lux):\n    if lux > 270:\n        return \"Lamba acik mi?\"\n    if lux >= 1:\n        return \"Fazla parlak\"\n    if lux >= 0.1:\n        return \"Dolunay gibi\"\n    return \"Harika\"\n\n\ndef show(*lines):\n    screen.fill(0)\n    for i, line in enumerate(lines):\n        screen.text(line, 0, 10 + 20 * i)\n    screen.show()\n\n\nset_sensor(SETTING | ASLEEP)\nshow(\"Lambayi kapat,\", \"dugmeye bas\")\n\nwhile True:\n    if button.value() == 0:\n        screen.poweroff()\n        sleep_ms(500)           # ekranın sönmesi için biraz bekle\n        lux = measure()\n        screen.poweron()\n        print(\"{:.3f} lux\".format(lux))\n        show(\"{:.3f} lux\".format(lux), judge(lux))\n    sleep_ms(20)\n",
+  "en": "from time import sleep_ms\nfrom machine import I2C, Pin\nimport ssd1306\n\nLIGHT = 0x10            # the I2C address of the sensor\nSETTING = 0x08C0        # gain 2, gather for 800 ms\nASLEEP = 1\nSTEP = 0.0042           # lux for one step with this setting\n\ni2c = I2C(0, sda=Pin(4), scl=Pin(5), freq=400000)\nscreen = ssd1306.SSD1306_I2C(128, 64, i2c)\nbutton = Pin(15, Pin.IN, Pin.PULL_UP)\n\n\ndef set_sensor(value):\n    i2c.writeto_mem(LIGHT, 0, bytes([value & 255, value >> 8]))\n\n\ndef measure():\n    set_sensor(SETTING)\n    sleep_ms(1000)\n    low, high = i2c.readfrom_mem(LIGHT, 4, 2)\n    set_sensor(SETTING | ASLEEP)\n    return (high * 256 + low) * STEP\n\n\ndef judge(lux):\n    if lux > 270:\n        return \"Is a lamp on?\"\n    if lux >= 1:\n        return \"Too bright\"\n    if lux >= 0.1:\n        return \"Like a full moon\"\n    return \"Perfect\"\n\n\ndef show(*lines):\n    screen.fill(0)\n    for i, line in enumerate(lines):\n        screen.text(line, 0, 10 + 20 * i)\n    screen.show()\n\n\nset_sensor(SETTING | ASLEEP)\nshow(\"Lamp off, then\", \"press the button\")\n\nwhile True:\n    if button.value() == 0:\n        screen.poweroff()\n        sleep_ms(500)           # the display needs a moment to go dark\n        lux = measure()\n        screen.poweron()\n        print(\"{:.3f} lux\".format(lux))\n        show(\"{:.3f} lux\".format(lux), judge(lux))\n    sleep_ms(20)\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Ayarı değiştirmeden sensörü pencereye tuttun, hep 275 lüks yazdı. Güneş mi sönük?",
+    "en": "You held the sensor to the window without changing the setting and it always said 275 lux. Is the sun that weak?"
+   },
+   "answer": {
+    "tr": "Hayır, sensörün kovası taştı. Sayaç en çok 65.535 adım sayar: 65.535 × 0,0042 = 275. Daha çok ışık için süreyi 25 ms'ye indirip büyütmeyi sekizde bire alırsın; o zaman bir adım 2,15 lüks olur ve 140.000 lükse yetişir.",
+    "en": "No, the bucket of the sensor is full. Its counter goes up to 65,535 steps: 65,535 × 0.0042 = 275. For more light you gather for just 25 ms and take a gain of one eighth; then a step is 2.15 lux and it reaches 140,000 lux."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "light": {
+     "sense": {
+      "lux": 0.02
+     }
+    }
+   },
+   "run": 0.4,
+   "drawn": {
+    "oled": [
+     1,
+     10
+    ]
+   }
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.3
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 1.6,
+   "said": "0.0",
+   "changed": [
+    "oled"
+   ]
+  },
+  {
+   "hold": {
+    "light": {
+     "sense": {
+      "lux": 2.5
+     }
+    },
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 1.9,
+   "said": "2.4",
+   "changed": [
+    "oled"
+   ]
+  }
+ ]
+}

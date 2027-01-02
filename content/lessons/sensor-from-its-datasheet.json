@@ -1,0 +1,355 @@
+{
+ "id": "sensor-from-its-datasheet",
+ "order": 1007,
+ "minutes": 35,
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Kütüphanesiz ışık sensörü",
+  "en": "Straight from the datasheet"
+ },
+ "summary": {
+  "tr": "Her sensörün bir kullanma belgesi vardır. Ondan dört sayı al, smbus2 ile lüks ölç ve ışığın okumaya yetip yetmediğini gör.",
+  "en": "Every sensor has a datasheet. Take four numbers from it, measure lux with smbus2 and see if the light is good enough for reading."
+ },
+ "project": {
+  "format": 1,
+  "name": "Straight from the datasheet",
+  "items": [
+   {
+    "uid": "pi",
+    "item": "raspberry-pi/zero-2-w",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     -9.45,
+     -82.3
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "light",
+    "item": "adafruit/veml7700-breakout",
+    "at": [
+     -4.28,
+     -66.58
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     28.14,
+     -47.56
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 330
+    }
+   },
+   {
+    "uid": "dark",
+    "item": "generic/led-5mm",
+    "at": [
+     37.27,
+     -63.04
+    ],
+    "rot": 0,
+    "props": {
+     "color": "red"
+    }
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     48.46,
+     -47.56
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 330
+    }
+   },
+   {
+    "uid": "fine",
+    "item": "generic/led-5mm",
+    "at": [
+     57.59,
+     -63.04
+    ],
+    "rot": 0,
+    "props": {
+     "color": "green"
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "pi",
+     "3V3_1"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "pi",
+     "GND3"
+    ],
+    "to": [
+     "bb",
+     "L-8"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "a4"
+    ],
+    "to": [
+     "bb",
+     "L+2"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "a6"
+    ],
+    "to": [
+     "bb",
+     "L-4"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "pi",
+     "GPIO3"
+    ],
+    "to": [
+     "bb",
+     "a7"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "pi",
+     "GPIO2"
+    ],
+    "to": [
+     "bb",
+     "a8"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "pi",
+     "GPIO17"
+    ],
+    "to": [
+     "bb",
+     "a14"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "a19"
+    ],
+    "to": [
+     "bb",
+     "L-15"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "pi",
+     "GPIO27"
+    ],
+    "to": [
+     "bb",
+     "a22"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "a27"
+    ],
+    "to": [
+     "bb",
+     "L-21"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Belgeyi bul",
+    "en": "Find the datasheet"
+   },
+   "text": {
+    "tr": "Üreticinin belgesi uzundur ama sana dört sayı gerekir: adres 0x10, ayar kutusu 0, ışık kutusu 4 ve bir basamağın değeri 0,0672 lüks.",
+    "en": "The paper of the maker is long, but you need four numbers: the address 0x10, box 0 for the settings, box 4 for the light, and what one count is worth, 0.0672 lux."
+   },
+   "pins": [
+    [
+     "light",
+     "SDA"
+    ],
+    [
+     "light",
+     "SCL"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Kutular",
+    "en": "The boxes"
+   },
+   "text": {
+    "tr": "Çipin içinde numaralı kutular (kayıtçılar) vardır. Her kutuda iki bayt durur. write_word_data bir kutuya yazar, read_word_data okur.",
+    "en": "Inside the chip there are numbered boxes called registers. Each holds two bytes. write_word_data writes into a box and read_word_data reads it."
+   },
+   "pins": [
+    [
+     "light",
+     "SCL"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Uyandır",
+    "en": "Wake it up"
+   },
+   "text": {
+    "tr": "Sensör açıldığında uykudadır. Ayar kutusuna 0 yazmak \"uyan, normal hassaslık, 0,1 saniyelik ölçüm\" demektir. Belgede her bitin anlamı bir tabloda yazar.",
+    "en": "The sensor is asleep when it gets power. Writing 0 into box 0 means \"wake up, normal gain, measure for 0.1 seconds\". A table in the datasheet tells what every bit does."
+   },
+   "pins": [
+    [
+     "light",
+     "VIN"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Okumaya yeter mi?",
+    "en": "Enough for reading?"
+   },
+   "text": {
+    "tr": "Okul sıralarında en az 300 lüks istenir. Sensörü kitabının yanına koy: gölgede kırmızı, yeterli ışıkta yeşil yanar. Çip parlak ışıkta biraz az sayar, 500 lükste 481 görürsün.",
+    "en": "School desks should get at least 300 lux. Put the sensor next to your book: red lights in the shade, green when there is enough light. In bright light the chip counts a little too few, so at 500 lux you see 481."
+   },
+   "pins": [
+    [
+     "dark",
+     "A"
+    ],
+    [
+     "fine",
+     "A"
+    ]
+   ]
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "from time import sleep\nfrom gpiozero import LED\nfrom smbus2 import SMBus\n\nADDRESS = 0x10\nSETTINGS, LIGHT = 0, 4  # kutuların numaraları\nLUX_PER_COUNT = 0.0672\nENOUGH = 300\n\ndark, fine = LED(17), LED(27)\n\nwith SMBus(1) as bus:\n    bus.write_word_data(ADDRESS, SETTINGS, 0)\n    while True:\n        sleep(0.5)\n        lux = bus.read_word_data(ADDRESS, LIGHT) * LUX_PER_COUNT\n        fine.value = lux >= ENOUGH\n        dark.value = lux < ENOUGH\n        print(f\"{lux:.0f} lux\")\n",
+  "en": "from time import sleep\nfrom gpiozero import LED\nfrom smbus2 import SMBus\n\nADDRESS = 0x10\nSETTINGS, LIGHT = 0, 4  # the numbers of the boxes\nLUX_PER_COUNT = 0.0672\nENOUGH = 300\n\ndark, fine = LED(17), LED(27)\n\nwith SMBus(1) as bus:\n    bus.write_word_data(ADDRESS, SETTINGS, 0)\n    while True:\n        sleep(0.5)\n        lux = bus.read_word_data(ADDRESS, LIGHT) * LUX_PER_COUNT\n        fine.value = lux >= ENOUGH\n        dark.value = lux < ENOUGH\n        print(f\"{lux:.0f} lux\")\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Kutu 16 bitlik. Bu ayarla en çok kaç lüks ölçülür?",
+    "en": "The box has 16 bits. How many lux can it measure at most with this setting?"
+   },
+   "answer": {
+    "tr": "En büyük sayı 65535'tir: 65535 × 0,0672 ≈ 4400 lüks. Güneş 100 000 lükstür; onun için ayar kutusunda daha az hassaslık seçersin.",
+    "en": "The largest number is 65535: 65535 × 0.0672 ≈ 4400 lux. Sunlight is 100,000 lux, so for that you choose a smaller gain in the settings."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "light": {
+     "sense": {
+      "lux": 100
+     }
+    }
+   },
+   "run": 1.2,
+   "lit": {
+    "dark": true,
+    "fine": false
+   },
+   "said": "99 lux"
+  },
+  {
+   "hold": {
+    "light": {
+     "sense": {
+      "lux": 500
+     }
+    }
+   },
+   "run": 1.2,
+   "lit": {
+    "dark": false,
+    "fine": true
+   },
+   "said": "481 lux"
+  },
+  {
+   "hold": {
+    "light": {
+     "sense": {
+      "lux": 40
+     }
+    }
+   },
+   "run": 1.2,
+   "lit": {
+    "dark": true,
+    "fine": false
+   },
+   "said": "40 lux"
+  }
+ ]
+}

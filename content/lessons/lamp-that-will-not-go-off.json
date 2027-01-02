@@ -1,0 +1,701 @@
+{
+ "id": "lamp-that-will-not-go-off",
+ "order": 1053,
+ "minutes": 25,
+ "topic": "light",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Sönmeyen lamba",
+  "en": "The lamp that will not go off"
+ },
+ "summary": {
+  "tr": "İki op-amp aynı işi yapar ama biri sıfıra inemez; lambası bu yüzden hiç sönmez.",
+  "en": "Two op-amps do the same job, but one cannot get down to zero, and so its lamp never goes off."
+ },
+ "project": {
+  "format": 1,
+  "name": "The lamp that will not go off",
+  "items": [
+   {
+    "uid": "adapter",
+    "item": "mean-well/gst25a12-p1j",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-830",
+    "at": [
+     176,
+     -14
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     181.75,
+     23.43
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 10000
+    }
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     191.91,
+     20.89
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 10000
+    }
+   },
+   {
+    "uid": "knob",
+    "item": "generic/potentiometer",
+    "at": [
+     204.59,
+     3.81
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 10000
+    }
+   },
+   {
+    "uid": "old",
+    "item": "texas-instruments/tl071cp",
+    "at": [
+     225.13,
+     8.22
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "r3",
+    "item": "generic/resistor",
+    "at": [
+     240.17,
+     23.43
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 10000
+    }
+   },
+   {
+    "uid": "q1",
+    "item": "onsemi/2n3904",
+    "at": [
+     253.16,
+     5.41
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "first",
+    "item": "generic/led-5mm",
+    "at": [
+     267.08,
+     5.41
+    ],
+    "rot": 0,
+    "props": {
+     "color": "red"
+    }
+   },
+   {
+    "uid": "r4",
+    "item": "generic/resistor",
+    "at": [
+     268.11,
+     23.43
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 1000
+    }
+   },
+   {
+    "uid": "new",
+    "item": "texas-instruments/tlv2372ip",
+    "at": [
+     283.55,
+     8.22
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "r5",
+    "item": "generic/resistor",
+    "at": [
+     296.05,
+     23.43
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 10000
+    }
+   },
+   {
+    "uid": "q2",
+    "item": "onsemi/2n3904",
+    "at": [
+     309.04,
+     5.41
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "second",
+    "item": "generic/led-5mm",
+    "at": [
+     320.42,
+     5.41
+    ],
+    "rot": 0,
+    "props": {
+     "color": "green"
+    }
+   },
+   {
+    "uid": "r6",
+    "item": "generic/resistor",
+    "at": [
+     321.45,
+     23.43
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 1000
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "adapter",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "adapter",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "L+13"
+    ],
+    "to": [
+     "bb",
+     "R+13"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "L-14"
+    ],
+    "to": [
+     "bb",
+     "R-14"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a2"
+    ],
+    "to": [
+     "bb",
+     "L+2"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "a14"
+    ],
+    "to": [
+     "bb",
+     "L+10"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "j20"
+    ],
+    "to": [
+     "bb",
+     "R+15"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "j42"
+    ],
+    "to": [
+     "bb",
+     "R+34"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "a40"
+    ],
+    "to": [
+     "bb",
+     "L+32"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "a61"
+    ],
+    "to": [
+     "bb",
+     "L+50"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "a10"
+    ],
+    "to": [
+     "bb",
+     "L-7"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "a12"
+    ],
+    "to": [
+     "bb",
+     "L-9"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "a22"
+    ],
+    "to": [
+     "bb",
+     "L-17"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "a45"
+    ],
+    "to": [
+     "bb",
+     "L-36"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "bb",
+     "j45"
+    ],
+    "to": [
+     "bb",
+     "R-36"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "bb",
+     "a30"
+    ],
+    "to": [
+     "bb",
+     "L-24"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "bb",
+     "a52"
+    ],
+    "to": [
+     "bb",
+     "L-42"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w18",
+    "from": [
+     "bb",
+     "b13"
+    ],
+    "to": [
+     "bb",
+     "b21"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w19",
+    "from": [
+     "bb",
+     "a21"
+    ],
+    "to": [
+     "bb",
+     "a44"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w20",
+    "from": [
+     "bb",
+     "a6"
+    ],
+    "to": [
+     "bb",
+     "a20"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w21",
+    "from": [
+     "bb",
+     "b20"
+    ],
+    "to": [
+     "bb",
+     "b43"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w22",
+    "from": [
+     "bb",
+     "g43"
+    ],
+    "to": [
+     "bb",
+     "g44"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w23",
+    "from": [
+     "bb",
+     "g21"
+    ],
+    "to": [
+     "bb",
+     "e25"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w24",
+    "from": [
+     "bb",
+     "d29"
+    ],
+    "to": [
+     "bb",
+     "d31"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w25",
+    "from": [
+     "bb",
+     "a32"
+    ],
+    "to": [
+     "bb",
+     "a37"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w26",
+    "from": [
+     "bb",
+     "d42"
+    ],
+    "to": [
+     "bb",
+     "d47"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w27",
+    "from": [
+     "bb",
+     "c51"
+    ],
+    "to": [
+     "bb",
+     "c53"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w28",
+    "from": [
+     "bb",
+     "c54"
+    ],
+    "to": [
+     "bb",
+     "c58"
+    ],
+    "color": "purple"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Aynı soru, iki çip",
+    "en": "One question, two chips"
+   },
+   "text": {
+    "tr": "İki op-amp da düğmenin gerilimini iki 10 kΩ'un verdiği 6 V ile karşılaştırır. Düğme yukarıdaysa çıkışları yükselir ve transistörler iki lambayı da yakar.",
+    "en": "Both op-amps compare the knob with the 6 V from two 10 kΩ. With the knob up their outputs rise and the transistors light both lamps."
+   },
+   "pins": [
+    [
+     "knob",
+     "2"
+    ],
+    [
+     "r1",
+     "2"
+    ],
+    [
+     "old",
+     "OUT"
+    ],
+    [
+     "new",
+     "1OUT"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Düğmeyi indir",
+    "en": "Turn the knob down"
+   },
+   "text": {
+    "tr": "Ortanın biraz altına, 4,8 V'a in: yeşil lamba söner, kırmızı hafifçe yanmaya devam eder. Çıkışları ölç: TLV2372 0 V, TL071 yaklaşık 0,8 V verir.",
+    "en": "Go a little below the middle, to 4.8 V: the green lamp goes out, but the red one keeps glowing. Measure the outputs: the TLV2372 is at 0 V, the TL071 at about 0.8 V."
+   },
+   "pins": [
+    [
+     "knob",
+     "2"
+    ],
+    [
+     "old",
+     "OUT"
+    ],
+    [
+     "new",
+     "1OUT"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "0,8 V neden çok?",
+    "en": "Why are 0.8 V too much?"
+   },
+   "text": {
+    "tr": "Transistör yaklaşık 0,65 V'ta açılmaya başlar. Kalan 0,1 V, 10 kΩ'dan 0,01 mA geçirir. Transistör bunu 100 kat büyütür ve lambadan 1 mA akar.",
+    "en": "The transistor begins to open at about 0.65 V. The remaining 0.1 V push 0.01 mA through the 10 kΩ. The transistor makes 100 times as much of it, and 1 mA flows through the lamp."
+   },
+   "pins": [
+    [
+     "r3",
+     "1"
+    ],
+    [
+     "q1",
+     "B"
+    ],
+    [
+     "q1",
+     "C"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Uçlara ulaşan",
+    "en": "Rail to rail"
+   },
+   "text": {
+    "tr": "TL071'in çıkışı beslemenin iki ucuna da yaklaşık bir volttan fazla yaklaşamaz, girişi de alt uçtan 4 V uzak durmak ister. Artı ve eksi beslemeli ses devreleri için yapılmıştır. Belgesinde \"rail-to-rail output\" yazan çiplerin çıkışı uçlara ulaşır.",
+    "en": "The output of the TL071 cannot come closer than about one volt to either end of its supply, and its input wants to stay 4 V above the lower end. It was made for sound circuits with plus and minus. The output of chips with \"rail-to-rail output\" in their data sheet reaches the ends."
+   },
+   "pins": [
+    [
+     "new",
+     "1OUT"
+    ],
+    [
+     "new",
+     "VDD"
+    ],
+    [
+     "new",
+     "GND"
+    ]
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "ask": {
+    "tr": "Kırmızı lambayı çipi değiştirmeden nasıl söndürürsün?",
+    "en": "How do you get the red lamp dark without changing the chip?"
+   },
+   "answer": {
+    "tr": "Transistörün B bacağı ile GND arasına 10 kΩ koy. İki eşit direnç 0,8 V'u 0,4 V'a böler ve transistör kapalı kalır.",
+    "en": "Put 10 kΩ between the B leg of the transistor and GND. The two equal resistors divide the 0.8 V to 0.4 V, and the transistor stays off."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "knob": {
+     "turned": 0.8
+    }
+   },
+   "run": 0.1,
+   "lit": {
+    "first": true,
+    "second": true
+   },
+   "volts": {
+    "old.OUT": [
+     9.5,
+     11.5
+    ],
+    "new.1OUT": [
+     11.8,
+     12
+    ]
+   },
+   "milliamps": {
+    "first.A": [
+     9,
+     11
+    ],
+    "second.A": [
+     9,
+     11
+    ]
+   }
+  },
+  {
+   "hold": {
+    "knob": {
+     "turned": 0.4
+    }
+   },
+   "run": 0.1,
+   "lit": {
+    "first": true,
+    "second": false
+   },
+   "volts": {
+    "old.OUT": [
+     0.65,
+     0.9
+    ],
+    "new.1OUT": [
+     0,
+     0.05
+    ]
+   },
+   "milliamps": {
+    "first.A": [
+     0.5,
+     2
+    ],
+    "second.A": [
+     0,
+     0.01
+    ]
+   }
+  }
+ ]
+}

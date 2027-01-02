@@ -1,0 +1,580 @@
+{
+ "id": "timer-that-counts-light",
+ "order": 1045,
+ "minutes": 20,
+ "topic": "light",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Saniyeyi değil ışığı sayan saat",
+  "en": "The timer that counts light"
+ },
+ "summary": {
+  "tr": "Lamba yeterince ışık toplanınca söner: ortam iki kat aydınlıksa süre yarıya iner.",
+  "en": "The lamp goes out once enough light has been collected: in twice the light it takes half the time."
+ },
+ "project": {
+  "format": 1,
+  "name": "The timer that counts light",
+  "items": [
+   {
+    "uid": "battery",
+    "item": "generic/battery-aa-4",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-830",
+    "at": [
+     92,
+     4
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "eye",
+    "item": "vishay/bpw34",
+    "at": [
+     100.48,
+     32.81
+    ],
+    "rot": 180
+   },
+   {
+    "uid": "c1",
+    "item": "generic/capacitor-electrolytic",
+    "at": [
+     114.7,
+     23.41
+    ],
+    "rot": 0,
+    "props": {
+     "microfarads": 10
+    }
+   },
+   {
+    "uid": "r0",
+    "item": "generic/resistor",
+    "at": [
+     115.53,
+     41.43
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 100
+    }
+   },
+   {
+    "uid": "start",
+    "item": "generic/push-button-6mm",
+    "at": [
+     130.77,
+     27.14
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     146.01,
+     41.43
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 10000
+    }
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     158.71,
+     41.43
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 10000
+    }
+   },
+   {
+    "uid": "chip",
+    "item": "texas-instruments/tlc372cp",
+    "at": [
+     179.23,
+     26.22
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "r3",
+    "item": "generic/resistor",
+    "at": [
+     196.81,
+     41.43
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 1500
+    }
+   },
+   {
+    "uid": "lamp",
+    "item": "generic/led-5mm",
+    "at": [
+     205.94,
+     23.41
+    ],
+    "rot": 0,
+    "props": {
+     "color": "yellow"
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "battery",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "battery",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "L+49"
+    ],
+    "to": [
+     "bb",
+     "R+49"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "L-50"
+    ],
+    "to": [
+     "bb",
+     "R-50"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a3"
+    ],
+    "to": [
+     "bb",
+     "L+2"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "j34"
+    ],
+    "to": [
+     "bb",
+     "R+27"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "j36"
+    ],
+    "to": [
+     "bb",
+     "R+29"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "a41"
+    ],
+    "to": [
+     "bb",
+     "L+33"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "a21"
+    ],
+    "to": [
+     "bb",
+     "L+16"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "a10"
+    ],
+    "to": [
+     "bb",
+     "L-7"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "a17"
+    ],
+    "to": [
+     "bb",
+     "L-13"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "a37"
+    ],
+    "to": [
+     "bb",
+     "L-30"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "j37"
+    ],
+    "to": [
+     "bb",
+     "R-30"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "a46"
+    ],
+    "to": [
+     "bb",
+     "L-37"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "bb",
+     "a30"
+    ],
+    "to": [
+     "bb",
+     "L-24"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "bb",
+     "d5"
+    ],
+    "to": [
+     "bb",
+     "d9"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "bb",
+     "c9"
+    ],
+    "to": [
+     "bb",
+     "a35"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w18",
+    "from": [
+     "bb",
+     "e25"
+    ],
+    "to": [
+     "bb",
+     "e26"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w19",
+    "from": [
+     "bb",
+     "c26"
+    ],
+    "to": [
+     "bb",
+     "d36"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w20",
+    "from": [
+     "bb",
+     "b34"
+    ],
+    "to": [
+     "bb",
+     "c45"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w21",
+    "from": [
+     "bb",
+     "a13"
+    ],
+    "to": [
+     "bb",
+     "a15"
+    ],
+    "color": "green"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Işıkla dolan kova",
+    "en": "A bucket filled by light"
+   },
+   "text": {
+    "tr": "BPW34 fotodiyodu, üstüne düşen ışıkla orantılı küçük bir akım geçirir: 1000 lükste 75 µA. Bu akım 10 µF'lık kondansatörü doldurur.",
+    "en": "The photodiode BPW34 lets a small current pass that grows with the light on it: 75 µA at 1000 lux. This current fills the capacitor of 10 µF."
+   },
+   "pins": [
+    [
+     "eye",
+     "K"
+    ],
+    [
+     "eye",
+     "A"
+    ],
+    [
+     "c1",
+     "+"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Ne kadar sürer?",
+    "en": "How long does it take?"
+   },
+   "text": {
+    "tr": "200 lükste akım 15 µA'dir. 15 µA / 10 µF = saniyede 1,5 V. Hedef 3 V olduğu için 2 saniye sürer. 400 lükste akım iki kat, süre 1 saniyedir.",
+    "en": "At 200 lux the current is 15 µA. 15 µA / 10 µF = 1.5 V per second. The goal is 3 V, so it takes 2 seconds. At 400 lux the current is twice as large and it takes 1 second."
+   },
+   "pins": [
+    [
+     "c1",
+     "+"
+    ],
+    [
+     "r1",
+     "2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Doldu",
+    "en": "Full"
+   },
+   "text": {
+    "tr": "TLC372 kondansatörü iki 10 kΩ'un ortasındaki 3 V ile karşılaştırır. Kondansatör geçince çıkışını eksiye bağlar ve sarı lamba söner. Girişleri akım almaz, yoksa kovadan çalardı.",
+    "en": "The TLC372 compares the capacitor with the 3 V between the two 10 kΩ. Once the capacitor is higher, it joins its output to minus and the yellow lamp goes out. Its inputs take no current, or they would steal from the bucket."
+   },
+   "pins": [
+    [
+     "chip",
+     "1IN-"
+    ],
+    [
+     "chip",
+     "1IN+"
+    ],
+    [
+     "chip",
+     "1OUT"
+    ],
+    [
+     "lamp",
+     "A"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Yeniden başlat",
+    "en": "Start again"
+   },
+   "text": {
+    "tr": "Düğme kondansatörü 100 Ω üzerinden boşaltır ve sayım baştan başlar. Baskı atölyeleri kalıpları böyle pozlar: lamba eskiyip zayıflasa da her kalıp aynı miktarda ışık alır.",
+    "en": "The button empties the capacitor through 100 Ω and the count starts again. Print shops expose their plates like this: even when the lamp gets old and weak, every plate gets the same amount of light."
+   },
+   "pins": [
+    [
+     "start",
+     "1"
+    ],
+    [
+     "start",
+     "3"
+    ],
+    [
+     "r0",
+     "1"
+    ]
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "ask": {
+    "tr": "Lamba beş kat uzun kalsın istersen neyi değiştirirsin?",
+    "en": "What do you change to keep the lamp on five times as long?"
+   },
+   "answer": {
+    "tr": "Kovayı büyüt: 10 µF yerine 47 µF. 200 lükste yaklaşık 9,4 saniye sürer.",
+    "en": "Take a bigger bucket: 47 µF and not 10 µF. At 200 lux it then takes about 9.4 seconds."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "eye": {
+     "sense": {
+      "lux": 200
+     }
+    }
+   },
+   "run": 1.7,
+   "lit": {
+    "lamp": true
+   },
+   "volts": {
+    "c1.+": [
+     2.3,
+     2.7
+    ]
+   }
+  },
+  {
+   "run": 0.5,
+   "lit": {
+    "lamp": false
+   },
+   "volts": {
+    "c1.+": [
+     3.1,
+     3.5
+    ]
+   }
+  },
+  {
+   "hold": {
+    "start": {
+     "closed": [
+      0
+     ]
+    },
+    "eye": {
+     "sense": {
+      "lux": 400
+     }
+    }
+   },
+   "run": 0.1,
+   "lit": {
+    "lamp": true
+   },
+   "volts": {
+    "c1.+": [
+     0,
+     0.05
+    ]
+   }
+  },
+  {
+   "hold": {
+    "start": {}
+   },
+   "run": 0.85,
+   "lit": {
+    "lamp": true
+   },
+   "volts": {
+    "c1.+": [
+     2.3,
+     2.75
+    ]
+   }
+  },
+  {
+   "run": 0.25,
+   "lit": {
+    "lamp": false
+   }
+  }
+ ]
+}

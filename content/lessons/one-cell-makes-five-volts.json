@@ -1,0 +1,367 @@
+{
+ "id": "one-cell-makes-five-volts",
+ "order": 1039,
+ "minutes": 15,
+ "topic": "power",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Tek pilden 5 volt",
+  "en": "Five volts from one cell"
+ },
+ "summary": {
+  "tr": "1,5 V'luk tek bir pille mavi LED yak ve 5 V'luk zili çal; karşılığını akımla öde.",
+  "en": "Light a blue LED and ring a 5 V buzzer from a single 1.5 V cell, and pay for it with current."
+ },
+ "project": {
+  "format": 1,
+  "name": "Five volts from one cell",
+  "items": [
+   {
+    "uid": "battery",
+    "item": "generic/battery-aa-1",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     84,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "step",
+    "item": "pololu/u1v11f5",
+    "at": [
+     92.34,
+     16.99
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     111.43,
+     37.28
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 470
+    }
+   },
+   {
+    "uid": "light",
+    "item": "generic/led-5mm",
+    "at": [
+     120.56,
+     19.26
+    ],
+    "rot": 0,
+    "props": {
+     "color": "blue"
+    }
+   },
+   {
+    "uid": "button",
+    "item": "generic/push-button-6mm",
+    "at": [
+     134.29,
+     22.99
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "buzzer",
+    "item": "generic/buzzer-active",
+    "at": [
+     147.79,
+     13.96
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "battery",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "battery",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "step",
+     "VIN"
+    ],
+    "to": [
+     "bb",
+     "L+3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "step",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "L-5"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a15"
+    ],
+    "to": [
+     "bb",
+     "L-12"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "a28"
+    ],
+    "to": [
+     "bb",
+     "L-23"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "step",
+     "VOUT"
+    ],
+    "to": [
+     "bb",
+     "e10"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "c10"
+    ],
+    "to": [
+     "bb",
+     "c19"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "a21"
+    ],
+    "to": [
+     "bb",
+     "a25"
+    ],
+    "color": "yellow"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "1,5 V neye yetmez",
+    "en": "What 1.5 V cannot do"
+   },
+   "text": {
+    "tr": "Mavi LED yaklaşık 3 V, zil en az 4 V ister. Tek bir AA pil ikisini de çalıştıramaz.",
+    "en": "A blue LED needs about 3 V and the buzzer at least 4 V. A single AA cell can run neither of them."
+   },
+   "pins": [
+    [
+     "battery",
+     "+"
+    ],
+    [
+     "light",
+     "A"
+    ],
+    [
+     "buzzer",
+     "+"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Yükselten kart",
+    "en": "The board that steps up"
+   },
+   "text": {
+    "tr": "U1V11F5 içindeki bobini hızla doldurup boşaltır ve çıkışında 5 V yapar. LED'den (5 − 3,2) V / 470 Ω = 3,8 mA geçer, pil ise 14 mA verir.",
+    "en": "The U1V11F5 quickly fills and empties its coil and makes 5 V at its output. (5 − 3.2) V / 470 Ω = 3.8 mA flow through the LED, while the cell gives 14 mA."
+   },
+   "pins": [
+    [
+     "step",
+     "VIN"
+    ],
+    [
+     "step",
+     "VOUT"
+    ],
+    [
+     "r1",
+     "1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Zili çal",
+    "en": "Ring the buzzer"
+   },
+   "text": {
+    "tr": "Düğmeye basınca zil 30 mA alır. Çıkışın gücü 5 V × 34 mA = 0,17 W olur. Pil bunu 1,5 V ile vermek zorunda: 0,17 W / 1,5 V = 113 mA. Kart da kendine biraz harcar, toplam 126 mA eder.",
+    "en": "Press the button and the buzzer takes 30 mA. The output then gives 5 V × 34 mA = 0.17 W. The cell has to deliver that with 1.5 V: 0.17 W / 1.5 V = 113 mA. The board uses a little for itself, which makes 126 mA."
+   },
+   "pins": [
+    [
+     "button",
+     "1"
+    ],
+    [
+     "button",
+     "3"
+    ],
+    [
+     "buzzer",
+     "+"
+    ],
+    [
+     "battery",
+     "+"
+    ]
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "ask": {
+    "tr": "2600 mAh'lik pil bu zili ne kadar süre çalabilir?",
+    "en": "How long can a cell of 2600 mAh ring this buzzer?"
+   },
+   "answer": {
+    "tr": "2600 mAh / 126 mA = yaklaşık 20 saat. Pil boşaldıkça gerilimi düşer ve kart daha çok akım çeker, bu yüzden gerçekte biraz daha kısa sürer.",
+    "en": "2600 mAh / 126 mA = about 20 hours. As the cell runs down its voltage falls and the board takes more current, so in reality it is a little shorter."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.1,
+   "lit": {
+    "light": true
+   },
+   "volts": {
+    "step.VIN": [
+     1.45,
+     1.5
+    ],
+    "step.VOUT": [
+     4.95,
+     5.05
+    ]
+   },
+   "milliamps": {
+    "battery.+": [
+     -16,
+     -12
+    ],
+    "light.A": [
+     3.5,
+     4.2
+    ]
+   },
+   "sounds": {
+    "buzzer": false
+   }
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.2,
+   "lit": {
+    "light": true
+   },
+   "volts": {
+    "step.VOUT": [
+     4.95,
+     5.05
+    ]
+   },
+   "milliamps": {
+    "battery.+": [
+     -135,
+     -118
+    ]
+   },
+   "sounds": {
+    "buzzer": [
+     2200,
+     2400
+    ]
+   }
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 0.1,
+   "sounds": {
+    "buzzer": false
+   },
+   "milliamps": {
+    "battery.+": [
+     -16,
+     -12
+    ]
+   }
+  }
+ ]
+}

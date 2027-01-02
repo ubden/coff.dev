@@ -1,0 +1,280 @@
+{
+ "id": "how-high-can-you-hear",
+ "order": 1070,
+ "minutes": 25,
+ "topic": "sound",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Ne kadar ince duyarsın?",
+  "en": "How high can you hear?"
+ },
+ "summary": {
+  "tr": "Düğmeyi basılı tut: ses gittikçe incelir. Duymaz olunca bırak, ekran kulağının sınırını yazar.",
+  "en": "Hold the button and the tone climbs higher and higher. Let go when it is gone, and the display shows the limit of your ears."
+ },
+ "project": {
+  "format": 1,
+  "name": "How high can you hear?",
+  "items": [
+   {
+    "uid": "stick",
+    "item": "m5stack/stickc-plus2",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "hat",
+    "item": "m5stack/hat-spk",
+    "at": [
+     0,
+     -42.94
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "stick",
+     "5V_OUT"
+    ],
+    "to": [
+     "hat",
+     "5V"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "stick",
+     "GND1"
+    ],
+    "to": [
+     "hat",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "stick",
+     "GPIO26"
+    ],
+    "to": [
+     "hat",
+     "IN"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "stick",
+     "GPIO0"
+    ],
+    "to": [
+     "hat",
+     "SD"
+    ],
+    "color": "green"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Hoparlörlü başlık",
+    "en": "A hat that is a speaker"
+   },
+   "text": {
+    "tr": "Hat SPK, çubuğun üstündeki sekiz deliğe takılan bir hoparlördür; yükselteci içindedir. Masada dört tel görünür, gerçekte tel gerekmez. Çubuğun kendi buzzer'ı yalnız birkaç bin Hz'te iyi öter, bu hoparlör geniş bir alanda çalar. Yalnız bip istiyorsan başlığa para verme.",
+    "en": "The Hat SPK is a speaker with its amplifier inside, made for the eight holes on top of the stick. The desk shows four wires, the real hat needs none. The buzzer inside the stick is only good at a few thousand hertz, while this speaker covers a wide range. If all you want is a beep, save the money."
+   },
+   "pins": [
+    [
+     "hat",
+     "IN"
+    ],
+    [
+     "hat",
+     "SD"
+    ],
+    [
+     "hat",
+     "5V"
+    ],
+    [
+     "stick",
+     "GPIO26"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Kare dalga burada zararsız",
+    "en": "Here a square wave does no harm"
+   },
+   "text": {
+    "tr": "Pin yalnız açılıp kapanır, yani kare dalga yapar. 8000 Hz'lik bir kare dalganın içinde ondan üç kat ince bir ses daha vardır: 24.000 Hz. Onu hiçbir insan duymaz, o yüzden deney bozulmaz. 1000 Hz'te ise 3000 Hz'i de duyardın.",
+    "en": "The pin only goes on and off, so it makes a square wave. In a square wave of 8000 Hz hides another tone, three times as high: 24,000 Hz. Nobody can hear that one, so it does not spoil the test. At 1000 Hz you would hear the 3000 Hz too."
+   },
+   "pins": [
+    [
+     "stick",
+     "GPIO26"
+    ],
+    [
+     "hat",
+     "IN"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Testi yap",
+    "en": "Do the test"
+   },
+   "text": {
+    "tr": "Sessiz bir odada çubuğu kulağından yarım metre uzakta tut; kulağına dayama. Öndeki düğmeyi basılı tut: ses 8000 Hz'ten başlar, saniyede 1000 Hz incelir. Kaybolduğu anda bırak. Bıraktığın basamak sayılmaz, bir öncekinin sayısı yazılır: elin kulağından geç kalır.",
+    "en": "In a quiet room hold the stick half a metre from your ear, never right at it. Hold the button on the front: the tone starts at 8000 Hz and climbs by 1000 Hz a second. Let go the moment it is gone. The step at which you let go does not count, the one before it does: your hand is slower than your ear."
+   },
+   "pins": [
+    [
+     "stick",
+     "GPIO26"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Sonucu oku",
+    "en": "Read the result"
+   },
+   "text": {
+    "tr": "Bir bebek 20.000 Hz'e kadar duyar. Yıllar geçtikçe iç kulakta en ince seslere ayrılmış tüycükler yıpranır ve bir daha çıkmaz. Dedenle dene: 8000 Hz'i bile duymaması olağandır. Bu bir doktor muayenesi değildir; küçük hoparlörün kendisi de 15.000 Hz'in üstünde zayıflar.",
+    "en": "A baby hears up to 20,000 Hz. With the years the tiny hairs for the highest tones in the inner ear wear out, and they do not grow back. Try it with your grandfather: it is normal if he does not even hear 8000 Hz. This is no medical test, and a small speaker itself gets weak above 15,000 Hz."
+   },
+   "pins": [
+    [
+     "hat",
+     "IN"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Sessizken kapat",
+    "en": "Switch it off when silent"
+   },
+   "text": {
+    "tr": "SD pini 0 olunca yükselteç uyur; hem hışırtı kesilir hem pil dayanır. Başlık boşta 7,5 mA çeker, ses verirken yüz mA'i geçebilir. Bu yüzden gücünü pinden değil, çubuğun 5 V çıkışından alır.",
+    "en": "When the pin SD goes to 0 the amplifier sleeps, which stops the hiss and saves the battery. The hat takes 7.5 mA when idle and can pass a hundred while it sounds. That is why its power comes from the 5 V output of the stick and not from a pin."
+   },
+   "pins": [
+    [
+     "hat",
+     "SD"
+    ],
+    [
+     "stick",
+     "GPIO0"
+    ],
+    [
+     "stick",
+     "5V_OUT"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <SPI.h>\n#include <Adafruit_GFX.h>\n#include <Adafruit_ST7789.h>\n\nconst int SOUND = 26, AMPLIFIER = 0;\nconst int BUTTON = 37;\nconst int FIRST = 8000, LAST = 20000, STEP = 250;  // Hz\n\nAdafruit_ST7789 screen(5, 14, 12);     // CS, DC, RST\n\nvoid show(const char *word, int hertz, uint16_t color) {\n  screen.fillScreen(ST77XX_BLACK);\n  screen.setTextColor(color);\n  screen.setTextSize(2);\n  screen.setCursor(10, 20);\n  screen.print(word);\n  screen.setTextSize(5);\n  screen.setCursor(10, 70);\n  if (hertz > 0) screen.print(hertz);\n}\n\nconst char *judge(int hertz) {\n  if (hertz >= 17000) return \"Bebek gibi\";\n  if (hertz >= 13000) return \"Anne baba gibi\";\n  return \"Dede gibi\";\n}\n\nvoid silence() {\n  noTone(SOUND);\n  digitalWrite(AMPLIFIER, LOW);\n}\n\nvoid setup() {\n  pinMode(4, OUTPUT);\n  digitalWrite(4, HIGH);               // pil bağlı kalsın\n  pinMode(27, OUTPUT);\n  digitalWrite(27, HIGH);              // ekranın ışığı\n  Serial.begin(115200);\n  pinMode(BUTTON, INPUT);\n  pinMode(AMPLIFIER, OUTPUT);\n  silence();\n  SPI.begin(13, -1, 15, 5);\n  screen.init(135, 240);\n  screen.setRotation(1);\n  show(\"Bas ve dinle\", 0, ST77XX_WHITE);\n}\n\nvoid loop() {\n  if (digitalRead(BUTTON) == HIGH) return;\n\n  digitalWrite(AMPLIFIER, HIGH);\n  int heard = 0;\n  for (int hertz = FIRST; hertz <= LAST; hertz += STEP) {\n    tone(SOUND, hertz);\n    show(\"Duyuyor musun?\", hertz, ST77XX_YELLOW);\n    delay(250);\n    if (digitalRead(BUTTON) == HIGH) break;   // bu sesi duymadın\n    heard = hertz;\n  }\n  silence();\n\n  show(judge(heard), heard, ST77XX_GREEN);\n  Serial.println(heard);\n  while (digitalRead(BUTTON) == LOW) delay(1);\n  delay(50);                           // düğme titremesin\n}\n",
+  "en": "#include <SPI.h>\n#include <Adafruit_GFX.h>\n#include <Adafruit_ST7789.h>\n\nconst int SOUND = 26, AMPLIFIER = 0;\nconst int BUTTON = 37;\nconst int FIRST = 8000, LAST = 20000, STEP = 250;  // Hz\n\nAdafruit_ST7789 screen(5, 14, 12);     // CS, DC, RST\n\nvoid show(const char *word, int hertz, uint16_t color) {\n  screen.fillScreen(ST77XX_BLACK);\n  screen.setTextColor(color);\n  screen.setTextSize(2);\n  screen.setCursor(10, 20);\n  screen.print(word);\n  screen.setTextSize(5);\n  screen.setCursor(10, 70);\n  if (hertz > 0) screen.print(hertz);\n}\n\nconst char *judge(int hertz) {\n  if (hertz >= 17000) return \"Like a baby\";\n  if (hertz >= 13000) return \"Like a parent\";\n  return \"Like a grandpa\";\n}\n\nvoid silence() {\n  noTone(SOUND);\n  digitalWrite(AMPLIFIER, LOW);\n}\n\nvoid setup() {\n  pinMode(4, OUTPUT);\n  digitalWrite(4, HIGH);               // keep the battery connected\n  pinMode(27, OUTPUT);\n  digitalWrite(27, HIGH);              // light of the display\n  Serial.begin(115200);\n  pinMode(BUTTON, INPUT);\n  pinMode(AMPLIFIER, OUTPUT);\n  silence();\n  SPI.begin(13, -1, 15, 5);\n  screen.init(135, 240);\n  screen.setRotation(1);\n  show(\"Hold and listen\", 0, ST77XX_WHITE);\n}\n\nvoid loop() {\n  if (digitalRead(BUTTON) == HIGH) return;\n\n  digitalWrite(AMPLIFIER, HIGH);\n  int heard = 0;\n  for (int hertz = FIRST; hertz <= LAST; hertz += STEP) {\n    tone(SOUND, hertz);\n    show(\"Can you hear it?\", hertz, ST77XX_YELLOW);\n    delay(250);\n    if (digitalRead(BUTTON) == HIGH) break;   // you did not hear this one\n    heard = hertz;\n  }\n  silence();\n\n  show(judge(heard), heard, ST77XX_GREEN);\n  Serial.println(heard);\n  while (digitalRead(BUTTON) == LOW) delay(1);\n  delay(50);                           // let the button settle\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Köpek düdüğü 23.000 Hz'te öter. Sen duymazsın, köpek neden duyar?",
+    "en": "A dog whistle sounds at 23,000 Hz. Why does the dog hear it although you do not?"
+   },
+   "answer": {
+    "tr": "Köpeğin kulağı yaklaşık 45.000 Hz'e kadar çalışır. Fareler öyle ince ciyaklar ki biz bir şey duymayız; avcı hayvana böyle bir kulak gerekir. Program 23.000 Hz'i de üretir ama hem bizim kulağımız hem bu hoparlör orada biter.",
+    "en": "The ear of a dog works up to about 45,000 Hz. Mice squeak so high that we hear nothing, and a hunter needs such ears. The program could make 23,000 Hz too, but both our ears and this speaker end before that."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.5,
+   "sounds": {
+    "hat": false
+   },
+   "drawn": {
+    "stick": [
+     0.5,
+     6
+    ]
+   }
+  },
+  {
+   "hold": {
+    "stick": {
+     "pressed": [
+      "GPIO37"
+     ]
+    }
+   },
+   "run": 0.15,
+   "sounds": {
+    "hat": [
+     7950,
+     8050
+    ]
+   },
+   "changed": [
+    "stick"
+   ]
+  },
+  {
+   "run": 1.3,
+   "sounds": {
+    "hat": [
+     8950,
+     9550
+    ]
+   }
+  },
+  {
+   "hold": {
+    "stick": {}
+   },
+   "run": 0.4,
+   "sounds": {
+    "hat": false
+   },
+   "said": "9",
+   "changed": [
+    "stick"
+   ]
+  },
+  {
+   "hold": {
+    "stick": {
+     "pressed": [
+      "GPIO37"
+     ]
+    }
+   },
+   "run": 14.5,
+   "sounds": {
+    "hat": false
+   },
+   "said": "20000"
+  }
+ ]
+}

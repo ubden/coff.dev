@@ -1,0 +1,553 @@
+{
+ "id": "four-transistors-turn-a-motor",
+ "order": 1033,
+ "minutes": 25,
+ "topic": "motors",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Motoru çeviren dört transistör",
+  "en": "Four transistors turn a motor"
+ },
+ "summary": {
+  "tr": "Motor sürücü çiplerinin içindeki H köprüsünü kendin kur: ileri, geri ve fren.",
+  "en": "Build the H bridge inside every motor driver yourself: forwards, backwards and brake."
+ },
+ "project": {
+  "format": 1,
+  "name": "Four transistors turn a motor",
+  "items": [
+   {
+    "uid": "battery",
+    "item": "generic/battery-aa-4",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     92,
+     4
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "q1",
+    "item": "onsemi/tip31c",
+    "at": [
+     99.69,
+     10.76
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "q2",
+    "item": "onsemi/tip32c",
+    "at": [
+     114.93,
+     10.76
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "q3",
+    "item": "onsemi/tip31c",
+    "at": [
+     135.25,
+     10.76
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "q4",
+    "item": "onsemi/tip32c",
+    "at": [
+     150.49,
+     10.76
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     116.89,
+     41.28
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 47
+    }
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     152.45,
+     41.28
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 47
+    }
+   },
+   {
+    "uid": "motor",
+    "item": "generic/dc-motor-130",
+    "at": [
+     124,
+     80.3
+    ],
+    "rot": 180
+   },
+   {
+    "uid": "left",
+    "item": "generic/toggle-switch",
+    "at": [
+     95.6,
+     80.3
+    ],
+    "rot": 180
+   },
+   {
+    "uid": "right",
+    "item": "generic/toggle-switch",
+    "at": [
+     159.6,
+     80.3
+    ],
+    "rot": 180
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "battery",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "battery",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "a4"
+    ],
+    "to": [
+     "bb",
+     "L+3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "a18"
+    ],
+    "to": [
+     "bb",
+     "L+15"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "left",
+     "1"
+    ],
+    "to": [
+     "bb",
+     "L+4"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "right",
+     "1"
+    ],
+    "to": [
+     "bb",
+     "L+25"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "a10"
+    ],
+    "to": [
+     "bb",
+     "L-9"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "a24"
+    ],
+    "to": [
+     "bb",
+     "L-20"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "left",
+     "3"
+    ],
+    "to": [
+     "bb",
+     "L-2"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "right",
+     "3"
+    ],
+    "to": [
+     "bb",
+     "L-22"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "d3"
+    ],
+    "to": [
+     "bb",
+     "d9"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "c17"
+    ],
+    "to": [
+     "bb",
+     "c23"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "b5"
+    ],
+    "to": [
+     "bb",
+     "c11"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "d19"
+    ],
+    "to": [
+     "bb",
+     "d25"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "bb",
+     "a11"
+    ],
+    "to": [
+     "motor",
+     "M2"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "bb",
+     "a19"
+    ],
+    "to": [
+     "motor",
+     "M1"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "left",
+     "2"
+    ],
+    "to": [
+     "bb",
+     "a13"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w18",
+    "from": [
+     "right",
+     "2"
+    ],
+    "to": [
+     "bb",
+     "a27"
+    ],
+    "color": "yellow"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Yarım köprü",
+    "en": "Half a bridge"
+   },
+   "text": {
+    "tr": "Soldaki iki transistörün tabanları ve emetörleri birleşik. Tabana artı gelirse TIP31C (NPN) açılır ve motoru artıya bağlar; eksi gelirse TIP32C (PNP) açılır ve motoru eksiye bağlar.",
+    "en": "The two transistors on the left have their bases and their emitters joined. Plus at the bases opens the TIP31C (NPN), which connects the motor to plus; minus opens the TIP32C (PNP), which connects it to minus."
+   },
+   "pins": [
+    [
+     "q1",
+     "B"
+    ],
+    [
+     "q2",
+     "B"
+    ],
+    [
+     "q1",
+     "E"
+    ],
+    [
+     "q2",
+     "E"
+    ],
+    [
+     "motor",
+     "M2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Kısa devre olamaz",
+    "en": "No short circuit possible"
+   },
+   "text": {
+    "tr": "NPN, tabanı emetörden 0,7 V yukarıdayken açılır, PNP ise 0,7 V aşağıdayken. Tabanlar aynı yerde olduğu için ikisi birden açılamaz; artıdan eksiye kestirme yol hiç oluşmaz.",
+    "en": "The NPN opens when its base is 0.7 V above the emitter, the PNP when it is 0.7 V below. The bases are joined, so they can never open together and there is never a direct way from plus to minus."
+   },
+   "pins": [
+    [
+     "q1",
+     "C"
+    ],
+    [
+     "q2",
+     "C"
+    ],
+    [
+     "q3",
+     "C"
+    ],
+    [
+     "q4",
+     "C"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Sağ anahtarı çevir",
+    "en": "Move the switch on the right"
+   },
+   "text": {
+    "tr": "Motorun sol ucu artıda kalır, sağ ucu eksiye iner ve motor döner. Her transistör yaklaşık 0,8 V tutar: 6 − 2 × 0,8 = 4,4 V motora kalır.",
+    "en": "The left end of the motor stays at plus, the right end goes down to minus, and the motor turns. Each transistor keeps about 0.8 V: 6 − 2 × 0.8 = 4.4 V are left for the motor."
+   },
+   "pins": [
+    [
+     "right",
+     "2"
+    ],
+    [
+     "motor",
+     "M1"
+    ],
+    [
+     "motor",
+     "M2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Yön ve fren",
+    "en": "Direction and brake"
+   },
+   "text": {
+    "tr": "Yalnız soldaki anahtarı çevirirsen motor ters döner. İki anahtar aynı taraftaysa motorun iki ucu aynı hatta bağlanır; dönmekte olan motor kendi akımıyla frenlenir.",
+    "en": "Move only the left switch and the motor turns the other way. With both switches on the same side, both ends of the motor are on the same rail, and a turning motor is braked by its own current."
+   },
+   "pins": [
+    [
+     "left",
+     "2"
+    ],
+    [
+     "right",
+     "2"
+    ]
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "ask": {
+    "tr": "Anahtarlar motoru doğrudan çevirebilirken transistörler ne işe yarar?",
+    "en": "The switches could turn the motor by themselves. What are the transistors for?"
+   },
+   "answer": {
+    "tr": "Dönerken tabana 4 mA yeter, motora 110 mA gider. Yani zayıf bir sinyal güçlü bir motoru yönetebilir: anahtarın yerine bir zamanlayıcı çip ya da küçük bir transistör koyabilirsin.",
+    "en": "While it turns, the bases need 4 mA and the motor gets 110 mA. So a weak signal can steer a strong motor: a timer chip or a small transistor can take the place of the switch."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.3,
+   "rpm": {
+    "motor": [
+     -10,
+     10
+    ]
+   }
+  },
+  {
+   "hold": {
+    "right": {
+     "closed": [
+      1
+     ]
+    }
+   },
+   "run": 1,
+   "rpm": {
+    "motor": [
+     -13200,
+     -11800
+    ]
+   },
+   "volts": {
+    "motor.M1": [
+     0.75,
+     0.95
+    ],
+    "motor.M2": [
+     5,
+     5.3
+    ]
+   },
+   "milliamps": {
+    "q1.E": [
+     -120,
+     -100
+    ],
+    "q1.B": [
+     3.5,
+     5
+    ]
+   }
+  },
+  {
+   "hold": {
+    "right": {},
+    "left": {
+     "closed": [
+      1
+     ]
+    }
+   },
+   "run": 1.5,
+   "rpm": {
+    "motor": [
+     11800,
+     13200
+    ]
+   },
+   "milliamps": {
+    "q1.E": [
+     -0.1,
+     0.1
+    ]
+   }
+  },
+  {
+   "hold": {
+    "left": {}
+   },
+   "run": 0.2,
+   "rpm": {
+    "motor": [
+     1500,
+     5000
+    ]
+   }
+  },
+  {
+   "run": 0.5,
+   "rpm": {
+    "motor": [
+     -10,
+     10
+    ]
+   }
+  }
+ ]
+}

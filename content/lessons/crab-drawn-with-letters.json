@@ -1,0 +1,150 @@
+{
+ "id": "crab-drawn-with-letters",
+ "order": 958,
+ "minutes": 25,
+ "topic": "displays",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Harflerle çizilen yengeç",
+  "en": "A crab drawn with letters"
+ },
+ "summary": {
+  "tr": "Resmi programın içine # ve noktayla çiz, kart onu ekranda yürütsün. Kenara varınca ya da PRG düğmesine basınca yengeç geri döner.",
+  "en": "Draw a picture with # and dots right in the program and watch it walk on the display. The crab turns round at the edge, or when you press PRG."
+ },
+ "project": {
+  "format": 1,
+  "name": "A crab drawn with letters",
+  "items": [
+   {
+    "uid": "heltec",
+    "item": "heltec/wifi-lora-32-v3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": []
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Kablo yok",
+    "en": "No wires"
+   },
+   "text": {
+    "tr": "Ekran kartın üstünde yan durur ve GPIO17 ile GPIO18'e bağlıdır. GPIO36 0 V olunca beslemesi açılır, GPIO21 onu uyandırır. ssd1306.py dosyasını da karta koy.",
+    "en": "The display sits sideways on the board, on GPIO17 and GPIO18. It gets its power when GPIO36 is at 0 V, and GPIO21 wakes it up. Put the file ssd1306.py on the board too."
+   }
+  },
+  {
+   "title": {
+    "tr": "Yazarken gör",
+    "en": "See it while you type"
+   },
+   "text": {
+    "tr": "Üç tırnak içine yazılan metin birkaç satır sürebilir. # yanan nokta, . karanlık nokta: resmi program yazarken görürsün.",
+    "en": "A text between three quotes may run over several lines. # is a lit dot and . a dark one, so you see the picture while you write the program."
+   }
+  },
+  {
+   "title": {
+    "tr": "Resme çevir",
+    "en": "Turn it into a picture"
+   },
+   "text": {
+    "tr": "picture satırları split ile ayırır, sonra her # için bir nokta yakar. Sonuç, istediğin yere basabileceğin küçük bir FrameBuffer'dır.",
+    "en": "picture cuts the text into lines with split and lights one dot for each #. The result is a small FrameBuffer that you can stamp anywhere."
+   }
+  },
+  {
+   "title": {
+    "tr": "İki kare yeter",
+    "en": "Two pictures are enough"
+   },
+   "text": {
+    "tr": "Kıskaçlar bir açık bir kapalı çizilir: göz bunu hareket sanar. Çizgi filmler de böyle yapılır.",
+    "en": "The claws are drawn open, then closed: your eye takes that for movement. Cartoons work the same way."
+   }
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "from time import sleep_ms\nfrom machine import I2C, Pin\nfrom framebuf import MONO_HLSB, FrameBuffer\nfrom ssd1306 import SSD1306_I2C\n\nOPEN = '''\n#.#..........#.#\n#.#..#....#..#.#\n###..#....#..###\n.#...#....#...#.\n.##############.\n...##.####.##...\n...##########...\n..#.########.#..\n.#...#....#...#.\n'''\nCLOSED = '''\n.#............#.\n###..#....#..###\n###..#....#..###\n.#...#....#...#.\n.##############.\n...##.####.##...\n...##########...\n..#.########.#..\n..#..#....#..#..\n'''\n\n\ndef picture(drawing):\n    rows = drawing.split()\n    wide, high = len(rows[0]), len(rows)\n    result = FrameBuffer(bytearray((wide + 7) // 8 * high), wide, high, MONO_HLSB)\n    for y, row in enumerate(rows):\n        for x, sign in enumerate(row):\n            result.pixel(x, y, sign == '#')\n    return result\n\n\nPin(36, Pin.OUT, value=0)\nwake = Pin(21, Pin.OUT, value=0)\nsleep_ms(10)\nwake.on()\nturn = Pin(0, Pin.IN, Pin.PULL_UP)\nscreen = SSD1306_I2C(128, 64, I2C(0, sda=Pin(17), scl=Pin(18)))\n\ncrab = (picture(OPEN), picture(CLOSED))\nx, way, count = 0, 2, 0\nheld = False\nwhile True:\n    pressed = not turn.value()\n    edge = not 0 <= x + way <= 112\n    if edge or (pressed and not held):\n        way = -way\n        print('<-' if way < 0 else '->')\n    held = pressed\n    x += way\n    count += 1\n    screen.fill(0)\n    screen.blit(crab[count // 3 % 2], x, 48)\n    screen.hline(0, 57, 128, 1)\n    screen.show()\n    sleep_ms(60)\n",
+  "en": "from time import sleep_ms\nfrom machine import I2C, Pin\nfrom framebuf import MONO_HLSB, FrameBuffer\nfrom ssd1306 import SSD1306_I2C\n\nOPEN = '''\n#.#..........#.#\n#.#..#....#..#.#\n###..#....#..###\n.#...#....#...#.\n.##############.\n...##.####.##...\n...##########...\n..#.########.#..\n.#...#....#...#.\n'''\nCLOSED = '''\n.#............#.\n###..#....#..###\n###..#....#..###\n.#...#....#...#.\n.##############.\n...##.####.##...\n...##########...\n..#.########.#..\n..#..#....#..#..\n'''\n\n\ndef picture(drawing):\n    rows = drawing.split()\n    wide, high = len(rows[0]), len(rows)\n    result = FrameBuffer(bytearray((wide + 7) // 8 * high), wide, high, MONO_HLSB)\n    for y, row in enumerate(rows):\n        for x, sign in enumerate(row):\n            result.pixel(x, y, sign == '#')\n    return result\n\n\nPin(36, Pin.OUT, value=0)\nwake = Pin(21, Pin.OUT, value=0)\nsleep_ms(10)\nwake.on()\nturn = Pin(0, Pin.IN, Pin.PULL_UP)\nscreen = SSD1306_I2C(128, 64, I2C(0, sda=Pin(17), scl=Pin(18)))\n\ncrab = (picture(OPEN), picture(CLOSED))\nx, way, count = 0, 2, 0\nheld = False\nwhile True:\n    pressed = not turn.value()\n    edge = not 0 <= x + way <= 112\n    if edge or (pressed and not held):\n        way = -way\n        print('<-' if way < 0 else '->')\n    held = pressed\n    x += way\n    count += 1\n    screen.fill(0)\n    screen.blit(crab[count // 3 % 2], x, 48)\n    screen.hline(0, 57, 128, 1)\n    screen.show()\n    sleep_ms(60)\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Resmin bir satırına bir nokta eksik yazarsan ne olur?",
+    "en": "What happens if you leave out one dot in a line of the picture?"
+   },
+   "answer": {
+    "tr": "O satırın geri kalanı bir nokta sola kayar. Bu yüzden harfler hep eşit genişlikte olan bir yazı tipiyle program yazılır.",
+    "en": "The rest of that line moves one dot to the left. This is why programs are written in a typeface whose letters are all equally wide."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.5,
+   "drawn": {
+    "heltec": [
+     1.5,
+     4.5
+    ]
+   },
+   "unsaid": [
+    "<-",
+    "->"
+   ]
+  },
+  {
+   "run": 0.5,
+   "changed": [
+    "heltec"
+   ],
+   "drawn": {
+    "heltec": [
+     1.5,
+     4.5
+    ]
+   }
+  },
+  {
+   "hold": {
+    "heltec": {
+     "pressed": [
+      "GPIO0"
+     ]
+    }
+   },
+   "run": 0.2,
+   "said": "<-",
+   "unsaid": "->"
+  },
+  {
+   "hold": {
+    "heltec": {}
+   },
+   "run": 0.4,
+   "unsaid": [
+    "<-",
+    "->"
+   ],
+   "changed": [
+    "heltec"
+   ]
+  },
+  {
+   "run": 1.1,
+   "said": "->",
+   "unsaid": "<-",
+   "changed": [
+    "heltec"
+   ]
+  }
+ ]
+}

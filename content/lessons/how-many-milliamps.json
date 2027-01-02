@@ -1,0 +1,381 @@
+{
+ "id": "how-many-milliamps",
+ "order": 1000,
+ "minutes": 40,
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Kaç miliamper akıyor?",
+  "en": "How many milliamps?"
+ },
+ "summary": {
+  "tr": "ADS1115, Raspberry Pi'nin eksik duyusunu tamamlar: gerilimi ölçer. Küçük bir dirençteki gerilimden akım hesaplanır.",
+  "en": "The ADS1115 is the sense that a Raspberry Pi lacks: it measures voltage. The voltage across a small resistor tells the current."
+ },
+ "project": {
+  "format": 1,
+  "name": "How many milliamps?",
+  "items": [
+   {
+    "uid": "pi",
+    "item": "raspberry-pi/4-model-b",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     2,
+     -82.3
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "adc",
+    "item": "generic/ads1115-module",
+    "at": [
+     9.9,
+     -66.54
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "shunt",
+    "item": "generic/resistor",
+    "at": [
+     39.59,
+     -50.1
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 10
+    }
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     49.75,
+     -47.56
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 330
+    }
+   },
+   {
+    "uid": "knob",
+    "item": "generic/potentiometer",
+    "at": [
+     52.27,
+     -64.64
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "led",
+    "item": "generic/led-5mm",
+    "at": [
+     74.12,
+     -63.04
+    ],
+    "rot": 0,
+    "props": {
+     "color": "red"
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "pi",
+     "3V3_1"
+    ],
+    "to": [
+     "bb",
+     "L+2"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "pi",
+     "GND3"
+    ],
+    "to": [
+     "bb",
+     "L-9"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "a3"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "a4"
+    ],
+    "to": [
+     "bb",
+     "L-2"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "pi",
+     "GPIO3"
+    ],
+    "to": [
+     "bb",
+     "a5"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "pi",
+     "GPIO2"
+    ],
+    "to": [
+     "bb",
+     "a6"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "a7"
+    ],
+    "to": [
+     "bb",
+     "L-5"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "b9"
+    ],
+    "to": [
+     "bb",
+     "c14"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "a10"
+    ],
+    "to": [
+     "bb",
+     "a18"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "a14"
+    ],
+    "to": [
+     "bb",
+     "L+10"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "b21"
+    ],
+    "to": [
+     "bb",
+     "b28"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "a29"
+    ],
+    "to": [
+     "bb",
+     "L-23"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Eksik olan duyu",
+    "en": "The missing sense"
+   },
+   "text": {
+    "tr": "Pi'nin hiçbir pini gerilim ölçmez. ADS1115 dört girişindeki gerilimi ölçer ve sayıyı I2C ile gönderir: SDA GPIO2'ye, SCL GPIO3'e. ADDR GND'de olunca adresi 0x48'dir.",
+    "en": "No pin of a Pi measures a voltage. The ADS1115 measures it on four inputs and sends the number over I2C: SDA goes to GPIO2, SCL to GPIO3. With ADDR at GND its address is 0x48."
+   },
+   "pins": [
+    [
+     "adc",
+     "SDA"
+    ],
+    [
+     "adc",
+     "SCL"
+    ],
+    [
+     "adc",
+     "ADDR"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Akımın yoluna 10 Ω koy",
+    "en": "Put 10 Ω in its way"
+   },
+   "text": {
+    "tr": "LED'in bütün akımı 10 Ω'luk dirençten geçer. 3 mA geçerse iki ucu arasında 0,03 V oluşur. Bu kadar küçük bir fark LED'i etkilemez.",
+    "en": "All the current of the LED flows through the resistor of 10 Ω. At 3 mA there are 0.03 V across it. Such a small difference does not bother the LED."
+   },
+   "pins": [
+    [
+     "shunt",
+     "1"
+    ],
+    [
+     "shunt",
+     "2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "İki uç arasını ölç",
+    "en": "Measure between both ends"
+   },
+   "text": {
+    "tr": "A0 ve A1 direncin iki ucundadır. Çip, A0 eksi A1'i kendisi hesaplar. En hassas ayarında 0,256 V'u 32768 parçaya böler: bir parça 0,0000078 V'tur.",
+    "en": "A0 and A1 are at the two ends of the resistor. The chip works out A0 minus A1 itself. In its finest range it cuts 0.256 V into 32768 parts: one part is 0.0000078 V."
+   },
+   "pins": [
+    [
+     "adc",
+     "A0"
+    ],
+    [
+     "adc",
+     "A1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Düğmeyi çevir",
+    "en": "Turn the knob"
+   },
+   "text": {
+    "tr": "Potansiyometre yolu uzatır ya da kısaltır. 330 Ω, düğme sonuna kadar açıldığında LED'i korur. Sayının ve parlaklığın birlikte değiştiğini gör.",
+    "en": "The potentiometer makes the way longer or shorter. 330 Ω protect the LED when the knob is turned all the way. Watch the number and the brightness change together."
+   },
+   "pins": [
+    [
+     "knob",
+     "3"
+    ],
+    [
+     "knob",
+     "2"
+    ],
+    [
+     "led",
+     "A"
+    ]
+   ]
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "import struct\nimport time\nfrom smbus2 import SMBus\n\nADDRESS = 0x48\nSHUNT = 10  # ohm\n\n# başlat, A0 eksi A1, 0,256 V, tek ölçüm, saniyede 128, uyarı yok\nCONFIG = 0b1_000_101_1_100_00011\n\ndef volts(bus):\n    bus.write_i2c_block_data(ADDRESS, 1, [CONFIG >> 8, CONFIG & 255])\n    time.sleep(0.01)  # ölçüm 1/128 saniye sürer\n    answer = bytes(bus.read_i2c_block_data(ADDRESS, 0, 2))\n    return struct.unpack(\">h\", answer)[0] * 0.256 / 32768\n\nwith SMBus(1) as bus:\n    while True:\n        milliamps = volts(bus) / SHUNT * 1000\n        print(f\"{milliamps:.2f} mA\", \"#\" * round(milliamps * 10))\n        time.sleep(0.5)\n",
+  "en": "import struct\nimport time\nfrom smbus2 import SMBus\n\nADDRESS = 0x48\nSHUNT = 10  # ohms\n\n# start, A0 minus A1, 0.256 V, one measurement, 128 a second, no alert\nCONFIG = 0b1_000_101_1_100_00011\n\ndef volts(bus):\n    bus.write_i2c_block_data(ADDRESS, 1, [CONFIG >> 8, CONFIG & 255])\n    time.sleep(0.01)  # a measurement takes 1/128 second\n    answer = bytes(bus.read_i2c_block_data(ADDRESS, 0, 2))\n    return struct.unpack(\">h\", answer)[0] * 0.256 / 32768\n\nwith SMBus(1) as bus:\n    while True:\n        milliamps = volts(bus) / SHUNT * 1000\n        print(f\"{milliamps:.2f} mA\", \"#\" * round(milliamps * 10))\n        time.sleep(0.5)\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Direnç üzerinde 0,02 V okudun. Akım kaç miliamper?",
+    "en": "You read 0.02 V across the resistor. How many milliamps are that?"
+   },
+   "answer": {
+    "tr": "Akım, gerilim bölü dirençtir: 0,02 / 10 = 0,002 A, yani 2 mA.",
+    "en": "The current is voltage divided by resistance: 0.02 / 10 = 0.002 A, which is 2 mA."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "knob": {
+     "turned": 1
+    }
+   },
+   "run": 1,
+   "lit": {
+    "led": true
+   },
+   "milliamps": {
+    "shunt.1": [
+     3.8,
+     4.6
+    ]
+   },
+   "said": " mA ######################################"
+  },
+  {
+   "hold": {
+    "knob": {
+     "turned": 0.5
+    }
+   },
+   "run": 1,
+   "milliamps": {
+    "shunt.1": [
+     0.26,
+     0.34
+    ]
+   },
+   "said": " mA ###",
+   "unsaid": "####"
+  }
+ ]
+}

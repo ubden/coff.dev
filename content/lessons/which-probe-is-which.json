@@ -1,0 +1,363 @@
+{
+ "id": "which-probe-is-which",
+ "order": 991,
+ "minutes": 35,
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Hangisi hangisi?",
+  "en": "Which probe is which?"
+ },
+ "summary": {
+  "tr": "İki termometre tek teli paylaşır. Birini avucuna al: program ısınanı bulur ve adını öğrenir.",
+  "en": "Two thermometers share one wire. Take one in your hand: the program finds the one that gets warm and learns its name."
+ },
+ "project": {
+  "format": 1,
+  "name": "Which probe is which?",
+  "items": [
+   {
+    "uid": "pi",
+    "item": "raspberry-pi/3-model-b-plus",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     1.5,
+     -82.3
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "a",
+    "item": "adafruit/ds18b20-waterproof",
+    "at": [
+     11.83,
+     -134.94
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "b",
+    "item": "adafruit/ds18b20-waterproof",
+    "at": [
+     44.85,
+     -134.94
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "pull",
+    "item": "generic/resistor",
+    "at": [
+     18.77,
+     -50.1
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 4700
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "pi",
+     "3V3_1"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "pi",
+     "GND3"
+    ],
+    "to": [
+     "bb",
+     "L-6"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "pi",
+     "GPIO4"
+    ],
+    "to": [
+     "bb",
+     "a6"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "a4"
+    ],
+    "to": [
+     "bb",
+     "L+2"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a5"
+    ],
+    "to": [
+     "bb",
+     "L-3"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "a10"
+    ],
+    "to": [
+     "bb",
+     "L+7"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "a17"
+    ],
+    "to": [
+     "bb",
+     "L+13"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "a18"
+    ],
+    "to": [
+     "bb",
+     "L-14"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "b6"
+    ],
+    "to": [
+     "bb",
+     "b19"
+    ],
+    "color": "yellow"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Hepsi aynı tele",
+    "en": "All on the same wire"
+   },
+   "text": {
+    "tr": "İki DS18B20'nin veri teli de aynı yere, GPIO4'e gider. Raspberry Pi 1-Wire için bu pini kullanır. Önce raspi-config ile \"1-Wire\" seçeneğini aç ve Pi'yi yeniden başlat.",
+    "en": "The data wires of both DS18B20 go to the same place, GPIO4. A Raspberry Pi uses this pin for 1-Wire. First switch on \"1-Wire\" in raspi-config and start the Pi again."
+   },
+   "pins": [
+    [
+     "pi",
+     "GPIO4"
+    ],
+    [
+     "a",
+     "DQ"
+    ],
+    [
+     "b",
+     "DQ"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Teli yukarıda tut",
+    "en": "Keep the wire up"
+   },
+   "text": {
+    "tr": "Sensörler konuşurken teli yalnız GND'ye çeker. 4,7 kΩ direnç, kimse çekmiyorken teli 3,3 V'ta tutar. Teldeki bütün sensörlere tek direnç yeter.",
+    "en": "The sensors talk by pulling the wire to GND. The resistor of 4.7 kΩ holds it at 3.3 V while nobody pulls. One resistor is enough for all the sensors on the wire."
+   },
+   "pins": [
+    [
+     "pull",
+     "1"
+    ],
+    [
+     "pull",
+     "2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Her birinin numarası var",
+    "en": "Each has a number"
+   },
+   "text": {
+    "tr": "Fabrika her sensöre dünyada tek olan bir numara yazar. Pi onları böyle ayırır, ama hangi numaranın hangi kablo olduğunu sen de bilmezsin.",
+    "en": "The factory writes a number into each sensor that exists only once in the world. That is how the Pi tells them apart, but nobody knows which cable has which number."
+   },
+   "pins": [
+    [
+     "a",
+     "DQ"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Avucunla tanıt",
+    "en": "Introduce them by hand"
+   },
+   "text": {
+    "tr": "Program bir ad söyler, sen o sensörü avucuna alırsın. 2 derece ısınan hangisiyse ad onundur. Adlar dosyaya yazılır, yarın yeniden sormaz.",
+    "en": "The program says a name and you take that sensor in your hand. Whichever gets 2 degrees warmer owns the name. The names go into a file, so tomorrow it does not ask again."
+   },
+   "pins": [
+    [
+     "a",
+     "DQ"
+    ],
+    [
+     "b",
+     "DQ"
+    ]
+   ]
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "import json\nimport time\nfrom pathlib import Path\nfrom w1thermsensor import W1ThermSensor\n\nPLACES = [\"buzdolabı\", \"dondurucu\"]\nFILE = Path.home() / \"probes.json\"\n\ndef learn(probes):\n    names = {}\n    before = {p.id: p.get_temperature() for p in probes}\n    for place in PLACES:\n        print(\"Avucuna al:\", place)\n        while place not in names.values():\n            for p in probes:\n                if p.id not in names and p.get_temperature() > before[p.id] + 2:\n                    names[p.id] = place\n                    print(p.id, \"->\", place)\n                    break\n    return names\n\nprobes = W1ThermSensor.get_available_sensors()\nprint(len(probes), \"sensör bulundu\")\n\nif FILE.exists():\n    names = json.loads(FILE.read_text())\nelse:\n    names = learn(probes)\n    FILE.write_text(json.dumps(names))\n\nwhile True:\n    for p in probes:\n        print(f\"{names[p.id]}: {p.get_temperature():.1f} °C\")\n    time.sleep(10)\n",
+  "en": "import json\nimport time\nfrom pathlib import Path\nfrom w1thermsensor import W1ThermSensor\n\nPLACES = [\"fridge\", \"freezer\"]\nFILE = Path.home() / \"probes.json\"\n\ndef learn(probes):\n    names = {}\n    before = {p.id: p.get_temperature() for p in probes}\n    for place in PLACES:\n        print(\"Take in your hand:\", place)\n        while place not in names.values():\n            for p in probes:\n                if p.id not in names and p.get_temperature() > before[p.id] + 2:\n                    names[p.id] = place\n                    print(p.id, \"->\", place)\n                    break\n    return names\n\nprobes = W1ThermSensor.get_available_sensors()\nprint(len(probes), \"sensors found\")\n\nif FILE.exists():\n    names = json.loads(FILE.read_text())\nelse:\n    names = learn(probes)\n    FILE.write_text(json.dumps(names))\n\nwhile True:\n    for p in probes:\n        print(f\"{names[p.id]}: {p.get_temperature():.1f} °C\")\n    time.sleep(10)\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Bir sensör bozuldu ve yenisini taktın. Program ne yapar?",
+    "en": "One sensor broke and you put in a new one. What does the program do?"
+   },
+   "answer": {
+    "tr": "Yeni numarayı dosyada bulamaz ve KeyError ile durur. probes.json dosyasını sil, sensörleri yeniden tanıt.",
+    "en": "It does not find the new number in the file and stops with KeyError. Delete probes.json and introduce the sensors again."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "a": {
+     "sense": {
+      "celsius": 21
+     }
+    },
+    "b": {
+     "sense": {
+      "celsius": 21.5
+     }
+    }
+   },
+   "run": 3.5,
+   "said": [
+    "2 sensors found",
+    "Take in your hand: fridge"
+   ]
+  },
+  {
+   "hold": {
+    "b": {
+     "sense": {
+      "celsius": 31
+     }
+    }
+   },
+   "run": 3,
+   "said": [
+    "-> fridge",
+    "hand: freezer"
+   ]
+  },
+  {
+   "hold": {
+    "a": {
+     "sense": {
+      "celsius": 30
+     }
+    }
+   },
+   "run": 3,
+   "said": "-> freezer"
+  },
+  {
+   "hold": {
+    "a": {
+     "sense": {
+      "celsius": -18
+     }
+    },
+    "b": {
+     "sense": {
+      "celsius": 4
+     }
+    }
+   },
+   "run": 13,
+   "said": [
+    "freezer: -18.0",
+    "fridge: 4.0"
+   ]
+  },
+  {
+   "hold": {
+    "pi": {
+     "pressed": [
+      "RESET"
+     ]
+    }
+   },
+   "run": 0.3
+  },
+  {
+   "hold": {
+    "pi": {}
+   },
+   "run": 3,
+   "said": [
+    "freezer: -18.0",
+    "fridge: 4.0"
+   ],
+   "unsaid": "Take in your hand"
+  }
+ ]
+}

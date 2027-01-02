@@ -1,0 +1,458 @@
+{
+ "id": "two-transistors-play-ball",
+ "order": 1030,
+ "minutes": 20,
+ "topic": "light",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "İki transistör top oynuyor",
+  "en": "Two transistors play ball"
+ },
+ "summary": {
+  "tr": "Çip olmadan yanıp sönen ışık: iki transistör birbirini sırayla kapatır.",
+  "en": "A blinker without a chip: two transistors switch each other off in turn."
+ },
+ "project": {
+  "format": 1,
+  "name": "Two transistors play ball",
+  "items": [
+   {
+    "uid": "battery",
+    "item": "generic/battery-aa-4",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     92,
+     4
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r4",
+    "item": "generic/resistor",
+    "at": [
+     104.19,
+     38.74
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 47000
+    }
+   },
+   {
+    "uid": "q1",
+    "item": "onsemi/2n3904",
+    "at": [
+     112.1,
+     23.26
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "left",
+    "item": "generic/led-5mm",
+    "at": [
+     120.94,
+     23.26
+    ],
+    "rot": 0,
+    "props": {
+     "color": "red"
+    }
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     121.97,
+     41.28
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 470
+    }
+   },
+   {
+    "uid": "c1",
+    "item": "generic/capacitor-electrolytic",
+    "at": [
+     133.84,
+     23.26
+    ],
+    "rot": 0,
+    "props": {
+     "microfarads": 10
+    }
+   },
+   {
+    "uid": "r3",
+    "item": "generic/resistor",
+    "at": [
+     132.13,
+     38.74
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 47000
+    }
+   },
+   {
+    "uid": "q2",
+    "item": "onsemi/2n3904",
+    "at": [
+     140.04,
+     23.26
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "right",
+    "item": "generic/led-5mm",
+    "at": [
+     148.88,
+     23.26
+    ],
+    "rot": 0,
+    "props": {
+     "color": "green"
+    }
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     149.91,
+     41.28
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 470
+    }
+   },
+   {
+    "uid": "c2",
+    "item": "generic/capacitor-electrolytic",
+    "at": [
+     161.78,
+     23.26
+    ],
+    "rot": 0,
+    "props": {
+     "microfarads": 22
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "battery",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "battery",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "a4"
+    ],
+    "to": [
+     "bb",
+     "L+3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "a15"
+    ],
+    "to": [
+     "bb",
+     "L+12"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a26"
+    ],
+    "to": [
+     "bb",
+     "L+22"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "a7"
+    ],
+    "to": [
+     "bb",
+     "L-6"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "a18"
+    ],
+    "to": [
+     "bb",
+     "L-15"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "d9"
+    ],
+    "to": [
+     "bb",
+     "d12"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "c12"
+    ],
+    "to": [
+     "bb",
+     "d16"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "d20"
+    ],
+    "to": [
+     "bb",
+     "d23"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "c23"
+    ],
+    "to": [
+     "bb",
+     "c27"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "d17"
+    ],
+    "to": [
+     "bb",
+     "d19"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "b28"
+    ],
+    "to": [
+     "bb",
+     "a8"
+    ],
+    "color": "green"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Aynı şey iki kez",
+    "en": "The same thing twice"
+   },
+   "text": {
+    "tr": "Solda ve sağda aynı parçalar var: bir transistör, bir LED, 470 Ω ve 47 kΩ. 47 kΩ her transistörün tabanına küçük bir akım verir, yani ikisi de açılmak ister.",
+    "en": "Left and right have the same parts: a transistor, an LED, 470 Ω and 47 kΩ. The 47 kΩ gives the base of each transistor a small current, so both of them want to switch on."
+   },
+   "pins": [
+    [
+     "q1",
+     "B"
+    ],
+    [
+     "q2",
+     "B"
+    ],
+    [
+     "r3",
+     "2"
+    ],
+    [
+     "r4",
+     "2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Topu kondansatör atar",
+    "en": "The capacitor throws the ball"
+   },
+   "text": {
+    "tr": "Bir transistör açılınca onun kondansatörü öbürünün tabanını sıfırın altına iter ve onu kapatır. Kondansatör 47 kΩ üzerinden yavaşça boşalır. Taban 0,7 V'a varınca öbür transistör açılır ve topu geri atar.",
+    "en": "When one transistor switches on, its capacitor pushes the base of the other one below zero and switches it off. The capacitor slowly empties through 47 kΩ. When the base reaches 0.7 V, the other transistor switches on and throws the ball back."
+   },
+   "pins": [
+    [
+     "c1",
+     "+"
+    ],
+    [
+     "c1",
+     "-"
+    ],
+    [
+     "c2",
+     "+"
+    ],
+    [
+     "c2",
+     "-"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Ritmi hesapla",
+    "en": "Work out the rhythm"
+   },
+   "text": {
+    "tr": "Burada bir yarının süresi yaklaşık 0,55 × direnç × kondansatördür. Kırmızı: 0,55 × 47.000 Ω × 0,000010 F = 0,26 s. Yeşil, 22 µF ile 0,57 s. İkisi birlikte 0,83 s eder; süreler eşit olmadığı için ışık topallar.",
+    "en": "Here one half lasts about 0.55 × resistor × capacitor. Red: 0.55 × 47,000 Ω × 0.000010 F = 0.26 s. Green, with 22 µF, 0.57 s. Together that is 0.83 s, and because the times differ, the light limps."
+   },
+   "pins": [
+    [
+     "left",
+     "A"
+    ],
+    [
+     "right",
+     "A"
+    ],
+    [
+     "c1",
+     "+"
+    ],
+    [
+     "c2",
+     "+"
+    ]
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "ask": {
+    "tr": "İki ışığın eşit süre yanması için neyi değiştirirsin?",
+    "en": "What do you change to make both lights shine equally long?"
+   },
+   "answer": {
+    "tr": "İki kondansatörü eşit yap. İkisi de 10 µF olursa her ışık yaklaşık 0,26 saniye yanar.",
+    "en": "Make the two capacitors equal. With 10 µF on both sides each light is on for about 0.26 s."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.2,
+   "lit": {
+    "left": true,
+    "right": false
+   },
+   "volts": {
+    "q1.C": [
+     0.05,
+     0.3
+    ],
+    "q2.B": [
+     -3,
+     -1
+    ]
+   }
+  },
+  {
+   "run": 0.4,
+   "lit": {
+    "left": false,
+    "right": true
+   },
+   "volts": {
+    "q2.C": [
+     0.05,
+     0.3
+    ],
+    "q1.B": [
+     -3,
+     -0.5
+    ]
+   }
+  },
+  {
+   "run": 3,
+   "hertz": {
+    "q1.C": [
+     1.05,
+     1.35
+    ],
+    "q2.C": [
+     1.05,
+     1.35
+    ]
+   }
+  }
+ ]
+}

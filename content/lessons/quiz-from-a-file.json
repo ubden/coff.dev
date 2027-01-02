@@ -1,0 +1,394 @@
+{
+ "id": "quiz-from-a-file",
+ "order": 998,
+ "minutes": 35,
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Dosyadan sınav",
+  "en": "Quiz from a file"
+ },
+ "summary": {
+  "tr": "Sorular programın içinde değil bir dosyada durur. Yeni soru eklemek için programa dokunman gerekmez.",
+  "en": "The questions are in a file and not in the program. To add a new one you do not touch the program."
+ },
+ "project": {
+  "format": 1,
+  "name": "Quiz from a file",
+  "items": [
+   {
+    "uid": "pi",
+    "item": "raspberry-pi/zero-w",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     -9.45,
+     -82.3
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "yes",
+    "item": "generic/push-button-6mm",
+    "at": [
+     2.74,
+     -59.31
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "no",
+    "item": "generic/push-button-6mm",
+    "at": [
+     17.98,
+     -59.31
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     33.22,
+     -47.56
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 330
+    }
+   },
+   {
+    "uid": "right",
+    "item": "generic/led-5mm",
+    "at": [
+     42.35,
+     -63.04
+    ],
+    "rot": 0,
+    "props": {
+     "color": "green"
+    }
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     51,
+     -47.56
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 330
+    }
+   },
+   {
+    "uid": "wrong",
+    "item": "generic/led-5mm",
+    "at": [
+     60.13,
+     -63.04
+    ],
+    "rot": 0,
+    "props": {
+     "color": "red"
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "pi",
+     "GND3"
+    ],
+    "to": [
+     "bb",
+     "L-8"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "pi",
+     "GPIO23"
+    ],
+    "to": [
+     "bb",
+     "a4"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "a6"
+    ],
+    "to": [
+     "bb",
+     "L-4"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "pi",
+     "GPIO24"
+    ],
+    "to": [
+     "bb",
+     "a10"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a12"
+    ],
+    "to": [
+     "bb",
+     "L-9"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "pi",
+     "GPIO17"
+    ],
+    "to": [
+     "bb",
+     "a16"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "a21"
+    ],
+    "to": [
+     "bb",
+     "L-16"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "pi",
+     "GPIO27"
+    ],
+    "to": [
+     "bb",
+     "a23"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "a28"
+    ],
+    "to": [
+     "bb",
+     "L-22"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "İki düğme, iki ışık",
+    "en": "Two buttons, two lights"
+   },
+   "text": {
+    "tr": "Soldaki düğme \"doğru\", sağdaki \"yanlış\" demektir. Cevabın tutarsa yeşil, tutmazsa kırmızı yanar.",
+    "en": "The left button means \"true\", the right one \"false\". Green lights when your answer is right and red when it is not."
+   },
+   "pins": [
+    [
+     "yes",
+     "2"
+    ],
+    [
+     "no",
+     "2"
+    ],
+    [
+     "right",
+     "A"
+    ],
+    [
+     "wrong",
+     "A"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Soru dosyası",
+    "en": "The file with the questions"
+   },
+   "text": {
+    "tr": "Program ilk çalışmada quiz.csv dosyasını yazar. Her satırda önce cümle, sonra noktalı virgül, sonra yes ya da no vardır. Dosyayı bir metin düzenleyicide ya da tablo programında açıp kendi sorularını ekle.",
+    "en": "On its first run the program writes the file quiz.csv. Each line has a sentence, a semicolon, and then yes or no. Open it in a text editor or a spreadsheet and add your own questions."
+   },
+   "pins": [
+    [
+     "pi",
+     "5V_1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Dosyayı oku",
+    "en": "Read the file"
+   },
+   "text": {
+    "tr": "csv.reader her satırı parçalara böler: soru ve cevap. Dosyada kaç satır varsa o kadar soru gelir; programda sayı yazmaz.",
+    "en": "csv.reader cuts each line into its parts: question and answer. There are as many questions as lines in the file; the program has no number for it."
+   },
+   "pins": [
+    [
+     "yes",
+     "2"
+    ],
+    [
+     "no",
+     "2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Parmağını kaldır",
+    "en": "Let go first"
+   },
+   "text": {
+    "tr": "Program yeni soruyu sormadan önce iki düğmenin de bırakılmasını bekler. Yoksa uzun bir basış sonraki soruyu da cevaplardı.",
+    "en": "Before the next question the program waits until both buttons are released. Otherwise one long press would answer the next question too."
+   },
+   "pins": [
+    [
+     "yes",
+     "3"
+    ],
+    [
+     "no",
+     "3"
+    ]
+   ]
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "import csv\nfrom pathlib import Path\nfrom time import sleep\nfrom gpiozero import LED, Button\n\nFILE = Path.home() / \"quiz.csv\"\nyes, no = Button(23), Button(24)\nright, wrong = LED(17), LED(27)\n\nif not FILE.exists():\n    FILE.write_text(\"\"\"Ay kendi ışığını üretir;no\nSes boşlukta yayılamaz;yes\nÖrümceğin altı bacağı vardır;no\n\"\"\")\n\ndef ask(question):\n    while yes.is_pressed or no.is_pressed:\n        sleep(0.01)\n    print(question, \"?\")\n    while True:\n        if yes.is_pressed:\n            return \"yes\"\n        if no.is_pressed:\n            return \"no\"\n        sleep(0.01)\n\nwhile True:\n    points = 0\n    with open(FILE, newline=\"\") as file:\n        quiz = list(csv.reader(file, delimiter=\";\"))\n    for question, answer in quiz:\n        good = ask(question) == answer\n        points += good\n        right.off()\n        wrong.off()\n        light = right if good else wrong\n        light.blink(on_time=1, n=1)\n    print(\"Puan:\", points, \"/\", len(quiz))\n    sleep(3)\n",
+  "en": "import csv\nfrom pathlib import Path\nfrom time import sleep\nfrom gpiozero import LED, Button\n\nFILE = Path.home() / \"quiz.csv\"\nyes, no = Button(23), Button(24)\nright, wrong = LED(17), LED(27)\n\nif not FILE.exists():\n    FILE.write_text(\"\"\"The Moon makes its own light;no\nSound cannot travel through empty space;yes\nA spider has six legs;no\n\"\"\")\n\ndef ask(question):\n    while yes.is_pressed or no.is_pressed:\n        sleep(0.01)\n    print(question, \"?\")\n    while True:\n        if yes.is_pressed:\n            return \"yes\"\n        if no.is_pressed:\n            return \"no\"\n        sleep(0.01)\n\nwhile True:\n    points = 0\n    with open(FILE, newline=\"\") as file:\n        quiz = list(csv.reader(file, delimiter=\";\"))\n    for question, answer in quiz:\n        good = ask(question) == answer\n        points += good\n        right.off()\n        wrong.off()\n        light = right if good else wrong\n        light.blink(on_time=1, n=1)\n    print(\"Score:\", points, \"/\", len(quiz))\n    sleep(3)\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "points += good satırında good bir sayı değil. Neden çalışır?",
+    "en": "good is not a number in points += good. Why does it work?"
+   },
+   "answer": {
+    "tr": "Python'da True toplama girince 1, False 0 sayılır. Doğru cevap bir puan ekler, yanlış cevap sıfır.",
+    "en": "In a sum Python counts True as 1 and False as 0. A right answer adds one point and a wrong one adds nothing."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.5,
+   "said": "The Moon makes its own light ?"
+  },
+  {
+   "hold": {
+    "no": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.3,
+   "lit": {
+    "right": true,
+    "wrong": false
+   },
+   "unsaid": "Sound"
+  },
+  {
+   "hold": {
+    "no": {}
+   },
+   "run": 0.2,
+   "said": "Sound cannot travel through empty space ?"
+  },
+  {
+   "hold": {
+    "yes": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.3,
+   "lit": {
+    "right": true
+   }
+  },
+  {
+   "hold": {
+    "yes": {}
+   },
+   "run": 0.2,
+   "said": "A spider has six legs ?",
+   "lit": {
+    "right": true
+   }
+  },
+  {
+   "hold": {
+    "yes": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.3,
+   "lit": {
+    "right": false,
+    "wrong": true
+   },
+   "said": "Score: 2 / 3"
+  },
+  {
+   "hold": {
+    "yes": {}
+   },
+   "run": 3,
+   "said": "The Moon",
+   "lit": {
+    "right": false,
+    "wrong": false
+   }
+  }
+ ]
+}

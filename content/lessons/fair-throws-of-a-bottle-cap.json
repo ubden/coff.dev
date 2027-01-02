@@ -1,0 +1,145 @@
+{
+ "id": "fair-throws-of-a-bottle-cap",
+ "order": 981,
+ "minutes": 20,
+ "topic": "light",
+ "level": "middle",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Kapaktan adil yazı tura",
+  "en": "Fair throws with a bottle cap"
+ },
+ "summary": {
+  "tr": "Gazoz kapağı hep aynı yüzüne düşmeye meraklıdır. Yine de ondan tam yarı yarıya bir kura çıkar: kapağı ikişer ikişer at.",
+  "en": "A bottle cap likes to land on one side. Still you can get a perfectly fair result out of it: throw it in pairs."
+ },
+ "project": {
+  "format": 1,
+  "name": "Fair throws with a bottle cap",
+  "items": [
+   {
+    "uid": "h2",
+    "item": "espressif/esp32-h2-devkitm-1",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": []
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Kapağı at",
+    "en": "Throw the cap"
+   },
+   "text": {
+    "tr": "Kapağı 20 kez at. Boşluğu yukarı bakıyorsa y, aşağı bakıyorsa a yaz, hepsi yan yana: yyayyyay... Karttaki ışık son sonucu gösterir: yazı yeşil, tura mavi.",
+    "en": "Throw a cap 20 times. Write u when the hollow side is up and d when it is down, all in one line: uuduuudu... The light on the board shows the last result: green for heads, blue for tails."
+   }
+  },
+  {
+   "title": {
+    "tr": "İkişer ikişer",
+    "en": "In pairs"
+   },
+   "text": {
+    "tr": "Kapak 10 atışın 7'sinde y gelsin. ya'nın şansı 0,7 x 0,3, ay'ın şansı 0,3 x 0,7: ikisi de aynı. yy ve aa sayılmaz.",
+    "en": "Say the cap shows u in 7 of 10 throws. The chance of ud is 0.7 x 0.3, the chance of du is 0.3 x 0.7: the same. uu and dd do not count."
+   }
+  },
+  {
+   "title": {
+    "tr": "Harfleri çift çift al",
+    "en": "Take the letters two by two"
+   },
+   "text": {
+    "tr": "text[i:i + 2] metinden iki harf keser, range(0, n, 2) i'yi ikişer artırır. Sözlük çifti sonuca çevirir, get bilmediği çifte None der.",
+    "en": "text[i:i + 2] cuts two letters out of the text, and range(0, n, 2) goes on in steps of two. The dictionary turns a pair into a result, and get says None for a pair it does not know."
+   }
+  },
+  {
+   "title": {
+    "tr": "10 000 atışla sına",
+    "en": "Test it with 10,000 throws"
+   },
+   "text": {
+    "tr": "Boş satır yollarsan kart kapağı kendisi atar: yüzde 70'i y. Ham sonuç yamuktur, çiftlerden çıkan sonuç yarı yarıyadır.",
+    "en": "Send an empty line and the board throws a cap of its own, with 70 percent u. The raw result is crooked, the result from the pairs is half and half."
+   }
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "from random import random\nfrom machine import Pin\nfrom neopixel import NeoPixel\n\nFAIR = {'ya': 'yazı', 'ay': 'tura'}\nCOLOURS = {'yazı': (0, 40, 0), 'tura': (0, 0, 40)}\n\nlight = NeoPixel(Pin(8), 1)\n\n\ndef fair(throws):\n    for i in range(0, len(throws) - 1, 2):\n        result = FAIR.get(throws[i:i + 2])\n        if result:\n            yield result\n\n\ndef show(results):\n    light[0] = COLOURS[results[-1]] if results else (0, 0, 0)\n    light.write()\n\n\nwhile True:\n    throws = input('Atışların (y ve a): ')\n    if throws:\n        results = list(fair(throws))\n        print(len(throws), 'atış ->', ', '.join(results) or 'karar yok, biraz daha at')\n    else:\n        throws = ''.join('y' if random() < 0.7 else 'a' for _ in range(10_000))\n        results = list(fair(throws))\n        heads = results.count('yazı')\n        print('Kapak: yüzde y =', round(100 * throws.count('y') / len(throws)))\n        print('Çiftler:', len(results), 'sonuç, yazı yüzdesi =', round(100 * heads / len(results)))\n    show(results)\n",
+  "en": "from random import random\nfrom machine import Pin\nfrom neopixel import NeoPixel\n\nFAIR = {'ud': 'heads', 'du': 'tails'}\nCOLOURS = {'heads': (0, 40, 0), 'tails': (0, 0, 40)}\n\nlight = NeoPixel(Pin(8), 1)\n\n\ndef fair(throws):\n    for i in range(0, len(throws) - 1, 2):\n        result = FAIR.get(throws[i:i + 2])\n        if result:\n            yield result\n\n\ndef show(results):\n    light[0] = COLOURS[results[-1]] if results else (0, 0, 0)\n    light.write()\n\n\nwhile True:\n    throws = input('Your throws (u and d): ')\n    if throws:\n        results = list(fair(throws))\n        print(len(throws), 'throws ->', ', '.join(results) or 'no result, throw some more')\n    else:\n        throws = ''.join('u' if random() < 0.7 else 'd' for _ in range(10_000))\n        results = list(fair(throws))\n        heads = results.count('heads')\n        print('Cap: percent u =', round(100 * throws.count('u') / len(throws)))\n        print('Pairs:', len(results), 'results, percent heads =', round(100 * heads / len(results)))\n    show(results)\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Bu adaletin bedeli nedir?",
+    "en": "What is the price of this fairness?"
+   },
+   "answer": {
+    "tr": "Atış harcarsın. Yüzde 70 gelen kapakta çiftlerin yalnız yüzde 42'si işe yarar, yani bir sonuç için ortalama 5 atış gerekir. Tam adil bir parada bile 4 atış gerekirdi.",
+    "en": "You use up throws. With a cap of 70 percent only 42 percent of the pairs count, so one result takes about 5 throws. Even with a perfectly fair coin it would be 4."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.3,
+   "said": "Your throws"
+  },
+  {
+   "send": "uuduuddd",
+   "run": 0.3,
+   "said": "8 throws -> tails, heads",
+   "lit": {
+    "h2.0": "#00ff00"
+   }
+  },
+  {
+   "send": "uudu",
+   "run": 0.3,
+   "said": "4 throws -> tails",
+   "lit": {
+    "h2.0": "#0000ff"
+   }
+  },
+  {
+   "send": "uudd",
+   "run": 0.3,
+   "said": "no result, throw some more",
+   "lit": {
+    "h2.0": false
+   }
+  },
+  {
+   "send": "",
+   "run": 2.5,
+   "said": [
+    "Cap: percent u = ",
+    "percent heads = "
+   ],
+   "unsaid": [
+    "percent u = 1",
+    "percent u = 2",
+    "percent u = 3",
+    "percent u = 4",
+    "percent u = 5",
+    "percent u = 8",
+    "percent u = 9",
+    "percent heads = 1",
+    "percent heads = 2",
+    "percent heads = 3",
+    "percent heads = 6",
+    "percent heads = 7",
+    "percent heads = 8",
+    "percent heads = 9"
+   ]
+  }
+ ]
+}

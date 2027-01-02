@@ -1,0 +1,809 @@
+{
+ "id": "siren-that-glides",
+ "order": 1063,
+ "minutes": 40,
+ "topic": "sound",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Süzülen siren",
+  "en": "A siren that glides"
+ },
+ "summary": {
+  "tr": "Bir op-amp yavaşça yükselip alçalan bir gerilim yapar, 555 onu sese çevirir; düğme hızı ayarlar.",
+  "en": "An op-amp makes a voltage that slowly climbs and falls, and a 555 turns it into sound; the knob sets the pace."
+ },
+ "project": {
+  "format": 1,
+  "name": "A siren that glides",
+  "items": [
+   {
+    "uid": "battery",
+    "item": "generic/battery-9v",
+    "at": [
+     44,
+     -5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-830",
+    "at": [
+     92,
+     4
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     97.75,
+     41.43
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 10000
+    }
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     107.91,
+     38.89
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 10000
+    }
+   },
+   {
+    "uid": "c1",
+    "item": "generic/capacitor-electrolytic",
+    "at": [
+     107.08,
+     23.41
+    ],
+    "rot": 0,
+    "props": {
+     "microfarads": 10
+    }
+   },
+   {
+    "uid": "speed",
+    "item": "generic/potentiometer",
+    "at": [
+     120.59,
+     21.81
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 1000000
+    }
+   },
+   {
+    "uid": "r3",
+    "item": "generic/resistor",
+    "at": [
+     125.69,
+     41.43
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 100000
+    }
+   },
+   {
+    "uid": "hill",
+    "item": "stmicroelectronics/ts912in",
+    "at": [
+     143.67,
+     26.22
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "c2",
+    "item": "generic/capacitor-ceramic",
+    "at": [
+     158.03,
+     24.41
+    ],
+    "rot": 0,
+    "props": {
+     "nanofarads": 1000
+    }
+   },
+   {
+    "uid": "r4",
+    "item": "generic/resistor",
+    "at": [
+     166.33,
+     23.65
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 10000
+    }
+   },
+   {
+    "uid": "r5",
+    "item": "generic/resistor",
+    "at": [
+     176.49,
+     21.11
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 22000
+    }
+   },
+   {
+    "uid": "tone",
+    "item": "texas-instruments/ne555p",
+    "at": [
+     197.01,
+     26.22
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "r6",
+    "item": "generic/resistor",
+    "at": [
+     209.51,
+     18.57
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 10000
+    }
+   },
+   {
+    "uid": "r7",
+    "item": "generic/resistor",
+    "at": [
+     219.67,
+     21.11
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 47000
+    }
+   },
+   {
+    "uid": "c3",
+    "item": "generic/capacitor-ceramic",
+    "at": [
+     213.91,
+     24.41
+    ],
+    "rot": 0,
+    "props": {
+     "nanofarads": 33
+    }
+   },
+   {
+    "uid": "r8",
+    "item": "generic/resistor",
+    "at": [
+     222.21,
+     41.43
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 100
+    }
+   },
+   {
+    "uid": "c4",
+    "item": "generic/capacitor-electrolytic",
+    "at": [
+     231.54,
+     23.41
+    ],
+    "rot": 0,
+    "props": {
+     "microfarads": 100
+    }
+   },
+   {
+    "uid": "speaker",
+    "item": "generic/speaker-8ohm",
+    "at": [
+     204.55,
+     70.6
+    ],
+    "rot": 180
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "battery",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "battery",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "L+49"
+    ],
+    "to": [
+     "bb",
+     "R+49"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "L-50"
+    ],
+    "to": [
+     "bb",
+     "R-50"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a2"
+    ],
+    "to": [
+     "bb",
+     "L+2"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "j20"
+    ],
+    "to": [
+     "bb",
+     "R+16"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "j41"
+    ],
+    "to": [
+     "bb",
+     "R+33"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "a44"
+    ],
+    "to": [
+     "bb",
+     "L+36"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "j46"
+    ],
+    "to": [
+     "bb",
+     "R+37"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "a10"
+    ],
+    "to": [
+     "bb",
+     "L-7"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "a7"
+    ],
+    "to": [
+     "bb",
+     "L-5"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "a23"
+    ],
+    "to": [
+     "bb",
+     "L-18"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "a41"
+    ],
+    "to": [
+     "bb",
+     "L-33"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "a49"
+    ],
+    "to": [
+     "bb",
+     "L-40"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "bb",
+     "d6"
+    ],
+    "to": [
+     "bb",
+     "a22"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "bb",
+     "d22"
+    ],
+    "to": [
+     "bb",
+     "d24"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "bb",
+     "e24"
+    ],
+    "to": [
+     "bb",
+     "f24"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w18",
+    "from": [
+     "bb",
+     "g22"
+    ],
+    "to": [
+     "bb",
+     "g24"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w19",
+    "from": [
+     "bb",
+     "g21"
+    ],
+    "to": [
+     "bb",
+     "a12"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w20",
+    "from": [
+     "bb",
+     "a13"
+    ],
+    "to": [
+     "bb",
+     "a14"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w21",
+    "from": [
+     "bb",
+     "a17"
+    ],
+    "to": [
+     "bb",
+     "a21"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w22",
+    "from": [
+     "bb",
+     "b21"
+    ],
+    "to": [
+     "bb",
+     "b27"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w23",
+    "from": [
+     "bb",
+     "d20"
+    ],
+    "to": [
+     "bb",
+     "d26"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w24",
+    "from": [
+     "bb",
+     "c26"
+    ],
+    "to": [
+     "bb",
+     "f29"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w25",
+    "from": [
+     "bb",
+     "j33"
+    ],
+    "to": [
+     "bb",
+     "j23"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w26",
+    "from": [
+     "bb",
+     "j37"
+    ],
+    "to": [
+     "bb",
+     "j21"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w27",
+    "from": [
+     "bb",
+     "h29"
+    ],
+    "to": [
+     "bb",
+     "g44"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w28",
+    "from": [
+     "bb",
+     "g50"
+    ],
+    "to": [
+     "bb",
+     "g42"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w29",
+    "from": [
+     "bb",
+     "j54"
+    ],
+    "to": [
+     "bb",
+     "h43"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w30",
+    "from": [
+     "bb",
+     "c42"
+    ],
+    "to": [
+     "bb",
+     "c45"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w31",
+    "from": [
+     "bb",
+     "e45"
+    ],
+    "to": [
+     "bb",
+     "f45"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w32",
+    "from": [
+     "bb",
+     "j43"
+    ],
+    "to": [
+     "bb",
+     "j45"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w33",
+    "from": [
+     "bb",
+     "a42"
+    ],
+    "to": [
+     "bb",
+     "a48"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w34",
+    "from": [
+     "bb",
+     "d43"
+    ],
+    "to": [
+     "bb",
+     "c51"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w35",
+    "from": [
+     "bb",
+     "a56"
+    ],
+    "to": [
+     "speaker",
+     "+"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w36",
+    "from": [
+     "speaker",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "L-39"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Düz bir yokuş",
+    "en": "A straight slope"
+   },
+   "text": {
+    "tr": "Op-amp'ın ilk yarısı, düğme ile 100 kΩ'dan gelen sabit akımla 1 µF'ı doldurur. Sabit akım eşit adım demektir: çıkışı dümdüz yükselir ya da alçalır. Bu devreye integratör denir.",
+    "en": "The first half of the op-amp fills the 1 µF with the steady current that comes through the knob and the 100 kΩ. A steady current means equal steps: its output climbs or falls in a straight line. This circuit is called an integrator."
+   },
+   "pins": [
+    [
+     "speed",
+     "2"
+    ],
+    [
+     "r3",
+     "2"
+    ],
+    [
+     "c2",
+     "1"
+    ],
+    [
+     "c2",
+     "2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "İki dönüş yeri",
+    "en": "Two turning points"
+   },
+   "text": {
+    "tr": "İkinci yarısı gerilim 6,5 V'a çıkınca yokuşu aşağı, 2,5 V'a inince yukarı çevirir. 10 kΩ ile 22 kΩ bu yerleri belirler: 4,5 V ± 4,5 V × 10 / 22.",
+    "en": "The second half turns the slope down when it reaches 6.5 V and up again at 2.5 V. The 10 kΩ and the 22 kΩ set these places: 4.5 V ± 4.5 V × 10 / 22."
+   },
+   "pins": [
+    [
+     "r4",
+     "1"
+    ],
+    [
+     "r4",
+     "2"
+    ],
+    [
+     "r5",
+     "2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Gerilimden sese",
+    "en": "From volts to sound"
+   },
+   "text": {
+    "tr": "NE555 kondansatörünü CONT bacağındaki gerilime kadar doldurur. Bu sınır ne kadar alçaksa doluş o kadar kısa, ses o kadar ince olur: 6,5 V'ta 380 Hz, 2,5 V'ta 710 Hz.",
+    "en": "The NE555 fills its capacitor up to the voltage at its leg CONT. The lower this limit, the sooner it is full and the higher the tone: 380 Hz at 6.5 V, 710 Hz at 2.5 V."
+   },
+   "pins": [
+    [
+     "tone",
+     "CONT"
+    ],
+    [
+     "tone",
+     "THRES"
+    ],
+    [
+     "tone",
+     "OUT"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Hızı ayarla",
+    "en": "Set the pace"
+   },
+   "text": {
+    "tr": "Bir iniş çıkış 1,8 × R × 1 µF sürer. Düğme başta 100 kΩ bırakır: 0,18 saniyede bir telaşlı bir ses. Sonda 1,1 MΩ olur: 2 saniyelik uzun bir uğultu.",
+    "en": "Once down and up takes 1.8 × R × 1 µF. At its start the knob leaves 100 kΩ: a hurried yelp every 0.18 seconds. At its end there are 1.1 MΩ: a long wail of 2 seconds."
+   },
+   "pins": [
+    [
+     "speed",
+     "1"
+    ],
+    [
+     "speed",
+     "2"
+    ],
+    [
+     "speaker",
+     "+"
+    ]
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "ask": {
+    "tr": "Soldaki iki 10 kΩ ne işe yarar?",
+    "en": "What are the two 10 kΩ on the left for?"
+   },
+   "answer": {
+    "tr": "4,5 V'luk bir orta nokta yaparlar. Çıkış ortanın üstündeyse kondansatöre bir yönde, altındaysa öbür yönde akım gider. Orta olmasa gerilim yalnız bir yöne yürürdü.",
+    "en": "They make a middle of 4.5 V. With the output above it the current flows into the capacitor one way, below it the other way. Without a middle the voltage could only walk in one direction."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "speed": {
+     "turned": 0.2
+    }
+   },
+   "run": 0.42,
+   "sounds": {
+    "speaker": [
+     375,
+     430
+    ]
+   }
+  },
+  {
+   "run": 0.24,
+   "sounds": {
+    "speaker": [
+     650,
+     720
+    ]
+   }
+  },
+  {
+   "hold": {
+    "speed": {
+     "turned": 0
+    }
+   },
+   "run": 0.37,
+   "hertz": {
+    "hill.Output2": [
+     5,
+     6
+    ]
+   }
+  }
+ ]
+}

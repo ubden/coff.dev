@@ -1,0 +1,411 @@
+{
+ "id": "bicycle-light-that-brakes",
+ "order": 1075,
+ "minutes": 45,
+ "topic": "light",
+ "level": "middle",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Fren yapınca parlayan lamba",
+  "en": "A bike light that brakes"
+ },
+ "summary": {
+  "tr": "Arka lamba sönük bir halka olarak yanar; sen frene asılınca bütün halka parlar. Fren koluna tek kablo gitmez.",
+  "en": "The rear light glows as a dim ring, and the moment you brake the whole ring turns bright. Not a single wire goes to the brake lever."
+ },
+ "project": {
+  "format": 1,
+  "name": "A bike light that brakes",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "feather",
+    "item": "adafruit/feather-nrf52840-express",
+    "at": [
+     -1.68,
+     14.45
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r",
+    "item": "generic/resistor",
+    "at": [
+     50.29,
+     14.42
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 330
+    }
+   },
+   {
+    "uid": "feel",
+    "item": "seeed/grove-lis3dhtr",
+    "at": [
+     112,
+     23.23
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "ring",
+    "item": "seeed/grove-led-ring-20",
+    "at": [
+     26,
+     -84
+    ],
+    "rot": 90
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "b4"
+    ],
+    "to": [
+     "bb",
+     "L-4"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "b2"
+    ],
+    "to": [
+     "bb",
+     "L+2"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "L-25"
+    ],
+    "to": [
+     "bb",
+     "R-25"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "j5"
+    ],
+    "to": [
+     "bb",
+     "R+4"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "j14"
+    ],
+    "to": [
+     "bb",
+     "j19"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "j23"
+    ],
+    "to": [
+     "ring",
+     "SIG"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "j16"
+    ],
+    "to": [
+     "feel",
+     "SDA"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "j15"
+    ],
+    "to": [
+     "feel",
+     "SCL"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "ring",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "R+20"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "L+20"
+    ],
+    "to": [
+     "feel",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "ring",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "R-21"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "feel",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "L-24"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Frenin yönü vardır",
+    "en": "Braking has a direction"
+   },
+   "text": {
+    "tr": "LIS3DH bir yayın ucundaki minik bir ağırlık gibidir: bisiklet yavaşlayınca ağırlık öne savrulur ve sensör bunu ölçer. Ortalama bir frende hızın her saniye saniyede 3 metre azalır; bu 3 m/s² diye yazılır. 0,011 mA çeker; pil onu fark etmez bile.",
+    "en": "A LIS3DH is like a tiny weight on a spring: when the bicycle slows down the weight swings forward, and the sensor measures that. In an ordinary stop you lose 3 metres a second in each second, that is 3 m/s². It takes 0.011 mA, which no battery will notice."
+   },
+   "pins": [
+    [
+     "feel",
+     "SCL"
+    ],
+    [
+     "feel",
+     "SDA"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Yokuş da aynı hissi verir",
+    "en": "A hill feels the same"
+   },
+   "text": {
+    "tr": "Sensör yerçekimini de duyar: 18 derecelik bir iniş de tam 3 m/s² verir. Hangisi olduğunu o an anlayamazsın. Ama frenler kısa, yokuşlar uzundur. Program 5 saniyelik bir ortalama tutar ve yalnız ondan hızla ayrılan değeri fren sayar.",
+    "en": "The sensor feels gravity too: a slope of 18 degrees gives exactly 3 m/s² as well. In that moment you cannot tell which it is. But braking is short and hills are long. The program keeps an average over 5 seconds and takes only a value that leaves it quickly for a brake."
+   },
+   "pins": [
+    [
+     "feel",
+     "VCC"
+    ],
+    [
+     "feel",
+     "GND"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Halka",
+    "en": "The ring"
+   },
+   "text": {
+    "tr": "Sürerken 20 ışığın beşi çok az yanar, frende yirmisi birden tam kırmızı olur ve 0,3 A çeker. Bunu 3V3 pini değil, kartın yuvasına takılan lityum pil verir; BAT onun gerilimidir. Loş halka bile 30 mA ister, 2000 mAh'lik pil iki buçuk gün dayanır. Tek bir kırmızı LED'e 20 mA yeterdi, ama arkadaki araba onda freni ayırt edemezdi.",
+    "en": "While you ride, five of the 20 lights glow a little; when you brake all twenty go fully red and take 0.3 A. That comes from the lithium battery in the socket of the board and not from the pin 3V3; BAT is its voltage. Even the dim ring wants 30 mA, so 2000 mAh last two and a half days. A single red LED would do with 20 mA, but the car behind could not tell that you brake."
+   },
+   "pins": [
+    [
+     "ring",
+     "SIG"
+    ],
+    [
+     "r",
+     "1"
+    ],
+    [
+     "r",
+     "2"
+    ],
+    [
+     "feather",
+     "D5"
+    ],
+    [
+     "feather",
+     "BAT"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Yerine tak",
+    "en": "Mount it"
+   },
+   "text": {
+    "tr": "Hepsini şeffaf kapaklı bir plastik kutuya koy ve selenin altına sıkıca bağla. Lityum pili ezilmeyecek bir köşeye koy; şişerse ya da ıslanırsa bir daha kullanma. Sensörün üstündeki X oku öne baksın; frende X eksiye iner. Gevşek bağlarsan kutu her taşta sallanır ve lamba boşuna parlar.",
+    "en": "Put everything into a plastic box with a clear lid and strap it tightly below the saddle. Give the lithium battery a corner where nothing can crush it; if it swells or gets wet do not use it again. The arrow X on the sensor points forward; braking makes X go negative. If it hangs loose the box shakes at every stone and flashes for nothing."
+   },
+   "pins": [
+    [
+     "feel",
+     "SDA"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Yolda",
+    "en": "On the road"
+   },
+   "text": {
+    "tr": "Bu lamba gerçek arka lambanın yerine geçmez; onun yanında yanar. Birçok ülkede bisiklette onaylı lamba zorunludur, bazılarında yanıp sönen ışık yasaktır. Bu yüzden program halkayı yakıp söndürmez, yalnız parlatır.",
+    "en": "This light does not replace a real rear light; it shines next to it. Many countries ask for an approved lamp on a bicycle, and some forbid lights that flash. That is why the program only makes the ring brighter and never blinks."
+   },
+   "pins": [
+    [
+     "ring",
+     "VCC"
+    ],
+    [
+     "ring",
+     "GND"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <Wire.h>\n#include <Adafruit_LIS3DH.h>\n#include <Adafruit_Sensor.h>\n#include <Adafruit_NeoPixel.h>\n\nconst int RING_PIN = 5;\nconst int COUNT = 20;\nconst float BRAKE = 1.5;               // m/s², ortalamadan bu kadar ayrılırsa fren\nconst unsigned long HOLD = 500;        // ms\n\nAdafruit_LIS3DH sensor;\nAdafruit_NeoPixel ring(COUNT, RING_PIN, NEO_GRB + NEO_KHZ800);\nfloat slope = 0;                       // yokuş: 5 saniyelik ortalama\nunsigned long brakedAt = 0;\nbool bright = false;\n\nvoid paint(bool braking) {\n  for (int i = 0; i < COUNT; i++) {\n    ring.setPixelColor(i, braking ? ring.Color(255, 0, 0) : i % 4 == 0 ? ring.Color(20, 0, 0) : 0);\n  }\n  ring.show();\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  ring.begin();\n  sensor.begin(0x19);                  // Grove modülünün adresi\n  sensor.setRange(LIS3DH_RANGE_2_G);\n  sensors_event_t event;\n  sensor.getEvent(&event);\n  slope = event.acceleration.x;\n  paint(false);\n}\n\nvoid loop() {\n  sensors_event_t event;\n  sensor.getEvent(&event);\n  float forward = event.acceleration.x;\n  slope += (forward - slope) * 0.004;  // saniyede 50 kez: 0,02 s / 5 s\n\n  if (slope - forward > BRAKE) brakedAt = millis();\n  bool braking = brakedAt != 0 && millis() - brakedAt < HOLD;\n  if (braking != bright) {\n    bright = braking;\n    paint(bright);\n    Serial.println(bright ? \"fren\" : \"yol\");\n  }\n  delay(20);\n}\n",
+  "en": "#include <Wire.h>\n#include <Adafruit_LIS3DH.h>\n#include <Adafruit_Sensor.h>\n#include <Adafruit_NeoPixel.h>\n\nconst int RING_PIN = 5;\nconst int COUNT = 20;\nconst float BRAKE = 1.5;               // m/s², this far from the average is a brake\nconst unsigned long HOLD = 500;        // ms\n\nAdafruit_LIS3DH sensor;\nAdafruit_NeoPixel ring(COUNT, RING_PIN, NEO_GRB + NEO_KHZ800);\nfloat slope = 0;                       // the hill: an average over 5 seconds\nunsigned long brakedAt = 0;\nbool bright = false;\n\nvoid paint(bool braking) {\n  for (int i = 0; i < COUNT; i++) {\n    ring.setPixelColor(i, braking ? ring.Color(255, 0, 0) : i % 4 == 0 ? ring.Color(20, 0, 0) : 0);\n  }\n  ring.show();\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  ring.begin();\n  sensor.begin(0x19);                  // the address of the Grove module\n  sensor.setRange(LIS3DH_RANGE_2_G);\n  sensors_event_t event;\n  sensor.getEvent(&event);\n  slope = event.acceleration.x;\n  paint(false);\n}\n\nvoid loop() {\n  sensors_event_t event;\n  sensor.getEvent(&event);\n  float forward = event.acceleration.x;\n  slope += (forward - slope) * 0.004;  // 50 times a second: 0.02 s / 5 s\n\n  if (slope - forward > BRAKE) brakedAt = millis();\n  bool braking = brakedAt != 0 && millis() - brakedAt < HOLD;\n  if (braking != bright) {\n    bright = braking;\n    paint(bright);\n    Serial.println(bright ? \"brake\" : \"ride\");\n  }\n  delay(20);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Uzun bir yokuştan 20 saniye boyunca frenleyerek indin. Lamba ne yapar?",
+    "en": "You ride down a long hill and brake gently for 20 seconds. What does the light do?"
+   },
+   "answer": {
+    "tr": "İlk saniyelerde parlar, sonra ortalama frene alışır ve lamba söner. Ortalamayı 30 saniyeye uzatırsan daha çok dayanır, ama o zaman da her yokuşun başında boşuna parlar. Gerçek bir fren lambasının kolda anahtar kullanması bu yüzdendir.",
+    "en": "It is bright for the first seconds, then the average gets used to the braking and the light goes dim. With an average over 30 seconds it holds longer, but then it flashes for nothing at the start of every hill. That is why a real brake light has a switch at the lever."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "feel": {
+     "sense": {
+      "pitch": 0,
+      "roll": 0
+     }
+    }
+   },
+   "run": 1,
+   "lit": {
+    "ring.0": "#ff0000",
+    "ring.1": false,
+    "ring.2": false
+   }
+  },
+  {
+   "hold": {
+    "feel": {
+     "sense": {
+      "pitch": 18,
+      "roll": 0
+     }
+    }
+   },
+   "run": 0.2,
+   "said": "brake",
+   "lit": {
+    "ring.0": "#ff0000",
+    "ring.1": "#ff0000"
+   }
+  },
+  {
+   "hold": {
+    "feel": {
+     "sense": {
+      "pitch": 0,
+      "roll": 0
+     }
+    }
+   },
+   "run": 1,
+   "said": "ride",
+   "lit": {
+    "ring.1": false
+   }
+  },
+  {
+   "hold": {
+    "feel": {
+     "sense": {
+      "pitch": 18,
+      "roll": 0
+     }
+    }
+   },
+   "run": 3,
+   "lit": {
+    "ring.1": "#ff0000"
+   }
+  },
+  {
+   "run": 2,
+   "lit": {
+    "ring.1": false
+   }
+  }
+ ]
+}

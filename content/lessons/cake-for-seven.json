@@ -1,0 +1,678 @@
+{
+ "id": "cake-for-seven",
+ "order": 974,
+ "minutes": 50,
+ "topic": "motors",
+ "level": "advanced",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Yediye bölünen pasta",
+  "en": "A cake for seven"
+ },
+ "summary": {
+  "tr": "Yedi misafire eşit dilim kesmek zordur. Misafir sayısını yaz, tabla pastayı her kesim yerine tam çevirsin. Adımları PIO sayar.",
+  "en": "Cutting equal slices for seven guests is hard. Type the number of guests and the plate turns the cake exactly to each cut. The PIO counts the steps."
+ },
+ "project": {
+  "format": 1,
+  "name": "A cake for seven",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-830",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "pico",
+    "item": "raspberry-pi/pico",
+    "at": [
+     16.79,
+     1.15
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "drv",
+    "item": "generic/a4988-stepstick",
+    "at": [
+     83.82,
+     17.14
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "c1",
+    "item": "generic/capacitor-electrolytic",
+    "at": [
+     112.25,
+     -0.62
+    ],
+    "rot": 270,
+    "props": {
+     "microfarads": 100
+    }
+   },
+   {
+    "uid": "motor",
+    "item": "stepperonline/17hs13-0404s1",
+    "at": [
+     72,
+     -92
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "psu",
+    "item": "mean-well/gst25a12-p1j",
+    "at": [
+     -104,
+     -72
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "next",
+    "item": "generic/push-button-6mm",
+    "at": [
+     56.55,
+     23.14
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "psu",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "R+26"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "psu",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "R-26"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "R+27"
+    ],
+    "to": [
+     "bb",
+     "j32"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "R-28"
+    ],
+    "to": [
+     "bb",
+     "j33"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "R-34"
+    ],
+    "to": [
+     "bb",
+     "j39"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "motor",
+     "A+"
+    ],
+    "to": [
+     "bb",
+     "j36"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "motor",
+     "A-"
+    ],
+    "to": [
+     "bb",
+     "j37"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "motor",
+     "B+"
+    ],
+    "to": [
+     "bb",
+     "j35"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "motor",
+     "B-"
+    ],
+    "to": [
+     "bb",
+     "j34"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "a3"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "L-50"
+    ],
+    "to": [
+     "bb",
+     "R-50"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "L-24"
+    ],
+    "to": [
+     "bb",
+     "L-26"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "j5"
+    ],
+    "to": [
+     "bb",
+     "j26"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "g26"
+    ],
+    "to": [
+     "bb",
+     "d26"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "bb",
+     "h26"
+    ],
+    "to": [
+     "bb",
+     "h38"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "bb",
+     "a26"
+    ],
+    "to": [
+     "bb",
+     "L+22"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "bb",
+     "L+25"
+    ],
+    "to": [
+     "bb",
+     "L+26"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w18",
+    "from": [
+     "bb",
+     "a32"
+    ],
+    "to": [
+     "bb",
+     "L-27"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w19",
+    "from": [
+     "bb",
+     "a33"
+    ],
+    "to": [
+     "bb",
+     "L+27"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w20",
+    "from": [
+     "bb",
+     "a34"
+    ],
+    "to": [
+     "bb",
+     "L+28"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w21",
+    "from": [
+     "bb",
+     "a35"
+    ],
+    "to": [
+     "bb",
+     "L+29"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w22",
+    "from": [
+     "bb",
+     "a36"
+    ],
+    "to": [
+     "bb",
+     "L+30"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w23",
+    "from": [
+     "bb",
+     "a37"
+    ],
+    "to": [
+     "bb",
+     "L+31"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w24",
+    "from": [
+     "bb",
+     "a39"
+    ],
+    "to": [
+     "bb",
+     "L+33"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w25",
+    "from": [
+     "bb",
+     "a19"
+    ],
+    "to": [
+     "bb",
+     "a38"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w26",
+    "from": [
+     "bb",
+     "a20"
+    ],
+    "to": [
+     "bb",
+     "a22"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w27",
+    "from": [
+     "bb",
+     "a24"
+    ],
+    "to": [
+     "bb",
+     "L-20"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Motor ve sürücü",
+    "en": "Motor and driver"
+   },
+   "text": {
+    "tr": "Motorun akımı adaptörün 12 V'undan, A4988'in içinden geçer; sürücünün vidasını 0,4 A'ya ayarla. VDD'ye ise Pico'nun 3,3 V'u gider. Üstteki 12 V ile alttaki 3,3 V rayını asla birleştirme.",
+    "en": "The current of the motor comes from the 12 V of the adapter, through the A4988; set the screw of the driver to 0.4 A. VDD gets the 3.3 V of the Pico. Never join the 12 V rail on top with the 3.3 V rail below."
+   },
+   "pins": [
+    [
+     "psu",
+     "+"
+    ],
+    [
+     "psu",
+     "-"
+    ],
+    [
+     "drv",
+     "VMOT"
+    ],
+    [
+     "drv",
+     "VDD"
+    ],
+    [
+     "pico",
+     "3V3"
+    ],
+    [
+     "motor",
+     "A+"
+    ],
+    [
+     "motor",
+     "B+"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Kaç adım?",
+    "en": "How many steps?"
+   },
+   "text": {
+    "tr": "MS1, MS2 ve MS3 3,3 V'ta olunca her adım 16'ya bölünür: bir tur 200 x 16 = 3200 sinyaldir. Yedi misafirde bir dilim 457,14 sinyal eder.",
+    "en": "With MS1, MS2 and MS3 at 3.3 V each step is cut into 16: one turn is 200 x 16 = 3200 pulses. For seven guests a slice is 457.14 pulses."
+   },
+   "pins": [
+    [
+     "drv",
+     "MS1"
+    ],
+    [
+     "drv",
+     "MS2"
+    ],
+    [
+     "drv",
+     "MS3"
+    ],
+    [
+     "drv",
+     "STEP"
+    ],
+    [
+     "pico",
+     "GP14"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Hata birikmesin",
+    "en": "Do not let errors add up"
+   },
+   "text": {
+    "tr": "Her dilimi 457'ye yuvarlasaydık sonda bir eksik kalırdı. Program hep baştan hesaplar: 3. kesim 3200 x 3 / 7. Hata hiç yarım sinyali geçmez.",
+    "en": "If we rounded each slice to 457, one pulse would be missing at the end. The program always calculates from the start: cut 3 is at 3200 x 3 / 7. The error is never more than half a pulse."
+   }
+  },
+  {
+   "title": {
+    "tr": "PIO satır satır",
+    "en": "The PIO line by line"
+   },
+   "text": {
+    "tr": "pull bir sayı bekler, mov onu x'e koyar. set pini 1 ve 0 yapar. jmp(x_dec) x sıfır değilse bir azaltıp başa döner. push bittiğini Python'a söyler.",
+    "en": "pull waits for a number and mov puts it into x. set makes the pin 1 and 0. jmp(x_dec) takes one off x and goes back, until x is 0. push tells Python that it is done."
+   }
+  },
+  {
+   "title": {
+    "tr": "Kes",
+    "en": "Cut"
+   },
+   "text": {
+    "tr": "Misafir sayısını seri ekrana yaz. Tabla durunca kes, düğmeye bas: bir sonraki yere döner.",
+    "en": "Type the number of guests into the serial monitor. When the plate stands still, cut and press the button: it turns to the next place."
+   },
+   "pins": [
+    [
+     "next",
+     "1"
+    ],
+    [
+     "pico",
+     "GP15"
+    ]
+   ]
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "from time import sleep_ms\nfrom machine import Pin\nfrom rp2 import PIO, StateMachine, asm_pio\n\nTURN = 200 * 16      # bir turdaki sinyal\nSPEED = 1600         # saniyede sinyal\n\n\n@asm_pio(set_init=PIO.OUT_LOW)\ndef pulses():\n    pull()                  # Python'dan bir sayı bekle\n    mov(x, osr)\n    label('again')\n    set(pins, 1)            # 1 saat vuruşu\n    set(pins, 0)     [1]    # 2 vuruş\n    jmp(x_dec, 'again')     # 1 vuruş; x bitene kadar dön\n    push()                  # bitti\n\n\nmotor = StateMachine(0, pulses, freq=4 * SPEED, set_base=Pin(14))\nmotor.active(1)\nbutton = Pin(15, Pin.IN, Pin.PULL_UP)\n\nwhile True:\n    words = input('Kaç misafir? ')\n    if not words.isdigit() or int(words) < 2:\n        continue\n    guests = int(words)\n    place = 0\n    for cut in range(1, guests + 1):\n        goal = round(TURN * cut / guests)\n        motor.put(goal - place - 1)    # x 0'da da bir kez döner\n        motor.get()                    # push gelene kadar bekle\n        place = goal\n        print('Kesim', cut, '-', round(360 * place / TURN, 1), 'derece')\n        while button.value():\n            sleep_ms(10)\n        while not button.value():\n            sleep_ms(10)\n",
+  "en": "from time import sleep_ms\nfrom machine import Pin\nfrom rp2 import PIO, StateMachine, asm_pio\n\nTURN = 200 * 16      # pulses in one turn\nSPEED = 1600         # pulses in a second\n\n\n@asm_pio(set_init=PIO.OUT_LOW)\ndef pulses():\n    pull()                  # wait for a number from Python\n    mov(x, osr)\n    label('again')\n    set(pins, 1)            # 1 tick of the clock\n    set(pins, 0)     [1]    # 2 ticks\n    jmp(x_dec, 'again')     # 1 tick; back until x is used up\n    push()                  # done\n\n\nmotor = StateMachine(0, pulses, freq=4 * SPEED, set_base=Pin(14))\nmotor.active(1)\nbutton = Pin(15, Pin.IN, Pin.PULL_UP)\n\nwhile True:\n    words = input('How many guests? ')\n    if not words.isdigit() or int(words) < 2:\n        continue\n    guests = int(words)\n    place = 0\n    for cut in range(1, guests + 1):\n        goal = round(TURN * cut / guests)\n        motor.put(goal - place - 1)    # x makes one more round at 0\n        motor.get()                    # wait for the push\n        place = goal\n        print('Cut', cut, '-', round(360 * place / TURN, 1), 'degrees')\n        while button.value():\n            sleep_ms(10)\n        while not button.value():\n            sleep_ms(10)\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Sinyalleri neden for döngüsüyle Python'da üretmedik?",
+    "en": "Why not make the pulses in Python with a for loop?"
+   },
+   "answer": {
+    "tr": "Python arada belleği toplamak ya da ekrana yazmak için birkaç ms durur, motor o an tökezler. PIO'nun kendi saati vardır: Python ne yaparsa yapsın sinyaller eşit aralıkla çıkar.",
+    "en": "Python stops for a few ms now and then, to clear the memory or to print, and the motor stumbles. The PIO has its own clock: whatever Python does, the pulses come at equal distances."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.3,
+   "said": "How many guests?",
+   "degrees": {
+    "motor": [
+     0.2,
+     1.6
+    ]
+   }
+  },
+  {
+   "send": "7",
+   "run": 0.5,
+   "said": "Cut 1 - 51.4 degrees",
+   "degrees": {
+    "motor": [
+     51.6,
+     53
+    ]
+   }
+  },
+  {
+   "hold": {
+    "next": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "next": {}
+   },
+   "run": 0.5,
+   "said": "Cut 2 - 102.8 degrees",
+   "degrees": {
+    "motor": [
+     103,
+     104.4
+    ]
+   }
+  },
+  {
+   "hold": {
+    "next": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "next": {}
+   },
+   "run": 0.5
+  },
+  {
+   "hold": {
+    "next": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "next": {}
+   },
+   "run": 0.5
+  },
+  {
+   "hold": {
+    "next": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "next": {}
+   },
+   "run": 0.5
+  },
+  {
+   "hold": {
+    "next": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "next": {}
+   },
+   "run": 0.5
+  },
+  {
+   "hold": {
+    "next": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "next": {}
+   },
+   "run": 0.5,
+   "said": "Cut 7 - 360.0 degrees",
+   "degrees": {
+    "motor": [
+     360.2,
+     361.6
+    ]
+   }
+  }
+ ]
+}

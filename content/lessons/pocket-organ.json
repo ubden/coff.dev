@@ -1,0 +1,891 @@
+{
+ "id": "pocket-organ",
+ "order": 1052,
+ "minutes": 30,
+ "topic": "sound",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Cep orgu",
+  "en": "A pocket organ"
+ },
+ "summary": {
+  "tr": "Dört tuş do, re, mi ve sol çalar; çipin ikinci yarısı istersen sesi titretir.",
+  "en": "Four keys play C, D, E and G; the second half of the chip makes the tone tremble if you like."
+ },
+ "project": {
+  "format": 1,
+  "name": "A pocket organ",
+  "items": [
+   {
+    "uid": "battery",
+    "item": "generic/battery-aa-4",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-830",
+    "at": [
+     92,
+     4
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "c5",
+    "item": "generic/push-button-6mm",
+    "at": [
+     100.29,
+     27.14
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "d5",
+    "item": "generic/push-button-6mm",
+    "at": [
+     110.45,
+     27.14
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "e5",
+    "item": "generic/push-button-6mm",
+    "at": [
+     120.61,
+     27.14
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "g5",
+    "item": "generic/push-button-6mm",
+    "at": [
+     130.77,
+     27.14
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r4",
+    "item": "generic/resistor",
+    "at": [
+     100.29,
+     41.43
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 3300
+    }
+   },
+   {
+    "uid": "r3",
+    "item": "generic/resistor",
+    "at": [
+     110.45,
+     38.89
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 3000
+    }
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     120.61,
+     41.43
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 3600
+    }
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     130.77,
+     38.89
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 18000
+    }
+   },
+   {
+    "uid": "r0",
+    "item": "generic/resistor",
+    "at": [
+     140.93,
+     41.43
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 3000
+    }
+   },
+   {
+    "uid": "c1",
+    "item": "generic/capacitor-ceramic",
+    "at": [
+     145.33,
+     24.41
+    ],
+    "rot": 0,
+    "props": {
+     "nanofarads": 47
+    }
+   },
+   {
+    "uid": "chip",
+    "item": "texas-instruments/tlc556cn",
+    "at": [
+     165.26,
+     22.41
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "r5",
+    "item": "generic/resistor",
+    "at": [
+     181.57,
+     18.57
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 10000
+    }
+   },
+   {
+    "uid": "r6",
+    "item": "generic/resistor",
+    "at": [
+     196.81,
+     18.57
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 120000
+    }
+   },
+   {
+    "uid": "c2",
+    "item": "generic/capacitor-ceramic",
+    "at": [
+     211.37,
+     11.71
+    ],
+    "rot": 0,
+    "props": {
+     "nanofarads": 1000
+    }
+   },
+   {
+    "uid": "wobble",
+    "item": "generic/slide-switch",
+    "at": [
+     186.53,
+     27.81
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r7",
+    "item": "generic/resistor",
+    "at": [
+     201.89,
+     41.43
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 4700
+    }
+   },
+   {
+    "uid": "q1",
+    "item": "onsemi/2n3904",
+    "at": [
+     217.42,
+     23.41
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r8",
+    "item": "generic/resistor",
+    "at": [
+     227.29,
+     41.43
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 150
+    }
+   },
+   {
+    "uid": "speaker",
+    "item": "generic/speaker-8ohm",
+    "at": [
+     281.1,
+     10.3
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "battery",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "battery",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "L+49"
+    ],
+    "to": [
+     "bb",
+     "R+49"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "L-50"
+    ],
+    "to": [
+     "bb",
+     "R-50"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "f48"
+    ],
+    "to": [
+     "bb",
+     "e48"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "a48"
+    ],
+    "to": [
+     "bb",
+     "L-39"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "a23"
+    ],
+    "to": [
+     "bb",
+     "L+18"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "j27"
+    ],
+    "to": [
+     "bb",
+     "R+21"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "j31"
+    ],
+    "to": [
+     "bb",
+     "R+25"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "j39"
+    ],
+    "to": [
+     "bb",
+     "R+31"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "a38"
+    ],
+    "to": [
+     "bb",
+     "L+31"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "speaker",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "L+50"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "a22"
+    ],
+    "to": [
+     "bb",
+     "L-17"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "a33"
+    ],
+    "to": [
+     "bb",
+     "L-26"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "bb",
+     "a49"
+    ],
+    "to": [
+     "bb",
+     "L-40"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "bb",
+     "d19"
+    ],
+    "to": [
+     "bb",
+     "c27"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "bb",
+     "d5"
+    ],
+    "to": [
+     "bb",
+     "d9"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w18",
+    "from": [
+     "bb",
+     "a9"
+    ],
+    "to": [
+     "bb",
+     "a13"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w19",
+    "from": [
+     "bb",
+     "d13"
+    ],
+    "to": [
+     "bb",
+     "d17"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w20",
+    "from": [
+     "bb",
+     "a17"
+    ],
+    "to": [
+     "bb",
+     "a21"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w21",
+    "from": [
+     "bb",
+     "c21"
+    ],
+    "to": [
+     "bb",
+     "b28"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w22",
+    "from": [
+     "bb",
+     "d28"
+    ],
+    "to": [
+     "bb",
+     "d32"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w23",
+    "from": [
+     "bb",
+     "h28"
+    ],
+    "to": [
+     "bb",
+     "h35"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w24",
+    "from": [
+     "bb",
+     "f35"
+    ],
+    "to": [
+     "bb",
+     "f41"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w25",
+    "from": [
+     "bb",
+     "j45"
+    ],
+    "to": [
+     "bb",
+     "j29"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w26",
+    "from": [
+     "bb",
+     "g29"
+    ],
+    "to": [
+     "bb",
+     "g33"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w27",
+    "from": [
+     "bb",
+     "f45"
+    ],
+    "to": [
+     "bb",
+     "f47"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w28",
+    "from": [
+     "bb",
+     "d40"
+    ],
+    "to": [
+     "bb",
+     "d34"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w29",
+    "from": [
+     "bb",
+     "e34"
+    ],
+    "to": [
+     "bb",
+     "f34"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w30",
+    "from": [
+     "bb",
+     "j32"
+    ],
+    "to": [
+     "bb",
+     "j34"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w31",
+    "from": [
+     "bb",
+     "b39"
+    ],
+    "to": [
+     "bb",
+     "b30"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w32",
+    "from": [
+     "bb",
+     "c31"
+    ],
+    "to": [
+     "bb",
+     "a43"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w33",
+    "from": [
+     "bb",
+     "d47"
+    ],
+    "to": [
+     "bb",
+     "d50"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w34",
+    "from": [
+     "bb",
+     "d51"
+    ],
+    "to": [
+     "bb",
+     "d53"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w35",
+    "from": [
+     "bb",
+     "e57"
+    ],
+    "to": [
+     "speaker",
+     "-"
+    ],
+    "color": "orange"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Titreşen zamanlayıcı",
+    "en": "A timer that swings"
+   },
+   "text": {
+    "tr": "TLC556'nın ilk yarısı 47 nF'ı dirençlerle doldurup boşaltır ve her turda hoparlörü bir kez iter. Frekans = 1,44 / ((3 kΩ + 2 × R) × 47 nF).",
+    "en": "The first half of the TLC556 fills and empties the 47 nF through resistors and pushes the speaker once every round. Frequency = 1.44 / ((3 kΩ + 2 × R) × 47 nF)."
+   },
+   "pins": [
+    [
+     "chip",
+     "1DISCH"
+    ],
+    [
+     "chip",
+     "1THRES"
+    ],
+    [
+     "chip",
+     "1TRIG"
+    ],
+    [
+     "c1",
+     "1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Tuş R'yi seçer",
+    "en": "The key chooses R"
+   },
+   "text": {
+    "tr": "Dirençler bir zincir. Sol tuşu 18 kΩ'dan sonra ayrılır: 1,44 / (39 kΩ × 47 nF) = 785 Hz. Mi 21,6 kΩ, re 24,6 kΩ, do 27,9 kΩ kullanır: 663, 587 ve 521 Hz. Hiçbir tuşa basmazsan kondansatör dolamaz ve ses çıkmaz.",
+    "en": "The resistors form a chain. The key for G leaves it after 18 kΩ: 1.44 / (39 kΩ × 47 nF) = 785 Hz. E uses 21.6 kΩ, D 24.6 kΩ and C 27.9 kΩ: 663, 587 and 521 Hz. Without a key the capacitor cannot fill and it stays silent."
+   },
+   "pins": [
+    [
+     "g5",
+     "1"
+    ],
+    [
+     "e5",
+     "1"
+    ],
+    [
+     "d5",
+     "1"
+    ],
+    [
+     "c5",
+     "1"
+    ],
+    [
+     "r1",
+     "1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Hoparlöre güç",
+    "en": "Power for the speaker"
+   },
+   "text": {
+    "tr": "Çip 6 V'ta ancak birkaç mA verir. Transistör bunu büyütür: hoparlörden 6 V / 158 Ω = 38 mA'lik darbeler geçer.",
+    "en": "At 6 V the chip can only give a few mA. The transistor makes more of it: pulses of 6 V / 158 Ω = 38 mA go through the speaker."
+   },
+   "pins": [
+    [
+     "chip",
+     "1OUT"
+    ],
+    [
+     "q1",
+     "B"
+    ],
+    [
+     "r8",
+     "1"
+    ],
+    [
+     "speaker",
+     "+"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Titret",
+    "en": "Let it tremble"
+   },
+   "text": {
+    "tr": "İkinci yarı saniyede 1,44 / (250 kΩ × 1 µF) = yaklaşık 6 kez açılıp kapanır. Anahtarı çevirince ilk yarının RESET bacağını sürer ve ses bir mandolin gibi kesik kesik çıkar.",
+    "en": "The second half goes on and off 1.44 / (250 kΩ × 1 µF) = about 6 times a second. Move the switch and it drives the RESET leg of the first half: the tone comes in short beats, like a mandolin."
+   },
+   "pins": [
+    [
+     "chip",
+     "2OUT"
+    ],
+    [
+     "wobble",
+     "2"
+    ],
+    [
+     "chip",
+     "1RESET"
+    ]
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "ask": {
+    "tr": "Bir oktav kalın çalması için tek bir parça değiştir. Hangisi?",
+    "en": "Change a single part so that it plays one octave lower. Which one?"
+   },
+   "answer": {
+    "tr": "47 nF'ı 100 nF yap. Kapasite iki katına çıkınca bütün frekanslar yarıya iner.",
+    "en": "Take 100 nF and not 47 nF. Twice the capacitance halves every frequency."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.1,
+   "sounds": {
+    "speaker": false
+   }
+  },
+  {
+   "hold": {
+    "c5": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.2,
+   "sounds": {
+    "speaker": [
+     505,
+     535
+    ]
+   }
+  },
+  {
+   "hold": {
+    "c5": {},
+    "d5": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.2,
+   "sounds": {
+    "speaker": [
+     570,
+     600
+    ]
+   }
+  },
+  {
+   "hold": {
+    "d5": {},
+    "e5": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.2,
+   "sounds": {
+    "speaker": [
+     640,
+     675
+    ]
+   }
+  },
+  {
+   "hold": {
+    "e5": {},
+    "g5": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.2,
+   "sounds": {
+    "speaker": [
+     765,
+     800
+    ]
+   }
+  },
+  {
+   "hold": {
+    "wobble": {
+     "closed": [
+      1
+     ]
+    }
+   },
+   "run": 0.8,
+   "hertz": {
+    "chip.1RESET": [
+     5.2,
+     6.3
+    ]
+   }
+  },
+  {
+   "hold": {
+    "g5": {}
+   },
+   "run": 0.2,
+   "sounds": {
+    "speaker": false
+   }
+  }
+ ]
+}

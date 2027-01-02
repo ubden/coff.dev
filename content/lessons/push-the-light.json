@@ -1,0 +1,1082 @@
+{
+ "id": "push-the-light",
+ "order": 1059,
+ "minutes": 30,
+ "topic": "light",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Işığı it",
+  "en": "Push the light"
+ },
+ "summary": {
+  "tr": "İki düğme bir ışığı sola ve sağa iter; kenardan çıkan ışık öbür uçtan geri gelir.",
+  "en": "Two buttons push a light to the left and right; where it falls off one end it comes back at the other."
+ },
+ "project": {
+  "format": 1,
+  "name": "Push the light",
+  "items": [
+   {
+    "uid": "adapter",
+    "item": "mean-well/sga12e05-p1j",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-830",
+    "at": [
+     142,
+     -30
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "left",
+    "item": "generic/push-button-6mm",
+    "at": [
+     147.75,
+     -6.86
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     152.83,
+     7.43
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 10000
+    }
+   },
+   {
+    "uid": "right",
+    "item": "generic/push-button-6mm",
+    "at": [
+     168.07,
+     -6.86
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     173.15,
+     7.43
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 10000
+    }
+   },
+   {
+    "uid": "c1",
+    "item": "generic/capacitor-electrolytic",
+    "at": [
+     190.1,
+     -10.59
+    ],
+    "rot": 0,
+    "props": {
+     "microfarads": 10
+    }
+   },
+   {
+    "uid": "r3",
+    "item": "generic/resistor",
+    "at": [
+     190.93,
+     7.43
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 39000
+    }
+   },
+   {
+    "uid": "tick",
+    "item": "texas-instruments/sn74hc132n",
+    "at": [
+     207.64,
+     -11.59
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "move",
+    "item": "texas-instruments/cd74hc194e",
+    "at": [
+     234.31,
+     -12.86
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "l0",
+    "item": "generic/led-5mm",
+    "at": [
+     255.94,
+     -10.59
+    ],
+    "rot": 0,
+    "props": {
+     "color": "yellow"
+    }
+   },
+   {
+    "uid": "l1",
+    "item": "generic/led-5mm",
+    "at": [
+     263.56,
+     -10.59
+    ],
+    "rot": 0,
+    "props": {
+     "color": "yellow"
+    }
+   },
+   {
+    "uid": "l2",
+    "item": "generic/led-5mm",
+    "at": [
+     271.18,
+     -10.59
+    ],
+    "rot": 0,
+    "props": {
+     "color": "yellow"
+    }
+   },
+   {
+    "uid": "l3",
+    "item": "generic/led-5mm",
+    "at": [
+     278.8,
+     -10.59
+    ],
+    "rot": 0,
+    "props": {
+     "color": "yellow"
+    }
+   },
+   {
+    "uid": "r4",
+    "item": "generic/resistor",
+    "at": [
+     282.37,
+     7.43
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 1000
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "adapter",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "adapter",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "L+49"
+    ],
+    "to": [
+     "bb",
+     "R+49"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "L-50"
+    ],
+    "to": [
+     "bb",
+     "R-50"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "j24"
+    ],
+    "to": [
+     "bb",
+     "R+19"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "a30"
+    ],
+    "to": [
+     "bb",
+     "L-24"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "b24"
+    ],
+    "to": [
+     "bb",
+     "b25"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "a2"
+    ],
+    "to": [
+     "bb",
+     "L+2"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "a10"
+    ],
+    "to": [
+     "bb",
+     "L+7"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "j34"
+    ],
+    "to": [
+     "bb",
+     "R+27"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "a34"
+    ],
+    "to": [
+     "bb",
+     "L+27"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "a37"
+    ],
+    "to": [
+     "bb",
+     "L+30"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "a8"
+    ],
+    "to": [
+     "bb",
+     "L-6"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "a16"
+    ],
+    "to": [
+     "bb",
+     "L-12"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "bb",
+     "a20"
+    ],
+    "to": [
+     "bb",
+     "L-16"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "bb",
+     "a27"
+    ],
+    "to": [
+     "bb",
+     "L-21"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "bb",
+     "a28"
+    ],
+    "to": [
+     "bb",
+     "L-22"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w18",
+    "from": [
+     "bb",
+     "j29"
+    ],
+    "to": [
+     "bb",
+     "R-23"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w19",
+    "from": [
+     "bb",
+     "j28"
+    ],
+    "to": [
+     "bb",
+     "R-22"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w20",
+    "from": [
+     "bb",
+     "j26"
+    ],
+    "to": [
+     "bb",
+     "R-20"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w21",
+    "from": [
+     "bb",
+     "j25"
+    ],
+    "to": [
+     "bb",
+     "R-19"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w22",
+    "from": [
+     "bb",
+     "a41"
+    ],
+    "to": [
+     "bb",
+     "L-33"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w23",
+    "from": [
+     "bb",
+     "a36"
+    ],
+    "to": [
+     "bb",
+     "L-29"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w24",
+    "from": [
+     "bb",
+     "a38"
+    ],
+    "to": [
+     "bb",
+     "L-31"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w25",
+    "from": [
+     "bb",
+     "a39"
+    ],
+    "to": [
+     "bb",
+     "L-32"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w26",
+    "from": [
+     "bb",
+     "a59"
+    ],
+    "to": [
+     "bb",
+     "L-48"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w27",
+    "from": [
+     "bb",
+     "d19"
+    ],
+    "to": [
+     "bb",
+     "d24"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w28",
+    "from": [
+     "bb",
+     "a23"
+    ],
+    "to": [
+     "bb",
+     "a26"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w29",
+    "from": [
+     "bb",
+     "d26"
+    ],
+    "to": [
+     "bb",
+     "d33"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w30",
+    "from": [
+     "bb",
+     "e33"
+    ],
+    "to": [
+     "bb",
+     "f33"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w31",
+    "from": [
+     "bb",
+     "i39"
+    ],
+    "to": [
+     "bb",
+     "i33"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w32",
+    "from": [
+     "bb",
+     "c4"
+    ],
+    "to": [
+     "bb",
+     "a31"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w33",
+    "from": [
+     "bb",
+     "e31"
+    ],
+    "to": [
+     "bb",
+     "f31"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w34",
+    "from": [
+     "bb",
+     "g40"
+    ],
+    "to": [
+     "bb",
+     "g31"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w35",
+    "from": [
+     "bb",
+     "c12"
+    ],
+    "to": [
+     "bb",
+     "c13"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w36",
+    "from": [
+     "bb",
+     "e13"
+    ],
+    "to": [
+     "bb",
+     "f13"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w37",
+    "from": [
+     "bb",
+     "i41"
+    ],
+    "to": [
+     "bb",
+     "g13"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w38",
+    "from": [
+     "bb",
+     "j35"
+    ],
+    "to": [
+     "bb",
+     "d45"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w39",
+    "from": [
+     "bb",
+     "b48"
+    ],
+    "to": [
+     "bb",
+     "b47"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w40",
+    "from": [
+     "bb",
+     "e47"
+    ],
+    "to": [
+     "bb",
+     "f47"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w41",
+    "from": [
+     "bb",
+     "j36"
+    ],
+    "to": [
+     "bb",
+     "j47"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w42",
+    "from": [
+     "bb",
+     "b51"
+    ],
+    "to": [
+     "bb",
+     "b42"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w43",
+    "from": [
+     "bb",
+     "e42"
+    ],
+    "to": [
+     "bb",
+     "f42"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w44",
+    "from": [
+     "bb",
+     "j37"
+    ],
+    "to": [
+     "bb",
+     "j42"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w45",
+    "from": [
+     "bb",
+     "c54"
+    ],
+    "to": [
+     "bb",
+     "c53"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w46",
+    "from": [
+     "bb",
+     "e53"
+    ],
+    "to": [
+     "bb",
+     "f53"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w47",
+    "from": [
+     "bb",
+     "g38"
+    ],
+    "to": [
+     "bb",
+     "h53"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w48",
+    "from": [
+     "bb",
+     "d40"
+    ],
+    "to": [
+     "bb",
+     "d43"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w49",
+    "from": [
+     "bb",
+     "e43"
+    ],
+    "to": [
+     "bb",
+     "f43"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w50",
+    "from": [
+     "bb",
+     "g35"
+    ],
+    "to": [
+     "bb",
+     "h43"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w51",
+    "from": [
+     "bb",
+     "c35"
+    ],
+    "to": [
+     "bb",
+     "c32"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w52",
+    "from": [
+     "bb",
+     "e32"
+    ],
+    "to": [
+     "bb",
+     "f32"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w53",
+    "from": [
+     "bb",
+     "h38"
+    ],
+    "to": [
+     "bb",
+     "h32"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w54",
+    "from": [
+     "bb",
+     "a46"
+    ],
+    "to": [
+     "bb",
+     "a49"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w55",
+    "from": [
+     "bb",
+     "d49"
+    ],
+    "to": [
+     "bb",
+     "d52"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w56",
+    "from": [
+     "bb",
+     "a52"
+    ],
+    "to": [
+     "bb",
+     "a55"
+    ],
+    "color": "blue"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Işığı koy",
+    "en": "Put the light in"
+   },
+   "text": {
+    "tr": "Başta hepsi sönük; gerçek çip rastgele bir düzenle de açılabilir. İki düğmeye birlikte bas: 74HC194, D0 ile D3 arasındaki bacaklarını okur. Yalnız D1 artıya bağlı, bu yüzden ikinci LED yanar.",
+    "en": "At first all are dark; a real chip may also start with a random pattern. Press both buttons together: the 74HC194 reads its legs D0 to D3. Only D1 is joined to plus, so the second LED lights up."
+   },
+   "pins": [
+    [
+     "move",
+     "D0"
+    ],
+    [
+     "move",
+     "D1"
+    ],
+    [
+     "move",
+     "D2"
+    ],
+    [
+     "move",
+     "D3"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "İki bacak, dört emir",
+    "en": "Two legs, four orders"
+   },
+   "text": {
+    "tr": "S1 ve S0 çipe ne yapacağını söyler. İkisi de kapalı: dur. Yalnız S0: sağa kay. Yalnız S1: sola kay. İkisi de açık: yeniden oku.",
+    "en": "S1 and S0 tell the chip what to do. Both off: stay. Only S0: move right. Only S1: move left. Both on: read again."
+   },
+   "pins": [
+    [
+     "left",
+     "3"
+    ],
+    [
+     "right",
+     "3"
+    ],
+    [
+     "move",
+     "S0"
+    ],
+    [
+     "move",
+     "S1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Adımlar",
+    "en": "The steps"
+   },
+   "text": {
+    "tr": "74HC132 0,78 × 39 kΩ × 10 µF = 0,3 saniyede bir nabız verir. Düğmeyi basılı tuttukça ışık her nabızda bir LED ilerler.",
+    "en": "The 74HC132 gives a pulse every 0.78 × 39 kΩ × 10 µF = 0.3 seconds. While you hold a button the light moves one LED at every pulse."
+   },
+   "pins": [
+    [
+     "tick",
+     "1Y"
+    ],
+    [
+     "move",
+     "CP"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Halka",
+    "en": "The ring"
+   },
+   "text": {
+    "tr": "Son çıkış Q3, sağa kayarken okunan DSR girişine, ilk çıkış Q0 da sola kayarken okunan DSL girişine bağlı. Bu iki kablo sırayı halka yapar.",
+    "en": "The last output Q3 leads to DSR, the input for moving right, and the first output Q0 to DSL, the input for moving left. These two wires turn the row into a ring."
+   },
+   "pins": [
+    [
+     "move",
+     "Q3"
+    ],
+    [
+     "move",
+     "DSR"
+    ],
+    [
+     "move",
+     "Q0"
+    ],
+    [
+     "move",
+     "DSL"
+    ]
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "ask": {
+    "tr": "DSR ve DSL kablolarını çıkarıp GND'ye bağlarsan ne olur?",
+    "en": "What happens if you take the wires of DSR and DSL to GND?"
+   },
+   "answer": {
+    "tr": "Kenardan çıkan ışık kaybolur, çünkü arkasından hep 0 girer. Yeniden koymak için iki düğmeye birlikte basarsın.",
+    "en": "The light is lost when it falls off an end, because only zeros follow. To put it back you press both buttons."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.2,
+   "lit": {
+    "l0": false,
+    "l1": false,
+    "l2": false,
+    "l3": false
+   }
+  },
+  {
+   "hold": {
+    "left": {
+     "closed": [
+      0
+     ]
+    },
+    "right": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.5,
+   "lit": {
+    "l0": false,
+    "l1": true,
+    "l2": false,
+    "l3": false
+   }
+  },
+  {
+   "hold": {
+    "left": {},
+    "right": {}
+   },
+   "run": 0.5,
+   "lit": {
+    "l0": false,
+    "l1": true,
+    "l2": false,
+    "l3": false
+   },
+   "hertz": {
+    "move.CP": [
+     3.1,
+     3.5
+    ]
+   }
+  },
+  {
+   "hold": {
+    "right": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.304,
+   "lit": {
+    "l1": false,
+    "l2": true,
+    "l3": false
+   }
+  },
+  {
+   "run": 0.304,
+   "lit": {
+    "l2": false,
+    "l3": true
+   }
+  },
+  {
+   "run": 0.304,
+   "lit": {
+    "l3": false,
+    "l0": true
+   }
+  },
+  {
+   "hold": {
+    "right": {},
+    "left": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.304,
+   "lit": {
+    "l0": false,
+    "l3": true
+   }
+  },
+  {
+   "hold": {
+    "left": {}
+   },
+   "run": 1,
+   "lit": {
+    "l0": false,
+    "l1": false,
+    "l2": false,
+    "l3": true
+   }
+  }
+ ]
+}

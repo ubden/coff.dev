@@ -1,0 +1,564 @@
+{
+ "id": "bee-hive-on-a-scale",
+ "order": 1076,
+ "minutes": 60,
+ "topic": "wireless",
+ "level": "advanced",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Kovanın tartısı",
+  "en": "A scale for the bee hive"
+ },
+ "summary": {
+  "tr": "Arılar bugün ne kadar bal getirdi, oğul verip gittiler mi? Kovanın altındaki tartı kapağı açmadan söyler, telefonun sonucu kovanın kendi ağından okur.",
+  "en": "How much honey came in today, and did a swarm leave? A scale below the hive tells you without opening the lid, and your phone reads it from the hive's own network."
+ },
+ "project": {
+  "format": 1,
+  "name": "A scale for the bee hive",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     62,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "esp",
+    "item": "doit/esp32-devkit-v1",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "scale",
+    "item": "adafruit/hx711-breakout",
+    "at": [
+     75.3,
+     -45.36
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "cell",
+    "item": "generic/load-cell-5kg",
+    "at": [
+     -66.7,
+     -55.23
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "probe",
+    "item": "adafruit/ds18b20-waterproof",
+    "at": [
+     207,
+     -3.35
+    ],
+    "rot": 90
+   },
+   {
+    "uid": "r",
+    "item": "generic/resistor",
+    "at": [
+     114.83,
+     36.78
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 4700
+    }
+   },
+   {
+    "uid": "button",
+    "item": "generic/push-button-6mm",
+    "at": [
+     97.05,
+     22.49
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "esp",
+     "3V3"
+    ],
+    "to": [
+     "bb",
+     "L+2"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "esp",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "L+25"
+    ],
+    "to": [
+     "bb",
+     "R+25"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "L-24"
+    ],
+    "to": [
+     "bb",
+     "R-24"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "scale",
+     "E+"
+    ],
+    "to": [
+     "cell",
+     "E+"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "scale",
+     "E-"
+    ],
+    "to": [
+     "cell",
+     "E-"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "scale",
+     "A-"
+    ],
+    "to": [
+     "cell",
+     "A-"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "scale",
+     "A+"
+    ],
+    "to": [
+     "cell",
+     "A+"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "esp",
+     "D18"
+    ],
+    "to": [
+     "scale",
+     "SCK"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "esp",
+     "D19"
+    ],
+    "to": [
+     "scale",
+     "DATA"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "esp",
+     "D21"
+    ],
+    "to": [
+     "bb",
+     "b13"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "esp",
+     "D4"
+    ],
+    "to": [
+     "bb",
+     "a24"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "c24"
+    ],
+    "to": [
+     "probe",
+     "DQ"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "scale",
+     "VIN"
+    ],
+    "to": [
+     "bb",
+     "R+5"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "scale",
+     "VIO"
+    ],
+    "to": [
+     "bb",
+     "R+7"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "bb",
+     "a20"
+    ],
+    "to": [
+     "bb",
+     "L+17"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "probe",
+     "VDD"
+    ],
+    "to": [
+     "bb",
+     "L+24"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w18",
+    "from": [
+     "scale",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "R-8"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w19",
+    "from": [
+     "bb",
+     "a15"
+    ],
+    "to": [
+     "bb",
+     "L-12"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w20",
+    "from": [
+     "probe",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "L-25"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "60 kiloyu 3 kiloya indir",
+    "en": "Turn 60 kilos into 3"
+   },
+   "text": {
+    "tr": "Dolu bir kovan 60 kg gelir, çubuk en çok 5 kg taşır. Kovanın bir kenarı sabit bir takoza oturur, yarısı gider. Öbür kenarı 50 cm'lik bir tahtaya, menteşeden 5 cm uzağa basar; tahtanın ucundaki çubuğa onda biri kalır. Yani kovanın yirmide biri tartılır.",
+    "en": "A full hive weighs 60 kg, and the bar carries 5 kg at most. One edge of the hive rests on a fixed block, which takes half. The other edge presses on a board of 50 cm, 5 cm from its hinge, so a tenth of it reaches the bar at the far end. What you weigh is one twentieth of the hive."
+   },
+   "pins": [
+    [
+     "cell",
+     "E+"
+    ],
+    [
+     "cell",
+     "E-"
+    ],
+    [
+     "cell",
+     "A+"
+    ],
+    [
+     "cell",
+     "A-"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Vidalı tartı modülü",
+    "en": "A scale module with screws"
+   },
+   "text": {
+    "tr": "Çubuk 1,5 kg altında yalnız binde bir volt verir. HX711 bunu 128 kat büyütür ve saniyede 10 kez sayıya çevirir. Bu modülde teller vidayla tutulur, dışarıda yıllarca durur; yeşil, ucuz modül aynı işi yapar ama tellerini lehimlemen gerekir. 1,5 mA çeker.",
+    "en": "Under 1.5 kg the bar gives just a thousandth of a volt. The HX711 makes that 128 times bigger and turns it into a number 10 times a second. On this module screws hold the wires, good for years outdoors; the cheap green one does the same job, but you have to solder. It takes 1.5 mA."
+   },
+   "pins": [
+    [
+     "scale",
+     "VIN"
+    ],
+    [
+     "scale",
+     "VIO"
+    ],
+    [
+     "scale",
+     "SCK"
+    ],
+    [
+     "scale",
+     "DATA"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Yavrunun sıcaklığı",
+    "en": "The warmth of the brood"
+   },
+   "text": {
+    "tr": "Çelik kılıflı DS18B20'yi iki çerçevenin arasına sok. Arılar yavruyu yaz kış 34-35 °C'de tutar. Sayı düşmeye başlarsa koloni zayıflamıştır ya da ana arı yoktur.",
+    "en": "Push the DS18B20 in its steel sleeve between two frames. Bees keep their brood at 34 to 35 °C all through the season. If the number starts to fall the colony is weak or has lost its queen."
+   },
+   "pins": [
+    [
+     "probe",
+     "DQ"
+    ],
+    [
+     "r",
+     "1"
+    ],
+    [
+     "r",
+     "2"
+    ],
+    [
+     "esp",
+     "D4"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Sıfırla ve unutma",
+    "en": "Set the zero and keep it"
+   },
+   "text": {
+    "tr": "Kovanı koymadan önce tahta boşken düğmeye bas: o anki değer sıfır olur ve kartın kalıcı belleğine yazılır. Elektrik kesilse de kalır. 429,5 sayısı bir gramın değeridir; 1 litre suyla sen de bulabilirsin.",
+    "en": "Press the button while the board is empty, before the hive goes on: that value becomes zero and is written into the permanent memory, where it survives a power cut. The number 429.5 is the worth of one gram; you can find yours with a litre of water."
+   },
+   "pins": [
+    [
+     "button",
+     "1"
+    ],
+    [
+     "esp",
+     "D21"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Kovanın ağına bağlan",
+    "en": "Join the network of the hive"
+   },
+   "text": {
+    "tr": "Arılıkta internet yoktur, kart kendi ağını kurar: adı Hive, parolası honeybees. Telefonunla bağlan ve 192.168.4.1 adresini aç. Oğul 1,5-3 kg arı demektir ve dakikalar içinde çıkar; sayfa bunu yazarsa yakındaki dallara bak. Denerken on dakika iki saniye sürer.",
+    "en": "There is no internet in a field, so the board opens its own network: the name is Hive, the password honeybees. Join it with your phone and open 192.168.4.1. A swarm is 1.5 to 3 kg of bees and leaves within minutes; if the page says so, look at the branches nearby. While you try it, ten minutes last two seconds."
+   },
+   "pins": [
+    [
+     "esp",
+     "3V3"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <WiFi.h>\n#include <WebServer.h>\n#include <Preferences.h>\n#include <HX711.h>\n#include <OneWire.h>\n#include <DallasTemperature.h>\n\nconst int SCK_PIN = 18, DATA_PIN = 19, BUTTON_PIN = 21, PROBE_PIN = 4;\nconst float LEVER = 20;                // çubuğa kovanın yirmide biri basar\nconst float ONE_GRAM = 429.5;\nconst unsigned long SLOT = 2000;       // denemek için; gerçeği 600000, yani 10 dakika\nconst int SLOTS = 145;                 // 24 saat\n\nHX711 scale;\nOneWire wire(PROBE_PIN);\nDallasTemperature probe(&wire);\nPreferences memory;\nWebServer server(80);\n\nfloat weight = 0;                      // kg\nfloat history[SLOTS];\nint filled = 0;\nbool swarm = false;\nunsigned long lastSlot = 0;\n\nvoid remember() {\n  if (filled > 0 && fabs(weight - history[filled - 1]) > 5) filled = 0;   // kovana biri dokundu\n  if (filled > 1 && history[filled - 2] - weight > 1.5) swarm = true;\n  if (filled == SLOTS) {\n    memmove(history, history + 1, (SLOTS - 1) * sizeof(float));\n    filled--;\n  }\n  history[filled++] = weight;\n}\n\nvoid sendPage() {\n  float gain = filled > 0 ? weight - history[0] : 0;\n  String page = \"<meta charset=utf-8><meta name=viewport content='width=device-width'><meta http-equiv=refresh content=5>\";\n  page += \"<h1>\" + String(weight, 1) + \" kg</h1>\";\n  page += \"<p>Dünden beri: \" + String(gain >= 0 ? \"+\" : \"\") + String(gain, 1) + \" kg</p>\";\n  page += \"<p>Yavru: \" + String(probe.getTempCByIndex(0), 1) + \" °C</p>\";\n  if (swarm) page += \"<h2>Oğul çıktı</h2>\";\n  server.send(200, \"text/html\", page);\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(BUTTON_PIN, INPUT_PULLUP);\n  memory.begin(\"hive\");\n  scale.begin(DATA_PIN, SCK_PIN);\n  scale.set_scale(ONE_GRAM);\n  scale.set_offset(memory.getLong(\"zero\", 0));\n  probe.begin();\n  probe.setWaitForConversion(false);   // ölçüm sürerken bekleme\n  probe.requestTemperatures();\n  WiFi.softAP(\"Hive\", \"honeybees\");\n  server.on(\"/\", sendPage);\n  server.begin();\n}\n\nvoid loop() {\n  server.handleClient();\n\n  if (digitalRead(BUTTON_PIN) == LOW) {\n    scale.tare(10);\n    memory.putLong(\"zero\", scale.get_offset());\n    weight = filled = 0;\n    swarm = false;\n    Serial.println(\"Sıfırlandı\");\n    while (digitalRead(BUTTON_PIN) == LOW) delay(1);\n  }\n\n  if (scale.is_ready()) {\n    float now = scale.get_units() * LEVER / 1000;\n    weight += (now - weight) * 0.4;    // rüzgârın salladığını yumuşat\n  }\n\n  if (millis() - lastSlot >= SLOT) {\n    lastSlot = millis();\n    remember();\n    probe.requestTemperatures();\n  }\n}\n",
+  "en": "#include <WiFi.h>\n#include <WebServer.h>\n#include <Preferences.h>\n#include <HX711.h>\n#include <OneWire.h>\n#include <DallasTemperature.h>\n\nconst int SCK_PIN = 18, DATA_PIN = 19, BUTTON_PIN = 21, PROBE_PIN = 4;\nconst float LEVER = 20;                // a twentieth of the hive presses on the bar\nconst float ONE_GRAM = 429.5;\nconst unsigned long SLOT = 2000;       // for trying it; the real one is 600000, ten minutes\nconst int SLOTS = 145;                 // 24 hours\n\nHX711 scale;\nOneWire wire(PROBE_PIN);\nDallasTemperature probe(&wire);\nPreferences memory;\nWebServer server(80);\n\nfloat weight = 0;                      // kg\nfloat history[SLOTS];\nint filled = 0;\nbool swarm = false;\nunsigned long lastSlot = 0;\n\nvoid remember() {\n  if (filled > 0 && fabs(weight - history[filled - 1]) > 5) filled = 0;   // somebody worked on the hive\n  if (filled > 1 && history[filled - 2] - weight > 1.5) swarm = true;\n  if (filled == SLOTS) {\n    memmove(history, history + 1, (SLOTS - 1) * sizeof(float));\n    filled--;\n  }\n  history[filled++] = weight;\n}\n\nvoid sendPage() {\n  float gain = filled > 0 ? weight - history[0] : 0;\n  String page = \"<meta charset=utf-8><meta name=viewport content='width=device-width'><meta http-equiv=refresh content=5>\";\n  page += \"<h1>\" + String(weight, 1) + \" kg</h1>\";\n  page += \"<p>Since yesterday: \" + String(gain >= 0 ? \"+\" : \"\") + String(gain, 1) + \" kg</p>\";\n  page += \"<p>Brood: \" + String(probe.getTempCByIndex(0), 1) + \" °C</p>\";\n  if (swarm) page += \"<h2>A swarm has left</h2>\";\n  server.send(200, \"text/html\", page);\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(BUTTON_PIN, INPUT_PULLUP);\n  memory.begin(\"hive\");\n  scale.begin(DATA_PIN, SCK_PIN);\n  scale.set_scale(ONE_GRAM);\n  scale.set_offset(memory.getLong(\"zero\", 0));\n  probe.begin();\n  probe.setWaitForConversion(false);   // do not wait while it measures\n  probe.requestTemperatures();\n  WiFi.softAP(\"Hive\", \"honeybees\");\n  server.on(\"/\", sendPage);\n  server.begin();\n}\n\nvoid loop() {\n  server.handleClient();\n\n  if (digitalRead(BUTTON_PIN) == LOW) {\n    scale.tare(10);\n    memory.putLong(\"zero\", scale.get_offset());\n    weight = filled = 0;\n    swarm = false;\n    Serial.println(\"Zero is set\");\n    while (digitalRead(BUTTON_PIN) == LOW) delay(1);\n  }\n\n  if (scale.is_ready()) {\n    float now = scale.get_units() * LEVER / 1000;\n    weight += (now - weight) * 0.4;    // smooth what the wind shakes\n  }\n\n  if (millis() - lastSlot >= SLOT) {\n    lastSlot = millis();\n    remember();\n    probe.requestTemperatures();\n  }\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Sayfa gece kovanın 300 gram hafiflediğini yazdı, ama kimse çıkmadı. Ne oldu?",
+    "en": "The page says the hive lost 300 grams during the night, but no bee went out. What happened?"
+   },
+   "answer": {
+    "tr": "Arılar geceyi nektarın suyunu uçurarak geçirir: kanat çırpıp kovanı havalandırırlar ve bal koyulaşır. Ayrıca çubuk soğuyunca sayı biraz kayar. Bu yüzden iki günü hep aynı saatte karşılaştır, örneğin akşam güneş batınca.",
+    "en": "Bees spend the night drying nectar: they fan with their wings, water leaves the hive and the honey gets thicker. The bar also shifts a little when it cools. So always compare two days at the same hour, for example at sunset."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "cell": {
+     "sense": {
+      "grams": 300
+     }
+    },
+    "probe": {
+     "sense": {
+      "celsius": 34.8
+     }
+    }
+   },
+   "run": 1
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 1.3,
+   "said": "Zero is set"
+  },
+  {
+   "hold": {
+    "button": {},
+    "cell": {
+     "sense": {
+      "grams": 1800
+     }
+    }
+   },
+   "run": 6.5
+  },
+  {
+   "visit": {
+    "address": "http://192.168.4.1/",
+    "network": "Hive",
+    "password": "honeybees"
+   },
+   "run": 0.2,
+   "page": [
+    "<h1>30.0 kg",
+    ": +0.0 kg",
+    "34.8 °C"
+   ]
+  },
+  {
+   "hold": {
+    "cell": {
+     "sense": {
+      "grams": 1860
+     }
+    }
+   },
+   "run": 4.5
+  },
+  {
+   "visit": {
+    "address": "http://192.168.4.1/",
+    "network": "Hive",
+    "password": "honeybees"
+   },
+   "run": 0.2,
+   "page": [
+    "<h1>31.2 kg",
+    ": +1.2 kg"
+   ]
+  },
+  {
+   "hold": {
+    "cell": {
+     "sense": {
+      "grams": 1740
+     }
+    }
+   },
+   "run": 4.5
+  },
+  {
+   "visit": {
+    "address": "http://192.168.4.1/",
+    "network": "Hive",
+    "password": "honeybees"
+   },
+   "run": 0.2,
+   "page": [
+    "<h1>28.8 kg",
+    "A swarm has left"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,559 @@
+{
+ "id": "sky-for-a-paper-theatre",
+ "order": 1096,
+ "minutes": 50,
+ "topic": "light",
+ "level": "middle",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Kâğıt tiyatroya gökyüzü",
+  "en": "A sky for a paper theatre"
+ },
+ "summary": {
+  "tr": "Bir kolu it, sahnede gün akşama döner: güneş alçalır, ufuk kızarır, yıldızlar çıkar. Öteki kol bütün ışığı kısar.",
+  "en": "Push one lever and the day on the stage turns into evening: the sun sinks, the horizon goes red, stars come out. The other lever dims it all."
+ },
+ "project": {
+  "format": 1,
+  "name": "A sky for a paper theatre",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r4-minima",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0,
+    "feed": "computer"
+   },
+   {
+    "uid": "sky",
+    "item": "adafruit/featherwing-neopixel-4x8",
+    "at": [
+     198,
+     11.22
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "time",
+    "item": "m5stack/unit-fader",
+    "at": [
+     98,
+     79.8
+    ],
+    "rot": 180
+   },
+   {
+    "uid": "light",
+    "item": "m5stack/unit-fader",
+    "at": [
+     131,
+     79.8
+    ],
+    "rot": 180
+   },
+   {
+    "uid": "supply",
+    "item": "mean-well/sga12e05-p1j",
+    "at": [
+     -44,
+     92
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r",
+    "item": "generic/resistor",
+    "at": [
+     145.91,
+     19
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 330
+    }
+   },
+   {
+    "uid": "guard1",
+    "item": "generic/resistor",
+    "at": [
+     95.11,
+     36.78
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 10000
+    }
+   },
+   {
+    "uid": "guard2",
+    "item": "generic/resistor",
+    "at": [
+     128.13,
+     36.78
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 10000
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "uno",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "supply",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "L+4"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "supply",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "L-3"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "L+23"
+    ],
+    "to": [
+     "bb",
+     "R+23"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "L-25"
+    ],
+    "to": [
+     "sky",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "R+25"
+    ],
+    "to": [
+     "sky",
+     "USB"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "j26"
+    ],
+    "to": [
+     "sky",
+     "D6"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "uno",
+     "D6"
+    ],
+    "to": [
+     "bb",
+     "j22"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "uno",
+     "A0"
+    ],
+    "to": [
+     "bb",
+     "a2"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "a6"
+    ],
+    "to": [
+     "time",
+     "OUT"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "uno",
+     "A1"
+    ],
+    "to": [
+     "bb",
+     "a15"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "a19"
+    ],
+    "to": [
+     "light",
+     "OUT"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "uno",
+     "D4"
+    ],
+    "to": [
+     "bb",
+     "j8"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "f8"
+    ],
+    "to": [
+     "bb",
+     "e8"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "bb",
+     "a8"
+    ],
+    "to": [
+     "time",
+     "RGB"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "uno",
+     "D5"
+    ],
+    "to": [
+     "bb",
+     "j20"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "bb",
+     "f20"
+    ],
+    "to": [
+     "bb",
+     "e20"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w18",
+    "from": [
+     "bb",
+     "a20"
+    ],
+    "to": [
+     "light",
+     "RGB"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w19",
+    "from": [
+     "bb",
+     "L+8"
+    ],
+    "to": [
+     "time",
+     "5V"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w20",
+    "from": [
+     "bb",
+     "L-9"
+    ],
+    "to": [
+     "time",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w21",
+    "from": [
+     "bb",
+     "L+19"
+    ],
+    "to": [
+     "light",
+     "5V"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w22",
+    "from": [
+     "bb",
+     "L-20"
+    ],
+    "to": [
+     "light",
+     "GND"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Kollu potansiyometre",
+    "en": "A potentiometer with a lever"
+   },
+   "text": {
+    "tr": "Tiyatroda ışıkçı düğme çevirmez, kol iter: kolun nerede durduğunu karanlıkta parmağıyla anlar. Unit Fader böyle bir koldur, yanlarında 14 ışık vardır. Çıkışı 5 V değil en çok 3,3 V verir, bu yüzden analogRead 1023 yerine 675 dolayında biter. Yalnız bir ayar istiyorsan ucuz bir potansiyometre aynı işi görür.",
+    "en": "In a theatre the person at the lights pushes levers instead of turning knobs: fingers find out in the dark where a lever stands. The Unit Fader is such a lever, with 14 lights along its sides. Its output ends at 3.3 V and not at 5 V, so analogRead stops near 675 instead of 1023. If you only need a setting, a cheap potentiometer does the same."
+   },
+   "pins": [
+    [
+     "time",
+     "OUT"
+    ],
+    [
+     "time",
+     "5V"
+    ],
+    [
+     "time",
+     "GND"
+    ],
+    [
+     "light",
+     "OUT"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "32 ışıklı gök",
+    "en": "A sky of 32 lights"
+   },
+   "text": {
+    "tr": "NeoPixel FeatherWing aslında Feather kartlarının üstüne takılır, ama üç telle her karta bağlanır. Işıkları tek telden sırayla renk alır. Hepsi tam beyazken 32 × 0,06 = 1,9 A ister, buradaki en parlak gök 0,7 A çeker. Uno'nun 5V pini bunu taşıyamaz: ışıkları adaptör besler, yalnız GND'ler birleşir.",
+    "en": "The NeoPixel FeatherWing is made to sit on a Feather board, but with three wires it works with any other. Its lights get their colours one after the other over a single wire. All of them at full white want 32 × 0.06 = 1.9 A, and the brightest sky here takes 0.7 A. The 5V pin of the Uno cannot carry that: the adapter feeds the lights, and only the GNDs are joined."
+   },
+   "pins": [
+    [
+     "sky",
+     "D6"
+    ],
+    [
+     "sky",
+     "USB"
+    ],
+    [
+     "sky",
+     "GND"
+    ],
+    [
+     "r",
+     "1"
+    ],
+    [
+     "r",
+     "2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "İki renk arasında",
+    "en": "Between two colours"
+   },
+   "text": {
+    "tr": "Programda dört an var: sabah, öğle, akşam, gece. Her birinin bir tepe, bir de ufuk rengi yazılıdır. Kol iki anın arasındaysa iki renk o oranda karışır, sıralar da tepeden ufka doğru aynı yolla boyanır. Sekiz renkten böylece binlerce gök çıkar.",
+    "en": "The program knows four moments: morning, noon, evening and night. Each has one colour for the top and one for the horizon. When the lever stands between two moments the colours mix in that share, and the rows from the top to the horizon are painted in the same way. So eight colours make thousands of skies."
+   }
+  },
+  {
+   "title": {
+    "tr": "Göz parlaklığa alışır",
+    "en": "The eye adapts"
+   },
+   "text": {
+    "tr": "İkinci kolu yarıya indirince ışık yarıya değil dörtte bire iner: program kolun yerini kendisiyle çarpar. Göz karanlıkta küçük farkları çok iyi görür, böyle olunca kol her yerinde aynı hızla kısıyormuş gibi durur.",
+    "en": "With the second lever at one half the light goes down to a quarter and not to a half: the program multiplies the place of the lever by itself. In the dark the eye is very good at small differences, and this way the lever seems to dim at the same pace all along."
+   },
+   "pins": [
+    [
+     "light",
+     "RGB"
+    ],
+    [
+     "time",
+     "RGB"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Sahneyi kur",
+    "en": "Build the stage"
+   },
+   "text": {
+    "tr": "Bir çay kutusunun arkasını kes, oraya yağlı kâğıt ger ve paneli 3 santimetre arkasına koy: noktalar birleşir, gök olur. Evleri siyah kartondan kes, önden bakınca gölge gibi dururlar. Çıplak ışıklara yakından bakma; büyük sahne için 64 ışıklı panel ve 4 A'lik adaptör gerekir.",
+    "en": "Cut out the back of a tea box, stretch baking paper over the hole and put the panel 3 centimetres behind it: the dots melt into a sky. Cut the houses out of black card, from the front they look like shadows. Do not stare into the bare lights; a large stage needs a panel of 64 lights and an adapter for 4 A."
+   }
+  }
+ ],
+ "code": {
+  "tr": "#include <Adafruit_NeoPixel.h>\n\nconst int TIME_LEVER = A0;\nconst int LIGHT_LEVER = A1;\nconst float TOP = 675;              // kol en üstteyken okunan sayı\n\nAdafruit_NeoPixel sky(32, 6, NEO_GRB + NEO_KHZ800);\nAdafruit_NeoPixel timeLights(14, 4, NEO_GRB + NEO_KHZ800);\nAdafruit_NeoPixel dimLights(14, 5, NEO_GRB + NEO_KHZ800);\n\nstruct Paint {\n  float r, g, b;\n};\n\n// Sabah, öğle, akşam, gece\nconst Paint UPPER[] = { { 20, 30, 90 }, { 10, 50, 160 }, { 30, 12, 70 }, { 0, 0, 12 } };\nconst Paint HORIZON[] = { { 180, 70, 30 }, { 60, 110, 160 }, { 200, 45, 8 }, { 0, 4, 30 } };\n// Yıldızlar: sütun, sıra\nconst int STARS[][2] = { { 1, 1 }, { 4, 0 }, { 6, 1 }, { 3, 2 } };\n\nPaint mix(Paint a, Paint b, float share) {\n  return { a.r + (b.r - a.r) * share, a.g + (b.g - a.g) * share, a.b + (b.b - a.b) * share };\n}\n\nfloat lever(int pin) {\n  return constrain(analogRead(pin) / TOP, 0, 1);\n}\n\nuint32_t dim(Paint p, float light) {\n  return Adafruit_NeoPixel::Color(p.r * light, p.g * light, p.b * light);\n}\n\nvoid dot(int x, int y, Paint p, float light) {\n  sky.setPixelColor(y * 8 + x, dim(p, light));   // sıra 0 en üstte\n}\n\nvoid setup() {\n  sky.begin();\n  timeLights.begin();\n  dimLights.begin();\n}\n\nvoid loop() {\n  float day = lever(TIME_LEVER);\n  float light = lever(LIGHT_LEVER);\n  light *= light;\n\n  float moment = day * 3;           // 0 sabah, 1 öğle, 2 akşam, 3 gece\n  int from = min((int)moment, 2);\n  Paint upper = mix(UPPER[from], UPPER[from + 1], moment - from);\n  Paint horizon = mix(HORIZON[from], HORIZON[from + 1], moment - from);\n\n  for (int y = 0; y < 4; y++) {\n    for (int x = 0; x < 8; x++) dot(x, y, mix(upper, horizon, y / 3.0), light);\n  }\n  if (moment < 2.3) {               // güneş bir yay çizer\n    float way = moment / 2.3;\n    dot(way * 7.99, 3.5 - sin(way * PI) * 3.4, { 255, 200, 60 }, light);\n  }\n  if (moment > 2.5) {\n    for (auto& star : STARS) dot(star[0], star[1], { 140, 140, 140 }, light * (moment - 2.5) * 2);\n  }\n  sky.show();\n\n  timeLights.fill(dim(horizon, 0.3));\n  dimLights.fill(dim({ 90, 90, 90 }, 0.05 + light * 0.5));\n  timeLights.show();\n  dimLights.show();\n  delay(20);\n}\n",
+  "en": "#include <Adafruit_NeoPixel.h>\n\nconst int TIME_LEVER = A0;\nconst int LIGHT_LEVER = A1;\nconst float TOP = 675;              // what is read with the lever at the top\n\nAdafruit_NeoPixel sky(32, 6, NEO_GRB + NEO_KHZ800);\nAdafruit_NeoPixel timeLights(14, 4, NEO_GRB + NEO_KHZ800);\nAdafruit_NeoPixel dimLights(14, 5, NEO_GRB + NEO_KHZ800);\n\nstruct Paint {\n  float r, g, b;\n};\n\n// Morning, noon, evening, night\nconst Paint UPPER[] = { { 20, 30, 90 }, { 10, 50, 160 }, { 30, 12, 70 }, { 0, 0, 12 } };\nconst Paint HORIZON[] = { { 180, 70, 30 }, { 60, 110, 160 }, { 200, 45, 8 }, { 0, 4, 30 } };\n// Stars: column, row\nconst int STARS[][2] = { { 1, 1 }, { 4, 0 }, { 6, 1 }, { 3, 2 } };\n\nPaint mix(Paint a, Paint b, float share) {\n  return { a.r + (b.r - a.r) * share, a.g + (b.g - a.g) * share, a.b + (b.b - a.b) * share };\n}\n\nfloat lever(int pin) {\n  return constrain(analogRead(pin) / TOP, 0, 1);\n}\n\nuint32_t dim(Paint p, float light) {\n  return Adafruit_NeoPixel::Color(p.r * light, p.g * light, p.b * light);\n}\n\nvoid dot(int x, int y, Paint p, float light) {\n  sky.setPixelColor(y * 8 + x, dim(p, light));   // row 0 is the top one\n}\n\nvoid setup() {\n  sky.begin();\n  timeLights.begin();\n  dimLights.begin();\n}\n\nvoid loop() {\n  float day = lever(TIME_LEVER);\n  float light = lever(LIGHT_LEVER);\n  light *= light;\n\n  float moment = day * 3;           // 0 morning, 1 noon, 2 evening, 3 night\n  int from = min((int)moment, 2);\n  Paint upper = mix(UPPER[from], UPPER[from + 1], moment - from);\n  Paint horizon = mix(HORIZON[from], HORIZON[from + 1], moment - from);\n\n  for (int y = 0; y < 4; y++) {\n    for (int x = 0; x < 8; x++) dot(x, y, mix(upper, horizon, y / 3.0), light);\n  }\n  if (moment < 2.3) {               // the sun draws an arc\n    float way = moment / 2.3;\n    dot(way * 7.99, 3.5 - sin(way * PI) * 3.4, { 255, 200, 60 }, light);\n  }\n  if (moment > 2.5) {\n    for (auto& star : STARS) dot(star[0], star[1], { 140, 140, 140 }, light * (moment - 2.5) * 2);\n  }\n  sky.show();\n\n  timeLights.fill(dim(horizon, 0.3));\n  dimLights.fill(dim({ 90, 90, 90 }, 0.05 + light * 0.5));\n  timeLights.show();\n  dimLights.show();\n  delay(20);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Neden önce üç rengi karıştırıp sonra ışığı kıstık, tersini yapmadık?",
+    "en": "Why do we mix the three colours first and dim the light afterwards, and not the other way round?"
+   },
+   "answer": {
+    "tr": "Sonuç aynı sayı olurdu, ama ikinci kol o zaman dört anın sekiz rengini de bilmek zorunda kalırdı. Böyle her kolun tek bir işi vardır: biri rengi seçer, öteki ne kadar parlayacağını. Programda işleri ayırmak, yeni bir şey eklemeyi kolaylaştırır.",
+    "en": "The numbers would be the same, but the second lever would have to know all eight colours of the four moments. This way each lever has a single job: one chooses the colour, the other how bright it shines. Keeping jobs apart in a program makes it easy to add something new."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "time": {
+     "turned": 0
+    },
+    "light": {
+     "turned": 1
+    }
+   },
+   "run": 0.4,
+   "lit": {
+    "sky.31": "#ff632a",
+    "time.0": "#ff632a"
+   }
+  },
+  {
+   "hold": {
+    "time": {
+     "turned": 0.33
+    },
+    "light": {
+     "turned": 1
+    }
+   },
+   "run": 0.3,
+   "lit": {
+    "sky.0": "#1050ff",
+    "sky.3": "#ffc83c",
+    "sky.31": "#64b0ff"
+   }
+  },
+  {
+   "hold": {
+    "time": {
+     "turned": 1
+    },
+    "light": {
+     "turned": 1
+    }
+   },
+   "run": 0.3,
+   "lit": {
+    "sky.31": "#0922ff",
+    "sky.4": "#ffffff"
+   }
+  },
+  {
+   "hold": {
+    "time": {
+     "turned": 0
+    },
+    "light": {
+     "turned": 0
+    }
+   },
+   "run": 0.3,
+   "lit": {
+    "sky.31": false
+   }
+  }
+ ]
+}

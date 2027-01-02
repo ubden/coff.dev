@@ -1,0 +1,290 @@
+{
+ "id": "undo-and-redo",
+ "order": 970,
+ "minutes": 30,
+ "topic": "displays",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Geri al, ileri al",
+  "en": "Undo and redo"
+ },
+ "summary": {
+  "tr": "Tuşlarla çiz, yanlışını geri al, sonra vazgeçip ileri al. Çoğu boyama programında bu iki düğme iki listeyle çalışır.",
+  "en": "Draw with the keys, take a mistake back, then change your mind and bring it back. In most painting programs these two buttons work with two lists."
+ },
+ "project": {
+  "format": 1,
+  "name": "Undo and redo",
+  "items": [
+   {
+    "uid": "pad",
+    "item": "adafruit/macropad-rp2040",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": []
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Tuşlar",
+    "en": "The keys"
+   },
+   "text": {
+    "tr": "2, 4, 6 ve 8 numaralı tuşlar imleci yukarı, sola, sağa ve aşağı götürür. 10 geri alır, 12 ileri alır. Ekran da ışıklar da MacroPad'in üstünde; yalnız sh1106.py dosyasını yükle.",
+    "en": "Keys 2, 4, 6 and 8 move the cursor up, left, right and down. Key 10 is undo, key 12 is redo. Display and lights are on the MacroPad; only put the file sh1106.py on it."
+   }
+  },
+  {
+   "title": {
+    "tr": "Resim değil, yapılanlar",
+    "en": "Not the picture, the steps"
+   },
+   "text": {
+    "tr": "Program ekranı saklamaz, geçtiğin noktaları done listesinde tutar. Resim her seferinde listeden yeniden çizilir.",
+    "en": "The program does not keep the screen. It keeps the points you passed in the list done, and draws the picture from it each time."
+   }
+  },
+  {
+   "title": {
+    "tr": "Geri al",
+    "en": "Undo"
+   },
+   "text": {
+    "tr": "pop() listenin sonundaki noktayı çıkarır ve undone listesine koyar. Sona koyup sondan almaya yığın denir: son giren ilk çıkar.",
+    "en": "pop() takes the last point off the list, and it goes into the list undone. Putting on the end and taking from the end is called a stack: last in, first out."
+   }
+  },
+  {
+   "title": {
+    "tr": "İleri al",
+    "en": "Redo"
+   },
+   "text": {
+    "tr": "Aynı iş tersine: undone'dan alınır, done'a konur. Yeni bir çizgi çizersen undone silinir, çünkü artık başka bir resim çiziyorsun.",
+    "en": "The same thing backwards: taken from undone, put on done. Draw a new line and undone is emptied, because you are on another picture now."
+   }
+  },
+  {
+   "title": {
+    "tr": "Işıklar ne yapabileceğini gösterir",
+    "en": "The lights show what you can do"
+   },
+   "text": {
+    "tr": "Geri alınacak bir şey varsa 10'un altı kırmızı, ileri alınacak varsa 12'nin altı yeşil yanar.",
+    "en": "Key 10 is lit red while there is something to undo, key 12 green while there is something to redo."
+   }
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "from time import sleep_ms\nfrom machine import SPI, Pin\nfrom neopixel import NeoPixel\nfrom sh1106 import SH1106_SPI\n\nUNDO, REDO = 10, 12\nMOVES = {2: (0, -8), 4: (-8, 0), 6: (8, 0), 8: (0, 8)}\n\noled = SH1106_SPI(128, 64, SPI(1, sck=Pin(26), mosi=Pin(27)), Pin(24), Pin(23), Pin(22))\nlights = NeoPixel(Pin(19), 12)\nkeys = {number: Pin(number, Pin.IN, Pin.PULL_UP) for number in (*MOVES, UNDO, REDO)}\n\ndone = [(64, 32)]    # geçilen noktalar\nundone = []\n\n\ndef draw():\n    oled.fill(0)\n    for (x1, y1), (x2, y2) in zip(done, done[1:]):\n        oled.line(x1, y1, x2, y2, 1)\n    x, y = done[-1]\n    oled.fill_rect(x - 1, y - 1, 3, 3, 1)\n    oled.show()\n    for number in MOVES:\n        lights[number - 1] = (0, 0, 20)\n    lights[UNDO - 1] = (20, 0, 0) if len(done) > 1 else (0, 0, 0)\n    lights[REDO - 1] = (0, 20, 0) if undone else (0, 0, 0)\n    lights.write()\n\n\ndef wait_for_key():\n    while True:\n        for number, pin in keys.items():\n            if not pin.value():\n                return number\n        sleep_ms(5)\n\n\nwhile True:\n    draw()\n    number = wait_for_key()\n    if number in MOVES:\n        x = done[-1][0] + MOVES[number][0]\n        y = done[-1][1] + MOVES[number][1]\n        done.append((max(0, min(127, x)), max(0, min(63, y))))\n        undone.clear()\n    elif number == UNDO and len(done) > 1:\n        undone.append(done.pop())\n    elif number == REDO and undone:\n        done.append(undone.pop())\n    print('çizgi', len(done) - 1, 'geri alınan', len(undone))\n    while not keys[number].value():\n        sleep_ms(5)\n",
+  "en": "from time import sleep_ms\nfrom machine import SPI, Pin\nfrom neopixel import NeoPixel\nfrom sh1106 import SH1106_SPI\n\nUNDO, REDO = 10, 12\nMOVES = {2: (0, -8), 4: (-8, 0), 6: (8, 0), 8: (0, 8)}\n\noled = SH1106_SPI(128, 64, SPI(1, sck=Pin(26), mosi=Pin(27)), Pin(24), Pin(23), Pin(22))\nlights = NeoPixel(Pin(19), 12)\nkeys = {number: Pin(number, Pin.IN, Pin.PULL_UP) for number in (*MOVES, UNDO, REDO)}\n\ndone = [(64, 32)]    # the points passed so far\nundone = []\n\n\ndef draw():\n    oled.fill(0)\n    for (x1, y1), (x2, y2) in zip(done, done[1:]):\n        oled.line(x1, y1, x2, y2, 1)\n    x, y = done[-1]\n    oled.fill_rect(x - 1, y - 1, 3, 3, 1)\n    oled.show()\n    for number in MOVES:\n        lights[number - 1] = (0, 0, 20)\n    lights[UNDO - 1] = (20, 0, 0) if len(done) > 1 else (0, 0, 0)\n    lights[REDO - 1] = (0, 20, 0) if undone else (0, 0, 0)\n    lights.write()\n\n\ndef wait_for_key():\n    while True:\n        for number, pin in keys.items():\n            if not pin.value():\n                return number\n        sleep_ms(5)\n\n\nwhile True:\n    draw()\n    number = wait_for_key()\n    if number in MOVES:\n        x = done[-1][0] + MOVES[number][0]\n        y = done[-1][1] + MOVES[number][1]\n        done.append((max(0, min(127, x)), max(0, min(63, y))))\n        undone.clear()\n    elif number == UNDO and len(done) > 1:\n        undone.append(done.pop())\n    elif number == REDO and undone:\n        done.append(undone.pop())\n    print('lines', len(done) - 1, 'undone', len(undone))\n    while not keys[number].value():\n        sleep_ms(5)\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Liste saatlerce uzarsa bellek dolar. Programlar bunu nasıl çözer?",
+    "en": "If the list grows for hours the memory runs out. How do programs solve that?"
+   },
+   "answer": {
+    "tr": "Geri almayı sınırlarlar: liste 100 adımı geçince en eskisi atılır, resmin o kısmı artık geri alınamaz. Bu yüzden çoğu programda geri alma sayısının bir sınırı vardır.",
+    "en": "They limit undo: when the list has more than 100 steps the oldest is dropped, and that part of the picture can no longer be taken back. That is why most programs have a limit."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.3,
+   "drawn": {
+    "pad": [
+     0.05,
+     0.3
+    ]
+   },
+   "lit": {
+    "pad.1": true,
+    "pad.9": false,
+    "pad.11": false
+   }
+  },
+  {
+   "hold": {
+    "pad": {
+     "pressed": [
+      "GPIO6"
+     ]
+    }
+   },
+   "run": 0.06,
+   "said": "lines 1 undone 0"
+  },
+  {
+   "hold": {
+    "pad": {
+     "pressed": []
+    }
+   },
+   "run": 0.15,
+   "changed": [
+    "pad"
+   ]
+  },
+  {
+   "hold": {
+    "pad": {
+     "pressed": [
+      "GPIO6"
+     ]
+    }
+   },
+   "run": 0.06,
+   "said": "lines 2 undone 0"
+  },
+  {
+   "hold": {
+    "pad": {
+     "pressed": []
+    }
+   },
+   "run": 0.15
+  },
+  {
+   "hold": {
+    "pad": {
+     "pressed": [
+      "GPIO8"
+     ]
+    }
+   },
+   "run": 0.06,
+   "said": "lines 3 undone 0"
+  },
+  {
+   "hold": {
+    "pad": {
+     "pressed": []
+    }
+   },
+   "run": 0.15,
+   "drawn": {
+    "pad": [
+     0.25,
+     0.5
+    ]
+   },
+   "lit": {
+    "pad.9": "#ff0000",
+    "pad.11": false
+   }
+  },
+  {
+   "hold": {
+    "pad": {
+     "pressed": [
+      "GPIO10"
+     ]
+    }
+   },
+   "run": 0.06,
+   "said": "lines 2 undone 1"
+  },
+  {
+   "hold": {
+    "pad": {
+     "pressed": []
+    }
+   },
+   "run": 0.15,
+   "changed": [
+    "pad"
+   ],
+   "lit": {
+    "pad.11": "#00ff00"
+   }
+  },
+  {
+   "hold": {
+    "pad": {
+     "pressed": [
+      "GPIO10"
+     ]
+    }
+   },
+   "run": 0.06,
+   "said": "lines 1 undone 2"
+  },
+  {
+   "hold": {
+    "pad": {
+     "pressed": []
+    }
+   },
+   "run": 0.15
+  },
+  {
+   "hold": {
+    "pad": {
+     "pressed": [
+      "GPIO12"
+     ]
+    }
+   },
+   "run": 0.06,
+   "said": "lines 2 undone 1"
+  },
+  {
+   "hold": {
+    "pad": {
+     "pressed": []
+    }
+   },
+   "run": 0.15
+  },
+  {
+   "hold": {
+    "pad": {
+     "pressed": [
+      "GPIO2"
+     ]
+    }
+   },
+   "run": 0.06,
+   "said": "lines 3 undone 0"
+  },
+  {
+   "hold": {
+    "pad": {
+     "pressed": []
+    }
+   },
+   "run": 0.15,
+   "lit": {
+    "pad.11": false
+   }
+  },
+  {
+   "hold": {
+    "pad": {
+     "pressed": [
+      "GPIO12"
+     ]
+    }
+   },
+   "run": 0.06,
+   "said": "lines 3 undone 0"
+  },
+  {
+   "hold": {
+    "pad": {
+     "pressed": []
+    }
+   },
+   "run": 0.15
+  }
+ ]
+}

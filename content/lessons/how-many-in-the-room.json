@@ -1,0 +1,1362 @@
+{
+ "id": "how-many-in-the-room",
+ "order": 1061,
+ "minutes": 40,
+ "topic": "displays",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Odada kaç kişi var?",
+  "en": "How many are in the room?"
+ },
+ "summary": {
+  "tr": "Giren için bir düğme, çıkan için bir düğme: ekran içeride kaç kişi kaldığını gösterir.",
+  "en": "One button for coming in, one for going out: the display shows how many are still inside."
+ },
+ "project": {
+  "format": 1,
+  "name": "How many are in the room?",
+  "items": [
+   {
+    "uid": "adapter",
+    "item": "mean-well/sga12e05-p1j",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-830",
+    "at": [
+     142,
+     -30
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "enter",
+    "item": "generic/push-button-6mm",
+    "at": [
+     145.21,
+     -6.86
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     150.29,
+     7.43
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 10000
+    }
+   },
+   {
+    "uid": "c1",
+    "item": "generic/capacitor-ceramic",
+    "at": [
+     149.61,
+     -19.75
+    ],
+    "rot": 0,
+    "props": {
+     "nanofarads": 1000
+    }
+   },
+   {
+    "uid": "leave",
+    "item": "generic/push-button-6mm",
+    "at": [
+     157.91,
+     -6.86
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     162.99,
+     7.43
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 10000
+    }
+   },
+   {
+    "uid": "c2",
+    "item": "generic/capacitor-ceramic",
+    "at": [
+     162.31,
+     -19.75
+    ],
+    "rot": 0,
+    "props": {
+     "nanofarads": 1000
+    }
+   },
+   {
+    "uid": "clear",
+    "item": "generic/push-button-6mm",
+    "at": [
+     170.61,
+     -6.86
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r3",
+    "item": "generic/resistor",
+    "at": [
+     175.69,
+     7.43
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 10000
+    }
+   },
+   {
+    "uid": "tidy",
+    "item": "texas-instruments/sn74hc132n",
+    "at": [
+     192.4,
+     -11.59
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "count",
+    "item": "texas-instruments/cd40192be",
+    "at": [
+     216.53,
+     -12.86
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "write",
+    "item": "texas-instruments/cd4511be",
+    "at": [
+     239.39,
+     -12.86
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "rn",
+    "item": "bourns/4116r-1-331lf",
+    "at": [
+     259.71,
+     -12.86
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "face",
+    "item": "kingbright/sc56-11",
+    "at": [
+     281.7,
+     -13.495
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "adapter",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "adapter",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "L+49"
+    ],
+    "to": [
+     "bb",
+     "R+49"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "L-50"
+    ],
+    "to": [
+     "bb",
+     "R-50"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a1"
+    ],
+    "to": [
+     "bb",
+     "L-2"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "f4"
+    ],
+    "to": [
+     "bb",
+     "R-5"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "a6"
+    ],
+    "to": [
+     "bb",
+     "L-4"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "f9"
+    ],
+    "to": [
+     "bb",
+     "R-10"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "a17"
+    ],
+    "to": [
+     "bb",
+     "L-13"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "a24"
+    ],
+    "to": [
+     "bb",
+     "L-19"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "a34"
+    ],
+    "to": [
+     "bb",
+     "L-27"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "j28"
+    ],
+    "to": [
+     "bb",
+     "R-22"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "a27"
+    ],
+    "to": [
+     "bb",
+     "L-21"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "j33"
+    ],
+    "to": [
+     "bb",
+     "R-26"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "bb",
+     "j34"
+    ],
+    "to": [
+     "bb",
+     "R-27"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "bb",
+     "a43"
+    ],
+    "to": [
+     "bb",
+     "L-35"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "bb",
+     "a40"
+    ],
+    "to": [
+     "bb",
+     "L-32"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w18",
+    "from": [
+     "bb",
+     "a57"
+    ],
+    "to": [
+     "bb",
+     "L-46"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w19",
+    "from": [
+     "bb",
+     "a7"
+    ],
+    "to": [
+     "bb",
+     "L+5"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w20",
+    "from": [
+     "bb",
+     "a12"
+    ],
+    "to": [
+     "bb",
+     "L+9"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w21",
+    "from": [
+     "bb",
+     "a11"
+    ],
+    "to": [
+     "bb",
+     "L+8"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w22",
+    "from": [
+     "bb",
+     "j18"
+    ],
+    "to": [
+     "bb",
+     "R+14"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w23",
+    "from": [
+     "bb",
+     "j27"
+    ],
+    "to": [
+     "bb",
+     "R+21"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w24",
+    "from": [
+     "bb",
+     "j32"
+    ],
+    "to": [
+     "bb",
+     "R+25"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w25",
+    "from": [
+     "bb",
+     "j36"
+    ],
+    "to": [
+     "bb",
+     "R+29"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w26",
+    "from": [
+     "bb",
+     "a38"
+    ],
+    "to": [
+     "bb",
+     "L+31"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w27",
+    "from": [
+     "bb",
+     "a39"
+    ],
+    "to": [
+     "bb",
+     "L+32"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w28",
+    "from": [
+     "bb",
+     "c3"
+    ],
+    "to": [
+     "bb",
+     "c18"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w29",
+    "from": [
+     "bb",
+     "d18"
+    ],
+    "to": [
+     "bb",
+     "d19"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w30",
+    "from": [
+     "bb",
+     "a20"
+    ],
+    "to": [
+     "bb",
+     "a16"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w31",
+    "from": [
+     "bb",
+     "e16"
+    ],
+    "to": [
+     "bb",
+     "f16"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w32",
+    "from": [
+     "bb",
+     "i20"
+    ],
+    "to": [
+     "bb",
+     "i16"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w33",
+    "from": [
+     "bb",
+     "j20"
+    ],
+    "to": [
+     "bb",
+     "j19"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w34",
+    "from": [
+     "bb",
+     "d31"
+    ],
+    "to": [
+     "bb",
+     "d25"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w35",
+    "from": [
+     "bb",
+     "e25"
+    ],
+    "to": [
+     "bb",
+     "f25"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w36",
+    "from": [
+     "bb",
+     "j21"
+    ],
+    "to": [
+     "bb",
+     "j25"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w37",
+    "from": [
+     "bb",
+     "c8"
+    ],
+    "to": [
+     "bb",
+     "a21"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w38",
+    "from": [
+     "bb",
+     "b21"
+    ],
+    "to": [
+     "bb",
+     "b22"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w39",
+    "from": [
+     "bb",
+     "b23"
+    ],
+    "to": [
+     "bb",
+     "b26"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w40",
+    "from": [
+     "bb",
+     "e26"
+    ],
+    "to": [
+     "bb",
+     "f26"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w41",
+    "from": [
+     "bb",
+     "h22"
+    ],
+    "to": [
+     "bb",
+     "h26"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w42",
+    "from": [
+     "bb",
+     "g22"
+    ],
+    "to": [
+     "bb",
+     "g23"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w43",
+    "from": [
+     "bb",
+     "b30"
+    ],
+    "to": [
+     "bb",
+     "b35"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w44",
+    "from": [
+     "bb",
+     "e35"
+    ],
+    "to": [
+     "bb",
+     "f35"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w45",
+    "from": [
+     "bb",
+     "i24"
+    ],
+    "to": [
+     "bb",
+     "g35"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w46",
+    "from": [
+     "bb",
+     "j13"
+    ],
+    "to": [
+     "bb",
+     "j29"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w47",
+    "from": [
+     "bb",
+     "b29"
+    ],
+    "to": [
+     "bb",
+     "c42"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w48",
+    "from": [
+     "bb",
+     "a28"
+    ],
+    "to": [
+     "bb",
+     "a36"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w49",
+    "from": [
+     "bb",
+     "c32"
+    ],
+    "to": [
+     "bb",
+     "b37"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w50",
+    "from": [
+     "bb",
+     "c33"
+    ],
+    "to": [
+     "bb",
+     "b41"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w51",
+    "from": [
+     "bb",
+     "h37"
+    ],
+    "to": [
+     "bb",
+     "h44"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w52",
+    "from": [
+     "bb",
+     "c44"
+    ],
+    "to": [
+     "bb",
+     "c52"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w53",
+    "from": [
+     "bb",
+     "e52"
+    ],
+    "to": [
+     "bb",
+     "f52"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w54",
+    "from": [
+     "bb",
+     "j56"
+    ],
+    "to": [
+     "bb",
+     "j52"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w55",
+    "from": [
+     "bb",
+     "i38"
+    ],
+    "to": [
+     "bb",
+     "i45"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w56",
+    "from": [
+     "bb",
+     "a45"
+    ],
+    "to": [
+     "bb",
+     "a54"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w57",
+    "from": [
+     "bb",
+     "e54"
+    ],
+    "to": [
+     "bb",
+     "f54"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w58",
+    "from": [
+     "bb",
+     "i55"
+    ],
+    "to": [
+     "bb",
+     "i54"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w59",
+    "from": [
+     "bb",
+     "j39"
+    ],
+    "to": [
+     "bb",
+     "j46"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w60",
+    "from": [
+     "bb",
+     "b46"
+    ],
+    "to": [
+     "bb",
+     "b53"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w61",
+    "from": [
+     "bb",
+     "e53"
+    ],
+    "to": [
+     "bb",
+     "f53"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w62",
+    "from": [
+     "bb",
+     "i58"
+    ],
+    "to": [
+     "bb",
+     "i53"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w63",
+    "from": [
+     "bb",
+     "g40"
+    ],
+    "to": [
+     "bb",
+     "g47"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w64",
+    "from": [
+     "bb",
+     "a47"
+    ],
+    "to": [
+     "bb",
+     "a62"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w65",
+    "from": [
+     "bb",
+     "e62"
+    ],
+    "to": [
+     "bb",
+     "f62"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w66",
+    "from": [
+     "bb",
+     "i59"
+    ],
+    "to": [
+     "bb",
+     "i62"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w67",
+    "from": [
+     "bb",
+     "j41"
+    ],
+    "to": [
+     "bb",
+     "h48"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w68",
+    "from": [
+     "bb",
+     "d48"
+    ],
+    "to": [
+     "bb",
+     "a58"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w69",
+    "from": [
+     "bb",
+     "h42"
+    ],
+    "to": [
+     "bb",
+     "g49"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w70",
+    "from": [
+     "bb",
+     "a49"
+    ],
+    "to": [
+     "bb",
+     "a56"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w71",
+    "from": [
+     "bb",
+     "j43"
+    ],
+    "to": [
+     "bb",
+     "j50"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w72",
+    "from": [
+     "bb",
+     "c50"
+    ],
+    "to": [
+     "bb",
+     "b55"
+    ],
+    "color": "yellow"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "İki yönlü sayıcı",
+    "en": "A counter for both ways"
+   },
+   "text": {
+    "tr": "CD40192'nin iki saati var. CLOCK UP'a gelen her nabız bir ekler, CLOCK DOWN'a gelen her nabız bir eksiltir. Boştayken ikisi de 1'de durmalıdır.",
+    "en": "The CD40192 has two clocks. Every pulse at CLOCK UP adds one, every pulse at CLOCK DOWN takes one away. At rest both have to stay at 1."
+   },
+   "pins": [
+    [
+     "count",
+     "Q1"
+    ],
+    [
+     "count",
+     "Q2"
+    ],
+    [
+     "count",
+     "Q3"
+    ],
+    [
+     "count",
+     "Q4"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Düğmenin titremesi",
+    "en": "The stutter of a button"
+   },
+   "text": {
+    "tr": "Gerçek bir düğme birkaç milisaniye titrer ve bir kişiyi üç sayabilir. 10 kΩ × 1 µF = 10 ms bu titremeyi yutar. 74HC132'nin Schmitt girişi de yavaş yükselen gerilimden tek bir temiz adım yapar.",
+    "en": "A real button stutters for a few milliseconds and could count one person three times. 10 kΩ × 1 µF = 10 ms swallow that. The Schmitt input of the 74HC132 then turns the slowly rising voltage into a single clean step."
+   },
+   "pins": [
+    [
+     "enter",
+     "3"
+    ],
+    [
+     "c1",
+     "1"
+    ],
+    [
+     "tidy",
+     "1A"
+    ],
+    [
+     "tidy",
+     "4Y"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Rakam",
+    "en": "The digit"
+   },
+   "text": {
+    "tr": "Sayıcı dört bit verir, CD4511 onları ekranın yedi çizgisine çevirir. Her çizgi kendi 330 Ω'undan geçer: (5 − 0,9 − 1,9) V / 330 Ω = yaklaşık 7 mA.",
+    "en": "The counter gives four bits and the CD4511 turns them into the seven bars of the digit. Each bar has its own 330 Ω: (5 − 0.9 − 1.9) V / 330 Ω = about 7 mA."
+   },
+   "pins": [
+    [
+     "write",
+     "A"
+    ],
+    [
+     "write",
+     "a"
+    ],
+    [
+     "rn",
+     "16"
+    ],
+    [
+     "rn",
+     "1"
+    ],
+    [
+     "face",
+     "a"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Say",
+    "en": "Count"
+   },
+   "text": {
+    "tr": "Devreyi açınca sağdaki düğmeye bas, sayı 0 olsun: açılırken dolan kondansatörler de bir basış gibi görünür. Sonra girene soldaki, çıkana ortadaki düğmeyle bas. Sayı, düğmeyi bırakınca değişir.",
+    "en": "After switching on, press the right button to make the number 0: the filling capacitors look like a press too. Then press the left button for somebody coming in and the middle one for going out. The number changes when you let go."
+   },
+   "pins": [
+    [
+     "enter",
+     "1"
+    ],
+    [
+     "leave",
+     "1"
+    ],
+    [
+     "clear",
+     "1"
+    ],
+    [
+     "count",
+     "RESET"
+    ]
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "ask": {
+    "tr": "Ekran 0 iken biri daha çıkarsa ne görürsün?",
+    "en": "What do you see when the display is at 0 and one more goes out?"
+   },
+   "answer": {
+    "tr": "9. Sayıcı 0'dan geriye 9'a atlar ve BORROW bacağında kısa bir nabız verir. O nabız ikinci bir sayıcıyı, yani onlar hanesini sürer.",
+    "en": "9. The counter jumps back from 0 to 9 and gives a short pulse at its leg BORROW. That pulse drives a second counter for the tens."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "clear": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1,
+   "lit": {
+    "face.a": true,
+    "face.b": true,
+    "face.c": true,
+    "face.d": true,
+    "face.e": true,
+    "face.f": true,
+    "face.g": false
+   }
+  },
+  {
+   "hold": {
+    "clear": {},
+    "enter": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1,
+   "lit": {
+    "face.a": true,
+    "face.b": true,
+    "face.c": true,
+    "face.d": true,
+    "face.e": true,
+    "face.f": true,
+    "face.g": false
+   }
+  },
+  {
+   "hold": {
+    "enter": {}
+   },
+   "run": 0.1,
+   "lit": {
+    "face.a": false,
+    "face.b": true,
+    "face.c": true,
+    "face.d": false,
+    "face.e": false,
+    "face.f": false,
+    "face.g": false
+   }
+  },
+  {
+   "hold": {
+    "enter": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "enter": {}
+   },
+   "run": 0.1,
+   "lit": {
+    "face.a": true,
+    "face.b": true,
+    "face.c": false,
+    "face.d": true,
+    "face.e": true,
+    "face.f": false,
+    "face.g": true
+   }
+  },
+  {
+   "hold": {
+    "leave": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "leave": {}
+   },
+   "run": 0.1,
+   "lit": {
+    "face.a": false,
+    "face.b": true,
+    "face.c": true,
+    "face.d": false,
+    "face.e": false,
+    "face.f": false,
+    "face.g": false
+   }
+  },
+  {
+   "hold": {
+    "clear": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1,
+   "lit": {
+    "face.a": true,
+    "face.b": true,
+    "face.c": true,
+    "face.d": true,
+    "face.e": true,
+    "face.f": true,
+    "face.g": false
+   }
+  },
+  {
+   "hold": {
+    "clear": {},
+    "leave": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "leave": {}
+   },
+   "run": 0.1,
+   "lit": {
+    "face.a": true,
+    "face.b": true,
+    "face.c": true,
+    "face.d": false,
+    "face.e": false,
+    "face.f": true,
+    "face.g": true
+   }
+  },
+  {
+   "hold": {
+    "leave": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "leave": {}
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "leave": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "leave": {}
+   },
+   "run": 0.1,
+   "lit": {
+    "face.a": true,
+    "face.b": true,
+    "face.c": true,
+    "face.d": false,
+    "face.e": false,
+    "face.f": false,
+    "face.g": false
+   }
+  }
+ ]
+}

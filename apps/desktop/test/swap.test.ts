@@ -56,6 +56,11 @@ const TOLD: Record<string, { left?: number[]; fresh?: string[]; problem?: string
   'find-the-speed': { fresh: ['too-many-volts'] },
   // This ESP32 has no light that takes any colour.
   'bluetooth-terminal': { problem: 'RGB_BUILTIN' },
+  // The light is measured in time and not in volts, but the sensor can give any voltage.
+  'is-the-old-camera-on-time': { fresh: ['not-analog', 'bus-volts'] },
+  // The adapter that came in at VSYS of the Pico comes in at the 5 V pin, where USB is joined too.
+  'mushrooms-need-air': { fresh: ['own-supply'] },
+  'thirty-two-snowflakes': { fresh: ['power-peak'] },
   'inside-the-wire-library': { problem: 'TWCR', left: [1, 36] },
   'one-uno-asks-another': { fresh: ['bus-volts'] },
   // The PIO is a part of the chip of the Pico.
@@ -122,8 +127,8 @@ describe('the lessons on an ESP32', () => {
       const problem = plan.problem?.text.en.split('"')[1];
       const fresh = plan.fresh.filter((f) => f.rule !== 'weak-signal').map((f) => f.rule);
       expect(plan.silent).toBeUndefined();
-      // Only the batteries that feed the board do not suit this one: 9 V of the robots, 6 V of four cells and the lithium cell of the drones.
-      expect(plan.lost.filter((l) => ![9, 6, 3.7].includes(l.volts ?? 0))).toEqual([]);
+      // Only the batteries that feed the board do not suit this one: 9 V of the robots, 6 V of four cells, 4.5 V of three and the lithium cell of the drones.
+      expect(plan.lost.filter((l) => ![9, 6, 4.5, 3.7].includes(l.volts ?? 0))).toEqual([]);
       if (told) return expect([problem, plan.left.map((l) => l.line), fresh]).toEqual([told.problem, told.left ?? [], told.fresh ?? []]);
       if (problem) expect(onlyThere(problem, from), problem).toBe(true);
       if (fresh.length) expect([limitOf(from, 'logicVolts')?.value, fresh.filter((rule) => !LESS_VOLTS.includes(rule))]).toEqual([5, []]);

@@ -1,0 +1,463 @@
+{
+ "id": "lamp-with-a-timetable",
+ "order": 1002,
+ "minutes": 40,
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Zaman çizelgeli lamba",
+  "en": "A lamp with a timetable"
+ },
+ "summary": {
+  "tr": "Saatler bir metin dosyasında durur, röle lambayı o saatlerde açıp kapatır. Düğmeyle sen de karışabilirsin: dediğin, çizelgenin sonraki satırına kadar geçerli olur.",
+  "en": "The times are in a text file, and a relay switches the lamp at those times. You can step in with a button: what you say holds until the next line of the timetable."
+ },
+ "project": {
+  "format": 1,
+  "name": "A lamp with a timetable",
+  "items": [
+   {
+    "uid": "pi",
+    "item": "raspberry-pi/3-model-b-plus",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0,
+    "feed": "charger"
+   },
+   {
+    "uid": "relay",
+    "item": "dfrobot/dfr0473",
+    "at": [
+     -5.45,
+     -63.35
+    ],
+    "rot": 90
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     23.5,
+     -146.2
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     45.85,
+     -111.46
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 330
+    }
+   },
+   {
+    "uid": "lamp",
+    "item": "generic/led-5mm",
+    "at": [
+     54.98,
+     -126.94
+    ],
+    "rot": 0,
+    "props": {
+     "color": "white"
+    }
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     66.17,
+     -111.46
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 330
+    }
+   },
+   {
+    "uid": "lamp2",
+    "item": "generic/led-5mm",
+    "at": [
+     75.3,
+     -126.94
+    ],
+    "rot": 0,
+    "props": {
+     "color": "white"
+    }
+   },
+   {
+    "uid": "button",
+    "item": "generic/push-button-6mm",
+    "at": [
+     94.11,
+     -123.21
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "cells",
+    "item": "generic/battery-aa-4",
+    "at": [
+     -78,
+     -141.91
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "cells",
+     "+"
+    ],
+    "to": [
+     "relay",
+     "COM"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "cells",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "relay",
+     "NO"
+    ],
+    "to": [
+     "bb",
+     "L+6"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "a8"
+    ],
+    "to": [
+     "bb",
+     "L+7"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a13"
+    ],
+    "to": [
+     "bb",
+     "L-10"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "a16"
+    ],
+    "to": [
+     "bb",
+     "L+13"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "a21"
+    ],
+    "to": [
+     "bb",
+     "L-16"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "pi",
+     "5V_1"
+    ],
+    "to": [
+     "relay",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "pi",
+     "GND1"
+    ],
+    "to": [
+     "relay",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "pi",
+     "GPIO17"
+    ],
+    "to": [
+     "relay",
+     "D"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "pi",
+     "GPIO27"
+    ],
+    "to": [
+     "bb",
+     "a27"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "pi",
+     "GND7"
+    ],
+    "to": [
+     "bb",
+     "a29"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Röle bir anahtardır",
+    "en": "A relay is a switch"
+   },
+   "text": {
+    "tr": "Pi rölenin bobinine komut verir, bobin çekince COM ile NO birleşir. Lambanın devresi pillerden beslenir ve Pi'ye hiç değmez.",
+    "en": "The Pi gives an order to the coil of the relay, and the coil joins COM and NO. The circuit of the lamp runs on batteries and never touches the Pi."
+   },
+   "pins": [
+    [
+     "relay",
+     "D"
+    ],
+    [
+     "relay",
+     "COM"
+    ],
+    [
+     "relay",
+     "NO"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Yalnız pil ve adaptör",
+    "en": "Batteries and adapters only"
+   },
+   "text": {
+    "tr": "Bu röleyi evdeki prize bağlama. Prizdeki gerilim öldürebilir. Pil, USB ya da 12 V'luk bir adaptör bu iş için yeter.",
+    "en": "Do not connect this relay to a wall socket. That voltage can kill. Batteries, USB or a 12 V adapter are enough for this."
+   },
+   "pins": [
+    [
+     "cells",
+     "+"
+    ],
+    [
+     "cells",
+     "-"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Çizelge",
+    "en": "The timetable"
+   },
+   "text": {
+    "tr": "Dosyanın her satırında bir saat ve on ya da off vardır. \"07:00\" gibi yazılan saatler alfabetik sırada da doğru dizilir; program onları harf gibi karşılaştırır.",
+    "en": "Each line of the file has a time and on or off. Times written like \"07:00\" are also in the right order as letters, so the program can compare them as text."
+   },
+   "pins": [
+    [
+     "lamp",
+     "A"
+    ],
+    [
+     "lamp2",
+     "A"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Olayı değil durumu sor",
+    "en": "Ask for the state, not the event"
+   },
+   "text": {
+    "tr": "Program \"saat 17.00 oldu mu?\" diye beklemez; öyle yapsaydı o anda elektrik yoksa lamba hiç yanmazdı. \"Şimdi ne olmalı?\" diye sorar: şu andan önceki son satır geçerlidir.",
+    "en": "The program does not wait for \"is it 5 pm?\"; if the power were off at that moment, the lamp would stay dark. It asks \"what should be now?\": the last line before this moment counts."
+   },
+   "pins": [
+    [
+     "relay",
+     "D"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Elle değiştir",
+    "en": "Change it by hand"
+   },
+   "text": {
+    "tr": "Düğme lambayı hemen açar ya da kapatır. Çizelgedeki sonraki satır gelince program yeniden devralır.",
+    "en": "The button switches the lamp at once. When the next line of the timetable comes, the program takes over again."
+   },
+   "pins": [
+    [
+     "button",
+     "2"
+    ]
+   ]
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "from datetime import datetime, timedelta, timezone\nfrom pathlib import Path\nfrom time import sleep\nfrom gpiozero import Button, OutputDevice\n\nHOME = timezone(timedelta(hours=3))  # Greenwich'ten 3 saat ileri\nFILE = Path.home() / \"timetable.txt\"\nrelay = OutputDevice(17)\nbutton = Button(27)\n\nif not FILE.exists():\n    FILE.write_text(\"07:00 on\\n08:30 off\\n17:00 on\\n22:00 off\\n\")\n\ndef wanted(now):\n    table = [line.split() for line in FILE.read_text().splitlines()]\n    state = table[-1][1]  # ilk satırdan önce dünün sonuncusu geçerli\n    for clock, what in table:\n        if clock <= now:\n            state = what\n    return state\n\nbutton.when_pressed = relay.toggle\nlast = None\nwhile True:\n    now = f\"{datetime.now(HOME):%H:%M}\"\n    state = wanted(now)\n    if state != last:\n        relay.value = state == \"on\"\n        print(now, \"lamba\", state)\n        last = state\n    sleep(1)\n",
+  "en": "from datetime import datetime, timedelta, timezone\nfrom pathlib import Path\nfrom time import sleep\nfrom gpiozero import Button, OutputDevice\n\nHOME = timezone(timedelta(hours=3))  # 3 hours ahead of Greenwich\nFILE = Path.home() / \"timetable.txt\"\nrelay = OutputDevice(17)\nbutton = Button(27)\n\nif not FILE.exists():\n    FILE.write_text(\"07:00 on\\n08:30 off\\n17:00 on\\n22:00 off\\n\")\n\ndef wanted(now):\n    table = [line.split() for line in FILE.read_text().splitlines()]\n    state = table[-1][1]  # before the first line the last one of yesterday counts\n    for clock, what in table:\n        if clock <= now:\n            state = what\n    return state\n\nbutton.when_pressed = relay.toggle\nlast = None\nwhile True:\n    now = f\"{datetime.now(HOME):%H:%M}\"\n    state = wanted(now)\n    if state != last:\n        relay.value = state == \"on\"\n        print(now, \"lamp\", state)\n        last = state\n    sleep(1)\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Saat 03.00. Dosyadaki hiçbir saat 03.00'ten küçük değil. Lamba yanar mı?",
+    "en": "It is 3 am, and no time in the file is before 03:00. Is the lamp on?"
+   },
+   "answer": {
+    "tr": "Hayır. Döngü hiçbir satırı seçmez ve dünün son satırı olan \"22:00 off\" geçerli kalır.",
+    "en": "No. The loop picks no line, so the last one of yesterday, \"22:00 off\", still counts."
+   }
+  }
+ ],
+ "check": [
+  {
+   "clock": "2027-03-14T18:59:55Z",
+   "run": 1.5,
+   "lit": {
+    "lamp": true,
+    "lamp2": true
+   },
+   "said": "21:59 lamp on",
+   "milliamps": {
+    "r1.1": [
+     6,
+     11
+    ]
+   }
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.5,
+   "lit": {
+    "lamp": false
+   }
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 1,
+   "lit": {
+    "lamp": false,
+    "lamp2": false
+   },
+   "unsaid": "lamp"
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.5,
+   "lit": {
+    "lamp": true
+   }
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 3,
+   "lit": {
+    "lamp": false,
+    "lamp2": false
+   },
+   "said": "22:00 lamp off"
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.5,
+   "lit": {
+    "lamp": true
+   }
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 2,
+   "lit": {
+    "lamp": true
+   },
+   "unsaid": "lamp"
+  }
+ ]
+}

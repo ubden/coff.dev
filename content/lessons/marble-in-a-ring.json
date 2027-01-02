@@ -1,0 +1,489 @@
+{
+ "id": "marble-in-a-ring",
+ "order": 1098,
+ "minutes": 40,
+ "topic": "light",
+ "level": "middle",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Halkada yuvarlanan bilye",
+  "en": "A marble in a ring"
+ },
+ "summary": {
+  "tr": "Kutuyu eğ, ışıktan bir bilye halkada yokuş aşağı yuvarlanır. Onu yeşil kapıda bir saniye tut, kapı başka yere kaçar.",
+  "en": "Tilt the box, and a marble of light rolls downhill around the ring. Keep it in the green gate for one second and the gate jumps to another place."
+ },
+ "project": {
+  "format": 1,
+  "name": "A marble in a ring",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "pico",
+    "item": "raspberry-pi/pico-2",
+    "at": [
+     18.15,
+     1
+    ],
+    "rot": 270,
+    "feed": "charger"
+   },
+   {
+    "uid": "shift",
+    "item": "adafruit/bss138-level-shifter-4",
+    "at": [
+     59.845,
+     18.195
+    ],
+    "rot": 90
+   },
+   {
+    "uid": "lean",
+    "item": "adafruit/adxl343-breakout",
+    "at": [
+     25.3,
+     -39.78
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "ring",
+    "item": "sparkfun/lumini-ring-1",
+    "at": [
+     1.64,
+     70.3
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "supply",
+    "item": "mean-well/sga12e05-p1j",
+    "at": [
+     -17.6,
+     124.3
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "j5"
+    ],
+    "to": [
+     "bb",
+     "R+4"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "j3"
+    ],
+    "to": [
+     "bb",
+     "R-3"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "j28"
+    ],
+    "to": [
+     "bb",
+     "R+23"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "j23"
+    ],
+    "to": [
+     "bb",
+     "R-19"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a23"
+    ],
+    "to": [
+     "bb",
+     "L-19"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "a28"
+    ],
+    "to": [
+     "bb",
+     "L+23"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "R+9"
+    ],
+    "to": [
+     "lean",
+     "VIN"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "R-10"
+    ],
+    "to": [
+     "lean",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "j14"
+    ],
+    "to": [
+     "lean",
+     "SCL"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "j15"
+    ],
+    "to": [
+     "lean",
+     "SDA"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "j16"
+    ],
+    "to": [
+     "bb",
+     "j27"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "i17"
+    ],
+    "to": [
+     "bb",
+     "i26"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "supply",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "L+25"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "supply",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "L-25"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "bb",
+     "L-10"
+    ],
+    "to": [
+     "ring",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "bb",
+     "L+11"
+    ],
+    "to": [
+     "ring",
+     "5V"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "bb",
+     "a27"
+    ],
+    "to": [
+     "ring",
+     "DI"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w18",
+    "from": [
+     "bb",
+     "a26"
+    ],
+    "to": [
+     "ring",
+     "CI"
+    ],
+    "color": "yellow"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "20 ışık, 29 milimetre",
+    "en": "20 lights, 29 millimetres"
+   },
+   "text": {
+    "tr": "LuMini halkası bir madeni para kadardır. Işıkları NeoPixel değil APA102'dir: renk bir telden, saat vuruşu ikinci telden gelir. Böylece acele gerekmez, yavaş bir program da onu sürer; kötü yanı fazladan teldir. Tam beyazda 1,2 A çekip çok ısınır; program akımı 31 basamağın 3'ünde tutar, burada 25 mA yeter.",
+    "en": "The LuMini ring is as small as a coin. Its lights are not NeoPixels but APA102: the colour comes over one wire and the beat over a second one. So nothing has to hurry and even a slow program can drive it; the price is one more wire. At full white it takes 1.2 A and gets very hot; the program stays at step 3 of 31, and 25 mA are enough here."
+   },
+   "pins": [
+    [
+     "ring",
+     "DI"
+    ],
+    [
+     "ring",
+     "CI"
+    ],
+    [
+     "ring",
+     "5V"
+    ],
+    [
+     "ring",
+     "GND"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "3,3 V yetmez",
+    "en": "3.3 V is not enough"
+   },
+   "text": {
+    "tr": "Halka 5 V ile çalışırken ancak 3,5 V'tan sonrasını kesin 1 sayar, Pico ise 3,3 V verir: bugün çalışır, yarın titrer. Mavi çevirici iki hattı 5 V'a çıkarır. Bu ucuz parça hızlı sinyalde geride kalır; saniyede 800 bin bitle gelen NeoPixel onunla şaşabilir, 400 bin vuruşa indirdiğimiz bu halka ise şaşmaz. Halkayı adaptör, Pico'yu USB besler, GND'leri ortaktır.",
+    "en": "With a 5 V supply the ring only takes 3.5 V and more for a certain 1, but the Pico gives 3.3 V: it works today and flickers tomorrow. The blue shifter lifts both lines to 5 V. This cheap part falls behind when signals are fast; NeoPixels with their 800 thousand bits a second can get confused, but this ring, slowed down to 400 thousand beats, does not. The adapter feeds the ring and USB the Pico, and they share GND."
+   },
+   "pins": [
+    [
+     "shift",
+     "LV"
+    ],
+    [
+     "shift",
+     "HV"
+    ],
+    [
+     "shift",
+     "A1"
+    ],
+    [
+     "shift",
+     "B1"
+    ],
+    [
+     "shift",
+     "A2"
+    ],
+    [
+     "shift",
+     "B2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Hangi yan aşağıda?",
+    "en": "Which side is down?"
+   },
+   "text": {
+    "tr": "ADXL343 yerçekimini üç yönde ayrı ayrı ölçer. Düz dururken x ve y 0 okunur, 30 derece eğince 0,5 g. 0,14 mA çeker. Yerinde dönmeyi göremez, o iş jiroskop ister; eğim için ise elindeki bir MPU6050 de aynı işi görür.",
+    "en": "The ADXL343 measures gravity separately in three directions. Lying flat, x and y read 0, and tilted by 30 degrees 0.5 g. It takes 0.14 mA. It cannot see that it spins on the spot, that takes a gyroscope; for tilting, an MPU6050 that you already have does just as well."
+   },
+   "pins": [
+    [
+     "lean",
+     "VIN"
+    ],
+    [
+     "lean",
+     "GND"
+    ],
+    [
+     "lean",
+     "SDA"
+    ],
+    [
+     "lean",
+     "SCL"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Bilyeyi kim iter?",
+    "en": "Who pushes the marble?"
+   },
+   "text": {
+    "tr": "Bilye halkanın tepesindeyse eğim onu yana iter, yan taraftaysa aynı eğim onu halkaya bastırır. sin ve cos, itişin halka boyunca olan payını verir. Program saniyede 50 kez bu itişi hıza, hızı da yere ekler. Bilgisayar oyunlarındaki her top böyle yuvarlanır.",
+    "en": "At the top of the ring the tilt pushes the marble sideways, but at the side the same tilt only presses it against the ring. sin and cos give the share of the push that runs along the ring. 50 times a second the program adds this push to the speed, and the speed to the place. Every ball in a computer game rolls like this."
+   },
+   "pins": [
+    [
+     "pico",
+     "GP18"
+    ],
+    [
+     "pico",
+     "GP19"
+    ],
+    [
+     "pico",
+     "GP20"
+    ],
+    [
+     "pico",
+     "GP21"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Kutusu",
+    "en": "Its box"
+   },
+   "text": {
+    "tr": "Halkayla sensörü yuvarlak bir peynir kutusuna aynı yöne bakacak biçimde yapıştır, kapağın ortasını kesip yağlı kâğıt ger. Bilye yokuş yukarı gidiyorsa sensör ters duruyordur: x ve y'nin önüne eksi koy. Kapı her puandan sonra 7 ışık öteye kaçar: bir dakikada kaç puan alırsın?",
+    "en": "Glue the ring and the sensor into a round cheese box, facing the same way, cut out the middle of the lid and stretch baking paper over it. If the marble rolls uphill, the sensor sits the wrong way round: put a minus in front of x and y. After each point the gate jumps on by 7 lights: how many points do you get in one minute?"
+   }
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "from math import cos, pi, sin\nfrom struct import unpack\nfrom time import sleep_ms\nfrom machine import I2C, SPI, Pin\n\nLIGHTS = 20\nLEAN = 0x53\nSTEP = 0.02                 # saniyede 50 adım\nPULL = 200                  # 1 g bilyeyi bu kadar hızlandırır\nDRAG = 3                    # sürtünme; az olursa bilye durmaz\n\ni2c = I2C(0, sda=Pin(20), scl=Pin(21), freq=400000)\nspi = SPI(0, baudrate=400000, sck=Pin(18), mosi=Pin(19), miso=Pin(16))\ni2c.writeto_mem(LEAN, 0x2D, b\"\\x08\")      # ölçmeye başla\n\n\ndef show(colors):\n    data = bytearray(4)                   # dört sıfır: yeni resim geliyor\n    for r, g, b in colors:\n        data += bytes((0xE0 | 3, b, g, r))   # akım 3/31, sonra mavi, yeşil, kırmızı\n    spi.write(data + b\"\\xff\" * 4)\n\n\ndef apart(a, b):\n    # Halkada iki yer arasındaki kısa yol\n    return abs((a - b + LIGHTS / 2) % LIGHTS - LIGHTS / 2)\n\n\nplace = 0.0\nspeed = 0.0\ngate = 10\ninside = 0.0\npoints = 0\n\nwhile True:\n    x, y, z = unpack(\"<hhh\", i2c.readfrom_mem(LEAN, 0x32, 6))\n    x, y = x / 256, y / 256               # 256 adım 1 g'dir\n\n    # 0 numaralı ışık sağdadır, sayılar saatin tersine artar\n    angle = place * 2 * pi / LIGHTS\n    push = x * sin(angle) - y * cos(angle)\n    if abs(push) < 0.02:                  # masa hiç tam düz değildir\n        push = 0\n    speed += (push * PULL - speed * DRAG) * STEP\n    place = (place + speed * STEP) % LIGHTS\n\n    inside = inside + STEP if apart(place, gate) < 1.5 else 0\n    if inside >= 1:\n        points += 1\n        inside = 0\n        gate = (gate + 7) % LIGHTS\n        print(\"puan\", points)\n\n    colors = []\n    for n in range(LIGHTS):\n        near = max(0, 1 - apart(place, n))    # bilye iki ışığın arasındaysa ikisi de yanar\n        green = 40 if apart(n, gate) <= 1 else 0\n        colors.append((int(255 * near), max(green, int(160 * near)), int(60 * near)))\n    show(colors)\n    sleep_ms(int(STEP * 1000))\n",
+  "en": "from math import cos, pi, sin\nfrom struct import unpack\nfrom time import sleep_ms\nfrom machine import I2C, SPI, Pin\n\nLIGHTS = 20\nLEAN = 0x53\nSTEP = 0.02                 # 50 steps a second\nPULL = 200                  # 1 g makes the marble faster by this much\nDRAG = 3                    # friction; with less the marble never stops\n\ni2c = I2C(0, sda=Pin(20), scl=Pin(21), freq=400000)\nspi = SPI(0, baudrate=400000, sck=Pin(18), mosi=Pin(19), miso=Pin(16))\ni2c.writeto_mem(LEAN, 0x2D, b\"\\x08\")      # start measuring\n\n\ndef show(colors):\n    data = bytearray(4)                   # four zeros: a new picture comes\n    for r, g, b in colors:\n        data += bytes((0xE0 | 3, b, g, r))   # current 3/31, then blue, green, red\n    spi.write(data + b\"\\xff\" * 4)\n\n\ndef apart(a, b):\n    # The short way between two places on the ring\n    return abs((a - b + LIGHTS / 2) % LIGHTS - LIGHTS / 2)\n\n\nplace = 0.0\nspeed = 0.0\ngate = 10\ninside = 0.0\npoints = 0\n\nwhile True:\n    x, y, z = unpack(\"<hhh\", i2c.readfrom_mem(LEAN, 0x32, 6))\n    x, y = x / 256, y / 256               # 256 steps are 1 g\n\n    # Light 0 is on the right, the numbers grow against the clock\n    angle = place * 2 * pi / LIGHTS\n    push = x * sin(angle) - y * cos(angle)\n    if abs(push) < 0.02:                  # no table is perfectly flat\n        push = 0\n    speed += (push * PULL - speed * DRAG) * STEP\n    place = (place + speed * STEP) % LIGHTS\n\n    inside = inside + STEP if apart(place, gate) < 1.5 else 0\n    if inside >= 1:\n        points += 1\n        inside = 0\n        gate = (gate + 7) % LIGHTS\n        print(\"points\", points)\n\n    colors = []\n    for n in range(LIGHTS):\n        near = max(0, 1 - apart(place, n))    # between two lights both of them shine\n        green = 40 if apart(n, gate) <= 1 else 0\n        colors.append((int(255 * near), max(green, int(160 * near)), int(60 * near)))\n    show(colors)\n    sleep_ms(int(STEP * 1000))\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Kapı neden 5 değil de 7 ışık öteye kaçıyor?",
+    "en": "Why does the gate jump on by 7 lights and not by 5?"
+   },
+   "answer": {
+    "tr": "5 ile hep aynı dört yerde dönerdi, çünkü 20 sayısı 5'e tam bölünür. 7 ile 20'nin ortak böleni yoktur: kapı 20 puanda bütün yerlere birer kez uğrar. Dişli yapanlar da bunu kullanır, böylece aynı iki diş hep birbirini aşındırmaz.",
+    "en": "With 5 it would only go round the same four places, because 20 divides evenly by 5. 7 and 20 have no common divisor, so in 20 points the gate visits every place once. People who make gears use this too: the same two teeth then do not always wear each other down."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.4,
+   "lit": {
+    "ring.0": true,
+    "ring.5": false,
+    "ring.10": true
+   },
+   "unsaid": "points"
+  },
+  {
+   "hold": {
+    "lean": {
+     "sense": {
+      "pitch": -30,
+      "roll": 5
+     }
+    }
+   },
+   "run": 4,
+   "until": [
+    "points 1"
+   ],
+   "lit": {
+    "ring.0": false
+   }
+  },
+  {
+   "hold": {
+    "lean": {
+     "sense": {
+      "pitch": -30,
+      "roll": 5
+     }
+    }
+   },
+   "run": 1.5,
+   "lit": {
+    "ring.10": true,
+    "ring.11": true,
+    "ring.17": true,
+    "ring.14": false
+   }
+  }
+ ]
+}

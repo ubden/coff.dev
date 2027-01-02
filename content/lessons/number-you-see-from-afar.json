@@ -1,0 +1,307 @@
+{
+ "id": "number-you-see-from-afar",
+ "order": 959,
+ "minutes": 25,
+ "topic": "displays",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Uzaktan okunan numara",
+  "en": "A number seen from afar"
+ },
+ "summary": {
+  "tr": "Fırındaki sıra numarası gibi: düğmeye bas, numara artsın. Hazır harfler 8 nokta boyundadır, program onları dört kat büyütür.",
+  "en": "Like the queue number at a bakery: press the button and it goes up. Ready-made letters are 8 dots tall, and the program makes them four times larger."
+ },
+ "project": {
+  "format": 1,
+  "name": "A number seen from afar",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "pico",
+    "item": "raspberry-pi/pico",
+    "at": [
+     18.15,
+     1
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "next",
+    "item": "generic/push-button-6mm",
+    "at": [
+     65.53,
+     22.99
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "oled",
+    "item": "waveshare/oled-091-module",
+    "at": [
+     110,
+     6.9
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "a3"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "a20"
+    ],
+    "to": [
+     "bb",
+     "a25"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "a27"
+    ],
+    "to": [
+     "bb",
+     "L-21"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "j5"
+    ],
+    "to": [
+     "bb",
+     "R+3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "j3"
+    ],
+    "to": [
+     "bb",
+     "R-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "R+25"
+    ],
+    "to": [
+     "oled",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "R-24"
+    ],
+    "to": [
+     "oled",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "j20"
+    ],
+    "to": [
+     "oled",
+     "SDA"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "j19"
+    ],
+    "to": [
+     "oled",
+     "SCL"
+    ],
+    "color": "yellow"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Ekran ve düğme",
+    "en": "Display and button"
+   },
+   "text": {
+    "tr": "SDA GP16'ya, SCL GP17'ye gider, ekran 3,3 V ile beslenir. Düğme GP15 ile GND arasındadır. ssd1306.py dosyasını karta koy.",
+    "en": "SDA goes to GP16 and SCL to GP17, and the display runs on 3.3 V. The button sits between GP15 and GND. Put the file ssd1306.py on the board."
+   },
+   "pins": [
+    [
+     "oled",
+     "SDA"
+    ],
+    [
+     "oled",
+     "SCL"
+    ],
+    [
+     "oled",
+     "VCC"
+    ],
+    [
+     "oled",
+     "GND"
+    ],
+    [
+     "next",
+     "1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Gizli bir kağıda yaz",
+    "en": "Write on a hidden sheet"
+   },
+   "text": {
+    "tr": "small, ekranda görünmeyen 32 x 8 noktalık bir kağıttır. Numara önce oraya küçük harflerle yazılır.",
+    "en": "small is a sheet of 32 x 8 dots that nobody sees. The number is first written there in small letters."
+   }
+  },
+  {
+   "title": {
+    "tr": "Her nokta bir kare olsun",
+    "en": "Each dot becomes a square"
+   },
+   "text": {
+    "tr": "pixel(x, y) o noktanın yanıp yanmadığını söyler. Yanan her nokta için ekrana 4 x 4'lük bir kare çizilir: 32 x 4 = 128, tam ekranın eni.",
+    "en": "pixel(x, y) tells whether that dot is lit. For each lit dot a square of 4 x 4 goes onto the display: 32 x 4 = 128, just as wide as the display."
+   }
+  },
+  {
+   "title": {
+    "tr": "Başa sıfır koy",
+    "en": "Zeros in front"
+   },
+   "text": {
+    "tr": "{:03} sayıyı üç basamağa tamamlar: 7 yerine 007. Böylece numara yerinden oynamaz.",
+    "en": "{:03} fills the number up to three places: 007 instead of 7. So the number never moves about."
+   }
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "from time import sleep_ms\nfrom machine import I2C, Pin\nfrom framebuf import MONO_HLSB, FrameBuffer\nfrom ssd1306 import SSD1306_I2C\n\nbutton = Pin(15, Pin.IN, Pin.PULL_UP)\nscreen = SSD1306_I2C(128, 32, I2C(0, sda=Pin(16), scl=Pin(17)))\nsmall = FrameBuffer(bytearray(32), 32, 8, MONO_HLSB)\n\n\ndef big(words, size=4):\n    small.fill(0)\n    small.text(words, 0, 0)\n    screen.fill(0)\n    for y in range(8):\n        for x in range(32):\n            if small.pixel(x, y):\n                screen.fill_rect(x * size, y * size, size, size, 1)\n    screen.show()\n\n\nnumber = 0\nwhile True:\n    number = number % 999 + 1\n    words = 'A{:03}'.format(number)\n    big(words)\n    print('Sıradaki:', words)\n    while button.value():\n        sleep_ms(20)\n    while not button.value():\n        sleep_ms(20)\n",
+  "en": "from time import sleep_ms\nfrom machine import I2C, Pin\nfrom framebuf import MONO_HLSB, FrameBuffer\nfrom ssd1306 import SSD1306_I2C\n\nbutton = Pin(15, Pin.IN, Pin.PULL_UP)\nscreen = SSD1306_I2C(128, 32, I2C(0, sda=Pin(16), scl=Pin(17)))\nsmall = FrameBuffer(bytearray(32), 32, 8, MONO_HLSB)\n\n\ndef big(words, size=4):\n    small.fill(0)\n    small.text(words, 0, 0)\n    screen.fill(0)\n    for y in range(8):\n        for x in range(32):\n            if small.pixel(x, y):\n                screen.fill_rect(x * size, y * size, size, size, 1)\n    screen.show()\n\n\nnumber = 0\nwhile True:\n    number = number % 999 + 1\n    words = 'A{:03}'.format(number)\n    big(words)\n    print('Next:', words)\n    while button.value():\n        sleep_ms(20)\n    while not button.value():\n        sleep_ms(20)\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "128 x 64 noktalı bir ekranda iki satır dev yazı ister misin? size kaç olmalı?",
+    "en": "You want two lines of large letters on a display of 128 x 64 dots. What should size be?"
+   },
+   "answer": {
+    "tr": "Yine 4: bir satır 8 x 4 = 32 nokta boyunda olur, 64'e iki satır sığar. Her satırda 4 harf yer bulur.",
+    "en": "4 again: a line is 8 x 4 = 32 dots tall, so two of them fit into 64. Each line has room for 4 letters."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.3,
+   "said": "Next: A001",
+   "drawn": {
+    "oled": [
+     20,
+     50
+    ]
+   }
+  },
+  {
+   "hold": {
+    "next": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.15,
+   "unsaid": "Next"
+  },
+  {
+   "hold": {
+    "next": {}
+   },
+   "run": 0.2,
+   "said": "Next: A002",
+   "changed": [
+    "oled"
+   ],
+   "drawn": {
+    "oled": [
+     20,
+     50
+    ]
+   }
+  },
+  {
+   "hold": {
+    "next": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.15
+  },
+  {
+   "hold": {
+    "next": {}
+   },
+   "run": 0.2,
+   "said": "Next: A003",
+   "changed": [
+    "oled"
+   ]
+  }
+ ]
+}

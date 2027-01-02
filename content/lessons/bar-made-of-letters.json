@@ -1,0 +1,250 @@
+{
+ "id": "bar-made-of-letters",
+ "order": 951,
+ "minutes": 15,
+ "topic": "sensors",
+ "level": "first",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Yazıyla çizilen çubuk",
+  "en": "A bar drawn with text"
+ },
+ "summary": {
+  "tr": "Kolu it, seri ekranda # işaretlerinden bir çubuk uzasın. Ekran bağlamadan grafik çizmenin en kısa yolu.",
+  "en": "Push the lever and a bar of # signs grows in the serial monitor: the shortest way to a chart without any display."
+ },
+ "project": {
+  "format": 1,
+  "name": "A bar drawn with text",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "beetle",
+    "item": "dfrobot/beetle-rp2350",
+    "at": [
+     4.05,
+     13.96
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "lever",
+    "item": "seeed/grove-slide-potentiometer",
+    "at": [
+     108,
+     15.23
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "guard",
+    "item": "generic/resistor",
+    "at": [
+     37.59,
+     16.96
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 10000
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "a2"
+    ],
+    "to": [
+     "bb",
+     "L+2"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "a1"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "L+24"
+    ],
+    "to": [
+     "lever",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "L-25"
+    ],
+    "to": [
+     "lever",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "j5"
+    ],
+    "to": [
+     "bb",
+     "j14"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "j18"
+    ],
+    "to": [
+     "lever",
+     "OUT"
+    ],
+    "color": "yellow"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Kolu bağla",
+    "en": "Connect the lever"
+   },
+   "text": {
+    "tr": "Kolun yeri OUT pinine 0 ile 3,3 V arasında bir gerilim verir; GPIO26 bunu okur. Aradaki 10 kΩ, pin yanlışlıkla çıkış yapılırsa akımı 0,33 mA'da tutar. Beslemeyi 3V3 pininden al: 5 V verirsen OUT kartın dayanacağından yükseğe çıkar.",
+    "en": "The position of the lever puts a voltage from 0 to 3.3 V on OUT, and GPIO26 reads it. If the pin ever becomes an output by mistake, the 10 kΩ between them keep the current at 0.33 mA. Feed the lever from 3V3: with 5 V, OUT would go higher than the board can stand."
+   },
+   "pins": [
+    [
+     "lever",
+     "OUT"
+    ],
+    [
+     "lever",
+     "VCC"
+    ],
+    [
+     "lever",
+     "GND"
+    ],
+    [
+     "guard",
+     "1"
+    ],
+    [
+     "beetle",
+     "GPIO26"
+    ],
+    [
+     "beetle",
+     "3V3"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Yüzdeye çevir",
+    "en": "Turn it into per cent"
+   },
+   "text": {
+    "tr": "read_u16 0 ile 65535 arasında bir sayı verir. 100 ile çarpıp 65535'e bölersen yüzde çıkar. round en yakın tam sayıyı verir, çünkü bir işaret 19,7 kez yazılamaz.",
+    "en": "read_u16 gives a number from 0 to 65535. Times 100, divided by 65535, it is per cent. round gives the nearest whole number, because you cannot write a sign 19.7 times."
+   }
+  },
+  {
+   "title": {
+    "tr": "Yazıyı çarp",
+    "en": "Multiply a text"
+   },
+   "text": {
+    "tr": "Python'da yazı da çarpılır: '#' * 5, '#####' demektir. Kol ortadayken 40 yerin 20'si dolar.",
+    "en": "In Python you can multiply a text: '#' * 5 is '#####'. With the lever in the middle 20 of the 40 places are full."
+   }
+  },
+  {
+   "title": {
+    "tr": "Sütunları hizala",
+    "en": "Line up the columns"
+   },
+   "text": {
+    "tr": "{:3} sayıya üç karakterlik yer ayırır, {:<40} yazıyı sola yaslayıp boşlukla 40 karaktere tamamlar. Bu yüzden sağdaki çizgi hiç kaymaz.",
+    "en": "{:3} keeps room for three characters, {:<40} puts the text to the left and fills up with spaces to 40 characters. So the line on the right never moves."
+   }
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "from machine import ADC\nfrom time import sleep_ms\n\nlever = ADC(26)\n\nwhile True:\n    percent = round(lever.read_u16() * 100 / 65535)\n    signs = round(percent * 40 / 100)\n    print('{:3}% |{:<40}|'.format(percent, '#' * signs))\n    sleep_ms(200)\n",
+  "en": "from machine import ADC\nfrom time import sleep_ms\n\nlever = ADC(26)\n\nwhile True:\n    percent = round(lever.read_u16() * 100 / 65535)\n    signs = round(percent * 40 / 100)\n    print('{:3}% |{:<40}|'.format(percent, '#' * signs))\n    sleep_ms(200)\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Çubuk en çok 20 işaret uzasın istersen neleri değiştirirsin?",
+    "en": "You want the bar to be at most 20 signs long. What do you change?"
+   },
+   "answer": {
+    "tr": "İki yerdeki 40'ı: biri kaç işaret çizileceğini, öteki sağdaki çizginin yerini söyler.",
+    "en": "The 40 in two places: one says how many signs to draw, the other where the line on the right stands."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "lever": {
+     "turned": 0
+    }
+   },
+   "run": 0.5,
+   "said": "  0% |                                        |",
+   "unsaid": "#"
+  },
+  {
+   "hold": {
+    "lever": {
+     "turned": 0.5
+    }
+   },
+   "run": 0.5,
+   "said": "|####################                    |"
+  },
+  {
+   "hold": {
+    "lever": {
+     "turned": 1
+    }
+   },
+   "run": 0.5,
+   "said": "100% |########################################|"
+  }
+ ]
+}

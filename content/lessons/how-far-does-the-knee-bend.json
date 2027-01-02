@@ -1,0 +1,556 @@
+{
+ "id": "how-far-does-the-knee-bend",
+ "order": 1087,
+ "minutes": 60,
+ "topic": "sensors",
+ "level": "middle",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Dizim ne kadar büküldü?",
+  "en": "How far does the knee bend?"
+ },
+ "summary": {
+  "tr": "Alçıdan çıkan diz her gün biraz daha bükülmelidir. İki çıta ve bir mıknatıs açıyı ölçer, doğru yapılan her hareketi sayar.",
+  "en": "After a plaster cast the knee should bend a little more each day. Two slats and a magnet measure the angle and count every movement that was good."
+ },
+ "project": {
+  "format": 1,
+  "name": "How far does the knee bend?",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "xiao",
+    "item": "seeed/xiao-esp32c3",
+    "at": [
+     3.09,
+     14.65
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "hinge",
+    "item": "generic/as5600-module",
+    "at": [
+     34.5,
+     -41
+    ],
+    "rot": 90
+   },
+   {
+    "uid": "oled",
+    "item": "generic/ssd1306-128x64-i2c",
+    "at": [
+     30.35,
+     78.3
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "buzzer",
+    "item": "generic/buzzer-passive",
+    "at": [
+     63.79,
+     21.58
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r",
+    "item": "generic/resistor",
+    "at": [
+     55.37,
+     39.82
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 220
+    }
+   },
+   {
+    "uid": "button",
+    "item": "generic/push-button-6mm",
+    "at": [
+     35.05,
+     22.99
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "j3"
+    ],
+    "to": [
+     "bb",
+     "R+3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "j2"
+    ],
+    "to": [
+     "bb",
+     "R-2"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "L+25"
+    ],
+    "to": [
+     "bb",
+     "R+25"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "L-24"
+    ],
+    "to": [
+     "bb",
+     "R-24"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a5"
+    ],
+    "to": [
+     "bb",
+     "a17"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "e17"
+    ],
+    "to": [
+     "bb",
+     "f17"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "j17"
+    ],
+    "to": [
+     "hinge",
+     "SDA"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "b6"
+    ],
+    "to": [
+     "bb",
+     "a19"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "e19"
+    ],
+    "to": [
+     "bb",
+     "f19"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "j19"
+    ],
+    "to": [
+     "hinge",
+     "SCL"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "b17"
+    ],
+    "to": [
+     "oled",
+     "SDA"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "b19"
+    ],
+    "to": [
+     "oled",
+     "SCL"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "j4"
+    ],
+    "to": [
+     "bb",
+     "j21"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "f21"
+    ],
+    "to": [
+     "bb",
+     "e21"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "bb",
+     "a2"
+    ],
+    "to": [
+     "bb",
+     "c13"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "bb",
+     "a28"
+    ],
+    "to": [
+     "bb",
+     "L-23"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "bb",
+     "R+24"
+    ],
+    "to": [
+     "hinge",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w18",
+    "from": [
+     "oled",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "L+13"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w19",
+    "from": [
+     "hinge",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "R-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w20",
+    "from": [
+     "hinge",
+     "DIR"
+    ],
+    "to": [
+     "bb",
+     "R-17"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w21",
+    "from": [
+     "oled",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "L-12"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w22",
+    "from": [
+     "bb",
+     "a15"
+    ],
+    "to": [
+     "bb",
+     "L-13"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Dokunmadan açı ölçmek",
+    "en": "Measuring an angle without touching"
+   },
+   "text": {
+    "tr": "AS5600 üstünde dönen mıknatısın yönünü okur ve turu 4096 parçaya böler: bir adım 0,09 derecedir. Potansiyometrenin sürtünen parçası vardır, o eskir ve 270 dereceden sonra durur; bunun hiçbir parçası birbirine değmez. 6,5 mA çeker. Ama yüzü alttan üstten değil, çapından ikiye bölünmüş bir mıknatıs ister.",
+    "en": "The AS5600 reads the direction of a magnet that turns above it and cuts one turn into 4096 steps of 0.09 degrees. A potentiometer has a part that rubs, wears out and stops after 270 degrees; here nothing touches. It takes 6.5 mA. But it needs a magnet whose poles lie side by side on the round face, not top and bottom."
+   },
+   "pins": [
+    [
+     "hinge",
+     "SDA"
+    ],
+    [
+     "hinge",
+     "SCL"
+    ],
+    [
+     "hinge",
+     "DIR"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Menteşeyi yap",
+    "en": "Make the hinge"
+   },
+   "text": {
+    "tr": "İki ince tahta çıtayı bir cıvatayla birleştir. Mıknatısı dönen çıtaya, sensörü öbürüne yapıştır: aralarında 1-2 milimetre kalsın. Birini uyluğa, öbürünü baldıra yumuşak bantla sar; cıvata dizin yanına gelsin.",
+    "en": "Join two thin wooden slats with a bolt. Glue the magnet to the slat that turns and the sensor to the other one, 1 to 2 millimetres apart. Fix one to the thigh and one to the shin with soft bands; the bolt goes next to the knee."
+   },
+   "pins": [
+    [
+     "hinge",
+     "VCC"
+    ],
+    [
+     "hinge",
+     "GND"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Düz bacak sıfırdır",
+    "en": "A straight leg is zero"
+   },
+   "text": {
+    "tr": "Bacağını uzat ve düğmeye bas: program o açıyı sıfır sayar. Mıknatısın nasıl yapıştırıldığı böylece önemini yitirir. Bantlar biraz kayar, yani bacaktaki gerçek hata 0,09 değil 3 derece kadardır.",
+    "en": "Stretch your leg and press the button: the program takes this angle for zero. Then it does not matter how the magnet was glued. The bands slip a little, so the true error on a leg is not 0.09 but about 3 degrees."
+   },
+   "pins": [
+    [
+     "button",
+     "1"
+    ],
+    [
+     "xiao",
+     "D1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Hareketi say",
+    "en": "Count the movement"
+   },
+   "text": {
+    "tr": "Diz GOAL açısını geçince ses çıkar, ama hareket ancak bacak yeniden 15 derecenin altına inince sayılır. Yarım hareketler sayılmaz. En iyi açı ekranda kalır.",
+    "en": "When the knee passes the angle GOAL it beeps, but the movement only counts when the leg is below 15 degrees again. Half movements do not count. The best angle stays on the display."
+   },
+   "pins": [
+    [
+     "buzzer",
+     "+"
+    ],
+    [
+     "r",
+     "1"
+    ],
+    [
+     "r",
+     "2"
+    ],
+    [
+     "oled",
+     "SDA"
+    ],
+    [
+     "oled",
+     "SCL"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Önce sor",
+    "en": "Ask first"
+   },
+   "text": {
+    "tr": "GOAL sayısını fizyoterapistin söyler, tahmin etme. Acı başlarsa dur. Her günün en iyi açısını bir deftere yaz: iki haftada çizginin nasıl yükseldiğini görmek en iyi moraldir.",
+    "en": "The number GOAL comes from your physiotherapist, do not guess it. Stop when it hurts. Write the best angle of each day into a notebook: nothing cheers you up like a line that climbs for two weeks."
+   }
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "from time import sleep_ms\nfrom machine import I2C, PWM, Pin\nimport ssd1306\n\nHINGE = 0x36\nGOAL = 90            # derece; fizyoterapistin söyler\nSTRAIGHT = 15        # bunun altı düz bacaktır\n\ni2c = I2C(0, scl=Pin(7), sda=Pin(6), freq=400000)      # D5, D4\nscreen = ssd1306.SSD1306_I2C(128, 64, i2c)\nbutton = Pin(3, Pin.IN, Pin.PULL_UP)                   # D1\n\n\ndef beep(hertz, ms):\n    tone = PWM(Pin(10), freq=hertz, duty_u16=32768)    # D10\n    sleep_ms(ms)\n    tone.deinit()\n\n\ndef magnet_angle():\n    high, low = i2c.readfrom_mem(HINGE, 0x0C, 2)\n    return ((high & 0x0F) << 8 | low) * 360 / 4096\n\n\ndef magnet_is_near():\n    return i2c.readfrom_mem(HINGE, 0x0B, 1)[0] & 0x20\n\n\nzero = magnet_angle()\nbest = count = 0\nreached = False\n\nwhile True:\n    if not button.value():\n        zero = magnet_angle()\n        best = count = 0\n        reached = False\n    # 359 ile 1 derece arası 2 derecedir, 358 değil\n    bend = abs((magnet_angle() - zero + 180) % 360 - 180)\n    best = max(best, bend)\n    if bend >= GOAL and not reached:\n        reached = True\n        beep(1500, 80)\n    elif bend < STRAIGHT and reached:\n        reached = False\n        count += 1\n        beep(2000, 40)\n        print(count, \"hareket, en iyi\", round(best))\n\n    screen.fill(0)\n    if magnet_is_near():\n        screen.text(\"ACI {:3.0f}\".format(bend), 0, 0)\n        screen.fill_rect(0, 14, int(min(bend, 140) * 127 / 140), 14, 1)\n        screen.vline(int(GOAL * 127 / 140), 10, 22, 1)     # hedef çizgisi\n        screen.text(\"SAYI {}\".format(count), 0, 40)\n        screen.text(\"EN IYI {:.0f}\".format(best), 0, 54)\n    else:\n        screen.text(\"MIKNATIS YOK\", 0, 28)\n    screen.show()\n    sleep_ms(40)\n",
+  "en": "from time import sleep_ms\nfrom machine import I2C, PWM, Pin\nimport ssd1306\n\nHINGE = 0x36\nGOAL = 90            # degrees; your physiotherapist tells you\nSTRAIGHT = 15        # below this the leg is straight\n\ni2c = I2C(0, scl=Pin(7), sda=Pin(6), freq=400000)      # D5, D4\nscreen = ssd1306.SSD1306_I2C(128, 64, i2c)\nbutton = Pin(3, Pin.IN, Pin.PULL_UP)                   # D1\n\n\ndef beep(hertz, ms):\n    tone = PWM(Pin(10), freq=hertz, duty_u16=32768)    # D10\n    sleep_ms(ms)\n    tone.deinit()\n\n\ndef magnet_angle():\n    high, low = i2c.readfrom_mem(HINGE, 0x0C, 2)\n    return ((high & 0x0F) << 8 | low) * 360 / 4096\n\n\ndef magnet_is_near():\n    return i2c.readfrom_mem(HINGE, 0x0B, 1)[0] & 0x20\n\n\nzero = magnet_angle()\nbest = count = 0\nreached = False\n\nwhile True:\n    if not button.value():\n        zero = magnet_angle()\n        best = count = 0\n        reached = False\n    # from 359 to 1 degree it is 2 degrees, not 358\n    bend = abs((magnet_angle() - zero + 180) % 360 - 180)\n    best = max(best, bend)\n    if bend >= GOAL and not reached:\n        reached = True\n        beep(1500, 80)\n    elif bend < STRAIGHT and reached:\n        reached = False\n        count += 1\n        beep(2000, 40)\n        print(count, \"movements, best\", round(best))\n\n    screen.fill(0)\n    if magnet_is_near():\n        screen.text(\"ANGLE {:3.0f}\".format(bend), 0, 0)\n        screen.fill_rect(0, 14, int(min(bend, 140) * 127 / 140), 14, 1)\n        screen.vline(int(GOAL * 127 / 140), 10, 22, 1)     # the line of the goal\n        screen.text(\"COUNT {}\".format(count), 0, 40)\n        screen.text(\"BEST {:.0f}\".format(best), 0, 54)\n    else:\n        screen.text(\"NO MAGNET\", 0, 28)\n    screen.show()\n    sleep_ms(40)\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Mıknatıs düz bacakta 350 dereceyi gösteriyor, 90 derece bükünce 80'i. Program neden 270 değil 90 yazar?",
+    "en": "With a straight leg the magnet stands at 350 degrees, and after bending by 90 it stands at 80. Why does the program say 90 and not 270?"
+   },
+   "answer": {
+    "tr": "350'den sonra 360 gelir ve sayma sıfırdan başlar: 10 derece daha, sonra 80, toplam 90. Programdaki % 360 işlemi bu sıçramayı siler ve hep kısa yolu seçer. Saat 11'den 1'e iki saat geçtiğini de böyle hesaplarsın.",
+    "en": "After 350 comes 360, and counting starts at zero again: 10 degrees more, then 80, which makes 90. The step with % 360 in the program removes this jump and always takes the short way. You do the same when you know that it is two hours from 11 to 1 o'clock."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "hinge": {
+     "sense": {
+      "magnet": 350
+     }
+    }
+   },
+   "run": 0.6
+  },
+  {
+   "hold": {
+    "hinge": {
+     "sense": {
+      "magnet": 350
+     }
+    },
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.2,
+   "drawn": {
+    "oled": [
+     2,
+     12
+    ]
+   }
+  },
+  {
+   "hold": {
+    "hinge": {
+     "sense": {
+      "magnet": 81
+     }
+    },
+    "button": {}
+   },
+   "run": 0.5,
+   "unsaid": "movements"
+  },
+  {
+   "hold": {
+    "hinge": {
+     "sense": {
+      "magnet": 355
+     }
+    }
+   },
+   "run": 0.5,
+   "said": "1 movements, best 91"
+  },
+  {
+   "hold": {
+    "hinge": {
+     "sense": {
+      "magnet": 40
+     }
+    }
+   },
+   "run": 0.4
+  },
+  {
+   "hold": {
+    "hinge": {
+     "sense": {
+      "magnet": 352
+     }
+    }
+   },
+   "run": 0.4,
+   "unsaid": "movements"
+  }
+ ]
+}

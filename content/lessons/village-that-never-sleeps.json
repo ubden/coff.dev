@@ -1,0 +1,810 @@
+{
+ "id": "village-that-never-sleeps",
+ "order": 1085,
+ "minutes": 45,
+ "topic": "light",
+ "level": "middle",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Küçük köyün ışıkları",
+  "en": "The lights of a small village"
+ },
+ "summary": {
+  "tr": "Düğmeyi çevir, köyde saat ilerlesin: fırıncı üçte kalkar, çocuk dokuzda uyur, sokak lambası sabaha kadar yanar.",
+  "en": "Turn the knob and time passes in the village: the baker gets up at three, the child sleeps at nine, the street lamp burns till morning."
+ },
+ "project": {
+  "format": 1,
+  "name": "The lights of a small village",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-830",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "pico",
+    "item": "raspberry-pi/pico",
+    "at": [
+     16.79,
+     1.15
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "more",
+    "item": "adafruit/mcp23017-breakout",
+    "at": [
+     94.96,
+     -47.78
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "knob",
+    "item": "generic/potentiometer",
+    "at": [
+     46.85,
+     -37.6
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "h0",
+    "item": "generic/led-5mm",
+    "at": [
+     91.08,
+     23.19
+    ],
+    "rot": 180,
+    "props": {
+     "color": "yellow"
+    }
+   },
+   {
+    "uid": "r0",
+    "item": "generic/resistor",
+    "at": [
+     94.65,
+     19.65
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 470
+    }
+   },
+   {
+    "uid": "h1",
+    "item": "generic/led-5mm",
+    "at": [
+     98.7,
+     23.19
+    ],
+    "rot": 180,
+    "props": {
+     "color": "yellow"
+    }
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     102.27,
+     17.11
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 470
+    }
+   },
+   {
+    "uid": "h2",
+    "item": "generic/led-5mm",
+    "at": [
+     106.32,
+     23.19
+    ],
+    "rot": 180,
+    "props": {
+     "color": "yellow"
+    }
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     109.89,
+     19.65
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 470
+    }
+   },
+   {
+    "uid": "h3",
+    "item": "generic/led-5mm",
+    "at": [
+     113.94,
+     23.19
+    ],
+    "rot": 180,
+    "props": {
+     "color": "yellow"
+    }
+   },
+   {
+    "uid": "r3",
+    "item": "generic/resistor",
+    "at": [
+     117.51,
+     17.11
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 470
+    }
+   },
+   {
+    "uid": "h4",
+    "item": "generic/led-5mm",
+    "at": [
+     121.56,
+     23.19
+    ],
+    "rot": 180,
+    "props": {
+     "color": "yellow"
+    }
+   },
+   {
+    "uid": "r4",
+    "item": "generic/resistor",
+    "at": [
+     125.13,
+     19.65
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 470
+    }
+   },
+   {
+    "uid": "h5",
+    "item": "generic/led-5mm",
+    "at": [
+     129.18,
+     23.19
+    ],
+    "rot": 180,
+    "props": {
+     "color": "yellow"
+    }
+   },
+   {
+    "uid": "r5",
+    "item": "generic/resistor",
+    "at": [
+     132.75,
+     17.11
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 470
+    }
+   },
+   {
+    "uid": "h6",
+    "item": "generic/led-5mm",
+    "at": [
+     136.8,
+     23.19
+    ],
+    "rot": 180,
+    "props": {
+     "color": "yellow"
+    }
+   },
+   {
+    "uid": "r6",
+    "item": "generic/resistor",
+    "at": [
+     140.37,
+     19.65
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 470
+    }
+   },
+   {
+    "uid": "h7",
+    "item": "generic/led-5mm",
+    "at": [
+     144.42,
+     23.19
+    ],
+    "rot": 180,
+    "props": {
+     "color": "yellow"
+    }
+   },
+   {
+    "uid": "r7",
+    "item": "generic/resistor",
+    "at": [
+     147.99,
+     17.11
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 470
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "j5"
+    ],
+    "to": [
+     "bb",
+     "R+3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "j3"
+    ],
+    "to": [
+     "bb",
+     "R-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "R+25"
+    ],
+    "to": [
+     "bb",
+     "R+26"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "R-25"
+    ],
+    "to": [
+     "bb",
+     "R-26"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "knob",
+     "3"
+    ],
+    "to": [
+     "bb",
+     "R+10"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "j10"
+    ],
+    "to": [
+     "knob",
+     "2"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "R-7"
+    ],
+    "to": [
+     "knob",
+     "1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "R+24"
+    ],
+    "to": [
+     "more",
+     "VIN"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "R-24"
+    ],
+    "to": [
+     "more",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "j20"
+    ],
+    "to": [
+     "more",
+     "SDA"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "j19"
+    ],
+    "to": [
+     "more",
+     "SCL"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "more",
+     "GPA0"
+    ],
+    "to": [
+     "bb",
+     "j41"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "more",
+     "GPA1"
+    ],
+    "to": [
+     "bb",
+     "j44"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "more",
+     "GPA2"
+    ],
+    "to": [
+     "bb",
+     "j47"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "more",
+     "GPA3"
+    ],
+    "to": [
+     "bb",
+     "j50"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "more",
+     "GPA4"
+    ],
+    "to": [
+     "bb",
+     "j53"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "more",
+     "GPA5"
+    ],
+    "to": [
+     "bb",
+     "j56"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w18",
+    "from": [
+     "more",
+     "GPA6"
+    ],
+    "to": [
+     "bb",
+     "j59"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w19",
+    "from": [
+     "more",
+     "GPA7"
+    ],
+    "to": [
+     "bb",
+     "j62"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w20",
+    "from": [
+     "bb",
+     "i36"
+    ],
+    "to": [
+     "bb",
+     "R-29"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w21",
+    "from": [
+     "bb",
+     "i39"
+    ],
+    "to": [
+     "bb",
+     "R-31"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w22",
+    "from": [
+     "bb",
+     "i42"
+    ],
+    "to": [
+     "bb",
+     "R-34"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w23",
+    "from": [
+     "bb",
+     "i45"
+    ],
+    "to": [
+     "bb",
+     "R-36"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w24",
+    "from": [
+     "bb",
+     "i48"
+    ],
+    "to": [
+     "bb",
+     "R-39"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w25",
+    "from": [
+     "bb",
+     "i51"
+    ],
+    "to": [
+     "bb",
+     "R-41"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w26",
+    "from": [
+     "bb",
+     "i54"
+    ],
+    "to": [
+     "bb",
+     "R-44"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w27",
+    "from": [
+     "bb",
+     "i57"
+    ],
+    "to": [
+     "bb",
+     "R-46"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "İki telle on altı pin",
+    "en": "Sixteen pins on two wires"
+   },
+   "text": {
+    "tr": "MCP23017 kartına on altı giriş ya da çıkış ekler, kartın yalnız iki pinini alır. Adresi D0-D2 uçlarıyla değişir; sekiz tanesi yan yana 128 lamba yakar. Pico'da sekiz LED için pin zaten yeterdi; bu çip köy büyüyüp 26 pin bitince işe yarar.",
+    "en": "An MCP23017 adds sixteen inputs or outputs to your board and takes just two of its pins. Its address changes with the pins D0 to D2, so eight of them side by side light 128 lamps. A Pico has enough pins for eight LEDs anyway; this chip pays off when the village grows and the 26 pins run out."
+   },
+   "pins": [
+    [
+     "more",
+     "SDA"
+    ],
+    [
+     "more",
+     "SCL"
+    ],
+    [
+     "more",
+     "VIN"
+    ],
+    [
+     "more",
+     "GND"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Her pencereye az akım",
+    "en": "Little current for each window"
+   },
+   "text": {
+    "tr": "Çipin bir pini artıdan en çok 3 mA'i rahat verir. LED 2 V alır, direnç 1,3 ÷ 470 = 0,0028 A geçirir; küçük bir pencere için bol bol yeter. Motor ya da güç LED'i bu pinlere bağlanmaz. Ucuz kardeşi PCF8574 artıdan hemen hiç akım veremez, LED'leri ters bağlamak gerekir.",
+    "en": "A pin of this chip gives 3 mA from plus without trouble. The LED takes 2 V, and the resistor lets 1.3 ÷ 470 = 0.0028 A pass, plenty for a tiny window. Motors and power LEDs do not belong on these pins. Its cheap brother PCF8574 can hardly give any current from plus, so there you have to connect the LEDs the other way round."
+   },
+   "pins": [
+    [
+     "more",
+     "GPA0"
+    ],
+    [
+     "more",
+     "GPA7"
+    ],
+    [
+     "r0",
+     "1"
+    ],
+    [
+     "r0",
+     "2"
+    ],
+    [
+     "h0",
+     "A"
+    ],
+    [
+     "h0",
+     "K"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Evleri yap",
+    "en": "Build the houses"
+   },
+   "text": {
+    "tr": "Kibrit kutularından sekiz ev yap, pencerelerini kes, arkalarına yağlı kâğıt yapıştır. Her evin arkasından bir LED sok. LED'lerin bacaklarını ince kablolarla uzatabilirsin; birkaç metre hiç sorun olmaz.",
+    "en": "Make eight houses out of matchboxes, cut their windows and glue baking paper behind them. Push an LED into each house from the back. You can make the legs longer with thin wire; a few metres do no harm."
+   },
+   "pins": [
+    [
+     "h0",
+     "A"
+    ],
+    [
+     "h1",
+     "A"
+    ],
+    [
+     "h2",
+     "A"
+    ],
+    [
+     "h3",
+     "A"
+    ],
+    [
+     "h4",
+     "A"
+    ],
+    [
+     "h5",
+     "A"
+    ],
+    [
+     "h6",
+     "A"
+    ],
+    [
+     "h7",
+     "A"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Köyün saati sensin",
+    "en": "You are the clock"
+   },
+   "text": {
+    "tr": "Düğmenin bir turu bir gündür. Program her evin ışık saatlerini bir tablodan okur ve sekiz ışığı tek bir sayıyla birden değiştirir: her bit bir pencere. Kendi köyün için HOUSES tablosunu değiştir.",
+    "en": "One turn of the knob is one day. The program reads the hours of each house from a table and changes all eight lights at once with a single number: every bit is a window. Change the table HOUSES for a village of your own."
+   },
+   "pins": [
+    [
+     "knob",
+     "1"
+    ],
+    [
+     "knob",
+     "2"
+    ],
+    [
+     "knob",
+     "3"
+    ]
+   ]
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "from time import sleep_ms\nfrom machine import ADC, I2C, Pin\n\nMORE = 0x20                 # MCP23017'nin adresi\nDIRECTION_A = 0x00          # 0 olan bit çıkıştır\nLIGHTS_A = 0x12             # GPA0 - GPA7\n\n# Her evin ışık saatleri; 19'dan 2'ye gece yarısını geçer\nHOUSES = (\n    (\"fırıncı\", ((3, 8),)),\n    (\"çocuk\", ((7, 8), (18, 21))),\n    (\"çiftçi\", ((5, 7), (18, 22))),\n    (\"öğretmen\", ((6.5, 8), (17, 23))),\n    (\"öğrenci\", ((19, 2),)),\n    (\"gökbilimci\", ((22, 5),)),\n    (\"lokanta\", ((17, 0.5),)),\n    (\"sokak lambası\", ((18, 7),)),\n)\n\ni2c = I2C(0, sda=Pin(16), scl=Pin(17), freq=400000)\nknob = ADC(26)\ni2c.writeto_mem(MORE, DIRECTION_A, b\"\\x00\")\n\n\ndef is_lit(hour, times):\n    for start, end in times:\n        if start < end and start <= hour < end:\n            return True\n        if start > end and (hour >= start or hour < end):\n            return True\n    return False\n\n\nlast = -1\nwhile True:\n    hour = knob.read_u16() * 24 / 65536\n    lights = 0\n    awake = []\n    for number, (name, times) in enumerate(HOUSES):\n        if is_lit(hour, times):\n            lights |= 1 << number       # ilk ev GPA0'da\n            awake.append(name)\n    if lights != last:\n        last = lights\n        i2c.writeto_mem(MORE, LIGHTS_A, bytes([lights]))\n        print(\"{:02d}:{:02d}\".format(int(hour), int(hour * 60) % 60), \", \".join(awake) or \"herkes uyanık, güneş var\")\n    sleep_ms(50)\n",
+  "en": "from time import sleep_ms\nfrom machine import ADC, I2C, Pin\n\nMORE = 0x20                 # the address of the MCP23017\nDIRECTION_A = 0x00          # a bit that is 0 is an output\nLIGHTS_A = 0x12             # GPA0 to GPA7\n\n# When each house has light; 19 to 2 goes past midnight\nHOUSES = (\n    (\"baker\", ((3, 8),)),\n    (\"child\", ((7, 8), (18, 21))),\n    (\"farmer\", ((5, 7), (18, 22))),\n    (\"teacher\", ((6.5, 8), (17, 23))),\n    (\"student\", ((19, 2),)),\n    (\"astronomer\", ((22, 5),)),\n    (\"inn\", ((17, 0.5),)),\n    (\"street lamp\", ((18, 7),)),\n)\n\ni2c = I2C(0, sda=Pin(16), scl=Pin(17), freq=400000)\nknob = ADC(26)\ni2c.writeto_mem(MORE, DIRECTION_A, b\"\\x00\")\n\n\ndef is_lit(hour, times):\n    for start, end in times:\n        if start < end and start <= hour < end:\n            return True\n        if start > end and (hour >= start or hour < end):\n            return True\n    return False\n\n\nlast = -1\nwhile True:\n    hour = knob.read_u16() * 24 / 65536\n    lights = 0\n    awake = []\n    for number, (name, times) in enumerate(HOUSES):\n        if is_lit(hour, times):\n            lights |= 1 << number       # the first house is on GPA0\n            awake.append(name)\n    if lights != last:\n        last = lights\n        i2c.writeto_mem(MORE, LIGHTS_A, bytes([lights]))\n        print(\"{:02d}:{:02d}\".format(int(hour), int(hour * 60) % 60), \", \".join(awake) or \"the sun is up\")\n    sleep_ms(50)\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Köy gerçek saatle yaşasın istiyorsun. Ne eklersin, neyi çıkarırsın?",
+    "en": "You want the village to live by the real time. What do you add and what do you take out?"
+   },
+   "answer": {
+    "tr": "Düğmeyi çıkar, aynı iki tele bir DS3231 saat modülü ekle: adresi 0x68 olduğu için çipe karışmaz. hour değerini saatten ve dakikadan hesaplarsın. Evler her gün aynı anda yanmasın diye her saate birkaç dakikalık rastgele bir kayma ekle.",
+    "en": "Take the knob out and join a clock module DS3231 to the same two wires; its address is 0x68, so it does not get in the way of the chip. You work out hour from its hours and minutes. Add a few random minutes to each time, so that the houses do not switch at the same moment every day."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "knob": {
+     "turned": 0.5
+    }
+   },
+   "run": 0.3,
+   "lit": {
+    "h0": false,
+    "h1": false,
+    "h2": false,
+    "h3": false,
+    "h4": false,
+    "h5": false,
+    "h6": false,
+    "h7": false
+   },
+   "said": "the sun is up"
+  },
+  {
+   "hold": {
+    "knob": {
+     "turned": 0.8333
+    }
+   },
+   "run": 0.2,
+   "lit": {
+    "h0": false,
+    "h1": true,
+    "h2": true,
+    "h3": true,
+    "h4": true,
+    "h5": false,
+    "h6": true,
+    "h7": true
+   }
+  },
+  {
+   "hold": {
+    "knob": {
+     "turned": 0.1458
+    }
+   },
+   "run": 0.2,
+   "lit": {
+    "h0": true,
+    "h1": false,
+    "h2": false,
+    "h3": false,
+    "h4": false,
+    "h5": true,
+    "h6": false,
+    "h7": true
+   },
+   "said": "baker, astronomer, street lamp",
+   "milliamps": {
+    "h0.A": [
+     2,
+     3.5
+    ]
+   }
+  },
+  {
+   "hold": {
+    "knob": {
+     "turned": 0.3125
+    }
+   },
+   "run": 0.2,
+   "lit": {
+    "h0": true,
+    "h1": true,
+    "h2": false,
+    "h3": true,
+    "h4": false,
+    "h5": false,
+    "h6": false,
+    "h7": false
+   },
+   "said": "07:"
+  }
+ ]
+}

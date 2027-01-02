@@ -1,0 +1,281 @@
+{
+ "id": "the-same-backwards",
+ "order": 953,
+ "minutes": 20,
+ "level": "first",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Tersi de aynı",
+  "en": "The same backwards"
+ },
+ "summary": {
+  "tr": "\"kayak\" tersten de kayak. Bir sözcük ya da cümle yaz: tersi aynıysa yeşil LED yanar, değilse kırmızı.",
+  "en": "\"level\" is level backwards too. Type a word or a sentence: green means it reads the same both ways, red means it does not."
+ },
+ "project": {
+  "format": 1,
+  "name": "The same backwards",
+  "items": [
+   {
+    "uid": "metro",
+    "item": "adafruit/metro-rp2350",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     14.04,
+     -76.3
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     31.31,
+     -39.02
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 470
+    }
+   },
+   {
+    "uid": "green",
+    "item": "generic/led-5mm",
+    "at": [
+     40.44,
+     -57.04
+    ],
+    "rot": 0,
+    "props": {
+     "color": "green"
+    }
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     56.71,
+     -39.02
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 470
+    }
+   },
+   {
+    "uid": "red",
+    "item": "generic/led-5mm",
+    "at": [
+     65.84,
+     -57.04
+    ],
+    "rot": 0,
+    "props": {
+     "color": "red"
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "metro",
+     "D6"
+    ],
+    "to": [
+     "bb",
+     "a6"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "metro",
+     "D5"
+    ],
+    "to": [
+     "bb",
+     "a16"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "metro",
+     "GND_1"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "a11"
+    ],
+    "to": [
+     "bb",
+     "L-8"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a21"
+    ],
+    "to": [
+     "bb",
+     "L-16"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Yeşil ve kırmızı",
+    "en": "Green and red"
+   },
+   "text": {
+    "tr": "Yeşil LED D6'ya, kırmızı LED D5'e bağlı. Her birinin önünde 470 Ω var: içlerinden 3 mA kadar akım geçer.",
+    "en": "The green LED is on D6, the red one on D5. Each has 470 Ω in front of it, so about 3 mA flow."
+   },
+   "pins": [
+    [
+     "green",
+     "A"
+    ],
+    [
+     "red",
+     "A"
+    ],
+    [
+     "metro",
+     "D6"
+    ],
+    [
+     "metro",
+     "D5"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Yalnız harfler kalsın",
+    "en": "Keep only the letters"
+   },
+   "text": {
+    "tr": "Boşluk, kesme işareti ve büyük harf oyunu bozar. lower hepsini küçük harf yapar, isalpha harf olmayanı eler. Kartın Python'u ş, ğ, ı, ö, ü ve ç harflerini tanımaz, onlar da elenir.",
+    "en": "Spaces, marks and capital letters spoil the game. lower makes all letters small, isalpha drops whatever is not a letter. The Python of a board knows only the 26 plain letters, so é and ü are dropped too."
+   }
+  },
+  {
+   "title": {
+    "tr": "Ters çevir",
+    "en": "Turn it round"
+   },
+   "text": {
+    "tr": "reversed harfleri sondan başa verir, join onları yeniden bir yazı yapar. Gerisi tek bir karşılaştırma: ==.",
+    "en": "reversed hands out the letters from the end to the start, join makes a text of them again. The rest is one comparison: ==."
+   }
+  },
+  {
+   "title": {
+    "tr": "Yaz ve gör",
+    "en": "Type and see"
+   },
+   "text": {
+    "tr": "\"Ey Edip Adana'da pide ye\" yaz. Program yazıyı okuyana kadar input satırında bekler.",
+    "en": "Type \"Never odd or even\". Until you do, the program waits at the line with input."
+   }
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "from machine import Pin\n\ngreen = Pin(6, Pin.OUT)\nred = Pin(5, Pin.OUT)\n\nwhile True:\n    text = input('Bir şey yaz: ')\n    letters = ''.join(c for c in text.lower() if c.isalpha())\n    backwards = ''.join(reversed(letters))\n    same = len(letters) > 0 and letters == backwards\n    green.value(same)\n    red.value(not same)\n    print(letters, '<->', backwards, '- tersi de aynı' if same else '')\n",
+  "en": "from machine import Pin\n\ngreen = Pin(6, Pin.OUT)\nred = Pin(5, Pin.OUT)\n\nwhile True:\n    text = input('Type something: ')\n    letters = ''.join(c for c in text.lower() if c.isalpha())\n    backwards = ''.join(reversed(letters))\n    same = len(letters) > 0 and letters == backwards\n    green.value(same)\n    red.value(not same)\n    print(letters, '<->', backwards, '- the same' if same else '')\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Programdan len(letters) > 0 çıkarılırsa, boş satıra hangi LED yanar?",
+    "en": "Without len(letters) > 0, which LED answers an empty line?"
+   },
+   "answer": {
+    "tr": "Yeşil. Boş yazının tersi de boştur, ikisi eşittir. Bilgisayar için bu doğrudur, sana göreyse ortada sözcük yoktur.",
+    "en": "The green one. Nothing backwards is still nothing, and the two are equal. That is true for a computer, but for you there is no word at all."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.3,
+   "said": ":",
+   "lit": {
+    "green": false,
+    "red": false
+   }
+  },
+  {
+   "send": "level",
+   "run": 0.3,
+   "said": "level <-> level - the same",
+   "lit": {
+    "green": true,
+    "red": false
+   }
+  },
+  {
+   "send": "robot",
+   "run": 0.3,
+   "said": "robot <-> tobor",
+   "unsaid": "same",
+   "lit": {
+    "green": false,
+    "red": true
+   }
+  },
+  {
+   "send": "Ey Edip Adana'da pide ye",
+   "run": 0.3,
+   "said": "the same",
+   "lit": {
+    "green": true,
+    "red": false
+   }
+  },
+  {
+   "send": "Never odd or even",
+   "run": 0.3,
+   "said": "neveroddoreven <-> neveroddoreven - the same",
+   "lit": {
+    "green": true
+   }
+  },
+  {
+   "send": "123",
+   "run": 0.3,
+   "unsaid": "same",
+   "lit": {
+    "green": false,
+    "red": true
+   }
+  }
+ ]
+}

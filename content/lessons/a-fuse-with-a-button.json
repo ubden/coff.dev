@@ -1,0 +1,925 @@
+{
+ "id": "a-fuse-with-a-button",
+ "order": 1062,
+ "minutes": 35,
+ "topic": "power",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Düğmeli sigorta",
+  "en": "A fuse with a button"
+ },
+ "summary": {
+  "tr": "Akım 0,26 amperi geçince devre kendini keser; hatayı giderip düğmeye basınca yeniden çalışır.",
+  "en": "When the current goes above 0.26 amperes the circuit cuts itself off; repair the fault, press the button and it runs again."
+ },
+ "project": {
+  "format": 1,
+  "name": "A fuse with a button",
+  "items": [
+   {
+    "uid": "adapter",
+    "item": "mean-well/sga12e05-p1j",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-830",
+    "at": [
+     142,
+     -30
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "q1",
+    "item": "infineon/irlz44n",
+    "at": [
+     145.79,
+     -23.09
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "shunt",
+    "item": "generic/resistor",
+    "at": [
+     152.83,
+     9.97
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 1
+    }
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     168.07,
+     7.43
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 100
+    }
+   },
+   {
+    "uid": "lamp",
+    "item": "generic/led-5mm",
+    "at": [
+     177.2,
+     -10.59
+    ],
+    "rot": 0,
+    "props": {
+     "color": "white"
+    }
+   },
+   {
+    "uid": "mistake",
+    "item": "generic/toggle-switch",
+    "at": [
+     193.15,
+     46.6
+    ],
+    "rot": 180
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     190.93,
+     7.43
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 10
+    }
+   },
+   {
+    "uid": "r3",
+    "item": "generic/resistor",
+    "at": [
+     206.17,
+     7.43
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 18000
+    }
+   },
+   {
+    "uid": "r4",
+    "item": "generic/resistor",
+    "at": [
+     216.33,
+     4.89
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 1000
+    }
+   },
+   {
+    "uid": "watch",
+    "item": "texas-instruments/lm2901n",
+    "at": [
+     233.04,
+     -11.59
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "keep",
+    "item": "texas-instruments/sn74hc00n",
+    "at": [
+     253.36,
+     -11.59
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "again",
+    "item": "generic/push-button-6mm",
+    "at": [
+     269.67,
+     -6.86
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r6",
+    "item": "generic/resistor",
+    "at": [
+     269.67,
+     -10.35
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 10000
+    }
+   },
+   {
+    "uid": "c1",
+    "item": "generic/capacitor-ceramic",
+    "at": [
+     220.73,
+     -9.59
+    ],
+    "rot": 0,
+    "props": {
+     "nanofarads": 100
+    }
+   },
+   {
+    "uid": "r5",
+    "item": "generic/resistor",
+    "at": [
+     279.83,
+     -12.89
+    ],
+    "rot": 180,
+    "props": {
+     "ohms": 10000
+    }
+   },
+   {
+    "uid": "r7",
+    "item": "generic/resistor",
+    "at": [
+     279.83,
+     4.89
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 1000
+    }
+   },
+   {
+    "uid": "blown",
+    "item": "generic/led-5mm",
+    "at": [
+     288.96,
+     -10.59
+    ],
+    "rot": 0,
+    "props": {
+     "color": "red"
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "adapter",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "adapter",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "L+49"
+    ],
+    "to": [
+     "bb",
+     "R+49"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "L-50"
+    ],
+    "to": [
+     "bb",
+     "R-50"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a10"
+    ],
+    "to": [
+     "bb",
+     "L+7"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "mistake",
+     "2"
+    ],
+    "to": [
+     "bb",
+     "L+17"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "a25"
+    ],
+    "to": [
+     "bb",
+     "L+20"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "a36"
+    ],
+    "to": [
+     "bb",
+     "L+29"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "j42"
+    ],
+    "to": [
+     "bb",
+     "R+34"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "j54"
+    ],
+    "to": [
+     "bb",
+     "R+44"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "b8"
+    ],
+    "to": [
+     "bb",
+     "L-6"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "a33"
+    ],
+    "to": [
+     "bb",
+     "L-26"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "j36"
+    ],
+    "to": [
+     "bb",
+     "R-29"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "a38"
+    ],
+    "to": [
+     "bb",
+     "L-31"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "bb",
+     "a37"
+    ],
+    "to": [
+     "bb",
+     "L-30"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "bb",
+     "j39"
+    ],
+    "to": [
+     "bb",
+     "R-31"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "bb",
+     "j40"
+    ],
+    "to": [
+     "bb",
+     "R-32"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w18",
+    "from": [
+     "bb",
+     "j37"
+    ],
+    "to": [
+     "bb",
+     "R-30"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w19",
+    "from": [
+     "bb",
+     "j38"
+    ],
+    "to": [
+     "bb",
+     "R-28"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w20",
+    "from": [
+     "bb",
+     "a48"
+    ],
+    "to": [
+     "bb",
+     "L-39"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w21",
+    "from": [
+     "bb",
+     "j47"
+    ],
+    "to": [
+     "bb",
+     "R-38"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w22",
+    "from": [
+     "bb",
+     "j46"
+    ],
+    "to": [
+     "bb",
+     "R-37"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w23",
+    "from": [
+     "bb",
+     "j44"
+    ],
+    "to": [
+     "bb",
+     "R-36"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w24",
+    "from": [
+     "bb",
+     "j43"
+    ],
+    "to": [
+     "bb",
+     "R-35"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w25",
+    "from": [
+     "bb",
+     "a52"
+    ],
+    "to": [
+     "bb",
+     "L-42"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w26",
+    "from": [
+     "bb",
+     "a32"
+    ],
+    "to": [
+     "bb",
+     "L-25"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w27",
+    "from": [
+     "bb",
+     "a59"
+    ],
+    "to": [
+     "bb",
+     "L-48"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w28",
+    "from": [
+     "mistake",
+     "3"
+    ],
+    "to": [
+     "bb",
+     "a19"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w29",
+    "from": [
+     "bb",
+     "d3"
+    ],
+    "to": [
+     "bb",
+     "d15"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w30",
+    "from": [
+     "bb",
+     "c15"
+    ],
+    "to": [
+     "bb",
+     "c23"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w31",
+    "from": [
+     "bb",
+     "b4"
+    ],
+    "to": [
+     "bb",
+     "b39"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w32",
+    "from": [
+     "bb",
+     "a29"
+    ],
+    "to": [
+     "bb",
+     "a40"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w33",
+    "from": [
+     "bb",
+     "c34"
+    ],
+    "to": [
+     "bb",
+     "c42"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w34",
+    "from": [
+     "bb",
+     "a42"
+    ],
+    "to": [
+     "bb",
+     "a53"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w35",
+    "from": [
+     "bb",
+     "e53"
+    ],
+    "to": [
+     "bb",
+     "f53"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w36",
+    "from": [
+     "bb",
+     "i58"
+    ],
+    "to": [
+     "bb",
+     "i53"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w37",
+    "from": [
+     "bb",
+     "d50"
+    ],
+    "to": [
+     "bb",
+     "d45"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w38",
+    "from": [
+     "bb",
+     "b45"
+    ],
+    "to": [
+     "bb",
+     "a31"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w39",
+    "from": [
+     "bb",
+     "a47"
+    ],
+    "to": [
+     "bb",
+     "a43"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w40",
+    "from": [
+     "bb",
+     "c47"
+    ],
+    "to": [
+     "bb",
+     "a2"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w41",
+    "from": [
+     "bb",
+     "c44"
+    ],
+    "to": [
+     "bb",
+     "c46"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w42",
+    "from": [
+     "bb",
+     "d46"
+    ],
+    "to": [
+     "bb",
+     "a54"
+    ],
+    "color": "orange"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Akımı gerilime çevir",
+    "en": "Turn current into volts"
+   },
+   "text": {
+    "tr": "Lambadan ve anahtardan geçen bütün akım 1 Ω'luk dirençten de geçer. Gerilim = akım × 1 Ω olduğu için lambanın 16 mA'i orada 0,016 V yapar.",
+    "en": "All the current of the lamp and of the switch also flows through the 1 Ω resistor. Volts = amperes × 1 Ω, so the 16 mA of the lamp make 0.016 V there."
+   },
+   "pins": [
+    [
+     "q1",
+     "S"
+    ],
+    [
+     "shunt",
+     "1"
+    ],
+    [
+     "shunt",
+     "2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Sınırı koy",
+    "en": "Set the limit"
+   },
+   "text": {
+    "tr": "18 kΩ ile 1 kΩ, 5 V'u böler: 5 V × 1 / 19 = 0,26 V. LM2901 iki gerilimi karşılaştırır; akım 0,26 A'i geçince çıkışı 0 olur.",
+    "en": "18 kΩ and 1 kΩ split the 5 V: 5 V × 1 / 19 = 0.26 V. The LM2901 compares the two voltages; when the current goes above 0.26 A its output becomes 0."
+   },
+   "pins": [
+    [
+     "r3",
+     "2"
+    ],
+    [
+     "watch",
+     "1IN+"
+    ],
+    [
+     "watch",
+     "1IN-"
+    ],
+    [
+     "watch",
+     "1OUT"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Unutma",
+    "en": "Do not forget"
+   },
+   "text": {
+    "tr": "74HC00'ın iki kapısı bir bellek olur: tek bir 0 yeter, MOSFET kapanır ve kapalı kalır. Bellek olmasa akım durur durmaz devre yeniden açılır ve saniyede binlerce kez açılıp kapanırdı.",
+    "en": "Two gates of the 74HC00 form a memory: a single 0 is enough, the MOSFET switches off and stays off. Without the memory the circuit would switch on again as soon as the current stops, thousands of times a second."
+   },
+   "pins": [
+    [
+     "keep",
+     "1A"
+    ],
+    [
+     "keep",
+     "1Y"
+    ],
+    [
+     "keep",
+     "2Y"
+    ],
+    [
+     "q1",
+     "G"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Arıza çıkar",
+    "en": "Make a fault"
+   },
+   "text": {
+    "tr": "Anahtar lambanın yanına 10 Ω bağlar: 5 V / 11 Ω = 0,45 A. Sigorta atar, lamba söner, kırmızı LED yanar. Anahtarı geri al ve düğmeye kısa bas.",
+    "en": "The switch puts 10 Ω beside the lamp: 5 V / 11 Ω = 0.45 A. The fuse trips, the lamp goes out and the red LED lights. Move the switch back and tap the button."
+   },
+   "pins": [
+    [
+     "mistake",
+     "3"
+    ],
+    [
+     "r2",
+     "1"
+    ],
+    [
+     "blown",
+     "A"
+    ],
+    [
+     "again",
+     "1"
+    ]
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "ask": {
+    "tr": "Arıza dururken düğmeyi basılı tutarsan ne olur?",
+    "en": "What happens if you hold the button while the fault is still there?"
+   },
+   "answer": {
+    "tr": "Basılı kaldıkça akım geçer, çünkü iki kapı da 1 verir. 10 Ω o sırada 0,45 × 0,45 × 10 = 2 W ile ısınır. Evdeki sigortalar, kolunu tutsan da atacak biçimde yapılır.",
+    "en": "The current flows as long as you hold it, because both gates give 1. Meanwhile the 10 Ω heat up with 0.45 × 0.45 × 10 = 2 W. The breakers in a house are built so that they trip even if you hold the lever."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.1,
+   "lit": {
+    "lamp": true,
+    "blown": false
+   },
+   "milliamps": {
+    "shunt.1": [
+     15,
+     17
+    ]
+   },
+   "volts": {
+    "watch.1IN+": [
+     0.25,
+     0.28
+    ],
+    "watch.1IN-": [
+     0.015,
+     0.017
+    ]
+   }
+  },
+  {
+   "hold": {
+    "mistake": {
+     "closed": [
+      1
+     ]
+    }
+   },
+   "run": 0.1,
+   "lit": {
+    "lamp": false,
+    "blown": true
+   },
+   "milliamps": {
+    "shunt.1": [
+     -0.1,
+     0.1
+    ]
+   }
+  },
+  {
+   "hold": {
+    "mistake": {}
+   },
+   "run": 0.5,
+   "lit": {
+    "lamp": false,
+    "blown": true
+   }
+  },
+  {
+   "hold": {
+    "again": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "again": {}
+   },
+   "run": 0.1,
+   "lit": {
+    "lamp": true,
+    "blown": false
+   },
+   "milliamps": {
+    "shunt.1": [
+     15,
+     17
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,679 @@
+{
+ "id": "megaphone",
+ "order": 1051,
+ "minutes": 20,
+ "topic": "sound",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Megafon",
+  "en": "A megaphone"
+ },
+ "summary": {
+  "tr": "Mikrofona konuş, LM380 sesini 50 kat büyütüp hoparlörden versin; düğme sesin gücünü ayarlar.",
+  "en": "Speak into the microphone and the LM380 makes your voice 50 times larger for the speaker; the knob sets the volume."
+ },
+ "project": {
+  "format": 1,
+  "name": "A megaphone",
+  "items": [
+   {
+    "uid": "adapter",
+    "item": "mean-well/gst25a12-p1j",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-830",
+    "at": [
+     176,
+     -14
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "reg",
+    "item": "texas-instruments/lp2950cz-5-0",
+    "at": [
+     184.58,
+     5.41
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "c0",
+    "item": "generic/capacitor-electrolytic",
+    "at": [
+     196.16,
+     5.41
+    ],
+    "rot": 0,
+    "props": {
+     "microfarads": 10
+    }
+   },
+   {
+    "uid": "mic",
+    "item": "sparkfun/electret-mic",
+    "at": [
+     207.75,
+     -14.64
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "c1",
+    "item": "generic/capacitor-electrolytic",
+    "at": [
+     226.64,
+     5.41
+    ],
+    "rot": 0,
+    "props": {
+     "microfarads": 1
+    }
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     230.01,
+     23.43
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 560000
+    }
+   },
+   {
+    "uid": "volume",
+    "item": "generic/potentiometer",
+    "at": [
+     242.69,
+     3.81
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 10000
+    }
+   },
+   {
+    "uid": "chip",
+    "item": "texas-instruments/lm380n",
+    "at": [
+     264.5,
+     4.41
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "c2",
+    "item": "generic/capacitor-electrolytic",
+    "at": [
+     285.06,
+     5.41
+    ],
+    "rot": 0,
+    "props": {
+     "microfarads": 470
+    }
+   },
+   {
+    "uid": "c3",
+    "item": "generic/capacitor-electrolytic",
+    "at": [
+     297.76,
+     5.41
+    ],
+    "rot": 0,
+    "props": {
+     "microfarads": 100
+    }
+   },
+   {
+    "uid": "speaker",
+    "item": "generic/speaker-8ohm",
+    "at": [
+     365.1,
+     -7.7
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "adapter",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "adapter",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "L+49"
+    ],
+    "to": [
+     "bb",
+     "R+49"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "L-50"
+    ],
+    "to": [
+     "bb",
+     "R-50"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "reg",
+     "IN"
+    ],
+    "to": [
+     "bb",
+     "L+3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "j33"
+    ],
+    "to": [
+     "bb",
+     "R+26"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "a48"
+    ],
+    "to": [
+     "bb",
+     "L+39"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "reg",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "L-2"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "a9"
+    ],
+    "to": [
+     "bb",
+     "L-6"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "f16"
+    ],
+    "to": [
+     "bb",
+     "R-17"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "a27"
+    ],
+    "to": [
+     "bb",
+     "L-21"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "a35"
+    ],
+    "to": [
+     "bb",
+     "L-28"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "a36"
+    ],
+    "to": [
+     "bb",
+     "L-29"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "a37"
+    ],
+    "to": [
+     "bb",
+     "L-30"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "bb",
+     "a38"
+    ],
+    "to": [
+     "bb",
+     "L-31"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "bb",
+     "a39"
+    ],
+    "to": [
+     "bb",
+     "L-32"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "bb",
+     "j37"
+    ],
+    "to": [
+     "bb",
+     "R-30"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w18",
+    "from": [
+     "bb",
+     "j36"
+    ],
+    "to": [
+     "bb",
+     "R-29"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w19",
+    "from": [
+     "bb",
+     "j35"
+    ],
+    "to": [
+     "bb",
+     "R-28"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w20",
+    "from": [
+     "bb",
+     "a49"
+    ],
+    "to": [
+     "bb",
+     "L-40"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w21",
+    "from": [
+     "speaker",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "L-49"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w22",
+    "from": [
+     "reg",
+     "OUT"
+    ],
+    "to": [
+     "bb",
+     "d8"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w23",
+    "from": [
+     "bb",
+     "c8"
+    ],
+    "to": [
+     "bb",
+     "f17"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w24",
+    "from": [
+     "bb",
+     "f15"
+    ],
+    "to": [
+     "bb",
+     "d20"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w25",
+    "from": [
+     "bb",
+     "c25"
+    ],
+    "to": [
+     "bb",
+     "c29"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w26",
+    "from": [
+     "bb",
+     "d28"
+    ],
+    "to": [
+     "bb",
+     "d34"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w27",
+    "from": [
+     "bb",
+     "g39"
+    ],
+    "to": [
+     "bb",
+     "d43"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w28",
+    "from": [
+     "bb",
+     "b44"
+    ],
+    "to": [
+     "speaker",
+     "+"
+    ],
+    "color": "blue"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Mikrofonun kendi 5 V'u",
+    "en": "Its own 5 V for the microphone"
+   },
+   "text": {
+    "tr": "Yükselteç 10 ile 22 V arası ister, mikrofon en çok 5,5 V dayanır. LP2950 12 V'tan 5 V yapar ve mikrofonu besler.",
+    "en": "The amplifier wants 10 to 22 V, the microphone stands 5.5 V at most. The LP2950 makes 5 V from the 12 V and feeds the microphone."
+   },
+   "pins": [
+    [
+     "reg",
+     "IN"
+    ],
+    [
+     "reg",
+     "OUT"
+    ],
+    [
+     "mic",
+     "VCC"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Önce küçült",
+    "en": "First make it smaller"
+   },
+   "text": {
+    "tr": "Mikrofon kartı 2 V'a kadar sallanır, LM380'in girişi ise en çok 0,5 V ister. 1 µF yalnız sesi geçirir, 560 kΩ ile 10 kΩ da onu 57'ye böler. Potansiyometre kalanın ne kadarının girişe gideceğini seçer.",
+    "en": "The microphone board swings by up to 2 V, but the input of the LM380 takes 0.5 V at most. 1 µF lets only the sound pass, and 560 kΩ with 10 kΩ divide it by 57. The knob chooses how much of the rest reaches the input."
+   },
+   "pins": [
+    [
+     "mic",
+     "AUD"
+    ],
+    [
+     "c1",
+     "+"
+    ],
+    [
+     "r1",
+     "2"
+    ],
+    [
+     "volume",
+     "2"
+    ],
+    [
+     "chip",
+     "IN+"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Sonra 50 kat büyüt",
+    "en": "Then 50 times larger"
+   },
+   "text": {
+    "tr": "LM380 başka parça istemeden 50 kat büyütür. Asıl kazanç akımdadır: 8 Ω'luk hoparlörü birkaç yüz mA ile iter. Mikrofon bunu hiç yapamazdı.",
+    "en": "The LM380 amplifies 50 times without any other parts. What really counts is the current: it pushes the 8 Ω speaker with a few hundred mA. The microphone could never do that."
+   },
+   "pins": [
+    [
+     "chip",
+     "VS"
+    ],
+    [
+     "chip",
+     "VOUT"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Ortayı dışarıda bırak",
+    "en": "Leave the middle out"
+   },
+   "text": {
+    "tr": "Çıkış sessizken beslemenin yarısında, 6 V'ta durur. 470 µF bu düz gerilimi tutar, yoksa hoparlörden sürekli 6 V / 8 Ω = 0,75 A geçer ve onu yakardı.",
+    "en": "When it is quiet the output rests at half the supply, 6 V. The 470 µF hold this steady voltage back; otherwise 6 V / 8 Ω = 0.75 A would always flow and burn the speaker."
+   },
+   "pins": [
+    [
+     "c2",
+     "+"
+    ],
+    [
+     "c2",
+     "-"
+    ],
+    [
+     "speaker",
+     "+"
+    ],
+    [
+     "speaker",
+     "-"
+    ]
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "ask": {
+    "tr": "Hoparlörü mikrofona yaklaştırınca neden ıslık çalar?",
+    "en": "Why does it whistle when the speaker comes close to the microphone?"
+   },
+   "answer": {
+    "tr": "Hoparlörün sesi mikrofona geri döner, yeniden büyür ve bu böyle sürer. Aralarını aç, mikrofonu hoparlörün arkasında tut ya da sesi kıs.",
+    "en": "The sound of the speaker gets back into the microphone, is amplified again and so on. Move them apart, keep the microphone behind the speaker or turn the volume down."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "mic": {
+     "sense": {
+      "loudness": 50
+     }
+    },
+    "volume": {
+     "turned": 0
+    }
+   },
+   "run": 0.4,
+   "sounds": {
+    "speaker": false
+   },
+   "volts": {
+    "reg.OUT": [
+     4.9,
+     5.1
+    ],
+    "chip.VOUT": [
+     5.8,
+     6.2
+    ]
+   },
+   "milliamps": {
+    "chip.VS": [
+     20,
+     30
+    ]
+   }
+  },
+  {
+   "hold": {
+    "volume": {
+     "turned": 1
+    }
+   },
+   "run": 0.2,
+   "sounds": {
+    "speaker": [
+     480,
+     520
+    ]
+   },
+   "milliamps": {
+    "chip.VS": [
+     60,
+     100
+    ]
+   }
+  },
+  {
+   "hold": {
+    "mic": {
+     "sense": {
+      "loudness": 100
+     }
+    }
+   },
+   "run": 0.2,
+   "sounds": {
+    "speaker": [
+     480,
+     520
+    ]
+   },
+   "milliamps": {
+    "chip.VS": [
+     110,
+     160
+    ]
+   }
+  }
+ ]
+}

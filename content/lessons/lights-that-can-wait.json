@@ -1,0 +1,263 @@
+{
+ "id": "lights-that-can-wait",
+ "order": 1015,
+ "minutes": 35,
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Beklemeyi bilen ışıklar",
+  "en": "Lights that can wait"
+ },
+ "summary": {
+  "tr": "Blinkt!'in sekiz ışığı veriyi bir saat teliyle alır. Bilgisayar ortada durup beklese bile renkler bozulmaz.",
+  "en": "The eight lights of a Blinkt! get their data with a clock wire. Even if the computer stops and waits in the middle, no colour goes wrong."
+ },
+ "project": {
+  "format": 1,
+  "name": "Lights that can wait",
+  "items": [
+   {
+    "uid": "pi",
+    "item": "raspberry-pi/zero-2-w",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-170",
+    "at": [
+     -71.7,
+     -2.15
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bar",
+    "item": "pimoroni/blinkt",
+    "at": [
+     91.1,
+     3.65
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "busy",
+    "item": "generic/push-button-6mm",
+    "at": [
+     -51.99,
+     11.49
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "pi",
+     "5V_1"
+    ],
+    "to": [
+     "bar",
+     "5V"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "pi",
+     "GND1"
+    ],
+    "to": [
+     "bar",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "pi",
+     "GPIO23"
+    ],
+    "to": [
+     "bar",
+     "DAT"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "pi",
+     "GPIO24"
+    ],
+    "to": [
+     "bar",
+     "CLK"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "pi",
+     "GPIO17"
+    ],
+    "to": [
+     "bb",
+     "j8"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "pi",
+     "GND3"
+    ],
+    "to": [
+     "bb",
+     "j10"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "İki tel: veri ve saat",
+    "en": "Two wires: data and clock"
+   },
+   "text": {
+    "tr": "Blinkt!, Pi'nin pinlerine oturur ve GPIO23 ile GPIO24'ü kullanır. Burada dört telle bağlı. Veri telinde bir bit hazır olur, saat teli bir kez vurunca ışıklar onu alır.",
+    "en": "A Blinkt! sits on the pins of the Pi and uses GPIO23 and GPIO24. Here it hangs on four wires. A bit is ready on the data wire, and when the clock wire ticks once the lights take it."
+   },
+   "pins": [
+    [
+     "bar",
+     "DAT"
+    ],
+    [
+     "bar",
+     "CLK"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Linux neden geç kalır?",
+    "en": "Why Linux is late"
+   },
+   "text": {
+    "tr": "Pi'de birçok program sırayla çalışır ve seninki bazen bekler. WS2812 ışıkların saat teli yoktur: bir vuruş 0,000001 saniye uzasa renk bozulur. Burada ise tempoyu sen verirsin, beklemek serbesttir.",
+    "en": "Many programs take turns on a Pi, and yours sometimes waits. WS2812 lights have no clock wire: a pulse that is 0.000001 seconds too long already gives a wrong colour. Here you set the pace, and waiting is allowed."
+   },
+   "pins": [
+    [
+     "bar",
+     "CLK"
+    ],
+    [
+     "pi",
+     "GPIO24"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Bir ışığın paketi",
+    "en": "The parcel of one light"
+   },
+   "text": {
+    "tr": "Her ışık 4 bayt alır: parlaklık, mavi, yeşil, kırmızı. Baştaki dört sıfır \"yeni resim başlıyor\" demektir. Sondaki sıfırlar son ışığa birkaç vuruş daha verir.",
+    "en": "Each light gets 4 bytes: brightness, blue, green, red. Four zeros at the start mean \"a new picture begins\". The zeros at the end give the last light a few more ticks."
+   },
+   "pins": [
+    [
+     "bar",
+     "5V"
+    ],
+    [
+     "bar",
+     "GND"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Bilgisayarı yor",
+    "en": "Keep it busy"
+   },
+   "text": {
+    "tr": "Düğmeyi basılı tut: program her bitten sonra durur. Gökkuşağı yavaşlar, ama renkler doğru kalır.",
+    "en": "Hold the button: the program stops after every bit. The rainbow gets slower, but the colours stay right."
+   },
+   "pins": [
+    [
+     "busy",
+     "2"
+    ]
+   ]
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "from colorsys import hsv_to_rgb\nfrom time import monotonic, sleep\nfrom gpiozero import Button, OutputDevice\n\ndata, clock = OutputDevice(23), OutputDevice(24)\nbusy = Button(17)\nBRIGHTNESS = 3  # 0 ile 31 arası\n\ndef send(byte):\n    for bit in range(7, -1, -1):\n        data.value = byte >> bit & 1\n        clock.on()\n        if busy.is_pressed:\n            sleep(0.001)\n        clock.off()\n\ndef show(colors):\n    for _ in range(4):\n        send(0)\n    for red, green, blue in colors:\n        for byte in (0xE0 | BRIGHTNESS, blue, green, red):\n            send(byte)\n    for _ in range(4):\n        send(0)\n\nturn = 0\nwhile True:\n    start = monotonic()\n    rainbow = [hsv_to_rgb((light / 8 + turn) % 1, 1, 1) for light in range(8)]\n    show([[round(part * 255) for part in color] for color in rainbow])\n    print(f\"{(monotonic() - start) * 1000:.0f} ms\")\n    turn += 1 / 8\n    sleep(1)\n",
+  "en": "from colorsys import hsv_to_rgb\nfrom time import monotonic, sleep\nfrom gpiozero import Button, OutputDevice\n\ndata, clock = OutputDevice(23), OutputDevice(24)\nbusy = Button(17)\nBRIGHTNESS = 3  # from 0 to 31\n\ndef send(byte):\n    for bit in range(7, -1, -1):\n        data.value = byte >> bit & 1\n        clock.on()\n        if busy.is_pressed:\n            sleep(0.001)\n        clock.off()\n\ndef show(colors):\n    for _ in range(4):\n        send(0)\n    for red, green, blue in colors:\n        for byte in (0xE0 | BRIGHTNESS, blue, green, red):\n            send(byte)\n    for _ in range(4):\n        send(0)\n\nturn = 0\nwhile True:\n    start = monotonic()\n    rainbow = [hsv_to_rgb((light / 8 + turn) % 1, 1, 1) for light in range(8)]\n    show([[round(part * 255) for part in color] for color in rainbow])\n    print(f\"{(monotonic() - start) * 1000:.0f} ms\")\n    turn += 1 / 8\n    sleep(1)\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Düğme basılıyken bir resim ne kadar sürer?",
+    "en": "How long does one picture take while the button is held?"
+   },
+   "answer": {
+    "tr": "4 + 8 × 4 + 4 = 40 bayt, yani 320 bit gider. Her bitte 1 ms beklenir: en az 320 ms.",
+    "en": "4 + 8 × 4 + 4 = 40 bytes, which is 320 bits. With a wait of 1 ms for each bit that is at least 320 ms."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.5,
+   "lit": {
+    "bar.0": "#ff0000",
+    "bar.4": "#00ffff"
+   }
+  },
+  {
+   "run": 1,
+   "lit": {
+    "bar.7": "#ff0000",
+    "bar.3": "#00ffff"
+   }
+  },
+  {
+   "hold": {
+    "busy": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 1.3,
+   "lit": {
+    "bar.6": "#ff0000",
+    "bar.2": "#00ffff"
+   },
+   "said": " ms",
+   "unsaid": "16 ms"
+  },
+  {
+   "hold": {
+    "busy": {}
+   },
+   "run": 1
+  }
+ ]
+}

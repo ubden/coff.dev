@@ -1,0 +1,512 @@
+{
+ "id": "cane-that-feels-the-branch",
+ "order": 1089,
+ "minutes": 60,
+ "topic": "sensors",
+ "level": "middle",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Dalı haber veren baston",
+  "en": "A cane that feels the branch"
+ },
+ "summary": {
+  "tr": "Beyaz baston yerdeki engeli bulur ama yüz hizasındaki dalı bulamaz. Bu küçük kutu yukarıya bakar, engel yaklaştıkça sapı titretir.",
+  "en": "A white cane finds what lies on the ground, but not the branch at the height of your face. This small box looks up and shakes the handle more and more as you get near."
+ },
+ "project": {
+  "format": 1,
+  "name": "A cane that feels the branch",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "itsy",
+    "item": "adafruit/itsybitsy-m0-express",
+    "at": [
+     3.3,
+     16.99
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "eye",
+    "item": "pololu/vl53l1x-carrier",
+    "at": [
+     43.65,
+     -41.24
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "battery",
+    "item": "generic/battery-aaa-3",
+    "at": [
+     -92,
+     6
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "buzz",
+    "item": "sparkfun/lilypad-vibe-board",
+    "at": [
+     54,
+     80.3
+    ],
+    "rot": 180
+   },
+   {
+    "uid": "t",
+    "item": "diotec/bc337",
+    "at": [
+     58.2,
+     19.26
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r",
+    "item": "generic/resistor",
+    "at": [
+     50.29,
+     37.28
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 1000
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "battery",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "R+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "battery",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "R-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "R+2"
+    ],
+    "to": [
+     "bb",
+     "j1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "R-3"
+    ],
+    "to": [
+     "bb",
+     "j2"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "L+25"
+    ],
+    "to": [
+     "bb",
+     "R+25"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "L-24"
+    ],
+    "to": [
+     "bb",
+     "R-24"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "a2"
+    ],
+    "to": [
+     "bb",
+     "a16"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "e16"
+    ],
+    "to": [
+     "bb",
+     "f16"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "j16"
+    ],
+    "to": [
+     "eye",
+     "VIN"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "R-15"
+    ],
+    "to": [
+     "eye",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "j12"
+    ],
+    "to": [
+     "eye",
+     "SDA"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "j11"
+    ],
+    "to": [
+     "eye",
+     "SCL"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "i9"
+    ],
+    "to": [
+     "bb",
+     "j18"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "f18"
+    ],
+    "to": [
+     "bb",
+     "e18"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "bb",
+     "a18"
+    ],
+    "to": [
+     "bb",
+     "a19"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "bb",
+     "a22"
+    ],
+    "to": [
+     "buzz",
+     "-"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "bb",
+     "L+20"
+    ],
+    "to": [
+     "buzz",
+     "+"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w18",
+    "from": [
+     "bb",
+     "a24"
+    ],
+    "to": [
+     "bb",
+     "L-23"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Işıkla ölçmek",
+    "en": "Measuring with light"
+   },
+   "text": {
+    "tr": "VL53L1X görünmez bir ışık yollar ve dönüşünü bekler. HC-SR04'ün sesi ince dallardan geri dönmez, rüzgârda da şaşar. Işığın zayıf yanı güneştir: uzun ayar karanlıkta 3,6 metreyi, parlak güneşte yalnız 0,7 metreyi görür. Kısa ayar her yerde 1,3 metreyi bulur, program onu seçer. 20 mA çeker.",
+    "en": "The VL53L1X sends invisible light and waits for it to return. The sound of an HC-SR04 does not come back from thin twigs, and wind confuses it. The weak point of light is the sun: the long setting sees 3.6 metres in the dark but only 0.7 in bright sunshine. The short setting manages 1.3 metres everywhere, so the program takes that one. It uses 20 mA."
+   },
+   "pins": [
+    [
+     "eye",
+     "VIN"
+    ],
+    [
+     "eye",
+     "GND"
+    ],
+    [
+     "eye",
+     "SDA"
+    ],
+    [
+     "eye",
+     "SCL"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Neden yukarı bakıyor?",
+    "en": "Why does it look up?"
+   },
+   "text": {
+    "tr": "Yerdekini baston zaten bulur. Kutuyu 1 metre yükseklikteki sapa, 30 derece yukarı bakacak biçimde bağla. Işın 1,3 metre yol alınca 1,3 × 0,5 = 0,65 metre yükselir, yani 1,65 metredeki dala değer: tam yüzünün önü.",
+    "en": "What lies on the ground the cane finds by itself. Tie the box to the handle 1 metre above the ground, pointing 30 degrees upwards. After 1.3 metres the beam has climbed by 1.3 × 0.5 = 0.65 metres, so it meets a branch at 1.65 metres, right in front of your face."
+   }
+  },
+  {
+   "title": {
+    "tr": "Titreşim motoru",
+    "en": "The motor that shakes"
+   },
+   "text": {
+    "tr": "LilyPad titreşim kartı 60 mA ister, ItsyBitsy'nin pini 7 mA'i rahat verir. Pin yalnız transistörü açar: 2,6 ÷ 1000 = 0,0026 A. Transistör motorun yolunu GND'ye açar. Küçük ve hafiftir; kalın eldivenle hissedilmez, o zaman M5Stack Vibrator gibi büyüğünü al.",
+    "en": "The LilyPad vibe board wants 60 mA, and a pin of the ItsyBitsy gives 7 mA with ease. The pin only opens the transistor: 2.6 ÷ 1000 = 0.0026 A. The transistor then opens the way from the motor to GND. It is small and light, but you will not feel it through thick gloves; then take a bigger one such as the M5Stack Vibrator."
+   },
+   "pins": [
+    [
+     "itsy",
+     "D7"
+    ],
+    [
+     "r",
+     "1"
+    ],
+    [
+     "r",
+     "2"
+    ],
+    [
+     "t",
+     "B"
+    ],
+    [
+     "t",
+     "C"
+    ],
+    [
+     "buzz",
+     "+"
+    ],
+    [
+     "buzz",
+     "-"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Sessizlik iyi haber mi?",
+    "en": "Is silence good news?"
+   },
+   "text": {
+    "tr": "Pil biterse de kutu susar ve kullanan yolu açık sanır. Bu yüzden açılışta bir kez uzun titrer: \"çalışıyorum\". Sensör cevap vermezse hiç durmadan üçer üçer titrer. Üç ince pil 20 saat kadar dayanır.",
+    "en": "When the battery is empty the box is silent too, and the user thinks the way is free. That is why it shakes once for a long time at the start: \"I am working\". If the sensor does not answer, it shakes in threes without end. Three AAA cells last about 20 hours."
+   },
+   "pins": [
+    [
+     "battery",
+     "+"
+    ],
+    [
+     "battery",
+     "-"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Birlikte dene",
+    "en": "Try it together"
+   },
+   "text": {
+    "tr": "Bu kutu beyaz bastonun yerine geçmez, ona eklenir. Önce kapalı bir koridorda, yanında gören biriyle dene. Gözleri görmeyen birine yapıyorsan hangi titreşimi sevdiğini ona sor, sınırları onun yürüyüşüne göre ayarla.",
+    "en": "This box does not replace a white cane, it is an addition. Try it in a corridor first, with somebody who can see beside you. If you build it for a blind person, ask which kind of shaking is best and set the limits to the way that person walks."
+   }
+  }
+ ],
+ "code": {
+  "tr": "#include <Wire.h>\n#include <VL53L1X.h>\n\nconst int BUZZ_PIN = 7;\nVL53L1X eye;\nint nearest = 9999;            // mm; 9999: önü açık\n\nvoid shake(int times, int ms) {\n  for (int i = 0; i < times; i++) {\n    digitalWrite(BUZZ_PIN, HIGH);\n    delay(ms);\n    digitalWrite(BUZZ_PIN, LOW);\n    delay(120);\n  }\n}\n\n// Engel yaklaştıkça vuruşlar sıklaşır. 0: hiç ara verme, -1: sus\nint beat(int mm) {\n  if (mm < 400) return 0;\n  if (mm < 800) return 250;\n  if (mm < 1300) return 700;\n  return -1;\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(BUZZ_PIN, OUTPUT);\n  Wire.begin();\n  Wire.setClock(400000);\n  eye.setTimeout(300);\n  while (!eye.init()) {\n    Serial.println(\"sensör yok\");\n    shake(3, 80);\n    delay(600);\n  }\n  eye.setDistanceMode(VL53L1X::Short);   // güneşte de 1,3 m görür\n  eye.setMeasurementTimingBudget(50000);\n  eye.startContinuous(50);\n  shake(1, 400);               // çalışıyorum\n}\n\nvoid loop() {\n  if (eye.dataReady()) {\n    eye.read(false);\n    bool good = eye.ranging_data.range_status == VL53L1X::RangeValid;\n    nearest = good ? eye.ranging_data.range_mm : 9999;\n  }\n  int every = beat(nearest);\n  bool on = every == 0 || (every > 0 && millis() % every < 100);\n  digitalWrite(BUZZ_PIN, on);\n\n  static int lastBeat = -2;\n  if (every != lastBeat) {\n    lastBeat = every;\n    Serial.print(nearest);\n    Serial.println(every < 0 ? \" yol açık\" : every == 0 ? \" DUR\" : \" engel\");\n  }\n}\n",
+  "en": "#include <Wire.h>\n#include <VL53L1X.h>\n\nconst int BUZZ_PIN = 7;\nVL53L1X eye;\nint nearest = 9999;            // mm; 9999: the way is free\n\nvoid shake(int times, int ms) {\n  for (int i = 0; i < times; i++) {\n    digitalWrite(BUZZ_PIN, HIGH);\n    delay(ms);\n    digitalWrite(BUZZ_PIN, LOW);\n    delay(120);\n  }\n}\n\n// The pulses get closer as you do. 0: no pause, -1: silence\nint beat(int mm) {\n  if (mm < 400) return 0;\n  if (mm < 800) return 250;\n  if (mm < 1300) return 700;\n  return -1;\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(BUZZ_PIN, OUTPUT);\n  Wire.begin();\n  Wire.setClock(400000);\n  eye.setTimeout(300);\n  while (!eye.init()) {\n    Serial.println(\"no sensor\");\n    shake(3, 80);\n    delay(600);\n  }\n  eye.setDistanceMode(VL53L1X::Short);   // sees 1.3 m in the sun too\n  eye.setMeasurementTimingBudget(50000);\n  eye.startContinuous(50);\n  shake(1, 400);               // I am working\n}\n\nvoid loop() {\n  if (eye.dataReady()) {\n    eye.read(false);\n    bool good = eye.ranging_data.range_status == VL53L1X::RangeValid;\n    nearest = good ? eye.ranging_data.range_mm : 9999;\n  }\n  int every = beat(nearest);\n  bool on = every == 0 || (every > 0 && millis() % every < 100);\n  digitalWrite(BUZZ_PIN, on);\n\n  static int lastBeat = -2;\n  if (every != lastBeat) {\n    lastBeat = every;\n    Serial.print(nearest);\n    Serial.println(every < 0 ? \" free\" : every == 0 ? \" STOP\" : \" something ahead\");\n  }\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Bastonu sallarken ışın bir ağacın kenarından bir an geçiyor. Kutu her seferinde titremeli mi?",
+    "en": "While the cane swings, the beam brushes the edge of a tree for a moment. Should the box shake each time?"
+   },
+   "answer": {
+    "tr": "Ne çok ne az: her kıpırtıda titreyen kutuyu insan bir saat sonra kapatır. Son beş ölçümün ortancasını alırsan tek bir yanlış ölçüm silinir, gerçek engel ise 0,15 saniye sonra yine duyulur. Yürürken bu 20 santimetre yol eder.",
+    "en": "Neither always nor never: people switch off a box that shakes at every trifle after an hour. Take the median of the last five readings: a single wrong one disappears, and a real obstacle is still felt 0.15 seconds later. At walking speed that is 20 centimetres."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "eye": {
+     "sense": {
+      "centimetres": 300
+     }
+    }
+   },
+   "run": 0.35,
+   "rpm": {
+    "buzz": [
+     3000,
+     14000
+    ]
+   }
+  },
+  {
+   "run": 0.8,
+   "said": "free",
+   "rpm": {
+    "buzz": [
+     -1,
+     200
+    ]
+   }
+  },
+  {
+   "hold": {
+    "eye": {
+     "sense": {
+      "centimetres": 110
+     }
+    }
+   },
+   "run": 0.8,
+   "said": "something ahead",
+   "unsaid": "STOP"
+  },
+  {
+   "hold": {
+    "eye": {
+     "sense": {
+      "centimetres": 30
+     }
+    }
+   },
+   "run": 0.8,
+   "said": "STOP",
+   "rpm": {
+    "buzz": [
+     8000,
+     14000
+    ]
+   },
+   "milliamps": {
+    "buzz.+": [
+     35,
+     70
+    ]
+   }
+  },
+  {
+   "hold": {
+    "eye": {
+     "sense": {
+      "centimetres": 300
+     }
+    }
+   },
+   "run": 0.9,
+   "said": "free",
+   "rpm": {
+    "buzz": [
+     -1,
+     200
+    ]
+   }
+  }
+ ]
+}

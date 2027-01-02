@@ -1,0 +1,363 @@
+{
+ "id": "log-that-is-never-full",
+ "order": 968,
+ "minutes": 40,
+ "topic": "sensors",
+ "level": "advanced",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Hiç dolmayan günlük",
+  "en": "A log that is never full"
+ },
+ "summary": {
+  "tr": "Son 16 sıcaklığı flash'ta tutar ve dosya hiç büyümez: yeni kayıt en eskisinin üstüne yazılır. Uçakların kara kutusu da böyle çalışır.",
+  "en": "It keeps the last 16 temperatures in flash and the file never grows: a new record goes on top of the oldest. The black box of a plane works like this too."
+ },
+ "project": {
+  "format": 1,
+  "name": "A log that is never full",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-830",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "pico",
+    "item": "raspberry-pi/pico",
+    "at": [
+     16.79,
+     1.15
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "heat",
+    "item": "texas-instruments/lmt87lp",
+    "at": [
+     64.46,
+     23.19
+    ],
+    "rot": 180
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     66.71,
+     19.65
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 10000
+    }
+   },
+   {
+    "uid": "show",
+    "item": "generic/push-button-6mm",
+    "at": [
+     102.27,
+     23.14
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "j5"
+    ],
+    "to": [
+     "bb",
+     "R+3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "j3"
+    ],
+    "to": [
+     "bb",
+     "R-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "a3"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "j27"
+    ],
+    "to": [
+     "bb",
+     "R+21"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "j25"
+    ],
+    "to": [
+     "bb",
+     "R-19"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "j10"
+    ],
+    "to": [
+     "bb",
+     "j30"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "a20"
+    ],
+    "to": [
+     "bb",
+     "a40"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "L-24"
+    ],
+    "to": [
+     "bb",
+     "L-26"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "a42"
+    ],
+    "to": [
+     "bb",
+     "L-34"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Sensör",
+    "en": "The sensor"
+   },
+   "text": {
+    "tr": "LMT87 30 derecede 2,23 V verir; 0 ile 30 derece arasında her derece için 13,4 mV düşer. 10 kΩ, pin yanlışlıkla çıkış yapılırsa sensörü korur.",
+    "en": "The LMT87 gives 2.23 V at 30 degrees; between 0 and 30 it loses 13.4 mV for each degree. The 10 kΩ protects it if the pin is ever made an output by mistake."
+   },
+   "pins": [
+    [
+     "heat",
+     "OUT"
+    ],
+    [
+     "heat",
+     "VDD"
+    ],
+    [
+     "heat",
+     "GND"
+    ],
+    [
+     "r1",
+     "2"
+    ],
+    [
+     "pico",
+     "GP26"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Her kayıt 8 bayt",
+    "en": "Each record has 8 bytes"
+   },
+   "text": {
+    "tr": "struct.pack sıra numarasını (I, 4 bayt) ve sıcaklığı (f, 4 bayt) arka arkaya dizer. Eşit boydaki kayıtların yeri hesaplanabilir.",
+    "en": "struct.pack puts the number (I, 4 bytes) and the temperature (f, 4 bytes) next to each other. Records of one size have places you can calculate."
+   }
+  },
+  {
+   "title": {
+    "tr": "Halka",
+    "en": "The ring"
+   },
+   "text": {
+    "tr": "17. kayıt 17 % 16 = 1. yere gider, yani en eskisinin üstüne. seek dosyada o yere atlar, dosya hep 128 bayt kalır.",
+    "en": "Record 17 goes to place 17 % 16 = 1, on top of the oldest. seek jumps to that place, and the file always has 128 bytes."
+   }
+  },
+  {
+   "title": {
+    "tr": "Kaldığın yeri bul",
+    "en": "Find where you stopped"
+   },
+   "text": {
+    "tr": "Kart açılınca en büyük sıra numarası aranır. Sayım oradan sürer, elektrik kesilse bile.",
+    "en": "When the board starts it looks for the largest number. The count goes on from there, even after a power cut."
+   }
+  },
+  {
+   "title": {
+    "tr": "Sırayla göster",
+    "en": "Show it in order"
+   },
+   "text": {
+    "tr": "Düğmeye basınca kayıtlar sıra numarasına göre dizilir. Dosyadaki yerleri karışık olsa da sorted düzeltir.",
+    "en": "Press the button and the records are sorted by number. Their places in the file are mixed up, sorted puts that right."
+   },
+   "pins": [
+    [
+     "show",
+     "1"
+    ],
+    [
+     "pico",
+     "GP15"
+    ]
+   ]
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "import struct\nfrom time import sleep_ms\nfrom machine import ADC, Pin\n\nFILE, SHAPE, PLACES = 'ring.bin', '<If', 16\nSIZE = struct.calcsize(SHAPE)\n\nheat = ADC(26)\nbutton = Pin(15, Pin.IN, Pin.PULL_UP)\n\n\ndef records():\n    with open(FILE, 'rb') as file:\n        data = file.read()\n    found = [struct.unpack_from(SHAPE, data, place * SIZE) for place in range(PLACES)]\n    return sorted(record for record in found if record[0])\n\n\ndef write(number, degrees):\n    with open(FILE, 'r+b') as file:\n        file.seek(number % PLACES * SIZE)\n        file.write(struct.pack(SHAPE, number, degrees))\n\n\ntry:\n    number = max((record[0] for record in records()), default=0)\nexcept OSError:\n    with open(FILE, 'wb') as file:\n        file.write(bytes(PLACES * SIZE))\n    number = 0\nprint('Son kayıt numarası:', number)\n\nwhile True:\n    number += 1\n    degrees = 30 + (2.231 - heat.read_u16() * 3.3 / 65535) / 0.0134\n    write(number, degrees)\n    for _ in range(10):    # gerçek kullanımda 10 dakika bekle\n        if not button.value():\n            for one, what in records():\n                print('{:4} {:5.1f} °C'.format(one, what))\n            while not button.value():\n                sleep_ms(20)\n        sleep_ms(20)\n",
+  "en": "import struct\nfrom time import sleep_ms\nfrom machine import ADC, Pin\n\nFILE, SHAPE, PLACES = 'ring.bin', '<If', 16\nSIZE = struct.calcsize(SHAPE)\n\nheat = ADC(26)\nbutton = Pin(15, Pin.IN, Pin.PULL_UP)\n\n\ndef records():\n    with open(FILE, 'rb') as file:\n        data = file.read()\n    found = [struct.unpack_from(SHAPE, data, place * SIZE) for place in range(PLACES)]\n    return sorted(record for record in found if record[0])\n\n\ndef write(number, degrees):\n    with open(FILE, 'r+b') as file:\n        file.seek(number % PLACES * SIZE)\n        file.write(struct.pack(SHAPE, number, degrees))\n\n\ntry:\n    number = max((record[0] for record in records()), default=0)\nexcept OSError:\n    with open(FILE, 'wb') as file:\n        file.write(bytes(PLACES * SIZE))\n    number = 0\nprint('Number of the last record:', number)\n\nwhile True:\n    number += 1\n    degrees = 30 + (2.231 - heat.read_u16() * 3.3 / 65535) / 0.0134\n    write(number, degrees)\n    for _ in range(10):    # in real use wait 10 minutes\n        if not button.value():\n            for one, what in records():\n                print('{:4} {:5.1f} °C'.format(one, what))\n            while not button.value():\n                sleep_ms(20)\n        sleep_ms(20)\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Her 10 dakikada bir kayıtla bir haftayı tutmak istiyorsun. PLACES kaç olmalı, dosya kaç bayt tutar?",
+    "en": "You want to keep a week with one record every 10 minutes. How large must PLACES be, and how many bytes has the file?"
+   },
+   "answer": {
+    "tr": "Günde 144, haftada 1008 kayıt. 1008 x 8 = 8064 bayt eder; Pico'nun flash'ında bunun yüz katından çok yer var.",
+    "en": "144 a day, 1008 a week. 1008 x 8 = 8064 bytes; the flash of the Pico has room for more than a hundred times as much."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "heat": {
+     "sense": {
+      "celsius": 20
+     }
+    }
+   },
+   "run": 2.1,
+   "said": "Number of the last record: 0"
+  },
+  {
+   "hold": {
+    "heat": {
+     "sense": {
+      "celsius": 20
+     }
+    },
+    "show": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.2,
+   "said": [
+    "   1  ",
+    "°C"
+   ],
+   "unsaid": "  17 "
+  },
+  {
+   "hold": {
+    "heat": {
+     "sense": {
+      "celsius": 25
+     }
+    },
+    "show": {}
+   },
+   "run": 3
+  },
+  {
+   "hold": {
+    "heat": {
+     "sense": {
+      "celsius": 25
+     }
+    },
+    "show": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.2,
+   "said": [
+    "   6  20.0 °C",
+    "  21  24.9 °C"
+   ],
+   "unsaid": "   1  "
+  },
+  {
+   "hold": {
+    "show": {},
+    "pico": {
+     "pressed": [
+      "RESET"
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "pico": {}
+   },
+   "run": 0.3,
+   "said": "Number of the last record: 21"
+  }
+ ]
+}

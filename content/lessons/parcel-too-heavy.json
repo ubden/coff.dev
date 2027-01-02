@@ -1,0 +1,666 @@
+{
+ "id": "parcel-too-heavy",
+ "order": 1048,
+ "minutes": 25,
+ "topic": "sensors",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Paket çok mu ağır?",
+  "en": "Is the parcel too heavy?"
+ },
+ "summary": {
+  "tr": "Bir op-amp yük hücresinin kilo başına 1,8 mV'luk sinyalini büyütür; paket sınırı geçince kırmızı lamba yanar.",
+  "en": "An op-amp enlarges the 1.8 mV per kilo of a load cell; the red lamp lights when the parcel is over the limit."
+ },
+ "project": {
+  "format": 1,
+  "name": "Is the parcel too heavy?",
+  "items": [
+   {
+    "uid": "battery",
+    "item": "generic/battery-9v",
+    "at": [
+     44,
+     -5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-830",
+    "at": [
+     92,
+     4
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "cell",
+    "item": "generic/load-cell-5kg",
+    "at": [
+     73.55,
+     76.6
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "chip",
+    "item": "texas-instruments/lt1013cp",
+    "at": [
+     153.83,
+     26.22
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     115.53,
+     41.43
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 10000
+    }
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     158.71,
+     41.43
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 1000000
+    }
+   },
+   {
+    "uid": "r3",
+    "item": "generic/resistor",
+    "at": [
+     130.77,
+     41.43
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 10000
+    }
+   },
+   {
+    "uid": "r4",
+    "item": "generic/resistor",
+    "at": [
+     143.47,
+     38.89
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 1000000
+    }
+   },
+   {
+    "uid": "r5",
+    "item": "generic/resistor",
+    "at": [
+     171.41,
+     41.43
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 100000
+    }
+   },
+   {
+    "uid": "limit",
+    "item": "generic/potentiometer",
+    "at": [
+     181.55,
+     21.81
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 10000
+    }
+   },
+   {
+    "uid": "r6",
+    "item": "generic/resistor",
+    "at": [
+     201.89,
+     41.43
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 1500
+    }
+   },
+   {
+    "uid": "heavy",
+    "item": "generic/led-5mm",
+    "at": [
+     211.02,
+     23.41
+    ],
+    "rot": 0,
+    "props": {
+     "color": "red"
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "battery",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "battery",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "L+49"
+    ],
+    "to": [
+     "bb",
+     "R+49"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "L-50"
+    ],
+    "to": [
+     "bb",
+     "R-50"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "cell",
+     "E+"
+    ],
+    "to": [
+     "bb",
+     "L+31"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "j24"
+    ],
+    "to": [
+     "bb",
+     "R+19"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "a31"
+    ],
+    "to": [
+     "bb",
+     "L+25"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "cell",
+     "E-"
+    ],
+    "to": [
+     "bb",
+     "L-32"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "a27"
+    ],
+    "to": [
+     "bb",
+     "L-21"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "a30"
+    ],
+    "to": [
+     "bb",
+     "L-24"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "a36"
+    ],
+    "to": [
+     "bb",
+     "L-29"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "a48"
+    ],
+    "to": [
+     "bb",
+     "L-39"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "cell",
+     "A+"
+    ],
+    "to": [
+     "bb",
+     "a9"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "cell",
+     "A-"
+    ],
+    "to": [
+     "bb",
+     "a15"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "bb",
+     "c13"
+    ],
+    "to": [
+     "bb",
+     "c26"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "bb",
+     "e19"
+    ],
+    "to": [
+     "bb",
+     "e20"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "bb",
+     "a20"
+    ],
+    "to": [
+     "bb",
+     "a25"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w18",
+    "from": [
+     "bb",
+     "b24"
+    ],
+    "to": [
+     "bb",
+     "b23"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w19",
+    "from": [
+     "bb",
+     "e23"
+    ],
+    "to": [
+     "bb",
+     "f23"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w20",
+    "from": [
+     "bb",
+     "g27"
+    ],
+    "to": [
+     "bb",
+     "g23"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w21",
+    "from": [
+     "bb",
+     "d35"
+    ],
+    "to": [
+     "bb",
+     "d38"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w22",
+    "from": [
+     "bb",
+     "h26"
+    ],
+    "to": [
+     "bb",
+     "h29"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w23",
+    "from": [
+     "bb",
+     "f29"
+    ],
+    "to": [
+     "bb",
+     "e29"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w24",
+    "from": [
+     "bb",
+     "c29"
+    ],
+    "to": [
+     "bb",
+     "c37"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w25",
+    "from": [
+     "bb",
+     "c43"
+    ],
+    "to": [
+     "bb",
+     "c40"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w26",
+    "from": [
+     "bb",
+     "e40"
+    ],
+    "to": [
+     "bb",
+     "f40"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w27",
+    "from": [
+     "bb",
+     "i25"
+    ],
+    "to": [
+     "bb",
+     "i40"
+    ],
+    "color": "white"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Eğilen metal",
+    "en": "Metal that bends"
+   },
+   "text": {
+    "tr": "Paket, yük hücresinin metal çubuğunu gözle görülmeyecek kadar eğer. Üstündeki ince şerit dirençler uzar ve A+ ile A− arasında kilo başına yalnız 1,8 mV fark doğar.",
+    "en": "The parcel bends the metal bar of the load cell by less than you can see. Thin resistors glued to it stretch, and only 1.8 mV for each kilo appear between A+ and A−."
+   },
+   "pins": [
+    [
+     "cell",
+     "A+"
+    ],
+    [
+     "cell",
+     "A-"
+    ],
+    [
+     "cell",
+     "E+"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "95 kat büyüt",
+    "en": "95 times larger"
+   },
+   "text": {
+    "tr": "İki uç da 4,5 V dolayındadır, bizi yalnız aradaki fark ilgilendirir. LT1013'ün ilk yarısı bu farkı 1 MΩ / 10,5 kΩ = 95 kat büyütür. 10,5 kΩ'un 0,5 kΩ'u hücrenin kendi direncidir.",
+    "en": "Both ends sit near 4.5 V; only the difference between them matters. The first half of the LT1013 makes it 1 MΩ / 10.5 kΩ = 95 times larger. 0.5 kΩ of the 10.5 kΩ belong to the cell itself."
+   },
+   "pins": [
+    [
+     "chip",
+     "1IN+"
+    ],
+    [
+     "chip",
+     "1IN-"
+    ],
+    [
+     "chip",
+     "1OUT"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Sınırı ayarla",
+    "en": "Set the limit"
+   },
+   "text": {
+    "tr": "Şimdi her kilo 1,8 mV × 95 = 0,17 V eder. Düğme 0 ile 0,82 V arasında bir sınır verir. Yarıya yakın çevirirsen sınır 2 kg olur.",
+    "en": "Each kilo is now 1.8 mV × 95 = 0.17 V. The knob gives a limit between 0 and 0.82 V. Turned almost to the middle, the limit is 2 kg."
+   },
+   "pins": [
+    [
+     "limit",
+     "2"
+    ],
+    [
+     "r5",
+     "2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Karar ver",
+    "en": "Decide"
+   },
+   "text": {
+    "tr": "Çipin ikinci yarısı iki gerilimi karşılaştırır. Paket sınırdan ağırsa çıkışı yükselir ve kırmızı lamba yanar.",
+    "en": "The second half of the chip compares the two voltages. If the parcel is heavier than the limit, its output goes up and the red lamp lights."
+   },
+   "pins": [
+    [
+     "chip",
+     "2IN+"
+    ],
+    [
+     "chip",
+     "2IN-"
+    ],
+    [
+     "chip",
+     "2OUT"
+    ],
+    [
+     "heavy",
+     "A"
+    ]
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "ask": {
+    "tr": "Pil zayıflayıp 8 V'a düşerse sınır kayar mı?",
+    "en": "Does the limit move when the battery falls to 8 V?"
+   },
+   "answer": {
+    "tr": "Hayır. Hücrenin sinyali de düğmenin gerilimi de pille aynı oranda küçülür, karşılaştırma aynı kalır.",
+    "en": "No. The signal of the cell and the voltage of the knob shrink by the same share, so the comparison stays the same."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "cell": {
+     "sense": {
+      "grams": 0
+     }
+    },
+    "limit": {
+     "turned": 0.45
+    }
+   },
+   "run": 0.1,
+   "lit": {
+    "heavy": false
+   },
+   "volts": {
+    "chip.1OUT": [
+     0.01,
+     0.06
+    ],
+    "limit.2": [
+     0.35,
+     0.39
+    ]
+   }
+  },
+  {
+   "hold": {
+    "cell": {
+     "sense": {
+      "grams": 1500
+     }
+    }
+   },
+   "run": 0.1,
+   "lit": {
+    "heavy": false
+   },
+   "volts": {
+    "chip.1OUT": [
+     0.27,
+     0.31
+    ]
+   }
+  },
+  {
+   "hold": {
+    "cell": {
+     "sense": {
+      "grams": 2500
+     }
+    }
+   },
+   "run": 0.1,
+   "lit": {
+    "heavy": true
+   },
+   "volts": {
+    "chip.1OUT": [
+     0.44,
+     0.48
+    ]
+   }
+  },
+  {
+   "hold": {
+    "limit": {
+     "turned": 0.8
+    }
+   },
+   "run": 0.1,
+   "lit": {
+    "heavy": false
+   }
+  }
+ ]
+}

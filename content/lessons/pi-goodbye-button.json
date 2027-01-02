@@ -1,0 +1,301 @@
+{
+ "id": "pi-goodbye-button",
+ "order": 990,
+ "minutes": 25,
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Kapatma düğmesi",
+  "en": "The good night button"
+ },
+ "summary": {
+  "tr": "Raspberry Pi'nin fişi birden çekilmez. Düğmeyi iki saniye tut: program işini kaydeder ve bilgisayarı kapatır.",
+  "en": "You do not just pull the plug of a Raspberry Pi. Hold the button for two seconds: the program saves its work and shuts the computer down."
+ },
+ "project": {
+  "format": 1,
+  "name": "The good night button",
+  "items": [
+   {
+    "uid": "pi",
+    "item": "raspberry-pi/zero-2-w",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     -9.45,
+     -82.3
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     12.9,
+     -47.56
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 330
+    }
+   },
+   {
+    "uid": "light",
+    "item": "generic/led-5mm",
+    "at": [
+     22.03,
+     -63.04
+    ],
+    "rot": 0,
+    "props": {
+     "color": "green"
+    }
+   },
+   {
+    "uid": "button",
+    "item": "generic/push-button-6mm",
+    "at": [
+     43.38,
+     -59.31
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "pi",
+     "GPIO17"
+    ],
+    "to": [
+     "bb",
+     "a8"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "pi",
+     "GND3"
+    ],
+    "to": [
+     "bb",
+     "L-6"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "a13"
+    ],
+    "to": [
+     "bb",
+     "L-10"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "pi",
+     "GPIO3"
+    ],
+    "to": [
+     "bb",
+     "a20"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a22"
+    ],
+    "to": [
+     "bb",
+     "L-17"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Neden fişi çekmiyoruz?",
+    "en": "Why not pull the plug?"
+   },
+   "text": {
+    "tr": "Raspberry Pi küçük bir bilgisayardır ve hafıza kartına sürekli yazar. Yazarken elektrik kesilirse kart bozulabilir ve Pi bir daha açılmaz.",
+    "en": "A Raspberry Pi is a small computer and keeps writing to its memory card. If the power goes while it writes, the card can break and the Pi does not start any more."
+   },
+   "pins": [
+    [
+     "pi",
+     "5V_1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Düğme GPIO3'e",
+    "en": "The button on GPIO3"
+   },
+   "text": {
+    "tr": "Düğmeyi GPIO3 ile GND arasına tak. Bu pinin bir özelliği var: kapalı duran Pi, GPIO3 GND'ye değince kendiliğinden açılır. Aynı düğme hem kapatır hem açar.",
+    "en": "Put the button between GPIO3 and GND. This pin is special: a Pi that is shut down starts again when GPIO3 touches GND. The same button ends the day and begins it."
+   },
+   "pins": [
+    [
+     "pi",
+     "GPIO3"
+    ],
+    [
+     "button",
+     "2"
+    ],
+    [
+     "button",
+     "3"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Işık ne söyler?",
+    "en": "What the light says"
+   },
+   "text": {
+    "tr": "Sürekli yanan yeşil ışık \"çalışıyorum\" demektir. Hızlı yanıp sönüyorsa \"basılı tutmaya devam et\", yavaş yanıp sönüyorsa \"kaydediyorum\" der.",
+    "en": "A steady green light means \"I am at work\". When it flashes fast it says \"keep holding\", when it flashes slowly it says \"I am saving\"."
+   },
+   "pins": [
+    [
+     "light",
+     "A"
+    ],
+    [
+     "light",
+     "K"
+    ],
+    [
+     "pi",
+     "GPIO17"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Yanlışlıkla kapanmasın",
+    "en": "Not by accident"
+   },
+   "text": {
+    "tr": "hold_time=2, kısa bir dokunuşu saymaz. Denerken REALLY False kalsın; hazır olunca True yap, Pi o zaman gerçekten kapanır. Fişi, karttaki ışık sönünce çek.",
+    "en": "hold_time=2 ignores a short touch. Leave REALLY at False while you try it; set it to True when you are ready, and the Pi really shuts down. Pull the plug when the light on the board is off."
+   },
+   "pins": [
+    [
+     "button",
+     "2"
+    ]
+   ]
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "import subprocess\nfrom datetime import datetime\nfrom pathlib import Path\nfrom signal import pause\nfrom gpiozero import LED, Button\n\nREALLY = False  # True olunca Pi gerçekten kapanır\nNOTE = Path.home() / \"goodbye.txt\"\n\nlight = LED(17)\nbutton = Button(3, hold_time=2)\n\ndef keep_holding():\n    light.blink(on_time=0.1, off_time=0.1)\n\ndef good_night():\n    button.when_pressed = button.when_released = None  # düğme artık ışığa karışmasın\n    NOTE.write_text(datetime.now().isoformat(timespec=\"seconds\"))\n    print(\"Kaydettim, iyi geceler\")\n    light.blink(on_time=0.5, off_time=0.5, n=2, background=False)\n    if REALLY:\n        subprocess.run([\"sudo\", \"poweroff\"])\n\nif NOTE.exists():\n    print(\"Son kapanış:\", NOTE.read_text())\n\nlight.on()\nbutton.when_pressed = keep_holding\nbutton.when_released = light.on\nbutton.when_held = good_night\npause()\n",
+  "en": "import subprocess\nfrom datetime import datetime\nfrom pathlib import Path\nfrom signal import pause\nfrom gpiozero import LED, Button\n\nREALLY = False  # with True the Pi really shuts down\nNOTE = Path.home() / \"goodbye.txt\"\n\nlight = LED(17)\nbutton = Button(3, hold_time=2)\n\ndef keep_holding():\n    light.blink(on_time=0.1, off_time=0.1)\n\ndef good_night():\n    button.when_pressed = button.when_released = None  # the button leaves the light alone now\n    NOTE.write_text(datetime.now().isoformat(timespec=\"seconds\"))\n    print(\"Saved, good night\")\n    light.blink(on_time=0.5, off_time=0.5, n=2, background=False)\n    if REALLY:\n        subprocess.run([\"sudo\", \"poweroff\"])\n\nif NOTE.exists():\n    print(\"Last good night:\", NOTE.read_text())\n\nlight.on()\nbutton.when_pressed = keep_holding\nbutton.when_released = light.on\nbutton.when_held = good_night\npause()\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Program neden kapatmadan önce dosyaya yazar?",
+    "en": "Why does the program write its file before it shuts down?"
+   },
+   "answer": {
+    "tr": "poweroff bütün programları durdurur. Hafızadaki her şey o an kaybolur, yalnız karta yazılanlar kalır.",
+    "en": "poweroff stops every program. All that is in the memory is gone then, and only what is written on the card stays."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.5,
+   "lit": {
+    "light": true
+   }
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.5,
+   "unsaid": "Saved"
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 0.5,
+   "lit": {
+    "light": true
+   },
+   "unsaid": "Saved"
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 2.2,
+   "said": "Saved, good night"
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 2.5,
+   "lit": {
+    "light": false
+   }
+  },
+  {
+   "hold": {
+    "pi": {
+     "pressed": [
+      "RESET"
+     ]
+    }
+   },
+   "run": 0.3
+  },
+  {
+   "hold": {
+    "pi": {}
+   },
+   "run": 0.7,
+   "said": "Last good night: 2027-",
+   "lit": {
+    "light": true
+   }
+  }
+ ]
+}

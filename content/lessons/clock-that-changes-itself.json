@@ -1,0 +1,258 @@
+{
+ "id": "clock-that-changes-itself",
+ "order": 977,
+ "minutes": 40,
+ "topic": "wireless",
+ "level": "advanced",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Kendini değiştiren saat",
+  "en": "The clock that changes itself"
+ },
+ "summary": {
+  "tr": "Berlin'de saatler yılda iki kez değişir. Bu saat ayar istemez: martın ve ekimin son pazarını kendisi bulur, değişime kaç gün kaldığını da söyler.",
+  "en": "In Berlin the clocks change twice a year. Nobody has to set this one: it finds the last Sunday of March and October itself, and tells you how many days are left."
+ },
+ "project": {
+  "format": 1,
+  "name": "The clock that changes itself",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "pico",
+    "item": "raspberry-pi/pico-w",
+    "at": [
+     18.15,
+     1
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "oled",
+    "item": "generic/sh1106-128x64-i2c",
+    "at": [
+     109.05,
+     10.4
+    ],
+    "rot": 270
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "j5"
+    ],
+    "to": [
+     "bb",
+     "R+3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "j3"
+    ],
+    "to": [
+     "bb",
+     "R-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "j20"
+    ],
+    "to": [
+     "oled",
+     "SDA"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "j19"
+    ],
+    "to": [
+     "oled",
+     "SCL"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "R+25"
+    ],
+    "to": [
+     "oled",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "R-24"
+    ],
+    "to": [
+     "oled",
+     "GND"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Ekranı bağla",
+    "en": "Connect the display"
+   },
+   "text": {
+    "tr": "OLED'in SDA'sı GP16'ya, SCL'si GP17'ye, beslemesi 3,3 V'a gider. sh1106.py dosyasını karta koy, programa da kendi WiFi'ının adını ve parolasını yaz.",
+    "en": "SDA of the OLED goes to GP16, SCL to GP17, and it gets 3.3 V. Put the file sh1106.py on the board, and write the name and password of your own WiFi into the program."
+   },
+   "pins": [
+    [
+     "oled",
+     "SDA"
+    ],
+    [
+     "oled",
+     "SCL"
+    ],
+    [
+     "oled",
+     "VCC"
+    ],
+    [
+     "oled",
+     "GND"
+    ],
+    [
+     "pico",
+     "3V3"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Bütün dünyanın saati",
+    "en": "One time for the whole world"
+   },
+   "text": {
+    "tr": "ntptime.settime() internetten UTC'yi alır: her yerde aynı olan saat. Program içeride yalnız onunla hesap yapar, Berlin'i en sonda ekler.",
+    "en": "ntptime.settime() gets UTC from the internet: the time that is the same everywhere. Inside, the program only works with that and adds Berlin at the very end."
+   }
+  },
+  {
+   "title": {
+    "tr": "Son pazar",
+    "en": "The last Sunday"
+   },
+   "text": {
+    "tr": "mktime bir tarihi saniyeye, gmtime saniyeyi tarihe çevirir. 31'inin haftanın hangi günü olduğuna bakıp pazara kadar geri sayarız.",
+    "en": "mktime turns a date into seconds, gmtime turns seconds into a date. We look which weekday the 31st is and count back to Sunday."
+   }
+  },
+  {
+   "title": {
+    "tr": "Kural",
+    "en": "The rule"
+   },
+   "text": {
+    "tr": "Avrupa'nın çoğunda saatler son pazar UTC 01.00'de değişir. İkisinin arasında yaz saati (CEST, UTC+2), dışında kış saati (CET, UTC+1) geçerlidir. Ekranın son satırı değişime kalan gündür.",
+    "en": "In most of Europe the clocks change on the last Sunday at 01:00 UTC. Between the two it is summer time (CEST, UTC+2), otherwise winter time (CET, UTC+1). The last line of the display is the number of days to the change."
+   }
+  },
+  {
+   "title": {
+    "tr": "Ya İstanbul?",
+    "en": "And Istanbul?"
+   },
+   "text": {
+    "tr": "Türkiye 2016'dan beri bütün yıl UTC+3 kullanır. Kendi şehrini eklemek için +3 * 3600 yeter; Berlin ile fark yazın 1, kışın 2 saattir.",
+    "en": "Turkey has used UTC+3 all year since 2016. For Istanbul + 3 * 3600 is enough; the difference to Berlin is 1 hour in summer and 2 in winter."
+   }
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "import network\nimport ntptime\nfrom time import gmtime, mktime, sleep_ms, time\nfrom machine import I2C, Pin\nfrom sh1106 import SH1106_I2C\n\noled = SH1106_I2C(128, 64, I2C(0, sda=Pin(16), scl=Pin(17), freq=400_000), rotate=90)\n\n\ndef last_sunday(year, month):\n    weekday = gmtime(mktime((year, month, 31, 1, 0, 0, 0, 0)))[6]    # 0 pazartesi, 6 pazar\n    return mktime((year, month, 31 - (weekday + 1) % 7, 1, 0, 0, 0, 0))\n\n\nwifi = network.WLAN(network.STA_IF)\nwifi.active(True)\nwifi.connect('Coff-WiFi', 'coffcoff')\nwhile not wifi.isconnected():\n    sleep_ms(200)\nntptime.settime()\n\nshown = None\nwhile True:\n    now = time()\n    if now != shown:\n        shown = now\n        year = gmtime(now)[0]\n        march, october = last_sunday(year, 3), last_sunday(year, 10)\n        summer = march <= now < october\n        berlin = gmtime(now + (2 if summer else 1) * 3600)\n        change = min(day for day in (march, october, last_sunday(year + 1, 3)) if day > now)\n        clock = '{:02}:{:02}:{:02}'.format(*berlin[3:6])\n        oled.fill(0)\n        oled.text('Berlin', 0, 16)\n        oled.text(clock, 0, 44)\n        oled.text('CEST' if summer else 'CET', 0, 72)\n        oled.text('-> {}'.format((change - now) // 86400), 0, 100)\n        oled.show()\n        print(clock, 'CEST' if summer else 'CET', '- değişime gün:', (change - now) // 86400)\n    sleep_ms(50)\n",
+  "en": "import network\nimport ntptime\nfrom time import gmtime, mktime, sleep_ms, time\nfrom machine import I2C, Pin\nfrom sh1106 import SH1106_I2C\n\noled = SH1106_I2C(128, 64, I2C(0, sda=Pin(16), scl=Pin(17), freq=400_000), rotate=90)\n\n\ndef last_sunday(year, month):\n    weekday = gmtime(mktime((year, month, 31, 1, 0, 0, 0, 0)))[6]    # 0 is Monday, 6 is Sunday\n    return mktime((year, month, 31 - (weekday + 1) % 7, 1, 0, 0, 0, 0))\n\n\nwifi = network.WLAN(network.STA_IF)\nwifi.active(True)\nwifi.connect('Coff-WiFi', 'coffcoff')\nwhile not wifi.isconnected():\n    sleep_ms(200)\nntptime.settime()\n\nshown = None\nwhile True:\n    now = time()\n    if now != shown:\n        shown = now\n        year = gmtime(now)[0]\n        march, october = last_sunday(year, 3), last_sunday(year, 10)\n        summer = march <= now < october\n        berlin = gmtime(now + (2 if summer else 1) * 3600)\n        change = min(day for day in (march, october, last_sunday(year + 1, 3)) if day > now)\n        clock = '{:02}:{:02}:{:02}'.format(*berlin[3:6])\n        oled.fill(0)\n        oled.text('Berlin', 0, 16)\n        oled.text(clock, 0, 44)\n        oled.text('CEST' if summer else 'CET', 0, 72)\n        oled.text('-> {}'.format((change - now) // 86400), 0, 100)\n        oled.show()\n        print(clock, 'CEST' if summer else 'CET', '- days to the change:', (change - now) // 86400)\n    sleep_ms(50)\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Gece değişirken 02.30 kaç kez yaşanır?",
+    "en": "In the night of the change, how often is it 02:30?"
+   },
+   "answer": {
+    "tr": "Martta hiç: 02.00'den 03.00'e atlanır. Ekimde iki kez: 03.00 olunca 02.00'ye dönülür. Bu yüzden bilgisayarlar kayıtlarında UTC kullanır.",
+    "en": "In March never: the clock jumps from 02:00 to 03:00. In October twice: at 03:00 it goes back to 02:00. That is why computers keep their records in UTC."
+   }
+  }
+ ],
+ "check": [
+  {
+   "clock": "2027-03-28T00:59:52Z",
+   "run": 5.5,
+   "said": [
+    "CET - days to the change: 0"
+   ],
+   "noted": "The time here comes from",
+   "drawn": {
+    "oled": [
+     2,
+     12
+    ]
+   }
+  },
+  {
+   "run": 4.5,
+   "said": [
+    "01:59:59 CET",
+    "03:00:00 CEST - days to the change: 217"
+   ]
+  },
+  {
+   "clock": "2027-10-31T00:59:53Z",
+   "hold": {
+    "pico": {
+     "pressed": [
+      "RESET"
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "pico": {}
+   },
+   "run": 9,
+   "said": [
+    "02:59:59 CEST",
+    "02:00:00 CET - days to the change: 147"
+   ]
+  }
+ ]
+}

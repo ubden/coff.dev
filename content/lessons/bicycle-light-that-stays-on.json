@@ -1,0 +1,436 @@
+{
+ "id": "bicycle-light-that-stays-on",
+ "order": 1034,
+ "minutes": 20,
+ "topic": "power",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Dururken sönmeyen bisiklet lambası",
+  "en": "The bicycle light that stays on"
+ },
+ "summary": {
+  "tr": "Dinamonun ileri geri akımını köprü diyotla düzelt, büyük bir kondansatörle durakta da ışık al.",
+  "en": "Straighten the back and forth current of a dynamo with a bridge, and keep the light on at a stop with a big capacitor."
+ },
+ "project": {
+  "format": 1,
+  "name": "The bicycle light that stays on",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     250,
+     20
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "dynamo",
+    "item": "uni-t/utg932e",
+    "at": [
+     4,
+     2.15
+    ],
+    "rot": 0,
+    "props": {
+     "shape": "sine",
+     "hertz": 5,
+     "volts": 20
+    }
+   },
+   {
+    "uid": "ride",
+    "item": "generic/slide-switch",
+    "at": [
+     254.45,
+     43.66
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bridge",
+    "item": "vishay/df10m",
+    "at": [
+     273.82,
+     42.93
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "store",
+    "item": "generic/slide-switch",
+    "at": [
+     284.93,
+     43.66
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "c1",
+    "item": "generic/capacitor-electrolytic",
+    "at": [
+     296.92,
+     39.26
+    ],
+    "rot": 0,
+    "props": {
+     "microfarads": 1000
+    }
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     305.37,
+     57.28
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 1000
+    }
+   },
+   {
+    "uid": "light",
+    "item": "generic/led-5mm",
+    "at": [
+     314.5,
+     39.26
+    ],
+    "rot": 0,
+    "props": {
+     "color": "white"
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "dynamo",
+     "CH1"
+    ],
+    "to": [
+     "bb",
+     "c3"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "d2"
+    ],
+    "to": [
+     "bb",
+     "d6"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "e6"
+    ],
+    "to": [
+     "bb",
+     "f6"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "h9"
+    ],
+    "to": [
+     "bb",
+     "h6"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "dynamo",
+     "GND1"
+    ],
+    "to": [
+     "bb",
+     "i11"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "a9"
+    ],
+    "to": [
+     "bb",
+     "L+8"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "a15"
+    ],
+    "to": [
+     "bb",
+     "L+13"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "a21"
+    ],
+    "to": [
+     "bb",
+     "L+18"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "a11"
+    ],
+    "to": [
+     "bb",
+     "L-10"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "a19"
+    ],
+    "to": [
+     "bb",
+     "L-16"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "a26"
+    ],
+    "to": [
+     "bb",
+     "L-22"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "a16"
+    ],
+    "to": [
+     "bb",
+     "a18"
+    ],
+    "color": "orange"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Dinamo yerine üreteç",
+    "en": "A generator in place of the dynamo"
+   },
+   "text": {
+    "tr": "Sinyal üreteci yavaş dönen bir dinamo gibi davranır: gerilimi saniyede 5 kez +10 V ile −10 V arasında gidip gelir. Böyle bir akım LED'i turun yarısında karanlıkta bırakırdı.",
+    "en": "The signal generator acts as a slowly turning dynamo: its voltage swings between +10 V and −10 V five times a second. Such a current would leave an LED dark for half of every turn."
+   },
+   "pins": [
+    [
+     "dynamo",
+     "CH1"
+    ],
+    [
+     "dynamo",
+     "GND1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Dört diyotluk köprü",
+    "en": "A bridge of four diodes"
+   },
+   "text": {
+    "tr": "DF10M'nin içinde dört diyot var. Akım hangi yönden gelirse gelsin hep + bacağından çıkar. LED artık her turda iki kez yanar, her iki yönde de yaklaşık 5 mA alır.",
+    "en": "Inside the DF10M are four diodes. Whichever way the current comes, it always leaves through the + leg. The LED now flashes twice in every turn and gets about 5 mA both times."
+   },
+   "pins": [
+    [
+     "bridge",
+     "AC1"
+    ],
+    [
+     "bridge",
+     "AC2"
+    ],
+    [
+     "bridge",
+     "+"
+    ],
+    [
+     "bridge",
+     "-"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Depoyu bağla",
+    "en": "Connect the store"
+   },
+   "text": {
+    "tr": "İkinci anahtarı çevir. 1000 µF, tepelerde dolar ve aradaki boşluklarda LED'i besler. Titreme biter, LED 4,3 mA ile sürekli yanar.",
+    "en": "Move the second switch. The 1000 µF fill at the peaks and feed the LED in the gaps between them. The flicker is gone, the LED shines steadily with 4.3 mA."
+   },
+   "pins": [
+    [
+     "store",
+     "2"
+    ],
+    [
+     "store",
+     "3"
+    ],
+    [
+     "c1",
+     "+"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Kırmızı ışıkta dur",
+    "en": "Stop at the red light"
+   },
+   "text": {
+    "tr": "İlk anahtarı çevir: dinamo durdu. Depo 1 kΩ üzerinden boşalır, 0,001 F × 1000 Ω = 1 s. Bir saniye sonra LED hâlâ 1,7 mA alır ve birkaç saniyede yavaşça söner.",
+    "en": "Move the first switch: the dynamo has stopped. The store empties through 1 kΩ, 0.001 F × 1000 Ω = 1 s. One second later the LED still gets 1.7 mA, and it fades out within a few seconds."
+   },
+   "pins": [
+    [
+     "ride",
+     "1"
+    ],
+    [
+     "ride",
+     "2"
+    ],
+    [
+     "light",
+     "A"
+    ]
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "ask": {
+    "tr": "Köprü yerine tek bir diyot koysan ne değişirdi?",
+    "en": "What would change with a single diode in place of the bridge?"
+   },
+   "answer": {
+    "tr": "LED turun yalnız bir yarısında akım alırdı. Saniyede 10 yerine 5 kez yanar, kondansatörün doldurması gereken boşluk da iki katına çıkardı.",
+    "en": "The LED would get current in one half of the turn only. It would flash 5 times a second, not 10, and the gap that the capacitor has to fill would be twice as long."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.06,
+   "lit": {
+    "light": true
+   },
+   "milliamps": {
+    "light.A": [
+     4.5,
+     5.5
+    ]
+   }
+  },
+  {
+   "run": 0.05,
+   "lit": {
+    "light": false
+   }
+  },
+  {
+   "run": 0.05,
+   "lit": {
+    "light": true
+   },
+   "milliamps": {
+    "light.A": [
+     4.5,
+     5.5
+    ]
+   }
+  },
+  {
+   "hold": {
+    "store": {
+     "closed": [
+      1
+     ]
+    }
+   },
+   "run": 1.5,
+   "milliamps": {
+    "light.A": [
+     3.9,
+     4.8
+    ]
+   }
+  },
+  {
+   "hold": {
+    "ride": {
+     "closed": [
+      1
+     ]
+    }
+   },
+   "run": 1,
+   "lit": {
+    "light": true
+   },
+   "milliamps": {
+    "light.A": [
+     1.3,
+     2.2
+    ]
+   }
+  },
+  {
+   "run": 8,
+   "lit": {
+    "light": false
+   }
+  }
+ ]
+}

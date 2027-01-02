@@ -1,0 +1,350 @@
+{
+ "id": "rice-on-a-chessboard",
+ "order": 955,
+ "minutes": 25,
+ "topic": "light",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Satranç tahtasında pirinç",
+  "en": "Rice on a chessboard"
+ },
+ "summary": {
+  "tr": "İlk kareye 1 tane, sonrakine 2, sonra 4. Işık son kareye varınca 20 basamaklı bir sayı yazılır ve Python onu son tanesine kadar bilir.",
+  "en": "One grain on the first square, 2 on the next, then 4. At the last square stands a number of 20 digits, and Python knows it to the last grain."
+ },
+ "project": {
+  "format": 1,
+  "name": "Rice on a chessboard",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "pico",
+    "item": "raspberry-pi/pico-2",
+    "at": [
+     18.15,
+     1
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "next",
+    "item": "generic/push-button-6mm",
+    "at": [
+     65.53,
+     22.99
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "battery",
+    "item": "generic/battery-aa-3",
+    "at": [
+     -20.75,
+     74.3
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "board",
+    "item": "adafruit/dotstar-matrix-8x8",
+    "at": [
+     80.75,
+     81.505
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "a3"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "a27"
+    ],
+    "to": [
+     "bb",
+     "L-21"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "a20"
+    ],
+    "to": [
+     "bb",
+     "a25"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "battery",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "L+19"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "battery",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "L-18"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "L+20"
+    ],
+    "to": [
+     "board",
+     "5V"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "L-25"
+    ],
+    "to": [
+     "board",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "a15"
+    ],
+    "to": [
+     "board",
+     "DIN"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "a14"
+    ],
+    "to": [
+     "board",
+     "CIN"
+    ],
+    "color": "yellow"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "64 ışıklı tahta",
+    "en": "A board of 64 lights"
+   },
+   "text": {
+    "tr": "Veri GP11'den DIN ucuna, saat vuruşu GP10'dan CIN ucuna gider. Işıklar üç AA pilden beslenir: 64'ü birden tam parlak yansa 2,5 A isterdi, USB bunu veremez.",
+    "en": "The data goes from GP11 to DIN, the clock from GP10 to CIN. The lights run on three AA batteries: all 64 at full power would want 2.5 A, and USB cannot give that."
+   },
+   "pins": [
+    [
+     "board",
+     "DIN"
+    ],
+    [
+     "board",
+     "CIN"
+    ],
+    [
+     "board",
+     "5V"
+    ],
+    [
+     "board",
+     "GND"
+    ],
+    [
+     "pico",
+     "GP11"
+    ],
+    [
+     "pico",
+     "GP10"
+    ],
+    [
+     "battery",
+     "+"
+    ],
+    [
+     "battery",
+     "-"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "İkiye katla",
+    "en": "Double it"
+   },
+   "text": {
+    "tr": "Düğmeye bas: ışık bir kare ilerler, tane sayısı iki katına çıkar. 2 ** n, \"2'yi n kez çarp\" demektir.",
+    "en": "Press the button: the light moves one square on and the grains double. 2 ** n means \"multiply 2 by itself n times\"."
+   },
+   "pins": [
+    [
+     "next",
+     "1"
+    ],
+    [
+     "pico",
+     "GP15"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Basılı tut",
+    "en": "Hold it down"
+   },
+   "text": {
+    "tr": "Düğmeyi bırakmazsan saniyede beş kare geçersin. 33. karede sayı 32 bite sığmaz olur: birçok dilde burada sayılar bozulur.",
+    "en": "Hold the button and you pass five squares a second. On square 33 the number no longer fits into 32 bits: in many languages numbers break here."
+   }
+  },
+  {
+   "title": {
+    "tr": "Python'da taşma yok",
+    "en": "Python does not overflow"
+   },
+   "text": {
+    "tr": "Python tam sayıya gereken kadar yer açar. {:,} de basamakları üçer üçer ayırır ki okuyabilesin.",
+    "en": "Python gives a whole number as much room as it needs. And {:,} puts a comma after every three digits so that you can read it."
+   }
+  },
+  {
+   "title": {
+    "tr": "Ne kadar eder?",
+    "en": "How much is it?"
+   },
+   "text": {
+    "tr": "Bir tane 25 mg gelirse tahtadaki pirinç 461 milyar tondur. Bütün dünyada bir yılda 530 milyon ton kadar pirinç yenir: 800 yıldan çok yeter.",
+    "en": "At 25 mg a grain there are 461 billion tonnes on the board. The whole world eats about 530 million tonnes in a year: this would last more than 800 years."
+   }
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "from machine import Pin, SPI\nfrom time import sleep_ms\n\nbutton = Pin(15, Pin.IN, Pin.PULL_UP)\nspi = SPI(1, baudrate=1_000_000, sck=Pin(10), mosi=Pin(11))\n# Her ışık 4 bayt ister: parlaklık (31 üzerinden 4), mavi, yeşil, kırmızı\nHERE, DONE, DARK = b'\\xe4\\x80\\x80\\x80', b'\\xe4\\x40\\x10\\x00', b'\\xe4\\x00\\x00\\x00'\n\nsquare = 0\ntotal = 0\nwhile True:\n    grains = 2 ** square\n    total += grains\n    spi.write(bytes(4) + DONE * square + HERE + DARK * (63 - square) + bytes(8))\n    print('Kare', square + 1, ':', '{:,}'.format(grains), '- hepsi:', '{:,}'.format(total))\n    if square == 63:\n        print('Tahta doldu:', len(str(total)), 'basamak')\n        break\n    sleep_ms(200)\n    while button.value():\n        sleep_ms(10)\n    square += 1\n\nwhile True:\n    sleep_ms(1000)\n",
+  "en": "from machine import Pin, SPI\nfrom time import sleep_ms\n\nbutton = Pin(15, Pin.IN, Pin.PULL_UP)\nspi = SPI(1, baudrate=1_000_000, sck=Pin(10), mosi=Pin(11))\n# Each light wants 4 bytes: brightness (4 of 31), blue, green, red\nHERE, DONE, DARK = b'\\xe4\\x80\\x80\\x80', b'\\xe4\\x40\\x10\\x00', b'\\xe4\\x00\\x00\\x00'\n\nsquare = 0\ntotal = 0\nwhile True:\n    grains = 2 ** square\n    total += grains\n    spi.write(bytes(4) + DONE * square + HERE + DARK * (63 - square) + bytes(8))\n    print('Square', square + 1, ':', '{:,}'.format(grains), '- all:', '{:,}'.format(total))\n    if square == 63:\n        print('The board is full:', len(str(total)), 'digits')\n        break\n    sleep_ms(200)\n    while button.value():\n        sleep_ms(10)\n    square += 1\n\nwhile True:\n    sleep_ms(1000)\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Son karede 9.223.372.036.854.775.808 tane var. Önceki 63 karenin toplamı kaçtır?",
+    "en": "The last square holds 9,223,372,036,854,775,808 grains. How many lie on the 63 squares before it?"
+   },
+   "answer": {
+    "tr": "Yalnız bir eksiği. 1 + 2 + 4 = 7, sonraki kare 8: her kare, kendinden öncekilerin hepsinden bir fazladır.",
+    "en": "Just one less. 1 + 2 + 4 = 7 and the next square is 8: every square holds one more than all the squares before it."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.3,
+   "said": "Square 1 : 1 - all: 1",
+   "lit": {
+    "board.0": true,
+    "board.1": false
+   },
+   "unsaid": "Square 2"
+  },
+  {
+   "hold": {
+    "next": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.15,
+   "said": "Square 2 : 2 - all: 3",
+   "lit": {
+    "board.1": true,
+    "board.2": false
+   }
+  },
+  {
+   "hold": {
+    "next": {}
+   },
+   "run": 0.3
+  },
+  {
+   "hold": {
+    "next": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1,
+   "said": "Square 3 : 4 - all: 7",
+   "unsaid": "Square 4"
+  },
+  {
+   "run": 6.5,
+   "said": [
+    "Square 33 : 4,294,967,296 "
+   ],
+   "unsaid": "Square 64"
+  },
+  {
+   "run": 7,
+   "said": [
+    "Square 64 : 9,223,372,036,854,775,808 - all: 18,446,744,073,709,551,615",
+    "The board is full: 20 digits"
+   ],
+   "lit": {
+    "board.63": true
+   }
+  }
+ ]
+}

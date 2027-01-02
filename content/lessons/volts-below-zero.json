@@ -1,0 +1,645 @@
+{
+ "id": "volts-below-zero",
+ "order": 1037,
+ "minutes": 25,
+ "topic": "power",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Sıfırın altında gerilim",
+  "en": "Volts below zero"
+ },
+ "summary": {
+  "tr": "4,5 V'luk pilden −3,7 V yap ve uzun bacağı GND'de duran bir LED'i yak.",
+  "en": "Make −3.7 V from a battery of 4.5 V and light an LED whose long leg sits at GND."
+ },
+ "project": {
+  "format": 1,
+  "name": "Volts below zero",
+  "items": [
+   {
+    "uid": "battery",
+    "item": "generic/battery-aa-3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-830",
+    "at": [
+     92,
+     -8
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "run",
+    "item": "generic/slide-switch",
+    "at": [
+     92.55,
+     15.81
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "c1",
+    "item": "generic/capacitor-ceramic",
+    "at": [
+     109.77,
+     12.41
+    ],
+    "rot": 0,
+    "props": {
+     "nanofarads": 100
+    }
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     112.99,
+     29.43
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 10000
+    }
+   },
+   {
+    "uid": "chip",
+    "item": "texas-instruments/sn74hc14n",
+    "at": [
+     124.62,
+     10.41
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "c2",
+    "item": "generic/capacitor-electrolytic",
+    "at": [
+     147.72,
+     11.41
+    ],
+    "rot": 0,
+    "props": {
+     "microfarads": 10
+    }
+   },
+   {
+    "uid": "d1",
+    "item": "onsemi/1n5817",
+    "at": [
+     151.09,
+     29.18
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "d2",
+    "item": "onsemi/1n5817",
+    "at": [
+     140.93,
+     26.64
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "c3",
+    "item": "generic/capacitor-electrolytic",
+    "at": [
+     168.04,
+     11.41
+    ],
+    "rot": 0,
+    "props": {
+     "microfarads": 47
+    }
+   },
+   {
+    "uid": "light",
+    "item": "generic/led-5mm",
+    "at": [
+     183.08,
+     11.41
+    ],
+    "rot": 0,
+    "props": {
+     "color": "red"
+    }
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     186.65,
+     29.43
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 330
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "battery",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "battery",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "L+49"
+    ],
+    "to": [
+     "bb",
+     "R+49"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "L-50"
+    ],
+    "to": [
+     "bb",
+     "R-50"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "d2"
+    ],
+    "to": [
+     "bb",
+     "d8"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "c8"
+    ],
+    "to": [
+     "bb",
+     "c11"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "a12"
+    ],
+    "to": [
+     "bb",
+     "a13"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "b13"
+    ],
+    "to": [
+     "bb",
+     "b15"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "d12"
+    ],
+    "to": [
+     "bb",
+     "d10"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "e10"
+    ],
+    "to": [
+     "bb",
+     "f10"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "h12"
+    ],
+    "to": [
+     "bb",
+     "h10"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "g12"
+    ],
+    "to": [
+     "bb",
+     "g14"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "i14"
+    ],
+    "to": [
+     "bb",
+     "i16"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "c14"
+    ],
+    "to": [
+     "bb",
+     "c16"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "bb",
+     "a16"
+    ],
+    "to": [
+     "bb",
+     "a22"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "bb",
+     "d22"
+    ],
+    "to": [
+     "bb",
+     "g17"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "bb",
+     "h17"
+    ],
+    "to": [
+     "bb",
+     "h15"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w18",
+    "from": [
+     "bb",
+     "j15"
+    ],
+    "to": [
+     "bb",
+     "j13"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w19",
+    "from": [
+     "bb",
+     "j11"
+    ],
+    "to": [
+     "bb",
+     "R+8"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w20",
+    "from": [
+     "bb",
+     "a1"
+    ],
+    "to": [
+     "bb",
+     "L-2"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w21",
+    "from": [
+     "bb",
+     "a7"
+    ],
+    "to": [
+     "bb",
+     "L-5"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w22",
+    "from": [
+     "bb",
+     "a17"
+    ],
+    "to": [
+     "bb",
+     "L-13"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w23",
+    "from": [
+     "bb",
+     "a27"
+    ],
+    "to": [
+     "bb",
+     "L-21"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w24",
+    "from": [
+     "bb",
+     "a30"
+    ],
+    "to": [
+     "bb",
+     "L-24"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w25",
+    "from": [
+     "bb",
+     "a36"
+    ],
+    "to": [
+     "bb",
+     "L-29"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w26",
+    "from": [
+     "bb",
+     "d19"
+    ],
+    "to": [
+     "bb",
+     "b31"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w27",
+    "from": [
+     "bb",
+     "c31"
+    ],
+    "to": [
+     "bb",
+     "c41"
+    ],
+    "color": "purple"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Tuhaf bir LED",
+    "en": "A strange LED"
+   },
+   "text": {
+    "tr": "LED'in uzun bacağı (A) GND'de, kısa bacağı dirençle mor hatta. Yanması için mor hattın sıfırdan düşük olması gerekir. Pilde böyle bir uç yok, onu biz yapacağız.",
+    "en": "The long leg (A) of the LED is at GND, the short one goes through a resistor to the purple line. To light it, the purple line has to be lower than zero. The battery has no such end, so we make one."
+   },
+   "pins": [
+    [
+     "light",
+     "A"
+    ],
+    [
+     "r2",
+     "2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Hızlı bir tık tık",
+    "en": "A fast tick"
+   },
+   "text": {
+    "tr": "Çipin ilk kapısı 10 kΩ ve 100 nF ile saniyede yaklaşık 1280 kez 0 ile 1 arasında gidip gelir. Öbür beş kapı yan yana bağlı, böylece aynı sinyali beş kat güçle verir.",
+    "en": "With 10 kΩ and 100 nF the first gate of the chip jumps between 0 and 1 about 1280 times a second. The other five gates work side by side and give the same signal with five times the strength."
+   },
+   "pins": [
+    [
+     "chip",
+     "1A"
+    ],
+    [
+     "chip",
+     "1Y"
+    ],
+    [
+     "chip",
+     "2Y"
+    ],
+    [
+     "chip",
+     "6Y"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Kova doldur, kova boşalt",
+    "en": "Fill a bucket, empty a bucket"
+   },
+   "text": {
+    "tr": "Çıkış yukarıdayken 10 µF, d1 diyodu üzerinden 4,3 V'a dolar. Çıkış 0'a inince kondansatörün + ucu da 0'a iner, öbür ucu ise −4,3 V'a itilir. d2 bu gerilimi ikinci kondansatöre aktarır.",
+    "en": "While the output is up, the 10 µF fill to 4.3 V through diode d1. When the output drops to 0, the + end of the capacitor drops to 0 too, and its other end is pushed down to −4.3 V. d2 hands this on to the second capacitor."
+   },
+   "pins": [
+    [
+     "c2",
+     "+"
+    ],
+    [
+     "c2",
+     "-"
+    ],
+    [
+     "d1",
+     "A"
+    ],
+    [
+     "d2",
+     "K"
+    ],
+    [
+     "c3",
+     "-"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Pompayı çalıştır",
+    "en": "Start the pump"
+   },
+   "text": {
+    "tr": "Anahtarı çevir. Mor hatta −3,7 V durur ve LED'den (3,7 − 1,85) V / 330 Ω = 5,6 mA geçer. Anahtar geri gelince hat sıfıra döner.",
+    "en": "Move the switch. The purple line settles at −3.7 V, and (3.7 − 1.85) V / 330 Ω = 5.6 mA flow through the LED. Move it back and the line returns to zero."
+   },
+   "pins": [
+    [
+     "run",
+     "2"
+    ],
+    [
+     "c3",
+     "-"
+    ],
+    [
+     "light",
+     "A"
+    ]
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "ask": {
+    "tr": "Sıfırın altında bir gerilim ne işe yarar?",
+    "en": "What is a voltage below zero good for?"
+   },
+   "answer": {
+    "tr": "Ses gibi hem yukarı hem aşağı giden sinyaller için. Bir op-amp'ı +4,5 V ve −3,7 V ile beslersen çıkışı sıfırın iki yanına da gidebilir.",
+    "en": "For signals that go up and down, like sound. An op-amp fed from +4.5 V and −3.7 V can move its output to both sides of zero."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.3,
+   "lit": {
+    "light": false
+   },
+   "volts": {
+    "r2.2": [
+     -0.05,
+     0.05
+    ]
+   }
+  },
+  {
+   "hold": {
+    "run": {
+     "closed": [
+      1
+     ]
+    }
+   },
+   "run": 0.4,
+   "hertz": {
+    "chip.1Y": [
+     1230,
+     1330
+    ]
+   },
+   "lit": {
+    "light": true
+   },
+   "volts": {
+    "r2.2": [
+     -3.9,
+     -3.5
+    ]
+   },
+   "milliamps": {
+    "light.A": [
+     5.1,
+     6.1
+    ]
+   }
+  },
+  {
+   "hold": {
+    "run": {}
+   },
+   "run": 0.5,
+   "lit": {
+    "light": false
+   }
+  }
+ ]
+}

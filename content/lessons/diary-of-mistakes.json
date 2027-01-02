@@ -1,0 +1,278 @@
+{
+ "id": "diary-of-mistakes",
+ "order": 966,
+ "minutes": 35,
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Hata defteri",
+  "en": "A diary of mistakes"
+ },
+ "summary": {
+  "tr": "Fotoğraf pozometresi karanlıkta çöker. Ama neden çöktüğünü dosyaya yazar, kendini yeniden başlatır ve sana anlatır.",
+  "en": "This light meter for photographers crashes in the dark. But it writes down why, starts itself again and tells you about it."
+ },
+ "project": {
+  "format": 1,
+  "name": "A diary of mistakes",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "pico",
+    "item": "raspberry-pi/pico",
+    "at": [
+     18.15,
+     1
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "light",
+    "item": "adafruit/light-sensor-hw5p-1",
+    "at": [
+     64.5,
+     17.96
+    ],
+    "rot": 180
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     68.07,
+     11.88
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 1000
+    }
+   },
+   {
+    "uid": "guard",
+    "item": "generic/resistor",
+    "at": [
+     57.91,
+     14.42
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 10000
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "j5"
+    ],
+    "to": [
+     "bb",
+     "R+3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "j3"
+    ],
+    "to": [
+     "bb",
+     "R-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "j25"
+    ],
+    "to": [
+     "bb",
+     "R+21"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "i30"
+    ],
+    "to": [
+     "bb",
+     "R-25"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "j10"
+    ],
+    "to": [
+     "bb",
+     "j22"
+    ],
+    "color": "yellow"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Işığı ölç",
+    "en": "Measure the light"
+   },
+   "text": {
+    "tr": "Işık sensörü her lüks için 6 µA geçirir. 1 kΩ direnç bunu gerilime çevirir: 100 lükste 0,6 V. 10 kΩ, pin yanlışlıkla çıkış yapılırsa onu korur.",
+    "en": "The light sensor lets through 6 µA for each lux. The 1 kΩ resistor turns that into volts: 0.6 V at 100 lux. The 10 kΩ protects the pin if it ever becomes an output by mistake."
+   },
+   "pins": [
+    [
+     "light",
+     "C"
+    ],
+    [
+     "light",
+     "E"
+    ],
+    [
+     "r1",
+     "2"
+    ],
+    [
+     "guard",
+     "1"
+    ],
+    [
+     "pico",
+     "GP26"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Poz süresi",
+    "en": "The exposure time"
+   },
+   "text": {
+    "tr": "ISO 100 ve f/4 için süre 40 / lüks saniyedir: 400 lüks bir odada 0,1 s eder. Program lüksü 10'un katına yuvarlar, karanlıkta 0 çıkar. Peki 40 / 0 kaç eder?",
+    "en": "For ISO 100 and f/4 the time is 40 / lux seconds: in a room with 400 lux that is 0.1 s. The program rounds the lux to tens, so the dark gives 0. And how much is 40 / 0?"
+   }
+  },
+  {
+   "title": {
+    "tr": "Hatayı yakala",
+    "en": "Catch the mistake"
+   },
+   "text": {
+    "tr": "work içinde ne ters giderse gitsin except onu yakalar. print_exception hatanın adını ve satırını dosyaya yazar.",
+    "en": "Whatever goes wrong inside work, except catches it. print_exception writes the name of the mistake and its line into the file."
+   }
+  },
+  {
+   "title": {
+    "tr": "Ayağa kalk",
+    "en": "Get up again"
+   },
+   "text": {
+    "tr": "reset kartı baştan başlatır. Dosya flash bellekte olduğu için silinmez, program açılırken onu okur. Çatıdaki bir cihaz için bu altın değerindedir.",
+    "en": "reset starts the board again. The file is in the flash memory, so it is still there, and the program reads it first. For a device on a roof this is worth gold."
+   }
+  },
+  {
+   "title": {
+    "tr": "Hatayı gider",
+    "en": "Now mend it"
+   },
+   "text": {
+    "tr": "Sensörü karart, mesajdaki satırı bul. Bölmeden önce if lux == 0 diye sorarsan program bir daha çökmez.",
+    "en": "Make the sensor dark and find the line of the message. Ask if lux == 0 before the division, and the program never crashes again."
+   }
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "import sys\nfrom time import sleep_ms\nfrom machine import ADC, reset\n\nDIARY = 'mistakes.txt'\nlight = ADC(26)\n\n\ndef work():\n    while True:\n        volts = light.read_u16() * 3.3 / 65535\n        lux = 10 * round(volts / 0.06)    # her 60 mV 10 lüks eder\n        seconds = 40 / lux\n        print('{:.0f} lüks, poz süresi {:.2f} s'.format(lux, seconds))\n        sleep_ms(500)\n\n\ntry:\n    with open(DIARY) as file:\n        print('Geçen sefer şuna takıldım:')\n        print(file.read())\nexcept OSError:\n    print('Defter boş, hiç hata yok')\n\nwhile True:\n    try:\n        work()\n    except Exception as mistake:\n        with open(DIARY, 'w') as file:\n            sys.print_exception(mistake, file)\n        print('Deftere yazdım, yeniden başlıyorum')\n        sleep_ms(1000)\n        reset()\n",
+  "en": "import sys\nfrom time import sleep_ms\nfrom machine import ADC, reset\n\nDIARY = 'mistakes.txt'\nlight = ADC(26)\n\n\ndef work():\n    while True:\n        volts = light.read_u16() * 3.3 / 65535\n        lux = 10 * round(volts / 0.06)    # each 60 mV stand for 10 lux\n        seconds = 40 / lux\n        print('{:.0f} lux, exposure {:.2f} s'.format(lux, seconds))\n        sleep_ms(500)\n\n\ntry:\n    with open(DIARY) as file:\n        print('Last time I fell over this:')\n        print(file.read())\nexcept OSError:\n    print('The diary is empty, no mistakes so far')\n\nwhile True:\n    try:\n        work()\n    except Exception as mistake:\n        with open(DIARY, 'w') as file:\n            sys.print_exception(mistake, file)\n        print('I wrote it down and start again')\n        sleep_ms(1000)\n        reset()\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Dosya neden 'w' ile açılıyor da 'a' ile değil?",
+    "en": "Why is the file opened with 'w' and not with 'a'?"
+   },
+   "answer": {
+    "tr": "'a' her hatayı sona ekler. Karanlık bütün gece sürerse dosya saniyede bir büyür ve flash dolar. 'w' yalnız son hatayı tutar.",
+    "en": "'a' adds each mistake at the end. If it stays dark all night the file grows every second until the flash is full. 'w' keeps only the last one."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "light": {
+     "sense": {
+      "lux": 400
+     }
+    }
+   },
+   "run": 0.8,
+   "said": [
+    "The diary is empty",
+    "400 lux, exposure 0.10 s"
+   ]
+  },
+  {
+   "hold": {
+    "light": {
+     "sense": {
+      "lux": 100
+     }
+    }
+   },
+   "run": 0.6,
+   "said": "100 lux, exposure 0.40 s"
+  },
+  {
+   "hold": {
+    "light": {
+     "sense": {
+      "lux": 0
+     }
+    }
+   },
+   "run": 0.7,
+   "said": "I wrote it down"
+  },
+  {
+   "hold": {
+    "light": {
+     "sense": {
+      "lux": 200
+     }
+    }
+   },
+   "run": 1.8,
+   "said": [
+    "Last time I fell over this:",
+    "line 13, in work",
+    "ZeroDivisionError",
+    "200 lux, exposure 0.20 s"
+   ]
+  }
+ ]
+}

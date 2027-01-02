@@ -1,0 +1,617 @@
+{
+ "id": "freeze-the-knob",
+ "order": 1049,
+ "minutes": 20,
+ "topic": "light",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Gerilimi dondur",
+  "en": "Freeze a voltage"
+ },
+ "summary": {
+  "tr": "Düğmeye basınca lamba potansiyometrenin o anki değerini alır ve sen ne yaparsan yap onu tutar.",
+  "en": "Press the button and the lamp takes the value of the knob at that moment, and keeps it whatever you do next."
+ },
+ "project": {
+  "format": 1,
+  "name": "Freeze a voltage",
+  "items": [
+   {
+    "uid": "battery",
+    "item": "generic/battery-9v",
+    "at": [
+     44,
+     -5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-830",
+    "at": [
+     92,
+     4
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "knob",
+    "item": "generic/potentiometer",
+    "at": [
+     95.19,
+     21.81
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 10000
+    }
+   },
+   {
+    "uid": "take",
+    "item": "generic/push-button-6mm",
+    "at": [
+     115.53,
+     27.14
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     120.61,
+     21.11
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 10000
+    }
+   },
+   {
+    "uid": "switch",
+    "item": "texas-instruments/cd4066be",
+    "at": [
+     142.4,
+     22.41
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "c1",
+    "item": "generic/capacitor-ceramic",
+    "at": [
+     160.57,
+     24.41
+    ],
+    "rot": 0,
+    "props": {
+     "nanofarads": 1000
+    }
+   },
+   {
+    "uid": "chip",
+    "item": "renesas/ca3140e",
+    "at": [
+     174.15,
+     26.22
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     194.27,
+     41.43
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 1000
+    }
+   },
+   {
+    "uid": "light",
+    "item": "generic/led-5mm",
+    "at": [
+     203.4,
+     23.41
+    ],
+    "rot": 0,
+    "props": {
+     "color": "green"
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "battery",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "battery",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "L+49"
+    ],
+    "to": [
+     "bb",
+     "R+49"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "L-50"
+    ],
+    "to": [
+     "bb",
+     "R-50"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a4"
+    ],
+    "to": [
+     "bb",
+     "L+2"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "j9"
+    ],
+    "to": [
+     "bb",
+     "R+6"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "j18"
+    ],
+    "to": [
+     "bb",
+     "R+14"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "j33"
+    ],
+    "to": [
+     "bb",
+     "R+26"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "a2"
+    ],
+    "to": [
+     "bb",
+     "L-2"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "j15"
+    ],
+    "to": [
+     "bb",
+     "R-11"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "a24"
+    ],
+    "to": [
+     "bb",
+     "L-19"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "a28"
+    ],
+    "to": [
+     "bb",
+     "L-22"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "a35"
+    ],
+    "to": [
+     "bb",
+     "L-28"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "a45"
+    ],
+    "to": [
+     "bb",
+     "L-36"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "bb",
+     "a22"
+    ],
+    "to": [
+     "bb",
+     "L-17"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "bb",
+     "a23"
+    ],
+    "to": [
+     "bb",
+     "L-18"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "bb",
+     "j20"
+    ],
+    "to": [
+     "bb",
+     "R-15"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w18",
+    "from": [
+     "bb",
+     "c3"
+    ],
+    "to": [
+     "bb",
+     "c18"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w19",
+    "from": [
+     "bb",
+     "i11"
+    ],
+    "to": [
+     "bb",
+     "h19"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w20",
+    "from": [
+     "bb",
+     "c19"
+    ],
+    "to": [
+     "bb",
+     "c27"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w21",
+    "from": [
+     "bb",
+     "d27"
+    ],
+    "to": [
+     "bb",
+     "d34"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w22",
+    "from": [
+     "bb",
+     "c33"
+    ],
+    "to": [
+     "bb",
+     "c36"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w23",
+    "from": [
+     "bb",
+     "e36"
+    ],
+    "to": [
+     "bb",
+     "f36"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w24",
+    "from": [
+     "bb",
+     "g34"
+    ],
+    "to": [
+     "bb",
+     "g36"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w25",
+    "from": [
+     "bb",
+     "a33"
+    ],
+    "to": [
+     "bb",
+     "a40"
+    ],
+    "color": "green"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Elektronik anahtar",
+    "en": "An electronic switch"
+   },
+   "text": {
+    "tr": "CD4066'nın içinde dört anahtar var. CONTROL A artıya çekilince ilki kapanır ve potansiyometreyi kondansatöre bağlar. Düğmeyi bırakınca 10 kΩ onu yeniden açar.",
+    "en": "Inside the CD4066 are four switches. When CONTROL A is pulled to plus, the first one closes and joins the knob to the capacitor. Let go of the button and the 10 kΩ opens it again."
+   },
+   "pins": [
+    [
+     "take",
+     "2"
+    ],
+    [
+     "take",
+     "4"
+    ],
+    [
+     "r1",
+     "2"
+    ],
+    [
+     "knob",
+     "2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Gerilimin belleği",
+    "en": "A memory for volts"
+   },
+   "text": {
+    "tr": "1 µF'lık kondansatör yaklaşık saniyenin yüzde birinde potansiyometrenin gerilimine dolar. Anahtar açılınca yükün gidecek yeri kalmaz ve gerilim olduğu yerde durur.",
+    "en": "The capacitor of 1 µF fills to the voltage of the knob in about a hundredth of a second. When the switch opens, the charge has nowhere to go and the voltage stays."
+   },
+   "pins": [
+    [
+     "c1",
+     "1"
+    ],
+    [
+     "c1",
+     "2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Bakan ama almayan",
+    "en": "Looking without taking"
+   },
+   "text": {
+    "tr": "LED'i kondansatöre bağlasaydın onu hemen boşaltırdı. CA3140'ın girişi neredeyse hiç akım almaz. Çıkışı aynı gerilimi kopyalar ve LED'i pilden besler.",
+    "en": "An LED on the capacitor would empty it at once. The input of the CA3140 takes almost no current. Its output copies the voltage and feeds the LED from the battery."
+   },
+   "pins": [
+    [
+     "chip",
+     "IN+"
+    ],
+    [
+     "chip",
+     "IN-"
+    ],
+    [
+     "chip",
+     "OUT"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Dene",
+    "en": "Try it"
+   },
+   "text": {
+    "tr": "Potansiyometreyi çevir, düğmeye bas ve bırak: 0,6 konumunda 9 V × 0,6 = 5,4 V saklanır. Şimdi potansiyometreyi sıfıra indir, lamba aynı parlaklıkta kalır.",
+    "en": "Turn the knob, press the button and let go: at 0.6 of the way 9 V × 0.6 = 5.4 V are stored. Now turn the knob down to zero; the lamp stays just as bright."
+   },
+   "pins": [
+    [
+     "knob",
+     "2"
+    ],
+    [
+     "take",
+     "2"
+    ],
+    [
+     "light",
+     "A"
+    ]
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "ask": {
+    "tr": "Bir Arduino analog pinini okurken neden aynı şeyi yapar?",
+    "en": "Why does an Arduino do the same when it reads an analog pin?"
+   },
+   "answer": {
+    "tr": "Gerilimi sayıya çevirmek biraz sürer. Bu sırada gerilim oynarsa sonuç bozulur, bu yüzden önce küçük bir kondansatörde dondurulur.",
+    "en": "Turning a voltage into a number takes a little time. If it moved meanwhile the result would be wrong, so it is first frozen in a small capacitor."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "knob": {
+     "turned": 0.6
+    }
+   },
+   "run": 0.1,
+   "lit": {
+    "light": false
+   },
+   "volts": {
+    "chip.OUT": [
+     0,
+     0.1
+    ]
+   }
+  },
+  {
+   "hold": {
+    "take": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1,
+   "lit": {
+    "light": true
+   },
+   "volts": {
+    "chip.OUT": [
+     5.35,
+     5.45
+    ]
+   }
+  },
+  {
+   "hold": {
+    "take": {},
+    "knob": {
+     "turned": 0
+    }
+   },
+   "run": 2,
+   "lit": {
+    "light": true
+   },
+   "volts": {
+    "chip.OUT": [
+     5.35,
+     5.45
+    ],
+    "knob.2": [
+     0,
+     0.05
+    ]
+   }
+  },
+  {
+   "hold": {
+    "take": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1,
+   "lit": {
+    "light": false
+   },
+   "volts": {
+    "chip.OUT": [
+     0,
+     0.1
+    ]
+   }
+  }
+ ]
+}

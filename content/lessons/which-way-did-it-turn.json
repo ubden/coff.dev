@@ -1,0 +1,661 @@
+{
+ "id": "which-way-did-it-turn",
+ "order": 1064,
+ "minutes": 25,
+ "topic": "light",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Hangi yöne döndü?",
+  "en": "Which way did it turn?"
+ },
+ "summary": {
+  "tr": "Programsız yön bulucu: düğmeyi sağa çevirince yeşil, sola çevirince sarı LED yanar.",
+  "en": "A direction finder without a program: turn the knob right and green lights, turn it left and yellow does."
+ },
+ "project": {
+  "format": 1,
+  "name": "Which way did it turn?",
+  "items": [
+   {
+    "uid": "adapter",
+    "item": "mean-well/sga12e05-p1j",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-830",
+    "at": [
+     142,
+     -30
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "knob",
+    "item": "generic/rotary-encoder-ky-040",
+    "at": [
+     151.6,
+     42.025
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     152.83,
+     7.43
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 10000
+    }
+   },
+   {
+    "uid": "c1",
+    "item": "generic/capacitor-ceramic",
+    "at": [
+     162.31,
+     -9.59
+    ],
+    "rot": 0,
+    "props": {
+     "nanofarads": 10
+    }
+   },
+   {
+    "uid": "clean",
+    "item": "texas-instruments/sn74hct14n",
+    "at": [
+     179.7,
+     -11.59
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "keep",
+    "item": "texas-instruments/sn74hc74n",
+    "at": [
+     207.64,
+     -11.59
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     234.11,
+     7.43
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 1000
+    }
+   },
+   {
+    "uid": "right",
+    "item": "generic/led-5mm",
+    "at": [
+     243.24,
+     -10.59
+    ],
+    "rot": 0,
+    "props": {
+     "color": "green"
+    }
+   },
+   {
+    "uid": "r3",
+    "item": "generic/resistor",
+    "at": [
+     256.97,
+     7.43
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 1000
+    }
+   },
+   {
+    "uid": "left",
+    "item": "generic/led-5mm",
+    "at": [
+     266.1,
+     -10.59
+    ],
+    "rot": 0,
+    "props": {
+     "color": "yellow"
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "adapter",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "adapter",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "L+49"
+    ],
+    "to": [
+     "bb",
+     "R+49"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "L-50"
+    ],
+    "to": [
+     "bb",
+     "R-50"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "knob",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "L+6"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "j13"
+    ],
+    "to": [
+     "bb",
+     "R+10"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "j24"
+    ],
+    "to": [
+     "bb",
+     "R+19"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "a27"
+    ],
+    "to": [
+     "bb",
+     "L+21"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "a24"
+    ],
+    "to": [
+     "bb",
+     "L+19"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "j28"
+    ],
+    "to": [
+     "bb",
+     "R+22"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "j25"
+    ],
+    "to": [
+     "bb",
+     "R+20"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "knob",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "L-7"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "a9"
+    ],
+    "to": [
+     "bb",
+     "L-6"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "a19"
+    ],
+    "to": [
+     "bb",
+     "L-15"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "bb",
+     "a15"
+    ],
+    "to": [
+     "bb",
+     "L-11"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "bb",
+     "a17"
+    ],
+    "to": [
+     "bb",
+     "L-13"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "bb",
+     "j18"
+    ],
+    "to": [
+     "bb",
+     "R-14"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w18",
+    "from": [
+     "bb",
+     "j16"
+    ],
+    "to": [
+     "bb",
+     "R-12"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w19",
+    "from": [
+     "bb",
+     "j14"
+    ],
+    "to": [
+     "bb",
+     "R-11"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w20",
+    "from": [
+     "bb",
+     "a30"
+    ],
+    "to": [
+     "bb",
+     "L-24"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w21",
+    "from": [
+     "bb",
+     "j26"
+    ],
+    "to": [
+     "bb",
+     "R-21"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w22",
+    "from": [
+     "bb",
+     "j27"
+    ],
+    "to": [
+     "bb",
+     "R-22"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w23",
+    "from": [
+     "bb",
+     "a41"
+    ],
+    "to": [
+     "bb",
+     "L-33"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w24",
+    "from": [
+     "bb",
+     "a50"
+    ],
+    "to": [
+     "bb",
+     "L-41"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w25",
+    "from": [
+     "knob",
+     "CLK"
+    ],
+    "to": [
+     "bb",
+     "a4"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w26",
+    "from": [
+     "bb",
+     "d8"
+    ],
+    "to": [
+     "bb",
+     "d13"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w27",
+    "from": [
+     "bb",
+     "b14"
+    ],
+    "to": [
+     "bb",
+     "b26"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w28",
+    "from": [
+     "knob",
+     "DT"
+    ],
+    "to": [
+     "bb",
+     "a25"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w29",
+    "from": [
+     "bb",
+     "c28"
+    ],
+    "to": [
+     "bb",
+     "c36"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w30",
+    "from": [
+     "bb",
+     "d29"
+    ],
+    "to": [
+     "bb",
+     "a45"
+    ],
+    "color": "orange"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "İki kontak",
+    "en": "Two contacts"
+   },
+   "text": {
+    "tr": "Kodlayıcının içinde iki kontak var, CLK ve DT. Her tıkta ikisi de kapanıp açılır ama aynı anda değil: sağa çevirince önce CLK, sola çevirince önce DT kapanır.",
+    "en": "There are two contacts in the encoder, CLK and DT. At every click both close and open, but not together: turned right CLK closes first, turned left DT does."
+   },
+   "pins": [
+    [
+     "knob",
+     "CLK"
+    ],
+    [
+     "knob",
+     "DT"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Titremeyi sil",
+    "en": "Wipe out the stutter"
+   },
+   "text": {
+    "tr": "Kontak kapanırken titrer. 10 kΩ × 10 nF = 0,1 ms bunu yumuşatır, 74HCT14 de tek bir temiz kenar yapar ve ters çevirir: CLK kapanınca çıkışı 0'dan 1'e geçer.",
+    "en": "A contact stutters while it closes. 10 kΩ × 10 nF = 0.1 ms smooth that, and the 74HCT14 makes one clean edge and turns it around: when CLK closes, its output goes from 0 to 1."
+   },
+   "pins": [
+    [
+     "r1",
+     "2"
+    ],
+    [
+     "clean",
+     "1A"
+    ],
+    [
+     "clean",
+     "1Y"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Tam o anda bak",
+    "en": "Look at that very moment"
+   },
+   "text": {
+    "tr": "74HC74, 1CLK 0'dan 1'e geçtiği anda 1D'deki değeri 1Q'ya alır, başka zaman ona bakmaz. Sağa dönüşte DT o anda hâlâ açıktır: 1. Sola dönüşte çoktan kapanmıştır: 0.",
+    "en": "The 74HC74 takes the value at 1D over to 1Q at the moment 1CLK goes from 0 to 1 and ignores it at all other times. Turning right, DT is still open then: 1. Turning left it has closed already: 0."
+   },
+   "pins": [
+    [
+     "keep",
+     "1CLK"
+    ],
+    [
+     "keep",
+     "1D"
+    ],
+    [
+     "keep",
+     "1Q"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "İki LED",
+    "en": "Two LEDs"
+   },
+   "text": {
+    "tr": "1Q yeşil LED'i, hep onun tersi olan öbür çıkış sarıyı yakar. Düğme durunca son yön akılda kalır.",
+    "en": "1Q lights the green LED, and the other output, which is always its opposite, lights the yellow one. When the knob rests, the last direction is remembered."
+   },
+   "pins": [
+    [
+     "keep",
+     "1Q"
+    ],
+    [
+     "keep",
+     "1/Q"
+    ],
+    [
+     "right",
+     "A"
+    ],
+    [
+     "left",
+     "A"
+    ]
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "ask": {
+    "tr": "CLK ile DT kablolarını yer değiştirirsen ne olur?",
+    "en": "What happens if you swap the wires of CLK and DT?"
+   },
+   "answer": {
+    "tr": "Yönler de yer değiştirir: sağa çevirince sarı yanar. Bir kodlayıcı ters çalışıyorsa çare budur.",
+    "en": "The directions swap too: yellow lights when you turn right. That is the cure for an encoder that works the wrong way round."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "knob": {
+     "sense": {
+      "notches": 1
+     }
+    }
+   },
+   "run": 0.1,
+   "lit": {
+    "right": true,
+    "left": false
+   }
+  },
+  {
+   "hold": {
+    "knob": {
+     "sense": {
+      "notches": 0
+     }
+    }
+   },
+   "run": 0.1,
+   "lit": {
+    "right": false,
+    "left": true
+   }
+  },
+  {
+   "run": 1,
+   "lit": {
+    "right": false,
+    "left": true
+   }
+  },
+  {
+   "hold": {
+    "knob": {
+     "sense": {
+      "notches": 5
+     }
+    }
+   },
+   "run": 0.1,
+   "lit": {
+    "right": true,
+    "left": false
+   }
+  }
+ ]
+}

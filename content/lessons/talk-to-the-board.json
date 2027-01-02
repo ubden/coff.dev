@@ -1,0 +1,239 @@
+{
+ "id": "talk-to-the-board",
+ "order": 950,
+ "minutes": 15,
+ "topic": "light",
+ "level": "first",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Kartla konuş",
+  "en": "Talk to the board"
+ },
+ "summary": {
+  "tr": "Çalışan programı durdur, karta tek satırlık sorular sor ve LED'i kendi yazdığın komutla yak.",
+  "en": "Stop a running program, ask the board questions one line at a time and switch the LED on with a command you type."
+ },
+ "project": {
+  "format": 1,
+  "name": "Talk to the board",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "pico",
+    "item": "raspberry-pi/pico",
+    "at": [
+     18.15,
+     1
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     60.45,
+     39.82
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 470
+    }
+   },
+   {
+    "uid": "led",
+    "item": "generic/led-5mm",
+    "at": [
+     69.58,
+     19.26
+    ],
+    "rot": 0,
+    "props": {
+     "color": "red"
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "b20"
+    ],
+    "to": [
+     "bb",
+     "b23"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "a3"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "a28"
+    ],
+    "to": [
+     "bb",
+     "L-22"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "LED ve direnci",
+    "en": "The LED and its resistor"
+   },
+   "text": {
+    "tr": "GP15, 470 Ω dirençten geçip LED'in uzun bacağına gider. İçinden (3,3 - 1,9) / 470 = 0,003 A, yani 3 mA akım geçer.",
+    "en": "GP15 goes through 470 Ω to the long leg of the LED. The current is (3.3 - 1.9) / 470 = 0.003 A, which is 3 mA."
+   },
+   "pins": [
+    [
+     "led",
+     "A"
+    ],
+    [
+     "led",
+     "K"
+    ],
+    [
+     "pico",
+     "GP15"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Programı durdur",
+    "en": "Stop the program"
+   },
+   "text": {
+    "tr": "Programı çalıştır, seri ekranı aç ve Ctrl+C'ye bas. Kart KeyboardInterrupt yazar, sonra >>> ile sıranın sende olduğunu söyler.",
+    "en": "Run the program, open the serial monitor and press Ctrl+C. The board prints KeyboardInterrupt and then shows >>>: now it is your turn."
+   }
+  },
+  {
+   "title": {
+    "tr": "Komut yaz",
+    "en": "Type a command"
+   },
+   "text": {
+    "tr": "led.on() yaz ve Enter'a bas: LED hemen yanar. 7 * 24 * 60 yazarsan kart bir haftanın kaç dakika olduğunu söyler.",
+    "en": "Type led.on() and press Enter: the LED comes on at once. Type 7 * 24 * 60 and the board tells you how many minutes a week has."
+   },
+   "pins": [
+    [
+     "led",
+     "A"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Değişkenler duruyor",
+    "en": "The variables are still there"
+   },
+   "text": {
+    "tr": "blinks yaz. Program dursa da sayıyı unutmadı. Bir programın içine bakmanın en kolay yolu budur.",
+    "en": "Type blinks. The program has stopped, yet it did not forget its count. This is the easiest way to look inside a program."
+   }
+  },
+  {
+   "title": {
+    "tr": "Yeniden başlat",
+    "en": "Start again"
+   },
+   "text": {
+    "tr": "Ctrl+D kartı yazılımdan yeniden başlatır ve main.py adıyla kayıtlı program en baştan çalışır. Kabloyu çekmen gerekmez.",
+    "en": "Ctrl+D restarts the board by software, and the program saved as main.py runs from the top again. No need to pull the cable."
+   }
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "from machine import Pin\nfrom time import sleep_ms\n\nled = Pin(15, Pin.OUT)\nblinks = 0\n\nwhile True:\n    led.on()\n    sleep_ms(100)\n    led.off()\n    blinks += 1\n    sleep_ms(400)\n",
+  "en": "from machine import Pin\nfrom time import sleep_ms\n\nled = Pin(15, Pin.OUT)\nblinks = 0\n\nwhile True:\n    led.on()\n    sleep_ms(100)\n    led.off()\n    blinks += 1\n    sleep_ms(400)\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": ">>> işaretinin yanına blinks = 1000 yazarsan, sonra Ctrl+D'ye basarsan blinks kaç olur?",
+    "en": "You type blinks = 1000 next to >>> and then press Ctrl+D. What is blinks now?"
+   },
+   "answer": {
+    "tr": "Program en baştan başladığı için yeniden 0'dan sayar. Elle yazdıkların yalnız belleğe gider, programın dosyası değişmez.",
+    "en": "The program starts from the top, so it counts from 0 again. What you type goes only into memory; the file of the program does not change."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 1.05,
+   "lit": {
+    "led": true
+   }
+  },
+  {
+   "send": "\u0003",
+   "run": 0.2,
+   "said": [
+    "KeyboardInterrupt",
+    ">>>"
+   ]
+  },
+  {
+   "send": "led.on()",
+   "run": 0.6,
+   "lit": {
+    "led": true
+   }
+  },
+  {
+   "send": "7 * 24 * 60",
+   "run": 0.1,
+   "said": "10080"
+  },
+  {
+   "send": "blinks",
+   "run": 0.1,
+   "said": "2"
+  },
+  {
+   "send": "led.off()",
+   "run": 0.6,
+   "lit": {
+    "led": false
+   }
+  },
+  {
+   "send": "\u0004",
+   "run": 1.06,
+   "said": "soft reboot",
+   "lit": {
+    "led": true
+   }
+  }
+ ]
+}

@@ -1,0 +1,297 @@
+{
+ "id": "on-that-means-off",
+ "order": 952,
+ "minutes": 20,
+ "topic": "light",
+ "level": "first",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Ters yanan lamba",
+  "en": "The lamp that works backwards"
+ },
+ "summary": {
+  "tr": "İki LED'e de \"yan\" denir, biri söner. Signal sınıfı lambanın ters çalıştığını programın geri kalanından saklar.",
+  "en": "Both LEDs are told \"on\", and one goes dark. The class Signal hides the backward lamp from the rest of the program."
+ },
+ "project": {
+  "format": 1,
+  "name": "The lamp that works backwards",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "micro",
+    "item": "sparkfun/pro-micro-rp2040",
+    "at": [
+     8.305,
+     11.235
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     40.13,
+     34.74
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 470
+    }
+   },
+   {
+    "uid": "yellow",
+    "item": "generic/led-5mm",
+    "at": [
+     49.26,
+     19.26
+    ],
+    "rot": 0,
+    "props": {
+     "color": "yellow"
+    }
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     57.91,
+     34.74
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 470
+    }
+   },
+   {
+    "uid": "green",
+    "item": "generic/led-5mm",
+    "at": [
+     67.04,
+     19.26
+    ],
+    "rot": 0,
+    "props": {
+     "color": "green"
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "a12"
+    ],
+    "to": [
+     "bb",
+     "a20"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "a11"
+    ],
+    "to": [
+     "bb",
+     "a22"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "j4"
+    ],
+    "to": [
+     "bb",
+     "R+3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "R+25"
+    ],
+    "to": [
+     "bb",
+     "L+25"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "b15"
+    ],
+    "to": [
+     "bb",
+     "L+11"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "a3"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "a27"
+    ],
+    "to": [
+     "bb",
+     "L-21"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Yeşil LED 3,3 V'ta yanar",
+    "en": "The green LED lights at 3.3 V"
+   },
+   "text": {
+    "tr": "Yeşil LED'in uzun bacağı 470 Ω ile D8'e, kısa bacağı GND'ye gider. Pin 3,3 V verince yanar.",
+    "en": "The long leg of the green LED goes to D8 through 470 Ω, the short one to GND. It lights when the pin gives 3.3 V."
+   },
+   "pins": [
+    [
+     "green",
+     "A"
+    ],
+    [
+     "green",
+     "K"
+    ],
+    [
+     "micro",
+     "D8"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Sarı LED 0 V'ta yanar",
+    "en": "The yellow LED lights at 0 V"
+   },
+   "text": {
+    "tr": "Sarı LED'in uzun bacağı 470 Ω ile 3,3 V'a, kısa bacağı D9'a gider. Akım ancak pin 0 V olunca geçer. Hazır röle modüllerinin çoğu da böyle çalışır.",
+    "en": "The long leg of the yellow LED goes to 3.3 V through 470 Ω, the short one to D9. Current flows only when the pin is at 0 V. Most ready-made relay modules work like this too."
+   },
+   "pins": [
+    [
+     "yellow",
+     "A"
+    ],
+    [
+     "yellow",
+     "K"
+    ],
+    [
+     "micro",
+     "D9"
+    ],
+    [
+     "micro",
+     "3V3"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Pin ile dene",
+    "en": "Try it with Pin"
+   },
+   "text": {
+    "tr": "İlk üç turda ikisine de on() denir. Yeşil yanar, sarı söner: program doğruyu söylüyor ama lamba tersini anlıyor.",
+    "en": "In the first three rounds both hear on(). Green lights, yellow goes dark: the program says the right thing, but the lamp understands the opposite."
+   }
+  },
+  {
+   "title": {
+    "tr": "Signal ile düzelt",
+    "en": "Put it right with Signal"
+   },
+   "text": {
+    "tr": "Signal(pin, invert=True) tersliği bir kez öğrenir. Ondan sonra on() her lambada \"yan\" demektir ve ikisi birlikte yanıp söner.",
+    "en": "Signal(pin, invert=True) learns the twist once. From then on on() means \"light up\" for every lamp, and both blink together."
+   }
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "from machine import Pin, Signal\nfrom time import sleep_ms\n\n\ndef blink(lamps, times):\n    for _ in range(times):\n        for lamp in lamps:\n            lamp.on()\n        sleep_ms(300)\n        for lamp in lamps:\n            lamp.off()\n        sleep_ms(300)\n\n\ngreen = Pin(8, Pin.OUT)\nyellow = Pin(9, Pin.OUT)\n\nwhile True:\n    print('Pin: biri yanarken öteki sönüyor')\n    blink([green, yellow], 3)\n    print('Signal: birlikte yanıp sönüyorlar')\n    blink([green, Signal(yellow, invert=True)], 3)\n",
+  "en": "from machine import Pin, Signal\nfrom time import sleep_ms\n\n\ndef blink(lamps, times):\n    for _ in range(times):\n        for lamp in lamps:\n            lamp.on()\n        sleep_ms(300)\n        for lamp in lamps:\n            lamp.off()\n        sleep_ms(300)\n\n\ngreen = Pin(8, Pin.OUT)\nyellow = Pin(9, Pin.OUT)\n\nwhile True:\n    print('Pin: one lights while the other is dark')\n    blink([green, yellow], 3)\n    print('Signal: they blink together')\n    blink([green, Signal(yellow, invert=True)], 3)\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Ters çalışan bir röle, program başlarken bir an çeker. Neden?",
+    "en": "A relay that works backwards clicks for a moment when the program starts. Why?"
+   },
+   "answer": {
+    "tr": "Pin çıkış yapıldığı an 0 V'tur ve ters çalışan röle için 0 V \"çek\" demektir. Pin(9, Pin.OUT, value=1) yazarsan pin baştan 3,3 V ile açılır.",
+    "en": "The moment it becomes an output the pin is at 0 V, and for a backward relay 0 V means \"pull\". Write Pin(9, Pin.OUT, value=1) and the pin starts at 3.3 V."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.15,
+   "said": "Pin:",
+   "lit": {
+    "green": true,
+    "yellow": false
+   }
+  },
+  {
+   "run": 0.3,
+   "lit": {
+    "green": false,
+    "yellow": true
+   }
+  },
+  {
+   "run": 1.5,
+   "said": "Signal:",
+   "lit": {
+    "green": true,
+    "yellow": true
+   }
+  },
+  {
+   "run": 0.3,
+   "lit": {
+    "green": false,
+    "yellow": false
+   }
+  }
+ ]
+}

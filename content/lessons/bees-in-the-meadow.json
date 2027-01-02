@@ -1,0 +1,447 @@
+{
+ "id": "bees-in-the-meadow",
+ "order": 962,
+ "minutes": 45,
+ "topic": "displays",
+ "level": "advanced",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Çayırdaki arılar",
+  "en": "Bees in the meadow"
+ },
+ "summary": {
+  "tr": "128 çimenin altında 16 arı saklanır. Sayılar yanında kaç arı olduğunu söyler; hiçbirini uyandırmadan bütün çayırı aç.",
+  "en": "16 bees hide under 128 tufts of grass. A number tells how many bees are next to it. Open the whole meadow without waking one."
+ },
+ "project": {
+  "format": 1,
+  "name": "Bees in the meadow",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-830",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "pico",
+    "item": "raspberry-pi/pico-2-w",
+    "at": [
+     16.79,
+     1.15
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "oled",
+    "item": "generic/sh1106-128x64-i2c",
+    "at": [
+     64.85,
+     72.6
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "stick",
+    "item": "seeed/grove-thumb-joystick",
+    "at": [
+     191.1,
+     15.375
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "rx",
+    "item": "generic/resistor",
+    "at": [
+     64.17,
+     19.65
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 10000
+    }
+   },
+   {
+    "uid": "ry",
+    "item": "generic/resistor",
+    "at": [
+     87.03,
+     19.65
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 10000
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "j3"
+    ],
+    "to": [
+     "bb",
+     "R-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "j5"
+    ],
+    "to": [
+     "bb",
+     "R+3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "a3"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "L-22"
+    ],
+    "to": [
+     "oled",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "L+28"
+    ],
+    "to": [
+     "oled",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "R+48"
+    ],
+    "to": [
+     "bb",
+     "L+48"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "a7"
+    ],
+    "to": [
+     "oled",
+     "SCL"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "a6"
+    ],
+    "to": [
+     "oled",
+     "SDA"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "R+24"
+    ],
+    "to": [
+     "bb",
+     "R+26"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "R-24"
+    ],
+    "to": [
+     "bb",
+     "R-27"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "R+50"
+    ],
+    "to": [
+     "stick",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "R-49"
+    ],
+    "to": [
+     "stick",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "i10"
+    ],
+    "to": [
+     "bb",
+     "i25"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "i9"
+    ],
+    "to": [
+     "bb",
+     "i34"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "bb",
+     "j29"
+    ],
+    "to": [
+     "stick",
+     "X"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "bb",
+     "j38"
+    ],
+    "to": [
+     "stick",
+     "Y"
+    ],
+    "color": "orange"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Ekran ve kol",
+    "en": "Display and stick"
+   },
+   "text": {
+    "tr": "Ekran GP4 ve GP5'te. Kolun X ve Y uçları 10 kΩ üzerinden GP26 ve GP27'ye gider; direnç, pin yanlışlıkla çıkış yapılırsa onu korur. sh1106.py dosyasını karta koy.",
+    "en": "The display is on GP4 and GP5. X and Y of the stick go through 10 kΩ to GP26 and GP27; the resistor protects a pin that becomes an output by mistake. Put the file sh1106.py on the board."
+   },
+   "pins": [
+    [
+     "oled",
+     "SDA"
+    ],
+    [
+     "oled",
+     "SCL"
+    ],
+    [
+     "stick",
+     "X"
+    ],
+    [
+     "stick",
+     "Y"
+    ],
+    [
+     "rx",
+     "1"
+    ],
+    [
+     "ry",
+     "1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Basış da X'ten gelir",
+    "en": "The press comes over X too"
+   },
+   "text": {
+    "tr": "Bu kolun düğmesi için ayrı tel yok: basınca X tam beslemeye bağlanır. Kol 0,2 ile 0,8 arası gezer, basış 0,9'un üstüdür.",
+    "en": "This stick has no wire of its own for the press: it joins X to the supply. Leaning gives 0.2 to 0.8 of it, a press more than 0.9."
+   }
+  },
+  {
+   "title": {
+    "tr": "Arılar bir kümede",
+    "en": "The bees are in a set"
+   },
+   "text": {
+    "tr": "Her çimen (x, y) çiftidir. bees ve opened birer kümedir; \"burada arı var mı?\" sorusu tek sözcükle sorulur: in.",
+    "en": "Each tuft is a pair (x, y). bees and opened are sets, and the question \"is there a bee here?\" takes one word: in."
+   }
+  },
+  {
+   "title": {
+    "tr": "Boşluk kendiliğinden açılır",
+    "en": "Empty places open by themselves"
+   },
+   "text": {
+    "tr": "Yanında arı olmayan çimen açılınca komşuları yapılacaklar listesine girer, onların komşuları da. Liste boşalınca bütün boşluk açılmıştır.",
+    "en": "When a tuft has no bee beside it, its neighbours go onto a to-do list, then their neighbours too. Once the list is empty, the whole gap is open."
+   }
+  },
+  {
+   "title": {
+    "tr": "İlk adım güvenli",
+    "en": "The first step is safe"
+   },
+   "text": {
+    "tr": "Arılar ancak ilk çimen açıldıktan sonra yerleşir, hem de ondan uzağa. Böylece oyun hep açık bir yerle başlar.",
+    "en": "The bees settle only after you open the first tuft, and not next to it. So every game begins with an open place."
+   }
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "from random import randrange\nfrom time import sleep_ms\nfrom machine import ADC, I2C, Pin\nfrom sh1106 import SH1106_I2C\n\nWIDE, HIGH, BEES = 16, 8, 16\n\nscreen = SH1106_I2C(128, 64, I2C(0, sda=Pin(4), scl=Pin(5)), addr=0x3C)\nstick_x, stick_y = ADC(26), ADC(27)\n\n\ndef around(cell):\n    for x in range(max(0, cell[0] - 1), min(WIDE, cell[0] + 2)):\n        for y in range(max(0, cell[1] - 1), min(HIGH, cell[1] + 2)):\n            if (x, y) != cell:\n                yield x, y\n\n\ndef hide_bees(first):\n    safe = set(around(first)) | {first}\n    bees = set()\n    while len(bees) < BEES:\n        cell = randrange(WIDE), randrange(HIGH)\n        if cell not in safe:\n            bees.add(cell)\n    return bees\n\n\ndef count(cell):\n    return sum(near in bees for near in around(cell))\n\n\ndef open_from(cell):\n    todo = [cell]\n    while todo:\n        cell = todo.pop()\n        if cell not in opened:\n            opened.add(cell)\n            if count(cell) == 0:\n                todo.extend(around(cell))\n\n\ndef draw(all_bees=False):\n    screen.fill(0)\n    for x in range(WIDE):\n        for y in range(HIGH):\n            if (x, y) in opened:\n                number = count((x, y))\n                if number:\n                    screen.text(str(number), x * 8, y * 8)\n            elif all_bees and (x, y) in bees:\n                screen.text('*', x * 8, y * 8)\n            else:\n                screen.fill_rect(x * 8 + 2, y * 8 + 2, 4, 4, 1)\n    screen.rect(here[0] * 8, here[1] * 8, 8, 8, 1)\n    screen.show()\n\n\ndef read_stick():\n    # -1, 0 ya da 1 yana, -1, 0 ya da 1 aşağı, bir de basış\n    x, y = stick_x.read_u16() / 65535, stick_y.read_u16() / 65535\n    if x > 0.9:\n        return 0, 0, True\n    return (x > 0.65) - (x < 0.35), (y < 0.35) - (y > 0.65), False\n\n\nwhile True:\n    here, opened, bees = (WIDE // 2, HIGH // 2), set(), set()\n    while True:\n        draw()\n        side, down, push = read_stick()\n        while not (side or down or push):\n            sleep_ms(20)\n            side, down, push = read_stick()\n        here = (here[0] + side) % WIDE, (here[1] + down) % HIGH\n        if push:\n            bees = bees or hide_bees(here)\n            if here in bees:\n                print('Arıyı uyandırdın')\n                break\n            open_from(here)\n            print('Açık:', len(opened))\n            if len(opened) == WIDE * HIGH - BEES:\n                print('Bütün çayır açıldı, tek arı uyanmadı')\n                break\n        sleep_ms(180)\n    draw(True)\n    sleep_ms(1000)\n    while not read_stick()[2]:\n        sleep_ms(20)\n    sleep_ms(500)\n",
+  "en": "from random import randrange\nfrom time import sleep_ms\nfrom machine import ADC, I2C, Pin\nfrom sh1106 import SH1106_I2C\n\nWIDE, HIGH, BEES = 16, 8, 16\n\nscreen = SH1106_I2C(128, 64, I2C(0, sda=Pin(4), scl=Pin(5)), addr=0x3C)\nstick_x, stick_y = ADC(26), ADC(27)\n\n\ndef around(cell):\n    for x in range(max(0, cell[0] - 1), min(WIDE, cell[0] + 2)):\n        for y in range(max(0, cell[1] - 1), min(HIGH, cell[1] + 2)):\n            if (x, y) != cell:\n                yield x, y\n\n\ndef hide_bees(first):\n    safe = set(around(first)) | {first}\n    bees = set()\n    while len(bees) < BEES:\n        cell = randrange(WIDE), randrange(HIGH)\n        if cell not in safe:\n            bees.add(cell)\n    return bees\n\n\ndef count(cell):\n    return sum(near in bees for near in around(cell))\n\n\ndef open_from(cell):\n    todo = [cell]\n    while todo:\n        cell = todo.pop()\n        if cell not in opened:\n            opened.add(cell)\n            if count(cell) == 0:\n                todo.extend(around(cell))\n\n\ndef draw(all_bees=False):\n    screen.fill(0)\n    for x in range(WIDE):\n        for y in range(HIGH):\n            if (x, y) in opened:\n                number = count((x, y))\n                if number:\n                    screen.text(str(number), x * 8, y * 8)\n            elif all_bees and (x, y) in bees:\n                screen.text('*', x * 8, y * 8)\n            else:\n                screen.fill_rect(x * 8 + 2, y * 8 + 2, 4, 4, 1)\n    screen.rect(here[0] * 8, here[1] * 8, 8, 8, 1)\n    screen.show()\n\n\ndef read_stick():\n    # -1, 0 or 1 to the side, -1, 0 or 1 down, and the press\n    x, y = stick_x.read_u16() / 65535, stick_y.read_u16() / 65535\n    if x > 0.9:\n        return 0, 0, True\n    return (x > 0.65) - (x < 0.35), (y < 0.35) - (y > 0.65), False\n\n\nwhile True:\n    here, opened, bees = (WIDE // 2, HIGH // 2), set(), set()\n    while True:\n        draw()\n        side, down, push = read_stick()\n        while not (side or down or push):\n            sleep_ms(20)\n            side, down, push = read_stick()\n        here = (here[0] + side) % WIDE, (here[1] + down) % HIGH\n        if push:\n            bees = bees or hide_bees(here)\n            if here in bees:\n                print('You woke a bee')\n                break\n            open_from(here)\n            print('Open:', len(opened))\n            if len(opened) == WIDE * HIGH - BEES:\n                print('The meadow is open and no bee woke up')\n                break\n        sleep_ms(180)\n    draw(True)\n    sleep_ms(1000)\n    while not read_stick()[2]:\n        sleep_ms(20)\n    sleep_ms(500)\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Köşedeki açık çimende 3 yazıyor. Arılar nerede?",
+    "en": "An open tuft in the corner shows 3. Where are the bees?"
+   },
+   "answer": {
+    "tr": "Köşenin yalnız 3 komşusu vardır, demek ki üçünde de arı var. Kenardaki çimenin 5, ortadakinin 8 komşusu olur.",
+    "en": "A corner has just 3 neighbours, so there is a bee in every one of them. A tuft at the edge has 5, one in the middle 8."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "stick": {
+     "sense": {
+      "across": 0,
+      "along": 0
+     }
+    }
+   },
+   "run": 0.5,
+   "unsaid": "Open",
+   "drawn": {
+    "oled": [
+     22,
+     30
+    ]
+   }
+  },
+  {
+   "hold": {
+    "stick": {
+     "sense": {
+      "across": 90,
+      "along": 0
+     }
+    }
+   },
+   "run": 0.6,
+   "changed": [
+    "oled"
+   ],
+   "unsaid": "Open"
+  },
+  {
+   "hold": {
+    "stick": {
+     "sense": {
+      "across": 0,
+      "along": 0
+     },
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1,
+   "said": "Open: ",
+   "unsaid": [
+    "bee",
+    "Open: 1\n",
+    "Open: 2\n",
+    "Open: 3\n",
+    "Open: 4\n",
+    "Open: 5\n",
+    "Open: 6\n",
+    "Open: 7\n",
+    "Open: 8\n"
+   ]
+  },
+  {
+   "hold": {
+    "stick": {
+     "sense": {
+      "across": 0,
+      "along": 0
+     }
+    }
+   },
+   "run": 0.4,
+   "changed": [
+    "oled"
+   ],
+   "unsaid": "bee"
+  }
+ ]
+}

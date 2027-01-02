@@ -1,0 +1,633 @@
+{
+ "id": "song-on-a-strip-of-paper",
+ "order": 1090,
+ "minutes": 45,
+ "topic": "sound",
+ "level": "middle",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Kâğıttan okunan şarkı",
+  "en": "A song on a strip of paper"
+ },
+ "summary": {
+  "tr": "Notaları keçeli kalemle bir kâğıt şeride boya ve şeridi çek: dört küçük göz kareleri okur, şarkı çalar. Yavaş çek, yavaş çalar.",
+  "en": "Paint the notes on a strip of paper with a felt pen and pull: four small eyes read the squares and the song plays. Pull slowly and it plays slowly."
+ },
+ "project": {
+  "format": 1,
+  "name": "A song on a strip of paper",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "nano",
+    "item": "arduino/nano",
+    "at": [
+     13.145,
+     3.375
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "buzzer",
+    "item": "generic/buzzer-passive",
+    "at": [
+     58.71,
+     21.58
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r",
+    "item": "generic/resistor",
+    "at": [
+     50.29,
+     39.82
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 220
+    }
+   },
+   {
+    "uid": "clock",
+    "item": "sparkfun/qre1113-line-sensor",
+    "at": [
+     4,
+     84
+    ],
+    "rot": 180
+   },
+   {
+    "uid": "one",
+    "item": "sparkfun/qre1113-line-sensor",
+    "at": [
+     21,
+     84
+    ],
+    "rot": 180
+   },
+   {
+    "uid": "two",
+    "item": "sparkfun/qre1113-line-sensor",
+    "at": [
+     38,
+     84
+    ],
+    "rot": 180
+   },
+   {
+    "uid": "four",
+    "item": "sparkfun/qre1113-line-sensor",
+    "at": [
+     55,
+     84
+    ],
+    "rot": 180
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "a12"
+    ],
+    "to": [
+     "bb",
+     "L+11"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "a14"
+    ],
+    "to": [
+     "bb",
+     "L-13"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "a26"
+    ],
+    "to": [
+     "bb",
+     "L-23"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "j4"
+    ],
+    "to": [
+     "bb",
+     "j17"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "f17"
+    ],
+    "to": [
+     "bb",
+     "e17"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "c17"
+    ],
+    "to": [
+     "bb",
+     "c19"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "a4"
+    ],
+    "to": [
+     "clock",
+     "OUT"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "L+1"
+    ],
+    "to": [
+     "clock",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "L-2"
+    ],
+    "to": [
+     "clock",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "a5"
+    ],
+    "to": [
+     "one",
+     "OUT"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "L+7"
+    ],
+    "to": [
+     "one",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "L-8"
+    ],
+    "to": [
+     "one",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "a6"
+    ],
+    "to": [
+     "two",
+     "OUT"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "L+14"
+    ],
+    "to": [
+     "two",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "bb",
+     "L-15"
+    ],
+    "to": [
+     "two",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "bb",
+     "a7"
+    ],
+    "to": [
+     "four",
+     "OUT"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "bb",
+     "L+20"
+    ],
+    "to": [
+     "four",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w18",
+    "from": [
+     "bb",
+     "L-21"
+    ],
+    "to": [
+     "four",
+     "GND"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Siyahı gören göz",
+    "en": "An eye for black"
+   },
+   "text": {
+    "tr": "QRE1113 kâğıda görünmez bir ışık tutar ve geri geleni ölçer. Beyazda OUT 1 V'a düşer, siyahta 5 V'a yaklaşır. Kâğıt 3 milimetre uzakta olmalı, 1 santimetreden hiçbir şey görmez. Dördü birden 100 mA çeker, USB bunu taşır. Daha ucuz TCRT5000 de olur ama iki kat büyüktür ve yan yana sığmaz.",
+    "en": "The QRE1113 shines invisible light on the paper and measures what comes back. Over white OUT falls to 1 V, over black it gets close to 5 V. The paper has to be 3 millimetres away; from 1 centimetre it sees nothing. All four take 100 mA, which USB can give. A cheaper TCRT5000 works too, but it is twice as big and four of them do not fit side by side."
+   },
+   "pins": [
+    [
+     "clock",
+     "OUT"
+    ],
+    [
+     "one",
+     "OUT"
+    ],
+    [
+     "two",
+     "OUT"
+    ],
+    [
+     "four",
+     "OUT"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Üç kare, yedi nota",
+    "en": "Three squares, seven notes"
+   },
+   "text": {
+    "tr": "Üç sıranın değeri 1, 2 ve 4'tür. Siyah kareleri topla: 1 do, 2 re, 1 + 2 = 3 mi, 4 fa, 5 sol, 6 la, 7 si, hiç siyah yoksa sus. Bilgisayar da sayıları böyle yazar.",
+    "en": "The three rows are worth 1, 2 and 4. Add up the black squares: 1 is C, 2 is D, 1 + 2 = 3 is E, 4 F, 5 G, 6 A, 7 B, and no black at all is silence. A computer writes its numbers the same way."
+   },
+   "pins": [
+    [
+     "one",
+     "OUT"
+    ],
+    [
+     "two",
+     "OUT"
+    ],
+    [
+     "four",
+     "OUT"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Dördüncü sıra saattir",
+    "en": "The fourth row is the clock"
+   },
+   "text": {
+    "tr": "Elin hep aynı hızda çekmez. Saat sırasındaki her siyah çizgi \"şimdi oku\" der, program başka zaman bakmaz. Bu çizgiyi notanın tam ortasına çiz ve yarısı kadar geniş yap: kâğıt biraz eğri gitse de kareler doğru okunur. Kartların aralarında konuştuğu SPI hattında da böyle bir saat teli vardır.",
+    "en": "Your hand never pulls at the same speed. Each black line in the clock row says \"read now\", and the program looks at no other time. Draw it in the middle of the note and half as wide: then the squares are read well even when the paper runs a little crooked. The SPI wires between chips have a clock like that too."
+   },
+   "pins": [
+    [
+     "clock",
+     "OUT"
+    ],
+    [
+     "nano",
+     "A0"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Okuyucuyu yap",
+    "en": "Make the reader"
+   },
+   "text": {
+    "tr": "Kartondan 5 santimetre genişliğinde bir yol kes, üstüne dört sensörü 12 milimetre arayla, yüzleri aşağı bakacak biçimde yapıştır. Altına siyah karton koyma. Şeridi 8 milimetrelik karelere böl; siyah keçeli kalemle iki kat boya, mavi kalem görünmez.",
+    "en": "Cut a track 5 centimetres wide from cardboard and glue the four sensors over it, 12 millimetres apart, facing down. Do not put black card underneath. Divide the strip into squares of 8 millimetres. Paint them twice with a black felt pen; some blue pens are invisible to this light."
+   }
+  },
+  {
+   "title": {
+    "tr": "Sınırı ölç",
+    "en": "Measure the limits"
+   },
+   "text": {
+    "tr": "Seri ekrana w yaz, program dört sensörün sayısını gösterir. Beyazda 200, siyahta 900 görüyorsan 400 ve 700 uygundur. İki sınır arasındaki boşluk, karenin kenarında saatin iki kez vurmasını önler.",
+    "en": "Send w in the serial monitor and the program shows the numbers of the four sensors. If you see 200 over white and 900 over black, 400 and 700 are good limits. The gap between the two keeps the clock from ticking twice at the edge of a line."
+   }
+  }
+ ],
+ "code": {
+  "tr": "const int CLOCK_PIN = A0;\nconst int ROW_PINS[3] = {A1, A2, A3};       // değerleri 1, 2 ve 4\nconst int SPEAKER_PIN = 9;\nconst int WHITE = 400, BLACK = 700;         // beyaz bunun altı, siyah bunun üstü\n\nconst int NOTES[8] = {0, 262, 294, 330, 349, 392, 440, 494};\nconst char* NAMES[8] = {\"-\", \"do\", \"re\", \"mi\", \"fa\", \"sol\", \"la\", \"si\"};\n\nbool onLine = false;                        // saat çizgisinin üstünde miyiz?\nunsigned long lastLine = 0;\n\nint readNumber() {\n  int number = 0;\n  for (int i = 0; i < 3; i++) {\n    if (analogRead(ROW_PINS[i]) > (WHITE + BLACK) / 2) number |= 1 << i;\n  }\n  return number;\n}\n\nvoid setup() {\n  Serial.begin(9600);\n}\n\nvoid loop() {\n  int clockValue = analogRead(CLOCK_PIN);\n  if (!onLine && clockValue > BLACK) {\n    onLine = true;\n    lastLine = millis();\n    int number = readNumber();\n    Serial.println(NAMES[number]);\n    if (number) tone(SPEAKER_PIN, NOTES[number]);\n    else noTone(SPEAKER_PIN);\n  } else if (onLine && clockValue < WHITE) {\n    onLine = false;\n  }\n  if (millis() - lastLine > 2000) noTone(SPEAKER_PIN);   // şerit bitti\n\n  if (Serial.read() == 'w') {\n    Serial.print(clockValue);\n    for (int pin : ROW_PINS) {\n      Serial.print(' ');\n      Serial.print(analogRead(pin));\n    }\n    Serial.println();\n  }\n}\n",
+  "en": "const int CLOCK_PIN = A0;\nconst int ROW_PINS[3] = {A1, A2, A3};       // worth 1, 2 and 4\nconst int SPEAKER_PIN = 9;\nconst int WHITE = 400, BLACK = 700;         // white is below, black is above\n\nconst int NOTES[8] = {0, 262, 294, 330, 349, 392, 440, 494};\nconst char* NAMES[8] = {\"-\", \"C\", \"D\", \"E\", \"F\", \"G\", \"A\", \"B\"};\n\nbool onLine = false;                        // are we on a line of the clock?\nunsigned long lastLine = 0;\n\nint readNumber() {\n  int number = 0;\n  for (int i = 0; i < 3; i++) {\n    if (analogRead(ROW_PINS[i]) > (WHITE + BLACK) / 2) number |= 1 << i;\n  }\n  return number;\n}\n\nvoid setup() {\n  Serial.begin(9600);\n}\n\nvoid loop() {\n  int clockValue = analogRead(CLOCK_PIN);\n  if (!onLine && clockValue > BLACK) {\n    onLine = true;\n    lastLine = millis();\n    int number = readNumber();\n    Serial.println(NAMES[number]);\n    if (number) tone(SPEAKER_PIN, NOTES[number]);\n    else noTone(SPEAKER_PIN);\n  } else if (onLine && clockValue < WHITE) {\n    onLine = false;\n  }\n  if (millis() - lastLine > 2000) noTone(SPEAKER_PIN);   // the strip is over\n\n  if (Serial.read() == 'w') {\n    Serial.print(clockValue);\n    for (int pin : ROW_PINS) {\n      Serial.print(' ');\n      Serial.print(analogRead(pin));\n    }\n    Serial.println();\n  }\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Kâğıdı ters yönde çekersen ne duyarsın?",
+    "en": "What do you hear when you pull the paper the other way round?"
+   },
+   "answer": {
+    "tr": "Aynı şarkıyı sondan başa. Saat çizgileri notaların tam ortasında olduğu için okuma yine doğrudur. Bazı besteciler, örneğin Bach, iki yönden de güzel çalan ezgiler yazmıştır: bir şeritle kendin dene.",
+    "en": "The same song from its end to its beginning. Because the lines of the clock lie in the middle of the notes, they are still read well. Some composers, Bach for example, wrote tunes that sound good both ways: try one on a strip of your own."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "clock": {
+     "sense": {
+      "white": 95
+     }
+    },
+    "one": {
+     "sense": {
+      "white": 95
+     }
+    },
+    "two": {
+     "sense": {
+      "white": 95
+     }
+    },
+    "four": {
+     "sense": {
+      "white": 95
+     }
+    }
+   },
+   "run": 0.2,
+   "sounds": {
+    "buzzer": false
+   }
+  },
+  {
+   "hold": {
+    "clock": {
+     "sense": {
+      "white": 95
+     }
+    },
+    "one": {
+     "sense": {
+      "white": 5
+     }
+    },
+    "two": {
+     "sense": {
+      "white": 95
+     }
+    },
+    "four": {
+     "sense": {
+      "white": 5
+     }
+    }
+   },
+   "run": 0.1,
+   "sounds": {
+    "buzzer": false
+   }
+  },
+  {
+   "hold": {
+    "clock": {
+     "sense": {
+      "white": 5
+     }
+    },
+    "one": {
+     "sense": {
+      "white": 5
+     }
+    },
+    "two": {
+     "sense": {
+      "white": 95
+     }
+    },
+    "four": {
+     "sense": {
+      "white": 5
+     }
+    }
+   },
+   "run": 0.15,
+   "said": "G",
+   "sounds": {
+    "buzzer": [
+     385,
+     400
+    ]
+   }
+  },
+  {
+   "hold": {
+    "clock": {
+     "sense": {
+      "white": 95
+     }
+    },
+    "one": {
+     "sense": {
+      "white": 5
+     }
+    },
+    "two": {
+     "sense": {
+      "white": 5
+     }
+    },
+    "four": {
+     "sense": {
+      "white": 95
+     }
+    }
+   },
+   "run": 0.15,
+   "unsaid": "E",
+   "sounds": {
+    "buzzer": [
+     385,
+     400
+    ]
+   }
+  },
+  {
+   "hold": {
+    "clock": {
+     "sense": {
+      "white": 5
+     }
+    },
+    "one": {
+     "sense": {
+      "white": 5
+     }
+    },
+    "two": {
+     "sense": {
+      "white": 5
+     }
+    },
+    "four": {
+     "sense": {
+      "white": 95
+     }
+    }
+   },
+   "run": 0.15,
+   "said": "E",
+   "sounds": {
+    "buzzer": [
+     324,
+     336
+    ]
+   }
+  },
+  {
+   "hold": {
+    "clock": {
+     "sense": {
+      "white": 95
+     }
+    },
+    "one": {
+     "sense": {
+      "white": 95
+     }
+    },
+    "two": {
+     "sense": {
+      "white": 95
+     }
+    },
+    "four": {
+     "sense": {
+      "white": 95
+     }
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "clock": {
+     "sense": {
+      "white": 5
+     }
+    },
+    "one": {
+     "sense": {
+      "white": 95
+     }
+    },
+    "two": {
+     "sense": {
+      "white": 95
+     }
+    },
+    "four": {
+     "sense": {
+      "white": 95
+     }
+    }
+   },
+   "run": 0.15,
+   "said": "-",
+   "sounds": {
+    "buzzer": false
+   }
+  }
+ ]
+}

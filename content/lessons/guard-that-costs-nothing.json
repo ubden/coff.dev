@@ -1,0 +1,431 @@
+{
+ "id": "guard-that-costs-nothing",
+ "order": 1032,
+ "minutes": 20,
+ "topic": "power",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Bedava bekçi",
+  "en": "The guard that costs nothing"
+ },
+ "summary": {
+  "tr": "Ters takılan pile karşı iki koruma: diyot motoru yavaşlatır, MOSFET yavaşlatmaz.",
+  "en": "Two guards against a battery put in backwards: the diode slows the motor down, the MOSFET does not."
+ },
+ "project": {
+  "format": 1,
+  "name": "The guard that costs nothing",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     112,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "battery",
+    "item": "generic/battery-aa-2",
+    "at": [
+     -0.2,
+     1.4
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "front",
+    "item": "generic/toggle-switch",
+    "at": [
+     44.5,
+     56.9
+    ],
+    "rot": 180
+   },
+   {
+    "uid": "back",
+    "item": "generic/toggle-switch",
+    "at": [
+     69.3,
+     56.9
+    ],
+    "rot": 180
+   },
+   {
+    "uid": "d1",
+    "item": "vishay/1n4001",
+    "at": [
+     129.27,
+     34.49
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "m1",
+    "item": "onsemi/ndp6020p",
+    "at": [
+     157.79,
+     6.76
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "slow",
+    "item": "generic/dc-motor-130",
+    "at": [
+     126,
+     74.3
+    ],
+    "rot": 180
+   },
+   {
+    "uid": "fast",
+    "item": "generic/dc-motor-130",
+    "at": [
+     162,
+     74.3
+    ],
+    "rot": 180
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "battery",
+     "+"
+    ],
+    "to": [
+     "front",
+     "1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "front",
+     "1"
+    ],
+    "to": [
+     "back",
+     "3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "battery",
+     "-"
+    ],
+    "to": [
+     "back",
+     "1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "back",
+     "1"
+    ],
+    "to": [
+     "front",
+     "3"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "front",
+     "2"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "back",
+     "2"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "a6"
+    ],
+    "to": [
+     "bb",
+     "L+5"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "a19"
+    ],
+    "to": [
+     "bb",
+     "L+16"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "a18"
+    ],
+    "to": [
+     "bb",
+     "L-15"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "slow",
+     "M1"
+    ],
+    "to": [
+     "bb",
+     "L-11"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "fast",
+     "M1"
+    ],
+    "to": [
+     "bb",
+     "L-23"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "a10"
+    ],
+    "to": [
+     "slow",
+     "M2"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "a20"
+    ],
+    "to": [
+     "fast",
+     "M2"
+    ],
+    "color": "orange"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Pili çeviren iki anahtar",
+    "en": "Two switches turn the battery"
+   },
+   "text": {
+    "tr": "Bir anahtar kırmızı hatta, öbürü mavi hatta pilin hangi ucunun geleceğini seçer. İkisini birden çevirirsen pili ters takmış olursun, hiçbir parçayı sökmeden.",
+    "en": "One switch picks the end of the battery for the red rail, the other one for the blue rail. Move both and you have put the battery in backwards, without pulling out a single part."
+   },
+   "pins": [
+    [
+     "front",
+     "2"
+    ],
+    [
+     "back",
+     "2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Diyotun aldığı pay",
+    "en": "The share of the diode"
+   },
+   "text": {
+    "tr": "Soldaki motorun önünde 1N4001 var. Akımı tek yöne geçirir ama 0,83 V'u kendine ayırır: 3 V'tan motora 2,17 V kalır ve motor 8.200 yerine 5.700 devirle döner.",
+    "en": "The left motor has a 1N4001 in front of it. It lets current pass one way only, but it keeps 0.83 V for itself: of 3 V the motor gets 2.17 V and makes 5,700 turns a minute, not 8,200."
+   },
+   "pins": [
+    [
+     "d1",
+     "A"
+    ],
+    [
+     "d1",
+     "K"
+    ],
+    [
+     "slow",
+     "M2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "MOSFET'in aldığı pay",
+    "en": "The share of the MOSFET"
+   },
+   "text": {
+    "tr": "Sağda bir P kanallı MOSFET var: pil D'ye, motor S'ye, kapı eksiye bağlı. Kapı S'nin 3 V altında kaldığı için tam açılır ve 0,064 Ω olur. 0,11 A × 0,064 Ω = 0,007 V, yani neredeyse hiç.",
+    "en": "On the right sits a P-channel MOSFET: battery at D, motor at S, gate at minus. Its gate is 3 V below S, so it opens fully and has only 0.064 Ω. 0.11 A × 0.064 Ω = 0.007 V, which is next to nothing."
+   },
+   "pins": [
+    [
+     "m1",
+     "D"
+    ],
+    [
+     "m1",
+     "S"
+    ],
+    [
+     "m1",
+     "G"
+    ],
+    [
+     "fast",
+     "M2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Pili ters çevir",
+    "en": "Turn the battery round"
+   },
+   "text": {
+    "tr": "İki anahtarı da çevir. İki motor da durur ve pilden akım çıkmaz: diyot ters durur, MOSFET'in kapısı da artık onu açmaz.",
+    "en": "Move both switches. Both motors stop and no current leaves the battery: the diode is the wrong way round now, and the gate no longer opens the MOSFET."
+   },
+   "pins": [
+    [
+     "front",
+     "1"
+    ],
+    [
+     "front",
+     "3"
+    ],
+    [
+     "back",
+     "1"
+    ],
+    [
+     "back",
+     "3"
+    ]
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "ask": {
+    "tr": "Bu MOSFET'i 12 V'luk bir aküyle neden böyle kullanamazsın?",
+    "en": "Why can you not use this MOSFET like this with a 12 V battery?"
+   },
+   "answer": {
+    "tr": "Kapısı S'den en çok 8 V uzak olabilir; 12 V onu bozar. 12 V için kapısı daha çoğuna dayanan bir tip seç; FQP27P06'nınki 25 V'a dayanır.",
+    "en": "Its gate may be 8 V away from S at most, 12 V would destroy it. For 12 V choose a type whose gate survives more; that of the FQP27P06 stands 25 V."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.8,
+   "rpm": {
+    "slow": [
+     -6000,
+     -5300
+    ],
+    "fast": [
+     -8500,
+     -7800
+    ]
+   },
+   "volts": {
+    "slow.M2": [
+     2.1,
+     2.25
+    ],
+    "fast.M2": [
+     2.95,
+     3
+    ]
+   }
+  },
+  {
+   "hold": {
+    "front": {
+     "closed": [
+      1
+     ]
+    },
+    "back": {
+     "closed": [
+      1
+     ]
+    }
+   },
+   "run": 1.5,
+   "rpm": {
+    "slow": [
+     -10,
+     10
+    ],
+    "fast": [
+     -10,
+     10
+    ]
+   },
+   "volts": {
+    "m1.D": [
+     -0.05,
+     0.05
+    ],
+    "m1.G": [
+     2.95,
+     3.05
+    ]
+   },
+   "milliamps": {
+    "battery.+": [
+     -0.01,
+     0.01
+    ]
+   }
+  }
+ ]
+}

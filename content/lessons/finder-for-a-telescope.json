@@ -1,0 +1,382 @@
+{
+ "id": "finder-for-a-telescope",
+ "order": 1081,
+ "minutes": 60,
+ "topic": "sensors",
+ "level": "advanced",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Teleskobun yol göstericisi",
+  "en": "A finder for the telescope"
+ },
+ "summary": {
+  "tr": "Andromeda galaksisi şu an nerede? Teleskobun borusuna bağlı kart gökyüzünü hesaplar, oklarla \"sola, yukarı, işte orada\" der.",
+  "en": "Where is the Andromeda galaxy right now? A board on the tube of your telescope works out the sky and leads you with arrows: left, up, there it is."
+ },
+ "project": {
+  "format": 1,
+  "name": "A finder for the telescope",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     44,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "esp",
+    "item": "generic/esp32-c3-oled-042",
+    "at": [
+     0,
+     18
+    ],
+    "rot": 90
+   },
+   {
+    "uid": "compass",
+    "item": "adafruit/bno055-stemma-qt",
+    "at": [
+     67.3,
+     -46.32
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "button",
+    "item": "generic/push-button-6mm",
+    "at": [
+     96.83,
+     22.99
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "esp",
+     "3V3"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "esp",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "L+25"
+    ],
+    "to": [
+     "bb",
+     "R+25"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "L-24"
+    ],
+    "to": [
+     "bb",
+     "R-24"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "esp",
+     "GPIO5"
+    ],
+    "to": [
+     "bb",
+     "j9"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "esp",
+     "GPIO6"
+    ],
+    "to": [
+     "bb",
+     "j11"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "h9"
+    ],
+    "to": [
+     "compass",
+     "SDA"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "h11"
+    ],
+    "to": [
+     "compass",
+     "SCL"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "esp",
+     "GPIO20"
+    ],
+    "to": [
+     "bb",
+     "b20"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "compass",
+     "VIN"
+    ],
+    "to": [
+     "bb",
+     "R+8"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "a22"
+    ],
+    "to": [
+     "bb",
+     "L-18"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "compass",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "R-15"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Hangi yöne baktığını bilen sensör",
+    "en": "A sensor that knows where it points"
+   },
+   "text": {
+    "tr": "Ucuz MPU6050 eğimi verir ama kuzeyi bilmez ve açıları senin hesaplaman gerekir. BNO055'te pusula, ivme ve dönme sensörü ile bunları birleştiren bir işlemci vardır: doğrudan \"72 derece, 40 yukarı\" der. Bedeli 12 mA akım ve üç dört kat fiyattır.",
+    "en": "A cheap MPU6050 gives the tilt, but it does not know north, and you have to work out the angles. In the BNO055 sit a compass, a sensor for pull, one for turning and a processor that joins them: it simply says \"72 degrees, 40 up\". The price is 12 mA and three or four times the money."
+   },
+   "pins": [
+    [
+     "compass",
+     "VIN"
+    ],
+    [
+     "compass",
+     "SDA"
+    ],
+    [
+     "compass",
+     "SCL"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Ekranla aynı iki tel",
+    "en": "The same two wires as the display"
+   },
+   "text": {
+    "tr": "Başparmak büyüklüğündeki kartın kendi ekranı 5 ve 6 numaralı pinlerdedir. Sensör aynı iki tele eklenir, çünkü adresi başkadır: ekran 0x3C, sensör 0x28. Hepsini taşınabilir bir şarj cihazı besler.",
+    "en": "The display of this board, no bigger than a thumb, sits on the pins 5 and 6. The sensor joins the same two wires, because its address is another one: the display is 0x3C, the sensor 0x28. A power bank feeds it all."
+   },
+   "pins": [
+    [
+     "esp",
+     "GPIO5"
+    ],
+    [
+     "esp",
+     "GPIO6"
+    ],
+    [
+     "esp",
+     "3V3"
+    ],
+    [
+     "esp",
+     "GND"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Gökyüzü döner",
+    "en": "The sky turns"
+   },
+   "text": {
+    "tr": "Yıldızlar gökte saatte 15 derece kayar. Kart saati bir kez internetten alır, sonra WiFi'yi kapatır. Bulunduğun yeri programa yaz; örnekteki sayılar Ankara'nındır. Manyetik kuzey gerçek kuzeyden orada 6 derece kaçıktır, program bunu ekler.",
+    "en": "The stars move across the sky by 15 degrees an hour. The board asks the internet for the time once and then switches WiFi off. Write your own place into the program; the numbers in it are those of Ankara. There magnetic north lies 6 degrees beside true north, and the program adds that."
+   },
+   "pins": [
+    [
+     "esp",
+     "5V"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Boruya bağla",
+    "en": "Tie it to the tube"
+   },
+   "text": {
+    "tr": "Kutuyu borunun üstüne, sensörün uzun kenarı boruya paralel olacak biçimde bantla; demir ayaktan ve motordan 30 santimetre uzak tut. Önce havada büyük bir sekiz çiz, pusula böyle ayarlanır. Gündüz uzak bir antene bakıp sayıyı sınayabilirsin. Teleskobu asla güneşe çevirme, göz bir anda kör olur.",
+    "en": "Tape the box on top of the tube with the long side of the sensor along it, 30 centimetres away from a steel mount and from motors. First draw a big figure of eight in the air, which sets the compass. By day you can test it on a far mast. Never point a telescope at the sun, it blinds an eye at once."
+   },
+   "pins": [
+    [
+     "compass",
+     "GND"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Okları izle",
+    "en": "Follow the arrows"
+   },
+   "text": {
+    "tr": "Düğme bir sonraki hedefe geçer. Oklar 3 derecenin altına inince daire çıkar. Sensörün hatası 2-3 derecedir, yani dört beş dolunay eni: hedef küçük arama dürbününün içindedir, son adımı gözün atar.",
+    "en": "The button goes to the next target. Below 3 degrees a circle appears instead of the arrows. The sensor is off by 2 to 3 degrees, as wide as four or five full moons: the target is inside your small finder scope, and your eye does the last step."
+   },
+   "pins": [
+    [
+     "button",
+     "1"
+    ],
+    [
+     "esp",
+     "GPIO20"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <WiFi.h>\n#include <time.h>\n#include <Wire.h>\n#include <U8g2lib.h>\n#include <Adafruit_BNO055.h>\n\nconst double LATITUDE = 39.93, LONGITUDE = 32.86;  // Ankara; kendi yerini yaz\nconst double MAGNETIC = 6;                         // pusulanın gerçek kuzeyden sapması\nconst int BUTTON_PIN = 20;\n\nstruct Target {\n  const char* name;\n  double right, up;                                // gök haritasındaki yeri, derece\n};\nconst Target TARGETS[] = {\n  {\"Andromeda\", 10.68, 41.27},\n  {\"Orion\", 83.82, -5.39},\n  {\"Vega\", 279.23, 38.78},\n};\nint chosen = 0;\n\nU8G2_SSD1306_72X40_ER_F_HW_I2C screen(U8G2_R0, U8X8_PIN_NONE);\nAdafruit_BNO055 compass(55, 0x28, &Wire);\n\ndouble radian(double degrees) { return degrees * PI / 180; }\ndouble degree(double radians) { return radians * 180 / PI; }\n\n// -180 ile 180 arası: kısa yoldan dön\ndouble shortWay(double angle) {\n  return angle - 360 * floor((angle + 180) / 360);\n}\n\nvoid findTarget(const Target& target, double& heading, double& height) {\n  double days = (time(nullptr) - 946728000L) / 86400.0;       // 1 Ocak 2000 öğlenden beri\n  double turned = 280.4606 + 360.9856474 * days + LONGITUDE;  // gök şu an ne kadar döndü\n  double hour = radian(fmod(turned - target.right, 360));\n  double up = radian(target.up), here = radian(LATITUDE);\n  height = degree(asin(sin(up) * sin(here) + cos(up) * cos(here) * cos(hour)));\n  heading = degree(atan2(sin(hour), cos(hour) * sin(here) - tan(up) * cos(here))) + 180;\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(BUTTON_PIN, INPUT_PULLUP);\n  Wire.begin(5, 6);\n  screen.begin();\n  screen.setFont(u8g2_font_6x10_tf);\n\n  compass.begin();\n  compass.setExtCrystalUse(true);\n  WiFi.begin(\"Coff-WiFi\", \"coffcoff\");\n  while (WiFi.status() != WL_CONNECTED) delay(100);\n  configTime(0, 0, \"pool.ntp.org\");\n  while (time(nullptr) < 1000000000L) delay(100);\n  WiFi.disconnect(true);                                      // saati öğrendi, WiFi artık gerekmez\n}\n\nvoid arrow(int x, int y, int dx, int dy) {\n  screen.drawTriangle(x + 7 * dx, y + 7 * dy, x - 5 * dx + 6 * dy, y - 5 * dy + 6 * dx, x - 5 * dx - 6 * dy, y - 5 * dy - 6 * dx);\n}\n\nvoid loop() {\n  if (digitalRead(BUTTON_PIN) == LOW) {\n    chosen = (chosen + 1) % 3;\n    while (digitalRead(BUTTON_PIN) == LOW) delay(10);\n  }\n  const Target& target = TARGETS[chosen];\n  double heading, height;\n  findTarget(target, heading, height);\n  imu::Vector<3> tube = compass.getVector(Adafruit_BNO055::VECTOR_EULER);\n  int side = lround(shortWay(heading - tube.x() - MAGNETIC));\n  int lift = lround(height - tube.y());                       // y: uzun kenarın ucu ne kadar yukarıda\n\n  screen.clearBuffer();\n  screen.drawStr(0, 8, target.name);\n  if (height < 5) {\n    screen.drawStr(0, 28, \"Daha yok\");\n  } else if (abs(side) < 3 && abs(lift) < 3) {\n    screen.drawCircle(36, 25, 12);\n    screen.drawDisc(36, 25, 3);\n  } else {\n    if (side != 0) arrow(8, 20, side > 0 ? 1 : -1, 0);\n    screen.setCursor(22, 24);\n    screen.print(abs(side));\n    if (lift != 0) arrow(48, 20, 0, lift > 0 ? -1 : 1);\n    screen.setCursor(58, 24);\n    screen.print(abs(lift));\n  }\n  screen.sendBuffer();\n  Serial.printf(\"%s %.0f %.0f: %d %d\\n\", target.name, heading, height, side, lift);\n  delay(100);\n}\n",
+  "en": "#include <WiFi.h>\n#include <time.h>\n#include <Wire.h>\n#include <U8g2lib.h>\n#include <Adafruit_BNO055.h>\n\nconst double LATITUDE = 39.93, LONGITUDE = 32.86;  // Ankara; write your own place\nconst double MAGNETIC = 6;                         // how far the compass is off true north\nconst int BUTTON_PIN = 20;\n\nstruct Target {\n  const char* name;\n  double right, up;                                // its place on the map of the sky, in degrees\n};\nconst Target TARGETS[] = {\n  {\"Andromeda\", 10.68, 41.27},\n  {\"Orion\", 83.82, -5.39},\n  {\"Vega\", 279.23, 38.78},\n};\nint chosen = 0;\n\nU8G2_SSD1306_72X40_ER_F_HW_I2C screen(U8G2_R0, U8X8_PIN_NONE);\nAdafruit_BNO055 compass(55, 0x28, &Wire);\n\ndouble radian(double degrees) { return degrees * PI / 180; }\ndouble degree(double radians) { return radians * 180 / PI; }\n\n// between -180 and 180: turn the short way\ndouble shortWay(double angle) {\n  return angle - 360 * floor((angle + 180) / 360);\n}\n\nvoid findTarget(const Target& target, double& heading, double& height) {\n  double days = (time(nullptr) - 946728000L) / 86400.0;       // since noon of 1 January 2000\n  double turned = 280.4606 + 360.9856474 * days + LONGITUDE;  // how far the sky has turned by now\n  double hour = radian(fmod(turned - target.right, 360));\n  double up = radian(target.up), here = radian(LATITUDE);\n  height = degree(asin(sin(up) * sin(here) + cos(up) * cos(here) * cos(hour)));\n  heading = degree(atan2(sin(hour), cos(hour) * sin(here) - tan(up) * cos(here))) + 180;\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(BUTTON_PIN, INPUT_PULLUP);\n  Wire.begin(5, 6);\n  screen.begin();\n  screen.setFont(u8g2_font_6x10_tf);\n\n  compass.begin();\n  compass.setExtCrystalUse(true);\n  WiFi.begin(\"Coff-WiFi\", \"coffcoff\");\n  while (WiFi.status() != WL_CONNECTED) delay(100);\n  configTime(0, 0, \"pool.ntp.org\");\n  while (time(nullptr) < 1000000000L) delay(100);\n  WiFi.disconnect(true);                                      // it knows the time and needs no WiFi any more\n}\n\nvoid arrow(int x, int y, int dx, int dy) {\n  screen.drawTriangle(x + 7 * dx, y + 7 * dy, x - 5 * dx + 6 * dy, y - 5 * dy + 6 * dx, x - 5 * dx - 6 * dy, y - 5 * dy - 6 * dx);\n}\n\nvoid loop() {\n  if (digitalRead(BUTTON_PIN) == LOW) {\n    chosen = (chosen + 1) % 3;\n    while (digitalRead(BUTTON_PIN) == LOW) delay(10);\n  }\n  const Target& target = TARGETS[chosen];\n  double heading, height;\n  findTarget(target, heading, height);\n  imu::Vector<3> tube = compass.getVector(Adafruit_BNO055::VECTOR_EULER);\n  int side = lround(shortWay(heading - tube.x() - MAGNETIC));\n  int lift = lround(height - tube.y());                       // y: how far the long side points up\n\n  screen.clearBuffer();\n  screen.drawStr(0, 8, target.name);\n  if (height < 5) {\n    screen.drawStr(0, 28, \"Not up yet\");\n  } else if (abs(side) < 3 && abs(lift) < 3) {\n    screen.drawCircle(36, 25, 12);\n    screen.drawDisc(36, 25, 3);\n  } else {\n    if (side != 0) arrow(8, 20, side > 0 ? 1 : -1, 0);\n    screen.setCursor(22, 24);\n    screen.print(abs(side));\n    if (lift != 0) arrow(48, 20, 0, lift > 0 ? -1 : 1);\n    screen.setCursor(58, 24);\n    screen.print(abs(lift));\n  }\n  screen.sendBuffer();\n  Serial.printf(\"%s %.0f %.0f: %d %d\\n\", target.name, heading, height, side, lift);\n  delay(100);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Andromeda'yı buldun, on dakika sonra gözden kayboldu. Kart mı bozuldu?",
+    "en": "You found Andromeda, and ten minutes later it was gone. Is the board broken?"
+   },
+   "answer": {
+    "tr": "Hayır, Dünya döndü. On dakikada gök 2,5 derece kayar ve hedef büyüten gözün dar görüşünden çıkar. Program yeri her seferinde o anki saatle yeniden hesaplar: okları izlersen yine üstüne gelirsin.",
+    "en": "No, the Earth has turned. In ten minutes the sky moves by 2.5 degrees, and the target leaves the narrow view of the eyepiece. The program works the place out anew with the time of each moment: follow the arrows and you are on it again."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "compass": {
+     "sense": {
+      "heading": 102,
+      "pitch": 60
+     }
+    }
+   },
+   "run": 4,
+   "until": [
+    "-30 12"
+   ],
+   "said": "Andromeda 78 72: -30 12",
+   "drawn": {
+    "esp": [
+     5,
+     40
+    ]
+   },
+   "noted": "plain font of the same height"
+  },
+  {
+   "hold": {
+    "compass": {
+     "sense": {
+      "heading": 72,
+      "pitch": 71
+     }
+    }
+   },
+   "run": 0.5,
+   "said": "Andromeda 78 72: 0 1"
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.2
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 0.5,
+   "said": "Orion 90 -9:",
+   "changed": [
+    "esp"
+   ]
+  }
+ ]
+}

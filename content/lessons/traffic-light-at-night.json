@@ -1,0 +1,354 @@
+{
+ "id": "traffic-light-at-night",
+ "order": 993,
+ "minutes": 30,
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Gece çalışan trafik ışığı",
+  "en": "The traffic light at night"
+ },
+ "summary": {
+  "tr": "Gündüz kırmızı, sarı, yeşil sırayla yanar. Saat 23'ten sonra yalnız sarı yanıp söner, çünkü Pi saatin kaç olduğunu bilir.",
+  "en": "By day red, yellow and green take turns. After 11 at night only yellow flashes, because the Pi knows what time it is."
+ },
+ "project": {
+  "format": 1,
+  "name": "The traffic light at night",
+  "items": [
+   {
+    "uid": "pi",
+    "item": "raspberry-pi/zero-w",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     -9.45,
+     -82.3
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     2.74,
+     -47.56
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 330
+    }
+   },
+   {
+    "uid": "red",
+    "item": "generic/led-5mm",
+    "at": [
+     11.87,
+     -63.04
+    ],
+    "rot": 0,
+    "props": {
+     "color": "red"
+    }
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     23.06,
+     -47.56
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 330
+    }
+   },
+   {
+    "uid": "yellow",
+    "item": "generic/led-5mm",
+    "at": [
+     32.19,
+     -63.04
+    ],
+    "rot": 0,
+    "props": {
+     "color": "yellow"
+    }
+   },
+   {
+    "uid": "r3",
+    "item": "generic/resistor",
+    "at": [
+     43.38,
+     -47.56
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 330
+    }
+   },
+   {
+    "uid": "green",
+    "item": "generic/led-5mm",
+    "at": [
+     52.51,
+     -63.04
+    ],
+    "rot": 0,
+    "props": {
+     "color": "green"
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "pi",
+     "GND3"
+    ],
+    "to": [
+     "bb",
+     "L-8"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "pi",
+     "GPIO17"
+    ],
+    "to": [
+     "bb",
+     "a4"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "a9"
+    ],
+    "to": [
+     "bb",
+     "L-6"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "pi",
+     "GPIO27"
+    ],
+    "to": [
+     "bb",
+     "a12"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a17"
+    ],
+    "to": [
+     "bb",
+     "L-13"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "pi",
+     "GPIO22"
+    ],
+    "to": [
+     "bb",
+     "a20"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "a25"
+    ],
+    "to": [
+     "bb",
+     "L-20"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Üç ışık, tek nesne",
+    "en": "Three lights, one object"
+   },
+   "text": {
+    "tr": "TrafficLights üç LED'i birlikte tutar. value = (1, 1, 0) yazınca kırmızı ve sarı yanar, yeşil söner.",
+    "en": "TrafficLights holds all three LEDs together. With value = (1, 1, 0) red and yellow are on and green is off."
+   },
+   "pins": [
+    [
+     "red",
+     "A"
+    ],
+    [
+     "yellow",
+     "A"
+    ],
+    [
+     "green",
+     "A"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Pi saati nereden bilir?",
+    "en": "How does the Pi know the time?"
+   },
+   "text": {
+    "tr": "Zero W'nin pilli saati yoktur. Açılınca Wi-Fi üzerinden internetteki saat sunucularına sorar. Ağ yoksa kapandığı andaki saatten devam eder ve geri kalır.",
+    "en": "The Zero W has no clock with a battery. When it starts it asks the time servers of the internet over Wi-Fi. Without a network it goes on from the time it was shut down at, and is late."
+   },
+   "pins": [
+    [
+     "pi",
+     "5V_1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Geceyi tarif et",
+    "en": "Describe the night"
+   },
+   "text": {
+    "tr": "Gece gün değişir: 23, 0, 1, ... 5. Bu yüzden koşul \"23'ten büyük VEYA 6'dan küçük\" olur; \"ve\" yazsaydın hiçbir saat uymazdı. HOME, Greenwich'ten kaç saat ileride olduğundur: Türkiye 3.",
+    "en": "The day changes during the night: 23, 0, 1, ... 5. So the condition is \"23 or more OR less than 6\"; with \"and\" no hour would fit. HOME is how many hours you are ahead of Greenwich: 3 in Turkey, 0 in London in winter."
+   },
+   "pins": [
+    [
+     "yellow",
+     "A"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Süreleri değiştir",
+    "en": "Change the times"
+   },
+   "text": {
+    "tr": "DAY listesinin her satırı bir adımdır: üç ışık ve saniye. Gerçek bir kavşakta kırmızı çoğu kez yarım dakikadan uzun sürer.",
+    "en": "Each row of DAY is one step: three lights and the seconds. At a real crossing red often lasts longer than half a minute."
+   },
+   "pins": [
+    [
+     "red",
+     "A"
+    ],
+    [
+     "yellow",
+     "A"
+    ],
+    [
+     "green",
+     "A"
+    ]
+   ]
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "from datetime import datetime, timedelta, timezone\nfrom time import sleep\nfrom gpiozero import TrafficLights\n\nlights = TrafficLights(red=17, amber=27, green=22)\nHOME = timezone(timedelta(hours=3))  # Greenwich'ten 3 saat ileri\n\nDAY = [  # kırmızı, sarı, yeşil, saniye\n    (1, 0, 0, 4),\n    (1, 1, 0, 1),\n    (0, 0, 1, 4),\n    (0, 1, 0, 1.5),\n]\n\ndef is_night():\n    hour = datetime.now(HOME).hour\n    return hour >= 23 or hour < 6\n\nwhile True:\n    if is_night():\n        for yellow in (1, 0):\n            lights.value = (0, yellow, 0)\n            sleep(0.5)\n    else:\n        for red, yellow, green, seconds in DAY:\n            lights.value = (red, yellow, green)\n            sleep(seconds)\n",
+  "en": "from datetime import datetime, timedelta, timezone\nfrom time import sleep\nfrom gpiozero import TrafficLights\n\nlights = TrafficLights(red=17, amber=27, green=22)\nHOME = timezone(timedelta(hours=3))  # 3 hours ahead of Greenwich\n\nDAY = [  # red, yellow, green, seconds\n    (1, 0, 0, 4),\n    (1, 1, 0, 1),\n    (0, 0, 1, 4),\n    (0, 1, 0, 1.5),\n]\n\ndef is_night():\n    hour = datetime.now(HOME).hour\n    return hour >= 23 or hour < 6\n\nwhile True:\n    if is_night():\n        for yellow in (1, 0):\n            lights.value = (0, yellow, 0)\n            sleep(0.5)\n    else:\n        for red, yellow, green, seconds in DAY:\n            lights.value = (red, yellow, green)\n            sleep(seconds)\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Saat tam 23.00 olduğunda yeşil yanıyorsa ne olur?",
+    "en": "What happens if green is on at exactly 11 pm?"
+   },
+   "answer": {
+    "tr": "Yeşil ve ardından sarı bitene kadar sıra sürer, sonra gece başlar. Program saate yalnız sıranın başında bakar, böylece yeşil birden kesilmez.",
+    "en": "The row goes on until green and then yellow are over, and then the night begins. The program looks at the clock only at the start of a row, so green is never cut off."
+   }
+  }
+ ],
+ "check": [
+  {
+   "clock": "2027-01-15T19:59:50Z",
+   "run": 2,
+   "lit": {
+    "red": true,
+    "yellow": false,
+    "green": false
+   }
+  },
+  {
+   "run": 2.5,
+   "lit": {
+    "red": true,
+    "yellow": true,
+    "green": false
+   }
+  },
+  {
+   "run": 2,
+   "lit": {
+    "red": false,
+    "yellow": false,
+    "green": true
+   }
+  },
+  {
+   "run": 3,
+   "lit": {
+    "red": false,
+    "yellow": true,
+    "green": false
+   }
+  },
+  {
+   "run": 1.3,
+   "lit": {
+    "red": false,
+    "yellow": true,
+    "green": false
+   }
+  },
+  {
+   "run": 0.5,
+   "lit": {
+    "red": false,
+    "yellow": false,
+    "green": false
+   }
+  },
+  {
+   "run": 0.5,
+   "lit": {
+    "red": false,
+    "yellow": true,
+    "green": false
+   }
+  }
+ ]
+}

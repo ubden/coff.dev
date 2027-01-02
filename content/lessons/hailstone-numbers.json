@@ -1,0 +1,226 @@
+{
+ "id": "hailstone-numbers",
+ "order": 964,
+ "minutes": 30,
+ "topic": "displays",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Dolu taneleri",
+  "en": "Hailstone numbers"
+ },
+ "summary": {
+  "tr": "Çiftse yarıya böl, tekse 3 ile çarpıp 1 ekle. 27 ile başla ve sayının 9232'ye çıkıp 1'e düşüşünü ekranda izle.",
+  "en": "Halve an even number; take an odd one three times and add 1. Start with 27 and watch it climb to 9232 before it falls to 1."
+ },
+ "project": {
+  "format": 1,
+  "name": "Hailstone numbers",
+  "items": [
+   {
+    "uid": "lolin",
+    "item": "wemos/s3-pro",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "oled",
+    "item": "generic/sh1106-128x64-i2c",
+    "at": [
+     -61.4,
+     36
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "lolin",
+     "3V3_2"
+    ],
+    "to": [
+     "oled",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "lolin",
+     "GND2"
+    ],
+    "to": [
+     "oled",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "lolin",
+     "GPIO9"
+    ],
+    "to": [
+     "oled",
+     "SDA"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "lolin",
+     "GPIO10"
+    ],
+    "to": [
+     "oled",
+     "SCL"
+    ],
+    "color": "yellow"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Ekranı bağla",
+    "en": "Connect the display"
+   },
+   "text": {
+    "tr": "Bu kartın I2C pinleri GPIO9 (SDA) ve GPIO10 (SCL)'dir. Ekran 3,3 V ile beslenir. sh1106.py dosyasını karta koy.",
+    "en": "The I2C pins of this board are GPIO9 (SDA) and GPIO10 (SCL). The display runs on 3.3 V. Put the file sh1106.py on the board."
+   },
+   "pins": [
+    [
+     "oled",
+     "SDA"
+    ],
+    [
+     "oled",
+     "SCL"
+    ],
+    [
+     "lolin",
+     "GPIO9"
+    ],
+    [
+     "lolin",
+     "GPIO10"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Sayıları tek tek üret",
+    "en": "Make the numbers one by one"
+   },
+   "text": {
+    "tr": "yield bir sayı verir ve orada durur; bir sonraki istenince kaldığı yerden sürer. Böyle bir fonksiyona üreteç denir.",
+    "en": "yield hands out a number and waits there; when the next one is wanted it goes on from that place. Such a function is called a generator."
+   }
+  },
+  {
+   "title": {
+    "tr": "Sayını yaz",
+    "en": "Type your number"
+   },
+   "text": {
+    "tr": "Seri ekrana 27 yaz. 111 adım sürer. 16 yazarsan yalnız 4 adım: 8, 4, 2, 1.",
+    "en": "Type 27 into the serial monitor. It takes 111 steps. 16 needs only 4: 8, 4, 2, 1."
+   }
+  },
+  {
+   "title": {
+    "tr": "Çizgiyi ekrana sığdır",
+    "en": "Fit the line on the display"
+   },
+   "text": {
+    "tr": "log(n, 2), sayının 2'nin kaçıncı kuvveti olduğunu söyler. 9232 için 13,2 eder; en büyüğü 62 nokta yapar, ötekiler ona göre küçülür.",
+    "en": "log(n, 2) tells which power of 2 a number is. For 9232 it is 13.2; the largest becomes 62 dots tall and the others shrink to match."
+   }
+  },
+  {
+   "title": {
+    "tr": "Kimse kanıtlayamadı",
+    "en": "Nobody can prove it"
+   },
+   "text": {
+    "tr": "Denenen her sayı sonunda 1'e düştü. Ama hepsinin düşeceğini 1937'den beri kimse kanıtlayamadı.",
+    "en": "Every number that was tried came down to 1 in the end. But since 1937 nobody has been able to prove that all of them do."
+   }
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "from math import log\nfrom machine import I2C, Pin\nfrom sh1106 import SH1106_I2C\n\nscreen = SH1106_I2C(128, 64, I2C(0, sda=Pin(9), scl=Pin(10)), addr=0x3C)\n\n\ndef hailstones(number):\n    while number != 1:\n        yield number\n        number = 3 * number + 1 if number % 2 else number // 2\n    yield 1\n\n\ndef draw(numbers):\n    wide = max(1, len(numbers) - 1)\n    tall = max(1, log(max(numbers), 2))\n    points = [(i * 127 // wide, 63 - int(log(n, 2) / tall * 62)) for i, n in enumerate(numbers)]\n    screen.fill(0)\n    for (x0, y0), (x1, y1) in zip(points, points[1:]):\n        screen.line(x0, y0, x1, y1, 1)\n    screen.show()\n\n\nwhile True:\n    text = input('Bir sayı: ')\n    if not text.isdigit() or int(text) < 1:\n        print('1 ya da daha büyük bir tam sayı yaz')\n        continue\n    numbers = list(hailstones(int(text)))\n    print(*numbers[:8], '...' if len(numbers) > 8 else '')\n    print(len(numbers) - 1, 'adım, en yükseği', max(numbers))\n    draw(numbers)\n",
+  "en": "from math import log\nfrom machine import I2C, Pin\nfrom sh1106 import SH1106_I2C\n\nscreen = SH1106_I2C(128, 64, I2C(0, sda=Pin(9), scl=Pin(10)), addr=0x3C)\n\n\ndef hailstones(number):\n    while number != 1:\n        yield number\n        number = 3 * number + 1 if number % 2 else number // 2\n    yield 1\n\n\ndef draw(numbers):\n    wide = max(1, len(numbers) - 1)\n    tall = max(1, log(max(numbers), 2))\n    points = [(i * 127 // wide, 63 - int(log(n, 2) / tall * 62)) for i, n in enumerate(numbers)]\n    screen.fill(0)\n    for (x0, y0), (x1, y1) in zip(points, points[1:]):\n        screen.line(x0, y0, x1, y1, 1)\n    screen.show()\n\n\nwhile True:\n    text = input('A number: ')\n    if not text.isdigit() or int(text) < 1:\n        print('Type a whole number from 1 up')\n        continue\n    numbers = list(hailstones(int(text)))\n    print(*numbers[:8], '...' if len(numbers) > 8 else '')\n    print(len(numbers) - 1, 'steps, the highest is', max(numbers))\n    draw(numbers)\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "26 ile 27 komşu sayılar. 26 kaç adımda biter?",
+    "en": "26 is the neighbour of 27. How many steps does it take?"
+   },
+   "answer": {
+    "tr": "Dene: yalnız 10. Komşu iki sayıdan biri çok uzun, öteki kısa sürer. Hangisinin uzun süreceğini baştan söyleyen bir kestirme bilinmiyor.",
+    "en": "Try it: only 10. One of two neighbours takes long and the other does not. Nobody knows a short cut that tells you beforehand."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.3,
+   "said": "A number:"
+  },
+  {
+   "send": "16",
+   "run": 0.3,
+   "said": [
+    "16 8 4 2 1",
+    "4 steps, the highest is 16"
+   ],
+   "drawn": {
+    "oled": [
+     1.2,
+     3
+    ]
+   }
+  },
+  {
+   "send": "27",
+   "run": 0.4,
+   "said": [
+    "27 82 41 124 62 31 94 47 ...",
+    "111 steps, the highest is 9232"
+   ],
+   "changed": [
+    "oled"
+   ],
+   "drawn": {
+    "oled": [
+     3,
+     12
+    ]
+   }
+  },
+  {
+   "send": "26",
+   "run": 0.3,
+   "said": "10 steps",
+   "changed": [
+    "oled"
+   ]
+  },
+  {
+   "send": "hail",
+   "run": 0.2,
+   "said": "Type a whole number"
+  }
+ ]
+}

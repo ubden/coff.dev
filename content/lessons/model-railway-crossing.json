@@ -1,0 +1,730 @@
+{
+ "id": "model-railway-crossing",
+ "order": 1074,
+ "minutes": 50,
+ "topic": "motors",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Trenin geçtiği yol",
+  "en": "The railway crossing"
+ },
+ "summary": {
+  "tr": "Oyuncak tren yaklaşınca ışıklar yanıp söner, zil çalar, bariyer iner. Tren hangi yönden gelirse gelsin, yol ancak son vagondan sonra açılır.",
+  "en": "When the toy train comes near the lights flash, the bell rings and the barrier goes down. Whichever way the train comes, the road opens only after its last wagon."
+ },
+ "project": {
+  "format": 1,
+  "name": "The railway crossing",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     97.65,
+     36.78
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 330
+    }
+   },
+   {
+    "uid": "left",
+    "item": "generic/led-5mm",
+    "at": [
+     106.78,
+     18.76
+    ],
+    "rot": 0,
+    "props": {
+     "color": "red"
+    }
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     117.97,
+     36.78
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 330
+    }
+   },
+   {
+    "uid": "right",
+    "item": "generic/led-5mm",
+    "at": [
+     127.1,
+     18.76
+    ],
+    "rot": 0,
+    "props": {
+     "color": "red"
+    }
+   },
+   {
+    "uid": "r3",
+    "item": "generic/resistor",
+    "at": [
+     138.29,
+     36.78
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 220
+    }
+   },
+   {
+    "uid": "bell",
+    "item": "generic/buzzer-passive",
+    "at": [
+     146.71,
+     13.46
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "west",
+    "item": "seeed/grove-distance-interrupter-5cm",
+    "at": [
+     75.045,
+     -57.37
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "east",
+    "item": "seeed/grove-distance-interrupter-5cm",
+    "at": [
+     143.045,
+     -57.37
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "bar",
+    "item": "towerpro/sg5010",
+    "at": [
+     117.85,
+     -102
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "supply",
+    "item": "mean-well/sga12e05-p1j",
+    "at": [
+     -3.6,
+     77.8
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "uno",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "L-25"
+    ],
+    "to": [
+     "bb",
+     "R-25"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "supply",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "L+22"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "L+24"
+    ],
+    "to": [
+     "bb",
+     "R+24"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "supply",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "L-20"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "uno",
+     "D2"
+    ],
+    "to": [
+     "west",
+     "SIG"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "uno",
+     "D3"
+    ],
+    "to": [
+     "east",
+     "SIG"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "uno",
+     "D5"
+    ],
+    "to": [
+     "bb",
+     "e3"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "uno",
+     "D6"
+    ],
+    "to": [
+     "bb",
+     "a11"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "uno",
+     "D8"
+    ],
+    "to": [
+     "bb",
+     "a19"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "uno",
+     "D9"
+    ],
+    "to": [
+     "bar",
+     "Signal"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bar",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "R+13"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "west",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "R+6"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "east",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "R+20"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "bb",
+     "a8"
+    ],
+    "to": [
+     "bb",
+     "L-7"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "bb",
+     "a16"
+    ],
+    "to": [
+     "bb",
+     "L-14"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "bb",
+     "a26"
+    ],
+    "to": [
+     "bb",
+     "L-22"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w18",
+    "from": [
+     "west",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "R-2"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w19",
+    "from": [
+     "east",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "R-24"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w20",
+    "from": [
+     "bar",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "R-12"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Trene dokunmadan gör",
+    "en": "See the train without touching it"
+   },
+   "text": {
+    "tr": "Her sensör önüne 5 santimetreden yakın bir şey gelince SIG'i 0 yapar. Sayı vermez, yalnız \"var\" ya da \"yok\" der; rayın kenarında gereken de budur. Vagonun rengi onu şaşırtmaz. Çizgi sensörleri daha ucuzdur ama siyah vagonu görmez.",
+    "en": "Each sensor pulls SIG to 0 when something comes nearer than 5 centimetres. It gives no number, only \"there\" or \"not there\", and beside a track that is just what you need. The colour of a wagon does not fool it. Line sensors are cheaper, but they do not see a black wagon."
+   },
+   "pins": [
+    [
+     "west",
+     "SIG"
+    ],
+    [
+     "east",
+     "SIG"
+    ],
+    [
+     "uno",
+     "D2"
+    ],
+    [
+     "uno",
+     "D3"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Nereye koymalı?",
+    "en": "Where do they go?"
+   },
+   "text": {
+    "tr": "Birini yolun 40 santimetre batısına, öbürünü 40 santimetre doğusuna koy. Tren saniyede 20 santimetre giderse yola varması 2 saniye sürer; ışıklar bir saniye uyarır, bariyer bir saniyede iner. Trenin daha hızlıysa sensörleri uzaklaştır.",
+    "en": "Put one 40 centimetres west of the road and the other 40 centimetres east. A train that does 20 centimetres a second needs 2 seconds to the road: the lights warn for one second, and the barrier goes down in another one. If your train is faster, move the sensors away."
+   },
+   "pins": [
+    [
+     "west",
+     "VCC"
+    ],
+    [
+     "east",
+     "VCC"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Bariyerin kendi kaynağı var",
+    "en": "The barrier has its own supply"
+   },
+   "text": {
+    "tr": "SG-5010 büyük bir servodur, 20 santimetrelik bir çıtayı rahat kaldırır ama kalkışta bir amperden fazla çeker. Uno'nun 5V pini buna yetmez, bu yüzden 5 V'luk bir adaptör var; 5'er mA isteyen sensörler de ondan geçinir. Uno USB'de kalır, yalnız GND'ler birleşir. Kâğıt bir bariyer için küçük SG90 yeter.",
+    "en": "The SG-5010 is a large servo and easily lifts a stick of 20 centimetres, but it takes more than an ampere when it starts. The 5V pin of the Uno cannot give that, so there is a 5 V adapter; the sensors, 5 mA each, live from it too. The Uno stays on USB, and only the GNDs are joined. For a paper barrier a small SG90 is enough."
+   },
+   "pins": [
+    [
+     "bar",
+     "VCC"
+    ],
+    [
+     "bar",
+     "GND"
+    ],
+    [
+     "bar",
+     "Signal"
+    ],
+    [
+     "supply",
+     "+"
+    ],
+    [
+     "supply",
+     "-"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Çıkış kapısını hatırla",
+    "en": "Remember the way out"
+   },
+   "text": {
+    "tr": "Tren batıdan girdiyse program doğuyu bekler, doğudan girdiyse batıyı. Öbür uçtaki sensör treni görüp bir saniye boyunca boş kalınca yol açılır. Bir saniye gerekir, çünkü iki vagonun arası da bir an boş görünür.",
+    "en": "If the train came in from the west the program waits for the east, and the other way round. When the sensor at the far end has seen the train and then stays free for a second, the road opens. The second is needed because the gap between two wagons looks empty for a moment too."
+   },
+   "pins": [
+    [
+     "uno",
+     "D9"
+    ],
+    [
+     "bar",
+     "Signal"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Şüphede kapalı kal",
+    "en": "When in doubt, stay shut"
+   },
+   "text": {
+    "tr": "Tren yolun ortasında bozulursa öbür sensör hiç görmez, bariyer de kalkmaz. Gerçek geçitler de böyledir: bir şey ters giderse yol kapalı kalır. Arabalar beklemek zorunda kalır ama kimse trenin önüne çıkmaz.",
+    "en": "If the train breaks down on the road the far sensor never sees it and the barrier stays down. Real crossings do the same: when something goes wrong the road stays shut. Cars have to wait, but nobody drives in front of a train."
+   },
+   "pins": [
+    [
+     "left",
+     "A"
+    ],
+    [
+     "right",
+     "A"
+    ],
+    [
+     "bell",
+     "+"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <Servo.h>\n\nconst int WEST = 2, EAST = 3;          // sensörler: yakında bir şey varsa 0\nconst int LEFT_LAMP = 5, RIGHT_LAMP = 6, BELL = 8, BARRIER = 9;\nconst int UP = 90, DOWN = 0;           // derece\nconst unsigned long WARNING = 1000;    // ms\n\nServo barrier;\nint angle = UP;\nint wayOut = 0;                        // trenin çıkacağı sensör; 0: yol açık\nbool atTheEnd = false;                 // tren oraya vardı mı?\nunsigned long closedAt, lastSeen, moved;\n\nbool sees(int sensor) {\n  return digitalRead(sensor) == LOW;\n}\n\nvoid closeRoad(int farSensor) {\n  wayOut = farSensor;\n  atTheEnd = false;\n  closedAt = millis();\n}\n\nvoid setup() {\n  pinMode(WEST, INPUT);\n  pinMode(EAST, INPUT);\n  pinMode(LEFT_LAMP, OUTPUT);\n  pinMode(RIGHT_LAMP, OUTPUT);\n  barrier.attach(BARRIER, 750, 2250);  // bu servonun darbeleri, µs\n  barrier.write(angle);\n}\n\nvoid loop() {\n  unsigned long now = millis();\n\n  if (wayOut == 0) {\n    if (sees(WEST)) closeRoad(EAST);\n    else if (sees(EAST)) closeRoad(WEST);\n  } else {\n    if (sees(wayOut)) {\n      atTheEnd = true;\n      lastSeen = now;\n    }\n    if (atTheEnd && now - lastSeen > 1000) wayOut = 0;\n  }\n\n  // ışıklar sırayla yanar, her değişmede zil bir kez vurur\n  bool left = wayOut != 0 && (now - closedAt) / 500 % 2 == 0;\n  bool right = wayOut != 0 && !left;\n  if (left != digitalRead(LEFT_LAMP) && wayOut != 0) tone(BELL, 1200, 120);\n  digitalWrite(LEFT_LAMP, left);\n  digitalWrite(RIGHT_LAMP, right);\n\n  // bariyer her 11 ms'de bir derece döner, yani bir saniyede iner\n  int target = wayOut != 0 && now - closedAt > WARNING ? DOWN : wayOut != 0 ? angle : UP;\n  if (angle != target && now - moved >= 11) {\n    moved = now;\n    angle += angle < target ? 1 : -1;\n    barrier.write(angle);\n  }\n}\n",
+  "en": "#include <Servo.h>\n\nconst int WEST = 2, EAST = 3;          // sensors: 0 when something is near\nconst int LEFT_LAMP = 5, RIGHT_LAMP = 6, BELL = 8, BARRIER = 9;\nconst int UP = 90, DOWN = 0;           // degrees\nconst unsigned long WARNING = 1000;    // ms\n\nServo barrier;\nint angle = UP;\nint wayOut = 0;                        // the sensor the train will leave by; 0: road open\nbool atTheEnd = false;                 // has the train reached it?\nunsigned long closedAt, lastSeen, moved;\n\nbool sees(int sensor) {\n  return digitalRead(sensor) == LOW;\n}\n\nvoid closeRoad(int farSensor) {\n  wayOut = farSensor;\n  atTheEnd = false;\n  closedAt = millis();\n}\n\nvoid setup() {\n  pinMode(WEST, INPUT);\n  pinMode(EAST, INPUT);\n  pinMode(LEFT_LAMP, OUTPUT);\n  pinMode(RIGHT_LAMP, OUTPUT);\n  barrier.attach(BARRIER, 750, 2250);  // the pulses of this servo, in µs\n  barrier.write(angle);\n}\n\nvoid loop() {\n  unsigned long now = millis();\n\n  if (wayOut == 0) {\n    if (sees(WEST)) closeRoad(EAST);\n    else if (sees(EAST)) closeRoad(WEST);\n  } else {\n    if (sees(wayOut)) {\n      atTheEnd = true;\n      lastSeen = now;\n    }\n    if (atTheEnd && now - lastSeen > 1000) wayOut = 0;\n  }\n\n  // the lamps take turns, and the bell strikes at each change\n  bool left = wayOut != 0 && (now - closedAt) / 500 % 2 == 0;\n  bool right = wayOut != 0 && !left;\n  if (left != digitalRead(LEFT_LAMP) && wayOut != 0) tone(BELL, 1200, 120);\n  digitalWrite(LEFT_LAMP, left);\n  digitalWrite(RIGHT_LAMP, right);\n\n  // the barrier turns a degree every 11 ms, so it is down in a second\n  int target = wayOut != 0 && now - closedAt > WARNING ? DOWN : wayOut != 0 ? angle : UP;\n  if (angle != target && now - moved >= 11) {\n    moved = now;\n    angle += angle < target ? 1 : -1;\n    barrier.write(angle);\n  }\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Tren batıdan girdi, yola varmadan geri döndü. Ne olur, sen nasıl çözerdin?",
+    "en": "The train came in from the west and went back before it reached the road. What happens, and how would you solve it?"
+   },
+   "answer": {
+    "tr": "Doğudaki sensör hiç görmediği için yol kapalı kalır. Bariyeri kendiliğinden açmak tehlikelidir, çünkü tren belki de yolun üstünde duruyordur. Gerçek geçitlerde bunu dingil sayaçları çözer: girip çıkan tekerlekler sayılır, sayılar eşitse yol boştur.",
+    "en": "The sensor in the east never sees it, so the road stays shut. To open the barrier by itself would be dangerous, because the train may be standing on the road. Real crossings solve it with axle counters: they count the wheels that go in and out, and if the numbers are equal the track is free."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "west": {
+     "sense": {
+      "centimetres": 60
+     }
+    },
+    "east": {
+     "sense": {
+      "centimetres": 60
+     }
+    }
+   },
+   "run": 0.6,
+   "degrees": {
+    "bar": [
+     88,
+     92
+    ]
+   },
+   "lit": {
+    "left": false,
+    "right": false
+   },
+   "sounds": {
+    "bell": false
+   }
+  },
+  {
+   "hold": {
+    "west": {
+     "sense": {
+      "centimetres": 3
+     }
+    }
+   },
+   "run": 0.1,
+   "lit": {
+    "left": true,
+    "right": false
+   },
+   "sounds": {
+    "bell": [
+     1190,
+     1210
+    ]
+   },
+   "degrees": {
+    "bar": [
+     88,
+     92
+    ]
+   }
+  },
+  {
+   "hold": {
+    "west": {
+     "sense": {
+      "centimetres": 60
+     }
+    }
+   },
+   "run": 0.55,
+   "lit": {
+    "left": false,
+    "right": true
+   },
+   "degrees": {
+    "bar": [
+     88,
+     92
+    ]
+   }
+  },
+  {
+   "run": 1.7,
+   "degrees": {
+    "bar": [
+     -1,
+     2
+    ]
+   }
+  },
+  {
+   "hold": {
+    "east": {
+     "sense": {
+      "centimetres": 3
+     }
+    }
+   },
+   "run": 0.5,
+   "degrees": {
+    "bar": [
+     -1,
+     2
+    ]
+   }
+  },
+  {
+   "hold": {
+    "east": {
+     "sense": {
+      "centimetres": 60
+     }
+    }
+   },
+   "run": 0.6,
+   "degrees": {
+    "bar": [
+     -1,
+     2
+    ]
+   }
+  },
+  {
+   "run": 1.8,
+   "degrees": {
+    "bar": [
+     88,
+     92
+    ]
+   },
+   "lit": {
+    "left": false,
+    "right": false
+   }
+  },
+  {
+   "hold": {
+    "east": {
+     "sense": {
+      "centimetres": 3
+     }
+    }
+   },
+   "run": 0.1,
+   "lit": {
+    "left": true,
+    "right": false
+   },
+   "degrees": {
+    "bar": [
+     88,
+     92
+    ]
+   }
+  },
+  {
+   "hold": {
+    "east": {
+     "sense": {
+      "centimetres": 60
+     }
+    }
+   },
+   "run": 2.3,
+   "degrees": {
+    "bar": [
+     -1,
+     2
+    ]
+   }
+  },
+  {
+   "hold": {
+    "west": {
+     "sense": {
+      "centimetres": 3
+     }
+    }
+   },
+   "run": 0.3,
+   "degrees": {
+    "bar": [
+     -1,
+     2
+    ]
+   }
+  },
+  {
+   "hold": {
+    "west": {
+     "sense": {
+      "centimetres": 60
+     }
+    }
+   },
+   "run": 2.4,
+   "degrees": {
+    "bar": [
+     88,
+     92
+    ]
+   },
+   "lit": {
+    "left": false,
+    "right": false
+   }
+  }
+ ]
+}

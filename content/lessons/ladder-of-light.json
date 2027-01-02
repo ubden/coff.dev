@@ -1,0 +1,840 @@
+{
+ "id": "ladder-of-light",
+ "order": 1044,
+ "minutes": 25,
+ "topic": "sensors",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Dört basamaklı ışıkölçer",
+  "en": "A light meter with four steps"
+ },
+ "summary": {
+  "tr": "Bir çipteki dört karşılaştırıcı, ışık arttıkça LED'leri birer birer yakar.",
+  "en": "The four comparators in one chip light the LEDs one after the other as it gets brighter."
+ },
+ "project": {
+  "format": 1,
+  "name": "A light meter with four steps",
+  "items": [
+   {
+    "uid": "battery",
+    "item": "generic/battery-aa-4",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-830",
+    "at": [
+     92,
+     4
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "eye",
+    "item": "advanced-photonix/pdv-p8103",
+    "at": [
+     104.69,
+     24.41
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r0",
+    "item": "generic/resistor",
+    "at": [
+     107.91,
+     41.43
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 10000
+    }
+   },
+   {
+    "uid": "top",
+    "item": "generic/resistor",
+    "at": [
+     135.85,
+     21.11
+    ],
+    "rot": 180,
+    "props": {
+     "ohms": 20000
+    }
+   },
+   {
+    "uid": "s4",
+    "item": "generic/resistor",
+    "at": [
+     125.69,
+     18.57
+    ],
+    "rot": 180,
+    "props": {
+     "ohms": 10000
+    }
+   },
+   {
+    "uid": "s3",
+    "item": "generic/resistor",
+    "at": [
+     115.53,
+     21.11
+    ],
+    "rot": 180,
+    "props": {
+     "ohms": 10000
+    }
+   },
+   {
+    "uid": "s2",
+    "item": "generic/resistor",
+    "at": [
+     105.37,
+     18.57
+    ],
+    "rot": 180,
+    "props": {
+     "ohms": 10000
+    }
+   },
+   {
+    "uid": "s1",
+    "item": "generic/resistor",
+    "at": [
+     95.21,
+     21.11
+    ],
+    "rot": 180,
+    "props": {
+     "ohms": 10000
+    }
+   },
+   {
+    "uid": "chip",
+    "item": "texas-instruments/lm339n",
+    "at": [
+     160.18,
+     22.41
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     179.03,
+     41.43
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 1200
+    }
+   },
+   {
+    "uid": "step1",
+    "item": "generic/led-5mm",
+    "at": [
+     188.16,
+     23.41
+    ],
+    "rot": 0,
+    "props": {
+     "color": "red"
+    }
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     194.27,
+     41.43
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 1200
+    }
+   },
+   {
+    "uid": "step2",
+    "item": "generic/led-5mm",
+    "at": [
+     203.4,
+     23.41
+    ],
+    "rot": 0,
+    "props": {
+     "color": "yellow"
+    }
+   },
+   {
+    "uid": "r3",
+    "item": "generic/resistor",
+    "at": [
+     209.51,
+     41.43
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 1200
+    }
+   },
+   {
+    "uid": "step3",
+    "item": "generic/led-5mm",
+    "at": [
+     218.64,
+     23.41
+    ],
+    "rot": 0,
+    "props": {
+     "color": "green"
+    }
+   },
+   {
+    "uid": "r4",
+    "item": "generic/resistor",
+    "at": [
+     224.75,
+     41.43
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 1200
+    }
+   },
+   {
+    "uid": "step4",
+    "item": "generic/led-5mm",
+    "at": [
+     233.88,
+     23.41
+    ],
+    "rot": 0,
+    "props": {
+     "color": "green"
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "battery",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "battery",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "L+49"
+    ],
+    "to": [
+     "bb",
+     "R+49"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "L-50"
+    ],
+    "to": [
+     "bb",
+     "R-50"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a5"
+    ],
+    "to": [
+     "bb",
+     "L+3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "j21"
+    ],
+    "to": [
+     "bb",
+     "R+16"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "a27"
+    ],
+    "to": [
+     "bb",
+     "L+21"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "a34"
+    ],
+    "to": [
+     "bb",
+     "L+27"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "a40"
+    ],
+    "to": [
+     "bb",
+     "L+32"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "a46"
+    ],
+    "to": [
+     "bb",
+     "L+37"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "a52"
+    ],
+    "to": [
+     "bb",
+     "L+42"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "a10"
+    ],
+    "to": [
+     "bb",
+     "L-7"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "j1"
+    ],
+    "to": [
+     "bb",
+     "R-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "j27"
+    ],
+    "to": [
+     "bb",
+     "R-21"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "bb",
+     "c6"
+    ],
+    "to": [
+     "bb",
+     "c30"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "bb",
+     "a30"
+    ],
+    "to": [
+     "bb",
+     "a28"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "bb",
+     "d30"
+    ],
+    "to": [
+     "bb",
+     "d32"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w18",
+    "from": [
+     "bb",
+     "e32"
+    ],
+    "to": [
+     "bb",
+     "f32"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w19",
+    "from": [
+     "bb",
+     "j31"
+    ],
+    "to": [
+     "bb",
+     "j32"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w20",
+    "from": [
+     "bb",
+     "g31"
+    ],
+    "to": [
+     "bb",
+     "g29"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w21",
+    "from": [
+     "bb",
+     "a31"
+    ],
+    "to": [
+     "bb",
+     "c7"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w22",
+    "from": [
+     "bb",
+     "e7"
+    ],
+    "to": [
+     "bb",
+     "f7"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w23",
+    "from": [
+     "bb",
+     "j5"
+    ],
+    "to": [
+     "bb",
+     "j7"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w24",
+    "from": [
+     "bb",
+     "f9"
+    ],
+    "to": [
+     "bb",
+     "e9"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w25",
+    "from": [
+     "bb",
+     "d9"
+    ],
+    "to": [
+     "bb",
+     "a29"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w26",
+    "from": [
+     "bb",
+     "j13"
+    ],
+    "to": [
+     "bb",
+     "h30"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w27",
+    "from": [
+     "bb",
+     "j17"
+    ],
+    "to": [
+     "bb",
+     "h28"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w28",
+    "from": [
+     "bb",
+     "c25"
+    ],
+    "to": [
+     "bb",
+     "c39"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w29",
+    "from": [
+     "bb",
+     "a26"
+    ],
+    "to": [
+     "bb",
+     "c45"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w30",
+    "from": [
+     "bb",
+     "d51"
+    ],
+    "to": [
+     "bb",
+     "d49"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w31",
+    "from": [
+     "bb",
+     "e49"
+    ],
+    "to": [
+     "bb",
+     "f49"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w32",
+    "from": [
+     "bb",
+     "j25"
+    ],
+    "to": [
+     "bb",
+     "j49"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w33",
+    "from": [
+     "bb",
+     "a57"
+    ],
+    "to": [
+     "bb",
+     "a55"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w34",
+    "from": [
+     "bb",
+     "e55"
+    ],
+    "to": [
+     "bb",
+     "f55"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w35",
+    "from": [
+     "bb",
+     "g26"
+    ],
+    "to": [
+     "bb",
+     "g55"
+    ],
+    "color": "white"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Merdivenin basamakları",
+    "en": "The steps of the ladder"
+   },
+   "text": {
+    "tr": "Arka arkaya 20 kΩ ve dört tane 10 kΩ, 6 V'u altı eşit paya böler. Aralarında 1 V, 2 V, 3 V ve 4 V durur.",
+    "en": "A 20 kΩ and four 10 kΩ in a row cut the 6 V into six equal shares. Between them stand 1 V, 2 V, 3 V and 4 V."
+   },
+   "pins": [
+    [
+     "s1",
+     "1"
+    ],
+    [
+     "s2",
+     "1"
+    ],
+    [
+     "s3",
+     "1"
+    ],
+    [
+     "s4",
+     "1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Işık gerilim olur",
+    "en": "Light becomes a voltage"
+   },
+   "text": {
+    "tr": "Işığa duyarlı direnç aydınlıkta küçülür. Altında 10 kΩ var: direnç 50 kΩ iken ortada 1 V, 20 kΩ iken 2 V, 10 kΩ iken 3 V, 5 kΩ iken 4 V bulunur.",
+    "en": "The light dependent resistor gets smaller in the light. Below it are 10 kΩ: with 50 kΩ above, the middle is at 1 V, with 20 kΩ at 2 V, with 10 kΩ at 3 V and with 5 kΩ at 4 V."
+   },
+   "pins": [
+    [
+     "eye",
+     "2"
+    ],
+    [
+     "r0",
+     "1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Dört soru birden",
+    "en": "Four questions at once"
+   },
+   "text": {
+    "tr": "LM339'un her karşılaştırıcısı aynı soruyu kendi basamağına sorar: ışığın gerilimi benden yüksek mi? Cevap evetse çıkışını eksiye bağlar ve LED'i yanar.",
+    "en": "Each comparator of the LM339 asks about its own step: is the voltage of the light higher than mine? If so, it joins its output to minus and its LED lights up."
+   },
+   "pins": [
+    [
+     "chip",
+     "1IN-"
+    ],
+    [
+     "chip",
+     "1IN+"
+    ],
+    [
+     "chip",
+     "1OUT"
+    ],
+    [
+     "step1",
+     "K"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Dene",
+    "en": "Try it"
+   },
+   "text": {
+    "tr": "Karanlıkta hiçbir LED yanmaz. Loş bir odada (10 lüks, yaklaşık 25 kΩ) bir, aydınlık bir odada (100 lüks, yaklaşık 4,4 kΩ) dört LED yanar.",
+    "en": "In the dark no LED is lit. In a dim room (10 lux, about 25 kΩ) there is one, in a bright room (100 lux, about 4.4 kΩ) there are four."
+   },
+   "pins": [
+    [
+     "eye",
+     "1"
+    ],
+    [
+     "step1",
+     "A"
+    ],
+    [
+     "step4",
+     "A"
+    ]
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "ask": {
+    "tr": "En üstteki LED daha az ışıkta yansın istersen ne yaparsın?",
+    "en": "How do you make the top LED light up with less light?"
+   },
+   "answer": {
+    "tr": "20 kΩ'u büyüt. 40 kΩ olursa basamaklar 0,75 V aralıkla dizilir ve en üstteki 3 V'a iner.",
+    "en": "Make the 20 kΩ larger. With 40 kΩ the steps are 0.75 V apart and the top one comes down to 3 V."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "eye": {
+     "turned": 0
+    }
+   },
+   "run": 0.1,
+   "lit": {
+    "step1": false,
+    "step4": false
+   },
+   "volts": {
+    "s1.1": [
+     0.97,
+     1.03
+    ],
+    "s4.1": [
+     3.97,
+     4.03
+    ],
+    "eye.2": [
+     0,
+     0.3
+    ]
+   }
+  },
+  {
+   "hold": {
+    "eye": {
+     "turned": 0.5
+    }
+   },
+   "run": 0.1,
+   "lit": {
+    "step1": true,
+    "step2": false
+   },
+   "volts": {
+    "eye.2": [
+     1.6,
+     1.9
+    ]
+   }
+  },
+  {
+   "hold": {
+    "eye": {
+     "turned": 0.75
+    }
+   },
+   "run": 0.1,
+   "lit": {
+    "step2": true,
+    "step3": false,
+    "step4": false
+   }
+  },
+  {
+   "hold": {
+    "eye": {
+     "turned": 1
+    }
+   },
+   "run": 0.1,
+   "lit": {
+    "step1": true,
+    "step2": true,
+    "step3": true,
+    "step4": true
+   },
+   "volts": {
+    "eye.2": [
+     4.05,
+     4.3
+    ]
+   }
+  }
+ ]
+}

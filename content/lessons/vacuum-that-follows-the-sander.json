@@ -1,0 +1,553 @@
+{
+ "id": "vacuum-that-follows-the-sander",
+ "order": 1092,
+ "minutes": 45,
+ "topic": "motors",
+ "level": "middle",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Zımparayı izleyen süpürge",
+  "en": "The vacuum that follows the sander"
+ },
+ "summary": {
+  "tr": "Zımparaya bastırınca küçük süpürge kendiliğinden çalışır, bırakınca biraz daha döner ve susar. Aradaki sensör akıma dokunmadan bakar.",
+  "en": "Press the sander on the wood and the small vacuum starts by itself; lift it and the vacuum runs on for a moment and stops. The sensor between them looks at the current without touching it."
+ },
+ "project": {
+  "format": 1,
+  "name": "The vacuum that follows the sander",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0,
+    "feed": "computer"
+   },
+   {
+    "uid": "relay",
+    "item": "pololu/spdt-relay-carrier-5v",
+    "at": [
+     196,
+     12
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "supply",
+    "item": "mean-well/gst25a12-p1j",
+    "at": [
+     244,
+     104
+    ],
+    "rot": 180
+   },
+   {
+    "uid": "switch",
+    "item": "generic/toggle-switch",
+    "at": [
+     168,
+     76
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "meter",
+    "item": "pololu/acs724-current-sensor-5a",
+    "at": [
+     112,
+     78
+    ],
+    "rot": 180
+   },
+   {
+    "uid": "sander",
+    "item": "tsl-motor/rs-370-17234",
+    "at": [
+     104,
+     128
+    ],
+    "rot": 180
+   },
+   {
+    "uid": "vacuum",
+    "item": "tsl-motor/rs-370-17234",
+    "at": [
+     262,
+     4
+    ],
+    "rot": 90
+   },
+   {
+    "uid": "r",
+    "item": "generic/resistor",
+    "at": [
+     110.35,
+     36.78
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 10000
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "uno",
+     "5V"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "uno",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "L+11"
+    ],
+    "to": [
+     "meter",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "L-13"
+    ],
+    "to": [
+     "meter",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a12"
+    ],
+    "to": [
+     "meter",
+     "OUT"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "uno",
+     "A0"
+    ],
+    "to": [
+     "bb",
+     "a8"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "L+25"
+    ],
+    "to": [
+     "relay",
+     "VDD"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "L-24"
+    ],
+    "to": [
+     "relay",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "uno",
+     "D7"
+    ],
+    "to": [
+     "relay",
+     "EN"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "supply",
+     "+"
+    ],
+    "to": [
+     "switch",
+     "2"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "switch",
+     "1"
+    ],
+    "to": [
+     "meter",
+     "IPN"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "meter",
+     "IPP"
+    ],
+    "to": [
+     "sander",
+     "M2"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "supply",
+     "-"
+    ],
+    "to": [
+     "sander",
+     "M1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "supply",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "L-21"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "supply",
+     "+"
+    ],
+    "to": [
+     "relay",
+     "COM"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "relay",
+     "NO"
+    ],
+    "to": [
+     "vacuum",
+     "M1"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "supply",
+     "-"
+    ],
+    "to": [
+     "vacuum",
+     "M2"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Akımın mıknatısını ölç",
+    "en": "Measure the magnet of a current"
+   },
+   "text": {
+    "tr": "Akan akım çevresinde mıknatıslık yapar. ACS724 zımparanın telini içinden geçirir ve bu mıknatıslığı ölçer: akım yokken 2,5 V, her amperde 0,4 V fazla. Yaygın ACS712 yarısını bile vermez, 0,185 V. Kendisi 14 mA çeker. 20 mA'in altını göremez; küçük akımlar için INA219 al.",
+    "en": "A current makes magnetism around itself. The wire of the sander runs through the ACS724, which measures this: 2.5 V without a current and 0.4 V more for each ampere. The common ACS712 gives less than half of that, 0.185 V. It takes 14 mA itself. It cannot see anything below 20 mA; for small currents take an INA219."
+   },
+   "pins": [
+    [
+     "meter",
+     "IPP"
+    ],
+    [
+     "meter",
+     "IPN"
+    ],
+    [
+     "meter",
+     "OUT"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "İki devre, tek sıfır",
+    "en": "Two circuits, one zero"
+   },
+   "text": {
+    "tr": "Motorların akımı Uno'ya hiç uğramaz: sensör mıknatıslıkla, röle hareket eden bir yayla iş görür. Tek bir siyah tel iki GND'yi birleştirir; burada şart değildir ama multimetre iki devreyi de aynı sıfırdan ölçer. A0'daki 10 kΩ, pin yanlışlıkla çıkış yapılırsa sensörü korur.",
+    "en": "The current of the motors never comes near the Uno: the sensor works with magnetism and the relay with a spring that moves. A single black wire joins the two GND; it is not a must here, but a multimeter then measures both circuits from the same zero. The 10 kΩ at A0 protect the sensor if the pin is made an output by mistake."
+   },
+   "pins": [
+    [
+     "supply",
+     "+"
+    ],
+    [
+     "supply",
+     "-"
+    ],
+    [
+     "uno",
+     "A0"
+    ],
+    [
+     "r",
+     "1"
+    ],
+    [
+     "r",
+     "2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Boşta dönen toz çıkarmaz",
+    "en": "A sander in the air makes no dust"
+   },
+   "text": {
+    "tr": "Motor havada dönerken 0,04 A, tahtaya bastırınca 0,4 A çeker. Program 0,2 A'i geçince süpürgeyi açar. Ama her motor kalkarken bir an 1,3 A ister; bu yüzden akım yarım saniye boyunca yüksek kalmalıdır.",
+    "en": "In the air the motor takes 0.04 A, pressed on wood 0.4 A. Above 0.2 A the program starts the vacuum. But each motor wants 1.3 A for a moment when it starts, so the current has to stay high for half a second."
+   },
+   "pins": [
+    [
+     "switch",
+     "2"
+    ],
+    [
+     "switch",
+     "1"
+    ],
+    [
+     "sander",
+     "M1"
+    ],
+    [
+     "sander",
+     "M2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Süpürge biraz daha dönsün",
+    "en": "Let the vacuum run on"
+   },
+   "text": {
+    "tr": "Zımpara kalkınca havada toz kalır. Program süpürgeyi iki saniye daha çalıştırır, gerçek atölyede bunu 5 yap. Röle 8 A taşır, bobini 80 mA ister; Pololu kartında transistörü hazırdır ve pin yalnız işaret verir.",
+    "en": "When the sander lifts, dust is still in the air. The program keeps the vacuum running for two more seconds; make it 5 in a real workshop. The relay can carry 8 A and its coil wants 80 mA; the board of Pololu has the transistor for it, so the pin only gives the sign."
+   },
+   "pins": [
+    [
+     "relay",
+     "EN"
+    ],
+    [
+     "relay",
+     "VDD"
+    ],
+    [
+     "relay",
+     "COM"
+    ],
+    [
+     "relay",
+     "NO"
+    ],
+    [
+     "vacuum",
+     "M1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Prizden çalışan aletler",
+    "en": "Tools that run from the wall"
+   },
+   "text": {
+    "tr": "Bu devre 12 V'luk küçük aletler içindir. Prize takılan zımpara için aynı işi yapan hazır prizler satılır; duvar akımını asla bu modüllere bağlama. Süpürgenin kutusuna yoğurt kabı, filtresine eski bir çorap yeter.",
+    "en": "This is for small tools of 12 V. For a sander that runs from the wall you can buy sockets that do the same job; never connect the current of the wall to these modules. A yoghurt pot makes a good housing for the vacuum, and an old stocking its filter."
+   }
+  }
+ ],
+ "code": {
+  "tr": "const int SENSOR_PIN = A0;\nconst int RELAY_PIN = 7;\nconst float VOLTS_PER_AMP = 0.4;          // ACS724, 5 A\nconst float AT_WORK = 0.2;                // amper; tahtaya bastırılıyor\nconst unsigned long STEADY = 500;         // ms; kalkış akımı sayılmasın\nconst unsigned long RUN_ON = 2000;        // ms; havadaki toz için\n\nfloat zero = 512;\nunsigned long quietSince = 0, busySince = 0;\nbool busy = false, vacuum = false;\n\nfloat readMean() {                        // 200 ölçümün ortalaması\n  long sum = 0;\n  for (int i = 0; i < 200; i++) sum += analogRead(SENSOR_PIN);\n  return sum / 200.0;\n}\n\nvoid setVacuum(bool on, float amps) {\n  vacuum = on;\n  digitalWrite(RELAY_PIN, on);\n  Serial.print(amps, 2);\n  Serial.println(on ? \" A: süpürge açık\" : \" A: süpürge kapalı\");\n}\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(RELAY_PIN, OUTPUT);\n  zero = readMean();                      // zımpara kapalıyken başlat\n}\n\nvoid loop() {\n  float amps = abs(readMean() - zero) * 5.0 / 1023 / VOLTS_PER_AMP;\n  unsigned long now = millis();\n  if (amps > AT_WORK) {\n    if (!busy) busySince = now;\n    busy = true;\n    quietSince = now;\n    if (!vacuum && now - busySince > STEADY) setVacuum(true, amps);\n  } else {\n    busy = false;\n    if (vacuum && now - quietSince > RUN_ON) setVacuum(false, amps);\n  }\n}\n",
+  "en": "const int SENSOR_PIN = A0;\nconst int RELAY_PIN = 7;\nconst float VOLTS_PER_AMP = 0.4;          // ACS724, 5 A\nconst float AT_WORK = 0.2;                // amperes; pressed on the wood\nconst unsigned long STEADY = 500;         // ms; do not count the start of the motor\nconst unsigned long RUN_ON = 2000;        // ms; for the dust in the air\n\nfloat zero = 512;\nunsigned long quietSince = 0, busySince = 0;\nbool busy = false, vacuum = false;\n\nfloat readMean() {                        // the mean of 200 readings\n  long sum = 0;\n  for (int i = 0; i < 200; i++) sum += analogRead(SENSOR_PIN);\n  return sum / 200.0;\n}\n\nvoid setVacuum(bool on, float amps) {\n  vacuum = on;\n  digitalWrite(RELAY_PIN, on);\n  Serial.print(amps, 2);\n  Serial.println(on ? \" A: vacuum on\" : \" A: vacuum off\");\n}\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(RELAY_PIN, OUTPUT);\n  zero = readMean();                      // start it while the sander is off\n}\n\nvoid loop() {\n  float amps = abs(readMean() - zero) * 5.0 / 1023 / VOLTS_PER_AMP;\n  unsigned long now = millis();\n  if (amps > AT_WORK) {\n    if (!busy) busySince = now;\n    busy = true;\n    quietSince = now;\n    if (!vacuum && now - busySince > STEADY) setVacuum(true, amps);\n  } else {\n    busy = false;\n    if (vacuum && now - quietSince > RUN_ON) setVacuum(false, amps);\n  }\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Program süpürgeyi neden yarım saniye geç açıyor, iki nedeni nedir?",
+    "en": "Why does the program start the vacuum half a second late? There are two reasons."
+   },
+   "answer": {
+    "tr": "Birincisi, kalkış akımı iş sanılmasın. İkincisi, iki motor aynı anda kalkarsa 1,3 + 1,3 = 2,6 A ister, adaptör ise 2,08 A verir ve gerilimi düşer. Sırayla kalkınca yeter. Fabrikalarda büyük makineler de bu yüzden birer birer açılır.",
+    "en": "First, the start of the motor must not be taken for work. Second, two motors that start together want 1.3 + 1.3 = 2.6 A, but the adapter gives 2.08 A and its voltage would drop. One after the other is fine. Big machines in factories are also switched on one by one for this reason."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "switch": {
+     "closed": [
+      1
+     ]
+    }
+   },
+   "run": 0.5,
+   "rpm": {
+    "sander": [
+     -1,
+     1
+    ],
+    "vacuum": [
+     -1,
+     1
+    ]
+   }
+  },
+  {
+   "hold": {
+    "switch": {},
+    "sander": {
+     "sense": {
+      "load": 0
+     }
+    }
+   },
+   "run": 1.3,
+   "rpm": {
+    "sander": [
+     -6200,
+     -5000
+    ],
+    "vacuum": [
+     -1,
+     1
+    ]
+   },
+   "unsaid": "vacuum on"
+  },
+  {
+   "hold": {
+    "switch": {},
+    "sander": {
+     "sense": {
+      "load": 30
+     }
+    }
+   },
+   "run": 1.2,
+   "said": "vacuum on",
+   "rpm": {
+    "vacuum": [
+     3000,
+     6200
+    ]
+   },
+   "milliamps": {
+    "sander.M2": [
+     300,
+     500
+    ]
+   }
+  },
+  {
+   "hold": {
+    "switch": {},
+    "sander": {
+     "sense": {
+      "load": 0
+     }
+    }
+   },
+   "run": 1,
+   "rpm": {
+    "vacuum": [
+     5000,
+     6200
+    ]
+   },
+   "unsaid": "vacuum off"
+  },
+  {
+   "run": 3,
+   "said": "vacuum off",
+   "rpm": {
+    "vacuum": [
+     -1,
+     1500
+    ]
+   }
+  }
+ ]
+}

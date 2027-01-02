@@ -1,0 +1,315 @@
+{
+ "id": "lamp-with-a-magic-wand",
+ "order": 1083,
+ "minutes": 15,
+ "topic": "light",
+ "level": "first",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Sihirli değnekle yanan lamba",
+  "en": "A lamp for a magic wand"
+ },
+ "summary": {
+  "tr": "Değneğin bir ucuyla dokun, lamba yanar ve yanık kalır; öbür ucuyla dokun, söner. Bunu tek bir küçük parça hatırlar.",
+  "en": "Touch it with one end of the wand and the lamp comes on and stays on; touch it with the other end and it goes out. One tiny part remembers."
+ },
+ "project": {
+  "format": 1,
+  "name": "A lamp for a magic wand",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "magnet",
+    "item": "melexis/us1881lua",
+    "at": [
+     110.64,
+     18.76
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "led",
+    "item": "generic/led-5mm",
+    "at": [
+     129.64,
+     18.76
+    ],
+    "rot": 0,
+    "props": {
+     "color": "white"
+    }
+   },
+   {
+    "uid": "r",
+    "item": "generic/resistor",
+    "at": [
+     133.21,
+     36.78
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 100
+    }
+   },
+   {
+    "uid": "battery",
+    "item": "generic/battery-aa-3",
+    "at": [
+     -15.5,
+     3.345
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "battery",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "battery",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "c10"
+    ],
+    "to": [
+     "bb",
+     "c21"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "a8"
+    ],
+    "to": [
+     "bb",
+     "L+6"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a16"
+    ],
+    "to": [
+     "bb",
+     "L+14"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "a9"
+    ],
+    "to": [
+     "bb",
+     "L-7"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Değneği yap",
+    "en": "Make the wand"
+   },
+   "text": {
+    "tr": "Bir çubuğun iki ucuna birer küçük yuvarlak mıknatıs yapıştır: birinin güney yüzü dışarı baksın, öbürünün kuzey yüzü. Hangisinin hangisi olduğunu deneyerek bulursun. Mıknatısları küçük çocuklardan uzak tut, yutulurlarsa çok tehlikelidirler.",
+    "en": "Glue a small round magnet to each end of a stick: one with its south face out, the other with its north face out. You find out which is which by trying. Keep the magnets away from small children, they are very dangerous when swallowed."
+   },
+   "pins": [
+    [
+     "magnet",
+     "OUT"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Hatırlayan sensör",
+    "en": "A sensor that remembers"
+   },
+   "text": {
+    "tr": "US1881 son gördüğü kutbu unutmaz. Güney kutbu OUT'u GND'ye bağlar, kuzey kutbu bırakır; mıknatıs gidince hiçbir şey değişmez. Adı bu yüzden mandallı Hall sensörüdür. Yalnız mıknatıs yakınken açılacak bir lamba istersen A3144 al.",
+    "en": "The US1881 never forgets the last pole it saw. A south pole joins OUT with GND, a north pole lets it go; when the magnet leaves nothing changes. That is why it is called a latching Hall sensor. If you want a lamp that is on only while the magnet is near, take an A3144."
+   },
+   "pins": [
+    [
+     "magnet",
+     "VDD"
+    ],
+    [
+     "magnet",
+     "GND"
+    ],
+    [
+     "magnet",
+     "OUT"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "LED'i doğrudan o yakar",
+    "en": "It lights the LED itself"
+   },
+   "text": {
+    "tr": "OUT yalnız GND'ye çekebilir, bu yüzden LED artıdan gelir ve akım OUT'a akar. Pil 4,5 V verir, beyaz LED 3,2 V alır; direnç 1,3 ÷ 100 = 0,013 A geçirir. OUT 50 mA taşıyabilir, transistör gerekmez.",
+    "en": "OUT can only pull down to GND, so the LED hangs on plus and the current flows into OUT. The battery gives 4.5 V and a white LED takes 3.2 V, so the resistor lets 1.3 ÷ 100 = 0.013 A through. OUT can carry 50 mA, no transistor is needed."
+   },
+   "pins": [
+    [
+     "led",
+     "A"
+    ],
+    [
+     "led",
+     "K"
+    ],
+    [
+     "r",
+     "1"
+    ],
+    [
+     "r",
+     "2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Zayıf yanı",
+    "en": "Its weak point"
+   },
+   "text": {
+    "tr": "Sensör lamba sönükken de akım çeker, 5 mA'e kadar; üç kalem pil üç hafta kadar dayanır. Ayrıca 3,5 V'un altında çalışmaz, yani pil zayıflayınca ilk o susar. Hiç akım çekmeyen bir reed anahtarı vardır ama o da hatırlamaz.",
+    "en": "The sensor takes current even while the lamp is off, up to 5 mA, so three AA cells last about three weeks. It also stops below 3.5 V, so it is the first to go quiet when the battery gets weak. A reed switch takes no current at all, but then it does not remember."
+   },
+   "pins": [
+    [
+     "battery",
+     "+"
+    ],
+    [
+     "battery",
+     "-"
+    ]
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "ask": {
+    "tr": "Kutunun kapağını kapattın, lamba yine değnekle yanıp sönüyor. Işık ya da parmak geçmezken mıknatıs nasıl geçiyor?",
+    "en": "You shut the lid of the box and the wand still works. Light and fingers do not get through, so how does the magnet?"
+   },
+   "answer": {
+    "tr": "Mıknatısın alanı kartondan, tahtadan, plastikten, hatta elinden hiç azalmadan geçer; onu yalnız demir gibi metaller yolundan çevirir. Bu yüzden su geçirmez aygıtların düğmesi çoğu zaman mıknatıstır. Uzaklık ise önemlidir: iki kat uzakta alan sekizde bire düşer.",
+    "en": "The field of a magnet passes through cardboard, wood, plastic and even your hand without getting weaker; only metals such as iron turn it aside. That is why waterproof things often have magnets as buttons. Distance does matter: twice as far away the field is an eighth."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.2,
+   "lit": {
+    "led": false
+   }
+  },
+  {
+   "hold": {
+    "magnet": {
+     "sense": {
+      "field": 20
+     }
+    }
+   },
+   "run": 0.2,
+   "lit": {
+    "led": true
+   }
+  },
+  {
+   "hold": {
+    "magnet": {
+     "sense": {
+      "field": 0
+     }
+    }
+   },
+   "run": 1,
+   "lit": {
+    "led": true
+   },
+   "milliamps": {
+    "led.A": [
+     10,
+     20
+    ]
+   }
+  },
+  {
+   "hold": {
+    "magnet": {
+     "sense": {
+      "field": -20
+     }
+    }
+   },
+   "run": 0.2,
+   "lit": {
+    "led": false
+   }
+  },
+  {
+   "hold": {
+    "magnet": {
+     "sense": {
+      "field": 0
+     }
+    }
+   },
+   "run": 1,
+   "lit": {
+    "led": false
+   }
+  }
+ ]
+}

@@ -1,0 +1,372 @@
+{
+ "id": "thirty-two-snowflakes",
+ "order": 1100,
+ "minutes": 30,
+ "topic": "light",
+ "level": "middle",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Otuz iki kar tanesi",
+  "en": "Thirty-two snowflakes"
+ },
+ "summary": {
+  "tr": "Düğmeye bas, pencerede ortadan dışa doğru yeni bir kar tanesi büyür. 37 ışıkla kaç değişik kar tanesi çizilir, onu da hesaplarsın.",
+  "en": "Press the button and a new snowflake grows in the window from the middle outwards. You also work out how many different ones 37 lights can draw."
+ },
+ "project": {
+  "format": 1,
+  "name": "Thirty-two snowflakes",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "pico",
+    "item": "raspberry-pi/pico",
+    "at": [
+     18.15,
+     1
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "button",
+    "item": "generic/push-button-6mm",
+    "at": [
+     62.99,
+     22.99
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "hex",
+    "item": "m5stack/unit-neohex",
+    "at": [
+     32,
+     -56
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "supply",
+    "item": "mean-well/sga12e05-p1j",
+    "at": [
+     -35.6,
+     78.3
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "j2"
+    ],
+    "to": [
+     "bb",
+     "R+2"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "j3"
+    ],
+    "to": [
+     "bb",
+     "R-4"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "L+25"
+    ],
+    "to": [
+     "bb",
+     "R+25"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "L-24"
+    ],
+    "to": [
+     "bb",
+     "R-24"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "supply",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "L+20"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "supply",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "L-19"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "R-12"
+    ],
+    "to": [
+     "hex",
+     "GND3"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "R+13"
+    ],
+    "to": [
+     "hex",
+     "5V3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "j20"
+    ],
+    "to": [
+     "hex",
+     "IN2"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "a20"
+    ],
+    "to": [
+     "bb",
+     "a24"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "a26"
+    ],
+    "to": [
+     "bb",
+     "L-21"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Bal peteği ışıklar",
+    "en": "Lights in a honeycomb"
+   },
+   "text": {
+    "tr": "Unit NeoHEX'te 37 küçük ışık petek gibi dizilidir; kare panelde altı kollu yıldız çizmek zordur, burada kendiliğinden olur. Hepsi tam beyazda 568 mA çeker, bizim kar tanemiz 120 mA'yı geçmez. Ucuz yolu: şeritten kesilmiş 37 ışığı kartona petek gibi yapıştır, kablolarını sen lehimle.",
+    "en": "The 37 small lights of the Unit NeoHEX sit in a honeycomb; a star with six arms is hard to draw on a square panel, but here it comes by itself. All of them at full white take 568 mA, our flake stays below 120 mA. The cheap way: glue 37 lights cut from a strip on cardboard in a honeycomb and solder the wires yourself."
+   },
+   "pins": [
+    [
+     "hex",
+     "GND3"
+    ],
+    [
+     "hex",
+     "5V3"
+    ],
+    [
+     "hex",
+     "IN2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Tek fiş, iki gerilim",
+    "en": "One plug, two voltages"
+   },
+   "text": {
+    "tr": "Adaptör panele de Pico'nun VSYS pinine de 5 V verir. Pico'nun sinyali 3,3 V'tur; eski NeoPixel'ler 3,5 V ister, bu panel ise 2,7 V'u 1 sayar, araya çevirici gerekmez. Arkasında üç yuva vardır: ikisinden sinyal girer, üçüncüsünden ikinci bir panele geçer.",
+    "en": "The adapter gives 5 V to the panel and to the pin VSYS of the Pico. The signal of the Pico has 3.3 V; older NeoPixels want 3.5 V, but this panel takes 2.7 V for a 1, so no shifter is needed. On its back are three sockets: two for the signal to come in, one to hand it on to a second panel."
+   },
+   "pins": [
+    [
+     "pico",
+     "VSYS"
+    ],
+    [
+     "pico",
+     "GP16"
+    ],
+    [
+     "supply",
+     "+"
+    ],
+    [
+     "supply",
+     "-"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Petekte adres",
+    "en": "An address in the honeycomb"
+   },
+   "text": {
+    "tr": "Her ışığın iki sayısı vardır: r satırı, q satırdaki yeri söyler, ortadaki ışık 0, 0'dır. |q|, |r| ve |q + r| toplamının yarısı, ortadan kaç adım uzakta olduğunu verir: bu onun halkasıdır. Üçünden biri 0 ise ışık altı koldan birinin üstündedir. Petekli bütün bilgisayar oyunları yolu böyle ölçer.",
+    "en": "Each light has two numbers: r names the row and q the place in it, and the middle is 0, 0. Half the sum of |q|, |r| and |q + r| tells how many steps it is from the middle: that is its ring. If one of the three is 0, the light lies on one of the six arms. All computer games with hexagons measure their way like this."
+   }
+  },
+  {
+   "title": {
+    "tr": "Beş evet ya da hayır",
+    "en": "Five times yes or no"
+   },
+   "text": {
+    "tr": "Gerçek kar tanesinin altı kolu aynı soğukta ve aynı nemde büyür, bu yüzden birbirine benzer. Biz de bir halkanın bütün kollarını birlikte yakarız, aralarını da birlikte. Geriye beş soru kalır: 1. halka, 2. ve 3. halkanın kolları, 2. ve 3. halkanın araları. 2 × 2 × 2 × 2 × 2 = 32.",
+    "en": "The six arms of a real snowflake grow in the same cold and the same damp, so they look alike. We too light all arms of a ring together, and everything between the arms together. Five questions are left: ring 1, the arms of rings 2 and 3, and the gaps of rings 2 and 3. 2 × 2 × 2 × 2 × 2 = 32."
+   }
+  },
+  {
+   "title": {
+    "tr": "Karışık ama eksiksiz",
+    "en": "Mixed but complete"
+   },
+   "text": {
+    "tr": "Sıradaki numara, 5 × eskisi + 3'ün 32'ye bölümünden kalandır: 3, 18, 29, 20 diye atlar. Karışık görünür, yine de 32'sini de göstermeden hiçbirini yinelemez; zar atsaydık bazıları art arda gelirdi. Paneli siyah kartona yerleştir, önüne buzlu örtüsünü koy ve pencereye as.",
+    "en": "The next number is what is left when 5 × the old one + 3 is divided by 32: it jumps 3, 18, 29, 20. That looks mixed, but none comes again before all 32 have been shown; if we rolled dice, some would come twice in a row. Put the panel into black cardboard with its milky sheet in front and hang it in the window."
+   }
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "from time import sleep_ms, ticks_diff, ticks_ms\nfrom machine import Pin\nfrom neopixel import NeoPixel\n\nRINGS = 3\nSTAY_MS = 20000                     # kimse basmazsa 20 saniyede bir yenisi\nCOLORS = ((60, 60, 60), (30, 50, 70), (12, 36, 70), (4, 20, 70))\n\n# (halka, kolun üstünde mi) hangi soruya bakar?\nQUESTION = {(1, True): 0, (2, True): 1, (2, False): 2, (3, True): 3, (3, False): 4}\n\nlights = NeoPixel(Pin(16), 37)\nbutton = Pin(15, Pin.IN, Pin.PULL_UP)\n\ncells = []\nfor r in range(-RINGS, RINGS + 1):\n    for q in range(max(-RINGS, -RINGS - r), min(RINGS, RINGS - r) + 1):\n        ring = (abs(q) + abs(r) + abs(q + r)) // 2\n        on_arm = q == 0 or r == 0 or q + r == 0\n        cells.append((ring, on_arm))\n\n\ndef grow(number):\n    lights.fill((0, 0, 0))\n    for ring in range(RINGS + 1):\n        for i, cell in enumerate(cells):\n            if cell[0] == ring and (ring == 0 or number >> QUESTION[cell] & 1):\n                lights[i] = COLORS[ring]\n        lights.write()\n        sleep_ms(250)\n\n\nnumber = 0\nwhile True:\n    number = (number * 5 + 3) % 32\n    print(\"kar tanesi\", number)\n    grow(number)\n    start = ticks_ms()\n    while button.value() and ticks_diff(ticks_ms(), start) < STAY_MS:\n        sleep_ms(10)\n    while not button.value():\n        sleep_ms(10)\n",
+  "en": "from time import sleep_ms, ticks_diff, ticks_ms\nfrom machine import Pin\nfrom neopixel import NeoPixel\n\nRINGS = 3\nSTAY_MS = 20000                     # a new one every 20 seconds if nobody presses\nCOLORS = ((60, 60, 60), (30, 50, 70), (12, 36, 70), (4, 20, 70))\n\n# (ring, on an arm) belongs to which question?\nQUESTION = {(1, True): 0, (2, True): 1, (2, False): 2, (3, True): 3, (3, False): 4}\n\nlights = NeoPixel(Pin(16), 37)\nbutton = Pin(15, Pin.IN, Pin.PULL_UP)\n\ncells = []\nfor r in range(-RINGS, RINGS + 1):\n    for q in range(max(-RINGS, -RINGS - r), min(RINGS, RINGS - r) + 1):\n        ring = (abs(q) + abs(r) + abs(q + r)) // 2\n        on_arm = q == 0 or r == 0 or q + r == 0\n        cells.append((ring, on_arm))\n\n\ndef grow(number):\n    lights.fill((0, 0, 0))\n    for ring in range(RINGS + 1):\n        for i, cell in enumerate(cells):\n            if cell[0] == ring and (ring == 0 or number >> QUESTION[cell] & 1):\n                lights[i] = COLORS[ring]\n        lights.write()\n        sleep_ms(250)\n\n\nnumber = 0\nwhile True:\n    number = (number * 5 + 3) % 32\n    print(\"snowflake\", number)\n    grow(number)\n    start = ticks_ms()\n    while button.value() and ticks_diff(ticks_ms(), start) < STAY_MS:\n        sleep_ms(10)\n    while not button.value():\n        sleep_ms(10)\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Panelde bir halka daha olsaydı kaç değişik kar tanesi çizerdik?",
+    "en": "How many different snowflakes would there be with one more ring?"
+   },
+   "answer": {
+    "tr": "4. halkada 24 ışık olurdu: 6 kol, kolların tam ortasında 6 ışık ve kolların iki yanında 12 ışık. Üç soru daha demektir, 2 üzeri 8 = 256 kar tanesi eder. Her soru sayıyı ikiye katlar. Gerçek bir kar tanesinde binlerce soru vardır, bu yüzden kimse birbirinin aynı iki tane bulamaz.",
+    "en": "Ring 4 would have 24 lights: 6 on the arms, 6 exactly halfway between them and 12 next to the arms. That makes three more questions, and 2 to the power of 8 is 256 snowflakes. Each question doubles the number. A real snowflake answers thousands of questions, and that is why nobody finds two that are the same."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.15,
+   "said": "snowflake 3",
+   "lit": {
+    "hex.18": true,
+    "hex.11": false
+   }
+  },
+  {
+   "run": 1.2,
+   "lit": {
+    "hex.18": true,
+    "hex.11": true,
+    "hex.5": true,
+    "hex.6": false,
+    "hex.0": false,
+    "hex.1": false
+   }
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.2
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 1.3,
+   "said": "snowflake 18",
+   "lit": {
+    "hex.18": true,
+    "hex.11": false,
+    "hex.5": true,
+    "hex.6": false,
+    "hex.0": false,
+    "hex.1": true
+   }
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.2
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 1.3,
+   "said": "snowflake 29",
+   "lit": {
+    "hex.11": true,
+    "hex.5": false,
+    "hex.6": true,
+    "hex.0": true,
+    "hex.1": true
+   }
+  }
+ ]
+}

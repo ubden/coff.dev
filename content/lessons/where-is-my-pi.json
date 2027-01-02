@@ -1,0 +1,355 @@
+{
+ "id": "where-is-my-pi",
+ "order": 1001,
+ "minutes": 40,
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Pi'm hangi adreste?",
+  "en": "Where is my Pi?"
+ },
+ "summary": {
+  "tr": "Ekransız bir Raspberry Pi adresini küçük bir LCD'ye yazar. 5 V'luk ekran ile 3,3 V'luk Pi arasında bir seviye çevirici durur.",
+  "en": "A Raspberry Pi without a monitor writes its address on a small LCD. A level shifter stands between the display of 5 V and the Pi of 3.3 V."
+ },
+ "project": {
+  "format": 1,
+  "name": "Where is my Pi?",
+  "items": [
+   {
+    "uid": "pi",
+    "item": "raspberry-pi/zero-2-w",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "shift",
+    "item": "generic/level-shifter-8-bss138",
+    "at": [
+     33.55,
+     -44
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "lcd",
+    "item": "generic/lcd1602-i2c",
+    "at": [
+     39.05,
+     -106
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-170",
+    "at": [
+     89.1,
+     -2.15
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "page",
+    "item": "generic/push-button-6mm",
+    "at": [
+     108.81,
+     11.49
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "pi",
+     "3V3_1"
+    ],
+    "to": [
+     "shift",
+     "LV"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "pi",
+     "GPIO2"
+    ],
+    "to": [
+     "shift",
+     "LV1"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "pi",
+     "GPIO3"
+    ],
+    "to": [
+     "shift",
+     "LV2"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "pi",
+     "GND1"
+    ],
+    "to": [
+     "shift",
+     "GND2"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "pi",
+     "5V_1"
+    ],
+    "to": [
+     "shift",
+     "HV"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "shift",
+     "HV1"
+    ],
+    "to": [
+     "lcd",
+     "SDA"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "shift",
+     "HV2"
+    ],
+    "to": [
+     "lcd",
+     "SCL"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "shift",
+     "GND"
+    ],
+    "to": [
+     "lcd",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "pi",
+     "5V_2"
+    ],
+    "to": [
+     "lcd",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "pi",
+     "GPIO17"
+    ],
+    "to": [
+     "bb",
+     "j8"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "pi",
+     "GND3"
+    ],
+    "to": [
+     "bb",
+     "j10"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "İki ayrı gerilim",
+    "en": "Two voltages"
+   },
+   "text": {
+    "tr": "Ekran 5 V ile çalışır ve veri tellerini 5 V'a çeker. Pi'nin pinleri ise en çok 3,3 V'a dayanır. Doğrudan bağlarsan Pi zamanla bozulabilir.",
+    "en": "The display works with 5 V and pulls its data wires up to 5 V. The pins of the Pi survive 3.3 V at most. Connected directly, the Pi may break in time."
+   },
+   "pins": [
+    [
+     "lcd",
+     "VCC"
+    ],
+    [
+     "pi",
+     "GPIO2"
+    ],
+    [
+     "pi",
+     "GPIO3"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Çevirici araya girer",
+    "en": "The shifter in between"
+   },
+   "text": {
+    "tr": "LV yanı Pi'nin 3,3 V'unu, HV yanı ekranın 5 V'unu alır. LV1 ile HV1 aynı teldir, yalnız yüksek seviyeleri farklıdır. GND'ler birleşir.",
+    "en": "The side LV gets the 3.3 V of the Pi, the side HV the 5 V of the display. LV1 and HV1 are the same wire with a different high level. The grounds are joined."
+   },
+   "pins": [
+    [
+     "shift",
+     "LV"
+    ],
+    [
+     "shift",
+     "HV"
+    ],
+    [
+     "shift",
+     "LV1"
+    ],
+    [
+     "shift",
+     "HV1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Adresini öğren",
+    "en": "Find the address"
+   },
+   "text": {
+    "tr": "Program uzaktaki bir adrese giden yolu sorar; paket göndermez. Linux bu yol için hangi kendi adresini kullanacağını söyler. Ağ yoksa OSError gelir ve program bekler.",
+    "en": "The program asks for the way to an address far away, without sending anything. Linux tells which address of its own it would use. Without a network there is an OSError, and the program waits."
+   },
+   "pins": [
+    [
+     "pi",
+     "5V_1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Kendi kendine başlasın",
+    "en": "Let it start by itself"
+   },
+   "text": {
+    "tr": "Programı where.py adıyla kaydet. crontab -e komutunu aç ve sona @reboot python3 ~/where.py yaz. Artık Pi'ye ekran takman gerekmez: adresi okur, başka bilgisayardan ssh ile bağlanırsın.",
+    "en": "Save the program as where.py. Run crontab -e and add the line @reboot python3 ~/where.py at the end. Now the Pi needs no monitor: read the address and connect from another computer with ssh."
+   },
+   "pins": [
+    [
+     "lcd",
+     "SDA"
+    ],
+    [
+     "page",
+     "2"
+    ]
+   ]
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "import shutil\nimport socket\nfrom time import sleep\nfrom gpiozero import Button\nfrom RPLCD.i2c import CharLCD\n\nlcd = CharLCD(\"PCF8574\", 0x27, cols=16, rows=2)\nbutton = Button(17)\n\ndef address():\n    with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as s:\n        try:\n            s.connect((\"8.8.8.8\", 80))  # hiçbir şey göndermez\n            return s.getsockname()[0]\n        except OSError:\n            return \"Wi-Fi yok\"\n\ndef write(top, bottom):\n    lcd.clear()\n    lcd.write_string(f\"{top}\\r\\n{bottom}\")\n\nwhile True:\n    write(socket.gethostname(), address())\n    if button.wait_for_press(timeout=30):\n        disk = shutil.disk_usage(\"/\")\n        write(\"Kalan yer\", f\"{disk.free / 1e9:.1f} GB\")\n        sleep(3)\n",
+  "en": "import shutil\nimport socket\nfrom time import sleep\nfrom gpiozero import Button\nfrom RPLCD.i2c import CharLCD\n\nlcd = CharLCD(\"PCF8574\", 0x27, cols=16, rows=2)\nbutton = Button(17)\n\ndef address():\n    with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as s:\n        try:\n            s.connect((\"8.8.8.8\", 80))  # sends nothing\n            return s.getsockname()[0]\n        except OSError:\n            return \"no network\"\n\ndef write(top, bottom):\n    lcd.clear()\n    lcd.write_string(f\"{top}\\r\\n{bottom}\")\n\nwhile True:\n    write(socket.gethostname(), address())\n    if button.wait_for_press(timeout=30):\n        disk = shutil.disk_usage(\"/\")\n        write(\"Free on the card\", f\"{disk.free / 1e9:.1f} GB\")\n        sleep(3)\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Seviye çeviriciye neden hem 3,3 V hem 5 V bağlanır?",
+    "en": "Why does the level shifter get both 3.3 V and 5 V?"
+   },
+   "answer": {
+    "tr": "Her yandaki telleri kendi yüksek seviyesine çeken dirençler vardır. Çevirici iki gerilimi de bilmezse hangi yanı nereye çekeceğini bilemez.",
+    "en": "It has resistors that pull the wires of each side up to that side's own high level. Without both voltages it would not know where to pull them."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 1,
+   "shows": {
+    "lcd": [
+     "raspberrypi",
+     "192.168.1.100"
+    ]
+   },
+   "volts": {
+    "lcd.SDA": [
+     4.7,
+     5.1
+    ],
+    "pi.GPIO2": [
+     3.1,
+     3.4
+    ]
+   }
+  },
+  {
+   "hold": {
+    "page": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.5,
+   "shows": {
+    "lcd": [
+     "Free on the card",
+     "GB"
+    ]
+   },
+   "hides": {
+    "lcd": "192.168"
+   }
+  },
+  {
+   "hold": {
+    "page": {}
+   },
+   "run": 3.5,
+   "shows": {
+    "lcd": "192.168.1.100"
+   }
+  }
+ ]
+}

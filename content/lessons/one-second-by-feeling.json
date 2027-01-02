@@ -1,0 +1,331 @@
+{
+ "id": "one-second-by-feeling",
+ "order": 1010,
+ "minutes": 45,
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Tam bir saniye",
+  "en": "Exactly one second"
+ },
+ "summary": {
+  "tr": "Düğmeyi tam bir saniye tutabilir misin? Pico süreyi tam ölçer, Raspberry Pi sonuçları saklar ve en iyisini söyler.",
+  "en": "Can you hold the button for exactly one second? The Pico measures the time exactly, and the Raspberry Pi keeps the results and tells you the best one."
+ },
+ "project": {
+  "format": 1,
+  "name": "Exactly one second",
+  "items": [
+   {
+    "uid": "pi",
+    "item": "raspberry-pi/4-model-b",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     2,
+     -84.3
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "pico",
+    "item": "raspberry-pi/pico",
+    "at": [
+     35.39,
+     -85.84
+    ],
+    "rot": 270,
+    "language": "python",
+    "code": "from machine import Pin, UART\nimport time\n\nlink = UART(0, 115200)\nbutton = Pin(15, Pin.IN, Pin.PULL_UP)\n\nwhile True:\n    while button.value() == 1:\n        pass\n    start = time.ticks_us()\n    time.sleep_ms(20)\n    while button.value() == 0:\n        pass\n    held = time.ticks_diff(time.ticks_us(), start)\n    link.write(str(held) + \"\\n\")\n    time.sleep_ms(50)\n"
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     21.81,
+     -47.02
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 1000
+    }
+   },
+   {
+    "uid": "button",
+    "item": "generic/push-button-6mm",
+    "at": [
+     75.15,
+     -61.31
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "pi",
+     "5V_1"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "L+2"
+    ],
+    "to": [
+     "bb",
+     "R+2"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "j8"
+    ],
+    "to": [
+     "bb",
+     "R+5"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "pi",
+     "GND3"
+    ],
+    "to": [
+     "bb",
+     "L-9"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a9"
+    ],
+    "to": [
+     "bb",
+     "L-5"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "pi",
+     "GPIO15"
+    ],
+    "to": [
+     "bb",
+     "a11"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "a26"
+    ],
+    "to": [
+     "bb",
+     "a28"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "a30"
+    ],
+    "to": [
+     "bb",
+     "L-24"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Pi neden kendisi ölçmez?",
+    "en": "Why does the Pi not measure?"
+   },
+   "text": {
+    "tr": "Raspberry Pi'de birçok program sırayla çalışır. Seninki bazen birkaç milisaniye bekler ve ölçüm kayar. Pico'da tek program vardır, hiç beklemez.",
+    "en": "Many programs take turns on a Raspberry Pi. Yours sometimes waits for a few milliseconds, and the measurement is off. A Pico has only one program, and it never waits."
+   },
+   "pins": [
+    [
+     "pico",
+     "GP15"
+    ],
+    [
+     "button",
+     "2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Tek tel yeter",
+    "en": "One wire is enough"
+   },
+   "text": {
+    "tr": "Pico GP0'dan yazar, Pi GPIO15'ten (RX) okur. İkisi de 3,3 V'tur, çevirici gerekmez. 1 kΩ, pinlerden biri yanlış ayarlanırsa ikisini de korur.",
+    "en": "The Pico writes on GP0 and the Pi reads on GPIO15 (RX). Both use 3.3 V, so no shifter is needed. 1 kΩ protects both if one of the pins is set wrongly."
+   },
+   "pins": [
+    [
+     "pico",
+     "GP0"
+    ],
+    [
+     "r1",
+     "2"
+    ],
+    [
+     "pi",
+     "GPIO15"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Gücü Pi verir",
+    "en": "The Pi feeds it"
+   },
+   "text": {
+    "tr": "Pi'nin 5 V pini Pico'nun VSYS pinine gider, GND'ler birleşir. Pico'yu USB'ye de takacaksan önce bu kırmızı teli çıkar.",
+    "en": "The 5 V pin of the Pi goes to VSYS of the Pico, and the grounds are joined. Take this red wire off before you plug the Pico into USB."
+   },
+   "pins": [
+    [
+     "pi",
+     "5V_1"
+    ],
+    [
+     "pico",
+     "VSYS"
+    ],
+    [
+     "pico",
+     "GND1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Seri portu aç",
+    "en": "Open the serial port"
+   },
+   "text": {
+    "tr": "raspi-config içinde Interface Options, Serial Port bölümüne gir: giriş kabuğu hayır, donanım evet. Sonra main.py'yi Pico'ya, öbür programı Pi'ye koy.",
+    "en": "Go to Interface Options, Serial Port in raspi-config: login shell no, hardware yes. Then put main.py on the Pico and the other program on the Pi."
+   },
+   "pins": [
+    [
+     "pi",
+     "GPIO15"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Yarış",
+    "en": "The race"
+   },
+   "text": {
+    "tr": "Herkes üç kez denesin. Çoğu insan ilk denemede 0,1 saniyeden fazla yanılır.",
+    "en": "Let everybody try three times. Most people miss by more than 0.1 seconds at first."
+   },
+   "pins": [
+    [
+     "button",
+     "2"
+    ]
+   ]
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "import csv\nimport statistics\nfrom datetime import datetime\nfrom pathlib import Path\nimport serial\n\nFILE = Path.home() / \"second.csv\"\npico = serial.Serial(\"/dev/serial0\", 115200, timeout=5)\nmisses = []\n\nprint(\"Düğmeyi tam bir saniye tut\")\nwhile True:\n    line = pico.readline().decode().strip()\n    if not line:\n        continue  # 5 saniyedir kimse basmadı\n    miss = int(line) / 1000 - 1000  # milisaniye\n    misses.append(abs(miss))\n    with open(FILE, \"a\", newline=\"\") as file:\n        csv.writer(file).writerow([datetime.now().isoformat(timespec=\"seconds\"), round(miss, 1)])\n    print(f\"{miss:+.0f} ms, en iyi {min(misses):.0f}, ortalama {statistics.mean(misses):.0f}\")\n",
+  "en": "import csv\nimport statistics\nfrom datetime import datetime\nfrom pathlib import Path\nimport serial\n\nFILE = Path.home() / \"second.csv\"\npico = serial.Serial(\"/dev/serial0\", 115200, timeout=5)\nmisses = []\n\nprint(\"Hold the button for exactly one second\")\nwhile True:\n    line = pico.readline().decode().strip()\n    if not line:\n        continue  # nobody pressed for 5 seconds\n    miss = int(line) / 1000 - 1000  # milliseconds\n    misses.append(abs(miss))\n    with open(FILE, \"a\", newline=\"\") as file:\n        csv.writer(file).writerow([datetime.now().isoformat(timespec=\"seconds\"), round(miss, 1)])\n    print(f\"{miss:+.0f} ms, best {min(misses):.0f}, mean {statistics.mean(misses):.0f}\")\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Pico neden önce 20 ms bekler?",
+    "en": "Why does the Pico wait for 20 ms first?"
+   },
+   "answer": {
+    "tr": "Düğmenin içindeki metal basınca birkaç kez zıplar. Beklemese ilk zıplamayı \"bırakıldı\" sanırdı. Başlangıç zamanı önceden alındığı için ölçüm bozulmaz.",
+    "en": "The metal inside the button bounces when it is pressed. Without the pause the Pico would take the first bounce for a release. The start time was taken before, so the measurement stays right."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.6,
+   "said": "Hold the button"
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 1,
+   "unsaid": "best"
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 0.3,
+   "said": "best 0, mean 0"
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.8
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 0.3,
+   "said": [
+    "-200 ms",
+    "best 0, mean 100"
+   ]
+  }
+ ]
+}

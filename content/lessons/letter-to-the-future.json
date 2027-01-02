@@ -1,0 +1,420 @@
+{
+ "id": "letter-to-the-future",
+ "order": 1095,
+ "minutes": 40,
+ "topic": "power",
+ "level": "middle",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Geleceğe mektup",
+  "en": "A letter to the future"
+ },
+ "summary": {
+  "tr": "Kendine bir mektup yaz ve açılacağı günü söyle. O gün gelmeden kutu yalnız kaç gün kaldığını yazar.",
+  "en": "Write a letter to yourself and name the day on which it may be opened. Until that day the box only tells how many days are left."
+ },
+ "project": {
+  "format": 1,
+  "name": "A letter to the future",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     100,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "nucleo",
+    "item": "stmicroelectronics/nucleo-f401re",
+    "at": [
+     0,
+     -8
+    ],
+    "rot": 90
+   },
+   {
+    "uid": "memory",
+    "item": "dfrobot/dfr0117",
+    "at": [
+     109,
+     -49.525
+    ],
+    "rot": 90
+   },
+   {
+    "uid": "clock",
+    "item": "dfrobot/dfr0641",
+    "at": [
+     148.75,
+     -45.75
+    ],
+    "rot": 90
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "nucleo",
+     "3V3"
+    ],
+    "to": [
+     "bb",
+     "R+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "nucleo",
+     "GND_2"
+    ],
+    "to": [
+     "bb",
+     "R-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "nucleo",
+     "D14"
+    ],
+    "to": [
+     "bb",
+     "a8"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "e8"
+    ],
+    "to": [
+     "bb",
+     "f8"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "j8"
+    ],
+    "to": [
+     "memory",
+     "SDA"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "nucleo",
+     "D15"
+    ],
+    "to": [
+     "bb",
+     "a11"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "e11"
+    ],
+    "to": [
+     "bb",
+     "f11"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "j11"
+    ],
+    "to": [
+     "memory",
+     "SCL"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "R-10"
+    ],
+    "to": [
+     "memory",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "R+12"
+    ],
+    "to": [
+     "memory",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "h8"
+    ],
+    "to": [
+     "bb",
+     "h18"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "j18"
+    ],
+    "to": [
+     "clock",
+     "SDA"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "g11"
+    ],
+    "to": [
+     "bb",
+     "g21"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "j21"
+    ],
+    "to": [
+     "clock",
+     "SCL"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "bb",
+     "R-20"
+    ],
+    "to": [
+     "clock",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "bb",
+     "R+22"
+    ],
+    "to": [
+     "clock",
+     "VCC"
+    ],
+    "color": "red"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Elektriksiz bellek",
+    "en": "Memory without power"
+   },
+   "text": {
+    "tr": "Kartın kendi belleği fişi çekince boşalır. Bu modüldeki çip (24LC256) yazılanı elektriksiz tutar; üreticisi 200 yıl söz verir. 32.768 harf alır, bu 15 sayfa eder. Kötü yanı yavaşlığı: bir harfi 5 milisaniyede yazar, 200 harflik mektup 1 saniyeden uzun sürer.",
+    "en": "The memory of the board itself is empty once you pull the plug. The chip in this module (24LC256) keeps what you write without power; its maker promises 200 years. It holds 32,768 letters, which is 15 pages. Its weak side is speed: one letter takes it 5 milliseconds, so a message of 200 characters takes more than a second."
+   },
+   "pins": [
+    [
+     "memory",
+     "SDA"
+    ],
+    [
+     "memory",
+     "SCL"
+    ],
+    [
+     "memory",
+     "VCC"
+    ],
+    [
+     "memory",
+     "GND"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Pilli saat",
+    "en": "A clock with a cell"
+   },
+   "text": {
+    "tr": "DS3231M günde yarım saniyeden az şaşar ve kart kapalıyken küçük pilinden 0,0025 mA çeker. CR1220 pilde 35 mAh vardır: 35 ÷ 0,0025 = 14.000 saat, yani 1,5 yıl. Daha uzun sürecek bir mektupta pili yılda bir, kart çalışırken değiştir.",
+    "en": "The DS3231M is wrong by less than half a second a day, and while the board is off it takes 0.0025 mA from its small cell. A CR1220 holds 35 mAh: 35 ÷ 0.0025 = 14,000 hours, or a year and a half. For a letter that waits longer, change the cell once a year while the board is running."
+   },
+   "pins": [
+    [
+     "clock",
+     "SDA"
+    ],
+    [
+     "clock",
+     "SCL"
+    ],
+    [
+     "clock",
+     "VCC"
+    ],
+    [
+     "clock",
+     "GND"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "İki tel, iki çip",
+    "en": "Two wires, two chips"
+   },
+   "text": {
+    "tr": "Bellek ve saat aynı iki teli paylaşır. Her birinin adresi başkadır: 0x50 ve 0x68. Kart önce adresi söyler, yalnız adı geçen çip cevap verir. Bellek modülünde bu telleri yukarıda tutan direnç yoktur, o işi saatin modülündekiler görür.",
+    "en": "The memory and the clock share the same two wires. Each has an address of its own: 0x50 and 0x68. The board says the address first, and only the chip it has called answers. The memory module has no resistors that hold these wires up, the ones on the clock module do that."
+   },
+   "pins": [
+    [
+     "nucleo",
+     "D14"
+    ],
+    [
+     "nucleo",
+     "D15"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Mühür en son",
+    "en": "The seal comes last"
+   },
+   "text": {
+    "tr": "Program önce mektubu, sonra günü, en sonda da mühür sayısını yazar. Yazarken elektrik kesilirse mühür yoktur ve yarım mektup hiç yazılmamış sayılır. Bankalar da paranı böyle aktarır: ya hepsi ya hiçbiri.",
+    "en": "The program writes the letter first, then the day, and the number of the seal at the very end. If the power goes while it writes, there is no seal, and half a letter counts as no letter. Banks move your money in the same way: all of it or nothing."
+   }
+  },
+  {
+   "title": {
+    "tr": "Dene",
+    "en": "Try it"
+   },
+   "text": {
+    "tr": "Seri pencereye mektubunu tek satırda yaz, sonra günü 2027-12-31 gibi ver. Fişi çek, yeniden tak: mektup hâlâ orada. Kutuyu bantla ve üstüne günü yaz; içinde bir fotoğraf da bekleyebilir.",
+    "en": "Type your letter into the serial window in one line, then give the day like 2027-12-31. Pull the plug and put it back in: the letter is still there. Tape the box shut and write the day on it; a photo can wait inside as well."
+   }
+  }
+ ],
+ "code": {
+  "tr": "#include <Wire.h>\n#include <RTClib.h>\n\nconst int MEMORY = 0x50;\n// Bellekteki yerler\nconst int SEAL = 0;\nconst int WRITTEN = 4;\nconst int OPENS = 8;\nconst int LENGTH = 12;\nconst int TEXT = 16;\nconst uint32_t SEALED = 20270314;   // yalnız bu sayı mühürdür\n\nRTC_DS3231 rtc;\nlong said = -1;\n\nvoid writeByte(int place, byte value) {\n  Wire.beginTransmission(MEMORY);\n  Wire.write(place >> 8);\n  Wire.write(place & 255);\n  Wire.write(value);\n  Wire.endTransmission();\n  delay(6);                         // çip en çok 5 ms yazar\n}\n\nbyte readByte(int place) {\n  Wire.beginTransmission(MEMORY);\n  Wire.write(place >> 8);\n  Wire.write(place & 255);\n  Wire.endTransmission();\n  Wire.requestFrom(MEMORY, 1);\n  return Wire.read();\n}\n\n// Büyük bir sayı dört bayta bölünür\nvoid writeNumber(int place, uint32_t number) {\n  for (int i = 0; i < 4; i++) writeByte(place + i, number >> (8 * i));\n}\n\nuint32_t readNumber(int place) {\n  uint32_t number = 0;\n  for (int i = 0; i < 4; i++) number |= (uint32_t)readByte(place + i) << (8 * i);\n  return number;\n}\n\nString ask(const char* question) {\n  Serial.println(question);\n  while (!Serial.available()) delay(10);\n  String answer = Serial.readStringUntil('\\n');\n  answer.trim();\n  return answer;\n}\n\nvoid seal() {\n  String text = ask(\"Mektubunu tek satırda yaz.\");\n  String day = ask(\"Hangi gün açılsın? (2027-12-31 gibi)\");\n  DateTime opens(day.substring(0, 4).toInt(), day.substring(5, 7).toInt(), day.substring(8).toInt());\n  if (!opens.isValid() || opens <= rtc.now()) {\n    Serial.println(\"Böyle bir gün ileride yok.\");\n    return;\n  }\n  Serial.println(\"Yazılıyor, fişi çekme.\");\n  delay(50);\n  for (unsigned int i = 0; i < text.length(); i++) writeByte(TEXT + i, text[i]);\n  writeNumber(LENGTH, text.length());\n  writeNumber(WRITTEN, rtc.now().unixtime());\n  writeNumber(OPENS, opens.unixtime());\n  writeNumber(SEAL, SEALED);        // en son bu\n  said = -1;\n}\n\nvoid openLetter() {\n  DateTime written(readNumber(WRITTEN));\n  Serial.print(\"Mektubun yazıldığı gün: \");\n  Serial.println(written.timestamp(DateTime::TIMESTAMP_DATE));\n  uint32_t length = readNumber(LENGTH);\n  for (uint32_t i = 0; i < length; i++) Serial.write(readByte(TEXT + i));\n  Serial.println();\n  while (ask(\"Yeni mektup için YENI yaz.\") != \"YENI\") {}\n  writeNumber(SEAL, 0);\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  Wire.begin();\n  rtc.begin();\n  if (rtc.lostPower()) rtc.adjust(DateTime(F(__DATE__), F(__TIME__)));\n}\n\nvoid loop() {\n  if (readNumber(SEAL) != SEALED) {\n    seal();\n    return;\n  }\n  uint32_t now = rtc.now().unixtime();\n  uint32_t opens = readNumber(OPENS);\n  if (now >= opens) {\n    openLetter();\n    return;\n  }\n  long days = (opens - now + 86399) / 86400;   // başlayan gün de sayılır\n  if (days != said) {\n    Serial.print(\"Mühürlü. Kalan gün: \");\n    Serial.println(days);\n    said = days;\n  }\n  delay(1000);\n}\n",
+  "en": "#include <Wire.h>\n#include <RTClib.h>\n\nconst int MEMORY = 0x50;\n// Places in the memory\nconst int SEAL = 0;\nconst int WRITTEN = 4;\nconst int OPENS = 8;\nconst int LENGTH = 12;\nconst int TEXT = 16;\nconst uint32_t SEALED = 20270314;   // only this number is a seal\n\nRTC_DS3231 rtc;\nlong said = -1;\n\nvoid writeByte(int place, byte value) {\n  Wire.beginTransmission(MEMORY);\n  Wire.write(place >> 8);\n  Wire.write(place & 255);\n  Wire.write(value);\n  Wire.endTransmission();\n  delay(6);                         // the chip writes for 5 ms at most\n}\n\nbyte readByte(int place) {\n  Wire.beginTransmission(MEMORY);\n  Wire.write(place >> 8);\n  Wire.write(place & 255);\n  Wire.endTransmission();\n  Wire.requestFrom(MEMORY, 1);\n  return Wire.read();\n}\n\n// A large number is cut into four bytes\nvoid writeNumber(int place, uint32_t number) {\n  for (int i = 0; i < 4; i++) writeByte(place + i, number >> (8 * i));\n}\n\nuint32_t readNumber(int place) {\n  uint32_t number = 0;\n  for (int i = 0; i < 4; i++) number |= (uint32_t)readByte(place + i) << (8 * i);\n  return number;\n}\n\nString ask(const char* question) {\n  Serial.println(question);\n  while (!Serial.available()) delay(10);\n  String answer = Serial.readStringUntil('\\n');\n  answer.trim();\n  return answer;\n}\n\nvoid seal() {\n  String text = ask(\"Write your letter in one line.\");\n  String day = ask(\"On which day may it open? (like 2027-12-31)\");\n  DateTime opens(day.substring(0, 4).toInt(), day.substring(5, 7).toInt(), day.substring(8).toInt());\n  if (!opens.isValid() || opens <= rtc.now()) {\n    Serial.println(\"There is no such day ahead.\");\n    return;\n  }\n  Serial.println(\"Writing, do not pull the plug.\");\n  delay(50);\n  for (unsigned int i = 0; i < text.length(); i++) writeByte(TEXT + i, text[i]);\n  writeNumber(LENGTH, text.length());\n  writeNumber(WRITTEN, rtc.now().unixtime());\n  writeNumber(OPENS, opens.unixtime());\n  writeNumber(SEAL, SEALED);        // this one last\n  said = -1;\n}\n\nvoid openLetter() {\n  DateTime written(readNumber(WRITTEN));\n  Serial.print(\"The letter was written on \");\n  Serial.println(written.timestamp(DateTime::TIMESTAMP_DATE));\n  uint32_t length = readNumber(LENGTH);\n  for (uint32_t i = 0; i < length; i++) Serial.write(readByte(TEXT + i));\n  Serial.println();\n  while (ask(\"Type NEW for a new letter.\") != \"NEW\") {}\n  writeNumber(SEAL, 0);\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  Wire.begin();\n  rtc.begin();\n  if (rtc.lostPower()) rtc.adjust(DateTime(F(__DATE__), F(__TIME__)));\n}\n\nvoid loop() {\n  if (readNumber(SEAL) != SEALED) {\n    seal();\n    return;\n  }\n  uint32_t now = rtc.now().unixtime();\n  uint32_t opens = readNumber(OPENS);\n  if (now >= opens) {\n    openLetter();\n    return;\n  }\n  long days = (opens - now + 86399) / 86400;   // a day that has begun counts too\n  if (days != said) {\n    Serial.print(\"Sealed. Days to go: \");\n    Serial.println(days);\n    said = days;\n  }\n  delay(1000);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Meraklı kardeşin mektubu o günden önce okuyabilir mi?",
+    "en": "Can your curious brother read the letter before that day?"
+   },
+   "answer": {
+    "tr": "Evet. Mühür yalnız bu programın verdiği bir sözdür; belleği başka bir programla okuyan harfleri görür. Gerçekten gizli olsun istersen mektubu şifrele ve anahtarı çipe değil, bir zarfa koy.",
+    "en": "Yes. The seal is only a promise of this program; anybody who reads the memory with another program sees the letters. If it has to be really secret, encrypt the letter and put the key into an envelope, not into the chip."
+   }
+  }
+ ],
+ "check": [
+  {
+   "clock": "2027-03-15T23:59:52Z",
+   "run": 0.5,
+   "said": "Write your letter"
+  },
+  {
+   "send": "Did you learn to swim?",
+   "run": 0.5,
+   "said": "On which day"
+  },
+  {
+   "send": "2027-03-15",
+   "run": 0.5,
+   "said": "no such day ahead"
+  },
+  {
+   "send": "Did you learn to swim?",
+   "run": 0.3
+  },
+  {
+   "send": "2027-03-16",
+   "run": 1,
+   "said": "Days to go: 1",
+   "unsaid": "swim"
+  },
+  {
+   "hold": {
+    "nucleo": {
+     "pressed": [
+      "RESET"
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "nucleo": {
+     "pressed": []
+    }
+   },
+   "run": 0.6,
+   "said": "Days to go: 1",
+   "unsaid": "Write your letter"
+  },
+  {
+   "run": 6,
+   "said": [
+    "written on 2027-03-15",
+    "Did you learn to swim?"
+   ]
+  }
+ ]
+}

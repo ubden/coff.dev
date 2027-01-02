@@ -1,0 +1,330 @@
+{
+ "id": "light-with-two-supplies",
+ "order": 1035,
+ "minutes": 15,
+ "topic": "power",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "İki kaynaklı lamba",
+  "en": "A light with two supplies"
+ },
+ "summary": {
+  "tr": "Adaptör çekilince lamba göz kırpmadan pile geçer; bunun için iki diyot yeter.",
+  "en": "Pull the adapter and the light goes on from the battery without a blink; two diodes are enough for that."
+ },
+ "project": {
+  "format": 1,
+  "name": "A light with two supplies",
+  "items": [
+   {
+    "uid": "adapter",
+    "item": "mean-well/sga12e05-p1j",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     142,
+     -30
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "battery",
+    "item": "generic/battery-aa-3",
+    "at": [
+     44.85,
+     43.4
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "plug",
+    "item": "generic/slide-switch",
+    "at": [
+     146.45,
+     -6.34
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "d1",
+    "item": "onsemi/1n5817",
+    "at": [
+     151.65,
+     4.49
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "d2",
+    "item": "onsemi/1n5817",
+    "at": [
+     161.81,
+     1.95
+    ],
+    "rot": 180
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     179.59,
+     7.28
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 330
+    }
+   },
+   {
+    "uid": "light",
+    "item": "generic/led-5mm",
+    "at": [
+     188.72,
+     -10.74
+    ],
+    "rot": 0,
+    "props": {
+     "color": "green"
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "adapter",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "a2"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "adapter",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "battery",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "a11"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "battery",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "L-3"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "e7"
+    ],
+    "to": [
+     "bb",
+     "e14"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "a19"
+    ],
+    "to": [
+     "bb",
+     "L-16"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "İki kapı, bir oda",
+    "en": "Two doors, one room"
+   },
+   "text": {
+    "tr": "Adaptör 5 V, üç pil 4,5 V verir. İkisi de birer diyotla aynı noktaya gelir. 1N5817 bir Schottky diyottur: bu akımda yalnız 0,2 V tutar.",
+    "en": "The adapter gives 5 V, the three cells give 4.5 V. Both lead to the same point through a diode of their own. The 1N5817 is a Schottky diode: at this current it keeps only 0.2 V."
+   },
+   "pins": [
+    [
+     "d1",
+     "A"
+    ],
+    [
+     "d1",
+     "K"
+    ],
+    [
+     "d2",
+     "A"
+    ],
+    [
+     "d2",
+     "K"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Yüksek olan kazanır",
+    "en": "The higher one wins"
+   },
+   "text": {
+    "tr": "Ortak noktada 5 − 0,2 = 4,8 V var. Bu, pilin 4,5 V'undan yüksek; pilin diyodu kapalı kalır ve lamba pili harcamaz.",
+    "en": "The common point is at 5 − 0.2 = 4.8 V. That is more than the 4.5 V of the cells, so their diode stays closed and the light does not use them up."
+   },
+   "pins": [
+    [
+     "d2",
+     "K"
+    ],
+    [
+     "battery",
+     "+"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Adaptörü çek",
+    "en": "Pull the adapter"
+   },
+   "text": {
+    "tr": "Anahtar adaptörün fişini çekmek yerine geçer. Ortak nokta 4,5 − 0,2 = 4,3 V'a iner, pilin diyodu o anda kendiliğinden açılır. Işık biraz azalır: 8 mA yerine 6,6 mA.",
+    "en": "The switch stands for pulling the plug. The common point falls to 4.5 − 0.2 = 4.3 V, and in that moment the diode of the cells opens by itself. The light gets a little weaker: 6.6 mA and not 8 mA."
+   },
+   "pins": [
+    [
+     "plug",
+     "1"
+    ],
+    [
+     "plug",
+     "2"
+    ],
+    [
+     "light",
+     "A"
+    ]
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "ask": {
+    "tr": "Üç yerine dört pil (6 V) taksan ne olurdu?",
+    "en": "What would happen with four cells (6 V) in place of three?"
+   },
+   "answer": {
+    "tr": "Pil adaptörden yüksek olurdu. Adaptör takılıyken bile lambayı hep piller besler ve boşa biterdi. Yedek kaynak asıl kaynaktan düşük olmalı.",
+    "en": "The cells would be higher than the adapter. They would feed the light all the time, even with the adapter plugged in, and run down for nothing. The spare supply has to be the lower one."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.1,
+   "lit": {
+    "light": true
+   },
+   "volts": {
+    "d1.K": [
+     4.7,
+     4.85
+    ]
+   },
+   "milliamps": {
+    "light.A": [
+     7.5,
+     8.5
+    ],
+    "battery.+": [
+     -0.3,
+     0.3
+    ]
+   }
+  },
+  {
+   "hold": {
+    "plug": {
+     "closed": [
+      1
+     ]
+    }
+   },
+   "run": 0.001,
+   "lit": {
+    "light": true
+   }
+  },
+  {
+   "run": 0.1,
+   "lit": {
+    "light": true
+   },
+   "volts": {
+    "d1.K": [
+     4.25,
+     4.35
+    ]
+   },
+   "milliamps": {
+    "light.A": [
+     6.2,
+     7
+    ],
+    "battery.+": [
+     -7,
+     -6
+    ]
+   }
+  },
+  {
+   "hold": {
+    "plug": {}
+   },
+   "run": 0.1,
+   "milliamps": {
+    "battery.+": [
+     -0.3,
+     0.3
+    ]
+   }
+  }
+ ]
+}

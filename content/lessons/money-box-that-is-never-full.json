@@ -1,0 +1,469 @@
+{
+ "id": "money-box-that-is-never-full",
+ "order": 954,
+ "minutes": 20,
+ "level": "first",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Dolmayan kumbara",
+  "en": "The money box that is never full"
+ },
+ "summary": {
+  "tr": "On kez 0,1 eklersin, ekranda 1.00 yazar ama program \"1 değil\" der. Parayı neden kuruşla saymak gerektiğini iki LED gösterir.",
+  "en": "Add 0.1 ten times: the screen says 1.00, yet the program says it is not 1. Two LEDs show why money is counted in cents."
+ },
+ "project": {
+  "format": 1,
+  "name": "The money box that is never full",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-830",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "pico",
+    "item": "raspberry-pi/pico",
+    "at": [
+     16.79,
+     1.15
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     59.09,
+     39.97
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 470
+    }
+   },
+   {
+    "uid": "float",
+    "item": "generic/led-5mm",
+    "at": [
+     68.22,
+     19.41
+    ],
+    "rot": 0,
+    "props": {
+     "color": "red"
+    }
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     79.41,
+     39.97
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 470
+    }
+   },
+   {
+    "uid": "whole",
+    "item": "generic/led-5mm",
+    "at": [
+     88.54,
+     19.41
+    ],
+    "rot": 0,
+    "props": {
+     "color": "green"
+    }
+   },
+   {
+    "uid": "coin",
+    "item": "generic/push-button-6mm",
+    "at": [
+     109.89,
+     23.14
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "b17"
+    ],
+    "to": [
+     "bb",
+     "b23"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "b19"
+    ],
+    "to": [
+     "bb",
+     "b31"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "a20"
+    ],
+    "to": [
+     "bb",
+     "a43"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "a3"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "L-24"
+    ],
+    "to": [
+     "bb",
+     "L-27"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "a28"
+    ],
+    "to": [
+     "bb",
+     "L-22"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "a36"
+    ],
+    "to": [
+     "bb",
+     "L-29"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "a45"
+    ],
+    "to": [
+     "bb",
+     "L-36"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "İki kumbara",
+    "en": "Two money boxes"
+   },
+   "text": {
+    "tr": "Kırmızı LED (GP13) kesirli sayan kumbaradır, yeşil LED (GP14) kuruşla sayan. İkisi de tam 1 olunca LED'ini yakacak.",
+    "en": "The red LED (GP13) is the box that counts in fractions, the green one (GP14) counts in cents. Each lights its LED when it holds exactly 1."
+   },
+   "pins": [
+    [
+     "float",
+     "A"
+    ],
+    [
+     "whole",
+     "A"
+    ],
+    [
+     "pico",
+     "GP13"
+    ],
+    [
+     "pico",
+     "GP14"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "On kez bas",
+    "en": "Press ten times"
+   },
+   "text": {
+    "tr": "Düğme her basışta 10 kuruş atar. Onuncuda iki kumbara da 1 lira olmalı, ama yalnız yeşil yanar.",
+    "en": "Each press drops in 10 cents. At the tenth both boxes should hold 1, but only the green LED lights."
+   },
+   "pins": [
+    [
+     "coin",
+     "1"
+    ],
+    [
+     "pico",
+     "GP15"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Ekran yalan mı söylüyor?",
+    "en": "Does the screen lie?"
+   },
+   "text": {
+    "tr": "{:.2f} sayıyı iki basamağa yuvarlar ve 1.00 yazar. Yedi basamak istersen gerçek ortaya çıkar: 1.0000001.",
+    "en": "{:.2f} rounds the number to two places and shows 1.00. Ask for seven places and the truth comes out: 1.0000001."
+   }
+  },
+  {
+   "title": {
+    "tr": "Neden?",
+    "en": "Why?"
+   },
+   "text": {
+    "tr": "Kart sayıları ikilik düzende tutar. Orada 0,1 de, bizdeki 1/3 gibi, bitmeyen bir kesirdir ve sonu kesilir. Küçük hata her toplamada büyür.",
+    "en": "The board keeps numbers in base two. There 0.1 never ends, like 1/3 in our numbers, and its tail is cut off. The small error grows with each sum."
+   }
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "from machine import Pin\nfrom time import sleep_ms\n\ncoin = Pin(15, Pin.IN, Pin.PULL_UP)\nred = Pin(13, Pin.OUT)\ngreen = Pin(14, Pin.OUT)\n\nmoney = 0.0\ncents = 0\nprint('Düğmeye on kez bas')\n\nwhile True:\n    if not coin.value():\n        money += 0.1\n        cents += 10\n        print('{:.2f} = {:.7f}'.format(money, money), money == 1, '|', cents, cents == 100)\n        red.value(money == 1)\n        green.value(cents == 100)\n        while not coin.value():\n            sleep_ms(20)\n    sleep_ms(20)\n",
+  "en": "from machine import Pin\nfrom time import sleep_ms\n\ncoin = Pin(15, Pin.IN, Pin.PULL_UP)\nred = Pin(13, Pin.OUT)\ngreen = Pin(14, Pin.OUT)\n\nmoney = 0.0\ncents = 0\nprint('Press the button ten times')\n\nwhile True:\n    if not coin.value():\n        money += 0.1\n        cents += 10\n        print('{:.2f} = {:.7f}'.format(money, money), money == 1, '|', cents, cents == 100)\n        red.value(money == 1)\n        green.value(cents == 100)\n        while not coin.value():\n            sleep_ms(20)\n    sleep_ms(20)\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Sıcaklık gibi kesirli bir değeri 1 ile karşılaştıracaksan ne yazarsın?",
+    "en": "You have to compare a value with a fraction, such as a temperature, with 1. What do you write?"
+   },
+   "answer": {
+    "tr": "Tam eşitlik yerine yakınlık sor: abs(money - 1) < 0.001. Paranın ise en küçük parçasını tam sayıyla say.",
+    "en": "Ask for near instead of equal: abs(money - 1) < 0.001. And count money in whole numbers of its smallest piece."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.2,
+   "said": "ten times",
+   "lit": {
+    "float": false,
+    "whole": false
+   }
+  },
+  {
+   "hold": {
+    "coin": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1,
+   "said": "10 False"
+  },
+  {
+   "hold": {
+    "coin": {}
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "coin": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1,
+   "said": "20 False"
+  },
+  {
+   "hold": {
+    "coin": {}
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "coin": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1,
+   "said": "30 False"
+  },
+  {
+   "hold": {
+    "coin": {}
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "coin": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1,
+   "said": "40 False"
+  },
+  {
+   "hold": {
+    "coin": {}
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "coin": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1,
+   "said": "50 False"
+  },
+  {
+   "hold": {
+    "coin": {}
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "coin": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1,
+   "said": "60 False"
+  },
+  {
+   "hold": {
+    "coin": {}
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "coin": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1,
+   "said": "70 False"
+  },
+  {
+   "hold": {
+    "coin": {}
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "coin": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1,
+   "said": "80 False"
+  },
+  {
+   "hold": {
+    "coin": {}
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "coin": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1,
+   "said": "90 False"
+  },
+  {
+   "hold": {
+    "coin": {}
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "coin": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1,
+   "said": "1.00 = 1.0000001 False | 100 True",
+   "lit": {
+    "float": false,
+    "whole": true
+   }
+  },
+  {
+   "hold": {
+    "coin": {}
+   },
+   "run": 0.1,
+   "lit": {
+    "float": false,
+    "whole": true
+   }
+  }
+ ]
+}

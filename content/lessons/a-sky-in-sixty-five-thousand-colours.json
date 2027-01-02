@@ -1,0 +1,163 @@
+{
+ "id": "a-sky-in-sixty-five-thousand-colours",
+ "order": 965,
+ "minutes": 50,
+ "topic": "displays",
+ "level": "advanced",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "65 bin renkli gökyüzü",
+  "en": "A sky in 65 thousand colours"
+ },
+ "summary": {
+  "tr": "Her satıra iki renk arasında bir ton verip gökyüzünü geceden gün batımına kadar boyarsın, hem de kütüphane dosyası olmadan. BOOT düğmesi saati ilerletir.",
+  "en": "Each row gets a colour between two others, and so you paint the sky from night to sunset, without any library file. The button BOOT moves the clock on."
+ },
+ "project": {
+  "format": 1,
+  "name": "A sky in 65 thousand colours",
+  "items": [
+   {
+    "uid": "feather",
+    "item": "adafruit/feather-esp32-s3-tft",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": []
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Kablo yok",
+    "en": "No wires"
+   },
+   "text": {
+    "tr": "240 x 135 noktalı ekran kartın üstündedir. GPIO21 beslemesini, GPIO45 ışığını açar.",
+    "en": "The display of 240 x 135 dots sits on the board. GPIO21 switches its power on and GPIO45 its light."
+   }
+  },
+  {
+   "title": {
+    "tr": "Komut mu veri mi?",
+    "en": "Command or data?"
+   },
+   "text": {
+    "tr": "Ekrana SPI ile bayt gider. DC pini 0 iken bayt komuttur, 1 iken o komutun verisi. Uyandırmak için beş komut yeter.",
+    "en": "Bytes go to the display over SPI. While the pin DC is 0 a byte is a command, while it is 1 it is data. Five commands are enough to wake the display."
+   }
+  },
+  {
+   "title": {
+    "tr": "Renk 16 bittir",
+    "en": "A colour has 16 bits"
+   },
+   "text": {
+    "tr": "Kırmızıya 5, yeşile 6, maviye 5 bit düşer: 65536 renk. Ekran önce büyük baytı ister, FrameBuffer küçüğü öne koyar; colour bu yüzden baytları yer değiştirir.",
+    "en": "Red gets 5 bits, green 6 and blue 5: 65536 colours. The display wants the high byte first, FrameBuffer puts the low one first, so colour swaps the two."
+   }
+  },
+  {
+   "title": {
+    "tr": "İki rengin arası",
+    "en": "Between two colours"
+   },
+   "text": {
+    "tr": "mix iki rengin arasındaki bir rengi bulur. Önce saate göre iki gökyüzünü, sonra satıra göre üstle altı karıştırır.",
+    "en": "mix finds a colour between two others. First it mixes two skies by the hour, then top and bottom by the row."
+   }
+  },
+  {
+   "title": {
+    "tr": "Resmi bellekte boya",
+    "en": "Paint in memory"
+   },
+   "text": {
+    "tr": "240 x 135 x 2 = 64800 bayt. Resim bellekte biter, sonra hepsi birden gider: 40 MHz ile 13 ms. Göz bunu titreme olarak görmez.",
+    "en": "240 x 135 x 2 = 64800 bytes. The picture is finished in memory and then goes out at once: 13 ms at 40 MHz. Your eye sees no flicker."
+   }
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "from time import sleep_ms\nfrom machine import SPI, Pin\nfrom framebuf import RGB565, FrameBuffer\n\nWIDE, HIGH = 240, 135\n\n# Saat, üstteki renk, alttaki renk (kırmızı, yeşil, mavi)\nSKIES = (\n    (0, (0, 0, 16), (8, 8, 48)),\n    (5, (8, 8, 56), (72, 40, 88)),\n    (7, (64, 112, 200), (255, 176, 96)),\n    (12, (24, 104, 232), (168, 216, 255)),\n    (17, (56, 120, 216), (248, 224, 168)),\n    (19, (64, 32, 96), (255, 96, 32)),\n    (21, (0, 0, 32), (40, 24, 72)),\n    (24, (0, 0, 16), (8, 8, 48)))\n\nPin(21, Pin.OUT, value=1)\nPin(45, Pin.OUT, value=1)\nselect, mode = Pin(7, Pin.OUT, value=1), Pin(39, Pin.OUT)\nreset = Pin(40, Pin.OUT, value=0)\nbutton = Pin(0, Pin.IN, Pin.PULL_UP)\nspi = SPI(1, baudrate=40_000_000, sck=Pin(36), mosi=Pin(35))\ndots = bytearray(WIDE * HIGH * 2)\nscreen = FrameBuffer(dots, WIDE, HIGH, RGB565)\n\n\ndef tell(command, data=b''):\n    select.off()\n    mode.off()\n    spi.write(bytes([command]))\n    mode.on()\n    spi.write(data)\n    select.on()\n\n\ndef wake():\n    sleep_ms(10)\n    reset.on()\n    sleep_ms(120)\n    tell(0x11)             # uyan\n    sleep_ms(120)\n    tell(0x3A, b'\\x55')     # 16 bit renk\n    tell(0x36, b'\\x60')     # yan çevir\n    tell(0x21)             # renkler ters değil\n    tell(0x29)             # görüntüyü aç\n    tell(0x2A, bytes([0, 40, 1, 23]))    # sütun 40-279\n    tell(0x2B, bytes([0, 53, 0, 187]))   # satır 53-187\n\n\ndef colour(red, green, blue):\n    value = (red & 0xF8) << 8 | (green & 0xFC) << 3 | blue >> 3\n    return (value & 0xFF) << 8 | value >> 8\n\n\ndef mix(a, b, part, whole):\n    return tuple(p + (q - p) * part // whole for p, q in zip(a, b))\n\n\ndef paint(hour):\n    for (start, top, low), (end, next_top, next_low) in zip(SKIES, SKIES[1:]):\n        if start <= hour < end:\n            top = mix(top, next_top, hour - start, end - start)\n            low = mix(low, next_low, hour - start, end - start)\n            break\n    for y in range(HIGH):\n        screen.hline(0, y, WIDE, colour(*mix(top, low, y, HIGH)))\n    if 6 <= hour <= 19:\n        # Güneş 13'te en yüksektedir\n        screen.ellipse((hour - 5) * 16, 30 + 2 * (hour - 13) ** 2, 12, 12, colour(255, 240, 128), True)\n    screen.text('{:02}:00'.format(hour), 4, 4, colour(255, 255, 255))\n    tell(0x2C, dots)\n\n\nwake()\nhour = 5\nwhile True:\n    paint(hour)\n    print('Saat', hour)\n    while button.value():\n        sleep_ms(20)\n    sleep_ms(200)\n    hour = (hour + 1) % 24\n",
+  "en": "from time import sleep_ms\nfrom machine import SPI, Pin\nfrom framebuf import RGB565, FrameBuffer\n\nWIDE, HIGH = 240, 135\n\n# Hour, colour at the top, colour at the bottom (red, green, blue)\nSKIES = (\n    (0, (0, 0, 16), (8, 8, 48)),\n    (5, (8, 8, 56), (72, 40, 88)),\n    (7, (64, 112, 200), (255, 176, 96)),\n    (12, (24, 104, 232), (168, 216, 255)),\n    (17, (56, 120, 216), (248, 224, 168)),\n    (19, (64, 32, 96), (255, 96, 32)),\n    (21, (0, 0, 32), (40, 24, 72)),\n    (24, (0, 0, 16), (8, 8, 48)))\n\nPin(21, Pin.OUT, value=1)\nPin(45, Pin.OUT, value=1)\nselect, mode = Pin(7, Pin.OUT, value=1), Pin(39, Pin.OUT)\nreset = Pin(40, Pin.OUT, value=0)\nbutton = Pin(0, Pin.IN, Pin.PULL_UP)\nspi = SPI(1, baudrate=40_000_000, sck=Pin(36), mosi=Pin(35))\ndots = bytearray(WIDE * HIGH * 2)\nscreen = FrameBuffer(dots, WIDE, HIGH, RGB565)\n\n\ndef tell(command, data=b''):\n    select.off()\n    mode.off()\n    spi.write(bytes([command]))\n    mode.on()\n    spi.write(data)\n    select.on()\n\n\ndef wake():\n    sleep_ms(10)\n    reset.on()\n    sleep_ms(120)\n    tell(0x11)             # wake up\n    sleep_ms(120)\n    tell(0x3A, b'\\x55')     # 16 bits for a colour\n    tell(0x36, b'\\x60')     # turned on its side\n    tell(0x21)             # colours the right way round\n    tell(0x29)             # picture on\n    tell(0x2A, bytes([0, 40, 1, 23]))    # columns 40 to 279\n    tell(0x2B, bytes([0, 53, 0, 187]))   # rows 53 to 187\n\n\ndef colour(red, green, blue):\n    value = (red & 0xF8) << 8 | (green & 0xFC) << 3 | blue >> 3\n    return (value & 0xFF) << 8 | value >> 8\n\n\ndef mix(a, b, part, whole):\n    return tuple(p + (q - p) * part // whole for p, q in zip(a, b))\n\n\ndef paint(hour):\n    for (start, top, low), (end, next_top, next_low) in zip(SKIES, SKIES[1:]):\n        if start <= hour < end:\n            top = mix(top, next_top, hour - start, end - start)\n            low = mix(low, next_low, hour - start, end - start)\n            break\n    for y in range(HIGH):\n        screen.hline(0, y, WIDE, colour(*mix(top, low, y, HIGH)))\n    if 6 <= hour <= 19:\n        # The sun is highest at 13 o'clock\n        screen.ellipse((hour - 5) * 16, 30 + 2 * (hour - 13) ** 2, 12, 12, colour(255, 240, 128), True)\n    screen.text('{:02}:00'.format(hour), 4, 4, colour(255, 255, 255))\n    tell(0x2C, dots)\n\n\nwake()\nhour = 5\nwhile True:\n    paint(hour)\n    print('Hour', hour)\n    while button.value():\n        sleep_ms(20)\n    sleep_ms(200)\n    hour = (hour + 1) % 24\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Ekranda kırmızı yerine mavi görsen neyi denersin?",
+    "en": "The display shows blue where you want red. What do you try?"
+   },
+   "answer": {
+    "tr": "0x36 komutunun verisine 0x08 ekle: 0x68. Aynı çipi kullanan bazı ekranlarda kırmızı ile mavi yer değiştirmiştir.",
+    "en": "Add 0x08 to the data of the command 0x36: 0x68. On some displays with the same chip red and blue have changed places."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.6,
+   "said": "Hour 5",
+   "drawn": {
+    "feather": [
+     50,
+     100
+    ]
+   }
+  },
+  {
+   "hold": {
+    "feather": {
+     "pressed": [
+      "GPIO0"
+     ]
+    }
+   },
+   "run": 0.25,
+   "said": "Hour 6",
+   "changed": [
+    "feather"
+   ]
+  },
+  {
+   "hold": {
+    "feather": {}
+   },
+   "run": 0.3,
+   "unsaid": "Hour 8"
+  },
+  {
+   "hold": {
+    "feather": {
+     "pressed": [
+      "GPIO0"
+     ]
+    }
+   },
+   "run": 1.9,
+   "said": [
+    "Hour 8",
+    "Hour 13"
+   ],
+   "changed": [
+    "feather"
+   ]
+  },
+  {
+   "hold": {
+    "feather": {}
+   },
+   "run": 0.5,
+   "drawn": {
+    "feather": [
+     90,
+     100
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,143 @@
+{
+ "id": "letters-of-five-digits",
+ "order": 960,
+ "minutes": 35,
+ "topic": "displays",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Karınca harfler",
+  "en": "Letters as small as ants"
+ },
+ "summary": {
+  "tr": "Tırnak kadar ekrana bütün günün dersleri sığar. Kendi yazı tipini yaparsın: her harf yalnız beş basamaklı bir sayıdır.",
+  "en": "The lessons of a whole day fit on a display as small as a fingernail. You make your own typeface: each letter is a number of just five digits."
+ },
+ "project": {
+  "format": 1,
+  "name": "Letters as small as ants",
+  "items": [
+   {
+    "uid": "tiny",
+    "item": "generic/esp32-c3-oled-042",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": []
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "72 x 40 nokta",
+    "en": "72 x 40 dots"
+   },
+   "text": {
+    "tr": "Karttaki ekrana hazır harflerle yalnız 9 harflik 5 satır sığar. 3 x 5 noktalık harflerle 18 harflik 6 satır olur. ssd1306.py dosyasını karta koy.",
+    "en": "With the ready-made letters this display holds 5 lines of 9 letters. With letters of 3 x 5 dots there are 6 lines of 18. Put the file ssd1306.py on the board."
+   }
+  },
+  {
+   "title": {
+    "tr": "Her basamak bir satır",
+    "en": "Each digit is a row"
+   },
+   "text": {
+    "tr": "0o ile başlayan sayı sekizliktir, her basamağı 3 bittir. A harfi 0o25755: 2 = .#. , 5 = #.# , 7 = ### , 5 = #.# , 5 = #.#",
+    "en": "A number that begins with 0o is octal: each digit stands for 3 bits. The letter A is 0o25755: 2 = .#. , 5 = #.# , 7 = ### , 5 = #.# , 5 = #.#"
+   }
+  },
+  {
+   "title": {
+    "tr": "Harfi sözlükte bul",
+    "en": "Look the letter up"
+   },
+   "text": {
+    "tr": "zip harflerle sayıları eşler, dict onlardan sözlük yapar. FONT.get bilmediği işarete 0 verir, boşluk böyle çıkar; Ç, Ş ve Ğ de listede yok, istersen onları sen çizersin.",
+    "en": "zip pairs the letters with the numbers and dict makes a dictionary of them. For a sign it does not know, FONT.get gives 0, and that makes a space; letters like é are missing too, and you can draw them yourself."
+   }
+  },
+  {
+   "title": {
+    "tr": "Kendi haftanı yaz",
+    "en": "Write your own week"
+   },
+   "text": {
+    "tr": "Üç saniyede bir ertesi gün gelir. % len(DAYS) cumadan sonra başa döndürür. DAYS listesine kendi ders programını yaz.",
+    "en": "Every three seconds the next day comes up. % len(DAYS) goes back to the start after Friday. Write your own timetable into DAYS."
+   }
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "from time import sleep_ms\nfrom machine import I2C, Pin\nfrom ssd1306 import SSD1306_I2C\n\nFONT = dict(zip('ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789', (\n    0o25755, 0o65656, 0o34443, 0o65556, 0o74647, 0o74644, 0o34553, 0o55755, 0o72227,\n    0o11152, 0o55655, 0o44447, 0o57755, 0o65555, 0o25552, 0o65644, 0o25563, 0o65655,\n    0o34216, 0o72222, 0o55557, 0o55552, 0o55775, 0o55255, 0o55222, 0o71247,\n    0o75557, 0o26227, 0o71747, 0o71717, 0o55711, 0o74717, 0o74757, 0o71122, 0o75757, 0o75717)))\n\nDAYS = (\n    ('PAZARTESI', 'TURKCE', 'MATEMATIK', 'MATEMATIK', 'FEN', 'MUZIK'),\n    ('SALI', 'FEN', 'FEN', 'TURKCE', 'SPOR', 'SPOR'),\n    ('CARSAMBA', 'TARIH', 'TURKCE', 'MATEMATIK', 'RESIM', 'RESIM'),\n    ('PERSEMBE', 'MATEMATIK', 'COGRAFYA', 'FEN', 'TURKCE', 'KULUP'),\n    ('CUMA', 'ROBOT KULUBU', 'TURKCE', 'MATEMATIK', 'TARIH', 'SATRANC'))\n\nscreen = SSD1306_I2C(72, 40, I2C(0, sda=Pin(5), scl=Pin(6)))\n\n\ndef write(words, x, y):\n    for letter in words:\n        digits = FONT.get(letter, 0)\n        for row in range(5):\n            bits = digits >> 3 * (4 - row) & 7\n            for column in range(3):\n                if bits & 4 >> column:\n                    screen.pixel(x + column, y + row, 1)\n        x += 4\n\n\nday = 0\nwhile True:\n    screen.fill(0)\n    for line, words in enumerate(DAYS[day]):\n        write(words if line == 0 else str(line) + ' ' + words, 0, line * 7)\n    screen.show()\n    print(DAYS[day])\n    sleep_ms(3000)\n    day = (day + 1) % len(DAYS)\n",
+  "en": "from time import sleep_ms\nfrom machine import I2C, Pin\nfrom ssd1306 import SSD1306_I2C\n\nFONT = dict(zip('ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789', (\n    0o25755, 0o65656, 0o34443, 0o65556, 0o74647, 0o74644, 0o34553, 0o55755, 0o72227,\n    0o11152, 0o55655, 0o44447, 0o57755, 0o65555, 0o25552, 0o65644, 0o25563, 0o65655,\n    0o34216, 0o72222, 0o55557, 0o55552, 0o55775, 0o55255, 0o55222, 0o71247,\n    0o75557, 0o26227, 0o71747, 0o71717, 0o55711, 0o74717, 0o74757, 0o71122, 0o75757, 0o75717)))\n\nDAYS = (\n    ('MONDAY', 'ENGLISH', 'MATHS', 'MATHS', 'SCIENCE', 'MUSIC'),\n    ('TUESDAY', 'SCIENCE', 'SCIENCE', 'ENGLISH', 'SPORT', 'SPORT'),\n    ('WEDNESDAY', 'HISTORY', 'ENGLISH', 'MATHS', 'ART', 'ART'),\n    ('THURSDAY', 'MATHS', 'GEOGRAPHY', 'SCIENCE', 'ENGLISH', 'CLUB'),\n    ('FRIDAY', 'ROBOT CLUB', 'ENGLISH', 'MATHS', 'HISTORY', 'CHESS'))\n\nscreen = SSD1306_I2C(72, 40, I2C(0, sda=Pin(5), scl=Pin(6)))\n\n\ndef write(words, x, y):\n    for letter in words:\n        digits = FONT.get(letter, 0)\n        for row in range(5):\n            bits = digits >> 3 * (4 - row) & 7\n            for column in range(3):\n                if bits & 4 >> column:\n                    screen.pixel(x + column, y + row, 1)\n        x += 4\n\n\nday = 0\nwhile True:\n    screen.fill(0)\n    for line, words in enumerate(DAYS[day]):\n        write(words if line == 0 else str(line) + ' ' + words, 0, line * 7)\n    screen.show()\n    print(DAYS[day])\n    sleep_ms(3000)\n    day = (day + 1) % len(DAYS)\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "+ işaretinin sayısı ne olur? Ortadaki satırı dolu, üstündeki ve altındaki tek noktalı düşün.",
+    "en": "What is the number of a + sign? Think of a full middle row with a single dot above and below it."
+   },
+   "answer": {
+    "tr": "0o02720. Boş satır 0, ortası yanan satır 2, dolu satır 7'dir. Harf listesine '+' eklemeyi de unutma.",
+    "en": "0o02720. An empty row is 0, a row with its middle lit is 2, a full one is 7. Do not forget to add '+' to the list of letters."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.3,
+   "said": [
+    "MONDAY",
+    "MUSIC"
+   ],
+   "drawn": {
+    "tiny": [
+     6,
+     18
+    ]
+   }
+  },
+  {
+   "run": 2.5,
+   "unsaid": "TUESDAY"
+  },
+  {
+   "run": 0.5,
+   "said": [
+    "TUESDAY",
+    "SPORT"
+   ],
+   "changed": [
+    "tiny"
+   ],
+   "drawn": {
+    "tiny": [
+     6,
+     18
+    ]
+   }
+  },
+  {
+   "run": 9,
+   "said": [
+    "WEDNESDAY",
+    "THURSDAY",
+    "FRIDAY"
+   ],
+   "changed": [
+    "tiny"
+   ]
+  },
+  {
+   "run": 3,
+   "said": "MONDAY",
+   "changed": [
+    "tiny"
+   ]
+  }
+ ]
+}

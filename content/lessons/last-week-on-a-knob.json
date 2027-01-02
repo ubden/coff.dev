@@ -1,0 +1,288 @@
+{
+ "id": "last-week-on-a-knob",
+ "order": 1017,
+ "minutes": 45,
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Geçen hafta düğmenin ucunda",
+  "en": "Last week on a knob"
+ },
+ "summary": {
+  "tr": "Günlükteki sıcaklıklar çubuk olur. Düğmeyi sola çevirince dünü, biraz daha çevirince önceki günü görürsün.",
+  "en": "The temperatures of a diary become bars. Turn the knob to the left and you see yesterday, turn it further and you see the day before."
+ },
+ "project": {
+  "format": 1,
+  "name": "Last week on a knob",
+  "items": [
+   {
+    "uid": "pi",
+    "item": "raspberry-pi/4-model-b",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "oled",
+    "item": "generic/ssd1306-128x64-i2c",
+    "at": [
+     -55.3,
+     19.35
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "knob",
+    "item": "generic/rotary-encoder-ky-040",
+    "at": [
+     31.05,
+     -56.475
+    ],
+    "rot": 90
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "oled",
+     "GND"
+    ],
+    "to": [
+     "pi",
+     "GND1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "oled",
+     "VCC"
+    ],
+    "to": [
+     "pi",
+     "3V3_1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "oled",
+     "SDA"
+    ],
+    "to": [
+     "pi",
+     "GPIO2"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "oled",
+     "SCL"
+    ],
+    "to": [
+     "pi",
+     "GPIO3"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "knob",
+     "VCC"
+    ],
+    "to": [
+     "pi",
+     "3V3_2"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "knob",
+     "GND"
+    ],
+    "to": [
+     "pi",
+     "GND3"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "knob",
+     "CLK"
+    ],
+    "to": [
+     "pi",
+     "GPIO17"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "knob",
+     "DT"
+    ],
+    "to": [
+     "pi",
+     "GPIO27"
+    ],
+    "color": "white"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Düğme ve ekran",
+    "en": "Knob and display"
+   },
+   "text": {
+    "tr": "Bu düğmenin başı sonu yoktur. Her tıkta CLK ve DT sırayla değişir; RotaryEncoder yönü bundan anlar. Tıkları arka planda sayar, döngü yalnız son günü çizer.",
+    "en": "This knob has no beginning and no end. At every click CLK and DT change one after the other, and RotaryEncoder knows the direction from that. It counts the clicks in the background; the loop draws only the last day."
+   },
+   "pins": [
+    [
+     "knob",
+     "CLK"
+    ],
+    [
+     "knob",
+     "DT"
+    ],
+    [
+     "oled",
+     "SDA"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Denemek için bir hafta",
+    "en": "A week to try it with"
+   },
+   "text": {
+    "tr": "Dosya yoksa program yedi günlük örnek veri üretir: gece soğuk, öğleden sonra sıcak. Kendi günlüğün varsa aynı biçimde kaydet: gün, saat, derece.",
+    "en": "If there is no file, the program makes seven days of sample data: cold at night, warm in the afternoon. If you have a diary of your own, save it the same way: day, hour, degrees."
+   },
+   "pins": [
+    [
+     "pi",
+     "5V_1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Güne göre ayır",
+    "en": "Sort it by day"
+   },
+   "text": {
+    "tr": "defaultdict(dict), her gün için boş bir sözlük açar. Satırlar okundukça o günün saatlerine yerleşir. Böyle bir dosyada bir yıl, yani 8760 satır da bir anda okunur.",
+    "en": "defaultdict(dict) opens an empty dictionary for each day. Row by row the values find their day and hour. A whole year, 8760 rows, is read in a moment too."
+   },
+   "pins": [
+    [
+     "knob",
+     "VCC"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Çubukları sığdır",
+    "en": "Make the bars fit"
+   },
+   "text": {
+    "tr": "Haftanın en soğuğu en alta, en sıcağı en üste gelir. Her çubuk bir saattir, 24 çubuk 120 nokta tutar. Ölçek bütün hafta aynı olduğu için günleri karşılaştırabilirsin.",
+    "en": "The coldest hour of the week is at the bottom, the warmest at the top. Each bar is one hour, and 24 bars take 120 dots. The scale is the same for all days, so you can compare them."
+   },
+   "pins": [
+    [
+     "oled",
+     "SCL"
+    ]
+   ]
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "import csv\nimport math\nfrom collections import defaultdict\nfrom datetime import date, timedelta\nfrom pathlib import Path\nfrom statistics import mean\nfrom time import sleep\nimport adafruit_ssd1306\nimport board\nfrom gpiozero import RotaryEncoder\nfrom PIL import Image, ImageDraw\n\nFILE = Path.home() / \"week.csv\"\nif not FILE.exists():\n    with open(FILE, \"w\", newline=\"\") as file:\n        for ago in range(6, -1, -1):\n            for hour in range(24):\n                warmth = 12 + ago % 4 * 2 + 5 * math.sin((hour - 9) / 24 * 2 * math.pi)\n                csv.writer(file).writerow([date.today() - timedelta(days=ago), hour, round(warmth, 1)])\n\ndays = defaultdict(dict)\nwith open(FILE, newline=\"\") as file:\n    for day, hour, warmth in csv.reader(file):\n        days[day][int(hour)] = float(warmth)\nnames = sorted(days)\neverything = [warmth for hours in days.values() for warmth in hours.values()]\ncoldest, warmest = min(everything), max(everything)\n\noled = adafruit_ssd1306.SSD1306_I2C(128, 64, board.I2C())\nknob = RotaryEncoder(17, 27, max_steps=0)\n\ndef show(name):\n    hours = days[name]\n    picture = Image.new(\"1\", (128, 64))\n    pen = ImageDraw.Draw(picture)\n    pen.text((0, -2), f\"{name}  {max(hours.values()):.0f} °C\", fill=1)\n    for hour, warmth in hours.items():\n        height = 2 + round(48 * (warmth - coldest) / (warmest - coldest))\n        pen.rectangle((4 + hour * 5, 63 - height, 7 + hour * 5, 63), fill=1)\n    oled.image(picture)\n    oled.show()\n    print(f\"{name}: {min(hours.values())} ... {max(hours.values())}, ortalama {mean(hours.values()):.1f} °C\")\n\nshown = None\nwhile True:\n    # 0 son gün, -1 ondan önceki\n    knob.steps = max(1 - len(names), min(0, knob.steps))\n    if knob.steps != shown:\n        shown = knob.steps\n        show(names[shown - 1])\n    sleep(0.02)\n",
+  "en": "import csv\nimport math\nfrom collections import defaultdict\nfrom datetime import date, timedelta\nfrom pathlib import Path\nfrom statistics import mean\nfrom time import sleep\nimport adafruit_ssd1306\nimport board\nfrom gpiozero import RotaryEncoder\nfrom PIL import Image, ImageDraw\n\nFILE = Path.home() / \"week.csv\"\nif not FILE.exists():\n    with open(FILE, \"w\", newline=\"\") as file:\n        for ago in range(6, -1, -1):\n            for hour in range(24):\n                warmth = 12 + ago % 4 * 2 + 5 * math.sin((hour - 9) / 24 * 2 * math.pi)\n                csv.writer(file).writerow([date.today() - timedelta(days=ago), hour, round(warmth, 1)])\n\ndays = defaultdict(dict)\nwith open(FILE, newline=\"\") as file:\n    for day, hour, warmth in csv.reader(file):\n        days[day][int(hour)] = float(warmth)\nnames = sorted(days)\neverything = [warmth for hours in days.values() for warmth in hours.values()]\ncoldest, warmest = min(everything), max(everything)\n\noled = adafruit_ssd1306.SSD1306_I2C(128, 64, board.I2C())\nknob = RotaryEncoder(17, 27, max_steps=0)\n\ndef show(name):\n    hours = days[name]\n    picture = Image.new(\"1\", (128, 64))\n    pen = ImageDraw.Draw(picture)\n    pen.text((0, -2), f\"{name}  {max(hours.values()):.0f} °C\", fill=1)\n    for hour, warmth in hours.items():\n        height = 2 + round(48 * (warmth - coldest) / (warmest - coldest))\n        pen.rectangle((4 + hour * 5, 63 - height, 7 + hour * 5, 63), fill=1)\n    oled.image(picture)\n    oled.show()\n    print(f\"{name}: {min(hours.values())} ... {max(hours.values())}, mean {mean(hours.values()):.1f} °C\")\n\nshown = None\nwhile True:\n    # 0 is the last day, -1 the one before\n    knob.steps = max(1 - len(names), min(0, knob.steps))\n    if knob.steps != shown:\n        shown = knob.steps\n        show(names[shown - 1])\n    sleep(0.02)\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Ölçek her gün için ayrı hesaplansaydı ne olurdu?",
+    "en": "What if the scale were worked out for each day on its own?"
+   },
+   "answer": {
+    "tr": "Her günün en sıcak saati ekranın tepesine değerdi. Soğuk bir gün ile sıcak bir gün aynı görünür, grafik seni yanıltırdı.",
+    "en": "The warmest hour of every day would reach the top. A cold and a warm day would look the same, and the picture would fool you."
+   }
+  }
+ ],
+ "check": [
+  {
+   "clock": "2027-02-10T09:30:00Z",
+   "run": 1.5,
+   "drawn": {
+    "oled": [
+     20,
+     60
+    ]
+   },
+   "said": "2027-02-10: 7.0 ... 17.0, mean 12.0"
+  },
+  {
+   "hold": {
+    "knob": {
+     "sense": {
+      "notches": -1
+     }
+    }
+   },
+   "run": 0.6,
+   "changed": [
+    "oled"
+   ],
+   "said": "2027-02-09: 9.0 ... 19.0"
+  },
+  {
+   "hold": {
+    "knob": {
+     "sense": {
+      "notches": -3
+     }
+    }
+   },
+   "run": 1,
+   "changed": [
+    "oled"
+   ],
+   "said": "2027-02-07"
+  },
+  {
+   "hold": {
+    "knob": {
+     "sense": {
+      "notches": 2
+     }
+    }
+   },
+   "run": 1.5,
+   "said": "2027-02-10"
+  }
+ ]
+}

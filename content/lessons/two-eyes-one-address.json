@@ -1,0 +1,560 @@
+{
+ "id": "two-eyes-one-address",
+ "order": 1006,
+ "minutes": 40,
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Aynı adreste iki göz",
+  "en": "Two eyes, one address"
+ },
+ "summary": {
+  "tr": "İki küçük ekran bir yüzün gözleri olur. İkisinin de adresi aynıdır, bu yüzden aralarına bir santral girer.",
+  "en": "Two small displays become the eyes of a face. Both have the same address, so a switchboard goes between them."
+ },
+ "project": {
+  "format": 1,
+  "name": "Two eyes, one address",
+  "items": [
+   {
+    "uid": "pi",
+    "item": "raspberry-pi/4-model-b",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     2,
+     -82.3
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "mux",
+    "item": "generic/tca9548a-module",
+    "at": [
+     20.78,
+     -75.79
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "left",
+    "item": "generic/push-button-6mm",
+    "at": [
+     57.37,
+     -59.31
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "right",
+    "item": "generic/push-button-6mm",
+    "at": [
+     70.07,
+     -59.31
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "eye0",
+    "item": "generic/ssd1306-128x64-i2c",
+    "at": [
+     -47.3,
+     17.35
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "eye1",
+    "item": "generic/ssd1306-128x64-i2c",
+    "at": [
+     108,
+     17.35
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "pi",
+     "3V3_1"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "pi",
+     "GND3"
+    ],
+    "to": [
+     "bb",
+     "L-11"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "a5"
+    ],
+    "to": [
+     "bb",
+     "L+3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "a6"
+    ],
+    "to": [
+     "bb",
+     "L-4"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "pi",
+     "GPIO2"
+    ],
+    "to": [
+     "bb",
+     "a7"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "pi",
+     "GPIO3"
+    ],
+    "to": [
+     "bb",
+     "a8"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "a9"
+    ],
+    "to": [
+     "bb",
+     "L+6"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "a10"
+    ],
+    "to": [
+     "bb",
+     "L-7"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "a11"
+    ],
+    "to": [
+     "bb",
+     "L-8"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "a12"
+    ],
+    "to": [
+     "bb",
+     "L-9"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "eye0",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "L+2"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "eye0",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "eye0",
+     "SDA"
+    ],
+    "to": [
+     "bb",
+     "b13"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "eye0",
+     "SCL"
+    ],
+    "to": [
+     "bb",
+     "b14"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "eye1",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "L+25"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "eye1",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "L-25"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "eye1",
+     "SDA"
+    ],
+    "to": [
+     "bb",
+     "b15"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w18",
+    "from": [
+     "eye1",
+     "SCL"
+    ],
+    "to": [
+     "bb",
+     "b16"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w19",
+    "from": [
+     "pi",
+     "GPIO23"
+    ],
+    "to": [
+     "bb",
+     "a21"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w20",
+    "from": [
+     "bb",
+     "a23"
+    ],
+    "to": [
+     "bb",
+     "L-18"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w21",
+    "from": [
+     "pi",
+     "GPIO24"
+    ],
+    "to": [
+     "bb",
+     "a26"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w22",
+    "from": [
+     "bb",
+     "a28"
+    ],
+    "to": [
+     "bb",
+     "L-22"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Aynı ad, iki kişi",
+    "en": "Two with the same name"
+   },
+   "text": {
+    "tr": "Bu ekranların I2C adresi 0x3C'dir. İkisini aynı tellere takarsan Pi birine yazınca ikisi de dinler ve aynı resmi gösterir.",
+    "en": "The I2C address of these displays is 0x3C. On the same wires both listen when the Pi writes to one, and both show the same picture."
+   },
+   "pins": [
+    [
+     "eye0",
+     "SDA"
+    ],
+    [
+     "eye1",
+     "SDA"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Santrali tak",
+    "en": "Put in the switchboard"
+   },
+   "text": {
+    "tr": "TCA9548A'nın 8 kapısı vardır. Birinci ekran SD0 ve SC0'a, ikincisi SD1 ve SC1'e gider. Pi'nin telleri SDA ve SCL'ye gelir, RST 3,3 V'ta durur.",
+    "en": "The TCA9548A has 8 doors. The first display goes to SD0 and SC0, the second to SD1 and SC1. The wires of the Pi go to SDA and SCL, and RST stays at 3.3 V."
+   },
+   "pins": [
+    [
+     "mux",
+     "SDA"
+    ],
+    [
+     "mux",
+     "SCL"
+    ],
+    [
+     "mux",
+     "SD0"
+    ],
+    [
+     "mux",
+     "SD1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Kapıyı seç",
+    "en": "Choose the door"
+   },
+   "text": {
+    "tr": "Santralin kendi adresi 0x70'tir. Ona tek bir sayı gönderirsin: 1 birinci kapıyı, 2 ikinci kapıyı açar. 1 << n, n. kapının sayısıdır.",
+    "en": "The switchboard has an address of its own, 0x70. You send it one number: 1 opens the first door, 2 the second. 1 << n is the number of door n."
+   },
+   "pins": [
+    [
+     "mux",
+     "A0"
+    ],
+    [
+     "mux",
+     "A1"
+    ],
+    [
+     "mux",
+     "A2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Gözleri çiz",
+    "en": "Draw the eyes"
+   },
+   "text": {
+    "tr": "Pillow resmi önce hafızada çizer: beyaz daire, içine siyah bebek. Kapak, üstten inen siyah bir dikdörtgendir. Sonra resim ekrana gider.",
+    "en": "Pillow first draws the picture in memory: a white circle with a black pupil in it. The lid is a black box that comes down from the top. Then the picture goes to the display."
+   },
+   "pins": [
+    [
+     "eye0",
+     "SCL"
+    ],
+    [
+     "eye1",
+     "SCL"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Göz kırp",
+    "en": "Wink"
+   },
+   "text": {
+    "tr": "Sol düğme sola, sağ düğme sağa baktırır. İkisine birden basarsan yüz sana göz kırpar.",
+    "en": "The left button makes it look left, the right one right. Press both and the face winks at you."
+   },
+   "pins": [
+    [
+     "left",
+     "2"
+    ],
+    [
+     "right",
+     "2"
+    ]
+   ]
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "import adafruit_ssd1306\nimport board\nfrom gpiozero import Button\nfrom PIL import Image, ImageDraw\n\nSWITCHBOARD = 0x70\ni2c = board.I2C()\nleft, right = Button(23), Button(24)\n\ndef choose(door):\n    i2c.writeto(SWITCHBOARD, bytes([1 << door]))\n\neyes = []\nfor door in (0, 1):\n    choose(door)\n    eyes.append(adafruit_ssd1306.SSD1306_I2C(128, 64, i2c))\n\ndef draw(door, look, closed):\n    picture = Image.new(\"1\", (128, 64))\n    pen = ImageDraw.Draw(picture)\n    pen.ellipse((34, 2, 94, 62), fill=1)\n    x = 64 + 16 * look\n    pen.ellipse((x - 11, 21, x + 11, 43), fill=0)\n    if closed:\n        pen.rectangle((0, 0, 127, 52), fill=0)  # göz kapağı\n    choose(door)\n    eyes[door].image(picture)\n    eyes[door].show()\n\nshown = None\nwhile True:\n    wish = (left.is_pressed, right.is_pressed)\n    if wish != shown:\n        wink = all(wish)\n        look = 0 if wink else wish[1] - wish[0]\n        draw(0, look, False)\n        draw(1, look, wink)\n        shown = wish\n",
+  "en": "import adafruit_ssd1306\nimport board\nfrom gpiozero import Button\nfrom PIL import Image, ImageDraw\n\nSWITCHBOARD = 0x70\ni2c = board.I2C()\nleft, right = Button(23), Button(24)\n\ndef choose(door):\n    i2c.writeto(SWITCHBOARD, bytes([1 << door]))\n\neyes = []\nfor door in (0, 1):\n    choose(door)\n    eyes.append(adafruit_ssd1306.SSD1306_I2C(128, 64, i2c))\n\ndef draw(door, look, closed):\n    picture = Image.new(\"1\", (128, 64))\n    pen = ImageDraw.Draw(picture)\n    pen.ellipse((34, 2, 94, 62), fill=1)\n    x = 64 + 16 * look\n    pen.ellipse((x - 11, 21, x + 11, 43), fill=0)\n    if closed:\n        pen.rectangle((0, 0, 127, 52), fill=0)  # the lid\n    choose(door)\n    eyes[door].image(picture)\n    eyes[door].show()\n\nshown = None\nwhile True:\n    wish = (left.is_pressed, right.is_pressed)\n    if wish != shown:\n        wink = all(wish)\n        look = 0 if wink else wish[1] - wish[0]\n        draw(0, look, False)\n        draw(1, look, wink)\n        shown = wish\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Santrale 3 gönderirsen ne olur?",
+    "en": "What happens if you send 3 to the switchboard?"
+   },
+   "answer": {
+    "tr": "3 = 1 + 2, yani iki kapı birden açılır. Yazdığın resim iki gözde de görünür; bu, ikisini birlikte silmek için işe yarar.",
+    "en": "3 = 1 + 2, so both doors are open. What you write then appears in both eyes, which is useful to clear them together."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 1.2,
+   "drawn": {
+    "eye0": [
+     25,
+     35
+    ],
+    "eye1": [
+     25,
+     35
+    ]
+   }
+  },
+  {
+   "hold": {
+    "left": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.4,
+   "changed": [
+    "eye0",
+    "eye1"
+   ],
+   "drawn": {
+    "eye0": [
+     25,
+     35
+    ],
+    "eye1": [
+     25,
+     35
+    ]
+   }
+  },
+  {
+   "hold": {
+    "right": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.4,
+   "changed": [
+    "eye0",
+    "eye1"
+   ],
+   "drawn": {
+    "eye0": [
+     25,
+     35
+    ],
+    "eye1": [
+     1,
+     10
+    ]
+   }
+  },
+  {
+   "hold": {
+    "left": {},
+    "right": {}
+   },
+   "run": 0.5,
+   "drawn": {
+    "eye0": [
+     25,
+     35
+    ],
+    "eye1": [
+     25,
+     35
+    ]
+   }
+  }
+ ]
+}

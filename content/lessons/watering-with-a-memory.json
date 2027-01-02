@@ -1,0 +1,503 @@
+{
+ "id": "watering-with-a-memory",
+ "order": 1014,
+ "minutes": 45,
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Hatırlayan sulayıcı",
+  "en": "Watering with a memory"
+ },
+ "summary": {
+  "tr": "Toprak kuruyunca pompa iki saniye su verir, ama 24 saatte en çok üç kez. Program yeniden başlasa da kaç kez suladığını bilir.",
+  "en": "When the soil is dry the pump gives water for two seconds, but at most three times in 24 hours. Even after a restart the program knows how often it did."
+ },
+ "project": {
+  "format": 1,
+  "name": "Watering with a memory",
+  "items": [
+   {
+    "uid": "pi",
+    "item": "raspberry-pi/3-model-b-plus",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     13.5,
+     -82.3
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "soil",
+    "item": "generic/soil-moisture-yl-69",
+    "at": [
+     -56.5,
+     -105.15
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     25.69,
+     -47.56
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 1000
+    }
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     56.17,
+     -47.56
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 330
+    }
+   },
+   {
+    "uid": "help",
+    "item": "generic/led-5mm",
+    "at": [
+     65.3,
+     -63.04
+    ],
+    "rot": 0,
+    "props": {
+     "color": "red"
+    }
+   },
+   {
+    "uid": "driver",
+    "item": "adafruit/mosfet-driver",
+    "at": [
+     125.5,
+     -56.04
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "pump",
+    "item": "generic/mini-water-pump",
+    "at": [
+     176.9,
+     -133.45
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "cells",
+    "item": "generic/battery-aa-4",
+    "at": [
+     36.75,
+     -162.02
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "pi",
+     "3V3_1"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "pi",
+     "GND3"
+    ],
+    "to": [
+     "bb",
+     "L-9"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "soil",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "L+2"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "soil",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "soil",
+     "DO"
+    ],
+    "to": [
+     "bb",
+     "a4"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "pi",
+     "GPIO17"
+    ],
+    "to": [
+     "bb",
+     "a8"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "pi",
+     "GPIO27"
+    ],
+    "to": [
+     "bb",
+     "a16"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "a21"
+    ],
+    "to": [
+     "bb",
+     "L-16"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "pi",
+     "GPIO22"
+    ],
+    "to": [
+     "driver",
+     "In"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "L-25"
+    ],
+    "to": [
+     "driver",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "cells",
+     "+"
+    ],
+    "to": [
+     "driver",
+     "V+"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "cells",
+     "-"
+    ],
+    "to": [
+     "driver",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "driver",
+     "OUT+"
+    ],
+    "to": [
+     "pump",
+     "+"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "driver",
+     "OUT-"
+    ],
+    "to": [
+     "pump",
+     "-"
+    ],
+    "color": "white"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Kuru mu, ıslak mı?",
+    "en": "Dry or wet?"
+   },
+   "text": {
+    "tr": "Çatal toprağa girer. Modülün DO ucu kuru toprakta 1, ıslakta 0 verir; sınırı üstündeki mavi düğmeyle ayarlarsın. 1 kΩ, pin yanlışlıkla çıkış yapılırsa ikisini de korur.",
+    "en": "The fork goes into the soil. DO of the module gives 1 in dry soil and 0 in wet soil; you set the limit with the blue knob on it. 1 kΩ protects both sides if the pin is set as an output by mistake."
+   },
+   "pins": [
+    [
+     "soil",
+     "DO"
+    ],
+    [
+     "r1",
+     "1"
+    ],
+    [
+     "pi",
+     "GPIO17"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Pompanın gücü pillerden",
+    "en": "Batteries for the pump"
+   },
+   "text": {
+    "tr": "Pompa 200 mA'den fazla çeker, Pi'nin pini bunu veremez. GPIO22 yalnız MOSFET modülüne \"aç\" der, akım pillerden gelir. Pompayı suyun dışında çalıştırma.",
+    "en": "The pump takes more than 200 mA, and a pin of the Pi cannot give that. GPIO22 only tells the MOSFET module to open, and the current comes from the batteries. Do not run the pump outside the water."
+   },
+   "pins": [
+    [
+     "driver",
+     "In"
+    ],
+    [
+     "driver",
+     "OUT+"
+    ],
+    [
+     "pump",
+     "+"
+    ],
+    [
+     "cells",
+     "+"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Neden bir sınır var?",
+    "en": "Why there is a limit"
+   },
+   "text": {
+    "tr": "Çatal topraktan çıkarsa ya da bozulursa hep \"kuru\" der. Sınırsız bir program bütün suyu odaya basardı. Üç sulamadan sonra kırmızı ışık seni çağırır.",
+    "en": "If the fork falls out of the pot or breaks, it always says \"dry\". Without a limit the program would pump all the water into your room. After three times the red light calls you."
+   },
+   "pins": [
+    [
+     "help",
+     "A"
+    ],
+    [
+     "soil",
+     "DO"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Önce yaz, sonra sula",
+    "en": "Write first, then pump"
+   },
+   "text": {
+    "tr": "Her sulama water.txt dosyasına saatiyle yazılır. Satır pompadan önce yazılır; o sırada elektrik kesilse bile o sulama sayılır. Program açılınca son 24 saatin satırlarını sayar.",
+    "en": "Every watering goes into the file water.txt with its time. The line is written before the pump starts, so it counts even if the power fails just then. After a start the program counts the lines of the last 24 hours."
+   },
+   "pins": [
+    [
+     "pi",
+     "5V_1"
+    ]
+   ]
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "from datetime import datetime, timedelta\nfrom pathlib import Path\nfrom time import sleep\nfrom gpiozero import LED, DigitalInputDevice, OutputDevice\n\nDIARY = Path.home() / \"water.txt\"\nMOST = 3\nPUMP_SECONDS = 2\nSOAK_SECONDS = 2  # evde 600 yaz: su çatala geç ulaşır\n\ndry = DigitalInputDevice(17)\npump = OutputDevice(22)\ncall = LED(27)\n\ndef waterings():\n    if not DIARY.exists():\n        return 0\n    yesterday = datetime.now() - timedelta(hours=24)\n    times = [datetime.fromisoformat(line) for line in DIARY.read_text().split()]\n    return sum(time > yesterday for time in times)\n\nprint(waterings(), \"kez sulandı\")\nwhile True:\n    count = waterings()\n    call.value = dry.value and count >= MOST\n    if dry.value and count < MOST:\n        with open(DIARY, \"a\") as file:\n            file.write(datetime.now().isoformat() + \"\\n\")\n        print(\"Sulama\", count + 1)\n        pump.on()\n        sleep(PUMP_SECONDS)\n        pump.off()\n        sleep(SOAK_SECONDS)\n    sleep(0.5)\n",
+  "en": "from datetime import datetime, timedelta\nfrom pathlib import Path\nfrom time import sleep\nfrom gpiozero import LED, DigitalInputDevice, OutputDevice\n\nDIARY = Path.home() / \"water.txt\"\nMOST = 3\nPUMP_SECONDS = 2\nSOAK_SECONDS = 2  # at home write 600: the water takes time to reach the fork\n\ndry = DigitalInputDevice(17)\npump = OutputDevice(22)\ncall = LED(27)\n\ndef waterings():\n    if not DIARY.exists():\n        return 0\n    yesterday = datetime.now() - timedelta(hours=24)\n    times = [datetime.fromisoformat(line) for line in DIARY.read_text().split()]\n    return sum(time > yesterday for time in times)\n\nprint(waterings(), \"waterings in the last 24 hours\")\nwhile True:\n    count = waterings()\n    call.value = dry.value and count >= MOST\n    if dry.value and count < MOST:\n        with open(DIARY, \"a\") as file:\n            file.write(datetime.now().isoformat() + \"\\n\")\n        print(\"Watering\", count + 1)\n        pump.on()\n        sleep(PUMP_SECONDS)\n        pump.off()\n        sleep(SOAK_SECONDS)\n    sleep(0.5)\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Pompa açıkken program hata verip durursa ne olur?",
+    "en": "What if the program stops with an error while the pump is running?"
+   },
+   "answer": {
+    "tr": "gpiozero program biterken bütün pinleri bırakır, pompa durur. Ama Pi donarsa pin açık kalır; bu yüzden su kabını saksıdan taşmayacak kadar küçük seç.",
+    "en": "gpiozero lets go of all pins when a program ends, so the pump stops. But if the Pi freezes the pin stays on, so choose a water bowl too small to flood the room."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "soil": {
+     "sense": {
+      "moisture": 95
+     }
+    }
+   },
+   "run": 0.6,
+   "said": "0 waterings",
+   "milliamps": {
+    "pump.+": [
+     -1,
+     1
+    ]
+   },
+   "lit": {
+    "help": false
+   }
+  },
+  {
+   "hold": {
+    "soil": {
+     "sense": {
+      "moisture": 5
+     }
+    }
+   },
+   "run": 1,
+   "said": "Watering 1",
+   "milliamps": {
+    "pump.+": [
+     120,
+     300
+    ]
+   }
+  },
+  {
+   "run": 1.7,
+   "milliamps": {
+    "pump.+": [
+     -1,
+     1
+    ]
+   }
+  },
+  {
+   "hold": {
+    "soil": {
+     "sense": {
+      "moisture": 95
+     }
+    }
+   },
+   "run": 2.5,
+   "unsaid": "Watering 2",
+   "milliamps": {
+    "pump.+": [
+     -1,
+     1
+    ]
+   }
+  },
+  {
+   "hold": {
+    "soil": {
+     "sense": {
+      "moisture": 5
+     }
+    }
+   },
+   "run": 10,
+   "said": [
+    "Watering 2",
+    "Watering 3"
+   ],
+   "unsaid": "Watering 4",
+   "milliamps": {
+    "pump.+": [
+     -1,
+     1
+    ]
+   },
+   "lit": {
+    "help": true
+   }
+  },
+  {
+   "hold": {
+    "pi": {
+     "pressed": [
+      "RESET"
+     ]
+    }
+   },
+   "run": 0.3
+  },
+  {
+   "hold": {
+    "pi": {}
+   },
+   "run": 1.5,
+   "said": "3 waterings",
+   "unsaid": "Watering",
+   "milliamps": {
+    "pump.+": [
+     -1,
+     1
+    ]
+   },
+   "lit": {
+    "help": true
+   }
+  }
+ ]
+}

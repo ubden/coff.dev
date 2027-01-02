@@ -1,0 +1,629 @@
+{
+ "id": "which-cup-is-warmer",
+ "order": 1043,
+ "minutes": 25,
+ "topic": "sensors",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Hangi bardak daha sıcak?",
+  "en": "Which cup is warmer?"
+ },
+ "summary": {
+  "tr": "İki sensörün farkını bir op-amp on kat büyütür; beyaz ışık sol, mavi ışık sağ bardağı gösterir.",
+  "en": "An op-amp makes the difference of two sensors ten times larger; white points to the left cup, blue to the right one."
+ },
+ "project": {
+  "format": 1,
+  "name": "Which cup is warmer?",
+  "items": [
+   {
+    "uid": "adapter",
+    "item": "mean-well/sga12e05-p1j",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-830",
+    "at": [
+     142,
+     -30
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "left",
+    "item": "microchip/mcp9701a-e-to",
+    "at": [
+     148.04,
+     -10.59
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "right",
+    "item": "microchip/mcp9701a-e-to",
+    "at": [
+     165.82,
+     -10.59
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     150.29,
+     7.43
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 10000
+    }
+   },
+   {
+    "uid": "r3",
+    "item": "generic/resistor",
+    "at": [
+     168.07,
+     7.43
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 10000
+    }
+   },
+   {
+    "uid": "chip",
+    "item": "microchip/mcp602-i-p",
+    "at": [
+     196.21,
+     -7.78
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "r4",
+    "item": "generic/resistor",
+    "at": [
+     188.39,
+     4.89
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 100000
+    }
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     201.09,
+     7.43
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 100000
+    }
+   },
+   {
+    "uid": "r5",
+    "item": "generic/resistor",
+    "at": [
+     203.63,
+     -12.89
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 10000
+    }
+   },
+   {
+    "uid": "r6",
+    "item": "generic/resistor",
+    "at": [
+     193.47,
+     -15.43
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 10000
+    }
+   },
+   {
+    "uid": "r7",
+    "item": "generic/resistor",
+    "at": [
+     223.95,
+     7.43
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 330
+    }
+   },
+   {
+    "uid": "leftwarm",
+    "item": "generic/led-5mm",
+    "at": [
+     233.08,
+     -10.59
+    ],
+    "rot": 0,
+    "props": {
+     "color": "white"
+    }
+   },
+   {
+    "uid": "rightwarm",
+    "item": "generic/led-5mm",
+    "at": [
+     248.32,
+     -10.59
+    ],
+    "rot": 0,
+    "props": {
+     "color": "blue"
+    }
+   },
+   {
+    "uid": "r8",
+    "item": "generic/resistor",
+    "at": [
+     251.89,
+     7.43
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 330
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "adapter",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "adapter",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "L+49"
+    ],
+    "to": [
+     "bb",
+     "R+49"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "L-50"
+    ],
+    "to": [
+     "bb",
+     "R-50"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a2"
+    ],
+    "to": [
+     "bb",
+     "L+2"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "a9"
+    ],
+    "to": [
+     "bb",
+     "L+6"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "j21"
+    ],
+    "to": [
+     "bb",
+     "R+16"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "j28"
+    ],
+    "to": [
+     "bb",
+     "R+22"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "a42"
+    ],
+    "to": [
+     "bb",
+     "L+34"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "a4"
+    ],
+    "to": [
+     "bb",
+     "L-2"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "a11"
+    ],
+    "to": [
+     "bb",
+     "L-8"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "a24"
+    ],
+    "to": [
+     "bb",
+     "L-19"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "j20"
+    ],
+    "to": [
+     "bb",
+     "R-15"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "a37"
+    ],
+    "to": [
+     "bb",
+     "L-30"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "bb",
+     "a7"
+    ],
+    "to": [
+     "bb",
+     "d23"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "bb",
+     "a14"
+    ],
+    "to": [
+     "bb",
+     "a22"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "bb",
+     "d18"
+    ],
+    "to": [
+     "bb",
+     "d21"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w18",
+    "from": [
+     "bb",
+     "g22"
+    ],
+    "to": [
+     "bb",
+     "g23"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w19",
+    "from": [
+     "bb",
+     "h22"
+    ],
+    "to": [
+     "bb",
+     "e27"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w20",
+    "from": [
+     "bb",
+     "b21"
+    ],
+    "to": [
+     "bb",
+     "a32"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w21",
+    "from": [
+     "bb",
+     "c32"
+    ],
+    "to": [
+     "bb",
+     "c47"
+    ],
+    "color": "green"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "İki sensör",
+    "en": "Two sensors"
+   },
+   "text": {
+    "tr": "MCP9701A her derecede 19,5 mV verir. İki sensör de odadaysa gerilimleri aynıdır: 22 °C'de 0,4 + 22 × 0,0195 = 0,83 V.",
+    "en": "The MCP9701A gives 19.5 mV for every degree. With both sensors in the room their voltages are equal: 0.4 + 22 × 0.0195 = 0.83 V at 22 °C."
+   },
+   "pins": [
+    [
+     "left",
+     "VOUT"
+    ],
+    [
+     "right",
+     "VOUT"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Yalnız farkı büyüt",
+    "en": "Amplify only the difference"
+   },
+   "text": {
+    "tr": "Op-amp sol sensörü artı, sağ sensörü eksi girişinde alır. 100 kΩ / 10 kΩ = 10, yani fark on kat büyür: her derece için 0,195 V. İkisi birlikte ısınırsa çıkış kıpırdamaz.",
+    "en": "The op-amp takes the left sensor at its plus input and the right one at its minus input. 100 kΩ / 10 kΩ = 10, so the difference grows ten times: 0.195 V for every degree. If both get warmer together, the output does not move."
+   },
+   "pins": [
+    [
+     "chip",
+     "VINA+"
+    ],
+    [
+     "chip",
+     "VINA-"
+    ],
+    [
+     "r2",
+     "1"
+    ],
+    [
+     "r4",
+     "1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Ortası 2,5 V",
+    "en": "The middle is 2.5 V"
+   },
+   "text": {
+    "tr": "Çıkış sıfırın altına inemez, bu yüzden \"eşit\" noktasını ikinci op-amp 2,5 V'a koyar. Sol sıcaksa çıkış yükselir, sağ sıcaksa alçalır.",
+    "en": "The output cannot go below zero, so the second op-amp puts the point for \"equal\" at 2.5 V. When the left is warmer the output rises, when the right is warmer it falls."
+   },
+   "pins": [
+    [
+     "chip",
+     "VOUTB"
+    ],
+    [
+     "chip",
+     "VINB+"
+    ],
+    [
+     "r5",
+     "1"
+    ],
+    [
+     "r6",
+     "2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "İki LED",
+    "en": "Two LEDs"
+   },
+   "text": {
+    "tr": "Beyaz ve mavi LED yaklaşık 3 V ister. 2,5 V ikisine de yetmez, ikisi de sönüktür. Yaklaşık dört derecelik bir fark çıkışı 0,8 V oynatır ve sıcak tarafın ışığını yakar.",
+    "en": "White and blue LEDs need about 3 V. 2.5 V are not enough for either, so both stay dark. A difference of about four degrees moves the output by 0.8 V and lights the lamp of the warmer side."
+   },
+   "pins": [
+    [
+     "leftwarm",
+     "A"
+    ],
+    [
+     "rightwarm",
+     "K"
+    ]
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "ask": {
+    "tr": "Bir derecelik farkı da göstermek için hangi dirençleri değiştirirsin?",
+    "en": "Which resistors do you change to show a difference of one degree?"
+   },
+   "answer": {
+    "tr": "İki 100 kΩ'u 470 kΩ yap. Kazanç 47 olur, bir derece çıkışı 0,9 V oynatır. İkisi eşit kalmalı, yoksa devre farktan başka şeyleri de büyütür.",
+    "en": "Change the two 100 kΩ to 470 kΩ. The gain becomes 47 and one degree moves the output by 0.9 V. The two have to stay equal, or the circuit amplifies more than the difference."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.1,
+   "lit": {
+    "leftwarm": false,
+    "rightwarm": false
+   },
+   "volts": {
+    "left.VOUT": [
+     0.8,
+     0.86
+    ],
+    "chip.VOUTA": [
+     2.45,
+     2.55
+    ]
+   }
+  },
+  {
+   "hold": {
+    "left": {
+     "sense": {
+      "celsius": 30
+     }
+    }
+   },
+   "run": 0.2,
+   "lit": {
+    "leftwarm": true,
+    "rightwarm": false
+   },
+   "volts": {
+    "chip.VOUTA": [
+     3.9,
+     4.2
+    ]
+   }
+  },
+  {
+   "hold": {
+    "right": {
+     "sense": {
+      "celsius": 30
+     }
+    }
+   },
+   "run": 0.2,
+   "lit": {
+    "leftwarm": false,
+    "rightwarm": false
+   },
+   "volts": {
+    "chip.VOUTA": [
+     2.45,
+     2.55
+    ]
+   }
+  },
+  {
+   "hold": {
+    "left": {
+     "sense": {
+      "celsius": 20
+     }
+    }
+   },
+   "run": 0.2,
+   "lit": {
+    "leftwarm": false,
+    "rightwarm": true
+   },
+   "volts": {
+    "chip.VOUTA": [
+     0.4,
+     0.7
+    ]
+   }
+  }
+ ]
+}

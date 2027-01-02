@@ -1,0 +1,331 @@
+{
+ "id": "program-that-tests-itself",
+ "order": 971,
+ "minutes": 30,
+ "topic": "light",
+ "level": "middle",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Kendini sınayan program",
+  "en": "A program that tests itself"
+ },
+ "summary": {
+  "tr": "1900'de 29 Şubat var mıydı? Küçük sınavlar yaz, program kendi fonksiyonunu yoklasın: yeşil ışık hepsi doğru, kırmızı biri yanlış demek.",
+  "en": "Was there a 29 February in 1900? Write small tests and let the program check its own function: green means all right, red means one is wrong."
+ },
+ "project": {
+  "format": 1,
+  "name": "A program that tests itself",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-830",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "pico",
+    "item": "raspberry-pi/pico",
+    "at": [
+     16.79,
+     1.15
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     59.09,
+     39.97
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 470
+    }
+   },
+   {
+    "uid": "red",
+    "item": "generic/led-5mm",
+    "at": [
+     68.22,
+     19.41
+    ],
+    "rot": 0,
+    "props": {
+     "color": "red"
+    }
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     76.87,
+     39.97
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 470
+    }
+   },
+   {
+    "uid": "green",
+    "item": "generic/led-5mm",
+    "at": [
+     86,
+     19.41
+    ],
+    "rot": 0,
+    "props": {
+     "color": "green"
+    }
+   },
+   {
+    "uid": "other",
+    "item": "generic/push-button-6mm",
+    "at": [
+     107.35,
+     23.14
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "b20"
+    ],
+    "to": [
+     "bb",
+     "b23"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "b19"
+    ],
+    "to": [
+     "bb",
+     "b30"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "j20"
+    ],
+    "to": [
+     "bb",
+     "j42"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "a3"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "L-24"
+    ],
+    "to": [
+     "bb",
+     "L-26"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "a28"
+    ],
+    "to": [
+     "bb",
+     "L-22"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "a35"
+    ],
+    "to": [
+     "bb",
+     "L-28"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "a44"
+    ],
+    "to": [
+     "bb",
+     "L-35"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "İki LED, bir düğme",
+    "en": "Two LEDs, a button"
+   },
+   "text": {
+    "tr": "Kırmızı GP15'e, yeşil GP14'e 470 Ω ile bağlı. Düğmeyi basılı tutunca fonksiyonun ikinci hali sınanır.",
+    "en": "Red goes to GP15 and green to GP14, each through 470 Ω. Hold the button and the second version of the function is tested."
+   },
+   "pins": [
+    [
+     "red",
+     "A"
+    ],
+    [
+     "green",
+     "A"
+    ],
+    [
+     "other",
+     "1"
+    ],
+    [
+     "pico",
+     "GP15"
+    ],
+    [
+     "pico",
+     "GP14"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Sınanacak fonksiyon",
+    "en": "The function under test"
+   },
+   "text": {
+    "tr": "first_try herkesin bildiği kural: 4'e bölünen yıl artık yıldır. Doğru gibi durur.",
+    "en": "first_try is the rule that everybody knows: a year that divides by 4 is a leap year. It looks right."
+   }
+  },
+  {
+   "title": {
+    "tr": "assert",
+    "en": "assert"
+   },
+   "text": {
+    "tr": "assert yanındaki doğru değilse AssertionError verir. Her sınav kısa bir fonksiyondur ve adı neyi sınadığını söyler.",
+    "en": "assert raises an AssertionError when what follows is not true. Each test is a short function, and its name says what it tests."
+   }
+  },
+  {
+   "title": {
+    "tr": "@test listeye yazar",
+    "en": "@test fills the list"
+   },
+   "text": {
+    "tr": "@test bir süsleyicidir: altındaki fonksiyonu alır ve tests listesine ekler. Yeni sınav yazınca başka hiçbir yere dokunmazsın.",
+    "en": "@test is a decorator: it takes the function below it and adds it to the list tests. Write a new test and you touch nothing else."
+   }
+  },
+  {
+   "title": {
+    "tr": "Düğmeyi basılı tut",
+    "en": "Hold the button"
+   },
+   "text": {
+    "tr": "Yüzyıllar kuralı bozar: 1900 artık yıl değildi, 2000 ise artık yıldı. second_try bunu bilir, ışık yeşile döner.",
+    "en": "Full centuries break the rule: 1900 was no leap year, but 2000 was. second_try knows that, and the light turns green."
+   }
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "from time import sleep_ms\nfrom machine import Pin\n\nred, green = Pin(15, Pin.OUT), Pin(14, Pin.OUT)\nbutton = Pin(16, Pin.IN, Pin.PULL_UP)\ntests = []\n\n\ndef first_try(year):\n    return year % 4 == 0\n\n\ndef second_try(year):\n    return year % 4 == 0 and (year % 100 != 0 or year % 400 == 0)\n\n\ndef test(function):\n    tests.append(function)\n    return function\n\n\n@test\ndef ordinary_years(leap):\n    assert leap(2028)\n    assert not leap(2027)\n\n\n@test\ndef full_centuries(leap):\n    assert not leap(1900), '1900 artık yıl değildi'\n    assert not leap(2100), '2100 artık yıl olmayacak'\n\n\n@test\ndef every_400_years(leap):\n    assert leap(2000), '2000 artık yıldı'\n\n\ndef run_tests(leap):\n    broken = 0\n    for check in tests:\n        try:\n            check(leap)\n            print('  tamam  ', check.__name__)\n        except AssertionError as why:\n            print('  YANLIŞ ', check.__name__, '-', why)\n            broken += 1\n    return broken\n\n\nlast = None\nwhile True:\n    version = first_try if button.value() else second_try\n    if version != last:\n        last = version\n        print(version.__name__)\n        broken = run_tests(version)\n        red.value(broken > 0)\n        green.value(broken == 0)\n    sleep_ms(20)\n",
+  "en": "from time import sleep_ms\nfrom machine import Pin\n\nred, green = Pin(15, Pin.OUT), Pin(14, Pin.OUT)\nbutton = Pin(16, Pin.IN, Pin.PULL_UP)\ntests = []\n\n\ndef first_try(year):\n    return year % 4 == 0\n\n\ndef second_try(year):\n    return year % 4 == 0 and (year % 100 != 0 or year % 400 == 0)\n\n\ndef test(function):\n    tests.append(function)\n    return function\n\n\n@test\ndef ordinary_years(leap):\n    assert leap(2028)\n    assert not leap(2027)\n\n\n@test\ndef full_centuries(leap):\n    assert not leap(1900), '1900 was no leap year'\n    assert not leap(2100), '2100 will be no leap year'\n\n\n@test\ndef every_400_years(leap):\n    assert leap(2000), '2000 was a leap year'\n\n\ndef run_tests(leap):\n    broken = 0\n    for check in tests:\n        try:\n            check(leap)\n            print('  fine  ', check.__name__)\n        except AssertionError as why:\n            print('  WRONG ', check.__name__, '-', why)\n            broken += 1\n    return broken\n\n\nlast = None\nwhile True:\n    version = first_try if button.value() else second_try\n    if version != last:\n        last = version\n        print(version.__name__)\n        broken = run_tests(version)\n        red.value(broken > 0)\n        green.value(broken == 0)\n    sleep_ms(20)\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Sınav yazmak fazladan iş. Neden programcılar yine de yapar?",
+    "en": "Writing tests is extra work. Why do programmers do it anyway?"
+   },
+   "answer": {
+    "tr": "Altı ay sonra fonksiyonu değiştirdiğinde eskiden doğru olan bir şeyi bozabilirsin. Sınavlar bunu saniyede bulur; sen ya da müşterin aylar sonra bulmaz.",
+    "en": "When you change the function in half a year you may break something that used to work. The tests find it in a second, not you or a customer months later."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.3,
+   "said": [
+    "first_try",
+    "fine   ordinary_years",
+    "WRONG  full_centuries - 1900 was no leap year",
+    "fine   every_400_years"
+   ],
+   "lit": {
+    "red": true,
+    "green": false
+   }
+  },
+  {
+   "hold": {
+    "other": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.3,
+   "said": [
+    "second_try",
+    "fine   full_centuries"
+   ],
+   "unsaid": "WRONG",
+   "lit": {
+    "red": false,
+    "green": true
+   }
+  },
+  {
+   "hold": {
+    "other": {}
+   },
+   "run": 0.3,
+   "said": "first_try",
+   "lit": {
+    "red": true,
+    "green": false
+   }
+  }
+ ]
+}

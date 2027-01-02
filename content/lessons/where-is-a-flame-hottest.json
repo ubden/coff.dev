@@ -1,0 +1,443 @@
+{
+ "id": "where-is-a-flame-hottest",
+ "order": 1072,
+ "minutes": 35,
+ "topic": "sensors",
+ "level": "middle",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Alevin en sıcak yeri",
+  "en": "Where is a flame hottest?"
+ },
+ "summary": {
+  "tr": "İnce bir termokupl mum alevinin beş yerini gezer, ekran her yer için bir sütun çizer. En parlak yer en sıcak yer mi?",
+  "en": "A thin thermocouple visits five places of a candle flame, and the display draws a bar for each. Is the brightest place the hottest one?"
+ },
+ "project": {
+  "format": 1,
+  "name": "Where is a flame hottest?",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "nano",
+    "item": "arduino/nano-every",
+    "at": [
+     13.325,
+     3.555
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "button",
+    "item": "generic/push-button-6mm",
+    "at": [
+     62.99,
+     22.99
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "amp",
+    "item": "adafruit/max31856-breakout",
+    "at": [
+     -52.86,
+     12.355
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "oled",
+    "item": "generic/ssd1306-128x64-i2c",
+    "at": [
+     36.35,
+     76.3
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "b12"
+    ],
+    "to": [
+     "bb",
+     "L+10"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "b14"
+    ],
+    "to": [
+     "bb",
+     "L-12"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "L+25"
+    ],
+    "to": [
+     "bb",
+     "R+25"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "L-24"
+    ],
+    "to": [
+     "bb",
+     "R-24"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a1"
+    ],
+    "to": [
+     "amp",
+     "SCK"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "i1"
+    ],
+    "to": [
+     "amp",
+     "SDO"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "j2"
+    ],
+    "to": [
+     "amp",
+     "SDI"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "i3"
+    ],
+    "to": [
+     "amp",
+     "CS"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "i11"
+    ],
+    "to": [
+     "bb",
+     "h24"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "a8"
+    ],
+    "to": [
+     "oled",
+     "SDA"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "b9"
+    ],
+    "to": [
+     "oled",
+     "SCL"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "amp",
+     "VIN"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "oled",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "L+17"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "amp",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "R-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "oled",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "L-15"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "bb",
+     "a26"
+    ],
+    "to": [
+     "bb",
+     "L-21"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "İki tel, bir düğüm",
+    "en": "Two wires and a knot"
+   },
+   "text": {
+    "tr": "Termokupl, uçta birbirine kaynatılmış iki farklı metal teldir. Uç ısınınca teller arasında her derece için milyonda 41 voltluk bir gerilim doğar. MAX31856 bu kadarcık gerilimi ölçer ve dereceye çevirir. K tipi prob onunla 1372 °C'ye kadar okunur.",
+    "en": "A thermocouple is two wires of different metal, welded together at the tip. When the tip gets hot, a voltage of 41 millionths of a volt appears for each degree. The MAX31856 measures that little and turns it into degrees, up to 1372 °C with a probe of type K."
+   },
+   "pins": [
+    [
+     "amp",
+     "VIN"
+    ],
+    [
+     "amp",
+     "GND"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Daha ucuzu ne zaman yeter?",
+    "en": "When does a cheaper one do?"
+   },
+   "text": {
+    "tr": "Fırın ya da havya ölçeceksen MAX6675 yeter: fiyatı üçte biridir ama 1024 °C'de durur ve yalnız K tipini tanır. MAX31856 sekiz tip probu okur ve prob kopunca bunu söyler. Çektiği akım 1,2 mA'dir, yani pille de günlerce çalışır.",
+    "en": "For an oven or a soldering iron a MAX6675 will do: it costs a third, but it ends at 1024 °C and knows only type K. The MAX31856 reads eight types and tells you when the probe is broken. It takes 1.2 mA, so it runs for days on a battery."
+   },
+   "pins": [
+    [
+     "amp",
+     "SCK"
+    ],
+    [
+     "amp",
+     "SDO"
+    ],
+    [
+     "amp",
+     "SDI"
+    ],
+    [
+     "amp",
+     "CS"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Önce güvenlik",
+    "en": "Safety first"
+   },
+   "text": {
+    "tr": "Bu deneyi bir büyükle yap. Mumu metal bir tepside yak, saçını topla, yanında su dursun. Ucu kılıfsız, ince telli bir prob al; yalnız iki santimetresi aleve girsin, çünkü kablosunun kılıfı 400 °C'de yanar.",
+    "en": "Do this with a grown-up. Burn the candle on a metal tray, tie your hair back and keep water at hand. Take a probe with a bare, thin tip and put only two centimetres of it into the flame, because the cover of its cable burns at 400 °C."
+   }
+  },
+  {
+   "title": {
+    "tr": "Beş yeri gez",
+    "en": "Visit five places"
+   },
+   "text": {
+    "tr": "Ucu sırayla şuralara tut: fitilin hemen üstü, koyu bölge, parlak sarı bölge, alevin dış kenarı, alevin bir parmak üstü. Her yerde sayı durulana kadar bekle, sonra düğmeye bas. Ekran her yer için gördüğü en yüksek değeri tutar.",
+    "en": "Hold the tip at these places one after the other: just above the wick, in the dark part, in the bright yellow part, at the outer edge, and a finger above the flame. Wait until the number settles, then press the button. The display keeps the highest value of each place."
+   },
+   "pins": [
+    [
+     "button",
+     "1"
+    ],
+    [
+     "nano",
+     "D2"
+    ],
+    [
+     "oled",
+     "SDA"
+    ],
+    [
+     "oled",
+     "SCL"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Ne göreceksin?",
+    "en": "What you will see"
+   },
+   "text": {
+    "tr": "Fitilin yanında mum buharı vardır ama hava yoktur, orası 600 °C dolayında kalır. Hava kenardan girer: en sıcak yer parlak sarı değil, gözün zor gördüğü dış kenardır, 1400 °C'ye yaklaşır. Prob 1100 dolayında kalır, çünkü kor gibi parlar ve ısısını dışarı verir.",
+    "en": "Next to the wick there is wax vapour but no air, so it stays near 600 °C. Air comes in from the edge: the hottest place is not the bright yellow one but the outer edge that you hardly see, close to 1400 °C. The probe stops near 1100, because it glows and gives heat away itself."
+   },
+   "pins": [
+    [
+     "amp",
+     "SDO"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <SPI.h>\n#include <Wire.h>\n#include <Adafruit_MAX31856.h>\n#include <Adafruit_SSD1306.h>\n\nconst int SELECT_PIN = 10;\nconst int BUTTON_PIN = 2;\nconst int PLACES = 5;\nconst int TOP = 1400;                  // sütunun en üstü, °C\n\nAdafruit_MAX31856 probe(SELECT_PIN);\nAdafruit_SSD1306 screen(128, 64, &Wire);\nint best[PLACES];\nint place = 0;\n\nvoid draw(int now) {\n  screen.clearDisplay();\n  screen.setCursor(0, 0);\n  screen.print(now);\n  screen.print(\" C\");\n  for (int i = 0; i < PLACES; i++) {\n    int height = best[i] * 44L / TOP;\n    screen.fillRect(i * 26, 64 - height, 20, height, SSD1306_WHITE);\n  }\n  screen.drawFastHLine(place * 26, 18, 20, SSD1306_WHITE);   // şimdiki yer\n  screen.display();\n}\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(BUTTON_PIN, INPUT_PULLUP);\n  screen.begin(SSD1306_SWITCHCAPVCC, 0x3C);\n  screen.setTextColor(SSD1306_WHITE);\n  screen.setTextSize(2);\n  probe.begin();\n  probe.setThermocoupleType(MAX31856_TCTYPE_K);\n}\n\nvoid loop() {\n  int now = lround(probe.readThermocoupleTemperature());\n  if (probe.readFault() & MAX31856_FAULT_OPEN) {\n    Serial.println(\"Prob takılı değil\");\n    delay(500);\n    return;\n  }\n  best[place] = max(best[place], now);\n  draw(now);\n\n  if (digitalRead(BUTTON_PIN) == LOW) {\n    Serial.print(place + 1);\n    Serial.print(\": \");\n    Serial.println(best[place]);\n    place = (place + 1) % PLACES;\n    best[place] = 0;\n    while (digitalRead(BUTTON_PIN) == LOW) {}\n    delay(30);\n  }\n}\n",
+  "en": "#include <SPI.h>\n#include <Wire.h>\n#include <Adafruit_MAX31856.h>\n#include <Adafruit_SSD1306.h>\n\nconst int SELECT_PIN = 10;\nconst int BUTTON_PIN = 2;\nconst int PLACES = 5;\nconst int TOP = 1400;                  // the top of a bar, in °C\n\nAdafruit_MAX31856 probe(SELECT_PIN);\nAdafruit_SSD1306 screen(128, 64, &Wire);\nint best[PLACES];\nint place = 0;\n\nvoid draw(int now) {\n  screen.clearDisplay();\n  screen.setCursor(0, 0);\n  screen.print(now);\n  screen.print(\" C\");\n  for (int i = 0; i < PLACES; i++) {\n    int height = best[i] * 44L / TOP;\n    screen.fillRect(i * 26, 64 - height, 20, height, SSD1306_WHITE);\n  }\n  screen.drawFastHLine(place * 26, 18, 20, SSD1306_WHITE);   // the place we are at\n  screen.display();\n}\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(BUTTON_PIN, INPUT_PULLUP);\n  screen.begin(SSD1306_SWITCHCAPVCC, 0x3C);\n  screen.setTextColor(SSD1306_WHITE);\n  screen.setTextSize(2);\n  probe.begin();\n  probe.setThermocoupleType(MAX31856_TCTYPE_K);\n}\n\nvoid loop() {\n  int now = lround(probe.readThermocoupleTemperature());\n  if (probe.readFault() & MAX31856_FAULT_OPEN) {\n    Serial.println(\"The probe is not connected\");\n    delay(500);\n    return;\n  }\n  best[place] = max(best[place], now);\n  draw(now);\n\n  if (digitalRead(BUTTON_PIN) == LOW) {\n    Serial.print(place + 1);\n    Serial.print(\": \");\n    Serial.println(best[place]);\n    place = (place + 1) % PLACES;\n    best[place] = 0;\n    while (digitalRead(BUTTON_PIN) == LOW) {}\n    delay(30);\n  }\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Kalın, çelik kılıflı bir mutfak probunu aynı yere tuttun, 400 °C'yi geçemedi. Hangisi yalan söylüyor?",
+    "en": "You held a thick kitchen probe in a steel sleeve at the same place and it never passed 400 °C. Which one is lying?"
+   },
+   "answer": {
+    "tr": "İkisi de kendi ucunun sıcaklığını doğru söyler. Kalın çelik, ısıyı aldığı hızda sapına ve havaya verir; küçük bir mum onu daha fazla ısıtamaz. Küçük bir alevi ölçmek için ucun da küçük olmalıdır.",
+    "en": "Both tell the truth about their own tip. Thick steel passes the heat on to its handle and to the air as fast as it gets it, and a small candle cannot heat it further. To measure something small the tip has to be small too."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "amp": {
+     "sense": {
+      "tip": 620,
+      "celsius": 24
+     }
+    }
+   },
+   "run": 1.2,
+   "drawn": {
+    "oled": [
+     3,
+     25
+    ]
+   }
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.3,
+   "said": "1: 620"
+  },
+  {
+   "hold": {
+    "button": {},
+    "amp": {
+     "sense": {
+      "tip": 1100,
+      "celsius": 24
+     }
+    }
+   },
+   "run": 0.8,
+   "changed": [
+    "oled"
+   ]
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    },
+    "amp": {
+     "sense": {
+      "tip": 900,
+      "celsius": 24
+     }
+    }
+   },
+   "run": 0.3,
+   "said": "2: 1100"
+  }
+ ]
+}

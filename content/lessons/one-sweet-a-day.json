@@ -1,0 +1,557 @@
+{
+ "id": "one-sweet-a-day",
+ "order": 1097,
+ "minutes": 50,
+ "topic": "motors",
+ "level": "middle",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Günde bir şeker",
+  "en": "One sweet a day"
+ },
+ "summary": {
+  "tr": "Düğmeye bas, kutunun sürgüsü üç saniye açılır. Aynı gün bir daha basarsan açılmaz; fişi çekmek de işe yaramaz.",
+  "en": "Press the button and the bolt of the box opens for three seconds. Press again on the same day and it stays shut; pulling the plug does not help either."
+ },
+ "project": {
+  "format": 1,
+  "name": "One sweet a day",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-830",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "feather",
+    "item": "adafruit/huzzah32-feather",
+    "at": [
+     2.04,
+     14.6
+    ],
+    "rot": 0,
+    "feed": "charger"
+   },
+   {
+    "uid": "button",
+    "item": "generic/push-button-6mm",
+    "at": [
+     56.55,
+     23.14
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "clock",
+    "item": "adafruit/featherwing-ds3231",
+    "at": [
+     66.04,
+     14.6
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     120.05,
+     34.89
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 220
+    }
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     130.21,
+     37.43
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 10000
+    }
+   },
+   {
+    "uid": "fet",
+    "item": "infineon/irlz44n",
+    "at": [
+     128.25,
+     6.91
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "diode",
+    "item": "vishay/1n4001",
+    "at": [
+     132.75,
+     32.1
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bolt",
+    "item": "adafruit/2776-solenoid-5v",
+    "at": [
+     140.05,
+     80.6
+    ],
+    "rot": 180
+   },
+   {
+    "uid": "supply",
+    "item": "mean-well/sga12e05-p1j",
+    "at": [
+     -12,
+     92
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "a4"
+    ],
+    "to": [
+     "bb",
+     "a29"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "a6"
+    ],
+    "to": [
+     "bb",
+     "L-5"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "a31"
+    ],
+    "to": [
+     "bb",
+     "L-25"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "L-26"
+    ],
+    "to": [
+     "bb",
+     "L-28"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a24"
+    ],
+    "to": [
+     "bb",
+     "L-19"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "j17"
+    ],
+    "to": [
+     "bb",
+     "j42"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "j18"
+    ],
+    "to": [
+     "bb",
+     "j43"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "j13"
+    ],
+    "to": [
+     "bb",
+     "j47"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "f47"
+    ],
+    "to": [
+     "bb",
+     "e47"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "j15"
+    ],
+    "to": [
+     "bb",
+     "j22"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "supply",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "L+33"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "supply",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "L-32"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "a53"
+    ],
+    "to": [
+     "bb",
+     "L-43"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "a55"
+    ],
+    "to": [
+     "bb",
+     "L-45"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "bb",
+     "a56"
+    ],
+    "to": [
+     "bb",
+     "L+46"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "bb",
+     "a52"
+    ],
+    "to": [
+     "bolt",
+     "2"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "bb",
+     "L+44"
+    ],
+    "to": [
+     "bolt",
+     "1"
+    ],
+    "color": "red"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Bobin sürgüyü çeker",
+    "en": "A coil pulls the bolt"
+   },
+   "text": {
+    "tr": "Solenoid bir bobin ve içinde kayan demir çubuktur. Akım geçince çubuk 3 milimetre oynar, akım kesilince yay onu geri iter. 5 V ÷ 4,5 Ω = 1,1 A çeker, bu 5,5 watt ısı demektir: program onu en çok üç saniye açık tutar. Uzun süre açık kalacak bir kilit için servo daha iyidir.",
+    "en": "A solenoid is a coil with an iron rod that slides inside it. With current the rod moves by 3 millimetres, without it a spring pushes it back. It draws 5 V ÷ 4.5 Ω = 1.1 A, which makes 5.5 watts of heat, so the program keeps it on for three seconds at most. For a lock that stays open for long a servo is better."
+   },
+   "pins": [
+    [
+     "bolt",
+     "1"
+    ],
+    [
+     "bolt",
+     "2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "MOSFET ve diyot",
+    "en": "MOSFET and diode"
+   },
+   "text": {
+    "tr": "Kartın pini bobini taşıyamaz, yalnız MOSFET'i açar. R2 kart açılırken sürgüyü kapalı tutar. Akım kesilince bobin durmak istemez ve onlarca volt üretir; diyot bu akımı bobinin kendisine geri döndürür. Diyotun çizgisi artıya bakmalı.",
+    "en": "The pin of the board cannot carry the coil, it only opens the MOSFET. R2 keeps the bolt shut while the board starts. When the current stops, the coil does not want to let go and makes dozens of volts; the diode leads this current back into the coil. Its ring has to face plus."
+   },
+   "pins": [
+    [
+     "fet",
+     "G"
+    ],
+    [
+     "fet",
+     "D"
+    ],
+    [
+     "fet",
+     "S"
+    ],
+    [
+     "diode",
+     "K"
+    ],
+    [
+     "diode",
+     "A"
+    ],
+    [
+     "r2",
+     "1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Saat unutmaz",
+    "en": "The clock does not forget"
+   },
+   "text": {
+    "tr": "DS3231 FeatherWing, Feather kartlarının üstüne takılan pilli bir saattir; burada yan yana duruyorlar. Ayda 13 saniyeden az şaşar, düğme piliyle yıllarca yürür. Program onu NOW satırındaki zamana bir kez ayarlar. Denemek için orada gece yarısına 8 saniye kala yazar; kutuyu kurarken şimdiki zamanı yaz.",
+    "en": "The DS3231 FeatherWing is a clock with a cell that sits on top of Feather boards; here they lie side by side. It is wrong by less than 13 seconds a month and runs on its button cell for years. The program sets it once to the time in the line NOW. For a first try that is 8 seconds before midnight; write the present time there when you build the box."
+   },
+   "pins": [
+    [
+     "clock",
+     "3V"
+    ],
+    [
+     "clock",
+     "GND"
+    ],
+    [
+     "clock",
+     "SCL"
+    ],
+    [
+     "clock",
+     "SDA"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Gizli not defteri",
+    "en": "A hidden notebook"
+   },
+   "text": {
+    "tr": "Açıldığı günü nereye yazalım ki elektrik kesilince silinmesin? Saatin alarmını kullanmıyoruz: belleğindeki yeri boş durur ve pil orayı da korur. Program günü ve ayı oraya yazar. Kardeşin fişi çekip taksa da kutu bugünü hatırlar.",
+    "en": "Where do we write the day on which it was opened, so that a power cut does not erase it? We do not use the alarm of the clock, and its places are empty and kept alive by the cell. The program writes the day and the month there. Your brother may pull the plug, but the box remembers today."
+   }
+  },
+  {
+   "title": {
+    "tr": "Kutuyu kur",
+    "en": "Build the box"
+   },
+   "text": {
+    "tr": "Tahta kutunun kapağına delikli bir dil yap, çubuk deliğe girsin. Adaptörü kutunun dışında bırak. Kutuyu tornavidayla açılacak biçimde vidala: pil biterse ya da bir şey bozulursa bir büyük onu açabilmeli. İçine kendini kilitleyebilecek kadar büyük bir kutuya böyle bir kilit takma.",
+    "en": "Give the lid of a wooden box a tongue with a hole, and let the rod slide into the hole. Leave the adapter outside. Screw the box together so that it opens with a screwdriver: if something breaks, a grown-up has to be able to get in. Never put such a lock on a box that is large enough for a child to climb into."
+   }
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "from time import sleep_ms\nfrom machine import I2C, Pin\n\nCLOCK = 0x68\nNOTE = 0x08                      # alarmın kullanılmayan iki yeri\n# Yıl, ay, gün, saat, dakika, saniye: yüklemeden önce şimdiki zamanı yaz\nNOW = (2027, 1, 1, 23, 59, 52)\nOPEN_MS = 3000\n\nbolt = Pin(33, Pin.OUT, value=0)\nbutton = Pin(32, Pin.IN, Pin.PULL_UP)\nlight = Pin(13, Pin.OUT, value=0)\ni2c = I2C(0, scl=Pin(22), sda=Pin(23), freq=400000)\n\n\ndef packed(number):\n    # Saat 27'yi 0x27 diye yazar\n    return number // 10 * 16 + number % 10\n\n\ndef today():\n    # Gün 4., ay 5. yerdedir, ayın üstünde bir işaret olabilir\n    day, month = i2c.readfrom_mem(CLOCK, 0x04, 2)\n    return bytes((day, month & 0x1F))\n\n\n# Saat NOW'dan gerideyse ayarla. Sonraki açılışlarda hep ileridedir\nstart = bytes(packed(n % 100) for n in NOW)\nsecond, minute, hour, _, day, month, year = i2c.readfrom_mem(CLOCK, 0x00, 7)\nif bytes((year, month & 0x1F, day, hour, minute, second)) < start:\n    year, month, day, hour, minute, second = start\n    i2c.writeto_mem(CLOCK, 0x00, bytes((second, minute, hour, 1, day, month, year)))\n\nwhile True:\n    if not button.value():\n        if i2c.readfrom_mem(CLOCK, NOTE, 2) == today():\n            print(\"Bugünkü bitti, yarın gel\")\n            for _ in range(3):\n                light.on()\n                sleep_ms(100)\n                light.off()\n                sleep_ms(100)\n        else:\n            i2c.writeto_mem(CLOCK, NOTE, today())   # önce yaz, sonra aç\n            print(\"Afiyet olsun\")\n            light.on()\n            bolt.on()\n            sleep_ms(OPEN_MS)\n            bolt.off()\n            light.off()\n        while not button.value():\n            sleep_ms(10)\n    sleep_ms(20)\n",
+  "en": "from time import sleep_ms\nfrom machine import I2C, Pin\n\nCLOCK = 0x68\nNOTE = 0x08                      # two places of the alarm that nobody uses\n# Year, month, day, hour, minute, second: write the present time before you upload\nNOW = (2027, 1, 1, 23, 59, 52)\nOPEN_MS = 3000\n\nbolt = Pin(33, Pin.OUT, value=0)\nbutton = Pin(32, Pin.IN, Pin.PULL_UP)\nlight = Pin(13, Pin.OUT, value=0)\ni2c = I2C(0, scl=Pin(22), sda=Pin(23), freq=400000)\n\n\ndef packed(number):\n    # The clock writes 27 as 0x27\n    return number // 10 * 16 + number % 10\n\n\ndef today():\n    # The day is at place 4, the month at 5, with a mark on top\n    day, month = i2c.readfrom_mem(CLOCK, 0x04, 2)\n    return bytes((day, month & 0x1F))\n\n\n# Set the clock if it is behind NOW. At every later start it is ahead\nstart = bytes(packed(n % 100) for n in NOW)\nsecond, minute, hour, _, day, month, year = i2c.readfrom_mem(CLOCK, 0x00, 7)\nif bytes((year, month & 0x1F, day, hour, minute, second)) < start:\n    year, month, day, hour, minute, second = start\n    i2c.writeto_mem(CLOCK, 0x00, bytes((second, minute, hour, 1, day, month, year)))\n\nwhile True:\n    if not button.value():\n        if i2c.readfrom_mem(CLOCK, NOTE, 2) == today():\n            print(\"You had yours today, come back tomorrow\")\n            for _ in range(3):\n                light.on()\n                sleep_ms(100)\n                light.off()\n                sleep_ms(100)\n        else:\n            i2c.writeto_mem(CLOCK, NOTE, today())   # write first, then open\n            print(\"Enjoy it\")\n            light.on()\n            bolt.on()\n            sleep_ms(OPEN_MS)\n            bolt.off()\n            light.off()\n        while not button.value():\n            sleep_ms(10)\n    sleep_ms(20)\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Program neden günü sürgüyü açtıktan sonra değil, açmadan önce yazıyor?",
+    "en": "Why does the program write the day before it opens the bolt and not afterwards?"
+   },
+   "answer": {
+    "tr": "Yoksa bir açık kalırdı: düğmeye bas, şekeri al ve üç saniye dolmadan fişi çek. Gün yazılmamış olurdu, kutu da yeniden açılırdı. Önce not, sonra iş: kasalar da para vermeden önce bunu deftere yazar.",
+    "en": "There would be a gap: press the button, take the sweet and pull the plug before the three seconds are over. The day would not have been written, and the box would open again. First the note, then the deed: cash machines write it down before they hand out money, too."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.3,
+   "pulled": {
+    "bolt": false
+   }
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.3,
+   "said": "Enjoy it",
+   "pulled": {
+    "bolt": true
+   },
+   "milliamps": {
+    "bolt.1": [
+     950,
+     1150
+    ]
+   }
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 3.2,
+   "pulled": {
+    "bolt": false
+   }
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.2,
+   "said": "come back tomorrow",
+   "pulled": {
+    "bolt": false
+   }
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 0.8
+  },
+  {
+   "hold": {
+    "feather": {
+     "pressed": [
+      "RESET"
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "feather": {
+     "pressed": []
+    }
+   },
+   "run": 0.5
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.2,
+   "said": "come back tomorrow",
+   "pulled": {
+    "bolt": false
+   }
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 3
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.3,
+   "said": "Enjoy it",
+   "pulled": {
+    "bolt": true
+   }
+  }
+ ]
+}

@@ -1,0 +1,406 @@
+{
+ "id": "rules-in-a-table",
+ "order": 957,
+ "minutes": 30,
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Turnikenin kuralları",
+  "en": "The rules of a turnstile"
+ },
+ "summary": {
+  "tr": "Jeton at, geç. Bütün kurallar tek bir if olmadan dört satırlık bir tabloda durur.",
+  "en": "Drop a coin, walk through. All the rules stand in a table of four lines, without a single if about them."
+ },
+ "project": {
+  "format": 1,
+  "name": "The rules of a turnstile",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-830",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "pro",
+    "item": "unexpected-maker/pros3",
+    "at": [
+     16.79,
+     1.87
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     54.01,
+     39.97
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 470
+    }
+   },
+   {
+    "uid": "red",
+    "item": "generic/led-5mm",
+    "at": [
+     63.14,
+     19.41
+    ],
+    "rot": 0,
+    "props": {
+     "color": "red"
+    }
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     74.33,
+     39.97
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 470
+    }
+   },
+   {
+    "uid": "green",
+    "item": "generic/led-5mm",
+    "at": [
+     83.46,
+     19.41
+    ],
+    "rot": 0,
+    "props": {
+     "color": "green"
+    }
+   },
+   {
+    "uid": "coin",
+    "item": "generic/push-button-6mm",
+    "at": [
+     102.27,
+     23.14
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "push",
+    "item": "generic/push-button-6mm",
+    "at": [
+     120.05,
+     23.14
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "b15"
+    ],
+    "to": [
+     "bb",
+     "b21"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "b17"
+    ],
+    "to": [
+     "bb",
+     "b29"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "a14"
+    ],
+    "to": [
+     "bb",
+     "a40"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "a13"
+    ],
+    "to": [
+     "bb",
+     "a47"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a10"
+    ],
+    "to": [
+     "bb",
+     "L-7"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "L-23"
+    ],
+    "to": [
+     "bb",
+     "L-26"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "a26"
+    ],
+    "to": [
+     "bb",
+     "L-20"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "a34"
+    ],
+    "to": [
+     "bb",
+     "L-27"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "a42"
+    ],
+    "to": [
+     "bb",
+     "L-34"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "a49"
+    ],
+    "to": [
+     "bb",
+     "L-40"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "İki düğme, iki ışık",
+    "en": "Two buttons, two lights"
+   },
+   "text": {
+    "tr": "Soldaki düğme jetondur (GPIO39), sağdaki turnikenin kolu (GPIO38). Kırmızı ışık kilitli, yeşil ışık geçebilirsin demektir.",
+    "en": "The left button is the coin (GPIO39), the right one is the bar of the turnstile (GPIO38). Red means locked, green means you may walk."
+   },
+   "pins": [
+    [
+     "coin",
+     "1"
+    ],
+    [
+     "push",
+     "1"
+    ],
+    [
+     "red",
+     "A"
+    ],
+    [
+     "green",
+     "A"
+    ],
+    [
+     "pro",
+     "GPIO39"
+    ],
+    [
+     "pro",
+     "GPIO38"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Durum ve olay",
+    "en": "State and event"
+   },
+   "text": {
+    "tr": "Turnike ya kilitlidir ya açık: bu onun durumu. Ona iki şey olabilir, jeton ya da itme: bunlar olay. 2 x 2 = 4 satır her şeyi anlatır.",
+    "en": "The turnstile is locked or open: that is its state. Two things can happen to it, a coin or a push: those are events. 2 x 2 = 4 lines say it all."
+   }
+  },
+  {
+   "title": {
+    "tr": "Tabloya bak",
+    "en": "Look it up"
+   },
+   "text": {
+    "tr": "Anahtar (durum, olay) çiftidir, değeri yeni durum ile söylenecek sözdür. Program hiçbir kural bilmez, yalnız tabloya bakar.",
+    "en": "The key is the pair (state, event), the value is the new state and what to say. The program knows no rules at all, it only looks into the table."
+   }
+  },
+  {
+   "title": {
+    "tr": "Unutulan kural kalmaz",
+    "en": "No rule is forgotten"
+   },
+   "text": {
+    "tr": "Açıkken bir jeton daha atılırsa ne olacak? Tablo, boş kalan satırı gözüne sokar. Trafik ışığı, asansör ve çamaşır makinesi de böyle yazılır.",
+    "en": "And what about a second coin when it is open? A table shows you the line that is missing. Traffic lights, lifts and washing machines are written like this."
+   }
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "from machine import Pin\nfrom time import sleep_ms\n\nRULES = {\n    ('locked', 'push'): ('locked', 'Önce jeton at'),\n    ('locked', 'coin'): ('open', 'Buyur, geç'),\n    ('open', 'push'): ('locked', 'İyi yolculuklar'),\n    ('open', 'coin'): ('open', 'Zaten açık, jetonunu geri al'),\n}\n\nbuttons = {'coin': Pin(39, Pin.IN, Pin.PULL_UP), 'push': Pin(38, Pin.IN, Pin.PULL_UP)}\nlights = {'locked': Pin(40, Pin.OUT), 'open': Pin(42, Pin.OUT)}\n\nstate = 'locked'\nlights[state].on()\n\nwhile True:\n    for event, button in buttons.items():\n        if button.value():\n            continue\n        lights[state].off()\n        state, words = RULES[state, event]\n        lights[state].on()\n        print(event, '->', state, ':', words)\n        while not button.value():\n            sleep_ms(20)\n    sleep_ms(20)\n",
+  "en": "from machine import Pin\nfrom time import sleep_ms\n\nRULES = {\n    ('locked', 'push'): ('locked', 'Pay first'),\n    ('locked', 'coin'): ('open', 'Please walk through'),\n    ('open', 'push'): ('locked', 'Have a good trip'),\n    ('open', 'coin'): ('open', 'It is open already, take your coin back'),\n}\n\nbuttons = {'coin': Pin(39, Pin.IN, Pin.PULL_UP), 'push': Pin(38, Pin.IN, Pin.PULL_UP)}\nlights = {'locked': Pin(40, Pin.OUT), 'open': Pin(42, Pin.OUT)}\n\nstate = 'locked'\nlights[state].on()\n\nwhile True:\n    for event, button in buttons.items():\n        if button.value():\n            continue\n        lights[state].off()\n        state, words = RULES[state, event]\n        lights[state].on()\n        print(event, '->', state, ':', words)\n        while not button.value():\n            sleep_ms(20)\n    sleep_ms(20)\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Görevlinin anahtarı turnikeyi hep açık tutsun istersen tabloya kaç satır eklenir?",
+    "en": "The key of a guard should keep the turnstile open all the time. How many lines does the table need then?"
+   },
+   "answer": {
+    "tr": "Yeni bir durum (hep açık) ve yeni bir olay (anahtar) gelir: 3 x 3 = 9 satır, yani beş satır daha. Aşağıdaki döngü hiç değişmez.",
+    "en": "There is a new state (always open) and a new event (key): 3 x 3 = 9 lines, so five more. The loop below does not change at all."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.2,
+   "lit": {
+    "red": true,
+    "green": false
+   }
+  },
+  {
+   "hold": {
+    "push": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1,
+   "said": "push -> locked : Pay first",
+   "lit": {
+    "red": true,
+    "green": false
+   }
+  },
+  {
+   "hold": {
+    "push": {}
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "coin": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1,
+   "said": "coin -> open : Please walk through",
+   "lit": {
+    "red": false,
+    "green": true
+   }
+  },
+  {
+   "hold": {
+    "coin": {}
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "coin": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1,
+   "said": "take your coin back",
+   "lit": {
+    "green": true
+   }
+  },
+  {
+   "hold": {
+    "coin": {}
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "push": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1,
+   "said": "push -> locked : Have a good trip",
+   "lit": {
+    "red": true,
+    "green": false
+   }
+  },
+  {
+   "hold": {
+    "push": {}
+   },
+   "run": 0.1,
+   "lit": {
+    "red": true
+   }
+  }
+ ]
+}

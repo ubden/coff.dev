@@ -1,0 +1,503 @@
+{
+ "id": "zero-to-ten-volts",
+ "order": 1065,
+ "minutes": 30,
+ "topic": "power",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "0-10 V çıkışı",
+  "en": "A 0 to 10 volt output"
+ },
+ "summary": {
+  "tr": "Uno'nun pini 5 V'ta kalır; bu devre yazdığın sayıyı 0 ile 10 V arası düz bir gerilime çevirir.",
+  "en": "A pin of the Uno stops at 5 V; this circuit turns the number you type into a steady voltage from 0 to 10 V."
+ },
+ "project": {
+  "format": 1,
+  "name": "A 0 to 10 volt output",
+  "items": [
+   {
+    "uid": "adapter",
+    "item": "mean-well/gst25a12-p1j",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     176,
+     -14
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r3",
+    "at": [
+     180.535,
+     60.3
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     183.11,
+     23.28
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 10000
+    }
+   },
+   {
+    "uid": "c1",
+    "item": "generic/capacitor-electrolytic",
+    "at": [
+     192.44,
+     5.26
+    ],
+    "rot": 0,
+    "props": {
+     "microfarads": 10
+    }
+   },
+   {
+    "uid": "amp",
+    "item": "stmicroelectronics/mc33172n",
+    "at": [
+     203.63,
+     8.07
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     213.59,
+     23.28
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 10000
+    }
+   },
+   {
+    "uid": "r3",
+    "item": "generic/resistor",
+    "at": [
+     223.75,
+     20.74
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 10000
+    }
+   },
+   {
+    "uid": "r4",
+    "item": "generic/resistor",
+    "at": [
+     231.37,
+     23.28
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 10000
+    }
+   },
+   {
+    "uid": "sign",
+    "item": "generic/led-5mm",
+    "at": [
+     240.5,
+     5.26
+    ],
+    "rot": 0,
+    "props": {
+     "color": "green"
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "adapter",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "adapter",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "L+24"
+    ],
+    "to": [
+     "bb",
+     "R+24"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "L-25"
+    ],
+    "to": [
+     "bb",
+     "R-25"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "j10"
+    ],
+    "to": [
+     "bb",
+     "R+8"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "uno",
+     "GND1"
+    ],
+    "to": [
+     "bb",
+     "L-11"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "a7"
+    ],
+    "to": [
+     "bb",
+     "L-6"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "a13"
+    ],
+    "to": [
+     "bb",
+     "L-10"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "j13"
+    ],
+    "to": [
+     "bb",
+     "R-11"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "a22"
+    ],
+    "to": [
+     "bb",
+     "L-18"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "a26"
+    ],
+    "to": [
+     "bb",
+     "L-22"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "uno",
+     "D9"
+    ],
+    "to": [
+     "bb",
+     "a2"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "d6"
+    ],
+    "to": [
+     "bb",
+     "d12"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "c10"
+    ],
+    "to": [
+     "bb",
+     "c14"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "bb",
+     "d18"
+    ],
+    "to": [
+     "bb",
+     "d11"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "bb",
+     "e14"
+    ],
+    "to": [
+     "bb",
+     "e21"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "bb",
+     "g11"
+    ],
+    "to": [
+     "bb",
+     "g12"
+    ],
+    "color": "white"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Neye yarar?",
+    "en": "What is it for?"
+   },
+   "text": {
+    "tr": "Büyük fanlar, LED sürücüler ve motor sürücüleri hızlarını ya da parlaklıklarını çoğu zaman 0-10 V ile öğrenir: 5 V yarısı, 10 V tamamı demektir.",
+    "en": "Large fans, LED drivers and motor drives are often told their speed or brightness with 0 to 10 V: 5 V means half, 10 V means all."
+   },
+   "pins": [
+    [
+     "amp",
+     "Output1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Vurumları düzle",
+    "en": "Smooth the pulses"
+   },
+   "text": {
+    "tr": "D9 saniyede 490 kez 0 ile 5 V arasında gidip gelir. 10 kΩ ile 10 µF bunun ortalamasını alır: 0,1 saniyelik bu çift, dalgalanmadan geriye yalnız 0,03 V bırakır.",
+    "en": "D9 jumps between 0 and 5 V 490 times a second. The 10 kΩ and the 10 µF take the average: this pair of 0.1 seconds leaves a ripple of only 0.03 V."
+   },
+   "pins": [
+    [
+     "uno",
+     "D9"
+    ],
+    [
+     "r1",
+     "1"
+    ],
+    [
+     "r1",
+     "2"
+    ],
+    [
+     "c1",
+     "+"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "İki katına çıkar",
+    "en": "Double it"
+   },
+   "text": {
+    "tr": "İki eşit 10 kΩ ile op-amp 1 + 10 / 10 = 2 kat büyütür: 2,5 V girer, 5 V çıkar. 12 V'luk adaptör gerekir, çünkü çıkış beslemeyi geçemez. 12 V'u Uno'nun hiçbir pinine değdirme; yalnız GND'ler ortaktır.",
+    "en": "With two equal 10 kΩ the op-amp makes it 1 + 10 / 10 = 2 times larger: 2.5 V go in, 5 V come out. It needs the 12 V adapter, because an output cannot go above its supply. Keep the 12 V away from all pins of the Uno; only GND is shared."
+   },
+   "pins": [
+    [
+     "amp",
+     "Input1+"
+    ],
+    [
+     "amp",
+     "Input1-"
+    ],
+    [
+     "r2",
+     "1"
+    ],
+    [
+     "r3",
+     "1"
+    ],
+    [
+     "uno",
+     "GND1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Dene",
+    "en": "Try it"
+   },
+   "text": {
+    "tr": "Seri pencereye 5 yaz: çıkış 5 V olur, LED biraz yanar. 10 yazınca 10 V gelir ve LED daha parlak yanar.",
+    "en": "Type 5 into the serial window: the output goes to 5 V and the LED glows a little. Type 10 and you get 10 V and a brighter LED."
+   },
+   "pins": [
+    [
+     "sign",
+     "A"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "const int OUT_PIN = 9;\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(OUT_PIN, OUTPUT);\n  Serial.println(\"Kaç volt? 0 ile 10 arası yaz.\");\n}\n\nvoid loop() {\n  if (Serial.available()) {\n    float volts = Serial.readStringUntil('\\n').toFloat();\n    volts = constrain(volts, 0, 10);\n    analogWrite(OUT_PIN, round(volts / 10 * 255));  // 10 V için pinden 5 V gerekir\n    Serial.print(volts);\n    Serial.println(\" V\");\n  }\n}\n",
+  "en": "const int OUT_PIN = 9;\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(OUT_PIN, OUTPUT);\n  Serial.println(\"How many volts? Type 0 to 10.\");\n}\n\nvoid loop() {\n  if (Serial.available()) {\n    float volts = Serial.readStringUntil('\\n').toFloat();\n    volts = constrain(volts, 0, 10);\n    analogWrite(OUT_PIN, round(volts / 10 * 255));  // 10 V need 5 V from the pin\n    Serial.print(volts);\n    Serial.println(\" V\");\n  }\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Çıkışta 10 yerine 9,7 V ölçersen neden olabilir?",
+    "en": "You measure 9.7 V and not 10 V. Why could that be?"
+   },
+   "answer": {
+    "tr": "USB'nin 5 V'u çoğu zaman tam 5 V değildir; 4,85 V ise iki katı 9,7 V eder. Uno'nun 5V pinini ölç ve programdaki iki 10'un yerine ölçtüğünün iki katını yaz.",
+    "en": "The 5 V of USB are seldom exactly 5 V; if they are 4.85 V, twice that is 9.7 V. Measure the 5V pin of the Uno and write twice that value in place of both 10s in the program."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 1,
+   "lit": {
+    "sign": false
+   },
+   "volts": {
+    "amp.Output1": [
+     0,
+     0.1
+    ]
+   }
+  },
+  {
+   "send": "5",
+   "run": 2,
+   "said": "5.00 V",
+   "lit": {
+    "sign": true
+   },
+   "volts": {
+    "amp.Output1": [
+     4.9,
+     5.1
+    ]
+   }
+  },
+  {
+   "send": "10",
+   "run": 0.1,
+   "said": "10.00 V",
+   "volts": {
+    "amp.Output1": [
+     7.4,
+     8.5
+    ]
+   }
+  },
+  {
+   "run": 1.9,
+   "volts": {
+    "amp.Output1": [
+     9.9,
+     10.1
+    ]
+   }
+  },
+  {
+   "send": "0",
+   "run": 2,
+   "volts": {
+    "amp.Output1": [
+     0,
+     0.1
+    ]
+   }
+  }
+ ]
+}

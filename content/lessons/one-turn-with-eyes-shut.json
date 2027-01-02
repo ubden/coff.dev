@@ -1,0 +1,482 @@
+{
+ "id": "one-turn-with-eyes-shut",
+ "order": 1093,
+ "minutes": 30,
+ "topic": "sensors",
+ "level": "middle",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Gözü kapalı tam dönüş",
+  "en": "One turn with your eyes shut"
+ },
+ "summary": {
+  "tr": "Gözünü kapat, kutuyu tut ve tam bir çeyrek dön. Kaç derece şaştın? Dört turda en az şaşan kazanır.",
+  "en": "Shut your eyes, hold the box and turn by exactly a quarter. How many degrees were you off? After four rounds the smallest error wins."
+ },
+ "project": {
+  "format": 1,
+  "name": "One turn with your eyes shut",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "xiao",
+    "item": "seeed/xiao-rp2040",
+    "at": [
+     3.235,
+     14.505
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "gyro",
+    "item": "seeed/grove-analog-gyro",
+    "at": [
+     21.9,
+     -46
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "oled",
+    "item": "generic/ssd1306-128x64-i2c",
+    "at": [
+     24.35,
+     78.3
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "button",
+    "item": "generic/push-button-6mm",
+    "at": [
+     42.67,
+     22.99
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "buzzer",
+    "item": "generic/buzzer-passive",
+    "at": [
+     58.71,
+     21.58
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r",
+    "item": "generic/resistor",
+    "at": [
+     50.29,
+     39.82
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 1000
+    }
+   },
+   {
+    "uid": "guard",
+    "item": "generic/resistor",
+    "at": [
+     27.43,
+     19.5
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 10000
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "j3"
+    ],
+    "to": [
+     "bb",
+     "R+3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "j2"
+    ],
+    "to": [
+     "bb",
+     "R-2"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "L-25"
+    ],
+    "to": [
+     "bb",
+     "R-25"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "L+24"
+    ],
+    "to": [
+     "bb",
+     "R+24"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a26"
+    ],
+    "to": [
+     "bb",
+     "L-21"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "a18"
+    ],
+    "to": [
+     "bb",
+     "L-14"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "R+8"
+    ],
+    "to": [
+     "gyro",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "R-7"
+    ],
+    "to": [
+     "gyro",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "gyro",
+     "SIG"
+    ],
+    "to": [
+     "bb",
+     "j10"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "f14"
+    ],
+    "to": [
+     "bb",
+     "e14"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "c14"
+    ],
+    "to": [
+     "bb",
+     "a1"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "a3"
+    ],
+    "to": [
+     "bb",
+     "b19"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "a2"
+    ],
+    "to": [
+     "bb",
+     "b16"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "a5"
+    ],
+    "to": [
+     "oled",
+     "SDA"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "bb",
+     "a6"
+    ],
+    "to": [
+     "oled",
+     "SCL"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "oled",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "L+12"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "oled",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "L-11"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Dönüş hızını gören çip",
+    "en": "A chip that sees how fast you turn"
+   },
+   "text": {
+    "tr": "Bu jiroskobun içinde saç telinden ince bir parça titreşir; kart dönünce parça yana sapar. Dururken 1,35 V verir, saniyede 1 derecelik her hız 0,0057 V ekler. Yaklaşık 300 dereceden hızlı dönersen tavana vurur, yani buz pateni için uygun değildir. MPU6050 aynı paraya üç ekseni birden ölçer; bunun iyi yanı kütüphane istememesidir.",
+    "en": "Inside this gyroscope a part thinner than a hair trembles, and when the board turns, the part swings aside. At rest it gives 1.35 V, and each degree per second adds 0.0057 V. At about 300 degrees a second it reaches its end, so it is no good for ice skating. An MPU6050 measures three axes for the same money; the nice thing here is that you need no library."
+   },
+   "pins": [
+    [
+     "gyro",
+     "SIG"
+    ],
+    [
+     "gyro",
+     "VCC"
+    ],
+    [
+     "gyro",
+     "GND"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Hızdan açıya",
+    "en": "From speed to angle"
+   },
+   "text": {
+    "tr": "Saniyede 90 derece hızla 2 saniye dönersen 180 derece gidersin: hız çarpı zaman. Program bunu saniyede yüzlerce kez, çok kısa zamanlarla yapar ve hepsini toplar. Arabanın hız göstergesinden yol bulmak da böyledir.",
+    "en": "If you turn at 90 degrees a second for 2 seconds, you have turned by 180: speed times time. The program does this hundreds of times a second with very short times and adds everything up. You could find the distance from the speedometer of a car in the same way."
+   },
+   "pins": [
+    [
+     "guard",
+     "1"
+    ],
+    [
+     "guard",
+     "2"
+    ],
+    [
+     "xiao",
+     "D0"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Önce kıpırdama",
+    "en": "First keep still"
+   },
+   "text": {
+    "tr": "Her jiroskobun durma sayısı biraz başkadır ve sıcakla kayar. Bu yüzden her turdan önce program yarım saniye ölçer ve bunu sıfır sayar. Bu sırada kıpırdarsan bütün tur yanlış çıkar.",
+    "en": "Each gyroscope has a slightly different number at rest, and it changes with warmth. That is why the program measures for half a second before each round and takes this for zero. If you move during that time the whole round is wrong."
+   }
+  },
+  {
+   "title": {
+    "tr": "Nasıl oynanır?",
+    "en": "How to play"
+   },
+   "text": {
+    "tr": "Düğmeye bas ve kıpırdama. Kaç kez öterse o kadar çeyrek dön: üç ses 270 derecedir. Kutuyu göğsüne dayayıp düz tut, durunca yeniden bas. Ekran ne kadar şaştığını söyler. Yanında gören biri dursun, başın dönebilir.",
+    "en": "Press the button and keep still. Turn by as many quarters as it beeps: three beeps are 270 degrees. Hold the box flat against your chest, and press again when you have finished. The display tells how far you were off. Have somebody with open eyes beside you, you may get dizzy."
+   },
+   "pins": [
+    [
+     "button",
+     "1"
+    ],
+    [
+     "buzzer",
+     "+"
+    ],
+    [
+     "oled",
+     "SDA"
+    ],
+    [
+     "oled",
+     "SCL"
+    ]
+   ]
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "from time import sleep_ms, ticks_diff, ticks_us\nfrom machine import ADC, I2C, PWM, Pin\nimport ssd1306\n\nVOLTS_PER_DEGREE = 0.0057           # saniyede 1 derecelik hız için\nROUNDS = (1, 3, 2, 4)               # çeyrek dönüşler\n\ngyro = ADC(26)                      # D0\nbutton = Pin(27, Pin.IN, Pin.PULL_UP)  # D1\nscreen = ssd1306.SSD1306_I2C(128, 64, I2C(1, sda=Pin(6), scl=Pin(7), freq=400000))\n\n\ndef beep(hertz, ms):\n    tone = PWM(Pin(28))             # D2\n    tone.freq(hertz)\n    tone.duty_u16(32768)\n    sleep_ms(ms)\n    tone.deinit()\n\n\ndef volts(count):\n    return sum(gyro.read_u16() for _ in range(count)) / count * 3.3 / 65535\n\n\ndef write(*lines):\n    screen.fill(0)\n    for i, line in enumerate(lines):\n        screen.text(line, 0, i * 16)\n    screen.show()\n\n\ndef press():\n    while button.value():\n        sleep_ms(5)\n    sleep_ms(30)\n    while not button.value():\n        sleep_ms(5)\n    sleep_ms(30)\n\n\ndef turn_until_press(zero):\n    angle = 0\n    last = ticks_us()\n    while button.value():\n        speed = (volts(8) - zero) / VOLTS_PER_DEGREE\n        now = ticks_us()\n        angle += speed * ticks_diff(now, last) / 1000000\n        last = now\n    while not button.value():\n        sleep_ms(5)\n    return abs(angle)\n\n\ndef play(number, quarters):\n    write(\"TUR {}/4\".format(number), \"DUGMEYE BAS\", \"KIPIRDAMA\")\n    press()\n    zero = volts(1000)\n    sleep_ms(200)\n    for _ in range(quarters):\n        beep(1200, 120)\n        sleep_ms(120)\n    turned = turn_until_press(zero)\n    error = abs(turned - quarters * 90)\n    print(\"hedef {}, dönüş {:.0f}, hata {:.0f}\".format(quarters * 90, turned, error))\n    write(\"HEDEF   {}\".format(quarters * 90), \"DONUS {:.0f}\".format(turned), \"HATA  {:.0f}\".format(error))\n    beep(2000 if error < 15 else 300, 250)\n    return error\n\n\nwhile True:\n    total = 0\n    for number, quarters in enumerate(ROUNDS, 1):\n        total += play(number, quarters)\n        sleep_ms(1500)\n    print(\"toplam hata\", round(total))\n    write(\"TOPLAM HATA\", \"{:.0f}\".format(total), \"YENI OYUN: BAS\")\n    press()\n",
+  "en": "from time import sleep_ms, ticks_diff, ticks_us\nfrom machine import ADC, I2C, PWM, Pin\nimport ssd1306\n\nVOLTS_PER_DEGREE = 0.0057           # for a speed of 1 degree a second\nROUNDS = (1, 3, 2, 4)               # quarter turns\n\ngyro = ADC(26)                      # D0\nbutton = Pin(27, Pin.IN, Pin.PULL_UP)  # D1\nscreen = ssd1306.SSD1306_I2C(128, 64, I2C(1, sda=Pin(6), scl=Pin(7), freq=400000))\n\n\ndef beep(hertz, ms):\n    tone = PWM(Pin(28))             # D2\n    tone.freq(hertz)\n    tone.duty_u16(32768)\n    sleep_ms(ms)\n    tone.deinit()\n\n\ndef volts(count):\n    return sum(gyro.read_u16() for _ in range(count)) / count * 3.3 / 65535\n\n\ndef write(*lines):\n    screen.fill(0)\n    for i, line in enumerate(lines):\n        screen.text(line, 0, i * 16)\n    screen.show()\n\n\ndef press():\n    while button.value():\n        sleep_ms(5)\n    sleep_ms(30)\n    while not button.value():\n        sleep_ms(5)\n    sleep_ms(30)\n\n\ndef turn_until_press(zero):\n    angle = 0\n    last = ticks_us()\n    while button.value():\n        speed = (volts(8) - zero) / VOLTS_PER_DEGREE\n        now = ticks_us()\n        angle += speed * ticks_diff(now, last) / 1000000\n        last = now\n    while not button.value():\n        sleep_ms(5)\n    return abs(angle)\n\n\ndef play(number, quarters):\n    write(\"ROUND {}/4\".format(number), \"PRESS BUTTON\", \"KEEP STILL\")\n    press()\n    zero = volts(1000)\n    sleep_ms(200)\n    for _ in range(quarters):\n        beep(1200, 120)\n        sleep_ms(120)\n    turned = turn_until_press(zero)\n    error = abs(turned - quarters * 90)\n    print(\"goal {}, turned {:.0f}, error {:.0f}\".format(quarters * 90, turned, error))\n    write(\"GOAL   {}\".format(quarters * 90), \"TURNED {:.0f}\".format(turned), \"ERROR  {:.0f}\".format(error))\n    beep(2000 if error < 15 else 300, 250)\n    return error\n\n\nwhile True:\n    total = 0\n    for number, quarters in enumerate(ROUNDS, 1):\n        total += play(number, quarters)\n        sleep_ms(1500)\n    print(\"total error\", round(total))\n    write(\"TOTAL ERROR\", \"{:.0f}\".format(total), \"NEW GAME: PRESS\")\n    press()\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Kutuyu masaya koyup beş dakika beklersen açı hâlâ 0 mıdır?",
+    "en": "You put the box on the table for five minutes. Is the angle still 0?"
+   },
+   "answer": {
+    "tr": "Hayır. Sıfır noktası yalnız 0,0001 V yanlışsa bile program saniyede 0,02 derece döndüğünü sanır; beş dakikada 5 derece eder. Bu kaymanın adı sürüklenmedir. Telefonlar onu pusulayla, uçaklar yıldızlarla ya da GPS ile düzeltir.",
+    "en": "No. If the zero is wrong by just 0.0001 V, the program believes that it turns by 0.02 degrees a second, which makes 5 degrees in five minutes. This is called drift. Phones correct it with the compass, aeroplanes with the stars or GPS."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.4,
+   "drawn": {
+    "oled": [
+     2,
+     12
+    ]
+   }
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 1.2
+  },
+  {
+   "hold": {
+    "gyro": {
+     "sense": {
+      "spin": 45
+     }
+    }
+   },
+   "run": 1.8,
+   "unsaid": "error"
+  },
+  {
+   "hold": {
+    "gyro": {
+     "sense": {
+      "spin": 0
+     }
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 0.4,
+   "said": "goal 90, turned 8",
+   "drawn": {
+    "oled": [
+     2,
+     12
+    ]
+   }
+  }
+ ]
+}

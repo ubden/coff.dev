@@ -1,0 +1,162 @@
+{
+ "id": "shapes-that-draw-themselves",
+ "order": 963,
+ "minutes": 35,
+ "topic": "displays",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Kendini çizen şekiller",
+  "en": "Shapes that draw themselves"
+ },
+ "summary": {
+  "tr": "Toplar, kutular ve yıldızlar ekranda zıplar. Program hangisinin ne olduğunu bilmez, yalnız \"yürü\" ve \"kendini çiz\" der.",
+  "en": "Balls, boxes and stars bounce about. The program does not know which is which: it only says \"move\" and \"draw yourself\"."
+ },
+ "project": {
+  "format": 1,
+  "name": "Shapes that draw themselves",
+  "items": [
+   {
+    "uid": "lolin",
+    "item": "wemos/s2-pico",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": []
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Kablo yok",
+    "en": "No wires"
+   },
+   "text": {
+    "tr": "128 x 32 noktalı ekran kartın üstünde yan durur. GPIO8 ve GPIO9'a bağlıdır, GPIO18 onu uyandırır. ssd1306.py dosyasını karta koy.",
+    "en": "The display of 128 x 32 dots sits sideways on the board. It is on GPIO8 and GPIO9, and GPIO18 wakes it up. Put the file ssd1306.py on the board."
+   }
+  },
+  {
+   "title": {
+    "tr": "Ortak olanı bir kez yaz",
+    "en": "Write once what they share"
+   },
+   "text": {
+    "tr": "Shape her şeklin bildiğini tutar: nerede durduğunu, nasıl yürüdüğünü, kenarda nasıl döndüğünü.",
+    "en": "Shape holds what every shape knows: where it is, how it moves and how it turns at the edge."
+   }
+  },
+  {
+   "title": {
+    "tr": "Farklı olanı ekle",
+    "en": "Add what is different"
+   },
+   "text": {
+    "tr": "class Ball(Shape), \"Ball da bir Shape'tir\" demektir. Yürümeyi ondan alır, yalnız çizimini kendi yazar.",
+    "en": "class Ball(Shape) means \"a Ball is a Shape too\". It takes the moving from there and writes only its own drawing."
+   }
+  },
+  {
+   "title": {
+    "tr": "Sormadan çalıştır",
+    "en": "Do not ask, just tell"
+   },
+   "text": {
+    "tr": "for döngüsü \"bu top mu, kutu mu?\" diye sormaz. shape.draw() her şeklin kendi çizimini bulur. Yeni bir şekil eklersen döngüye dokunmazsın.",
+    "en": "The for loop never asks \"is this a ball or a box?\". shape.draw() finds the right drawing for each shape. Add a new kind and the loop stays as it is."
+   }
+  },
+  {
+   "title": {
+    "tr": "Çoğalt",
+    "en": "Make more"
+   },
+   "text": {
+    "tr": "0 yazan düğme GPIO0'dır. Ona her basışta listeye bir şekil girer ve ekran dolar.",
+    "en": "The button marked 0 is GPIO0. Each press puts one more shape into the list, and the display fills up."
+   }
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "from random import choice, randrange\nfrom time import sleep_ms\nfrom machine import I2C, Pin\nfrom ssd1306 import SSD1306_I2C\n\nwake = Pin(18, Pin.OUT, value=0)\nsleep_ms(10)\nwake.on()\nmore = Pin(0, Pin.IN, Pin.PULL_UP)\nscreen = SSD1306_I2C(128, 32, I2C(0, sda=Pin(8), scl=Pin(9)))\n\n\nclass Shape:\n    size = 4\n\n    def __init__(self):\n        self.x, self.y = randrange(10, 118), randrange(10, 22)\n        self.dx, self.dy = choice((-2, -1, 1, 2)), choice((-1, 1))\n\n    def move(self):\n        self.x += self.dx\n        self.y += self.dy\n        if not self.size < self.x < 127 - self.size:\n            self.dx = -self.dx\n        if not self.size < self.y < 31 - self.size:\n            self.dy = -self.dy\n\n\nclass Ball(Shape):\n    def draw(self):\n        screen.ellipse(self.x, self.y, self.size, self.size, 1, True)\n\n\nclass Box(Shape):\n    size = 5\n\n    def draw(self):\n        screen.rect(self.x - self.size, self.y - self.size, 2 * self.size, 2 * self.size, 1)\n\n\nclass Star(Shape):\n    def draw(self):\n        s = self.size\n        screen.hline(self.x - s, self.y, 2 * s + 1, 1)\n        screen.vline(self.x, self.y - s, 2 * s + 1, 1)\n        screen.line(self.x - 3, self.y - 3, self.x + 3, self.y + 3, 1)\n        screen.line(self.x - 3, self.y + 3, self.x + 3, self.y - 3, 1)\n\n\nshapes = [Ball(), Box(), Star()]\nheld = False\nwhile True:\n    if not more.value() and not held:\n        shapes.append(choice((Ball, Box, Star))())\n        print(len(shapes), ':', type(shapes[-1]).__name__)\n    held = not more.value()\n    screen.fill(0)\n    for shape in shapes:\n        shape.move()\n        shape.draw()\n    screen.show()\n    sleep_ms(50)\n",
+  "en": "from random import choice, randrange\nfrom time import sleep_ms\nfrom machine import I2C, Pin\nfrom ssd1306 import SSD1306_I2C\n\nwake = Pin(18, Pin.OUT, value=0)\nsleep_ms(10)\nwake.on()\nmore = Pin(0, Pin.IN, Pin.PULL_UP)\nscreen = SSD1306_I2C(128, 32, I2C(0, sda=Pin(8), scl=Pin(9)))\n\n\nclass Shape:\n    size = 4\n\n    def __init__(self):\n        self.x, self.y = randrange(10, 118), randrange(10, 22)\n        self.dx, self.dy = choice((-2, -1, 1, 2)), choice((-1, 1))\n\n    def move(self):\n        self.x += self.dx\n        self.y += self.dy\n        if not self.size < self.x < 127 - self.size:\n            self.dx = -self.dx\n        if not self.size < self.y < 31 - self.size:\n            self.dy = -self.dy\n\n\nclass Ball(Shape):\n    def draw(self):\n        screen.ellipse(self.x, self.y, self.size, self.size, 1, True)\n\n\nclass Box(Shape):\n    size = 5\n\n    def draw(self):\n        screen.rect(self.x - self.size, self.y - self.size, 2 * self.size, 2 * self.size, 1)\n\n\nclass Star(Shape):\n    def draw(self):\n        s = self.size\n        screen.hline(self.x - s, self.y, 2 * s + 1, 1)\n        screen.vline(self.x, self.y - s, 2 * s + 1, 1)\n        screen.line(self.x - 3, self.y - 3, self.x + 3, self.y + 3, 1)\n        screen.line(self.x - 3, self.y + 3, self.x + 3, self.y - 3, 1)\n\n\nshapes = [Ball(), Box(), Star()]\nheld = False\nwhile True:\n    if not more.value() and not held:\n        shapes.append(choice((Ball, Box, Star))())\n        print(len(shapes), ':', type(shapes[-1]).__name__)\n    held = not more.value()\n    screen.fill(0)\n    for shape in shapes:\n        shape.move()\n        shape.draw()\n    screen.show()\n    sleep_ms(50)\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Bir de üç kat yavaş giden bir top istiyorsun. Ne yazarsın?",
+    "en": "You also want a ball that goes three times slower. What do you write?"
+   },
+   "answer": {
+    "tr": "class Slow(Ball) yazar, içine yalnız move koyarsın: if randrange(3) == 0: Ball.move(self). Üç turun birinde yürür; çizim ve sekme Ball ile Shape'ten hazır gelir.",
+    "en": "Write class Slow(Ball) with nothing but move in it: if randrange(3) == 0: Ball.move(self). It moves in one round out of three; drawing and bouncing come ready from Ball and Shape."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.5,
+   "drawn": {
+    "lolin": [
+     1.5,
+     6
+    ]
+   },
+   "unsaid": ":"
+  },
+  {
+   "run": 0.5,
+   "changed": [
+    "lolin"
+   ]
+  },
+  {
+   "hold": {
+    "lolin": {
+     "pressed": [
+      "GPIO0"
+     ]
+    }
+   },
+   "run": 0.2,
+   "said": "4 :"
+  },
+  {
+   "hold": {
+    "lolin": {}
+   },
+   "run": 0.2
+  },
+  {
+   "hold": {
+    "lolin": {
+     "pressed": [
+      "GPIO0"
+     ]
+    }
+   },
+   "run": 0.2,
+   "said": "5 :"
+  },
+  {
+   "hold": {
+    "lolin": {}
+   },
+   "run": 0.5,
+   "unsaid": "6 :",
+   "changed": [
+    "lolin"
+   ],
+   "drawn": {
+    "lolin": [
+     2,
+     10
+    ]
+   }
+  }
+ ]
+}

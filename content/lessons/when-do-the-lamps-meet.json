@@ -1,0 +1,930 @@
+{
+ "id": "when-do-the-lamps-meet",
+ "order": 1056,
+ "minutes": 30,
+ "topic": "light",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Lambalar ne zaman buluşur?",
+  "en": "When do the lamps meet?"
+ },
+ "summary": {
+  "tr": "Kırmızı her 3, sarı her 4 nabızda bir yanar; yeşil ikisinin birlikte yandığı anı, her 12 nabızda bir gösterir.",
+  "en": "Red lights every 3rd pulse and yellow every 4th; green shows when both do, which is every 12th."
+ },
+ "project": {
+  "format": 1,
+  "name": "When do the lamps meet?",
+  "items": [
+   {
+    "uid": "battery",
+    "item": "generic/battery-aa-4",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-830",
+    "at": [
+     92,
+     4
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "run",
+    "item": "generic/slide-switch",
+    "at": [
+     92.55,
+     27.81
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "c1",
+    "item": "generic/capacitor-electrolytic",
+    "at": [
+     104.54,
+     23.41
+    ],
+    "rot": 0,
+    "props": {
+     "microfarads": 10
+    }
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     105.37,
+     41.43
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 51000
+    }
+   },
+   {
+    "uid": "tick",
+    "item": "texas-instruments/sn74hc132n",
+    "at": [
+     122.08,
+     22.41
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "three",
+    "item": "texas-instruments/cd4022be",
+    "at": [
+     143.67,
+     21.14
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "four",
+    "item": "texas-instruments/cd4022be",
+    "at": [
+     166.53,
+     21.14
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "and",
+    "item": "texas-instruments/sn74hc08n",
+    "at": [
+     185.58,
+     22.41
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     199.35,
+     41.43
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 1000
+    }
+   },
+   {
+    "uid": "third",
+    "item": "generic/led-5mm",
+    "at": [
+     208.48,
+     23.41
+    ],
+    "rot": 0,
+    "props": {
+     "color": "red"
+    }
+   },
+   {
+    "uid": "r3",
+    "item": "generic/resistor",
+    "at": [
+     214.59,
+     41.43
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 1000
+    }
+   },
+   {
+    "uid": "fourth",
+    "item": "generic/led-5mm",
+    "at": [
+     223.72,
+     23.41
+    ],
+    "rot": 0,
+    "props": {
+     "color": "yellow"
+    }
+   },
+   {
+    "uid": "r4",
+    "item": "generic/resistor",
+    "at": [
+     229.83,
+     41.43
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 1000
+    }
+   },
+   {
+    "uid": "both",
+    "item": "generic/led-5mm",
+    "at": [
+     238.96,
+     23.41
+    ],
+    "rot": 0,
+    "props": {
+     "color": "green"
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "battery",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "battery",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "L+49"
+    ],
+    "to": [
+     "bb",
+     "R+49"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "L-50"
+    ],
+    "to": [
+     "bb",
+     "R-50"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "j10"
+    ],
+    "to": [
+     "bb",
+     "R+7"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "a16"
+    ],
+    "to": [
+     "bb",
+     "L-12"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "a3"
+    ],
+    "to": [
+     "bb",
+     "L+2"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "j18"
+    ],
+    "to": [
+     "bb",
+     "R+14"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "j27"
+    ],
+    "to": [
+     "bb",
+     "R+21"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "j35"
+    ],
+    "to": [
+     "bb",
+     "R+28"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "a1"
+    ],
+    "to": [
+     "bb",
+     "L-2"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "a6"
+    ],
+    "to": [
+     "bb",
+     "L-4"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "a13"
+    ],
+    "to": [
+     "bb",
+     "L-10"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "a14"
+    ],
+    "to": [
+     "bb",
+     "L-11"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "bb",
+     "j15"
+    ],
+    "to": [
+     "bb",
+     "R-11"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "bb",
+     "j14"
+    ],
+    "to": [
+     "bb",
+     "R-10"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "bb",
+     "j12"
+    ],
+    "to": [
+     "bb",
+     "R-9"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w18",
+    "from": [
+     "bb",
+     "j11"
+    ],
+    "to": [
+     "bb",
+     "R-8"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w19",
+    "from": [
+     "bb",
+     "a25"
+    ],
+    "to": [
+     "bb",
+     "L-20"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w20",
+    "from": [
+     "bb",
+     "a34"
+    ],
+    "to": [
+     "bb",
+     "L-27"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w21",
+    "from": [
+     "bb",
+     "j21"
+    ],
+    "to": [
+     "bb",
+     "R-16"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w22",
+    "from": [
+     "bb",
+     "j30"
+    ],
+    "to": [
+     "bb",
+     "R-24"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w23",
+    "from": [
+     "bb",
+     "a41"
+    ],
+    "to": [
+     "bb",
+     "L-33"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w24",
+    "from": [
+     "bb",
+     "a38"
+    ],
+    "to": [
+     "bb",
+     "L-31"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w25",
+    "from": [
+     "bb",
+     "a39"
+    ],
+    "to": [
+     "bb",
+     "L-32"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w26",
+    "from": [
+     "bb",
+     "j40"
+    ],
+    "to": [
+     "bb",
+     "R-32"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w27",
+    "from": [
+     "bb",
+     "j39"
+    ],
+    "to": [
+     "bb",
+     "R-31"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w28",
+    "from": [
+     "bb",
+     "j37"
+    ],
+    "to": [
+     "bb",
+     "R-30"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w29",
+    "from": [
+     "bb",
+     "j36"
+    ],
+    "to": [
+     "bb",
+     "R-29"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w30",
+    "from": [
+     "bb",
+     "a47"
+    ],
+    "to": [
+     "bb",
+     "L-38"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w31",
+    "from": [
+     "bb",
+     "a53"
+    ],
+    "to": [
+     "bb",
+     "L-43"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w32",
+    "from": [
+     "bb",
+     "a59"
+    ],
+    "to": [
+     "bb",
+     "L-48"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w33",
+    "from": [
+     "bb",
+     "c2"
+    ],
+    "to": [
+     "bb",
+     "c11"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w34",
+    "from": [
+     "bb",
+     "c5"
+    ],
+    "to": [
+     "bb",
+     "b10"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w35",
+    "from": [
+     "bb",
+     "a9"
+    ],
+    "to": [
+     "bb",
+     "a12"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w36",
+    "from": [
+     "bb",
+     "c12"
+    ],
+    "to": [
+     "bb",
+     "c17"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w37",
+    "from": [
+     "bb",
+     "e17"
+    ],
+    "to": [
+     "bb",
+     "f17"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w38",
+    "from": [
+     "bb",
+     "h20"
+    ],
+    "to": [
+     "bb",
+     "h17"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w39",
+    "from": [
+     "bb",
+     "g20"
+    ],
+    "to": [
+     "bb",
+     "g29"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w40",
+    "from": [
+     "bb",
+     "d24"
+    ],
+    "to": [
+     "bb",
+     "d26"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w41",
+    "from": [
+     "bb",
+     "e26"
+    ],
+    "to": [
+     "bb",
+     "f26"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w42",
+    "from": [
+     "bb",
+     "i19"
+    ],
+    "to": [
+     "bb",
+     "i26"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w43",
+    "from": [
+     "bb",
+     "h32"
+    ],
+    "to": [
+     "bb",
+     "h28"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w44",
+    "from": [
+     "bb",
+     "a19"
+    ],
+    "to": [
+     "bb",
+     "a35"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w45",
+    "from": [
+     "bb",
+     "d35"
+    ],
+    "to": [
+     "bb",
+     "d42"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w46",
+    "from": [
+     "bb",
+     "c28"
+    ],
+    "to": [
+     "bb",
+     "c36"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w47",
+    "from": [
+     "bb",
+     "a36"
+    ],
+    "to": [
+     "bb",
+     "c48"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w48",
+    "from": [
+     "bb",
+     "b37"
+    ],
+    "to": [
+     "bb",
+     "c54"
+    ],
+    "color": "blue"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Başlat ve durdur",
+    "en": "Start and stop"
+   },
+   "text": {
+    "tr": "Anahtar 74HC132'nin ikinci girişini açar ve nabız başlar: 0,78 × 51 kΩ × 10 µF = 0,4 saniyede bir. Anahtarı geri alınca her şey olduğu yerde durur.",
+    "en": "The switch opens the second input of the 74HC132 and the pulse begins: one every 0.78 × 51 kΩ × 10 µF = 0.4 seconds. Move it back and everything stops where it is."
+   },
+   "pins": [
+    [
+     "run",
+     "2"
+    ],
+    [
+     "tick",
+     "1B"
+    ],
+    [
+     "tick",
+     "1Y"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Üçte bir",
+    "en": "One in three"
+   },
+   "text": {
+    "tr": "CD4022 çıkışlarını sırayla açar. 3 numaralı çıkışı kendi RESET bacağına bağlı: oraya gelir gelmez 0'a döner. Böylece 0, 1, 2, 0, 1, 2 diye sayar ve kırmızı her 0'da yanar.",
+    "en": "The CD4022 switches its outputs on in turn. Output 3 leads to its own RESET leg: as soon as it gets there it goes back to 0. So it counts 0, 1, 2, 0, 1, 2 and red lights at every 0."
+   },
+   "pins": [
+    [
+     "three",
+     "3"
+    ],
+    [
+     "three",
+     "RESET"
+    ],
+    [
+     "three",
+     "0"
+    ],
+    [
+     "third",
+     "A"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Dörtte bir",
+    "en": "One in four"
+   },
+   "text": {
+    "tr": "İkinci CD4022'de RESET'e 4 numaralı çıkış gider. 0, 1, 2, 3 diye sayar ve sarı her dört nabızda bir yanar.",
+    "en": "In the second CD4022 it is output 4 that leads to RESET. It counts 0, 1, 2, 3 and yellow lights once every four pulses."
+   },
+   "pins": [
+    [
+     "four",
+     "4"
+    ],
+    [
+     "four",
+     "RESET"
+    ],
+    [
+     "four",
+     "0"
+    ],
+    [
+     "fourth",
+     "A"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Buluşma",
+    "en": "The meeting"
+   },
+   "text": {
+    "tr": "VE kapısı yalnız iki girişi de açıkken yeşili yakar. Bu 12 nabızda bir olur, çünkü 12 hem 3'e hem 4'e bölünen en küçük sayıdır. Nabızları sayarak dene.",
+    "en": "The AND gate lights green only while both its inputs are on. That happens every 12 pulses, because 12 is the smallest number that both 3 and 4 divide. Count along and see."
+   },
+   "pins": [
+    [
+     "and",
+     "1A"
+    ],
+    [
+     "and",
+     "1B"
+    ],
+    [
+     "and",
+     "1Y"
+    ],
+    [
+     "both",
+     "A"
+    ]
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "ask": {
+    "tr": "4 yerine 6 numaralı çıkışı RESET'e bağlarsan kaç nabızda bir buluşurlar?",
+    "en": "If you connect output 6 and not 4 to RESET, how often do they meet?"
+   },
+   "answer": {
+    "tr": "Her 6 nabızda bir, çünkü 6 zaten 3'e bölünür. 3 ile 5 ise ancak 15 nabızda bir buluşur.",
+    "en": "Every 6 pulses, because 3 already divides 6. With 3 and 5 it takes 15 pulses."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.5,
+   "lit": {
+    "third": true,
+    "fourth": true,
+    "both": true
+   }
+  },
+  {
+   "hold": {
+    "run": {
+     "closed": [
+      1
+     ]
+    }
+   },
+   "run": 10.5,
+   "hertz": {
+    "tick.1Y": [
+     2.4,
+     2.65
+    ],
+    "r2.1": [
+     0.8,
+     0.88
+    ],
+    "r3.1": [
+     0.6,
+     0.66
+    ],
+    "r4.1": [
+     0.2,
+     0.22
+    ]
+   }
+  },
+  {
+   "hold": {
+    "run": {}
+   },
+   "run": 1,
+   "hertz": {
+    "tick.1Y": [
+     0,
+     0.1
+    ]
+   }
+  }
+ ]
+}

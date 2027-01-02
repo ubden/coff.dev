@@ -1,0 +1,528 @@
+{
+ "id": "tide-clock",
+ "order": 1084,
+ "minutes": 60,
+ "topic": "displays",
+ "level": "middle",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Gelgit saati",
+  "en": "The tide clock"
+ },
+ "summary": {
+  "tr": "Deniz ne zaman yükselecek, kumsal ne zaman açılacak? Bu saatin kolu günü değil, denizi gösterir: on iki saat yirmi beş dakikada bir tur atar.",
+  "en": "When does the sea come back, and when is the beach free? The hand of this clock shows the sea and not the day: one turn takes twelve hours and twenty-five minutes."
+ },
+ "project": {
+  "format": 1,
+  "name": "The tide clock",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "qt",
+    "item": "adafruit/qt-py-m0",
+    "at": [
+     5.89,
+     14.98
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "dial",
+    "item": "waveshare/lcd-128-round-module",
+    "at": [
+     23.25,
+     80.3
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "clock",
+    "item": "generic/ds3231-zs-042",
+    "at": [
+     34.9,
+     -54.1
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "button",
+    "item": "generic/push-button-6mm",
+    "at": [
+     62.99,
+     22.99
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "j4"
+    ],
+    "to": [
+     "bb",
+     "R+3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "j3"
+    ],
+    "to": [
+     "bb",
+     "R-2"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "L+25"
+    ],
+    "to": [
+     "bb",
+     "R+25"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "L-24"
+    ],
+    "to": [
+     "bb",
+     "R-24"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "b6"
+    ],
+    "to": [
+     "bb",
+     "b18"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "e18"
+    ],
+    "to": [
+     "bb",
+     "f18"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "j18"
+    ],
+    "to": [
+     "clock",
+     "SDA"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "a7"
+    ],
+    "to": [
+     "bb",
+     "a19"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "e19"
+    ],
+    "to": [
+     "bb",
+     "f19"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "j19"
+    ],
+    "to": [
+     "clock",
+     "SCL"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "j5"
+    ],
+    "to": [
+     "bb",
+     "j11"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "f11"
+    ],
+    "to": [
+     "bb",
+     "e11"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "a11"
+    ],
+    "to": [
+     "dial",
+     "DIN"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "i7"
+    ],
+    "to": [
+     "bb",
+     "j13"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "bb",
+     "f13"
+    ],
+    "to": [
+     "bb",
+     "e13"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "bb",
+     "a13"
+    ],
+    "to": [
+     "dial",
+     "CLK"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "bb",
+     "a2"
+    ],
+    "to": [
+     "bb",
+     "a24"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w18",
+    "from": [
+     "bb",
+     "a3"
+    ],
+    "to": [
+     "dial",
+     "CS"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w19",
+    "from": [
+     "bb",
+     "a4"
+    ],
+    "to": [
+     "dial",
+     "DC"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w20",
+    "from": [
+     "bb",
+     "a5"
+    ],
+    "to": [
+     "dial",
+     "RST"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w21",
+    "from": [
+     "clock",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "R+18"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w22",
+    "from": [
+     "dial",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "L+7"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w23",
+    "from": [
+     "clock",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "R-19"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w24",
+    "from": [
+     "dial",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "L-10"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w25",
+    "from": [
+     "bb",
+     "a26"
+    ],
+    "to": [
+     "bb",
+     "L-21"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Neden 12 saat 25 dakika?",
+    "en": "Why 12 hours and 25 minutes?"
+   },
+   "text": {
+    "tr": "Ay'ın çekimi denizi iki yanda kabartır. Dünya bu iki kabartının altından döner, ama Ay da her gün biraz ilerler. Bu yüzden iki yükselme arası 12 saat 25 dakika sürer ve deniz her gün 50 dakika daha geç yükselir.",
+    "en": "The pull of the moon raises the sea on two sides of the Earth. The Earth turns below these two bulges, but the moon moves on a little each day. So there are 12 hours and 25 minutes between two high waters, and each day they come 50 minutes later."
+   },
+   "pins": [
+    [
+     "clock",
+     "SDA"
+    ],
+    [
+     "clock",
+     "SCL"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Yuvarlak ekran",
+    "en": "A round display"
+   },
+   "text": {
+    "tr": "Ekran 240 × 240 noktalı bir dairedir, kadranlar için tam uygundur. Işığı 40 mA kadar çeker, yani pille değil USB'yle çalıştır. Zayıf yanı: bütün resmi göndermek QT Py'de saniyenin onda birini aşar; bu yüzden program dakikada bir çizer. Yalnız saati sayıyla görmek istiyorsan ucuz bir OLED yeter.",
+    "en": "The display is a round area of 240 × 240 dots, made for dials. Its light takes about 40 mA, so run it from USB and not from a battery. Its weak side: sending a whole picture takes a QT Py more than a tenth of a second, so the program draws once a minute. If numbers are enough for you, a cheap OLED will do."
+   },
+   "pins": [
+    [
+     "dial",
+     "DIN"
+    ],
+    [
+     "dial",
+     "CLK"
+    ],
+    [
+     "dial",
+     "CS"
+    ],
+    [
+     "dial",
+     "DC"
+    ],
+    [
+     "dial",
+     "RST"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Saat hiç durmasın",
+    "en": "Keep the time"
+   },
+   "text": {
+    "tr": "DS3231 elektrik kesilse de kendi düğme piliyle saati sürdürür ve ayda en çok beş saniye şaşar. Kart her açıldığında saati ondan öğrenir.",
+    "en": "The DS3231 keeps the time with its own coin cell when the power fails and is off by five seconds a month at most. The board asks it whenever it starts."
+   },
+   "pins": [
+    [
+     "clock",
+     "VCC"
+    ],
+    [
+     "clock",
+     "GND"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Kıyında ayarla",
+    "en": "Set it at your beach"
+   },
+   "text": {
+    "tr": "Kıyıda su en yüksekteyken düğmeye bas: kol en üste gider ve saat oradan sayar. Kartın fişi çekilince bu an unutulur; kalıcı olsun diye onu programdaki HIGH_WATER satırına yaz. Türkiye'de gelgit birkaç karıştır, Kuzey Denizi'nde 3-4 metre, İngiltere'de Bristol'da 12 metredir.",
+    "en": "Press the button when the water at your beach is at its highest: the hand jumps to the top and the clock counts from there. Unplug the board and that moment is forgotten, so write it into the line HIGH_WATER of the program too. In Turkey the tide is a few hands high, at the North Sea 3 to 4 metres, and at Bristol in England 12."
+   },
+   "pins": [
+    [
+     "button",
+     "1"
+    ],
+    [
+     "qt",
+     "A0"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Güvenli mi?",
+    "en": "Is it safe?"
+   },
+   "text": {
+    "tr": "Saat denizi önceden kestirir, rüzgârı ve dolunayı bilmez; gerçek deniz yarım saat erken ya da geç kalabilir. Çamur düzlüğünde yürüyüş ya da kayıkla çıkış için limanın resmi gelgit çizelgesine bak.",
+    "en": "The clock makes a good guess, but it knows nothing of wind and full moon; the real sea can be half an hour early or late. For a walk on the mud flats or a trip by boat use the official tide table of the harbour."
+   },
+   "pins": [
+    [
+     "qt",
+     "3V3"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <SPI.h>\n#include <Wire.h>\n#include <RTClib.h>\n#include <Adafruit_GFX.h>\n#include <Adafruit_GC9A01A.h>\n\nconst int BUTTON_PIN = A0;\nconst float ONE_TURN = 12.4206 * 3600;       // iki yükselme arası, saniye\nconst DateTime HIGH_WATER(2027, 3, 14, 6, 0, 0);\n\nconst uint16_t SEA = 0x04BF, SKY = 0x0000, INK = 0xFFFF, HAND = 0xFD20;\n\nAdafruit_GC9A01A dial(A1, A2, A3);           // CS, DC, RST\nRTC_DS3231 rtc;\nuint32_t highest = HIGH_WATER.unixtime();\nint lastMinute = -1;\n\nvoid middle(const char* text, int y, int size) {\n  dial.setTextSize(size);\n  dial.setCursor(120 - strlen(text) * 3 * size, y);\n  dial.print(text);\n}\n\nvoid draw(float part) {                      // 0: en yüksek, 0,5: en alçak\n  float height = (1 + cos(part * TWO_PI)) / 2;\n  int level = 200 - height * 160;\n  dial.fillScreen(SKY);\n  dial.fillRect(0, level, 240, 240 - level, SEA);\n  dial.drawCircle(120, 120, 118, INK);\n  dial.setTextColor(INK);\n  middle(\"YUKARIDA\", 12, 2);\n  middle(\"ALTTA\", 214, 2);\n\n  float angle = part * TWO_PI;\n  int x = 120 + sin(angle) * 78, y = 120 - cos(angle) * 78;\n  dial.fillTriangle(120 - cos(angle) * 6, 120 - sin(angle) * 6, 120 + cos(angle) * 6, 120 + sin(angle) * 6, x, y, HAND);\n  dial.fillCircle(120, 120, 9, HAND);\n\n  int left = lround((1 - part) * ONE_TURN / 60);\n  char text[12];\n  snprintf(text, sizeof text, \"%d:%02d\", left / 60, left % 60);\n  middle(text, 150, 3);                      // bir sonraki yükselmeye kalan saat\n  Serial.print(text);\n  Serial.print(\" \");\n  Serial.println(height, 2);\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(BUTTON_PIN, INPUT_PULLUP);\n  dial.begin();\n  rtc.begin();\n  if (rtc.lostPower()) rtc.adjust(DateTime(F(__DATE__), F(__TIME__)));\n}\n\nvoid loop() {\n  DateTime now = rtc.now();\n  if (digitalRead(BUTTON_PIN) == LOW) {\n    highest = now.unixtime();                // deniz şu an en yüksekte\n    lastMinute = -1;\n    while (digitalRead(BUTTON_PIN) == LOW) delay(10);\n  }\n  if (now.minute() != lastMinute) {\n    lastMinute = now.minute();\n    long seconds = now.unixtime() - highest;  // eksi olabilir: o an daha gelmemiştir\n    float since = seconds / ONE_TURN;\n    draw(since - floor(since));\n  }\n  delay(20);\n}\n",
+  "en": "#include <SPI.h>\n#include <Wire.h>\n#include <RTClib.h>\n#include <Adafruit_GFX.h>\n#include <Adafruit_GC9A01A.h>\n\nconst int BUTTON_PIN = A0;\nconst float ONE_TURN = 12.4206 * 3600;       // between two high waters, in seconds\nconst DateTime HIGH_WATER(2027, 3, 14, 6, 0, 0);\n\nconst uint16_t SEA = 0x04BF, SKY = 0x0000, INK = 0xFFFF, HAND = 0xFD20;\n\nAdafruit_GC9A01A dial(A1, A2, A3);           // CS, DC, RST\nRTC_DS3231 rtc;\nuint32_t highest = HIGH_WATER.unixtime();\nint lastMinute = -1;\n\nvoid middle(const char* text, int y, int size) {\n  dial.setTextSize(size);\n  dial.setCursor(120 - strlen(text) * 3 * size, y);\n  dial.print(text);\n}\n\nvoid draw(float part) {                      // 0: highest, 0.5: lowest\n  float height = (1 + cos(part * TWO_PI)) / 2;\n  int level = 200 - height * 160;\n  dial.fillScreen(SKY);\n  dial.fillRect(0, level, 240, 240 - level, SEA);\n  dial.drawCircle(120, 120, 118, INK);\n  dial.setTextColor(INK);\n  middle(\"HIGH\", 12, 2);\n  middle(\"LOW\", 214, 2);\n\n  float angle = part * TWO_PI;\n  int x = 120 + sin(angle) * 78, y = 120 - cos(angle) * 78;\n  dial.fillTriangle(120 - cos(angle) * 6, 120 - sin(angle) * 6, 120 + cos(angle) * 6, 120 + sin(angle) * 6, x, y, HAND);\n  dial.fillCircle(120, 120, 9, HAND);\n\n  int left = lround((1 - part) * ONE_TURN / 60);\n  char text[12];\n  snprintf(text, sizeof text, \"%d:%02d\", left / 60, left % 60);\n  middle(text, 150, 3);                      // hours to the next high water\n  Serial.print(text);\n  Serial.print(\" \");\n  Serial.println(height, 2);\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(BUTTON_PIN, INPUT_PULLUP);\n  dial.begin();\n  rtc.begin();\n  if (rtc.lostPower()) rtc.adjust(DateTime(F(__DATE__), F(__TIME__)));\n}\n\nvoid loop() {\n  DateTime now = rtc.now();\n  if (digitalRead(BUTTON_PIN) == LOW) {\n    highest = now.unixtime();                // the sea is at its highest right now\n    lastMinute = -1;\n    while (digitalRead(BUTTON_PIN) == LOW) delay(10);\n  }\n  if (now.minute() != lastMinute) {\n    lastMinute = now.minute();\n    long seconds = now.unixtime() - highest;  // may be below zero: that moment is still to come\n    float since = seconds / ONE_TURN;\n    draw(since - floor(since));\n  }\n  delay(20);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Ay ve Güneş aynı hizaya gelince deniz neden daha çok yükselir?",
+    "en": "Why does the sea rise more when the sun and the moon stand in one line?"
+   },
+   "answer": {
+    "tr": "Güneş de denizi çeker, ama uzak olduğu için Ay'ın yarısı kadar. Yeni ayda ve dolunayda iki çekim üst üste biner ve gelgit büyür; yarım ayda birbirini azaltır. Programa Ay'ın 29,5 günlük turunu eklersen saat bunu da gösterebilir.",
+    "en": "The sun pulls at the sea too, but because it is far away only half as much as the moon. At new moon and full moon both pulls add up and the tide gets bigger; at half moon they work against each other. Add the 29.5 days of the moon to the program and the clock can show that as well."
+   }
+  }
+ ],
+ "check": [
+  {
+   "clock": "2027-03-13T22:00:00Z",
+   "run": 1.5,
+   "said": "8:00 0.19",
+   "drawn": {
+    "dial": [
+     30,
+     100
+    ]
+   }
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 1,
+   "said": "12:25 1.00",
+   "changed": [
+    "dial"
+   ]
+  }
+ ]
+}

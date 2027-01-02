@@ -1,0 +1,529 @@
+{
+ "id": "mushrooms-need-air",
+ "order": 1086,
+ "minutes": 45,
+ "topic": "sensors",
+ "level": "middle",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Mantarlar da soluk alır",
+  "en": "Mushrooms breathe too"
+ },
+ "summary": {
+  "tr": "Kutuda yetişen mantarlar havasız kalınca uzun saplı ve küçük şapkalı olur. Bu kutu karbondioksiti ölçer ve fanı tam zamanında açar.",
+  "en": "Mushrooms in a stuffy box grow long stems and tiny caps. This box measures the carbon dioxide and starts its fan at the right moment."
+ },
+ "project": {
+  "format": 1,
+  "name": "Mushrooms breathe too",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "pico",
+    "item": "raspberry-pi/pico",
+    "at": [
+     18.15,
+     1
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "air",
+    "item": "adafruit/scd43-breakout",
+    "at": [
+     43.3,
+     -46.86
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "supply",
+    "item": "mean-well/sga12e05-p1j",
+    "at": [
+     -36,
+     78
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "switch",
+    "item": "dfrobot/dfr0457",
+    "at": [
+     96,
+     11
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "fan",
+    "item": "sunon/mf40100v1-1000u-a99",
+    "at": [
+     176,
+     48
+    ],
+    "rot": 90
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "j5"
+    ],
+    "to": [
+     "bb",
+     "R+3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "j3"
+    ],
+    "to": [
+     "bb",
+     "R-2"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "a3"
+    ],
+    "to": [
+     "bb",
+     "L-4"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "supply",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "L+20"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "supply",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "L-19"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "L+24"
+    ],
+    "to": [
+     "bb",
+     "f24"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "j24"
+    ],
+    "to": [
+     "bb",
+     "j2"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "a6"
+    ],
+    "to": [
+     "bb",
+     "a22"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "e22"
+    ],
+    "to": [
+     "bb",
+     "f22"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "j22"
+    ],
+    "to": [
+     "air",
+     "SDA"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "a7"
+    ],
+    "to": [
+     "bb",
+     "a21"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "e21"
+    ],
+    "to": [
+     "bb",
+     "f21"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "j21"
+    ],
+    "to": [
+     "air",
+     "SCL"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "R+17"
+    ],
+    "to": [
+     "air",
+     "VIN"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "bb",
+     "R-16"
+    ],
+    "to": [
+     "air",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "bb",
+     "j20"
+    ],
+    "to": [
+     "switch",
+     "D"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "bb",
+     "R-25"
+    ],
+    "to": [
+     "switch",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w18",
+    "from": [
+     "bb",
+     "L+25"
+    ],
+    "to": [
+     "switch",
+     "VIN"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w19",
+    "from": [
+     "switch",
+     "VOUT"
+    ],
+    "to": [
+     "fan",
+     "+"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w20",
+    "from": [
+     "switch",
+     "GND2"
+    ],
+    "to": [
+     "fan",
+     "-"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Gazı dinleyen sensör",
+    "en": "A sensor that listens to gas"
+   },
+   "text": {
+    "tr": "Karbondioksit kızılötesi ışığı yutar, ısınır ve genleşir. SCD43 ışığını yakıp söndürür, içindeki mikrofon gazın çıkardığı tıkırtıyı dinler: ne kadar gaz varsa o kadar ses. 1000 ppm'de hatası en çok 60 ppm'dir. Sıradan bir oda için daha ucuz olan SCD40 yeter; SGP30 ise yalnız kokulardan tahmin yürütür, mantar kokusu onu şaşırtır.",
+    "en": "Carbon dioxide swallows infrared light, gets warm and swells. The SCD43 flashes its light, and a microphone inside listens to the ticking of the gas: the more gas, the louder. At 1000 ppm it is off by 60 ppm at most. For a normal room the cheaper SCD40 will do; an SGP30 only guesses from smells, and the smell of mushrooms fools it."
+   },
+   "pins": [
+    [
+     "air",
+     "SDA"
+    ],
+    [
+     "air",
+     "SCL"
+    ],
+    [
+     "air",
+     "VIN"
+    ],
+    [
+     "air",
+     "GND"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Kendi ayarını kapat",
+    "en": "Switch its own tuning off"
+   },
+   "text": {
+    "tr": "Sensör haftada bir dışarının temiz havasını gördüğünü sayar ve kendini ona göre ayarlar. Mantar kutusunda hava hiç o kadar temiz olmaz, bu yüzden her hafta biraz daha yanılırdı. Programın ilk işi bu ayarı kapatmaktır.",
+    "en": "The sensor supposes that it meets fresh air from outside once a week and tunes itself to that. In a mushroom box the air never gets that clean, so it would be wrong by a little more each week. The first thing the program does is switch this off."
+   }
+  },
+  {
+   "title": {
+    "tr": "Fanı modül açar",
+    "en": "The module starts the fan"
+   },
+   "text": {
+    "tr": "Fan 157 mA ister, Pico'nun pini 12 mA verebilir. Aradaki MOSFET modülü artı teli açar, eksi tel hep GND'de kalır. Bu fanın devri PWM ile düşürülmez, yalnız açılıp kapanır. 50 litrelik bir kutunun havasını 15 saniyede değiştirir.",
+    "en": "The fan wants 157 mA, and a pin of the Pico can give 12. The MOSFET module between them opens the plus wire, and the minus wire always stays on GND. This fan must not be slowed down with PWM, only switched on and off. It swaps the air of a box of 50 litres in 15 seconds."
+   },
+   "pins": [
+    [
+     "pico",
+     "GP16"
+    ],
+    [
+     "switch",
+     "D"
+    ],
+    [
+     "switch",
+     "VIN"
+    ],
+    [
+     "switch",
+     "VOUT"
+    ],
+    [
+     "fan",
+     "+"
+    ],
+    [
+     "fan",
+     "-"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Tek adaptör",
+    "en": "One adapter"
+   },
+   "text": {
+    "tr": "Pico'nun VSYS pini 5 V'luk adaptörden beslenir, fan da öyle. Sensör kısa anlarda 205 mA çeker, hepsi birden 0,4 A'i geçmez. Programı değiştirmek için USB'yi takmadan önce adaptörü çıkar.",
+    "en": "The pin VSYS of the Pico gets its power from the adapter of 5 V, and so does the fan. For short moments the sensor takes 205 mA, and everything together stays below 0.4 A. Pull the adapter out before you plug in USB to change the program."
+   },
+   "pins": [
+    [
+     "supply",
+     "+"
+    ],
+    [
+     "supply",
+     "-"
+    ],
+    [
+     "pico",
+     "VSYS"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Kutuyu kur",
+    "en": "Build the box"
+   },
+   "text": {
+    "tr": "Kapaklı plastik kutunun altına ve üstüne birer delik aç, ikisini de ince filtreyle kapat; fan üsttekinden dışarı üflesin. Sensörü mantarların yanına, su damlamayan bir yere as. Nem yüzde 80'in altına inince program su püskürtmeni ister. Yalnız hazır mantar kitinden çıkanı ye.",
+    "en": "Take a plastic box with a lid, make a hole near the bottom and one near the top and cover both with a fine filter; the fan blows out through the upper one. Hang the sensor next to the mushrooms where no water drips on it. When the humidity falls below 80 percent the program asks you to spray water. Eat only what grows from a bought kit."
+   },
+   "pins": [
+    [
+     "fan",
+     "+"
+    ]
+   ]
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "from time import sleep_ms\nfrom machine import I2C, Pin\n\nSENSOR = 0x62\nTOO_MUCH = 1000     # ppm: fan açılır\nENOUGH = 700        # ppm: fan durur\n\ni2c = I2C(0, sda=Pin(4), scl=Pin(5), freq=100000)\nfan = Pin(16, Pin.OUT, value=0)\n\n\ndef order(code, wait=1, extra=b\"\"):\n    i2c.writeto(SENSOR, bytes([code >> 8, code & 0xFF]) + extra)\n    sleep_ms(wait)\n\n\ndef check(high, low):                       # iki baytın denetim sayısı\n    crc = 0xFF\n    for byte in (high, low):\n        crc ^= byte\n        for _ in range(8):\n            crc = (crc << 1 ^ 0x31) & 0xFF if crc & 0x80 else crc << 1\n    return crc\n\n\ndef words(count):\n    raw = i2c.readfrom(SENSOR, count * 3)\n    found = []\n    for i in range(0, len(raw), 3):\n        if check(raw[i], raw[i + 1]) != raw[i + 2]:\n            return None                     # yolda bozulmuş\n        found.append(raw[i] << 8 | raw[i + 1])\n    return found\n\n\norder(0x3F86, 500)                          # dur, ayar yalnız dururken değişir\norder(0x2416, 1, bytes([0, 0, check(0, 0)]))  # kendini ayarlama\norder(0x21B1)                               # her 5 saniyede bir ölç\n\nwhile True:\n    sleep_ms(200)\n    order(0xE4B8)\n    ready = words(1)\n    if not ready or not ready[0] & 0x07FF:\n        continue\n    order(0xEC05)\n    new = words(3)\n    if not new:\n        continue\n    gas, humidity = new[0], new[2] * 100 // 65535\n    if gas > TOO_MUCH:\n        fan.on()\n    elif gas < ENOUGH:\n        fan.off()\n    print(gas, \"ppm\", \"fan açık\" if fan.value() else \"fan kapalı\")\n    if humidity < 80:\n        print(\"%\", humidity, \"nem: su püskürt\")\n",
+  "en": "from time import sleep_ms\nfrom machine import I2C, Pin\n\nSENSOR = 0x62\nTOO_MUCH = 1000     # ppm: the fan starts\nENOUGH = 700        # ppm: the fan stops\n\ni2c = I2C(0, sda=Pin(4), scl=Pin(5), freq=100000)\nfan = Pin(16, Pin.OUT, value=0)\n\n\ndef order(code, wait=1, extra=b\"\"):\n    i2c.writeto(SENSOR, bytes([code >> 8, code & 0xFF]) + extra)\n    sleep_ms(wait)\n\n\ndef check(high, low):                       # the check number of two bytes\n    crc = 0xFF\n    for byte in (high, low):\n        crc ^= byte\n        for _ in range(8):\n            crc = (crc << 1 ^ 0x31) & 0xFF if crc & 0x80 else crc << 1\n    return crc\n\n\ndef words(count):\n    raw = i2c.readfrom(SENSOR, count * 3)\n    found = []\n    for i in range(0, len(raw), 3):\n        if check(raw[i], raw[i + 1]) != raw[i + 2]:\n            return None                     # spoiled on the way\n        found.append(raw[i] << 8 | raw[i + 1])\n    return found\n\n\norder(0x3F86, 500)                          # stop, settings only change at rest\norder(0x2416, 1, bytes([0, 0, check(0, 0)]))  # do not tune yourself\norder(0x21B1)                               # measure every 5 seconds\n\nwhile True:\n    sleep_ms(200)\n    order(0xE4B8)\n    ready = words(1)\n    if not ready or not ready[0] & 0x07FF:\n        continue\n    order(0xEC05)\n    new = words(3)\n    if not new:\n        continue\n    gas, humidity = new[0], new[2] * 100 // 65535\n    if gas > TOO_MUCH:\n        fan.on()\n    elif gas < ENOUGH:\n        fan.off()\n    print(gas, \"ppm\", \"fan on\" if fan.value() else \"fan off\")\n    if humidity < 80:\n        print(\"%\", humidity, \"humidity: spray some water\")\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Fan neden 1000'de açılıp 999'da kapanmıyor?",
+    "en": "Why does the fan not start at 1000 and stop at 999?"
+   },
+   "answer": {
+    "tr": "O zaman gaz sınırın çevresinde oynar, fan durmadan açılıp kapanır ve çabuk eskirdi. İki sınır arasındaki 300 ppm'lik boşluk bunu önler: fan bir kez açılınca iş bitene kadar çalışır. Buzdolabı ve kombi de böyle yapar.",
+    "en": "The gas would hover around the limit, and the fan would start and stop all the time and wear out soon. The gap of 300 ppm between two limits prevents that: once the fan runs, it runs until the job is done. Fridges and heating boilers do the same."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "air": {
+     "sense": {
+      "co2": 600,
+      "humidity": 90
+     }
+    }
+   },
+   "run": 6.2,
+   "said": "600 ppm fan off",
+   "unsaid": "spray",
+   "rpm": {
+    "fan": [
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "hold": {
+    "air": {
+     "sense": {
+      "co2": 1500,
+      "humidity": 90
+     }
+    }
+   },
+   "run": 5,
+   "said": "1500 ppm fan on",
+   "rpm": {
+    "fan": [
+     5500,
+     7500
+    ]
+   },
+   "milliamps": {
+    "fan.+": [
+     120,
+     180
+    ]
+   }
+  },
+  {
+   "hold": {
+    "air": {
+     "sense": {
+      "co2": 850,
+      "humidity": 70
+     }
+    }
+   },
+   "run": 5,
+   "said": [
+    "850 ppm fan on",
+    "spray some water"
+   ]
+  },
+  {
+   "hold": {
+    "air": {
+     "sense": {
+      "co2": 650,
+      "humidity": 90
+     }
+    }
+   },
+   "run": 6,
+   "said": "650 ppm fan off",
+   "rpm": {
+    "fan": [
+     0,
+     1500
+    ]
+   }
+  }
+ ]
+}

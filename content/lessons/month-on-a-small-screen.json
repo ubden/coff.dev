@@ -1,0 +1,332 @@
+{
+ "id": "month-on-a-small-screen",
+ "order": 1009,
+ "minutes": 40,
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Küçük ekranda takvim",
+  "en": "The month on a small screen"
+ },
+ "summary": {
+  "tr": "Ayın bütün günleri parmak kadar bir ekrana sığar. İki düğme ayları çevirir, bugün beyaz bir kutuda durur.",
+  "en": "All the days of a month fit on a display the size of a stamp. Two buttons turn the months, and today stands in a white box."
+ },
+ "project": {
+  "format": 1,
+  "name": "The month on a small screen",
+  "items": [
+   {
+    "uid": "pi",
+    "item": "raspberry-pi/3-model-b-plus",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     1.5,
+     -82.3
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "back",
+    "item": "generic/push-button-6mm",
+    "at": [
+     28.93,
+     -59.31
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "next",
+    "item": "generic/push-button-6mm",
+    "at": [
+     49.25,
+     -59.31
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "oled",
+    "item": "generic/ssd1306-128x64-i2c",
+    "at": [
+     -55.3,
+     19.35
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "oled",
+     "GND"
+    ],
+    "to": [
+     "pi",
+     "GND1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "oled",
+     "VCC"
+    ],
+    "to": [
+     "pi",
+     "3V3_1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "oled",
+     "SDA"
+    ],
+    "to": [
+     "pi",
+     "GPIO2"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "oled",
+     "SCL"
+    ],
+    "to": [
+     "pi",
+     "GPIO3"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "pi",
+     "GND3"
+    ],
+    "to": [
+     "bb",
+     "L-6"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "pi",
+     "GPIO17"
+    ],
+    "to": [
+     "bb",
+     "a10"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "a12"
+    ],
+    "to": [
+     "bb",
+     "L-9"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "pi",
+     "GPIO27"
+    ],
+    "to": [
+     "bb",
+     "a18"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "a20"
+    ],
+    "to": [
+     "bb",
+     "L-15"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Ekran ve düğmeler",
+    "en": "Display and buttons"
+   },
+   "text": {
+    "tr": "Ekran I2C ile GPIO2 ve GPIO3'e bağlıdır. Soldaki düğme önceki aya, sağdaki sonraki aya geçer.",
+    "en": "The display uses I2C on GPIO2 and GPIO3. The left button goes to the month before, the right one to the month after."
+   },
+   "pins": [
+    [
+     "oled",
+     "SDA"
+    ],
+    [
+     "oled",
+     "SCL"
+    ],
+    [
+     "back",
+     "2"
+    ],
+    [
+     "next",
+     "2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Takvimi Python bilir",
+    "en": "Python knows the calendar"
+   },
+   "text": {
+    "tr": "monthrange(2027, 2) iki sayı verir: 0 ve 28. Ay pazartesi (0) başlar ve 28 gün sürer. Artık yılları da o hesaplar.",
+    "en": "monthrange(2027, 2) gives two numbers: 0 and 28. The month starts on a Monday (0) and has 28 days. It takes care of leap years too."
+   },
+   "pins": [
+    [
+     "oled",
+     "VCC"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Yerleri hesapla",
+    "en": "Work out the places"
+   },
+   "text": {
+    "tr": "Ekran 128 nokta geniştir, 7 günün her birine 18 nokta düşer; ilk sütun pazartesidir. Bir ay en çok 6 haftaya yayılır. 9 nokta aralıkla altı satır, başlıkla birlikte 64 noktaya tam sığar.",
+    "en": "The display is 128 dots wide, so each of the 7 days gets 18 dots; the first column is Monday. A month touches 6 weeks at most. Six rows, 9 dots apart, just fit into 64 dots together with the title."
+   },
+   "pins": [
+    [
+     "oled",
+     "SDA"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Bugünü göster",
+    "en": "Show today"
+   },
+   "text": {
+    "tr": "Bugünün sayısından önce beyaz bir kutu çizilir, sayı siyah yazılır. Ayı sayıyla yazıyoruz, çünkü Pillow'un hazır yazı tipi ş ve ğ gibi harfleri bilmez.",
+    "en": "A white box is drawn first and the number of today is written in black. The month is written as a number, because the font built into Pillow does not know letters like ş and ğ."
+   },
+   "pins": [
+    [
+     "oled",
+     "SCL"
+    ]
+   ]
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "import calendar\nfrom datetime import date\nfrom time import sleep\nimport adafruit_ssd1306\nimport board\nfrom gpiozero import Button\nfrom PIL import Image, ImageDraw\n\noled = adafruit_ssd1306.SSD1306_I2C(128, 64, board.I2C())\nback, forward = Button(17), Button(27)\n\ndef show(year, month):\n    picture = Image.new(\"1\", (128, 64))\n    pen = ImageDraw.Draw(picture)\n    pen.text((0, -2), f\"{month:02} / {year}\", fill=1)\n    today = date.today()\n    first, days = calendar.monthrange(year, month)\n    for day in range(1, days + 1):\n        row, column = divmod(first + day - 1, 7)  # yedide bir yeni satır\n        x, y = column * 18, 10 + row * 9\n        is_today = date(year, month, day) == today\n        if is_today:\n            pen.rectangle((x, y, x + 14, y + 8), fill=1)\n        pen.text((x + 1, y - 2), f\"{day:2}\", fill=0 if is_today else 1)\n    oled.image(picture)\n    oled.show()\n\nshown = None\nmonths = date.today().year * 12 + date.today().month - 1\nwhile True:\n    months += forward.is_pressed - back.is_pressed\n    if months != shown:\n        show(months // 12, months % 12 + 1)\n        shown = months\n        sleep(0.3)\n    sleep(0.02)\n",
+  "en": "import calendar\nfrom datetime import date\nfrom time import sleep\nimport adafruit_ssd1306\nimport board\nfrom gpiozero import Button\nfrom PIL import Image, ImageDraw\n\noled = adafruit_ssd1306.SSD1306_I2C(128, 64, board.I2C())\nback, forward = Button(17), Button(27)\n\ndef show(year, month):\n    picture = Image.new(\"1\", (128, 64))\n    pen = ImageDraw.Draw(picture)\n    pen.text((0, -2), f\"{month:02} / {year}\", fill=1)\n    today = date.today()\n    first, days = calendar.monthrange(year, month)\n    for day in range(1, days + 1):\n        row, column = divmod(first + day - 1, 7)  # a new row after seven\n        x, y = column * 18, 10 + row * 9\n        is_today = date(year, month, day) == today\n        if is_today:\n            pen.rectangle((x, y, x + 14, y + 8), fill=1)\n        pen.text((x + 1, y - 2), f\"{day:2}\", fill=0 if is_today else 1)\n    oled.image(picture)\n    oled.show()\n\nshown = None\nmonths = date.today().year * 12 + date.today().month - 1\nwhile True:\n    months += forward.is_pressed - back.is_pressed\n    if months != shown:\n        show(months // 12, months % 12 + 1)\n        shown = months\n        sleep(0.3)\n    sleep(0.02)\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Program ayları neden tek bir sayıda tutar?",
+    "en": "Why does the program keep the month in one single number?"
+   },
+   "answer": {
+    "tr": "Aralıktan ocağa geçerken yıl da değişir. Yıl × 12 + ay yazınca bir eklemek yeter; bölme ve kalan yılı ve ayı geri verir.",
+    "en": "Going from December to January changes the year too. With year × 12 + month you just add one; division and remainder give back the year and the month."
+   }
+  }
+ ],
+ "check": [
+  {
+   "clock": "2027-02-10T09:30:00Z",
+   "run": 1,
+   "drawn": {
+    "oled": [
+     9,
+     9.4
+    ]
+   }
+  },
+  {
+   "hold": {
+    "next": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.15,
+   "changed": [
+    "oled"
+   ]
+  },
+  {
+   "hold": {
+    "next": {}
+   },
+   "run": 0.6,
+   "drawn": {
+    "oled": [
+     8.6,
+     9.6
+    ]
+   }
+  },
+  {
+   "hold": {
+    "back": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.15,
+   "changed": [
+    "oled"
+   ]
+  },
+  {
+   "hold": {
+    "back": {}
+   },
+   "run": 0.6,
+   "drawn": {
+    "oled": [
+     9,
+     9.4
+    ]
+   }
+  }
+ ]
+}

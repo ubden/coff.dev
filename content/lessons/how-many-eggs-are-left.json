@@ -1,0 +1,765 @@
+{
+ "id": "how-many-eggs-are-left",
+ "order": 1079,
+ "minutes": 60,
+ "topic": "wireless",
+ "level": "middle",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Kaç yumurta kaldı?",
+  "en": "How many eggs are left?"
+ },
+ "summary": {
+  "tr": "Markettesin ve evde yumurta var mı bilmiyorsun. Yumurtalık dolabın kapısı açılınca her çukura bakar, telefonun kaç tane kaldığını gösterir.",
+  "en": "You are at the shop and do not know if there are eggs at home. When the fridge opens the rack looks into every hollow, and your phone shows how many are left."
+ },
+ "project": {
+  "format": 1,
+  "name": "How many eggs are left?",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-830",
+    "at": [
+     52,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "d1",
+    "item": "wemos/d1-mini",
+    "at": [
+     0,
+     14
+    ],
+    "rot": 90
+   },
+   {
+    "uid": "mux",
+    "item": "sparkfun/74hc4051-breakout",
+    "at": [
+     67.24,
+     12.06
+    ],
+    "rot": 90
+   },
+   {
+    "uid": "r",
+    "item": "generic/resistor",
+    "at": [
+     95.85,
+     14.57
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 10000
+    }
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     95.85,
+     37.43
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 100000
+    }
+   },
+   {
+    "uid": "e1",
+    "item": "generic/ldr-5mm",
+    "at": [
+     120.57,
+     20.41
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "e2",
+    "item": "generic/ldr-5mm",
+    "at": [
+     133.27,
+     20.41
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "e3",
+    "item": "generic/ldr-5mm",
+    "at": [
+     145.97,
+     20.41
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "e4",
+    "item": "generic/ldr-5mm",
+    "at": [
+     158.67,
+     20.41
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "e5",
+    "item": "generic/ldr-5mm",
+    "at": [
+     171.37,
+     20.41
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "e6",
+    "item": "generic/ldr-5mm",
+    "at": [
+     184.07,
+     20.41
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "e7",
+    "item": "generic/ldr-5mm",
+    "at": [
+     196.77,
+     20.41
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "d1",
+     "3V3"
+    ],
+    "to": [
+     "bb",
+     "R+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "d1",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "L+49"
+    ],
+    "to": [
+     "bb",
+     "R+49"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "L-48"
+    ],
+    "to": [
+     "bb",
+     "R-48"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "f17"
+    ],
+    "to": [
+     "bb",
+     "e17"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "d1",
+     "A0"
+    ],
+    "to": [
+     "bb",
+     "g17"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "j9"
+    ],
+    "to": [
+     "bb",
+     "j17"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "d1",
+     "D5"
+    ],
+    "to": [
+     "bb",
+     "h8"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "d1",
+     "D6"
+    ],
+    "to": [
+     "bb",
+     "j7"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "d1",
+     "D7"
+    ],
+    "to": [
+     "bb",
+     "h6"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "j11"
+    ],
+    "to": [
+     "bb",
+     "R+8"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "j21"
+    ],
+    "to": [
+     "bb",
+     "R+16"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "j10"
+    ],
+    "to": [
+     "bb",
+     "R-7"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "j12"
+    ],
+    "to": [
+     "bb",
+     "R-9"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "bb",
+     "j5"
+    ],
+    "to": [
+     "bb",
+     "R-3"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "bb",
+     "a21"
+    ],
+    "to": [
+     "bb",
+     "L-16"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "bb",
+     "b10"
+    ],
+    "to": [
+     "bb",
+     "b27"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w18",
+    "from": [
+     "bb",
+     "b9"
+    ],
+    "to": [
+     "bb",
+     "b32"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w19",
+    "from": [
+     "bb",
+     "c8"
+    ],
+    "to": [
+     "bb",
+     "b37"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w20",
+    "from": [
+     "bb",
+     "a7"
+    ],
+    "to": [
+     "bb",
+     "a42"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w21",
+    "from": [
+     "bb",
+     "c6"
+    ],
+    "to": [
+     "bb",
+     "a47"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w22",
+    "from": [
+     "bb",
+     "a5"
+    ],
+    "to": [
+     "bb",
+     "c52"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w23",
+    "from": [
+     "bb",
+     "b4"
+    ],
+    "to": [
+     "bb",
+     "a57"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w24",
+    "from": [
+     "bb",
+     "a28"
+    ],
+    "to": [
+     "bb",
+     "L-22"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w25",
+    "from": [
+     "bb",
+     "a33"
+    ],
+    "to": [
+     "bb",
+     "L-27"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w26",
+    "from": [
+     "bb",
+     "a38"
+    ],
+    "to": [
+     "bb",
+     "L-31"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w27",
+    "from": [
+     "bb",
+     "a43"
+    ],
+    "to": [
+     "bb",
+     "L-35"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w28",
+    "from": [
+     "bb",
+     "a48"
+    ],
+    "to": [
+     "bb",
+     "L-39"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w29",
+    "from": [
+     "bb",
+     "a53"
+    ],
+    "to": [
+     "bb",
+     "L-43"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w30",
+    "from": [
+     "bb",
+     "a58"
+    ],
+    "to": [
+     "bb",
+     "L-47"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Tek pine yedi sensör",
+    "en": "Seven sensors on one pin"
+   },
+   "text": {
+    "tr": "D1 mini'nin gerilim ölçen tek pini vardır: A0. 74HC4051 sekiz yollu bir döner anahtardır; S0, S1 ve S2 hangi yolun Z'ye bağlanacağını seçer. 0,01 mA bile çekmez. Sekiz sensörden fazlası için 16 yollu kardeşi 74HC4067 vardır; dört girişli ADS1115 ise daha pahalıdır ama çok daha ince ölçer.",
+    "en": "A D1 mini has a single pin that measures voltage: A0. The 74HC4051 is a rotary switch with eight ways; S0, S1 and S2 choose which one is joined with Z. It takes less than 0.01 mA. For more than eight sensors there is its brother with 16 ways, the 74HC4067; an ADS1115 has four inputs and costs more, but it measures much finer."
+   },
+   "pins": [
+    [
+     "mux",
+     "Z"
+    ],
+    [
+     "mux",
+     "S0"
+    ],
+    [
+     "mux",
+     "S1"
+    ],
+    [
+     "mux",
+     "S2"
+    ],
+    [
+     "d1",
+     "A0"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Yedi LDR, tek direnç",
+    "en": "Seven LDRs, one resistor"
+   },
+   "text": {
+    "tr": "Her LDR'nin normalde kendi direnci olur. Burada direnç ortak ayakta, Z'de durur, çünkü her an tek LDR bağlıdır. Işıkta LDR birkaç bin ohmdur ve A0 1 V'un altını görür; yumurta üstünü örtünce direnci yüz bin ohmu geçer, gerilim 2,5 V'u aşar. Ortadaki 100 kΩ gerilimi 3 V'un altında tutar, çünkü A0 en çok 3,2 V'a dayanır.",
+    "en": "Normally each LDR has a resistor of its own. Here one sits at the common leg Z, because only one LDR is joined at a time. In the light an LDR has a few thousand ohms and A0 sees less than 1 V; under an egg it has more than a hundred thousand, and the voltage passes 2.5 V. The 100 kΩ keep it below 3 V, because A0 can take 3.2 V at most."
+   },
+   "pins": [
+    [
+     "r",
+     "1"
+    ],
+    [
+     "r",
+     "2"
+    ],
+    [
+     "r2",
+     "1"
+    ],
+    [
+     "r2",
+     "2"
+    ],
+    [
+     "e1",
+     "1"
+    ],
+    [
+     "e1",
+     "2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Yumurtalığı yap",
+    "en": "Make the rack"
+   },
+   "text": {
+    "tr": "Karton viyolün altı çukurunun dibine birer delik aç ve LDR'leri yüzleri yukarı bakacak biçimde yapıştır. Yumurta çukura oturunca ışığı keser. Beyaz yumurta biraz ışık geçirir, o yüzden eşik ortada değil, karanlığa yakındır.",
+    "en": "Make a hole in the bottom of six hollows of an egg box and glue the LDRs in, facing up. An egg in the hollow keeps the light away. A white egg lets a little light through, so the limit is not in the middle but close to dark."
+   },
+   "pins": [
+    [
+     "e1",
+     "1"
+    ],
+    [
+     "e2",
+     "1"
+    ],
+    [
+     "e3",
+     "1"
+    ],
+    [
+     "e4",
+     "1"
+    ],
+    [
+     "e5",
+     "1"
+    ],
+    [
+     "e6",
+     "1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Yalnız ışıkta say",
+    "en": "Count only in the light"
+   },
+   "text": {
+    "tr": "Dolap kapanınca bütün çukurlar kararır ve altı yumurta varmış gibi görünür. Yedinci LDR bunu çözer: viyolün yanında durur ve dolabın lambasına bakar. O karanlıksa program saymaz, son gördüğü sayıyı saklar.",
+    "en": "When the fridge shuts, all the hollows go dark and it looks like six eggs. The seventh LDR solves that: it sits next to the box and looks at the lamp of the fridge. While it is dark the program does not count and keeps the last number."
+   },
+   "pins": [
+    [
+     "e7",
+     "1"
+    ],
+    [
+     "e7",
+     "2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Telefonla bak",
+    "en": "Look with your phone"
+   },
+   "text": {
+    "tr": "Evin ağının adını ve parolasını programa yaz. Seri ekranda çıkan adresi telefonda aç. Evin dışından görmek için adres yetmez, kartın sayıyı bir MQTT hizmetine göndermesi gerekir. Kart WiFi'de 70 mA çeker: USB'den besle, pille iki gün dayanmaz.",
+    "en": "Write the name and the password of your home network into the program. Open the address from the serial monitor on your phone. To see it from outside the address is not enough, the board has to send the number to an MQTT service. On WiFi the board takes 70 mA: feed it from USB, a battery would not last two days."
+   },
+   "pins": [
+    [
+     "d1",
+     "3V3"
+    ],
+    [
+     "d1",
+     "GND"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <ESP8266WiFi.h>\n#include <ESP8266WebServer.h>\n\nconst char* NETWORK = \"Coff-WiFi\";\nconst char* PASSWORD = \"coffcoff\";\nconst int HOLLOWS = 6, LAMP_EYE = 6;  // çukurlar 0-5, lambaya bakan 6\nconst int CHOOSE[] = {D5, D6, D7};\nconst int DARK = 700;                 // yumurta varken 900, ışıkta 200 dolayı\n\nESP8266WebServer server(80);\nbool taken[HOLLOWS];\nint eggs = -1;\n\nint lookInto(int hollow) {\n  for (int bit = 0; bit < 3; bit++) {\n    digitalWrite(CHOOSE[bit], (hollow >> bit) & 1);\n  }\n  delay(2);                           // yeni yolun gerilimi otursun\n  return analogRead(A0);\n}\n\nvoid count() {\n  if (lookInto(LAMP_EYE) > DARK) return;          // kapı kapalı, hiçbir şey görünmez\n  int found = 0;\n  for (int i = 0; i < HOLLOWS; i++) {\n    taken[i] = lookInto(i) > DARK;\n    found += taken[i];\n  }\n  if (found == eggs) return;\n  eggs = found;\n  Serial.printf(\"%d yumurta\\n\", eggs);\n}\n\nvoid sendPage() {\n  String page = \"<meta charset=utf-8><meta name=viewport content='width=device-width'><meta http-equiv=refresh content=5>\";\n  if (eggs < 0) page += \"<p>Dolabın kapısını bir kez aç</p>\";\n  page += \"<h1>\" + String(max(eggs, 0)) + \" yumurta</h1><p style='font-size:40px'>\";\n  for (int i = 0; i < HOLLOWS; i++) page += taken[i] ? \"🥚\" : \"⚪\";\n  page += eggs < 3 ? \"</p><h2>Yumurta al</h2>\" : \"</p>\";\n  server.send(200, \"text/html\", page);\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  for (int pin : CHOOSE) pinMode(pin, OUTPUT);\n  WiFi.begin(NETWORK, PASSWORD);\n  while (WiFi.status() != WL_CONNECTED) delay(200);\n  Serial.println(WiFi.localIP());\n  server.on(\"/\", sendPage);\n  server.begin();\n}\n\nvoid loop() {\n  server.handleClient();\n  count();\n  delay(50);\n}\n",
+  "en": "#include <ESP8266WiFi.h>\n#include <ESP8266WebServer.h>\n\nconst char* NETWORK = \"Coff-WiFi\";\nconst char* PASSWORD = \"coffcoff\";\nconst int HOLLOWS = 6, LAMP_EYE = 6;  // hollows 0 to 5, number 6 looks at the lamp\nconst int CHOOSE[] = {D5, D6, D7};\nconst int DARK = 700;                 // about 900 with an egg, 200 in the light\n\nESP8266WebServer server(80);\nbool taken[HOLLOWS];\nint eggs = -1;\n\nint lookInto(int hollow) {\n  for (int bit = 0; bit < 3; bit++) {\n    digitalWrite(CHOOSE[bit], (hollow >> bit) & 1);\n  }\n  delay(2);                           // let the voltage of the new way settle\n  return analogRead(A0);\n}\n\nvoid count() {\n  if (lookInto(LAMP_EYE) > DARK) return;          // the door is shut, nothing to see\n  int found = 0;\n  for (int i = 0; i < HOLLOWS; i++) {\n    taken[i] = lookInto(i) > DARK;\n    found += taken[i];\n  }\n  if (found == eggs) return;\n  eggs = found;\n  Serial.printf(\"%d eggs\\n\", eggs);\n}\n\nvoid sendPage() {\n  String page = \"<meta charset=utf-8><meta name=viewport content='width=device-width'><meta http-equiv=refresh content=5>\";\n  if (eggs < 0) page += \"<p>Open the door of the fridge once</p>\";\n  page += \"<h1>\" + String(max(eggs, 0)) + \" eggs</h1><p style='font-size:40px'>\";\n  for (int i = 0; i < HOLLOWS; i++) page += taken[i] ? \"🥚\" : \"⚪\";\n  page += eggs < 3 ? \"</p><h2>Buy eggs</h2>\" : \"</p>\";\n  server.send(200, \"text/html\", page);\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  for (int pin : CHOOSE) pinMode(pin, OUTPUT);\n  WiFi.begin(NETWORK, PASSWORD);\n  while (WiFi.status() != WL_CONNECTED) delay(200);\n  Serial.println(WiFi.localIP());\n  server.on(\"/\", sendPage);\n  server.begin();\n}\n\nvoid loop() {\n  server.handleClient();\n  count();\n  delay(50);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Yumurtaların tazesini en eskisinden nasıl ayırırdın?",
+    "en": "How would you tell the freshest egg from the oldest?"
+   },
+   "answer": {
+    "tr": "Program hangi çukurun ne zaman dolduğunu bilir: her çukur için taken yerine dolduğu anın saatini tut. Sayfada en eski tarih \"önce bunu ye\" olur. Elektrik kesilince unutmaması için tarihleri LittleFS ile karta yazmak gerekir.",
+    "en": "The program knows when each hollow was filled: keep the time it happened instead of just taken. On the page the oldest date becomes \"eat this one first\". To survive a power cut the dates have to be written to the board with LittleFS."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "e1": {
+     "turned": 0
+    },
+    "e2": {
+     "turned": 0
+    },
+    "e3": {
+     "turned": 0
+    },
+    "e4": {
+     "turned": 0
+    },
+    "e5": {
+     "turned": 0.4
+    },
+    "e6": {
+     "turned": 0.4
+    },
+    "e7": {
+     "turned": 0.4
+    }
+   },
+   "run": 6,
+   "until": [
+    "eggs"
+   ],
+   "said": "4 eggs"
+  },
+  {
+   "hold": {
+    "e1": {
+     "turned": 0
+    },
+    "e2": {
+     "turned": 0
+    },
+    "e3": {
+     "turned": 0
+    },
+    "e4": {
+     "turned": 0
+    },
+    "e5": {
+     "turned": 0
+    },
+    "e6": {
+     "turned": 0
+    },
+    "e7": {
+     "turned": 0
+    }
+   },
+   "run": 0.5,
+   "unsaid": "6 eggs"
+  },
+  {
+   "visit": {
+    "address": "http://192.168.1.100/"
+   },
+   "run": 0.2,
+   "page": [
+    "<h1>4 eggs"
+   ]
+  },
+  {
+   "hold": {
+    "e1": {
+     "turned": 0
+    },
+    "e2": {
+     "turned": 0
+    },
+    "e3": {
+     "turned": 0.4
+    },
+    "e4": {
+     "turned": 0.4
+    },
+    "e5": {
+     "turned": 0.4
+    },
+    "e6": {
+     "turned": 0.4
+    },
+    "e7": {
+     "turned": 0.4
+    }
+   },
+   "run": 0.3,
+   "said": "2 eggs"
+  },
+  {
+   "visit": {
+    "address": "http://192.168.1.100/"
+   },
+   "run": 0.2,
+   "page": [
+    "<h1>2 eggs",
+    "Buy eggs"
+   ]
+  }
+ ]
+}

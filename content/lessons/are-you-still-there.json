@@ -1,0 +1,657 @@
+{
+ "id": "are-you-still-there",
+ "order": 1058,
+ "minutes": 20,
+ "topic": "sound",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Hâlâ orada mısın?",
+  "en": "Are you still there?"
+ },
+ "summary": {
+  "tr": "Üç saniyede bir düğmeye basmazsan zil çalar; tren makinistlerinin uyanık kalması böyle denetlenir.",
+  "en": "Forget to press the button every three seconds and the buzzer sounds; train drivers are checked like this."
+ },
+ "project": {
+  "format": 1,
+  "name": "Are you still there?",
+  "items": [
+   {
+    "uid": "battery",
+    "item": "generic/battery-aa-4",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-830",
+    "at": [
+     92,
+     4
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "here",
+    "item": "generic/push-button-6mm",
+    "at": [
+     97.75,
+     27.14
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     102.83,
+     41.43
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 10000
+    }
+   },
+   {
+    "uid": "c1",
+    "item": "generic/capacitor-electrolytic",
+    "at": [
+     117.24,
+     23.41
+    ],
+    "rot": 0,
+    "props": {
+     "microfarads": 10
+    }
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     118.07,
+     41.43
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 680000
+    }
+   },
+   {
+    "uid": "wait",
+    "item": "texas-instruments/cd4098be",
+    "at": [
+     143.67,
+     21.14
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "r3",
+    "item": "generic/resistor",
+    "at": [
+     166.33,
+     41.43
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 1000
+    }
+   },
+   {
+    "uid": "awake",
+    "item": "generic/led-5mm",
+    "at": [
+     175.46,
+     23.41
+    ],
+    "rot": 0,
+    "props": {
+     "color": "green"
+    }
+   },
+   {
+    "uid": "r4",
+    "item": "generic/resistor",
+    "at": [
+     186.65,
+     41.43
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 4700
+    }
+   },
+   {
+    "uid": "q1",
+    "item": "onsemi/2n3904",
+    "at": [
+     202.18,
+     23.41
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "horn",
+    "item": "generic/buzzer-active",
+    "at": [
+     215.39,
+     18.11
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "battery",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "battery",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "L+49"
+    ],
+    "to": [
+     "bb",
+     "R+49"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "L-50"
+    ],
+    "to": [
+     "bb",
+     "R-50"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a2"
+    ],
+    "to": [
+     "bb",
+     "L+2"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "a14"
+    ],
+    "to": [
+     "bb",
+     "L+10"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "j18"
+    ],
+    "to": [
+     "bb",
+     "R+14"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "a20"
+    ],
+    "to": [
+     "bb",
+     "L+15"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "a22"
+    ],
+    "to": [
+     "bb",
+     "L+17"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "j23"
+    ],
+    "to": [
+     "bb",
+     "R+18"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "a49"
+    ],
+    "to": [
+     "bb",
+     "L+40"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "a8"
+    ],
+    "to": [
+     "bb",
+     "L-6"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "a11"
+    ],
+    "to": [
+     "bb",
+     "L-8"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "a18"
+    ],
+    "to": [
+     "bb",
+     "L-14"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "bb",
+     "a25"
+    ],
+    "to": [
+     "bb",
+     "L-20"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "bb",
+     "j22"
+    ],
+    "to": [
+     "bb",
+     "R-17"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "bb",
+     "j21"
+    ],
+    "to": [
+     "bb",
+     "R-16"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w18",
+    "from": [
+     "bb",
+     "a34"
+    ],
+    "to": [
+     "bb",
+     "L-27"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w19",
+    "from": [
+     "bb",
+     "a43"
+    ],
+    "to": [
+     "bb",
+     "L-35"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w20",
+    "from": [
+     "bb",
+     "c4"
+    ],
+    "to": [
+     "bb",
+     "b21"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w21",
+    "from": [
+     "bb",
+     "c10"
+    ],
+    "to": [
+     "bb",
+     "b19"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w22",
+    "from": [
+     "bb",
+     "d23"
+    ],
+    "to": [
+     "bb",
+     "d29"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w23",
+    "from": [
+     "bb",
+     "b24"
+    ],
+    "to": [
+     "bb",
+     "a37"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w24",
+    "from": [
+     "bb",
+     "d41"
+    ],
+    "to": [
+     "bb",
+     "d44"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w25",
+    "from": [
+     "bb",
+     "a45"
+    ],
+    "to": [
+     "bb",
+     "a52"
+    ],
+    "color": "purple"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Sabırlı zamanlayıcı",
+    "en": "A patient timer"
+   },
+   "text": {
+    "tr": "CD4098 her basışta 0,5 × 680 kΩ × 10 µF = 3,4 saniyelik yeni bir süre başlatır. Süre bitmeden yeniden basarsan baştan sayar; yalnız ilk 1,4 saniyede gelen basışı kaçırabilir.",
+    "en": "At every press the CD4098 starts a new time of 0.5 × 680 kΩ × 10 µF = 3.4 seconds. Press again before it is over and it counts from the beginning; only a press in the first 1.4 seconds may be missed."
+   },
+   "pins": [
+    [
+     "here",
+     "3"
+    ],
+    [
+     "r2",
+     "1"
+    ],
+    [
+     "c1",
+     "+"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "İki zıt çıkış",
+    "en": "Two opposite outputs"
+   },
+   "text": {
+    "tr": "Süre işlerken Q1 açıktır ve yeşil LED yanar. Öbür çıkış hep tersini söyler; süre bitince o açılır.",
+    "en": "While the time runs, Q1 is on and the green LED is lit. The other output always says the opposite; it goes on when the time is over."
+   },
+   "pins": [
+    [
+     "wait",
+     "Q1"
+    ],
+    [
+     "wait",
+     "/Q1"
+    ],
+    [
+     "awake",
+     "A"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Alarm",
+    "en": "The alarm"
+   },
+   "text": {
+    "tr": "Zil 30 mA ister, çip bunu veremez. 4,7 kΩ'dan gelen yaklaşık 1 mA transistörü açar, transistör de zili.",
+    "en": "The buzzer wants 30 mA, which the chip cannot give. About 1 mA through the 4.7 kΩ opens the transistor, and the transistor switches the buzzer."
+   },
+   "pins": [
+    [
+     "r4",
+     "1"
+    ],
+    [
+     "q1",
+     "B"
+    ],
+    [
+     "q1",
+     "C"
+    ],
+    [
+     "horn",
+     "-"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Dene",
+    "en": "Try it"
+   },
+   "text": {
+    "tr": "Zil başta çalar, çünkü kimse basmadı. Düğmeye bas, sussun. Sonra 3 saniyeden sık basarak onu sessiz tut.",
+    "en": "The buzzer sounds at first, because nobody has pressed yet. Press the button and it stops. Then keep it quiet by pressing more often than every 3 seconds."
+   },
+   "pins": [
+    [
+     "here",
+     "1"
+    ],
+    [
+     "horn",
+     "+"
+    ]
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "ask": {
+    "tr": "Biri düğmeyi bantla sürekli basılı tutarsa ne olur?",
+    "en": "What happens if somebody tapes the button down?"
+   },
+   "answer": {
+    "tr": "Zamanlayıcı yalnız basma anında başlar, basılı kalmak saymaz. Zil 3,4 saniye sonra yine çalar.",
+    "en": "The timer only starts at the moment of pressing; holding does not count. After 3.4 seconds the buzzer sounds all the same."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.2,
+   "lit": {
+    "awake": false
+   },
+   "sounds": {
+    "horn": [
+     2200,
+     2400
+    ]
+   }
+  },
+  {
+   "hold": {
+    "here": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.2,
+   "lit": {
+    "awake": true
+   },
+   "sounds": {
+    "horn": false
+   }
+  },
+  {
+   "hold": {
+    "here": {}
+   },
+   "run": 2.5,
+   "lit": {
+    "awake": true
+   },
+   "sounds": {
+    "horn": false
+   }
+  },
+  {
+   "hold": {
+    "here": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.2,
+   "lit": {
+    "awake": true
+   }
+  },
+  {
+   "hold": {
+    "here": {}
+   },
+   "run": 2.5,
+   "lit": {
+    "awake": true
+   },
+   "sounds": {
+    "horn": false
+   }
+  },
+  {
+   "run": 1.5,
+   "lit": {
+    "awake": false
+   },
+   "sounds": {
+    "horn": [
+     2200,
+     2400
+    ]
+   }
+  },
+  {
+   "hold": {
+    "here": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 5,
+   "lit": {
+    "awake": false
+   },
+   "sounds": {
+    "horn": [
+     2200,
+     2400
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,378 @@
+{
+ "id": "plant-made-of-letters",
+ "order": 961,
+ "minutes": 35,
+ "topic": "displays",
+ "level": "advanced",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Harflerden büyüyen bitki",
+  "en": "A plant that grows from letters"
+ },
+ "summary": {
+  "tr": "Tek bir X harfi ve iki kural. Her basışta harfler çoğalır ve ekranda dallanan bir bitki büyür.",
+  "en": "One letter X and two rules. At each press the letters multiply, and a plant with many branches grows on the display."
+ },
+ "project": {
+  "format": 1,
+  "name": "A plant that grows from letters",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "pico",
+    "item": "raspberry-pi/pico-2",
+    "at": [
+     18.15,
+     1
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "water",
+    "item": "generic/push-button-6mm",
+    "at": [
+     65.53,
+     22.99
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "oled",
+    "item": "generic/sh1106-128x64-i2c",
+    "at": [
+     111.05,
+     10.4
+    ],
+    "rot": 270
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "a3"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "a20"
+    ],
+    "to": [
+     "bb",
+     "a25"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "a27"
+    ],
+    "to": [
+     "bb",
+     "L-21"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "j5"
+    ],
+    "to": [
+     "bb",
+     "R+3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "j3"
+    ],
+    "to": [
+     "bb",
+     "R-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "R+25"
+    ],
+    "to": [
+     "oled",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "R-24"
+    ],
+    "to": [
+     "oled",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "j20"
+    ],
+    "to": [
+     "oled",
+     "SDA"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "j19"
+    ],
+    "to": [
+     "oled",
+     "SCL"
+    ],
+    "color": "yellow"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Ekranı dik tut",
+    "en": "Hold the display upright"
+   },
+   "text": {
+    "tr": "Ekran yan çevrilmiştir: 64 nokta eninde, 128 nokta boyunda. rotate=90, karta koyacağın sh1106.py kütüphanesine bunu söyler.",
+    "en": "The display is turned on its side: 64 dots wide and 128 tall. rotate=90 tells the library sh1106.py, a file you put on the board, about it."
+   },
+   "pins": [
+    [
+     "oled",
+     "SDA"
+    ],
+    [
+     "oled",
+     "SCL"
+    ],
+    [
+     "oled",
+     "VCC"
+    ],
+    [
+     "oled",
+     "GND"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "İki kural",
+    "en": "Two rules"
+   },
+   "text": {
+    "tr": "Her X, F[+X]F[-X]+X olur, her F de FF. Harfler aynı anda değişir: X 12 harf olur, sonra onun X'leri de büyür.",
+    "en": "Each X becomes F[+X]F[-X]+X, and each F becomes FF. All letters change at once: one X turns into 12 letters, then the X's in them grow too."
+   }
+  },
+  {
+   "title": {
+    "tr": "Harfleri çiz",
+    "en": "Draw the letters"
+   },
+   "text": {
+    "tr": "F \"ileri git ve çiz\", + \"25 derece sola\", - \"25 derece sağa\" demektir. [ yeri aklında tutar, ] oraya geri döner: dal böyle çıkar.",
+    "en": "F means \"go on and draw\", + \"25 degrees to the left\", - \"25 degrees to the right\". [ remembers the place and ] goes back to it: that makes a branch."
+   }
+  },
+  {
+   "title": {
+    "tr": "Liste bir yığındır",
+    "en": "A list as a pile"
+   },
+   "text": {
+    "tr": "append üste koyar, pop en üsttekini alır. Dalın dalı da bu sayede doğru yere döner.",
+    "en": "append puts on top, pop takes from the top. So even a branch of a branch finds its way back."
+   }
+  },
+  {
+   "title": {
+    "tr": "Sula",
+    "en": "Water it"
+   },
+   "text": {
+    "tr": "Düğmeye her basışta boyu iki katından çok uzar. 4 yaşından sonra yeni bir tohum ekilir. Bu yöntemi 1968'de bitki bilimci Aristid Lindenmayer buldu.",
+    "en": "At each press it grows to more than twice its height. After age 4 a new seed is sown. The botanist Aristid Lindenmayer found this method in 1968."
+   },
+   "pins": [
+    [
+     "water",
+     "1"
+    ],
+    [
+     "pico",
+     "GP15"
+    ]
+   ]
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "from math import cos, radians, sin\nfrom time import sleep_ms\nfrom machine import I2C, Pin\nfrom sh1106 import SH1106_I2C\n\nRULES = {'X': 'F[+X]F[-X]+X', 'F': 'FF'}\nBEND, STEP = 25, 3.7\n\nbutton = Pin(15, Pin.IN, Pin.PULL_UP)\nscreen = SH1106_I2C(128, 64, I2C(0, sda=Pin(16), scl=Pin(17)), addr=0x3C, rotate=90)\n\n\ndef grow(plant):\n    return ''.join(RULES.get(letter, letter) for letter in plant)\n\n\ndef draw(plant):\n    x, y, angle = 32, 127, 90\n    places = []\n    screen.fill(0)\n    for letter in plant:\n        if letter == 'F':\n            to_x, to_y = x + STEP * cos(radians(angle)), y - STEP * sin(radians(angle))\n            screen.line(round(x), round(y), round(to_x), round(to_y), 1)\n            x, y = to_x, to_y\n        elif letter == '+':\n            angle += BEND\n        elif letter == '-':\n            angle -= BEND\n        elif letter == '[':\n            places.append((x, y, angle))\n        elif letter == ']':\n            x, y, angle = places.pop()\n    screen.show()\n\n\nwhile True:\n    plant = 'X'\n    for age in range(1, 5):\n        plant = grow(plant)\n        draw(plant)\n        print('Yaş', age, ':', len(plant), 'harf', plant if age < 3 else '...')\n        while button.value():\n            sleep_ms(20)\n        while not button.value():\n            sleep_ms(20)\n",
+  "en": "from math import cos, radians, sin\nfrom time import sleep_ms\nfrom machine import I2C, Pin\nfrom sh1106 import SH1106_I2C\n\nRULES = {'X': 'F[+X]F[-X]+X', 'F': 'FF'}\nBEND, STEP = 25, 3.7\n\nbutton = Pin(15, Pin.IN, Pin.PULL_UP)\nscreen = SH1106_I2C(128, 64, I2C(0, sda=Pin(16), scl=Pin(17)), addr=0x3C, rotate=90)\n\n\ndef grow(plant):\n    return ''.join(RULES.get(letter, letter) for letter in plant)\n\n\ndef draw(plant):\n    x, y, angle = 32, 127, 90\n    places = []\n    screen.fill(0)\n    for letter in plant:\n        if letter == 'F':\n            to_x, to_y = x + STEP * cos(radians(angle)), y - STEP * sin(radians(angle))\n            screen.line(round(x), round(y), round(to_x), round(to_y), 1)\n            x, y = to_x, to_y\n        elif letter == '+':\n            angle += BEND\n        elif letter == '-':\n            angle -= BEND\n        elif letter == '[':\n            places.append((x, y, angle))\n        elif letter == ']':\n            x, y, angle = places.pop()\n    screen.show()\n\n\nwhile True:\n    plant = 'X'\n    for age in range(1, 5):\n        plant = grow(plant)\n        draw(plant)\n        print('Age', age, ':', len(plant), 'letters', plant if age < 3 else '...')\n        while button.value():\n            sleep_ms(20)\n        while not button.value():\n            sleep_ms(20)\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "BEND sayısını 10 yaparsan nasıl bir bitki çıkar? 60 yaparsan?",
+    "en": "What plant comes out with BEND at 10? And at 60?"
+   },
+   "answer": {
+    "tr": "10 derecede dallar gövdeye yapışır, selvi gibi ince durur. 60 derecede dallar iki yana açılır. Kurallar aynı kalır.",
+    "en": "At 10 degrees the branches cling to the stem, thin like a cypress. At 60 they spread out wide. The rules stay the same."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.3,
+   "said": "Age 1 : 12 letters F[+X]F[-X]+X",
+   "drawn": {
+    "oled": [
+     0.05,
+     0.3
+    ]
+   }
+  },
+  {
+   "hold": {
+    "water": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.15
+  },
+  {
+   "hold": {
+    "water": {}
+   },
+   "run": 0.3,
+   "said": "Age 2 :",
+   "changed": [
+    "oled"
+   ],
+   "drawn": {
+    "oled": [
+     0.3,
+     1.5
+    ]
+   }
+  },
+  {
+   "hold": {
+    "water": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.15
+  },
+  {
+   "hold": {
+    "water": {}
+   },
+   "run": 0.3,
+   "said": "Age 3 :",
+   "changed": [
+    "oled"
+   ],
+   "drawn": {
+    "oled": [
+     1,
+     5
+    ]
+   }
+  },
+  {
+   "hold": {
+    "water": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.15
+  },
+  {
+   "hold": {
+    "water": {}
+   },
+   "run": 0.5,
+   "said": "Age 4 :",
+   "changed": [
+    "oled"
+   ],
+   "drawn": {
+    "oled": [
+     4,
+     16
+    ]
+   }
+  },
+  {
+   "hold": {
+    "water": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.15
+  },
+  {
+   "hold": {
+    "water": {}
+   },
+   "run": 0.3,
+   "said": "Age 1 : 12",
+   "drawn": {
+    "oled": [
+     0.05,
+     0.3
+    ]
+   }
+  }
+ ]
+}

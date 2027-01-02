@@ -1,0 +1,533 @@
+{
+ "id": "plus-and-minus-from-one-battery",
+ "order": 1047,
+ "minutes": 20,
+ "topic": "power",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Tek pilden artı ve eksi",
+  "en": "Plus and minus from one battery"
+ },
+ "summary": {
+  "tr": "TLE2426 9 V'un tam ortasını yapar; düğme ortanın üstündeyse kırmızı, altındaysa mavi LED yanar.",
+  "en": "The TLE2426 makes the exact middle of 9 V; the red LED lights when the knob is above it, the blue one when it is below."
+ },
+ "project": {
+  "format": 1,
+  "name": "Plus and minus from one battery",
+  "items": [
+   {
+    "uid": "battery",
+    "item": "generic/battery-9v",
+    "at": [
+     44,
+     -5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     92,
+     4
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "knob",
+    "item": "generic/potentiometer",
+    "at": [
+     96.55,
+     21.66
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 10000
+    }
+   },
+   {
+    "uid": "half",
+    "item": "texas-instruments/tle2426clp",
+    "at": [
+     112.1,
+     23.26
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "chip",
+    "item": "texas-instruments/lmc662cn",
+    "at": [
+     124.71,
+     26.07
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     134.67,
+     36.2
+    ],
+    "rot": 180,
+    "props": {
+     "ohms": 10000
+    }
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     124.51,
+     41.28
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 100000
+    }
+   },
+   {
+    "uid": "r3",
+    "item": "generic/resistor",
+    "at": [
+     137.21,
+     41.28
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 330
+    }
+   },
+   {
+    "uid": "plus",
+    "item": "generic/led-5mm",
+    "at": [
+     146.34,
+     23.26
+    ],
+    "rot": 0,
+    "props": {
+     "color": "red"
+    }
+   },
+   {
+    "uid": "minus",
+    "item": "generic/led-5mm",
+    "at": [
+     156.5,
+     23.26
+    ],
+    "rot": 0,
+    "props": {
+     "color": "blue"
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "battery",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "battery",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "L+24"
+    ],
+    "to": [
+     "bb",
+     "R+24"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "L-25"
+    ],
+    "to": [
+     "bb",
+     "R-25"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a4"
+    ],
+    "to": [
+     "bb",
+     "L+3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "half",
+     "IN"
+    ],
+    "to": [
+     "bb",
+     "L+8"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "j12"
+    ],
+    "to": [
+     "bb",
+     "R+10"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "a2"
+    ],
+    "to": [
+     "bb",
+     "L-2"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "half",
+     "COMMON"
+    ],
+    "to": [
+     "bb",
+     "L-6"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "a15"
+    ],
+    "to": [
+     "bb",
+     "L-12"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "j15"
+    ],
+    "to": [
+     "bb",
+     "R-12"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "half",
+     "OUT"
+    ],
+    "to": [
+     "bb",
+     "e20"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "a20"
+    ],
+    "to": [
+     "bb",
+     "a22"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "d22"
+    ],
+    "to": [
+     "bb",
+     "d25"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "bb",
+     "c26"
+    ],
+    "to": [
+     "bb",
+     "c21"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "bb",
+     "c12"
+    ],
+    "to": [
+     "bb",
+     "c17"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "bb",
+     "h13"
+    ],
+    "to": [
+     "bb",
+     "h14"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w18",
+    "from": [
+     "bb",
+     "c3"
+    ],
+    "to": [
+     "bb",
+     "d14"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w19",
+    "from": [
+     "bb",
+     "a16"
+    ],
+    "to": [
+     "bb",
+     "a13"
+    ],
+    "color": "green"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Yeni bir sıfır",
+    "en": "A new zero"
+   },
+   "text": {
+    "tr": "TLE2426 pilin tam ortasında, 4,5 V'ta bir nokta yapar. Oradan bakınca pilin bir ucu +4,5 V, öbür ucu −4,5 V'tur. Ses ve ölçüm devreleri böyle bir artı ve eksi ister.",
+    "en": "The TLE2426 makes a point in the exact middle of the battery, at 4.5 V. Seen from there one end is +4.5 V and the other −4.5 V. Circuits for sound and measuring like to have both."
+   },
+   "pins": [
+    [
+     "half",
+     "IN"
+    ],
+    [
+     "half",
+     "OUT"
+    ],
+    [
+     "half",
+     "COMMON"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Ortadan ne kadar uzak?",
+    "en": "How far from the middle?"
+   },
+   "text": {
+    "tr": "Op-amp düğmenin gerilimini orta noktayla karşılaştırır ve farkı 1 + 100 kΩ / 10 kΩ = 11 kat büyütür. Üçte bir voltluk bir fark bile LED'i yakmaya yeter.",
+    "en": "The op-amp compares the knob with the middle and makes the difference 1 + 100 kΩ / 10 kΩ = 11 times larger. Even a third of a volt is enough to light an LED."
+   },
+   "pins": [
+    [
+     "knob",
+     "2"
+    ],
+    [
+     "chip",
+     "+INA"
+    ],
+    [
+     "r1",
+     "1"
+    ],
+    [
+     "r2",
+     "1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "İki yöne akan akım",
+    "en": "Current both ways"
+   },
+   "text": {
+    "tr": "Düğme ortanın üstündeyse akım op-amp'tan kırmızı LED'le orta noktaya akar. Altındaysa yön değişir ve orta noktadan mavi LED'le op-amp'a döner. Tam ortada ikisi de söner.",
+    "en": "With the knob above the middle the current flows from the op-amp through the red LED to the middle. Below it the direction turns around and it flows from the middle through the blue LED into the op-amp. Exactly in the middle both are dark."
+   },
+   "pins": [
+    [
+     "plus",
+     "A"
+    ],
+    [
+     "plus",
+     "K"
+    ],
+    [
+     "minus",
+     "A"
+    ],
+    [
+     "minus",
+     "K"
+    ]
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "ask": {
+    "tr": "Orta noktayı neden iki dirençle yapmadık?",
+    "en": "Why not make the middle with two resistors?"
+   },
+   "answer": {
+    "tr": "LED'in 6 mA'i iki 10 kΩ'un ortasını hemen kaydırırdı. TLE2426 iki yönde de 20 mA'e kadar gerilimi yerinde tutar.",
+    "en": "The 6 mA of an LED would at once push the middle of two 10 kΩ away. The TLE2426 holds its voltage with up to 20 mA in both directions."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "knob": {
+     "turned": 0.5
+    }
+   },
+   "run": 0.1,
+   "lit": {
+    "plus": false,
+    "minus": false
+   },
+   "volts": {
+    "half.OUT": [
+     4.45,
+     4.55
+    ],
+    "chip.OUTA": [
+     4.4,
+     4.6
+    ]
+   }
+  },
+  {
+   "hold": {
+    "knob": {
+     "turned": 0.55
+    }
+   },
+   "run": 0.1,
+   "lit": {
+    "plus": true,
+    "minus": false
+   },
+   "volts": {
+    "half.OUT": [
+     4.45,
+     4.55
+    ],
+    "chip.OUTA": [
+     7.8,
+     8.8
+    ]
+   },
+   "milliamps": {
+    "plus.A": [
+     5,
+     7
+    ]
+   }
+  },
+  {
+   "hold": {
+    "knob": {
+     "turned": 0.45
+    }
+   },
+   "run": 0.1,
+   "lit": {
+    "plus": false,
+    "minus": true
+   },
+   "volts": {
+    "half.OUT": [
+     4.45,
+     4.55
+    ],
+    "chip.OUTA": [
+     0,
+     0.6
+    ]
+   },
+   "milliamps": {
+    "minus.A": [
+     2.5,
+     4
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,135 @@
+{
+ "id": "why-did-i-wake-up",
+ "order": 976,
+ "minutes": 30,
+ "topic": "power",
+ "level": "middle",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Beni ne uyandırdı?",
+  "en": "What woke me up?"
+ },
+ "summary": {
+  "tr": "Kapı zilinin kartı günü uyuyarak geçirir, pili aylarca yeter. Uyanınca önce nedenini sorar: düğme mi, saat mi? Misafirleri uykuda da unutmaz.",
+  "en": "The board of this door bell sleeps all day, so its battery lasts for months. When it wakes up it first asks why: the button or the clock? It remembers the visitors even while asleep."
+ },
+ "project": {
+  "format": 1,
+  "name": "What woke me up?",
+  "items": [
+   {
+    "uid": "stick",
+    "item": "heltec/wireless-stick-lite-v3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": []
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Kablo yok",
+    "en": "No wires"
+   },
+   "text": {
+    "tr": "Kartın üstündeki USER düğmesi GPIO0'da, beyaz LED GPIO35'tedir. Arkasında lityum pil soketi vardır. Pili ters takma, delme, 4,2 V'un üstünde doldurma.",
+    "en": "The USER button on the board is on GPIO0, the white LED on GPIO35. There is a socket for a lithium battery. Never plug the battery in the wrong way round, pierce it or charge it above 4.2 V."
+   }
+  },
+  {
+   "title": {
+    "tr": "Derin uyku",
+    "en": "Deep sleep"
+   },
+   "text": {
+    "tr": "deepsleep işlemciyi kapatır, akım binlerce kez azalır. Bedeli: bütün değişkenler silinir ve uyanınca program ilk satırdan başlar.",
+    "en": "deepsleep switches the processor off, and the current gets thousands of times smaller. The price: all variables are gone, and after waking up the program starts from its first line."
+   }
+  },
+  {
+   "title": {
+    "tr": "Küçük bir not",
+    "en": "A small note"
+   },
+   "text": {
+    "tr": "RTC belleği uykuda da beslenir. Program sayıları oraya '2,5' gibi kısa bir metin olarak yazar ve uyanınca okur.",
+    "en": "The RTC memory has power even during sleep. The program writes its numbers there as a short text like '2,5' and reads them when it wakes up."
+   }
+  },
+  {
+   "title": {
+    "tr": "Uyandıranlar",
+    "en": "What may wake it"
+   },
+   "text": {
+    "tr": "wake_on_ext0 düğme 0 olunca uyandırır, deepsleep(3000) ise 3 saniye sonra. Gerçek bir zilde bu süreyi bir saat yap.",
+    "en": "wake_on_ext0 wakes the board when the button is 0, and deepsleep(3000) after 3 seconds. For a real door bell make that an hour."
+   }
+  },
+  {
+   "title": {
+    "tr": "Dene",
+    "en": "Try it"
+   },
+   "text": {
+    "tr": "Düğmeye bas, misafir sayısı artar. Hiçbir şey yapma, kart kendisi uyanıp iyi olduğunu söyler. Pil biterse not silinir: hiç kaybolmaması gereken sayıyı bir dosyaya yaz.",
+    "en": "Press the button and the number of visitors goes up. Do nothing, and the board wakes by itself to say that it is fine. An empty battery erases the note: a number that must never get lost belongs in a file."
+   }
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "import esp32\nfrom time import sleep_ms\nfrom machine import EXT0_WAKE, RTC, TIMER_WAKE, Pin, deepsleep, wake_reason\n\nbutton = Pin(0, Pin.IN, Pin.PULL_UP)\nled = Pin(35, Pin.OUT, value=1)\nrtc = RTC()\n\nnote = rtc.memory().decode()\nvisitors, checks = [int(part) for part in note.split(',')] if note else (0, 0)\n\nreason = wake_reason()\nif reason == EXT0_WAKE:\n    visitors += 1\n    print('Zil çaldı, misafir', visitors)\nelif reason == TIMER_WAKE:\n    checks += 1\n    print('Her şey yolunda, kontrol', checks)\nelse:\n    print('Elektrik geldi, not:', note or 'boş')\n\nrtc.memory('{},{}'.format(visitors, checks))\nsleep_ms(200)\nwhile True:\n    if button.value():       # parmak kalktıysa uyu, yoksa hemen uyanırdı\n        led.off()\n        esp32.wake_on_ext0(button, esp32.WAKEUP_ALL_LOW)\n        deepsleep(3000)\n    sleep_ms(10)\n",
+  "en": "import esp32\nfrom time import sleep_ms\nfrom machine import EXT0_WAKE, RTC, TIMER_WAKE, Pin, deepsleep, wake_reason\n\nbutton = Pin(0, Pin.IN, Pin.PULL_UP)\nled = Pin(35, Pin.OUT, value=1)\nrtc = RTC()\n\nnote = rtc.memory().decode()\nvisitors, checks = [int(part) for part in note.split(',')] if note else (0, 0)\n\nreason = wake_reason()\nif reason == EXT0_WAKE:\n    visitors += 1\n    print('The bell rang, visitor', visitors)\nelif reason == TIMER_WAKE:\n    checks += 1\n    print('All is well, check', checks)\nelse:\n    print('Power came on, the note:', note or 'empty')\n\nrtc.memory('{},{}'.format(visitors, checks))\nsleep_ms(200)\nwhile True:\n    if button.value():       # sleep once the finger is gone, or it would wake at once\n        led.off()\n        esp32.wake_on_ext0(button, esp32.WAKEUP_ALL_LOW)\n        deepsleep(3000)\n    sleep_ms(10)\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Uyanıkken kart 40 mA, uykuda 0,02 mA çeksin. 1000 mAh pil ikisinde ne kadar yeter?",
+    "en": "Say the board takes 40 mA awake and 0.02 mA asleep. How long does a battery of 1000 mAh last in each case?"
+   },
+   "answer": {
+    "tr": "Uyanık: 1000 / 40 = 25 saat. Uykuda: 1000 / 0,02 = 50 000 saat, yani yıllar; pil ondan önce kendi kendine boşalır. Kısa uyanışlar sonucu belirler.",
+    "en": "Awake: 1000 / 40 = 25 hours. Asleep: 1000 / 0.02 = 50,000 hours, that is years; the battery runs down by itself before that. What counts is how often and how long it is awake."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.15,
+   "said": "Power came on, the note: empty",
+   "lit": {
+    "stick.GPIO35": true
+   }
+  },
+  {
+   "run": 3.3,
+   "said": "All is well, check 1"
+  },
+  {
+   "run": 0.5
+  },
+  {
+   "hold": {
+    "stick": {
+     "pressed": [
+      "GPIO0"
+     ]
+    }
+   },
+   "run": 0.4,
+   "said": "The bell rang, visitor 1"
+  },
+  {
+   "hold": {
+    "stick": {}
+   },
+   "run": 3.6,
+   "said": "All is well, check 2"
+  }
+ ]
+}

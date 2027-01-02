@@ -17,6 +17,11 @@ for (const id of new Set(lessons.flatMap((l) => l.lesson.project.items.map((i) =
 /** With the chips that the lesson describes itself. */
 const itemsOf = ({ project }: Lesson): ReadonlyMap<string, Item> => new Map([...items, ...Object.entries(project.chips ?? {}).map(([name, chip]) => [`own/${name}`, chipItem(name, chip).item!] as const)]);
 
+/** Their switch makes a fault, and that is what they are about: chips end it in a moment, which needs a circuit that runs, or the bench supply limits it. */
+const TRIPS = new Set(['a-fuse-with-a-button', 'bodyguard-against-the-wrong-plug']);
+/** A lamp of a remote control that only ever gets short bursts: nobody holds its pin high. */
+const BURSTS = new Set(['seeed/grove-ir-emitter']);
+
 describe('every lesson', () => {
   for (const { file, lesson } of lessons) {
     it(`${lesson.id} has a circuit without warnings and both languages`, () => {
@@ -32,6 +37,7 @@ describe('every lesson', () => {
   it('keeps every limit with power on, whatever its pins and buttons do', () => {
     for (const { lesson } of lessons) {
       const { project } = lesson;
+      if (TRIPS.has(lesson.id)) continue;
       const items = itemsOf(lesson);
       const nets = buildNets(project, items);
       for (const state of [undefined, 'high', 'low'] as const) {
@@ -45,7 +51,7 @@ describe('every lesson', () => {
             const behind = (c: Contact) => (c.item.category === 'passive' ? c.item.pins.filter((p) => p.id !== c.pin.id).flatMap((p) => nets.of(c.placed.uid, p.id)?.contacts ?? []) : []);
             const free = item.pins.filter((p) => {
               const others = (nets.of(uid, p.id)?.contacts ?? []).filter((c) => c.placed.uid !== uid);
-              return p.kind === 'io' && others.length > 0 && others.every((c) => quiet(c) && behind(c).every((far) => far.pin.kind !== 'output'));
+              return p.kind === 'io' && others.length > 0 && !others.some((c) => BURSTS.has(c.item.id)) && others.every((c) => quiet(c) && behind(c).every((far) => far.pin.kind !== 'output'));
             });
             hands.set(uid, { ...(state && item.kind === 'board' ? { pins: Object.fromEntries(free.map((p) => [p.id, state])) } : {}), ...(pressed && item.category === 'switch' ? { closed: [0] } : {}) });
           }

@@ -1,0 +1,438 @@
+{
+ "id": "map-of-bad-roads",
+ "order": 1094,
+ "minutes": 45,
+ "topic": "sensors",
+ "level": "advanced",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Çukurların haritası",
+  "en": "A map of the potholes"
+ },
+ "summary": {
+  "tr": "Bisikletine bağla ve mahalleyi dolaş. Kutu her sarsıntıyı yeriyle birlikte yazar, evde bozuk yollar haritada ortaya çıkar.",
+  "en": "Tie it to your bicycle and ride around your neighbourhood. The box writes down every jolt with its place, and at home the bad roads show up on a map."
+ },
+ "project": {
+  "format": 1,
+  "name": "A map of the potholes",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "pico",
+    "item": "raspberry-pi/pico",
+    "at": [
+     18.15,
+     1
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "card",
+    "item": "adafruit/microsd-breakout",
+    "at": [
+     40.125,
+     -52.575
+    ],
+    "rot": 90
+   },
+   {
+    "uid": "feel",
+    "item": "sparkfun/lis3dh-breakout",
+    "at": [
+     4.57,
+     78.3
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "gps",
+    "item": "seeed/grove-gps-air530",
+    "at": [
+     41.04,
+     87.34
+    ],
+    "rot": 270
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "j5"
+    ],
+    "to": [
+     "bb",
+     "R+3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "a3"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "R+24"
+    ],
+    "to": [
+     "bb",
+     "L+24"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "R+10"
+    ],
+    "to": [
+     "card",
+     "5V"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "j18"
+    ],
+    "to": [
+     "card",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "j17"
+    ],
+    "to": [
+     "card",
+     "CLK"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "j20"
+    ],
+    "to": [
+     "card",
+     "DO"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "j16"
+    ],
+    "to": [
+     "card",
+     "DI"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "j19"
+    ],
+    "to": [
+     "card",
+     "CS"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "a6"
+    ],
+    "to": [
+     "feel",
+     "SDA"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "a7"
+    ],
+    "to": [
+     "feel",
+     "SCL"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "L+4"
+    ],
+    "to": [
+     "feel",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "L-5"
+    ],
+    "to": [
+     "feel",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "b12"
+    ],
+    "to": [
+     "gps",
+     "TX"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "bb",
+     "L+19"
+    ],
+    "to": [
+     "gps",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "bb",
+     "L-20"
+    ],
+    "to": [
+     "gps",
+     "GND"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Nerede?",
+    "en": "Where?"
+   },
+   "text": {
+    "tr": "Air530 uydulardan gelen saatleri dinler ve yerini saniyede bir yazar. Açık havada 3 metre kadar şaşar: çukurun hangi sokakta olduğunu bilir, yolun hangi yanında olduğunu bilmez. 43 mA çeker. Anteninin açık renkli yüzü gökyüzüne bakmalı, üstüne metal gelmemeli.",
+    "en": "The Air530 listens to the clocks of the satellites and writes where it is once a second. Under the open sky it is off by about 3 metres: it knows the street of the pothole, but not the side of the road. It takes 43 mA. The light side of its antenna has to face the sky, with no metal above it."
+   },
+   "pins": [
+    [
+     "gps",
+     "TX"
+    ],
+    [
+     "gps",
+     "VCC"
+    ],
+    [
+     "gps",
+     "GND"
+    ],
+    [
+     "pico",
+     "GP9"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Ne kadar?",
+    "en": "How strong?"
+   },
+   "text": {
+    "tr": "LIS3DH ivmeyi ölçer. Dururken yalnız yerçekimini duyar: 1 g. Program üç yönü tek bir uzunlukta birleştirir ve 1 çıkarır; böylece kutu eğik dursa da olur. Bu çip yalnız 0,02 mA çeker, ama 5 V onu bozar: Pico gibi 3,3 V ile çalışan bir kart ister.",
+    "en": "The LIS3DH measures acceleration. At rest it only feels gravity: 1 g. The program joins the three directions into one length and takes away 1, so the box may sit at an angle. This chip takes only 0.02 mA, but 5 V destroys it: it wants a board with 3.3 V such as the Pico."
+   },
+   "pins": [
+    [
+     "feel",
+     "SDA"
+    ],
+    [
+     "feel",
+     "SCL"
+    ],
+    [
+     "feel",
+     "VCC"
+    ],
+    [
+     "pico",
+     "GP4"
+    ],
+    [
+     "pico",
+     "GP5"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "İkisi bir satırda",
+    "en": "Both in one line"
+   },
+   "text": {
+    "tr": "Sarsıntı saniyede 100 kez ölçülür, yer saniyede bir gelir. Program her saniyenin en büyük sarsıntısını o yerin yanına yazar. 18 km/sa ile bu 5 metrede bir satırdır, bir saatlik yol 100 kilobayt tutar. 6 km/sa altında yazmaz, yoksa bisikleti duvara dayaman da çukur sayılırdı.",
+    "en": "The shaking is measured 100 times a second, the place comes once a second. The program writes the strongest jolt of each second beside that place. At 18 km/h this is one line every 5 metres, and an hour on the road fills 100 kilobytes. Below 6 km/h it writes nothing, or leaning the bicycle against a wall would count as a pothole."
+   },
+   "pins": [
+    [
+     "card",
+     "CLK"
+    ],
+    [
+     "card",
+     "DO"
+    ],
+    [
+     "card",
+     "DI"
+    ],
+    [
+     "card",
+     "CS"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Bisiklete bağla",
+    "en": "Onto the bicycle"
+   },
+   "text": {
+    "tr": "Kutuyu gidona sıkıca bağla; gevşek kutu kendi kendine sallanır. Sırt çantasında da olmaz, bedenin çukurları yutar. Bir powerbank besler. Bazıları bu kadar az akımda kendini kapatır, önce evde bir saat dene. Yolda ekrana değil yola bak.",
+    "en": "Tie the box firmly to the handlebar; a loose box shakes by itself. A backpack will not do either, your body swallows the potholes. A power bank feeds it. Some of them switch off with so little current, so try it at home for an hour first. On the road watch the road, not the box."
+   }
+  },
+  {
+   "title": {
+    "tr": "Haritayı çiz",
+    "en": "Draw the map"
+   },
+   "text": {
+    "tr": "Kartı bilgisayara tak. ROAD.CSV dosyasını uMap gibi bedava bir harita sitesine yükle: ilk satırdaki lat ve lon adlarını kendi tanır. 0,3 g üstünü sarı, 1 g üstünü kırmızı boya. Aynı yolu üç kez geçip hep aynı yerde çıkan kırmızıları belediyeye gönder.",
+    "en": "Put the card into your computer. Load the file ROAD.CSV into a free map site such as uMap, which knows the names lat and lon in the first line. Colour everything above 0.3 g yellow and above 1 g red. Ride the same road three times and send the red dots that always come back to your town hall."
+   }
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "import os\nfrom struct import unpack\nfrom time import sleep_ms\nfrom machine import I2C, SPI, UART, Pin\nfrom sdcard import SDCard\n\nFILE = \"/sd/ROAD.CSV\"\nSLOWEST = 6                        # km/sa, altında yazmaz\n\ni2c = I2C(0, sda=Pin(4), scl=Pin(5), freq=400000)\ngps = UART(1, 9600, tx=Pin(8), rx=Pin(9))\nlight = Pin(25, Pin.OUT)           # karttaki ışık\n\ni2c.writeto_mem(0x19, 0x20, b\"\\x57\")   # saniyede 100 ölçüm, üç yön\ni2c.writeto_mem(0x19, 0x23, b\"\\xa8\")   # 8 g'ye kadar, en ince adım\n\nspi = SPI(0, sck=Pin(18), mosi=Pin(19), miso=Pin(16))\nos.mount(SDCard(spi, Pin(17, Pin.OUT, value=1)), \"/sd\")\nnew = \"ROAD.CSV\" not in os.listdir(\"/sd\")\nfile = open(FILE, \"a\")\nif new:\n    file.write(\"lat,lon,kmh,g\\n\")\n\n\ndef jolt():\n    x, y, z = unpack(\"<hhh\", i2c.readfrom_mem(0x19, 0x80 | 0x28, 6))\n    return abs((x * x + y * y + z * z) ** 0.5 / 4000 - 1)   # 4000 adım = 1 g\n\n\ndef degrees(text, side):\n    # \"4101.50000\" 41 derece 1,5 dakikadır\n    dot = text.index(\".\")\n    value = int(text[:dot - 2]) + float(text[dot - 2:]) / 60\n    return -value if side in \"SW\" else value\n\n\ndef save(words, worst):\n    lat, lon = degrees(words[3], words[4]), degrees(words[5], words[6])\n    speed = float(words[7]) * 1.852            # denizci milinden km'ye\n    if speed < SLOWEST:\n        return\n    line = \"{:.5f},{:.5f},{:.0f},{:.2f}\".format(lat, lon, speed, worst)\n    file.write(line + \"\\n\")\n    file.flush()                               # elektrik kesilse de kalsın\n    light.toggle()\n    print(line)\n\n\nworst = 0\nsentence = b\"\"\nwhile True:\n    worst = max(worst, jolt())\n    while gps.any():\n        letter = gps.read(1)\n        if letter != b\"\\n\":\n            sentence += letter\n            continue\n        if sentence[3:6] == b\"RMC\":\n            words = sentence.decode().split(\",\")\n            if words[2] == \"A\":                # A: yerini biliyor\n                save(words, worst)\n            else:\n                print(\"uydu aranıyor\")\n            worst = 0\n        sentence = b\"\"\n    sleep_ms(10)\n",
+  "en": "import os\nfrom struct import unpack\nfrom time import sleep_ms\nfrom machine import I2C, SPI, UART, Pin\nfrom sdcard import SDCard\n\nFILE = \"/sd/ROAD.CSV\"\nSLOWEST = 6                        # km/h, writes nothing below\n\ni2c = I2C(0, sda=Pin(4), scl=Pin(5), freq=400000)\ngps = UART(1, 9600, tx=Pin(8), rx=Pin(9))\nlight = Pin(25, Pin.OUT)           # the light on the board\n\ni2c.writeto_mem(0x19, 0x20, b\"\\x57\")   # 100 readings a second, three directions\ni2c.writeto_mem(0x19, 0x23, b\"\\xa8\")   # up to 8 g, finest steps\n\nspi = SPI(0, sck=Pin(18), mosi=Pin(19), miso=Pin(16))\nos.mount(SDCard(spi, Pin(17, Pin.OUT, value=1)), \"/sd\")\nnew = \"ROAD.CSV\" not in os.listdir(\"/sd\")\nfile = open(FILE, \"a\")\nif new:\n    file.write(\"lat,lon,kmh,g\\n\")\n\n\ndef jolt():\n    x, y, z = unpack(\"<hhh\", i2c.readfrom_mem(0x19, 0x80 | 0x28, 6))\n    return abs((x * x + y * y + z * z) ** 0.5 / 4000 - 1)   # 4000 steps = 1 g\n\n\ndef degrees(text, side):\n    # \"4101.50000\" is 41 degrees 1.5 minutes\n    dot = text.index(\".\")\n    value = int(text[:dot - 2]) + float(text[dot - 2:]) / 60\n    return -value if side in \"SW\" else value\n\n\ndef save(words, worst):\n    lat, lon = degrees(words[3], words[4]), degrees(words[5], words[6])\n    speed = float(words[7]) * 1.852            # from knots to km/h\n    if speed < SLOWEST:\n        return\n    line = \"{:.5f},{:.5f},{:.0f},{:.2f}\".format(lat, lon, speed, worst)\n    file.write(line + \"\\n\")\n    file.flush()                               # it stays even if the power goes\n    light.toggle()\n    print(line)\n\n\nworst = 0\nsentence = b\"\"\nwhile True:\n    worst = max(worst, jolt())\n    while gps.any():\n        letter = gps.read(1)\n        if letter != b\"\\n\":\n            sentence += letter\n            continue\n        if sentence[3:6] == b\"RMC\":\n            words = sentence.decode().split(\",\")\n            if words[2] == \"A\":                # A: it knows its place\n                save(words, worst)\n            else:\n                print(\"looking for satellites\")\n            worst = 0\n        sentence = b\"\"\n    sleep_ms(10)\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "İki kat hızlı gidersen aynı çukur haritada aynı renkte mi çıkar?",
+    "en": "You ride twice as fast. Does the same pothole get the same colour on the map?"
+   },
+   "answer": {
+    "tr": "Hayır. Tekerlek çukura iki kat hızla çarpar ve sarsıntı büyür. Yolları karşılaştırmak için hep aynı hızda git ya da yalnız 15 ile 20 km/sa arasındaki satırları al. Hız bu yüzden her satırda yazılıdır.",
+    "en": "No. The wheel hits the hole twice as fast and the jolt gets stronger. To compare roads, always ride at the same speed, or only take the lines between 15 and 20 km/h. That is why the speed stands in every line."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "gps": {
+     "sense": {
+      "sky": 1,
+      "latitude": 41.025,
+      "longitude": 28.6,
+      "speed": 0
+     }
+    }
+   },
+   "run": 4.5,
+   "said": "looking for satellites",
+   "unsaid": "41.025"
+  },
+  {
+   "hold": {
+    "gps": {
+     "sense": {
+      "sky": 1,
+      "latitude": 41.025,
+      "longitude": 28.6,
+      "speed": 18
+     }
+    }
+   },
+   "run": 2.2,
+   "said": "41.025"
+  },
+  {
+   "hold": {
+    "gps": {
+     "sense": {
+      "sky": 1,
+      "latitude": 41.03,
+      "longitude": 28.61,
+      "speed": 18
+     }
+    },
+    "feel": {
+     "sense": {
+      "shaking": 1
+     }
+    }
+   },
+   "run": 2.2,
+   "said": ",0.6"
+  }
+ ]
+}
