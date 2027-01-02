@@ -38,7 +38,7 @@ const WIRE = { reset: 480e-6, waits: 30e-6, presence: 120e-6, short: 6e-6, long:
 export const DHT = { waits: 30e-6, begins: 80e-6, gap: 50e-6, lasts: [27e-6, 70e-6] } as const;
 /** I2C: the data line changes a little after the clock has gone down. */
 const HOLDS = 3e-7;
-const BITS = { i2c: 9, spi: 8, uart: 10, onewire: 8, dht: 8, lights: 8 } as const;
+const BITS = { i2c: 9, spi: 8, uart: 10, onewire: 8, dht: 8, lights: 8, i2s: 8 } as const;
 
 export const hexOf = (n: number): string => n.toString(16).toUpperCase().padStart(2, '0');
 const letterOf = (byte: number): string => (byte > 32 && byte < 127 ? `'${String.fromCharCode(byte)}'` : hexOf(byte));
@@ -117,9 +117,51 @@ function* bytesIn(m: Message, from: number, to: number): Generator<[byte: number
  */
 export function drawn(m: Message, from = -Infinity, to = Infinity, next?: Message, before?: Message): Drawn {
   const pen = new Pen();
-  const draw = { i2c, spi, uart, onewire, dht, lights }[m.bus];
+  const draw = { i2c, spi, uart, onewire, dht, lights, i2s }[m.bus];
   draw(pen, m, from, to, before);
   return { from: m.at, to: endOf(m, next), lines: pen.lines, marks: pen.marks };
+}
+
+/** The sample that begins at this byte, as a number with its side. Undefined: nobody wrote it down. */
+export function sampleAt(bytes: readonly number[], first: number, wide: number): number | undefined {
+  const size = wide / 8;
+  if (first + size > bytes.length) return undefined;
+  let value = 0;
+  for (let i = 0; i < size; i++) value = value * 256 + bytes[first + i]!;
+  return value >= 2 ** (wide - 1) ? value - 2 ** wide : value;
+}
+
+/** I2S, as the book of Philips draws it: the data moves when the clock falls and counts when it rises, the largest bit first. WS says which side speaks and changes one bit earlier. */
+function i2s(pen: Pen, m: Message, from: number, to: number, before?: Message): void {
+  const { wide = 16, at: begin } = m;
+  const bit = bitOf(m);
+  const bytes = m.asks ? m.back : m.sent;
+  const size = wide / 8;
+  if (from <= begin && !(before && Math.abs(overAt(before) - begin) < bit / 2)) {
+    // Nobody spoke before, so the change of WS in front of the first bit belongs to this message.
+    pen.to('WS', begin - 2 * bit, 1);
+    pen.to('BCLK', begin - 2 * bit, 0);
+    pen.to('WS', begin - bit, 0);
+    pen.to('BCLK', begin - bit / 2, 1);
+  }
+  let told = -1;
+  for (const [i, start] of bytesIn(m, from, to)) {
+    for (const [k, b] of bitsOf(bytes[i]).entries()) {
+      const at = start + k * bit;
+      pen.to('BCLK', at, 0);
+      pen.to('SD', at, b);
+      pen.to('WS', at, (i * 8 + k + 1) % (2 * wide) < wide ? 0 : 1);
+      pen.to('BCLK', at + bit / 2, 1);
+      pen.mark(at, at + bit, 'bit', b === 2 ? '?' : String(b), undefined, 'SD');
+    }
+    const one = Math.floor(i / size);
+    if (one === told) continue;
+    told = one;
+    const side = one % 2 ? 'R' : 'L';
+    const first = start - (i % size) * 8 * bit;
+    pen.mark(first, first + wide * bit, 'data', `${side} ${sampleAt(bytes, one * size, wide) ?? '?'}`, undefined, 'SD');
+    pen.mark(first - bit, first + (wide - 1) * bit, 'edge', side, undefined, 'WS');
+  }
 }
 
 /** UM10204, the book of the I2C bus: START, the address, a bit for the way, an answer after each eight bits, STOP. The data line only moves while the clock is low. */

@@ -4,7 +4,7 @@ import type { Message } from '@coff/sketch';
 import { useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { namesOf } from '../names.ts';
 import type { Run } from '../run.ts';
-import { hex, signalOf, wordsOf, type Signal } from '../signal.ts';
+import { hex, loudness, signalOf, wordsOf, type Signal } from '../signal.ts';
 import { useText } from '../store.ts';
 import { M } from '../texts-messages.ts';
 import { Icon } from './Icon.tsx';
@@ -14,8 +14,20 @@ import { useNumber } from './numbers.ts';
 const ROWS = 150;
 const SHORT = 12;
 
-const LEGEND = { i2c: M.legendI2c, spi: M.legendSpi, uart: M.legendUart, onewire: M.legendOnewire, dht: M.legendDht, lights: M.legendLights } as const;
+const LEGEND = { i2c: M.legendI2c, spi: M.legendSpi, uart: M.legendUart, onewire: M.legendOnewire, dht: M.legendDht, lights: M.legendLights, i2s: M.legendI2s } as const;
 const legendOf = ({ bus, mode = 0 }: Message) => (bus === 'spi' && (mode === 1 || mode === 2) ? M.legendSpiDown : LEGEND[bus]);
+
+/** Sound goes on without an end, in many messages. Beside others only the beginning of each sound is worth a row. */
+function begins(all: readonly Message[]): Message[] {
+  const over = new Map<string, number>();
+  return all.filter((m) => {
+    if (m.bus !== 'i2s') return true;
+    const key = `${m.from} ${Object.values(m.pins).join()} ${m.asks}`;
+    const goesOn = Math.abs(m.at - (over.get(key) ?? -1)) < 1e-4;
+    over.set(key, m.at + (m.count * 8) / (m.hertz ?? 1));
+    return !goesOn;
+  });
+}
 
 /** Everything the boards and parts tell each other, and one message bit by bit. */
 export function Messages({ run, project, items }: { run: Run; project: Project; items: Items }) {
@@ -28,7 +40,7 @@ export function Messages({ run, project, items }: { run: Run; project: Project; 
   // What goes on being written must not change under a click.
   const all = held?.list ?? [...run.messages];
   const kinds = [...new Set(all.map((m) => m.bus))].sort();
-  const shown = all.filter((m) => !bus || m.bus === bus).slice(-ROWS);
+  const shown = (bus ? all.filter((m) => m.bus === bus) : kinds.length > 1 ? begins(all) : all).slice(-ROWS);
   const last = shown.at(-1)?.n;
   useLayoutEffect(() => {
     if (!held && list.current) list.current.scrollTop = list.current.scrollHeight;
@@ -56,6 +68,10 @@ export function Messages({ run, project, items }: { run: Run; project: Project; 
     if (!bytes.length) return <em>{amount(m.count)}</em>;
     const air = m.bus === 'dht' ? climateOf(bytes) : undefined;
     if (air) return <>{`${number(air.celsius)} °C, ${text(M.percent).replace('{}', number(air.wet))}`}</>;
+    if (m.bus === 'i2s') {
+      const loud = Math.ceil(loudness(m) * 100);
+      return <>{[number((m.hertz ?? 0) / 2 / (m.wide ?? 16) / 1e3), String(m.wide), number(loud)].reduce((words, n, i) => words.replace(`{${i}}`, n), text(loud ? M.sound : M.silence))}</>;
+    }
     const words = m.bus === 'uart' ? wordsOf(bytes) : undefined;
     if (words) return <q>{words.trim()}</q>;
     return (

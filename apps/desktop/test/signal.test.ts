@@ -1,6 +1,6 @@
 import { Format, type Message } from '@coff/sketch';
 import { describe, expect, it } from 'vitest';
-import { signalOf, wordsOf, type Signal } from '../src/signal.ts';
+import { loudness, signalOf, wordsOf, type Signal } from '../src/signal.ts';
 
 const message = (m: Partial<Message>): Message => ({ n: 0, at: 0, bus: 'i2c', from: 'b', to: ['s'], pins: {}, hertz: undefined, sent: [], back: [], count: Math.max(m.sent?.length ?? 0, m.back?.length ?? 0), ...m });
 const at = ({ lines }: Signal, name: string, x: number) => lines.find((l) => l.name === name)!.steps.findLast((s) => s[0] <= x)![1];
@@ -69,6 +69,20 @@ describe('messages as they look on the wires', () => {
     expect(signalOf(message({ bus: 'onewire', count: 0, slots: [['alone', 0]] })).marks.at(-1)).toMatchObject({ label: 'NACK', good: false });
   });
 
+  it('sound: WS falls one bit before the number of the left side, and SD counts when BCLK rises', () => {
+    const m = message({ bus: 'i2s', sent: [0x12, 0x34, 0xff, 0xfe, 0, 0, 0, 0, 0, 0, 0, 0], count: 12, wide: 16 });
+    const s = signalOf(m);
+    expect(s.marks.map((k) => k.label)).toEqual(['L 4660', 'R -2', 'L 0', 'R 0']);
+    expect(s.more).toBe(4);
+    // The first rise is the last bit of the other side.
+    expect(read(s, 'BCLK', 'SD').slice(0, 33)).toBe('0' + '0001001000110100' + '1111111111111110');
+    expect(read(s, 'BCLK', 'WS').slice(0, 33)).toBe('0'.repeat(16) + '1'.repeat(16) + '0');
+    expect(loudness(m)).toBeCloseTo(4660 / 32768, 5);
+    // 24 bits lie in the upper part of 32, and a microphone sends them to the board.
+    const ear = message({ bus: 'i2s', asks: true, back: [0xc0, 0, 0, 0, 0, 0, 1, 0], count: 8, wide: 32 });
+    expect(signalOf(ear).marks.map((k) => k.label)).toEqual([`L ${-(2 ** 30)}`, 'R 256']);
+    expect(loudness(ear)).toBe(0.5);
+  });
   it('a DHT: the long 0 of the board, the answer, and bits that are long or short at 1', () => {
     const s = signalOf(message({ bus: 'dht', back: [0x01, 0xe0, 0x00, 0xeb, 0xcc], count: 5 }));
     expect(s.marks.map((m) => m.label)).toEqual(['START', 'ACK', '01', 'E0', '00', 'EB', 'CC']);

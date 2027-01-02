@@ -42,6 +42,13 @@ export function writeSamples(samples: ArrayLike<number>, bits: number): Uint8Arr
   return bytes;
 }
 
+/** The same numbers as they go over the wire: left and right in turn, the largest byte first. */
+export function wireBytes(left: ArrayLike<number>, right: ArrayLike<number>, bits: number): number[] {
+  const size = sampleBytes(bits);
+  const bytes = writeSamples(Float64Array.from({ length: left.length * 2 }, (_, i) => (i % 2 ? right : left)[i >> 1]!), bits);
+  return Array.from(bytes, (_, i) => bytes[i - (i % size) + size - 1 - (i % size)]!);
+}
+
 type Tell = (key: string, tr: string, en: string) => void;
 
 /** The way out of a program for its sound: it fills a memory, and the chip sends that on at an even pace. All times are seconds of the program. */
@@ -116,7 +123,7 @@ export class SoundOut {
   /** Everything that it has goes to the parts. */
   flush(now: number): void {
     if (!this.left.length) return;
-    this.bus.sound?.(this.lines, Float32Array.from(this.left), Float32Array.from(this.right), this.shape.rate, this.from - now);
+    this.bus.sound?.(this.lines, Float32Array.from(this.left), Float32Array.from(this.right), this.shape.rate, this.from - now, this.shape.bits);
     this.left = [];
     this.right = [];
   }
@@ -126,7 +133,7 @@ export class SoundOut {
     this.left = [];
     this.right = [];
     this.rest = new Uint8Array(0);
-    if (this.until > now) this.bus.sound?.(this.lines, new Float32Array(1), new Float32Array(1), this.shape.rate, 0);
+    if (this.until > now) this.bus.sound?.(this.lines, new Float32Array(1), new Float32Array(1), this.shape.rate, 0, this.shape.bits);
     this.until = Math.min(this.until, now);
   }
 }
@@ -173,7 +180,7 @@ export class SoundIn {
   read(bytes: number, now: number): Uint8Array {
     const { rate, bits, sides, right } = this.shape;
     const count = Math.floor(bytes / this.frame);
-    const heard = this.bus.record?.(this.lines, count, rate, now - this.from) ?? {};
+    const heard = this.bus.record?.(this.lines, count, rate, now - this.from, bits) ?? {};
     this.from += count / rate;
     const still = new Float32Array(count);
     if (sides === 2) {

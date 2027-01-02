@@ -1,7 +1,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import type { Item, PropValues } from '@coff/catalog';
-import { baudOf, Bench, climateOf, cut, measureOf, pinKey, readDht, readI2c, readLights, readOneWire, readSerial, readSpi, trackOf, voltsAt, type End, type Found, type Project } from '@coff/project';
+import { baudOf, Bench, climateOf, cut, measureOf, pinKey, readDht, readI2c, readI2s, readLights, readOneWire, readSerial, readSpi, trackOf, voltsAt, type End, type Found, type Project } from '@coff/project';
 import { describe, expect, it } from 'vitest';
 import { build, drawn, FastLines, Format, Rig, shaped, Tap, type Message } from '../src/index.ts';
 
@@ -219,5 +219,78 @@ describe('a line that is too slow', () => {
     const top = Math.max(...volts);
     expect(top).toBeCloseTo(5 * (1 - Math.exp(-0.5)), 3);
     expect(times.every((t, i) => !i || t >= times[i - 1]!)).toBe(true);
+  });
+});
+
+describe('digital sound', () => {
+  const ESP = 'espressif/esp32-devkitc-v4';
+  const amp = { a: { item: 'adafruit/max98357a-breakout', to: { Vin: 'b.5V', GND: 'b.GND1', BCLK: 'b.GPIO26', LRC: 'b.GPIO25', DIN: 'b.GPIO22' } } };
+  const leads: End[] = [['b', 'GPIO22'], ['b', 'GPIO26'], ['b', 'GPIO25']];
+  const play = (bits: 16 | 32, body: string) => `#include <ESP_I2S.h>
+I2SClass i2s;
+int16_t n = 0;
+void setup() {
+  i2s.setPins(26, 25, 22);
+  i2s.begin(I2S_MODE_STD, 16000, I2S_DATA_BIT_WIDTH_${bits}BIT, I2S_SLOT_MODE_STEREO);
+}
+void loop() { ${body} }`;
+  const count = 'int16_t s[256]; for (int i = 0; i < 128; i++) { s[2 * i] = n; s[2 * i + 1] = -n; n++; } i2s.write((uint8_t *)s, sizeof(s));';
+
+  it('carries both sides in turn, without a pause between its messages', () => {
+    const { track, tap, lines } = scope({ b: { item: ESP, code: play(16, count) }, ...amp }, leads, 0.3);
+    const [first] = tap.messages;
+    expect(first).toMatchObject({ bus: 'i2s', from: 'b', to: ['a'], pins: { SD: 'GPIO22', BCLK: 'GPIO26', WS: 'GPIO25' }, hertz: 512_000, wide: 16, count: 1024 });
+    for (const [i, m] of tap.messages.entries()) if (i) expect(m.at).toBeCloseTo(tap.messages[i - 1]!.at + (tap.messages[i - 1]!.count * 8) / 512_000, 9);
+    // Two messages meet at 1024 bytes, and nothing is missing there.
+    const meet = first!.at + (1024 * 8) / 512_000;
+    const found = readI2s({ data: track(0, meet - 3e-4, meet + 3e-4), clock: track(1, meet - 3e-4, meet + 3e-4), word: track(2, meet - 3e-4, meet + 3e-4) });
+    expect(found.length).toBeGreaterThan(14);
+    const left = found.filter((f) => f.way === 0).map((f) => f.value!);
+    expect(left).toContain(256);
+    expect(left).toEqual(left.map((_, i) => left[0]! + i));
+    for (const [i, f] of found.entries()) if (f.way === 1 && i) expect(f.value! + found[i - 1]!.value!).toBe(0);
+    expect(lines.role(tap.messages, ['b', 'GPIO25'])).toBe('WS');
+  });
+
+  it('has a side line that is still to be seen where the bits are a band', () => {
+    const { see } = scope({ b: { item: ESP, code: play(16, count) }, ...amp }, leads, 0.2);
+    // A millisecond on 400 points: 16 numbers for each side, and 512 bits.
+    const [data, , side] = [0, 1, 2].map((i) => see(i, 0.1, 0.101, 2.5e-6));
+    expect(data!.look.coarse).toBeDefined();
+    expect(data!.look.marks).toMatchObject([{ kind: 'whole', label: '16 kHz' }]);
+    expect(side!.look.coarse).toBeUndefined();
+    expect(measureOf(side!.strip, side!.strip.read, 0.1, 0.101)!.hertz).toBeCloseTo(16_000, -2);
+  });
+
+  it('stops where the program stops it, and keeps the other messages', () => {
+    const code = `#include <Wire.h>
+${play(16, 'if (millis() < 4000) { int16_t s[256] = {1000}; i2s.write((uint8_t *)s, sizeof(s)); } else { i2s.end(); delay(1000); }').replace('void setup() {', 'void setup() { Wire.begin(); Wire.beginTransmission(0x3c); Wire.endTransmission();')}`;
+    const { tap } = scope({ b: { item: ESP, code }, ...amp }, leads, 4.5);
+    const sounds = tap.messages.filter((m) => m.bus === 'i2s');
+    expect(sounds.length).toBeLessThanOrEqual(400);
+    expect(tap.messages[0]!.bus).toBe('i2c');
+    const last = sounds.at(-1)!;
+    expect(last.at + (last.count * 8) / 512_000).toBeLessThan(4.1);
+  });
+
+  it('comes from a microphone on the line to the board', () => {
+    const code = `#include <ESP_I2S.h>
+I2SClass ear;
+int32_t samples[256];
+void setup() {
+  ear.setPins(14, 15, -1, 32);
+  ear.begin(I2S_MODE_STD, 16000, I2S_DATA_BIT_WIDTH_32BIT, I2S_SLOT_MODE_MONO, I2S_STD_SLOT_LEFT);
+}
+void loop() { ear.readBytes((char *)samples, sizeof(samples)); }`;
+    const ear = { m: { item: 'generic/inmp441-module', to: { VDD: 'b.3V3', GND: 'b.GND1', SCK: 'b.GPIO14', WS: 'b.GPIO15', SD: 'b.GPIO32', 'L/R': 'b.GND1' } } };
+    const { tap, track } = scope({ b: { item: ESP, code }, ...ear }, [['m', 'SD'], ['m', 'SCK'], ['m', 'WS']], 0.2);
+    const m = tap.messages[1]!;
+    expect(m).toMatchObject({ bus: 'i2s', to: ['m'], asks: true, wide: 32, sent: [], pins: { SD: 'GPIO32' } });
+    const [from, to] = [m.at, m.at + 1e-3];
+    const found = readI2s({ data: track(0, from, to), clock: track(1, from, to), word: track(2, from, to) });
+    expect(found.length).toBeGreaterThan(20);
+    // The part with its pin on GND speaks on the left side only.
+    expect(found.filter((f) => f.way === 1).every((f) => f.value === 0)).toBe(true);
+    expect(found.some((f) => f.way === 0 && f.value !== 0)).toBe(true);
   });
 });

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { abreast, baudOf, climateOf, cut, findIn, lanesToRows, lanesToVcd, overTrack, readDht, readI2c, readLights, readOneWire, readSerial, readSpi, readVcd, Strip, toVcd, trackOf, type Bit, type Lane, type Recording } from '../src/index.ts';
+import { abreast, baudOf, climateOf, cut, findIn, lanesToRows, lanesToVcd, overTrack, readDht, readI2c, readI2s, readLights, readOneWire, readSerial, readSpi, readVcd, Strip, toVcd, trackOf, type Bit, type Lane, type Recording } from '../src/index.ts';
 
 /** Levels one after the other, each for the same time. */
 const lane = (levels: string, step = 1e-6): [number, Bit][] => Array.from(levels, (c, i): [number, Bit] => [i * step, c === 'x' ? 2 : (Number(c) as Bit)]).filter(([, l], i, all) => !i || all[i - 1]![1] !== l);
@@ -43,6 +43,24 @@ describe('reading the lines', () => {
     expect(readSerial(line)).toMatchObject([{ kind: 'data', value: 0x41, label: "'A'" }]);
     expect(readSerial(lane('111' + '0000000000' + '11', bit), { baud: 115_200 })).toMatchObject([{ kind: 'wrong', label: 'STOP?' }]);
     expect(readSerial([[0, 1]])).toEqual([]);
+  });
+  it('sound: the side changes one bit before its number, and what came before the first change is not whole', () => {
+    const wire = (words: number[], bits: number, skip = 0) => {
+      const all = words.flatMap((w, side) => Array.from({ length: bits }, (_, i) => ({ d: ((w >>> (bits - 1 - i)) & 1) as Bit, ws: ((i === bits - 1 ? side + 1 : side) % 2) as Bit }))).slice(skip);
+      const [data, clock, word]: [number, Bit][][] = [[[0, 0]], [[0, 1]], [[0, all[0]!.ws]]];
+      for (const [i, b] of all.entries()) {
+        const at = 1e-5 + i * 1e-6;
+        clock!.push([at, 0], [at + 5e-7, 1]);
+        for (const [line, level] of [[data!, b.d], [word!, b.ws]] as const) if (line.at(-1)![1] !== level) line.push([at, level]);
+      }
+      return { data: data!, clock: clock!, word: word! };
+    };
+    const words = [5, 0xffff, 0x7fff, 0x8000, 1];
+    expect(readI2s(wire(words, 16)).map((f) => f.label)).toEqual(['R -1', 'L 32767', 'R -32768', 'L 1']);
+    expect(readI2s(wire(words, 16, 20)).map((f) => f.value)).toEqual([32767, -32768, 1]);
+    expect(readI2s(wire([0, 0xfffffff0 | 0, 0x10], 32)).map((f) => [f.way, f.value])).toEqual([[1, -16], [0, 16]]);
+    // Another line that merely has a clock says nothing.
+    expect(readI2s({ ...wire(words, 16), word: [[0, 1]] })).toEqual([]);
   });
   it('a DHT11 with its sum, and one with a wrong bit', () => {
     const wire = (bytes: number[]): Lane => {

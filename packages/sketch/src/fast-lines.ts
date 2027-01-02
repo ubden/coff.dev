@@ -104,7 +104,7 @@ export class FastLines {
       if (endOf(message, next) < from) continue;
       const line = Object.entries(message.pins).find(([, pin]) => this.passes([message.from, pin], end))?.[0];
       if (!line || line === 'CS') continue;
-      yield { message, line, next, before: message.bus === 'i2c' ? same(-1) : undefined };
+      yield { message, line, next, before: message.bus === 'i2c' || message.bus === 'i2s' ? same(-1) : undefined };
     }
   }
 
@@ -118,7 +118,7 @@ export class FastLines {
   }
 
   /** How the circuit moves this line at the pin with the lead. `idle`: its volts before the message. */
-  private drive({ from, to, pins, bus }: Message, line: string, end: End, idle: number | undefined): { drive: Drive; climbs?: number } {
+  private drive({ from, to, pins, bus, asks }: Message, line: string, end: End, idle: number | undefined): { drive: Drive; climbs?: number } {
     const key = `${from} ${line} ${end.join(' ')} ${bus}`;
     const known = this.drives.get(key);
     const now = performance.now();
@@ -127,7 +127,7 @@ export class FastLines {
     const { bench, high: of } = this.desk();
     const pull = bench.pull(...end);
     const farads = pull?.farads ?? 0;
-    const speaker = line === 'MISO' ? to[0] : from;
+    const speaker = line === 'MISO' || (line === 'SD' && asks) ? to[0] : from;
     const own = (uid: string | undefined) => {
       const placed = uid === undefined ? undefined : bench.project.items.find((p) => p.uid === uid);
       const item = placed && bench.items.get(placed.item);
@@ -174,8 +174,9 @@ export class FastLines {
       const { drive, climbs } = this.drive(m, line, end, idle(m.at));
       [look.bus, look.line] = [m.bus, line];
       if (climbs !== undefined) look.climbs = climbs;
-      const speaks = line !== 'SCL' && line !== 'SCK';
-      if (bitOf(m) < fine) {
+      const speaks = line !== 'SCL' && line !== 'SCK' && line !== 'BCLK';
+      // The line that tells left from right moves only once for a whole number.
+      if (bitOf(m) * (line === 'WS' ? (m.wide ?? 1) : 1) < fine) {
         // The bits are finer than the screen: it shows a band, as a real one does.
         look.coarse ??= m;
         for (const [a, b] of busyIn(m)) {
@@ -240,6 +241,7 @@ function between<T extends { from: number; to: number }>(pieces: readonly T[], f
 /** A message in one word, where there is no room for its bytes. */
 function wordsOf(m: Message): string {
   if (m.bus === 'i2c') return `0x${(m.address ?? 0).toString(16).toUpperCase().padStart(2, '0')}`;
+  if (m.bus === 'i2s') return `${Math.round((m.hertz ?? 0) / (m.wide ?? 16) / 2 / 10) / 100} kHz`;
   const letters = m.bus === 'uart' ? String.fromCharCode(...m.sent.slice(0, 24)).trim() : '';
   return /^[\x20-\x7e]{2,}$/.test(letters) ? letters : `${m.count} B`;
 }

@@ -5,7 +5,7 @@ export type Bit = 0 | 1 | 2;
 /** A line of a logic analyzer: from each moment on it is at this level. The first one says how it begins. */
 export type Lane = readonly (readonly [at: number, level: Bit])[];
 
-export const PROTOCOLS = ['i2c', 'spi', 'uart', 'onewire', 'dht', 'lights'] as const;
+export const PROTOCOLS = ['i2c', 'spi', 'uart', 'onewire', 'dht', 'lights', 'i2s'] as const;
 export type Protocol = (typeof PROTOCOLS)[number];
 
 export interface Found {
@@ -16,7 +16,7 @@ export interface Found {
   /** The number, for bytes and addresses. Left out when a bit of it is not known. */
   value?: number;
   good?: boolean;
-  /** SPI: 0 for what goes to the part, 1 for what comes back. */
+  /** SPI: 0 for what goes to the part, 1 for what comes back. Sound: 0 for the left side, 1 for the right one. */
   way?: 0 | 1;
 }
 
@@ -211,6 +211,35 @@ export function readOneWire(line: Lane): Found[] {
       found.push({ from: began, to: at + 70e-6, kind: 'data', label: hexByte(value), value });
       bits = [];
     }
+  }
+  return found;
+}
+
+/** I2S: every bit counts when the clock rises, the largest first. WS is 0 for the left side and 1 for the right one, and the bit at which it changes is the last one of the other side. */
+export function readI2s({ data, clock, word }: { data: Lane; clock: Lane; word: Lane }): Found[] {
+  const found: Found[] = [];
+  const [sd, ws] = [new Walk(data), new Walk(word)];
+  let side: Bit = word[0]?.[1] ?? 2;
+  let bits: Bit[] = [];
+  let [whole, began] = [false, 0];
+  for (const [at, , level] of changes(clock)) {
+    if (level !== 1) continue;
+    // A line that changes at this very moment still counts as it was.
+    const now = ws.at(at - 1e-10);
+    if (!bits.length) began = at;
+    bits.push(sd.at(at - 1e-10));
+    if (now === side) {
+      // Nobody sends more for one side: this clock belongs to something else.
+      if (bits.length > 64) [bits, whole] = [[], false];
+      continue;
+    }
+    if (whole && side !== 2) {
+      const raw = byteOf(bits);
+      const value = raw === undefined ? undefined : raw >= 2 ** (bits.length - 1) ? raw - 2 ** bits.length : raw;
+      found.push({ from: began, to: at, kind: 'data', label: `${side ? 'R' : 'L'} ${value ?? '?'}`, ...(value !== undefined && { value }), way: side });
+      if (found.length > MOST) break;
+    }
+    [side, bits, whole] = [now, [], now !== 2];
   }
   return found;
 }

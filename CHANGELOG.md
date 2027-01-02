@@ -16,7 +16,7 @@
 - Motorlar gerçeğe yakın davranır: kalkarken çok akım çeker, yük altında yavaşlar, iki ucu birbirine değince frenler. Robotların tekerlekleri yokuşta ve duvarda zorlanır.
 - Robotların ağırlığı var: yüksek yükle sert dönen devrilir, pili biten yavaşlar, toplar ve kutular yuvarlanıp kayar. Kendi robotunu URDF dosyasından aç, kendi küçük 3D dünyanı JavaScript ile yaz.
 - Robot olmayan devreler için 16 gündelik yer: garaj, kavşak, sera, asansör, akvaryum, kapı zili. Zemini de kendin çizersin.
-- Dört kanallı osiloskop I2C, SPI, seri, tek kablo, DHT ve NeoPixel hatlarının gerçek kenarlarını gösterir; lojik çözümleyici baytları okur ve kaydeder. Üreticinin SPICE modelini aç, devreyle birlikte hesaplansın. Pilin kaç saat gideceğini çalışan devreden öğren.
+- Dört kanallı osiloskop I2C, SPI, seri, tek kablo, DHT, NeoPixel ve I2S hatlarının gerçek kenarlarını gösterir; lojik çözümleyici baytları okur ve kaydeder. Üreticinin SPICE modelini aç, devreyle birlikte hesaplansın. Pilin kaç saat gideceğini çalışan devreden öğren.
 - Kablolar düz çizgilerle parçaların arasından yolunu bulur. Üstte menüler, Ctrl+K ile komut arama, devre ve program için ayrı geri alma, dosya ağacı, yan yana iki dosya ve tek kartı durdurma var. Kartın saat hızı, flash paylaşımı ve ek belleği seçilir.
 - Kod penceresi hatayı yerinde gösterir ve düzeltmeyi önerir. @ yazınca masadaki parçalar, # yazınca pinler gelir; 135 hazır blok tek tıkla programa eklenir.
 - Bir program birkaç dosyadan oluşabilir; hazır gelmeyen kütüphaneyi `.zip` ya da klasör olarak eklersin. Katalogda olmayan çipi C ile kendin yazarsın.
@@ -47,7 +47,7 @@
 - Motors behave close to real ones: they take much current when they start, slow down under a load and brake when their two wires touch. The wheels of a robot struggle uphill and at a wall.
 - Robots have weight: a high load tips over in a quick curve, an empty battery makes them slow, and balls and boxes roll and slide. Open a robot of your own from a URDF file, and write a small 3D world of your own in JavaScript.
 - 16 everyday places for circuits that are no robots: a garage, a crossing, a greenhouse, a lift, an aquarium, a doorbell. You can draw the floor yourself too.
-- An oscilloscope with four channels shows the real edges of I2C, SPI, serial, one-wire, DHT and NeoPixel lines, and a logic analyzer reads and saves the bytes. Open the SPICE model of a maker and it is worked out with your circuit. The running circuit tells how many hours the battery lasts.
+- An oscilloscope with four channels shows the real edges of I2C, SPI, serial, one-wire, DHT, NeoPixel and I2S lines, and a logic analyzer reads and saves the bytes. Open the SPICE model of a maker and it is worked out with your circuit. The running circuit tells how many hours the battery lasts.
 - Wires run in straight lines and find their way between the parts. There are menus, a search for commands with Ctrl+K, an undo of its own for the circuit and for the program, a file tree, two files side by side, and one board can be stopped alone. Clock, flash partitions and extra memory of a board can be chosen.
 - The code window shows a mistake where it stands and offers to repair it. @ lists the parts on the desk and # the pins; 135 ready blocks go into the program with one click.
 - A program can have several files, and a library that is not built in is added as a `.zip` or a folder. A chip that is not in the catalogue can be written in C.

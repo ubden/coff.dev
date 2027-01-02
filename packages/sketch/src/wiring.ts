@@ -10,6 +10,7 @@ import { stock } from './devices/store-files.ts';
 import { stockPart } from './devices/store-kept.ts';
 import type { Engine, Program } from './engine.ts';
 import { mixed, type I2cPeer, type Open, type Seat, type SpiPeer, type SpiSeat } from './peers.ts';
+import { sampleBytes, wireBytes } from './sound.ts';
 import { Tap, type Head, type Message, type Slot } from './tap.ts';
 import { Ear, PLAIN, through, type Format } from './uart.ts';
 
@@ -64,9 +65,9 @@ export interface Bus {
   /** SPI: this program listens to the clock of another board from now on. Undefined: not any more. */
   follow?(pins: SpiSeat, peer: SpiPeer | undefined): void;
   /** Digital sound for the parts on these lines: samples from -1 to 1 for both sides. The first one starts in `later` seconds. */
-  sound?(lines: SoundLines, left: Float32Array, right: Float32Array, rate: number, later: number): void;
+  sound?(lines: SoundLines, left: Float32Array, right: Float32Array, rate: number, later: number, bits?: number): void;
   /** What microphones on these lines gave, from `ago` seconds ago on. A side on which nobody speaks is missing. */
-  record?(lines: SoundLines, count: number, rate: number, ago: number): { left?: Float32Array; right?: Float32Array };
+  record?(lines: SoundLines, count: number, rate: number, ago: number, bits?: number): { left?: Float32Array; right?: Float32Array };
   /** Parts with power on the wire of a pin. */
   at(pin: number): readonly Contact[];
   /** Something hangs on the wire of a pin. */
@@ -1141,8 +1142,10 @@ export class Lines implements Bus {
     return back;
   }
 
-  sound(lines: SoundLines, left: Float32Array, right: Float32Array, rate: number, later: number): void {
-    for (const device of this.voices(lines, 'hears')) {
+  sound(lines: SoundLines, left: Float32Array, right: Float32Array, rate: number, later: number, bits = 16): void {
+    const heard = this.voices(lines, 'hears');
+    this.stream(lines, 'out', heard, left, right, rate, later, bits);
+    for (const device of heard) {
       device.sing?.(left, right, rate, this.now() + later);
       let all = this.wiring.singers.get(this.uid);
       if (!all) this.wiring.singers.set(this.uid, (all = new Set()));
@@ -1150,14 +1153,27 @@ export class Lines implements Bus {
     }
   }
 
-  record(lines: SoundLines, count: number, rate: number, ago: number): { left?: Float32Array; right?: Float32Array } {
+  record(lines: SoundLines, count: number, rate: number, ago: number, bits = 16): { left?: Float32Array; right?: Float32Array } {
     const sides: { left?: Float32Array; right?: Float32Array } = {};
-    for (const device of this.voices(lines, 'speaks')) {
+    const speak = this.voices(lines, 'speaks');
+    for (const device of speak) {
       const side = device.soundSide?.() ?? 'left';
       if (sides[side]) this.note('sound twins', 'İki mikrofon aynı kanalda konuşuyor ve sesleri karışıyor. Birinin L/R ucunu GND, ötekininkini 3,3 V hattına bağla.', 'Two microphones speak on the same side, and their sounds get mixed up. Connect L/R of one to GND and of the other to 3.3 V.');
       sides[side] = device.capture!(count, rate, this.now() - ago);
     }
+    const still = new Float32Array(count);
+    this.stream(lines, 'in', speak, sides.left ?? still, sides.right ?? still, rate, -ago, bits);
     return sides;
+  }
+
+  /** For people who listen: the samples as they go over the three wires. */
+  private stream(lines: SoundLines, way: 'in' | 'out', to: readonly Device[], left: Float32Array, right: Float32Array, rate: number, later: number, bits: number): void {
+    const { tap } = this.wiring;
+    // PDM has no line for the sides, and its bits are no numbers.
+    if (!tap || lines.word === undefined || lines[way] === undefined) return;
+    const wide = sampleBytes(bits) * 8;
+    const head = this.head('i2s', { SD: lines[way], BCLK: lines.clock, WS: lines.word }, to.map((d) => d.site.uid), 2 * wide * rate);
+    tap.stream({ ...head, at: head.at + later, hertz: 2 * wide * rate, wide, asks: way === 'in' }, wireBytes(left, right, bits));
   }
 
   /** Parts for digital sound that hang on all of these lines. Says what is wrong when there is none. */

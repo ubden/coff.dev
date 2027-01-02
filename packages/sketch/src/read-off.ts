@@ -1,4 +1,4 @@
-import { readDht, readI2c, readLights, readOneWire, readSerial, readSpi, type End, type Found, type Lane } from '@coff/project';
+import { readDht, readI2c, readI2s, readLights, readOneWire, readSerial, readSpi, type End, type Found, type Lane } from '@coff/project';
 import type { FastLines } from './fast-lines.ts';
 import type { Message } from './tap.ts';
 
@@ -29,6 +29,7 @@ export function readOff(lines: FastLines, messages: readonly Message[], end: End
     if (bus === 'spi') return readSpi({ clock: lane(pins['SCK']) ?? [], [last.line === 'MISO' ? 'into' : 'out']: own }, { mode: message!.mode ?? 0 });
     if (bus === 'uart') return readSerial(own, { ...(message!.hertz && { baud: message!.hertz }), ...(message!.format && { data: message!.format.data, check: message!.format.check }) });
     if (bus === 'dht') return readDht(own);
+    if (bus === 'i2s') return readI2s({ data: lane(pins['SD']) ?? [], clock: lane(pins['BCLK']) ?? [], word: lane(pins['WS']) ?? [] });
     return bus === 'onewire' ? readOneWire(own) : readLights(own);
   })();
   const { climbs } = lines.look(messages, end, message!.at, message!.at + 1e-3, 1e-7, () => undefined);

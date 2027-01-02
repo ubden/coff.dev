@@ -1,4 +1,4 @@
-import { baudOf, overTrack, readDht, readI2c, readLights, readOneWire, readSerial, readSpi, trackOf, voltsAt, type Bit, type End, type Found, type Lane, type Protocol, type Trace } from '@coff/project';
+import { baudOf, overTrack, readDht, readI2c, readI2s, readLights, readOneWire, readSerial, readSpi, trackOf, voltsAt, type Bit, type End, type Found, type Lane, type Protocol, type Trace } from '@coff/project';
 import type { FastLines, Message } from '@coff/sketch';
 
 /** What a logic analyzer writes down, and what it reads out of that. */
@@ -15,7 +15,7 @@ export interface Row {
 }
 
 /** What the lines of a protocol are called. The ones with a question mark may be missing. */
-export const ROLES = { i2c: ['SDA', 'SCL'], spi: ['SCK', 'MOSI?', 'MISO?', 'CS?'], uart: ['TX'], onewire: ['DQ'], dht: ['DATA'], lights: ['DIN'] } as const satisfies Record<Protocol, readonly string[]>;
+export const ROLES = { i2c: ['SDA', 'SCL'], spi: ['SCK', 'MOSI?', 'MISO?', 'CS?'], uart: ['TX'], onewire: ['DQ'], dht: ['DATA'], lights: ['DIN'], i2s: ['SD', 'BCLK', 'WS'] } as const satisfies Record<Protocol, readonly string[]>;
 
 export interface Decoder {
   kind: Protocol;
@@ -47,10 +47,13 @@ export function rowsOf(run: { trace: Trace | undefined; reader(red: End, black: 
 const WORDS: readonly (readonly [role: string, name: RegExp])[] = [
   ['SDA', /sda/i],
   ['SCL', /scl(?!k)/i],
+  ['WS', /(^|[^a-z])(ws|lrc|lrclk|lrck)([^a-z\d]|$)/i],
+  ['BCLK', /bclk|bit.?clock/i],
   ['SCK', /sck|sclk|clk|clock/i],
   ['MOSI', /mosi|copi|sdi/i],
   ['MISO', /miso|cipo|sdo/i],
   ['CS', /(^|[^a-z])n?(cs|ss|ce)([^a-z]|$)/i],
+  ['SD', /(^|[^a-z])sd([^a-z]|$)/i],
   ['TX', /(^|[^a-z])(u?art|[tr]xd?|serial)([^a-z]|$)/i],
   ['DQ', /(^|[^a-z])(dq|one.?wire|1.?wire)([^a-z]|$)/i],
   ['DATA', /(^|[^a-z])dht/i],
@@ -71,6 +74,8 @@ export function guess(rows: readonly Row[]): Decoder[] {
   });
   const [clock, out, into, select] = (['SCK', 'MOSI', 'MISO', 'CS'] as const).map((r) => of(r)[0]);
   if (clock && (out ?? into)) all.push({ kind: 'spi', rows: { SCK: clock.key, ...(out && { MOSI: out.key }), ...(into && { MISO: into.key }), ...(select && { CS: select.key }) }, ...(clock.mode && { mode: clock.mode }) });
+  const [bits, word] = [of('BCLK')[0], of('WS')[0]];
+  if (bits && word) for (const r of of('SD')) all.push({ kind: 'i2s', rows: { SD: r.key, BCLK: bits.key, WS: word.key } });
   for (const r of of('TX')) all.push({ kind: 'uart', rows: { TX: r.key } });
   for (const r of of('DQ')) all.push({ kind: 'onewire', rows: { DQ: r.key } });
   for (const r of of('DATA')) all.push({ kind: 'dht', rows: { DATA: r.key } });
@@ -91,6 +96,10 @@ export function readWith({ kind, rows, mode = 0, low = false, baud, format = '8N
   if (kind === 'spi') {
     const clock = lane('SCK');
     return clock ? readSpi({ clock, out: lane('MOSI'), into: lane('MISO'), select: lane('CS') }, { mode, low }) : [];
+  }
+  if (kind === 'i2s') {
+    const [data, clock, word] = [lane('SD'), lane('BCLK'), lane('WS')];
+    return data && clock && word ? readI2s({ data, clock, word }) : [];
   }
   const line = lane(ROLES[kind][0]);
   if (!line) return [];

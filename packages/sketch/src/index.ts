@@ -30,7 +30,7 @@ export { aboutBit, aboutInterrupt, aboutRegister, ANALOG, bitOf, chipOf, Fault a
 export * from './support.ts';
 export * from './move.ts';
 export { Tap, type Message, type Slot } from './tap.ts';
-export { drawn, endOf, shaped, type Drawn, type Drive, type Level, type Mark, type Steps } from './edges.ts';
+export { drawn, endOf, sampleAt, shaped, type Drawn, type Drive, type Level, type Mark, type Steps } from './edges.ts';
 export { FastLines, type Desk, type FastLook, type FastPiece } from './fast-lines.ts';
 export { readOff, type ReadOff } from './read-off.ts';
 export * from './wiring.ts';

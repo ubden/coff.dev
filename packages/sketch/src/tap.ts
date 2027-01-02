@@ -5,6 +5,10 @@ const KEEP = 2000;
 const ROOM = 256;
 /** Signals of a one-wire line that are kept of one message: a reset and the bits of its bytes. */
 const SLOTS = 8 * ROOM + 1;
+/** Bytes of sound in one message. It never ends, so it is cut into pieces that somebody can look at. */
+const SOUND = 1024;
+/** Messages of sound that are kept: more would push out everything else. */
+const SOUNDS = 400;
 
 /** One-wire: the long signal at the beginning with or without an answer, and the bits that the board writes and reads. */
 export type Slot = 'reset' | 'alone' | 'write 0' | 'write 1' | 'read 0' | 'read 1';
@@ -15,7 +19,7 @@ export interface Message {
   n: number;
   /** Second at which it began. */
   at: number;
-  bus: 'i2c' | 'spi' | 'uart' | 'onewire' | 'dht' | 'lights';
+  bus: 'i2c' | 'spi' | 'uart' | 'onewire' | 'dht' | 'lights' | 'i2s';
   /** Who speaks: the board, or the part that sends over a serial line. */
   from: string;
   /** Pins of the speaker by what they carry, for example SDA: A4. */
@@ -27,7 +31,7 @@ export interface Message {
   /** Serial: how the bytes are packed, unless it is as usual. */
   format?: Format;
   address?: number;
-  /** I2C: the board asked for bytes. */
+  /** I2C: the board asked for bytes. Sound: it came from a microphone. */
   asks?: boolean;
   /** I2C: 0 it arrived, 2 nobody answered, 3 the part refused it. */
   answer?: 0 | 2 | 3;
@@ -43,11 +47,14 @@ export interface Message {
   stays?: true;
   /** SPI: how the clock runs, 0 to 3. */
   mode?: number;
+  /** Sound: bits for each side. The bytes stand in the order in which they go over the wire, the left side first. */
+  wide?: number;
   /** One-wire: every signal with the second at which it began. */
   slots?: [what: Slot, at: number][];
 }
 
 export type Head = Omit<Message, 'n' | 'sent' | 'back' | 'count'>;
+const soundKey = ({ from, pins, asks }: Pick<Message, 'from' | 'pins' | 'asks'>): string => `${from} ${Object.values(pins).join()} ${asks ?? false}`;
 
 /** Listens to every message on the desk. */
 export class Tap {
@@ -84,6 +91,52 @@ export class Tap {
     } else this.begin(head, sent, back, count);
     this.open = key;
     this.until = end + gap;
+  }
+
+  /** Sound: each piece follows the last one without a pause. One that begins earlier takes the place of what was still to come. */
+  stream(head: Head & { hertz: number; wide: number }, bytes: readonly number[]): void {
+    const key = soundKey(head);
+    const each = 8 / head.hertz;
+    const back = !!head.asks;
+    // A serial line that speaks meanwhile begins a message of its own afterwards.
+    this.open = '';
+    let known = this.sounds.get(key);
+    if (known && head.at < known.until - each) known = this.withdraw(key, head, each);
+    let from = 0;
+    const last = known && Math.abs(known.until - head.at) < each && this.messages.includes(known.last) ? known.last : undefined;
+    if (last) {
+      from = Math.min(bytes.length, SOUND - last.count);
+      (back ? last.back : last.sent).push(...bytes.slice(0, from));
+      last.count += from;
+    }
+    for (; from < bytes.length; from += SOUND) {
+      const piece = bytes.slice(from, from + SOUND);
+      this.begin({ ...head, at: head.at + from * each }, back ? [] : piece, back ? piece : [], piece.length, SOUND);
+      if (this.messages.filter((m) => m.bus === 'i2s').length > SOUNDS) this.messages.splice(this.messages.findIndex((m) => m.bus === 'i2s'), 1);
+    }
+    const now = this.messages.findLast((m) => m.bus === 'i2s' && soundKey(m) === key);
+    if (now) this.sounds.set(key, { last: now, until: now.at + now.count * each });
+  }
+  private readonly sounds = new Map<string, { last: Message; until: number }>();
+
+  /** Takes back the sound from a moment on. What is left of the message before it stays. */
+  private withdraw(key: string, { at, wide }: { at: number; wide: number }, each: number): { last: Message; until: number } | undefined {
+    for (let i = this.messages.length - 1; i >= 0; i--) {
+      const m = this.messages[i]!;
+      if (m.bus !== 'i2s' || soundKey(m) !== key) continue;
+      const left = Math.floor((at - m.at) / each / (wide / 4) + 1e-6) * (wide / 4);
+      if (left <= 0) {
+        this.messages.splice(i, 1);
+        continue;
+      }
+      if (left < m.count) {
+        m.count = left;
+        m.sent.splice(left);
+        m.back.splice(left);
+      }
+      return { last: m, until: m.at + m.count * each };
+    }
+    return undefined;
   }
 
   /** One-wire: a signal that lasts so many seconds. A reset begins a new message. */
@@ -126,11 +179,12 @@ export class Tap {
 
   clear(): void {
     this.messages.length = 0;
+    this.sounds.clear();
     this.open = '';
   }
 
-  private begin(head: Head, sent: ArrayLike<number>, back: ArrayLike<number>, count: number): void {
-    const some = (list: ArrayLike<number>) => Array.from({ length: Math.min(ROOM, list.length) }, (_, i) => list[i]!);
+  private begin(head: Head, sent: ArrayLike<number>, back: ArrayLike<number>, count: number, room = ROOM): void {
+    const some = (list: ArrayLike<number>) => Array.from({ length: Math.min(room, list.length) }, (_, i) => list[i]!);
     this.messages.push({ ...head, n: this.heard++, sent: some(sent), back: some(back), count });
     if (this.messages.length > this.keep) this.messages.splice(0, this.messages.length - this.keep);
   }

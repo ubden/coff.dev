@@ -1,4 +1,4 @@
-import { PLAIN, type Message } from '@coff/sketch';
+import { PLAIN, sampleAt, type Message } from '@coff/sketch';
 
 /** How a message looks on its wires, one bit after the other. One unit to the right is one bit. */
 export interface Signal {
@@ -36,6 +36,7 @@ export function signalOf(m: Message): Signal {
   if (m.bus === 'onewire') return oneWire(m);
   if (m.bus === 'dht') return dht(m);
   if (m.bus === 'lights') return lights(m);
+  if (m.bus === 'i2s') return i2s(m);
   return uart(m);
 }
 
@@ -194,6 +195,38 @@ function lights({ sent, count }: Message): Signal {
     }
   }
   return { lines: [{ name: 'DIN', steps: line.steps }], marks, wide: x + 1, more: count - bytes.length };
+}
+
+/** The side changes one bit before its number begins, and every number has its largest bit first. */
+function i2s({ sent, back, asks, count, wide = 16 }: Message): Signal {
+  const [data, clock, word] = [new Wire(0), new Wire(1), new Wire(1)];
+  const marks: Signal['marks'] = [];
+  const all = asks ? back : sent;
+  const bytes = all.slice(0, DRAWN);
+  let x = 1;
+  clock.to(x, 0);
+  word.to(x, 0);
+  clock.to(x + 0.5, 1);
+  x++;
+  for (const [i, byte] of bytes.entries()) {
+    if (!((i * 8) % wide)) marks.push({ from: x, to: x + wide, kind: 'data', label: `${(i * 8) % (2 * wide) ? 'R' : 'L'} ${sampleAt(all, i, wide) ?? '?'}` });
+    for (const [k, b] of bitsOf(byte).entries()) {
+      clock.to(x, 0);
+      data.to(x, b);
+      word.to(x, (i * 8 + k + 1) % (2 * wide) < wide ? 0 : 1);
+      clock.to(x + 0.5, 1);
+      x++;
+    }
+  }
+  return { lines: [{ name: 'WS', steps: word.steps }, { name: 'BCLK', steps: clock.steps }, { name: 'SD', steps: data.steps }], marks, wide: x + 1, more: count - bytes.length };
+}
+
+/** How loud the sound of a message is at most, from 0 to 1. */
+export function loudness({ sent, back, asks, wide = 16 }: Message): number {
+  const all = asks ? back : sent;
+  let top = 0;
+  for (let i = 0; i + wide / 8 <= all.length; i += wide / 8) top = Math.max(top, Math.abs(sampleAt(all, i, wide)!));
+  return Math.min(1, top / 2 ** (wide - 1));
 }
 
 const letterOf = (byte: number): string | undefined => (byte > 32 && byte < 127 ? `'${String.fromCharCode(byte)}'` : undefined);

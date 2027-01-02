@@ -19,6 +19,7 @@ export const LOGIC = {
   onewire: t('Tek kablo', 'One-wire'),
   dht: t('DHT11, DHT22', 'DHT11, DHT22'),
   lights: t('NeoPixel', 'NeoPixel'),
+  i2s: t('I2S (ses)', 'I2S (sound)'),
   none: t('yok', 'none'),
   mode: t('Mod', 'Mode'),
   order: t('Bit sırası', 'Order of the bits'),
