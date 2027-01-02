@@ -1,0 +1,226 @@
+{
+ "id": "camera-that-turns-its-head",
+ "order": 904,
+ "minutes": 30,
+ "topic": "wireless",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Başını çeviren kamera",
+  "en": "A camera that turns its head"
+ },
+ "summary": {
+  "tr": "Telefonda canlı görüntüyü izlersin, sürgüyle kamerayı sağa sola çevirirsin. Uyuyan bebeğe ya da evdeki kediye böyle bakılır.",
+  "en": "You watch live pictures on your phone and turn the camera with a slider: a good way to look after a sleeping baby or a cat at home."
+ },
+ "project": {
+  "format": 1,
+  "name": "A camera that turns its head",
+  "items": [
+   {
+    "uid": "cam",
+    "item": "seeed/xiao-esp32s3-sense",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "neck",
+    "item": "towerpro/sg90",
+    "at": [
+     45,
+     -40
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "battery",
+    "item": "generic/battery-aa-4",
+    "at": [
+     -40,
+     40
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "battery",
+     "+"
+    ],
+    "to": [
+     "neck",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "battery",
+     "-"
+    ],
+    "to": [
+     "neck",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "cam",
+     "GND"
+    ],
+    "to": [
+     "battery",
+     "-"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "cam",
+     "D0"
+    ],
+    "to": [
+     "neck",
+     "Signal"
+    ],
+    "color": "orange"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Kamera boynun üstünde",
+    "en": "The camera sits on the neck"
+   },
+   "text": {
+    "tr": "Servo dört AA pilden beslenir, işareti D0'dan alır; pilin eksisi kartın GND'siyle birleşir. Servo kalkarken çok akım çeker, USB'den beslense kart yeniden başlayabilirdi. Kartı servonun koluna yapıştır, USB kablosunu gevşek bırak.",
+    "en": "The servo runs on four AA batteries and takes its signal from D0; the minus of the batteries meets the GND of the board. A servo takes much current when it starts, and on USB power the board could restart. Stick the board onto the arm of the servo and leave some slack in the USB cable."
+   },
+   "pins": [
+    [
+     "neck",
+     "VCC"
+    ],
+    [
+     "neck",
+     "GND"
+    ],
+    [
+     "neck",
+     "Signal"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Kareler peş peşe gider",
+    "en": "One picture after the other"
+   },
+   "text": {
+    "tr": "Yayın, hiç bitmeyen tek bir yanıttır. Kart her karenin önüne bir ayırma satırı yazar (boundary); tarayıcı o satırı görünce eski resmin yerine yenisini koyar. Sayfa kapanınca gönderme hata verir ve döngü biter.",
+    "en": "The stream is one answer that never ends. The board writes a dividing line (boundary) in front of every picture, and when the browser sees it, the new picture takes the place of the old one. When the page is closed, sending fails and the loop ends."
+   }
+  },
+  {
+   "title": {
+    "tr": "Neden iki sunucu?",
+    "en": "Why two servers?"
+   },
+   "text": {
+    "tr": "Bir sunucu aynı anda tek işle uğraşır. Yayın hiç bitmediği için sürgünün isteği sırada kalırdı. Bu yüzden sayfa 80, yayın 81 numaralı kapıdadır. İkinci sunucunun ctrl_port sayısı da farklı olmalı.",
+    "en": "A server does one thing at a time. The stream never ends, so the slider would wait forever. That is why the page is on port 80 and the stream on port 81. The second server also needs another number for ctrl_port."
+   }
+  },
+  {
+   "title": {
+    "tr": "Dene ve değiştir",
+    "en": "Try it and change it"
+   },
+   "text": {
+    "tr": "Programı çalıştır, telefonda 192.168.1.100 adresini aç, sürgüyü oynat. Kartı seçip önüne bir sahne, kendi resmini ya da bilgisayarının kamerasını koy. FRAMESIZE_VGA daha büyük resim verir ama yayın yavaşlar.",
+    "en": "Run the program, open 192.168.1.100 on the phone and move the slider. Select the board to put a scene, a picture of your own or the camera of your computer in front of it. FRAMESIZE_VGA gives larger pictures, but the stream gets slower."
+   }
+  }
+ ],
+ "code": {
+  "tr": "#include <WiFi.h>\n#include \"esp_camera.h\"\n#include \"esp_http_server.h\"\n\nconst char NETWORK[] = \"Coff-WiFi\";    // kendi ağının adı ve şifresi\nconst char PASSWORD[] = \"coffcoff\";\nconst int SERVO = D0;\n\nconst char PAGE[] = R\"(<!doctype html><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width\">\n<title>Kamera</title>\n<body style=\"font:1.1em sans-serif;text-align:center\">\n<img id=\"live\" alt=\"Kamera\" style=\"width:100%;max-width:480px\">\n<p>Sol <input id=\"turn\" type=\"range\" min=\"0\" max=\"180\" value=\"90\"> Sağ\n<script>\nconst live = document.getElementById(\"live\"), turn = document.getElementById(\"turn\");\nlive.src = \"http://\" + location.hostname + \":81/stream\";\nturn.onchange = () => fetch(\"/turn?to=\" + turn.value);\n</script>)\";\n\nvoid look(int degrees) {\n  // 0,5 ile 2,4 milisaniye arası, 14 bitlik PWM'de 410 ile 1966\n  ledcWrite(SERVO, map(constrain(degrees, 0, 180), 0, 180, 410, 1966));\n  Serial.printf(\"Kamera %d dereceye döndü\\n\", degrees);\n}\n\nesp_err_t showPage(httpd_req_t *req) {\n  return httpd_resp_sendstr(req, PAGE);\n}\n\nesp_err_t turnHead(httpd_req_t *req) {\n  char query[24] = \"\", to[6];\n  httpd_req_get_url_query_str(req, query, sizeof(query));\n  if (httpd_query_key_value(query, \"to\", to, sizeof(to)) == ESP_OK) look(atoi(to));\n  return httpd_resp_sendstr(req, \"OK\");\n}\n\nesp_err_t sendStream(httpd_req_t *req) {\n  httpd_resp_set_type(req, \"multipart/x-mixed-replace;boundary=next\");\n  esp_err_t result = ESP_OK;\n  while (result == ESP_OK) {                // sayfa kapanınca biter\n    camera_fb_t *picture = esp_camera_fb_get();\n    if (!picture) return ESP_FAIL;\n    String head = \"\\r\\n--next\\r\\nContent-Type: image/jpeg\\r\\nContent-Length: \" + String(picture->len) + \"\\r\\n\\r\\n\";\n    result = httpd_resp_send_chunk(req, head.c_str(), head.length());\n    if (result == ESP_OK) result = httpd_resp_send_chunk(req, (const char *)picture->buf, picture->len);\n    esp_camera_fb_return(picture);\n  }\n  return result;\n}\n\nbool openCamera() {\n  camera_config_t c = {};\n  c.pin_pwdn = -1;  c.pin_reset = -1;       // XIAO ESP32S3 Sense'in kamera pinleri\n  c.pin_xclk = 10;  c.pin_sccb_sda = 40;  c.pin_sccb_scl = 39;\n  c.pin_d0 = 15;  c.pin_d1 = 17;  c.pin_d2 = 18;  c.pin_d3 = 16;\n  c.pin_d4 = 14;  c.pin_d5 = 12;  c.pin_d6 = 11;  c.pin_d7 = 48;\n  c.pin_vsync = 38;  c.pin_href = 47;  c.pin_pclk = 13;\n  c.ledc_channel = LEDC_CHANNEL_0;  c.ledc_timer = LEDC_TIMER_0;\n  c.xclk_freq_hz = 20000000;\n  c.pixel_format = PIXFORMAT_JPEG;  c.frame_size = FRAMESIZE_QVGA;  c.jpeg_quality = 12;\n  c.fb_count = 2;  c.fb_location = CAMERA_FB_IN_PSRAM;  c.grab_mode = CAMERA_GRAB_LATEST;\n  return esp_camera_init(&c) == ESP_OK;\n}\n\nvoid startServers() {\n  httpd_handle_t pages, stream;\n  httpd_config_t config = HTTPD_DEFAULT_CONFIG();\n  httpd_uri_t home = { .uri = \"/\", .method = HTTP_GET, .handler = showPage };\n  httpd_uri_t turning = { .uri = \"/turn\", .method = HTTP_GET, .handler = turnHead };\n  httpd_uri_t pictures = { .uri = \"/stream\", .method = HTTP_GET, .handler = sendStream };\n  httpd_start(&pages, &config);\n  httpd_register_uri_handler(pages, &home);\n  httpd_register_uri_handler(pages, &turning);\n  config.server_port = 81;                  // yayın sayfayı bekletmesin diye ikinci sunucu\n  config.ctrl_port += 1;\n  httpd_start(&stream, &config);\n  httpd_register_uri_handler(stream, &pictures);\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  if (!openCamera()) {\n    Serial.println(\"Kamera bulunamadı\");\n    return;\n  }\n  ledcAttachChannel(SERVO, 50, 14, 4);      // 0. kanal kameranın, servo 4. kanalı kullanır\n  look(90);\n  WiFi.begin(NETWORK, PASSWORD);\n  while (WiFi.status() != WL_CONNECTED) delay(200);\n  startServers();\n  Serial.print(\"http://\");\n  Serial.println(WiFi.localIP());\n}\n\nvoid loop() {\n  delay(1000);                              // işi iki sunucu yapar\n}\n",
+  "en": "#include <WiFi.h>\n#include \"esp_camera.h\"\n#include \"esp_http_server.h\"\n\nconst char NETWORK[] = \"Coff-WiFi\";    // name and password of your own network\nconst char PASSWORD[] = \"coffcoff\";\nconst int SERVO = D0;\n\nconst char PAGE[] = R\"(<!doctype html><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width\">\n<title>Camera</title>\n<body style=\"font:1.1em sans-serif;text-align:center\">\n<img id=\"live\" alt=\"Camera\" style=\"width:100%;max-width:480px\">\n<p>Left <input id=\"turn\" type=\"range\" min=\"0\" max=\"180\" value=\"90\"> Right\n<script>\nconst live = document.getElementById(\"live\"), turn = document.getElementById(\"turn\");\nlive.src = \"http://\" + location.hostname + \":81/stream\";\nturn.onchange = () => fetch(\"/turn?to=\" + turn.value);\n</script>)\";\n\nvoid look(int degrees) {\n  // 0.5 to 2.4 milliseconds are 410 to 1966 with a PWM of 14 bits\n  ledcWrite(SERVO, map(constrain(degrees, 0, 180), 0, 180, 410, 1966));\n  Serial.printf(\"The camera looks at %d degrees\\n\", degrees);\n}\n\nesp_err_t showPage(httpd_req_t *req) {\n  return httpd_resp_sendstr(req, PAGE);\n}\n\nesp_err_t turnHead(httpd_req_t *req) {\n  char query[24] = \"\", to[6];\n  httpd_req_get_url_query_str(req, query, sizeof(query));\n  if (httpd_query_key_value(query, \"to\", to, sizeof(to)) == ESP_OK) look(atoi(to));\n  return httpd_resp_sendstr(req, \"OK\");\n}\n\nesp_err_t sendStream(httpd_req_t *req) {\n  httpd_resp_set_type(req, \"multipart/x-mixed-replace;boundary=next\");\n  esp_err_t result = ESP_OK;\n  while (result == ESP_OK) {                // ends when the page is closed\n    camera_fb_t *picture = esp_camera_fb_get();\n    if (!picture) return ESP_FAIL;\n    String head = \"\\r\\n--next\\r\\nContent-Type: image/jpeg\\r\\nContent-Length: \" + String(picture->len) + \"\\r\\n\\r\\n\";\n    result = httpd_resp_send_chunk(req, head.c_str(), head.length());\n    if (result == ESP_OK) result = httpd_resp_send_chunk(req, (const char *)picture->buf, picture->len);\n    esp_camera_fb_return(picture);\n  }\n  return result;\n}\n\nbool openCamera() {\n  camera_config_t c = {};\n  c.pin_pwdn = -1;  c.pin_reset = -1;       // camera pins of the XIAO ESP32S3 Sense\n  c.pin_xclk = 10;  c.pin_sccb_sda = 40;  c.pin_sccb_scl = 39;\n  c.pin_d0 = 15;  c.pin_d1 = 17;  c.pin_d2 = 18;  c.pin_d3 = 16;\n  c.pin_d4 = 14;  c.pin_d5 = 12;  c.pin_d6 = 11;  c.pin_d7 = 48;\n  c.pin_vsync = 38;  c.pin_href = 47;  c.pin_pclk = 13;\n  c.ledc_channel = LEDC_CHANNEL_0;  c.ledc_timer = LEDC_TIMER_0;\n  c.xclk_freq_hz = 20000000;\n  c.pixel_format = PIXFORMAT_JPEG;  c.frame_size = FRAMESIZE_QVGA;  c.jpeg_quality = 12;\n  c.fb_count = 2;  c.fb_location = CAMERA_FB_IN_PSRAM;  c.grab_mode = CAMERA_GRAB_LATEST;\n  return esp_camera_init(&c) == ESP_OK;\n}\n\nvoid startServers() {\n  httpd_handle_t pages, stream;\n  httpd_config_t config = HTTPD_DEFAULT_CONFIG();\n  httpd_uri_t home = { .uri = \"/\", .method = HTTP_GET, .handler = showPage };\n  httpd_uri_t turning = { .uri = \"/turn\", .method = HTTP_GET, .handler = turnHead };\n  httpd_uri_t pictures = { .uri = \"/stream\", .method = HTTP_GET, .handler = sendStream };\n  httpd_start(&pages, &config);\n  httpd_register_uri_handler(pages, &home);\n  httpd_register_uri_handler(pages, &turning);\n  config.server_port = 81;                  // a second server, so that the stream does not hold up the page\n  config.ctrl_port += 1;\n  httpd_start(&stream, &config);\n  httpd_register_uri_handler(stream, &pictures);\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  if (!openCamera()) {\n    Serial.println(\"No camera was found\");\n    return;\n  }\n  ledcAttachChannel(SERVO, 50, 14, 4);      // channel 0 belongs to the camera, so the servo takes channel 4\n  look(90);\n  WiFi.begin(NETWORK, PASSWORD);\n  while (WiFi.status() != WL_CONNECTED) delay(200);\n  startServers();\n  Serial.print(\"http://\");\n  Serial.println(WiFi.localIP());\n}\n\nvoid loop() {\n  delay(1000);                              // the two servers do the work\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Servo neden 4. PWM kanalını kullanıyor?",
+    "en": "Why does the servo use PWM channel 4?"
+   },
+   "answer": {
+    "tr": "Kamera saatini 0. kanaldan, 20 MHz ile alır. Servo da oradan çalışsa 50 Hz'lik ayar kameranın saatini bozar ve görüntü gelmezdi.",
+    "en": "The camera takes its clock of 20 MHz from channel 0. If the servo used it too, the setting for 50 Hz would spoil that clock and no picture would come."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 5,
+   "said": [
+    "looks at 90 degrees",
+    "http://192.168.1.100"
+   ],
+   "degrees": {
+    "neck": [
+     86,
+     94
+    ]
+   }
+  },
+  {
+   "visit": {
+    "address": "http://192.168.1.100/"
+   },
+   "run": 1,
+   "page": ":81/stream"
+  },
+  {
+   "visit": {
+    "address": "http://192.168.1.100/turn?to=20"
+   },
+   "run": 1.5,
+   "page": "OK",
+   "said": "looks at 20 degrees",
+   "degrees": {
+    "neck": [
+     16,
+     24
+    ]
+   }
+  },
+  {
+   "visit": {
+    "address": "http://192.168.1.100:81/stream"
+   },
+   "run": 1.5,
+   "page": "image/jpeg"
+  },
+  {
+   "visit": {
+    "address": "http://192.168.1.100/turn?to=150"
+   },
+   "run": 1.5,
+   "page": "OK",
+   "degrees": {
+    "neck": [
+     146,
+     154
+    ]
+   }
+  }
+ ]
+}

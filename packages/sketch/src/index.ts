@@ -7,6 +7,7 @@ export * from './engine.ts';
 export { fileOf, lineIn, lineOf, placed, reach, wayFrom } from './files.ts';
 export { LIBRARY_FOLDER, type More } from './units.ts';
 export * from './net.ts';
+export { inflate } from './inflate.ts';
 export { CAN, short as shortUuid, type Air, type Attribute, type Char, type Service } from './ble.ts';
 export * from './ble-phone.ts';
 export { Disk, diskAt, PYTHON_KEYWORDS, speaksPython, wordsForPython } from './python/index.ts';

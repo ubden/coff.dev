@@ -4,6 +4,7 @@ import { ESP8266_HTTP_CLIENT, HTTP_CLIENT } from './net-ask.ts';
 import { ASYNC_TCP, ASYNC_WEB_SERVER, WEB_SOCKETS_SERVER } from './net-async.ts';
 import { ADDRESS } from './net-base.ts';
 import { WIFI_CLIENT, WIFI_SECURE, WIFI_SSL, WIFI_UDP } from './net-client.ts';
+import { ESP_HTTP_SERVER } from './net-httpd.ts';
 import { ARDUINO_JSON_VAR } from './net-json-var.ts';
 import { ARDUINO_JSON } from './net-json.ts';
 import { PUB_SUB } from './net-mqtt.ts';
@@ -65,6 +66,7 @@ const ALL: Record<string, Library> = {
   'AsyncTCP.h': ASYNC_TCP,
   'ESPAsyncTCP.h': ASYNC_TCP,
   'WebSocketsServer.h': WEB_SOCKETS_SERVER,
+  'esp_http_server.h': ESP_HTTP_SERVER,
   'PubSubClient.h': PUB_SUB,
   'ArduinoJson.h': ARDUINO_JSON,
   'Arduino_JSON.h': ARDUINO_JSON_VAR,

@@ -250,6 +250,7 @@ const ARDUINO: Record<LibraryKind, Row[]> = {
     ['WebServer', 'WebServer.h uri/UriBraces.h', 'Karttan açılan web sayfası', 'A web page that comes from the board', ['esp32', 'rp2040']],
     ['ESP8266WebServer', 'ESP8266WebServer.h', 'ESP8266 kartından açılan web sayfası', 'A web page that comes from an ESP8266', ['esp8266']],
     ['ESPAsyncWebServer', 'ESPAsyncWebServer.h AsyncTCP.h ESPAsyncTCP.h', 'Program beklemeden çalışan web sunucusu', 'A web server that never makes the program wait', WITH_WIFI],
+    ['esp_http_server', 'esp_http_server.h', "ESP32'nin kendi web sunucusu: sayfa, canlı kamera yayını, WebSocket", 'The web server of the ESP32 itself: pages, live pictures of a camera, WebSockets', ['esp32']],
     ['WebSockets', 'WebSocketsServer.h', 'Sayfayla kart arasında açık kalan hat', 'A line between page and board that stays open', WITH_WIFI],
     ['HTTPClient', 'HTTPClient.h', 'İnternetten veri alır ve gönderir', 'Gets and sends data on the internet', ['esp32', 'rp2040']],
     ['ESP8266HTTPClient', 'ESP8266HTTPClient.h', 'ESP8266 ile internetten veri alır ve gönderir', 'Gets and sends data on the internet with an ESP8266', ['esp8266']],

@@ -1,5 +1,5 @@
-import { fromBytes, readAddress, toBytes, type AccessPoint, type Exchange, type Line, type Net, type Question, type Trouble } from '@coff/sketch';
-import { addressOn, asPage, dressPage, framed, lettersOf, pictureAsPage, readEvents, readRefresh, shortOf, typedAddress } from './net-page.ts';
+import { fromBytes, inflate, readAddress, toBytes, type AccessPoint, type Exchange, type Line, type Net, type Question, type Reader, type Trouble } from '@coff/sketch';
+import { addressOn, asPage, dataOf, dressPage, framed, lettersOf, Parts, pictureAsPage, readEvents, readRefresh, shortOf, typedAddress } from './net-page.ts';
 
 /** A page in the frame. */
 export interface Page {
@@ -30,6 +30,17 @@ interface Stream {
   address: string;
 }
 
+/** Something that a page asked for. */
+interface Errand {
+  question: Question;
+  exchange: Exchange;
+  /** Times that it was sent on to another address. */
+  hops: number;
+  /** It is for a picture, which may go on moving. */
+  picture: boolean;
+  parts?: Parts;
+}
+
 /** Times that a page may send the phone on to another one. */
 const HOPS = 10;
 /** Things a page may ask for at once. */
@@ -41,6 +52,15 @@ const AGAIN = 3;
 
 const words = (v: unknown, most = 4096): string => (typeof v === 'string' ? v.slice(0, most) : '');
 const pairsOf = (v: unknown): Pair[] => (Array.isArray(v) ? v.slice(0, 40).flatMap((p: unknown) => (Array.isArray(p) && typeof p[0] === 'string' && typeof p[1] === 'string' && !/[\r\n]/.test(p[0] + p[1]) ? [[p[0], p[1]] as const] : [])) : []);
+const moved = (status: number): boolean => status >= 301 && status <= 308 && status !== 304;
+/** One picture after the other over a line that stays open, as cameras send them. */
+const isLive = (reader: Reader): boolean => /^multipart\/x-mixed-replace/i.test(reader.header('Content-Type') ?? '');
+/** What came, unpacked when the board sent it packed. */
+function bodyOf(reader: Reader): string {
+  if (!/gzip|deflate/i.test(reader.header('Content-Encoding') ?? '')) return reader.body;
+  const list = inflate(Uint8Array.from(reader.body, (c) => c.charCodeAt(0)));
+  return list ? Array.from({ length: Math.ceil(list.length / 8192) }, (_, i) => String.fromCharCode(...list.subarray(i * 8192, (i + 1) * 8192))).join('') : reader.body;
+}
 const originOf = (address: string): string => /^\w+:\/\/[^/]+/.exec(address)?.[0] ?? '';
 
 /** The browser of the phone, and what the phone knows about networks. It has no window: it only says what to show. */
@@ -65,12 +85,13 @@ export class Browser {
   private asked: Question | undefined;
   private readonly past: string[] = [];
   private loading: { exchange: Exchange; done: (x: Exchange) => void }[] = [];
-  private readonly errands = new Map<unknown, Exchange>();
-  private readonly errandsTo = new Map<unknown, string>();
+  private readonly errands = new Map<unknown, Errand>();
   private readonly streams = new Map<unknown, Stream>();
   private refresh: { at: number; to: string | undefined } | undefined;
   /** The board has not closed the connection of the page that is shown. */
   private lingers: Exchange | undefined;
+  /** A stream of pictures that came instead of a page. The page around it asks for it in a moment. */
+  private waiting: { address: string; exchange: Exchange } | undefined;
   private readonly cookies = new Map<string, Map<string, string>>();
   private readonly logins = new Map<string, string>();
   private readonly kept = new Map<string, Record<string, string>>();
@@ -200,7 +221,7 @@ export class Browser {
     const { reader } = x;
     const { status } = reader;
     const to = reader.header('Location');
-    if (to && status >= 301 && status <= 308 && status !== 304) {
+    if (to && moved(status)) {
       if (hops >= HOPS) this.fail('loop', question.address);
       else {
         const next = addressOn(question.address, to);
@@ -217,9 +238,14 @@ export class Browser {
       this.version++;
       return;
     }
-    const type = reader.header('Content-Type') ?? (/^\s*</.test(reader.body) ? 'text/html' : 'text/plain');
-    if (/^image\//i.test(type)) return this.show(question, x, pictureAsPage(reader.body, type.replace(/;.*$/s, '')));
-    const { text, odd } = lettersOf(reader.body, type, this.turkish);
+    if (isLive(reader)) {
+      this.show(question, x, pictureAsPage(question.address));
+      return;
+    }
+    const body = bodyOf(reader);
+    const type = reader.header('Content-Type') ?? (/^\s*</.test(body) ? 'text/html' : 'text/plain');
+    if (/^image\//i.test(type)) return this.show(question, x, pictureAsPage(dataOf(body, type.replace(/;.*$/s, ''))));
+    const { text, odd } = lettersOf(body, type, this.turkish);
     const more = readRefresh(reader.header('Refresh') ?? '');
     const page = /html/i.test(type) ? text : asPage(text);
     const first = dressPage(page);
@@ -240,7 +266,7 @@ export class Browser {
         exchange: this.send({ address }),
         done: (y) => {
           if (y.trouble === 'internet') missing.push(address);
-          if (!y.trouble && y.reader.status < 400) files.set(want, fromBytes(y.reader.body));
+          if (!y.trouble && y.reader.status < 400) files.set(want, fromBytes(bodyOf(y.reader)));
           if (--left) return;
           ready();
           if (missing.length) this.hint('internet', missing.join(' '));
@@ -251,7 +277,8 @@ export class Browser {
 
   private show(question: Question, x: Exchange, html: string, odd = false): void {
     const { status } = x.reader;
-    const open = !x.done;
+    const live = isLive(x.reader);
+    const open = !x.done && !live;
     const { address } = question;
     const same = this.page?.address === address;
     this.leave(true);
@@ -265,6 +292,8 @@ export class Browser {
     if (odd) this.hint('letters');
     if (open) this.hint('open');
     if (open) this.lingers = x;
+    // The picture in the page takes it over.
+    if (live) this.waiting = { address, exchange: x };
     if (status >= 400) this.hint('status', String(status));
     this.version++;
   }
@@ -284,9 +313,10 @@ export class Browser {
       for (const { exchange } of this.loading) exchange.stop(now);
       this.loading = [];
     }
-    for (const x of this.errands.values()) x.stop(now);
+    for (const { exchange } of this.errands.values()) exchange.stop(now);
     this.errands.clear();
-    this.errandsTo.clear();
+    this.waiting?.exchange.stop(now);
+    this.waiting = undefined;
     this.lingers?.stop(now);
     this.lingers = undefined;
     for (const id of [...this.streams.keys()]) this.hang(id);
@@ -330,19 +360,34 @@ export class Browser {
     for (const one of [...this.loading]) {
       const { exchange } = one;
       exchange.look(now);
-      const enough = exchange.reader.endless && exchange.reader.body.length > 0 && exchange.quiet(now) > QUIET;
+      const { reader } = exchange;
+      const enough = reader.first !== undefined && (isLive(reader) || (reader.endless && reader.body.length > 0 && exchange.quiet(now) > QUIET));
       if ((!exchange.done && !enough) || !this.loading.includes(one)) continue;
       this.loading.splice(this.loading.indexOf(one), 1);
       one.done(exchange);
     }
-    for (const [id, x] of [...this.errands]) {
-      if (!x.look(now).done) continue;
+    for (const [id, e] of [...this.errands]) {
+      const { reader } = e.exchange.look(now);
+      if (e.picture && !e.parts && reader.first !== undefined && isLive(reader)) e.parts = new Parts(reader.header('Content-Type')!);
+      if (e.parts) {
+        const last = e.parts.add(reader.body).at(-1);
+        reader.body = '';
+        // Only the newest picture counts: the others are over already.
+        if (last) this.tell?.({ id, what: 'picture', type: last.type || 'image/jpeg', body: last.body });
+      }
+      if (!e.exchange.done) continue;
+      const { exchange: x } = e;
+      const to = reader.header('Location');
+      if (!x.trouble && to && moved(reader.status) && e.hops < HOPS) {
+        const address = addressOn(e.question.address, to);
+        const question = reader.status >= 307 ? { ...e.question, address } : { address, headers: e.question.headers, patience: e.question.patience };
+        Object.assign(e, { question, hops: e.hops + 1, exchange: this.send(question) });
+        continue;
+      }
       this.errands.delete(id);
-      const { reader } = x;
-      const address = x.to ? `${x.to.scheme}://${x.to.host}` : '';
-      if (x.trouble === 'internet') this.hint('internet', address);
-      this.tell?.(x.trouble ? { id, trouble: x.trouble } : { id, status: reader.status, reason: /^\S+\s+\d+\s?(.*)$/.exec(reader.first ?? '')?.[1] ?? '', headers: reader.headers, body: reader.body, address: this.errandsTo.get(id) ?? address });
-      this.errandsTo.delete(id);
+      if (x.trouble === 'internet') this.hint('internet', x.to ? `${x.to.scheme}://${x.to.host}` : '');
+      if (e.parts) this.tell?.({ id, what: 'over' });
+      else this.tell?.(x.trouble ? { id, trouble: x.trouble } : { id, status: reader.status, reason: /^\S+\s+\d+\s?(.*)$/.exec(reader.first ?? '')?.[1] ?? '', headers: reader.headers, body: bodyOf(reader), address: e.question.address });
     }
     for (const [id, s] of [...this.streams]) this.flow(id, s, now);
     if (this.refresh && now >= this.refresh.at && !this.loading.length) {
@@ -438,14 +483,17 @@ export class Browser {
           this.tell?.({ id, trouble: 'refused' });
           break;
         }
-        this.errandsTo.set(id, to);
-        this.errands.set(id, this.send({ address: to.replace(/#.*$/, ''), method: words(d.method, 10) || 'GET', headers: pairsOf(d.headers).filter(([k]) => !/^(host|content-length|connection)$/i.test(k)), body, patience: 20 }));
+        const address = to.replace(/#.*$/, '');
+        const question: Question = { address, method: words(d.method, 10) || 'GET', headers: pairsOf(d.headers).filter(([k]) => !/^(host|content-length|connection)$/i.test(k)), body, patience: 20 };
+        // The stream that the page is about is on its way already.
+        const mine = d.picture === true && this.waiting?.address === address ? this.waiting.exchange : undefined;
+        if (mine) this.waiting = undefined;
+        this.errands.set(id, { question, exchange: mine ?? this.send(question), hops: 0, picture: d.picture === true });
         break;
       }
       case 'stop':
-        this.errands.get(id)?.stop(now);
+        this.errands.get(id)?.exchange.stop(now);
         this.errands.delete(id);
-        this.errandsTo.delete(id);
         this.hang(id);
         break;
       case 'events':

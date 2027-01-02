@@ -5,7 +5,7 @@
 - İlk önizleme: Windows, macOS ve Linux’a kurulan program. Kurulduktan sonra internetsiz çalışır.
 - 213 gerçek kart ve 1647 parça. Uno, Nano, ESP32, Pico, STM32, Teensy ve başkaları.
 - Arduino ve MicroPython programları çizimin içinde çalışır; ışıklar, ekranlar, motorlar ve sensörler karşılık verir.
-- Kartın üstündeki ekranlar da çalışır: M5StickC, LilyGO T-Display, Heltec LoRa, Feather TFT, “sarı ekran” kartı, MacroPad. Kameraları ve hafıza kartı yuvaları da: çizilmiş bir sahneye, kendi resmine ya da bilgisayarın kamerasına bakarlar.
+- Kartın üstündeki ekranlar da çalışır: M5StickC, LilyGO T-Display, Heltec LoRa, Feather TFT, “sarı ekran” kartı, MacroPad. Kameraları ve hafıza kartı yuvaları da: çizilmiş bir sahneye, kendi resmine ya da bilgisayarın kamerasına bakarlar. Kameranın canlı yayını ekrandaki telefonda akar.
 - Raspberry Pi 1–5 ve Zero, Python 3 programı çalıştırır: `gpiozero`, `RPi.GPIO`, Flask ile küçük web sayfası. Gerçek Raspberry Pi’de henüz denenmedi.
 - Kartlar birbiriyle konuşur: I2C, SPI, seri hat ve Bluetooth LE. Ekrandaki telefon da kartını Bluetooth’la bulur.
 - Pico’nun PIO’su ve ESP32’nin RMT’si çalışır.
@@ -15,7 +15,7 @@
 - Bir program birkaç dosyadan oluşabilir; hazır gelmeyen kütüphaneyi `.zip` ya da klasör olarak eklersin. Katalogda olmayan çipi C ile kendin yazarsın.
 - Wokwi projeleri dosyaları, kütüphaneleri ve denemeleriyle açılır, seninki de öyle kaydedilir. Projeyi git için düz dosyalar olarak da saklayabilirsin.
 - Çalışan devreyi kaydet, oynat, paylaştığın sayfanın içine koy. Hafıza kartındaki dosyalar projeyle birlikte gider.
-- 601 örnek ve 17 kit: ekranlar, robotlar, taret, konveyör, WiFi.
+- 602 örnek ve 17 kit: ekranlar, robotlar, taret, konveyör, WiFi.
 - Masaya modem koy, kendi WiFi ağını kur. Ağ penceresinde her paketi oku ve Wireshark için kaydet. Yolu açarsan programın gerçek internete çıkar; kurulan program kartının sayfasını kendi tarayıcında gösterir, evindeki WLED, Tasmota ve ESPHome cihazlarını da okur. Gerçek cihazlarla henüz denenmedi.
 - Devreleri terminalde ya da GitHub’da çalıştırıp sına. Claude Code ya da Codex de Coff.dev ile devre kurup çalıştırabilir.
 - İstersen masanın yanında bir yapay zekâ: devre kurar, hatayı bulur, alıştırma verir. Kendi anahtarınla ya da bilgisayarındaki bir modelle çalışır; sen açana kadar kapalıdır. Henüz gerçek hizmetlerle denenmedi.
@@ -29,7 +29,7 @@
 - The first preview: a program for Windows, macOS and Linux. Once installed, it works without the internet.
 - 213 real boards and 1647 parts: Uno, Nano, ESP32, Pico, STM32, Teensy and others.
 - Arduino and MicroPython programs run inside of the drawing, and lights, displays, motors and sensors answer.
-- Displays that are part of a board work too: M5StickC, LilyGO T-Display, Heltec LoRa, Feather TFT, the “cheap yellow display”, MacroPad. So do their cameras and card slots: a camera sees a drawn scene, your own picture or what the camera of the computer sees.
+- Displays that are part of a board work too: M5StickC, LilyGO T-Display, Heltec LoRa, Feather TFT, the “cheap yellow display”, MacroPad. So do their cameras and card slots: a camera sees a drawn scene, your own picture or what the camera of the computer sees, and the phone on the screen shows its live pictures.
 - Raspberry Pi 1 to 5 and Zero run Python 3 programs: `gpiozero`, `RPi.GPIO`, a small web page with Flask. This has not been compared with a real Raspberry Pi yet.
 - Boards talk to each other over I2C, SPI, serial lines and Bluetooth LE. The phone on the screen finds your board over Bluetooth too.
 - The PIO of a Pico and the RMT of an ESP32 work.
@@ -39,7 +39,7 @@
 - A program can have several files, and a library that is not built in is added as a `.zip` or a folder. A chip that is not in the catalogue can be written in C.
 - Projects of Wokwi open with their files, libraries and tests, and yours can be saved as one. For git a project is saved as plain files.
 - Record the running circuit, play it back and put it into the page that you hand on. The files of a memory card travel with the project.
-- 601 examples and 17 kits: displays, robots, a turret, a conveyor belt, WiFi.
+- 602 examples and 17 kits: displays, robots, a turret, a conveyor belt, WiFi.
 - Put a router on the desk and build a WiFi network of your own. Read every packet in the Network window and save them for Wireshark. If you open the way, your program reaches the real internet; the installed program also shows the page of a board in your own browser and reads devices with WLED, Tasmota and ESPHome at home. This has not been tried with real devices yet.
 - Run and test circuits in a terminal or on GitHub. Claude Code or Codex can build and run circuits with Coff.dev too.
 - An assistant beside the desk if you want one: it builds circuits, finds faults and gives exercises. It works with your own key or with a model on your computer, and it is off until you switch it on. It has not been tried with the real services yet.

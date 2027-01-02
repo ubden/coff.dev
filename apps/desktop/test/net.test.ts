@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs';
+import { gzipSync } from 'node:zlib';
 import { Bench, type Items, type Project } from '@coff/project';
 import { build, Rig, type Built } from '@coff/sketch';
 import { describe, expect, it } from 'vitest';
@@ -234,6 +235,66 @@ void loop() { WiFiClient client = server.available(); if (client) { while (!clie
   });
 });
 
+/** An ESP32-CAM with two servers, like the example of its makers: one for the page and one for the stream. */
+function camera() {
+  const page = gzipSync('<!doctype html><title>Camera</title><img id="stream" src="">');
+  const { project, items } = desk({ u: 'ai-thinker/esp32-cam' }, []);
+  const d = put(project, items, {
+    u: `#include "esp_camera.h"
+#include <WiFi.h>
+#include "esp_http_server.h"
+const unsigned char page[] = { ${[...page].join(', ')} };
+httpd_handle_t web = NULL, live = NULL;
+static esp_err_t index_handler(httpd_req_t *req) { httpd_resp_set_type(req, "text/html"); httpd_resp_set_hdr(req, "Content-Encoding", "gzip"); return httpd_resp_send(req, (const char *)page, sizeof(page)); }
+static esp_err_t capture(httpd_req_t *req) {
+  camera_fb_t *fb = esp_camera_fb_get();
+  if (!fb) { httpd_resp_send_500(req); return ESP_FAIL; }
+  httpd_resp_set_type(req, "image/jpeg");
+  esp_err_t res = httpd_resp_send(req, (const char *)fb->buf, fb->len);
+  esp_camera_fb_return(fb);
+  return res;
+}
+static esp_err_t stream(httpd_req_t *req) {
+  char part[64];
+  Serial.println("stream");
+  esp_err_t res = httpd_resp_set_type(req, "multipart/x-mixed-replace;boundary=frame");
+  while (res == ESP_OK) {
+    camera_fb_t *fb = esp_camera_fb_get();
+    if (!fb) { res = ESP_FAIL; break; }
+    size_t n = snprintf(part, 64, "Content-Type: image/jpeg\\r\\nContent-Length: %u\\r\\n\\r\\n", fb->len);
+    res = httpd_resp_send_chunk(req, "\\r\\n--frame\\r\\n", strlen("\\r\\n--frame\\r\\n"));
+    if (res == ESP_OK) res = httpd_resp_send_chunk(req, part, n);
+    if (res == ESP_OK) res = httpd_resp_send_chunk(req, (const char *)fb->buf, fb->len);
+    esp_camera_fb_return(fb);
+  }
+  Serial.println("over");
+  return res;
+}
+void setup() {
+  Serial.begin(115200);
+  camera_config_t c;
+  c.ledc_channel = LEDC_CHANNEL_0; c.ledc_timer = LEDC_TIMER_0;
+  c.pin_d0 = 5; c.pin_d1 = 18; c.pin_d2 = 19; c.pin_d3 = 21; c.pin_d4 = 36; c.pin_d5 = 39; c.pin_d6 = 34; c.pin_d7 = 35;
+  c.pin_xclk = 0; c.pin_pclk = 22; c.pin_vsync = 25; c.pin_href = 23; c.pin_sccb_sda = 26; c.pin_sccb_scl = 27; c.pin_pwdn = 32; c.pin_reset = -1;
+  c.xclk_freq_hz = 20000000; c.pixel_format = PIXFORMAT_JPEG; c.frame_size = FRAMESIZE_QQVGA; c.jpeg_quality = 12; c.fb_count = 2;
+  c.fb_location = CAMERA_FB_IN_PSRAM; c.grab_mode = CAMERA_GRAB_LATEST;
+  if (esp_camera_init(&c) != ESP_OK) return;
+  WiFi.begin("Coff-WiFi", "coffcoff");
+  while (WiFi.status() != WL_CONNECTED) delay(50);
+  httpd_config_t config = HTTPD_DEFAULT_CONFIG();
+  httpd_uri_t a = { .uri = "/", .method = HTTP_GET, .handler = index_handler, .user_ctx = NULL };
+  httpd_uri_t b = { .uri = "/capture", .method = HTTP_GET, .handler = capture, .user_ctx = NULL };
+  httpd_uri_t s = { .uri = "/stream", .method = HTTP_GET, .handler = stream, .user_ctx = NULL };
+  if (httpd_start(&web, &config) == ESP_OK) { httpd_register_uri_handler(web, &a); httpd_register_uri_handler(web, &b); }
+  config.server_port += 1; config.ctrl_port += 1;
+  if (httpd_start(&live, &config) == ESP_OK) httpd_register_uri_handler(live, &s);
+}
+void loop() { delay(1000); }`,
+  });
+  d.run(3.5);
+  return d;
+}
+
 /** Runs the script in front of a page with just enough of a window around it. */
 function inFrame(d: ReturnType<typeof put>) {
   const { phone } = d;
@@ -393,5 +454,79 @@ void loop() { delay(400); events.send("21.5 °C", "beat", millis()); }`,
     expect(got).toContain('closed true');
     await f.pass(1);
     expect(got).toHaveLength(length);
+  });
+
+  it('shows the pictures of a camera as they come, until the page wants something else', async () => {
+    const d = camera();
+    d.phone.type('192.168.1.100');
+    const text = d.wait();
+    // The page came packed.
+    expect(text).toContain('<title>Camera</title>');
+    const f = inFrame(d);
+    const shown: string[] = [];
+    class Moving extends f.Picture {
+      isConnected = true;
+      set src(v: string) {
+        (this.fields as Record<string, string>).src = v;
+        shown.push(v);
+        if (!/^(data|blob):/.test(v)) fault(this);
+      }
+    }
+    const fault = (picture: unknown) => f.window.dispatchEvent(Object.defineProperty(new Event('error'), 'target', { value: picture }));
+    const picture = new Moving();
+    picture.src = 'http://192.168.1.100:81/stream';
+    await f.pass(2);
+    const jpeg = Buffer.from(shown.at(-1)!.replace(/^data:image\/jpeg;base64,/, ''), 'base64');
+    expect([shown.length > 8, new Set(shown).size > 8, jpeg[0], jpeg[1], jpeg.at(-2), jpeg.at(-1)]).toEqual([true, true, 0xff, 0xd8, 0xff, 0xd9]);
+    expect(d.board('u').text).not.toContain('over');
+    // One picture alone, by the other server. The stream ends.
+    picture.src = '/capture';
+    await f.pass(1);
+    expect(shown.at(-1)).toMatch(/^data:image\/jpeg;base64,\/9j/);
+    const { length } = shown;
+    expect(d.board('u').text).toContain('over');
+    await f.pass(1);
+    expect(shown).toHaveLength(length);
+    // And with window.stop(), as the page of the makers does it.
+    picture.src = 'http://192.168.1.100:81/stream';
+    await f.pass(1);
+    expect(shown.length).toBeGreaterThan(length + 4);
+    f.window.stop();
+    await f.pass(1);
+    expect(d.board('u').text.match(/over/g)).toHaveLength(2);
+  });
+
+  it('opens the address of a stream as a page, without asking a second time', async () => {
+    const d = camera();
+    d.phone.type('192.168.1.100:81/stream');
+    expect(d.wait()).toContain('<img alt="" style="max-width:100%" src="http://192.168.1.100:81/stream">');
+    expect([...d.phone.hints]).toEqual([]);
+    const f = inFrame(d);
+    const seen: string[] = [];
+    f.window.addEventListener('message', () => seen.push('leaked'));
+    const give = d.phone.tell!;
+    d.phone.tell = (what) => (seen.push(`${what.what as string} ${what.type as string}`), give(what));
+    d.phone.hear({ kind: 'ask', id: 1, address: 'http://192.168.1.100:81/stream', method: 'GET', headers: [], body: '', picture: true });
+    await f.pass(1);
+    expect(seen.length).toBeGreaterThan(5);
+    expect(new Set(seen)).toEqual(new Set(['picture image/jpeg']));
+    expect(d.board('u').text.match(/stream/g)).toHaveLength(1);
+    d.phone.home();
+    await f.pass(0.5);
+    expect(d.board('u').text).toContain('over');
+  });
+
+  it('goes where an answer sends it, also for what a page asks for', async () => {
+    const d = serve(`server.on("/", []() { server.send(200, "text/html", ""); }); server.on("/on", []() { server.sendHeader("Location", "/state"); server.send(303); }); server.on("/state", []() { server.send(200, "text/plain", "on"); }); server.on("/round", []() { server.sendHeader("Location", "/round"); server.send(302); });`);
+    d.phone.type('192.168.1.100');
+    d.wait();
+    const f = inFrame(d);
+    const got: unknown[] = [];
+    void f.window.fetch('/on', { method: 'POST', body: 'x' }).then(async (r) => got.push(r.status, r.url, await r.text()));
+    await f.pass(1);
+    expect(got).toEqual([200, 'http://192.168.1.100/state', 'on']);
+    void f.window.fetch('/round').then((r) => got.push(r.status));
+    await f.pass(3);
+    expect(got).toHaveLength(4);
   });
 });

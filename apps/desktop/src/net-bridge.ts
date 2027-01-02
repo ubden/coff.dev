@@ -5,7 +5,7 @@
  */
 export const BRIDGE = String.raw`function (start) {
   'use strict';
-  var app = window.parent, own = document.currentScript, count = 0, waits = {};
+  var app = window.parent, own = document.currentScript, count = 0, waits = {}, moving = {};
   if (own) own.remove();
 
   function tell(kind, what) {
@@ -81,6 +81,7 @@ export const BRIDGE = String.raw`function (start) {
   }
   function stop(id) {
     delete waits[id];
+    delete moving[id];
     tell('stop', { id: id });
   }
   /** A body of any kind as bytes, with the header that belongs to it. */
@@ -330,6 +331,7 @@ export const BRIDGE = String.raw`function (start) {
   });
   HTMLFormElement.prototype.submit = function () { post(this, null); };
 
+  window.stop = function () { Object.keys(moving).forEach(function (id) { stop(Number(id)); }); };
   // The rules of the frame stop a picture that is not in the text. Then it is asked for here.
   window.addEventListener('error', function (e) {
     var picture = e.target;
@@ -337,11 +339,20 @@ export const BRIDGE = String.raw`function (start) {
       var src = picture.getAttribute('src');
       if (!src || /^(data|blob):/i.test(src)) return;
       e.stopImmediatePropagation();
-      ask(src, { method: 'GET', headers: [], body: '' }, function (d) {
-        if (picture.getAttribute('src') !== src) return;
-        var type = !d.trouble && d.status < 400 && (d.headers.filter(function (h) { return h[0].toLowerCase() === 'content-type'; })[0] || [])[1];
-        picture.src = 'data:' + (type || 'image/none') + ';base64,' + (type ? btoa(d.body) : '');
-      });
+      var now = src, id = ++count;
+      // A camera sends one picture after the other. It ends when the page wants something else there, or nothing.
+      waits[id] = moving[id] = function (d) {
+        if (d.what !== 'picture') {
+          delete waits[id];
+          delete moving[id];
+        }
+        if (d.what === 'over') return;
+        if (picture.getAttribute('src') !== now || (now !== src && !picture.isConnected)) return stop(id);
+        var type = d.what ? d.type : !d.trouble && d.status < 400 && (d.headers.filter(function (h) { return h[0].toLowerCase() === 'content-type'; })[0] || [])[1];
+        now = 'data:' + (type || 'image/none') + ';base64,' + (type ? btoa(d.body) : '');
+        picture.src = now;
+      };
+      tell('ask', { id: id, address: src, method: 'GET', headers: [], body: '', picture: true });
     } else if (e instanceof ErrorEvent) tell('fault', { words: String(e.message) });
   }, true);
   ['alert', 'confirm', 'prompt'].forEach(function (name) {

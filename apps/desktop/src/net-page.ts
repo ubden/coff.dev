@@ -132,7 +132,41 @@ export function framed(html: string, start: Start): string {
 
 /** Something without tags on a page of its own, as browsers show it. */
 export const asPage = (words: string): string => `<!doctype html><title></title><pre style="white-space:pre-wrap;overflow-wrap:anywhere">${words.replace(/&/g, '&amp;').replace(/</g, '&lt;')}</pre>`;
-export const pictureAsPage = (bytes: string, type: string): string => `<!doctype html><title></title><body style="margin:0;display:grid;place-items:center;min-height:100vh"><img alt="" style="max-width:100%" src="data:${quoted(type)};base64,${btoa(bytes)}">`;
+export const dataOf = (bytes: string, type: string): string => `data:${type};base64,${btoa(bytes)}`;
+export const pictureAsPage = (address: string): string => `<!doctype html><title></title><body style="margin:0;display:grid;place-items:center;min-height:100vh"><img alt="" style="max-width:100%" src="${quoted(address)}">`;
+
+/** Takes a stream of pictures apart, as cameras send it: each part stands behind the same line and has headers of its own. */
+export class Parts {
+  private line: string;
+  private box = '';
+  /** `type`: what the header Content-Type says. */
+  constructor(type: string) {
+    // Some write the two dashes into the name of the line as well.
+    const name = /boundary=\s*"?([^";]+)/i.exec(type)?.[1]?.trim().replace(/^-+/, '');
+    this.line = name ? `--${name}` : '';
+  }
+
+  /** The parts that are complete now. */
+  add(bytes: string): { type: string; body: string }[] {
+    this.box += bytes;
+    this.line ||= /^\s*(--\S+)\r?\n/.exec(this.box)?.[1] ?? '';
+    const out: { type: string; body: string }[] = [];
+    while (this.line) {
+      const at = this.box.indexOf(this.line);
+      const rest = at < 0 ? undefined : /\r?\n\r?\n/.exec(this.box.slice(at, at + 2000));
+      if (!rest) break;
+      const head = this.box.slice(at, at + rest.index);
+      const from = at + rest.index + rest[0].length;
+      const length = /^content-length:\s*(\d+)/im.exec(head)?.[1];
+      const end = length ? from + Number(length) : this.box.indexOf(this.line, from);
+      if (end < from || end > this.box.length) break;
+      const body = this.box.slice(from, end);
+      out.push({ type: /^content-type:\s*([^\s;]+)/im.exec(head)?.[1] ?? '', body: length ? body : body.replace(/\r?\n$/, '') });
+      this.box = this.box.slice(end);
+    }
+    return out;
+  }
+}
 
 /** Letters out of bytes. `odd`: nobody said which ones they are, so letters such as ğ and ş come out wrong. */
 export function lettersOf(bytes: string, type: string, turkish: boolean): { text: string; odd: boolean } {
