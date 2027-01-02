@@ -1,0 +1,848 @@
+{
+ "id": "juice-mixer",
+ "order": 775,
+ "minutes": 50,
+ "topic": "motors",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Meyve suyu karıştırıcı",
+  "en": "A machine that mixes juice"
+ },
+ "summary": {
+  "tr": "Tek düğmeyle üç meyve suyu aynı anda akmaya başlar, her pompa kendi mililitresi dolunca durur. Tarif programda bir satırdır.",
+  "en": "One press and three juices begin to flow together; each pump stops when its own millilitres are in the glass. A recipe is one line of the program."
+ },
+ "project": {
+  "format": 1,
+  "name": "A machine that mixes juice",
+  "items": [
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "psu",
+    "item": "mean-well/gst25a12-p1j",
+    "at": [
+     -92,
+     74
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "relay",
+    "item": "generic/relay-module-12v-4",
+    "at": [
+     124,
+     -90.5
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "orange",
+    "item": "adafruit/1150-peristaltic-pump",
+    "at": [
+     72,
+     92
+    ],
+    "rot": 180
+   },
+   {
+    "uid": "apple",
+    "item": "adafruit/1150-peristaltic-pump",
+    "at": [
+     135,
+     92
+    ],
+    "rot": 180
+   },
+   {
+    "uid": "cherry",
+    "item": "adafruit/1150-peristaltic-pump",
+    "at": [
+     198,
+     92
+    ],
+    "rot": 180
+   },
+   {
+    "uid": "d1",
+    "item": "vishay/1n4007",
+    "at": [
+     97.65,
+     33.99
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "d2",
+    "item": "vishay/1n4007",
+    "at": [
+     123.05,
+     33.99
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "d3",
+    "item": "vishay/1n4007",
+    "at": [
+     148.45,
+     33.99
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "sweet",
+    "item": "generic/push-button-6mm",
+    "at": [
+     115.43,
+     22.49
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "sour",
+    "item": "generic/push-button-6mm",
+    "at": [
+     140.83,
+     22.49
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "psu",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "L+2"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "psu",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "uno",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "L-2"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "uno",
+     "5V"
+    ],
+    "to": [
+     "bb",
+     "a1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "e1"
+    ],
+    "to": [
+     "bb",
+     "f1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "j1"
+    ],
+    "to": [
+     "relay",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "uno",
+     "GND1"
+    ],
+    "to": [
+     "relay",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "uno",
+     "D7"
+    ],
+    "to": [
+     "relay",
+     "IN3"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "uno",
+     "D6"
+    ],
+    "to": [
+     "relay",
+     "IN2"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "uno",
+     "D5"
+    ],
+    "to": [
+     "relay",
+     "IN1"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "L+25"
+    ],
+    "to": [
+     "bb",
+     "R+25"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "L-25"
+    ],
+    "to": [
+     "bb",
+     "R-25"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "R+3"
+    ],
+    "to": [
+     "relay",
+     "JD-VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "R-11"
+    ],
+    "to": [
+     "relay",
+     "COM3"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "bb",
+     "R-16"
+    ],
+    "to": [
+     "relay",
+     "COM2"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "bb",
+     "R-21"
+    ],
+    "to": [
+     "relay",
+     "COM1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "relay",
+     "NO3"
+    ],
+    "to": [
+     "bb",
+     "j3"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w18",
+    "from": [
+     "relay",
+     "NO2"
+    ],
+    "to": [
+     "bb",
+     "j13"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w19",
+    "from": [
+     "relay",
+     "NO1"
+    ],
+    "to": [
+     "bb",
+     "j23"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w20",
+    "from": [
+     "bb",
+     "e3"
+    ],
+    "to": [
+     "bb",
+     "f3"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w21",
+    "from": [
+     "bb",
+     "e13"
+    ],
+    "to": [
+     "bb",
+     "f13"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w22",
+    "from": [
+     "bb",
+     "e23"
+    ],
+    "to": [
+     "bb",
+     "f23"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w23",
+    "from": [
+     "orange",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "a3"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w24",
+    "from": [
+     "orange",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "a7"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w25",
+    "from": [
+     "apple",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "a13"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w26",
+    "from": [
+     "apple",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "a17"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w27",
+    "from": [
+     "cherry",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "a23"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w28",
+    "from": [
+     "cherry",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "a27"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w29",
+    "from": [
+     "bb",
+     "b7"
+    ],
+    "to": [
+     "bb",
+     "L+6"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w30",
+    "from": [
+     "bb",
+     "b17"
+    ],
+    "to": [
+     "bb",
+     "L+15"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w31",
+    "from": [
+     "bb",
+     "b27"
+    ],
+    "to": [
+     "bb",
+     "L+23"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w32",
+    "from": [
+     "uno",
+     "D2"
+    ],
+    "to": [
+     "bb",
+     "j10"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w33",
+    "from": [
+     "uno",
+     "D3"
+    ],
+    "to": [
+     "bb",
+     "j20"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w34",
+    "from": [
+     "bb",
+     "a12"
+    ],
+    "to": [
+     "bb",
+     "L-9"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w35",
+    "from": [
+     "bb",
+     "a22"
+    ],
+    "to": [
+     "bb",
+     "L-18"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Suya dokunmayan pompa",
+    "en": "A pump that stays dry"
+   },
+   "text": {
+    "tr": "Bu pompada üç makara yumuşak bir hortumu ezerek ilerler. Meyve suyu yalnız hortuma değer, motora hiç ulaşmaz ve pompa durunca geri akmaz. Gıdaya uygun silikon hortum kullan, bitince içinden su geçir.",
+    "en": "In this pump three rollers walk along a soft hose and squeeze it. The juice touches only the hose, never the motor, and does not run back when the pump stops. Use silicone hose that is made for food and rinse it with water afterwards."
+   },
+   "pins": [
+    [
+     "orange",
+     "+"
+    ],
+    [
+     "orange",
+     "-"
+    ],
+    [
+     "apple",
+     "+"
+    ],
+    [
+     "apple",
+     "-"
+    ],
+    [
+     "cherry",
+     "+"
+    ],
+    [
+     "cherry",
+     "-"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Neden 12 V'luk röle?",
+    "en": "Why relays for 12 V?"
+   },
+   "text": {
+    "tr": "Pompaların artısı hep 12 V'tadır, röle eksi ucu GND'ye bağlar. Hızları değişmediği için röle yeter. Röle bobinleri de 12 V'u adaptörden alır, Uno'nun 5 V'una yük binmez. Modülün JD-VCC ile VCC arasındaki köprüsünü çıkar, yoksa 12 V Uno'ya ulaşır.",
+    "en": "The plus of each pump is always at 12 V, and a relay joins its minus to GND. Nobody changes the speed, so a relay is good enough. The coils of the relays take their 12 V from the adapter too and do not burden the 5 V of the Uno. Pull the jumper between JD-VCC and VCC, or the 12 V reach the Uno."
+   },
+   "pins": [
+    [
+     "relay",
+     "JD-VCC"
+    ],
+    [
+     "relay",
+     "VCC"
+    ],
+    [
+     "relay",
+     "COM3"
+    ],
+    [
+     "relay",
+     "COM2"
+    ],
+    [
+     "relay",
+     "COM1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Diyotlar kıvılcımı yutar",
+    "en": "Diodes eat the spark"
+   },
+   "text": {
+    "tr": "Motorun akımı kesilince sarımı yüksek bir gerilim çıkarır ve rölenin ucunda kıvılcım çakar. Diyot bu akıma kısa bir yol verir; rölenin uçları böyle yıllarca dayanır. Diyodun çizgili ucu artıya bakar.",
+    "en": "When the current of a motor is cut, its winding makes a high voltage and the contact of the relay sparks. The diode gives that current a short way round, and the contacts last for years. The end with the stripe looks at plus."
+   },
+   "pins": [
+    [
+     "d1",
+     "K"
+    ],
+    [
+     "d1",
+     "A"
+    ],
+    [
+     "d2",
+     "K"
+    ],
+    [
+     "d2",
+     "A"
+    ],
+    [
+     "d3",
+     "K"
+    ],
+    [
+     "d3",
+     "A"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Mililitreden süreye",
+    "en": "From millilitres to time"
+   },
+   "text": {
+    "tr": "Pompa dakikada yaklaşık 100 ml basar: 15 ml için 15 / 100 x 60 = 9 saniye. Kendi pompanı ölç: bir dakika bir ölçü kabına bas ve sayıyı FLOW satırına yaz. Her pompa biraz farklıdır.",
+    "en": "The pump moves about 100 ml a minute: 15 ml take 15 / 100 x 60 = 9 seconds. Measure your own: let each one run into a measuring cup for a minute and write the numbers into the line FLOW. No two pumps are quite the same."
+   },
+   "pins": [
+    [
+     "uno",
+     "D5"
+    ],
+    [
+     "uno",
+     "D6"
+    ],
+    [
+     "uno",
+     "D7"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "0 çalıştırır",
+    "en": "A 0 switches on"
+   },
+   "text": {
+    "tr": "Bu modülde IN 0 olunca röle çeker. Uno açılırken pinler 0'da kalsaydı üç pompa birden akardı; program önce HIGH yazar, sonra pini çıkış yapar. Soldaki düğme tatlı, sağdaki ekşi karışımdır.",
+    "en": "On this module a relay pulls when IN is 0. If the pins were 0 while the Uno starts, all three pumps would run; so the program writes HIGH first and makes the pin an output after that. The left button mixes a sweet drink, the right one a sour one."
+   },
+   "pins": [
+    [
+     "relay",
+     "IN1"
+    ],
+    [
+     "relay",
+     "IN2"
+    ],
+    [
+     "relay",
+     "IN3"
+    ],
+    [
+     "sweet",
+     "1"
+    ],
+    [
+     "sour",
+     "1"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "const int PUMPS = 3;\nconst int PUMP[PUMPS] = {7, 6, 5};            // portakal, elma, vişne\nconst float FLOW[PUMPS] = {100, 100, 100};    // dakikada ml, kendin ölç\n\nconst int SWEET_BUTTON = 2, SOUR_BUTTON = 3;\nconst int SWEET[PUMPS] = {15, 10, 5};         // ml\nconst int SOUR[PUMPS] = {5, 5, 20};\n\nvoid mix(const int ml[]) {\n  unsigned long start = millis();\n  for (int i = 0; i < PUMPS; i++) digitalWrite(PUMP[i], LOW);\n\n  int running = PUMPS;\n  while (running > 0) {\n    running = 0;\n    for (int i = 0; i < PUMPS; i++) {\n      unsigned long time = ml[i] / FLOW[i] * 60000;\n      bool on = millis() - start < time;\n      digitalWrite(PUMP[i], on ? LOW : HIGH);\n      if (on) running++;\n    }\n  }\n  Serial.println(\"Afiyet olsun\");\n}\n\nvoid setup() {\n  Serial.begin(9600);\n  for (int i = 0; i < PUMPS; i++) {\n    digitalWrite(PUMP[i], HIGH);              // önce kapalı\n    pinMode(PUMP[i], OUTPUT);\n  }\n  pinMode(SWEET_BUTTON, INPUT_PULLUP);\n  pinMode(SOUR_BUTTON, INPUT_PULLUP);\n}\n\nvoid loop() {\n  if (digitalRead(SWEET_BUTTON) == LOW) mix(SWEET);\n  if (digitalRead(SOUR_BUTTON) == LOW) mix(SOUR);\n}\n",
+  "en": "const int PUMPS = 3;\nconst int PUMP[PUMPS] = {7, 6, 5};            // orange, apple, cherry\nconst float FLOW[PUMPS] = {100, 100, 100};    // ml a minute, measure your own\n\nconst int SWEET_BUTTON = 2, SOUR_BUTTON = 3;\nconst int SWEET[PUMPS] = {15, 10, 5};         // ml\nconst int SOUR[PUMPS] = {5, 5, 20};\n\nvoid mix(const int ml[]) {\n  unsigned long start = millis();\n  for (int i = 0; i < PUMPS; i++) digitalWrite(PUMP[i], LOW);\n\n  int running = PUMPS;\n  while (running > 0) {\n    running = 0;\n    for (int i = 0; i < PUMPS; i++) {\n      unsigned long time = ml[i] / FLOW[i] * 60000;\n      bool on = millis() - start < time;\n      digitalWrite(PUMP[i], on ? LOW : HIGH);\n      if (on) running++;\n    }\n  }\n  Serial.println(\"Enjoy\");\n}\n\nvoid setup() {\n  Serial.begin(9600);\n  for (int i = 0; i < PUMPS; i++) {\n    digitalWrite(PUMP[i], HIGH);              // off first\n    pinMode(PUMP[i], OUTPUT);\n  }\n  pinMode(SWEET_BUTTON, INPUT_PULLUP);\n  pinMode(SOUR_BUTTON, INPUT_PULLUP);\n}\n\nvoid loop() {\n  if (digitalRead(SWEET_BUTTON) == LOW) mix(SWEET);\n  if (digitalRead(SOUR_BUTTON) == LOW) mix(SOUR);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Büyük bir bardak 150 ml. Tatlı karışımla kaç saniyede dolar?",
+    "en": "A big glass holds 150 ml. How long does the sweet drink take to fill it?"
+   },
+   "answer": {
+    "tr": "Tarif 15 + 10 + 5 = 30 ml eder; bütün sayıları beşle çarp. En uzun çalışan portakal pompası 75 ml basar: 45 saniye. Pompalar sırayla çalışsaydı 90 saniye sürerdi.",
+    "en": "The recipe makes 15 + 10 + 5 = 30 ml, so multiply every number by five. The orange pump works longest, 75 ml in 45 seconds. One after another the pumps would need 90 seconds."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.3,
+   "milliamps": {
+    "orange.+": [
+     -2,
+     2
+    ],
+    "apple.+": [
+     -2,
+     2
+    ],
+    "cherry.+": [
+     -2,
+     2
+    ]
+   }
+  },
+  {
+   "hold": {
+    "sweet": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.2,
+   "milliamps": {
+    "orange.+": [
+     280,
+     310
+    ],
+    "apple.+": [
+     280,
+     310
+    ],
+    "cherry.+": [
+     280,
+     310
+    ]
+   }
+  },
+  {
+   "hold": {
+    "sweet": {}
+   },
+   "run": 3.3,
+   "milliamps": {
+    "orange.+": [
+     280,
+     310
+    ],
+    "apple.+": [
+     280,
+     310
+    ],
+    "cherry.+": [
+     -2,
+     2
+    ]
+   }
+  },
+  {
+   "run": 3,
+   "milliamps": {
+    "orange.+": [
+     280,
+     310
+    ],
+    "apple.+": [
+     -2,
+     2
+    ]
+   },
+   "unsaid": "Enjoy"
+  },
+  {
+   "run": 3,
+   "milliamps": {
+    "orange.+": [
+     -2,
+     2
+    ]
+   },
+   "said": "Enjoy"
+  },
+  {
+   "hold": {
+    "sour": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.2,
+   "milliamps": {
+    "cherry.+": [
+     280,
+     310
+    ]
+   }
+  },
+  {
+   "hold": {
+    "sour": {}
+   },
+   "run": 3.3,
+   "milliamps": {
+    "orange.+": [
+     -2,
+     2
+    ],
+    "cherry.+": [
+     280,
+     310
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,534 @@
+{
+ "id": "swipe-on-the-wall",
+ "order": 746,
+ "minutes": 20,
+ "topic": "sensors",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Duvarda kaydırma",
+  "en": "Swipe on the wall"
+ },
+ "summary": {
+  "tr": "Bir resmin arkasına gizlenen dört dokunma alanı, parmağının yönünü ve hızını anlar; lamba ona göre parlar ya da kısılır.",
+  "en": "Four touch fields hidden behind a picture feel which way and how fast your finger slides, and the lamp gets brighter or darker."
+ },
+ "project": {
+  "format": 1,
+  "name": "Swipe on the wall",
+  "items": [
+   {
+    "uid": "esp",
+    "item": "dfrobot/firebeetle-2-esp32-c5",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "pads",
+    "item": "generic/ttp224-touch-module",
+    "at": [
+     -8.8,
+     69.32
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "light",
+    "item": "seeed/grove-led",
+    "at": [
+     69.32,
+     18.705
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "esp",
+     "GPIO23"
+    ],
+    "to": [
+     "pads",
+     "OUT1"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "esp",
+     "GPIO24"
+    ],
+    "to": [
+     "pads",
+     "OUT2"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "esp",
+     "GPIO10_1"
+    ],
+    "to": [
+     "pads",
+     "OUT3"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "esp",
+     "GPIO9_1"
+    ],
+    "to": [
+     "pads",
+     "OUT4"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "esp",
+     "GND_1"
+    ],
+    "to": [
+     "pads",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "esp",
+     "3V3"
+    ],
+    "to": [
+     "pads",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "esp",
+     "GPIO8"
+    ],
+    "to": [
+     "light",
+     "SIG"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "esp",
+     "3V3_C"
+    ],
+    "to": [
+     "light",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "esp",
+     "GND_2"
+    ],
+    "to": [
+     "light",
+     "GND"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Kâğıdın arkasından duyar",
+    "en": "It feels through paper"
+   },
+   "text": {
+    "tr": "Parmağın alana yaklaşınca oradaki elektrik yükü biraz artar, çip bunu fark eder ve çıkışı 1 yapar. Kâğıt, ince tahta ve plastik bunu engellemez, metal engeller. Modülü bir resmin arkasına bantla. Elektrik gelirken alanlara dokunma: çip o anı \"boş\" sayar.",
+    "en": "When your finger comes near, a field holds a little more electric charge; the chip notices it and sets its output to 1. Paper, thin wood and plastic do not get in the way, metal does. Tape the module behind a picture. Keep your hands off while the power comes on, because the chip takes that moment for \"empty\"."
+   },
+   "pins": [
+    [
+     "pads",
+     "OUT1"
+    ],
+    [
+     "pads",
+     "OUT2"
+    ],
+    [
+     "pads",
+     "OUT3"
+    ],
+    [
+     "pads",
+     "OUT4"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Yön: ilk alan ve son alan",
+    "en": "Direction: first field, last field"
+   },
+   "text": {
+    "tr": "Program parmağın ilk ve son dokunduğu alanı aklında tutar. 1'den 4'e gittiyse sağa, 4'ten 1'e gittiyse sola kaydırdın. Tek alana dokunup çekersen fark 0 olur ve hiçbir şey değişmez; duvara yaslanan biri lambayı oynatamaz.",
+    "en": "The program remembers the first and the last field your finger touched. From 1 to 4 you went right, from 4 to 1 left. Touching only one field gives a difference of 0 and changes nothing, so somebody who leans on the wall does not play with the lamp."
+   },
+   "pins": [
+    [
+     "pads",
+     "VCC"
+    ],
+    [
+     "pads",
+     "GND"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Hız da bir bilgidir",
+    "en": "Speed says something too"
+   },
+   "text": {
+    "tr": "Yavaş kaydırma ışığı dörtte bir adım değiştirir. Dört alanı 0,6 saniyeden çabuk geçersen \"sonuna kadar\" demektir: lamba tam yanar ya da söner. Lambayı besleyen 3V3'ün üstünde çizgi vardır: o pin, program GPIO0'ı 1 yapınca elektrik verir.",
+    "en": "A slow swipe changes the light by a quarter. Cross all fields in less than 0.6 seconds and it means \"all the way\": fully on or off. The 3V3 that feeds the lamp has a line above it: this pin gives power only after the program sets GPIO0 to 1."
+   },
+   "pins": [
+    [
+     "esp",
+     "GPIO8"
+    ],
+    [
+     "light",
+     "SIG"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Parmağını kaydır",
+    "en": "Slide your finger"
+   },
+   "text": {
+    "tr": "Modülün 1, 2, 3 ve 4 numaralı alanlarına sırayla bas ve lambaya bak. Sonra 4'ten 1'e dön. Ortadaki bir alanı atlarsan yön yine anlaşılır, çünkü yalnız ilk ve son alan sayılır.",
+    "en": "Press the fields 1, 2, 3 and 4 of the module one after the other and watch the lamp. Then go back from 4 to 1. If you miss a field in the middle, the direction is still clear, as only the first and the last one count."
+   },
+   "pins": [
+    [
+     "light",
+     "VCC"
+    ],
+    [
+     "light",
+     "GND"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "const int FIELDS[] = {23, 24, 10, 9};      // soldan sağa dört alan\nconst int LIGHT = 8;\n\nint first = -1;                            // parmağın geldiği alan, -1: parmak yok\nint last = -1;\nunsigned long came = 0;\nunsigned long seen = 0;\nint percent = 0;\n\nvoid setup() {\n  Serial.begin(115200);\n  for (int pin : FIELDS) pinMode(pin, INPUT);\n  pinMode(LIGHT, OUTPUT);\n  pinMode(0, OUTPUT);\n  digitalWrite(0, HIGH);                   // lambanın 3V3 pinini açar\n}\n\nvoid loop() {\n  int field = -1;\n  for (int i = 0; i < 4; i++) {\n    if (digitalRead(FIELDS[i])) field = i;\n  }\n\n  if (field >= 0) {                        // parmak duvarda\n    if (first < 0) {\n      first = field;\n      came = millis();\n    }\n    last = field;\n    seen = millis();\n  } else if (first >= 0 && millis() - seen > 150) {      // parmak kalktı\n    int way = last - first;                              // artı: sağa\n    bool fast = seen - came < 600;\n    first = -1;\n    if (abs(way) >= 2) {\n      int step = fast ? 100 : 25;\n      percent = constrain(percent + (way > 0 ? step : -step), 0, 100);\n      analogWrite(LIGHT, percent * percent * 255L / 10000);      // göz karanlıkta daha duyarlıdır\n      Serial.print(percent);\n      Serial.println(\" %\");\n    }\n  }\n  delay(5);\n}\n",
+  "en": "const int FIELDS[] = {23, 24, 10, 9};      // the four fields from left to right\nconst int LIGHT = 8;\n\nint first = -1;                            // where the finger came, -1: no finger\nint last = -1;\nunsigned long came = 0;\nunsigned long seen = 0;\nint percent = 0;\n\nvoid setup() {\n  Serial.begin(115200);\n  for (int pin : FIELDS) pinMode(pin, INPUT);\n  pinMode(LIGHT, OUTPUT);\n  pinMode(0, OUTPUT);\n  digitalWrite(0, HIGH);                   // switches on the 3V3 pin of the lamp\n}\n\nvoid loop() {\n  int field = -1;\n  for (int i = 0; i < 4; i++) {\n    if (digitalRead(FIELDS[i])) field = i;\n  }\n\n  if (field >= 0) {                        // a finger on the wall\n    if (first < 0) {\n      first = field;\n      came = millis();\n    }\n    last = field;\n    seen = millis();\n  } else if (first >= 0 && millis() - seen > 150) {      // the finger has gone\n    int way = last - first;                              // plus: to the right\n    bool fast = seen - came < 600;\n    first = -1;\n    if (abs(way) >= 2) {\n      int step = fast ? 100 : 25;\n      percent = constrain(percent + (way > 0 ? step : -step), 0, 100);\n      analogWrite(LIGHT, percent * percent * 255L / 10000);      // eyes are keener in the dark\n      Serial.print(percent);\n      Serial.println(\" %\");\n    }\n  }\n  delay(5);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Resmi bir teneke tabloyla değiştirirsen ne olur?",
+    "en": "What happens if you swap the picture for one made of tin?"
+   },
+   "answer": {
+    "tr": "Metal, parmağını alanlardan saklar; hatta bütün alanlara birden dokunulmuş gibi olabilir. Dokunma alanlarının önünde metal ya da metal boya olmamalı.",
+    "en": "The metal hides your finger from the fields, or all of them may feel touched at once. Keep metal and metallic paint away from the front of touch fields."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "pads": {
+     "sense": {
+      "pads": 1
+     }
+    }
+   },
+   "run": 0.5,
+   "lit": {
+    "light": false
+   },
+   "volts": {
+    "esp.GPIO8": [
+     -0.1,
+     0.1
+    ],
+    "light.VCC": [
+     3.2,
+     3.4
+    ]
+   }
+  },
+  {
+   "hold": {
+    "pads": {
+     "sense": {
+      "pads": 2
+     }
+    }
+   },
+   "run": 0.25
+  },
+  {
+   "hold": {
+    "pads": {
+     "sense": {
+      "pads": 3
+     }
+    }
+   },
+   "run": 0.25
+  },
+  {
+   "hold": {
+    "pads": {
+     "sense": {
+      "pads": 4
+     }
+    }
+   },
+   "run": 0.25
+  },
+  {
+   "hold": {
+    "pads": {
+     "sense": {
+      "pads": 5
+     }
+    }
+   },
+   "run": 0.25
+  },
+  {
+   "hold": {
+    "pads": {
+     "sense": {
+      "pads": 1
+     }
+    }
+   },
+   "run": 0.3,
+   "said": "25 %"
+  },
+  {
+   "hold": {
+    "pads": {
+     "sense": {
+      "pads": 2
+     }
+    }
+   },
+   "run": 0.25
+  },
+  {
+   "hold": {
+    "pads": {
+     "sense": {
+      "pads": 3
+     }
+    }
+   },
+   "run": 0.25
+  },
+  {
+   "hold": {
+    "pads": {
+     "sense": {
+      "pads": 4
+     }
+    }
+   },
+   "run": 0.25
+  },
+  {
+   "hold": {
+    "pads": {
+     "sense": {
+      "pads": 5
+     }
+    }
+   },
+   "run": 0.25
+  },
+  {
+   "hold": {
+    "pads": {
+     "sense": {
+      "pads": 1
+     }
+    }
+   },
+   "run": 0.3,
+   "said": "50 %",
+   "volts": {
+    "esp.GPIO8": [
+     0.7,
+     0.95
+    ]
+   }
+  },
+  {
+   "hold": {
+    "pads": {
+     "sense": {
+      "pads": 4
+     }
+    }
+   },
+   "run": 0.4
+  },
+  {
+   "hold": {
+    "pads": {
+     "sense": {
+      "pads": 1
+     }
+    }
+   },
+   "run": 0.3,
+   "unsaid": "%",
+   "volts": {
+    "esp.GPIO8": [
+     0.7,
+     0.95
+    ]
+   }
+  },
+  {
+   "hold": {
+    "pads": {
+     "sense": {
+      "pads": 5
+     }
+    }
+   },
+   "run": 0.12
+  },
+  {
+   "hold": {
+    "pads": {
+     "sense": {
+      "pads": 4
+     }
+    }
+   },
+   "run": 0.12
+  },
+  {
+   "hold": {
+    "pads": {
+     "sense": {
+      "pads": 3
+     }
+    }
+   },
+   "run": 0.12
+  },
+  {
+   "hold": {
+    "pads": {
+     "sense": {
+      "pads": 2
+     }
+    }
+   },
+   "run": 0.12
+  },
+  {
+   "hold": {
+    "pads": {
+     "sense": {
+      "pads": 1
+     }
+    }
+   },
+   "run": 0.3,
+   "said": "0 %",
+   "lit": {
+    "light": false
+   },
+   "volts": {
+    "esp.GPIO8": [
+     -0.1,
+     0.1
+    ]
+   }
+  },
+  {
+   "hold": {
+    "pads": {
+     "sense": {
+      "pads": 2
+     }
+    }
+   },
+   "run": 0.12
+  },
+  {
+   "hold": {
+    "pads": {
+     "sense": {
+      "pads": 3
+     }
+    }
+   },
+   "run": 0.12
+  },
+  {
+   "hold": {
+    "pads": {
+     "sense": {
+      "pads": 5
+     }
+    }
+   },
+   "run": 0.12
+  },
+  {
+   "hold": {
+    "pads": {
+     "sense": {
+      "pads": 1
+     }
+    }
+   },
+   "run": 0.3,
+   "said": "100 %",
+   "lit": {
+    "light": true
+   },
+   "volts": {
+    "esp.GPIO8": [
+     3.2,
+     3.4
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,506 @@
+{
+ "id": "poison-that-adds-up",
+ "order": 730,
+ "minutes": 25,
+ "topic": "sensors",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Zehir birikince çalan alarm",
+  "en": "An alarm that adds up poison"
+ },
+ "summary": {
+  "tr": "Karbonmonoksitin ne kadar çok olduğuna değil, vücutta ne kadar biriktiğine bakıp uyarır.",
+  "en": "It does not warn when there is carbon monoxide in the air but when too much of it has gathered in the body."
+ },
+ "project": {
+  "format": 1,
+  "name": "An alarm that adds up poison",
+  "items": [
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "sensor",
+    "item": "generic/mq-7-module",
+    "at": [
+     129.24,
+     8.16
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "r",
+    "item": "generic/resistor",
+    "at": [
+     100.19,
+     31.7
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 220
+    }
+   },
+   {
+    "uid": "light",
+    "item": "generic/led-5mm",
+    "at": [
+     109.32,
+     18.76
+    ],
+    "rot": 0,
+    "props": {
+     "color": "red"
+    }
+   },
+   {
+    "uid": "buzzer",
+    "item": "seeed/grove-buzzer",
+    "at": [
+     135.9,
+     67.8
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "lcd",
+    "item": "generic/lcd1602-i2c",
+    "at": [
+     99.5,
+     -60.5
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "uno",
+     "5V"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "uno",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "a20"
+    ],
+    "to": [
+     "bb",
+     "L+16"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "a21"
+    ],
+    "to": [
+     "bb",
+     "L-17"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "uno",
+     "A0"
+    ],
+    "to": [
+     "bb",
+     "a23"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "uno",
+     "D4"
+    ],
+    "to": [
+     "bb",
+     "a4"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "a9"
+    ],
+    "to": [
+     "bb",
+     "L-7"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "L+24"
+    ],
+    "to": [
+     "bb",
+     "R+24"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "L-25"
+    ],
+    "to": [
+     "bb",
+     "R-25"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "b4"
+    ],
+    "to": [
+     "buzzer",
+     "SIG"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "L+5"
+    ],
+    "to": [
+     "buzzer",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "L-5"
+    ],
+    "to": [
+     "buzzer",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "lcd",
+     "SCL"
+    ],
+    "to": [
+     "uno",
+     "SCL"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "lcd",
+     "SDA"
+    ],
+    "to": [
+     "uno",
+     "SDA"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "bb",
+     "R+1"
+    ],
+    "to": [
+     "lcd",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "bb",
+     "R-1"
+    ],
+    "to": [
+     "lcd",
+     "GND"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Kokusu olmayan gaz",
+    "en": "A gas without a smell"
+   },
+   "text": {
+    "tr": "Karbonmonoksit (CO), ateş yeterince hava bulamayınca çıkar: soba, kombi, mangal. Görünmez ve kokmaz. MQ-7'nin içindeki sıcak tabaka bu gazı görünce akımı daha iyi geçirir ve AO'nun gerilimi yükselir.",
+    "en": "Carbon monoxide (CO) comes from fires that get too little air: a stove, a boiler, a barbecue. You cannot see or smell it. Inside the MQ-7 is a hot layer that conducts better when this gas is around, so the voltage at AO goes up."
+   },
+   "pins": [
+    [
+     "sensor",
+     "AO"
+    ],
+    [
+     "uno",
+     "A0"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Kan bir depo gibidir",
+    "en": "Blood is like a tank"
+   },
+   "text": {
+    "tr": "CO nefesle kana geçer ve orada birikir. Az CO'da saatlerce durmak, çok CO'da birkaç dakika durmak kadar kötüdür. Program bu yüzden bir depo doldurur: 50 ppm onu 75 dakikada, 100 ppm 25 dakikada, 300 ppm 2 dakikada doldurur. Satılan alarmlar da aşağı yukarı bu sürelerde çalar.",
+    "en": "You breathe CO in and it gathers in the blood. Hours with a little of it are as bad as minutes with a lot. So the program fills a tank: 50 ppm fills it in 75 minutes, 100 ppm in 25 and 300 ppm in 2. Alarms from a shop go off after about the same times."
+   },
+   "pins": [
+    [
+     "lcd",
+     "SDA"
+    ],
+    [
+     "lcd",
+     "SCL"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Hızlandırılmış deneme",
+    "en": "Try it at high speed"
+   },
+   "text": {
+    "tr": "SPEED 300 iken bir saniye 5 dakika sayılır. Sensöre tıkla ve gazı 100 yap: depo saniyede %20 dolar, 5 saniyede alarm çalar. Gazı geri al: alarm hemen susmaz, çünkü kan da hemen temizlenmez.",
+    "en": "With SPEED 300 one second counts as 5 minutes. Click the sensor and set the gas to 100: the tank fills by 20 % a second and the alarm sounds after 5 seconds. Take the gas away: the alarm does not stop at once, because the blood is not clean at once either."
+   },
+   "pins": [
+    [
+     "light",
+     "A"
+    ],
+    [
+     "r",
+     "1"
+    ],
+    [
+     "buzzer",
+     "SIG"
+    ],
+    [
+     "uno",
+     "D4"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Buna canını emanet etme",
+    "en": "Do not trust your life to it"
+   },
+   "text": {
+    "tr": "MQ-7 ancak ısıtıcısı 5 V ile 1,4 V arasında gidip gelirken doğru ölçer. Bu modül ısıtıcıyı hep 5 V'ta tutar, sayıları bu yüzden kabadır. Evine EN 50291 yazan hazır bir alarm al. Denemek için de asla CO çıkarma.",
+    "en": "The MQ-7 measures well only while its heater goes back and forth between 5 V and 1.4 V. This module keeps the heater at 5 V, so its numbers are rough. For your home buy an alarm that says EN 50291, and never make CO to try this one."
+   },
+   "pins": [
+    [
+     "sensor",
+     "VCC"
+    ],
+    [
+     "sensor",
+     "GND"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <LiquidCrystal_I2C.h>\n\nconst int SPEED = 300;     // 1 saniye 5 dakika sayılır; gerçek süre için 1 yaz\nconst int ALARM = 4;       // ışık ve buzzer\n\nLiquidCrystal_I2C lcd(0x27, 16, 2);\nfloat tank = 0;            // yüzde\nbool alarm = false;\nunsigned long before = 0;\n\nvoid setup() {\n  pinMode(ALARM, OUTPUT);\n  lcd.init();\n  lcd.backlight();\n  before = millis();\n}\n\nvoid loop() {\n  int value = analogRead(A0);\n  float perMinute = -2;                    // 50 ppm altında depo yavaşça boşalır\n  const char *air = \"50 ppm alti \";\n  if (value >= 190) { perMinute = 1.33; air = \"50 ppm ustu \"; }\n  if (value >= 297) { perMinute = 4;    air = \"100 ppm ustu\"; }\n  if (value >= 598) { perMinute = 50;   air = \"300 ppm ustu\"; }\n\n  unsigned long now = millis();\n  tank += perMinute * SPEED * (now - before) / 60000.0;\n  before = now;\n  tank = constrain(tank, 0, 100);\n  if (tank >= 100) alarm = true;\n  if (tank < 50) alarm = false;\n  digitalWrite(ALARM, alarm);\n\n  lcd.setCursor(0, 0);\n  lcd.print(\"CO: \");\n  lcd.print(air);\n  lcd.setCursor(0, 1);\n  lcd.print(\"Depo: %\");\n  lcd.print((int)tank);\n  lcd.print(\"  \");\n  delay(50);\n}\n",
+  "en": "#include <LiquidCrystal_I2C.h>\n\nconst int SPEED = 300;     // 1 second counts as 5 minutes; write 1 for real time\nconst int ALARM = 4;       // light and buzzer\n\nLiquidCrystal_I2C lcd(0x27, 16, 2);\nfloat tank = 0;            // percent\nbool alarm = false;\nunsigned long before = 0;\n\nvoid setup() {\n  pinMode(ALARM, OUTPUT);\n  lcd.init();\n  lcd.backlight();\n  before = millis();\n}\n\nvoid loop() {\n  int value = analogRead(A0);\n  float perMinute = -2;                    // below 50 ppm the tank empties slowly\n  const char *air = \"under 50 ppm\";\n  if (value >= 190) { perMinute = 1.33; air = \"over 50 ppm \"; }\n  if (value >= 297) { perMinute = 4;    air = \"over 100 ppm\"; }\n  if (value >= 598) { perMinute = 50;   air = \"over 300 ppm\"; }\n\n  unsigned long now = millis();\n  tank += perMinute * SPEED * (now - before) / 60000.0;\n  before = now;\n  tank = constrain(tank, 0, 100);\n  if (tank >= 100) alarm = true;\n  if (tank < 50) alarm = false;\n  digitalWrite(ALARM, alarm);\n\n  lcd.setCursor(0, 0);\n  lcd.print(\"CO: \");\n  lcd.print(air);\n  lcd.setCursor(0, 1);\n  lcd.print(\"Tank: \");\n  lcd.print((int)tank);\n  lcd.print(\" %  \");\n  delay(50);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Alarm niçin 50 ppm'i görür görmez çalmıyor?",
+    "en": "Why does the alarm not sound as soon as it sees 50 ppm?"
+   },
+   "answer": {
+    "tr": "Kapı açılınca mutfaktan ya da sokaktan kısa süreli biraz CO gelebilir, bu zarar vermez. Her seferinde çalan alarmın pilini insanlar söküp atar; o zaman gerçek tehlikede de susar.",
+    "en": "A little CO may come in from the kitchen or the street for a moment, which does no harm. People take the battery out of an alarm that cries every time, and then it is silent when it matters."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 1.5,
+   "shows": {
+    "lcd": [
+     "CO: under 50 ppm",
+     "Tank: 0 %"
+    ]
+   },
+   "lit": {
+    "light": false
+   },
+   "volts": {
+    "sensor.AO": [
+     0.05,
+     0.15
+    ]
+   }
+  },
+  {
+   "hold": {
+    "sensor": {
+     "sense": {
+      "gas": 100
+     }
+    }
+   },
+   "run": 4.5,
+   "shows": {
+    "lcd": [
+     "CO: over 100 ppm"
+    ]
+   },
+   "lit": {
+    "light": false
+   },
+   "volts": {
+    "buzzer.SIG": [
+     0,
+     0.2
+    ]
+   }
+  },
+  {
+   "run": 1,
+   "shows": {
+    "lcd": [
+     "Tank: 100 %"
+    ]
+   },
+   "lit": {
+    "light": true
+   },
+   "volts": {
+    "buzzer.SIG": [
+     4.5,
+     5.1
+    ]
+   },
+   "milliamps": {
+    "light.A": [
+     10,
+     17
+    ]
+   }
+  },
+  {
+   "hold": {
+    "sensor": {
+     "sense": {
+      "gas": 10
+     }
+    }
+   },
+   "run": 3,
+   "shows": {
+    "lcd": [
+     "CO: under 50 ppm"
+    ]
+   },
+   "lit": {
+    "light": true
+   }
+  },
+  {
+   "run": 3.5,
+   "lit": {
+    "light": false
+   },
+   "volts": {
+    "buzzer.SIG": [
+     0,
+     0.2
+    ]
+   }
+  },
+  {
+   "hold": {
+    "sensor": {
+     "sense": {
+      "gas": 320
+     }
+    }
+   },
+   "run": 0.8,
+   "shows": {
+    "lcd": [
+     "CO: over 300 ppm",
+     "Tank: 100 %"
+    ]
+   },
+   "lit": {
+    "light": true
+   }
+  }
+ ]
+}

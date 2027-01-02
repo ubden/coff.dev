@@ -1,0 +1,732 @@
+{
+ "id": "pairs-by-ear",
+ "order": 888,
+ "minutes": 35,
+ "topic": "sound",
+ "level": "middle",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Kulaktan eşleme",
+  "en": "Pairs by ear"
+ },
+ "summary": {
+  "tr": "Sekiz tuşun altında dört ses ikişer kez saklıdır; sırayla iki tuşa basan iki oyuncu aynı sesleri bulmaya çalışır.",
+  "en": "Under eight keys four sounds are hidden twice each; two players take turns pressing two keys to find the same sound."
+ },
+ "project": {
+  "format": 1,
+  "name": "Pairs by ear",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "panel",
+    "item": "generic/tm1638-led-key",
+    "at": [
+     106.5,
+     -72.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "buzzer",
+    "item": "generic/buzzer-passive",
+    "at": [
+     128.93,
+     13.46
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r",
+    "item": "generic/resistor",
+    "at": [
+     120.51,
+     36.78
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 220
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "uno",
+     "5V"
+    ],
+    "to": [
+     "bb",
+     "L+3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "uno",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "L-3"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "L+24"
+    ],
+    "to": [
+     "bb",
+     "R+24"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "L-25"
+    ],
+    "to": [
+     "bb",
+     "R-25"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "panel",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "R+5"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "panel",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "R-6"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "uno",
+     "D5"
+    ],
+    "to": [
+     "panel",
+     "STB"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "uno",
+     "D6"
+    ],
+    "to": [
+     "panel",
+     "CLK"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "uno",
+     "D7"
+    ],
+    "to": [
+     "panel",
+     "DIO"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "uno",
+     "D9"
+    ],
+    "to": [
+     "bb",
+     "a12"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "a19"
+    ],
+    "to": [
+     "bb",
+     "L-16"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Panel ve buzzer",
+    "en": "Panel and buzzer"
+   },
+   "text": {
+    "tr": "STB D5'e, CLK D6'ya, DIO D7'ye gider. Buzzer 220 ohm üzerinden D9'a bağlıdır.",
+    "en": "STB goes to D5, CLK to D6 and DIO to D7. The buzzer is connected to D9 through 220 ohms."
+   },
+   "pins": [
+    [
+     "panel",
+     "STB"
+    ],
+    [
+     "panel",
+     "CLK"
+    ],
+    [
+     "panel",
+     "DIO"
+    ],
+    [
+     "r",
+     "1"
+    ],
+    [
+     "buzzer",
+     "+"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Başla",
+    "en": "Start"
+   },
+   "text": {
+    "tr": "Bir tuşa basınca sesler karışır. Sırası gelen oyuncu iki tuşa basar ve dinler. Sesler aynıysa ışıkları açık kalır, puan alır ve bir daha oynar; değilse sıra ötekine geçer.",
+    "en": "Press any key, and the sounds are shuffled. The player whose turn it is presses two keys and listens. If the sounds are the same, their lights stay on, the player scores and plays again; if not, it is the other one's turn."
+   }
+  },
+  {
+   "title": {
+    "tr": "Ekranda ne var?",
+    "en": "What the display says"
+   },
+   "text": {
+    "tr": "P1 ya da P2 sıranın kimde olduğunu söyler, sağdaki iki sayı puanlardır. Sesler 262, 330, 392 ve 523 hertz: do, mi, sol ve ince do.",
+    "en": "P1 or P2 says whose turn it is; the two numbers on the right are the points. The sounds are 262, 330, 392 and 523 hertz: C, E, G and high C."
+   }
+  },
+  {
+   "title": {
+    "tr": "Adil karıştırma",
+    "en": "A fair shuffle"
+   },
+   "text": {
+    "tr": "Program son yerden başlar ve her yeri, kendisi de içinde olmak üzere ondan önceki yerlerden biriyle değiştirir. Böylece 2520 dizilişin hepsi aynı sıklıkta çıkar.",
+    "en": "The program starts at the last place and swaps each place with one of those before it, or with itself. In this way all of the 2520 possible orders come up equally often."
+   }
+  }
+ ],
+ "code": {
+  "tr": "#include <TM1638plus.h>\n\nTM1638plus panel(5, 6, 7, false);      // STB, CLK, DIO\nconst int BUZZER_PIN = 9;\nconst int SOUNDS[4] = {262, 330, 392, 523};\n\nint hidden[8];                         // her tuşun sesi\nbool found[8];\nint points[2];\nint player = 0;\nint pairsLeft = 0;\n\nint waitForKey() {\n  while (true) {\n    byte keys = panel.readButtons();\n    for (int key = 0; key < 8; key++) {\n      if (!bitRead(keys, key) || found[key]) continue;\n      while (panel.readButtons() != 0) delay(10);\n      return key;\n    }\n    delay(10);\n  }\n}\n\nvoid listenTo(int key) {\n  panel.setLED(key, 1);\n  tone(BUZZER_PIN, hidden[key], 500);\n  delay(500);\n}\n\nvoid showPoints() {\n  char text[9];\n  snprintf(text, sizeof(text), \"P%d   %d %d\", player + 1, points[0], points[1]);\n  panel.displayText(text);\n}\n\nvoid newGame() {\n  for (int i = 0; i < 8; i++) {\n    hidden[i] = SOUNDS[i / 2];\n    found[i] = false;\n    panel.setLED(i, 0);\n  }\n  panel.displayText(\"PLAY    \");\n  waitForKey();\n  randomSeed(micros());                // basış anı her seferinde başka\n  for (int i = 7; i > 0; i--) {\n    int other = random(i + 1);\n    int sound = hidden[i];\n    hidden[i] = hidden[other];\n    hidden[other] = sound;\n  }\n  points[0] = points[1] = 0;\n  pairsLeft = 4;\n}\n\nvoid setup() {\n  Serial.begin(9600);\n  panel.displayBegin();\n}\n\nvoid loop() {\n  if (pairsLeft == 0) newGame();\n  showPoints();\n\n  int first = waitForKey();\n  listenTo(first);\n  int second;\n  do second = waitForKey(); while (second == first);\n  listenTo(second);\n\n  if (hidden[first] == hidden[second]) {\n    found[first] = found[second] = true;\n    points[player]++;\n    pairsLeft--;\n  } else {\n    delay(700);\n    panel.setLED(first, 0);\n    panel.setLED(second, 0);\n    player = 1 - player;\n  }\n  Serial.print(\"Kalan çift: \");\n  Serial.println(pairsLeft);\n  if (pairsLeft == 0) {\n    showPoints();\n    delay(3000);\n  }\n}\n",
+  "en": "#include <TM1638plus.h>\n\nTM1638plus panel(5, 6, 7, false);      // STB, CLK, DIO\nconst int BUZZER_PIN = 9;\nconst int SOUNDS[4] = {262, 330, 392, 523};\n\nint hidden[8];                         // the sound of each key\nbool found[8];\nint points[2];\nint player = 0;\nint pairsLeft = 0;\n\nint waitForKey() {\n  while (true) {\n    byte keys = panel.readButtons();\n    for (int key = 0; key < 8; key++) {\n      if (!bitRead(keys, key) || found[key]) continue;\n      while (panel.readButtons() != 0) delay(10);\n      return key;\n    }\n    delay(10);\n  }\n}\n\nvoid listenTo(int key) {\n  panel.setLED(key, 1);\n  tone(BUZZER_PIN, hidden[key], 500);\n  delay(500);\n}\n\nvoid showPoints() {\n  char text[9];\n  snprintf(text, sizeof(text), \"P%d   %d %d\", player + 1, points[0], points[1]);\n  panel.displayText(text);\n}\n\nvoid newGame() {\n  for (int i = 0; i < 8; i++) {\n    hidden[i] = SOUNDS[i / 2];\n    found[i] = false;\n    panel.setLED(i, 0);\n  }\n  panel.displayText(\"PLAY    \");\n  waitForKey();\n  randomSeed(micros());                // the moment of the press is never the same\n  for (int i = 7; i > 0; i--) {\n    int other = random(i + 1);\n    int sound = hidden[i];\n    hidden[i] = hidden[other];\n    hidden[other] = sound;\n  }\n  points[0] = points[1] = 0;\n  pairsLeft = 4;\n}\n\nvoid setup() {\n  Serial.begin(9600);\n  panel.displayBegin();\n}\n\nvoid loop() {\n  if (pairsLeft == 0) newGame();\n  showPoints();\n\n  int first = waitForKey();\n  listenTo(first);\n  int second;\n  do second = waitForKey(); while (second == first);\n  listenTo(second);\n\n  if (hidden[first] == hidden[second]) {\n    found[first] = found[second] = true;\n    points[player]++;\n    pairsLeft--;\n  } else {\n    delay(700);\n    panel.setLED(first, 0);\n    panel.setLED(second, 0);\n    player = 1 - player;\n  }\n  Serial.print(\"Pairs left: \");\n  Serial.println(pairsLeft);\n  if (pairsLeft == 0) {\n    showPoints();\n    delay(3000);\n  }\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "İnce do (523 hertz) kalın dodan (262 hertz) iki kat hızlı titrer. Kulağın bu ikisini neden birbirine benzetir?",
+    "en": "High C (523 hertz) swings twice as fast as low C (262 hertz). Why do these two sound alike to your ear?"
+   },
+   "answer": {
+    "tr": "İnce do kalın do bir kez titrerken tam iki kez titrer; ikisi hep birlikte başlayıp biter. Bu aralığa oktav denir ve hemen her müzikte iki sese aynı ad verilir.",
+    "en": "While low C swings once, high C swings exactly twice, so they always start and end together. This step is called an octave, and in nearly all music both notes have the same name."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.3,
+   "sounds": {
+    "buzzer": false
+   }
+  },
+  {
+   "hold": {
+    "panel": {
+     "sense": {
+      "keys": 1
+     }
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "panel": {
+     "sense": {
+      "keys": 0
+     }
+    }
+   },
+   "run": 0.3
+  },
+  {
+   "hold": {
+    "panel": {
+     "sense": {
+      "keys": 1
+     }
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "panel": {
+     "sense": {
+      "keys": 0
+     }
+    }
+   },
+   "run": 0.3,
+   "sounds": {
+    "buzzer": [
+     255,
+     530
+    ]
+   }
+  },
+  {
+   "run": 0.5
+  },
+  {
+   "hold": {
+    "panel": {
+     "sense": {
+      "keys": 2
+     }
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "panel": {
+     "sense": {
+      "keys": 0
+     }
+    }
+   },
+   "run": 0.3,
+   "sounds": {
+    "buzzer": [
+     255,
+     530
+    ]
+   }
+  },
+  {
+   "run": 1.3,
+   "said": "Pairs left: "
+  },
+  {
+   "hold": {
+    "panel": {
+     "sense": {
+      "keys": 1
+     }
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "panel": {
+     "sense": {
+      "keys": 0
+     }
+    }
+   },
+   "run": 0.7
+  },
+  {
+   "hold": {
+    "panel": {
+     "sense": {
+      "keys": 3
+     }
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "panel": {
+     "sense": {
+      "keys": 0
+     }
+    }
+   },
+   "run": 1.5
+  },
+  {
+   "hold": {
+    "panel": {
+     "sense": {
+      "keys": 1
+     }
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "panel": {
+     "sense": {
+      "keys": 0
+     }
+    }
+   },
+   "run": 0.7
+  },
+  {
+   "hold": {
+    "panel": {
+     "sense": {
+      "keys": 4
+     }
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "panel": {
+     "sense": {
+      "keys": 0
+     }
+    }
+   },
+   "run": 1.5
+  },
+  {
+   "hold": {
+    "panel": {
+     "sense": {
+      "keys": 1
+     }
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "panel": {
+     "sense": {
+      "keys": 0
+     }
+    }
+   },
+   "run": 0.7
+  },
+  {
+   "hold": {
+    "panel": {
+     "sense": {
+      "keys": 5
+     }
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "panel": {
+     "sense": {
+      "keys": 0
+     }
+    }
+   },
+   "run": 1.5
+  },
+  {
+   "hold": {
+    "panel": {
+     "sense": {
+      "keys": 1
+     }
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "panel": {
+     "sense": {
+      "keys": 0
+     }
+    }
+   },
+   "run": 0.7
+  },
+  {
+   "hold": {
+    "panel": {
+     "sense": {
+      "keys": 6
+     }
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "panel": {
+     "sense": {
+      "keys": 0
+     }
+    }
+   },
+   "run": 1.5
+  },
+  {
+   "hold": {
+    "panel": {
+     "sense": {
+      "keys": 1
+     }
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "panel": {
+     "sense": {
+      "keys": 0
+     }
+    }
+   },
+   "run": 0.7
+  },
+  {
+   "hold": {
+    "panel": {
+     "sense": {
+      "keys": 7
+     }
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "panel": {
+     "sense": {
+      "keys": 0
+     }
+    }
+   },
+   "run": 1.5
+  },
+  {
+   "hold": {
+    "panel": {
+     "sense": {
+      "keys": 1
+     }
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "panel": {
+     "sense": {
+      "keys": 0
+     }
+    }
+   },
+   "run": 0.7
+  },
+  {
+   "hold": {
+    "panel": {
+     "sense": {
+      "keys": 8
+     }
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "panel": {
+     "sense": {
+      "keys": 0
+     }
+    }
+   },
+   "run": 1.5
+  },
+  {
+   "hold": {
+    "panel": {
+     "sense": {
+      "keys": 2
+     }
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "panel": {
+     "sense": {
+      "keys": 0
+     }
+    }
+   },
+   "run": 0.7
+  },
+  {
+   "hold": {
+    "panel": {
+     "sense": {
+      "keys": 3
+     }
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "panel": {
+     "sense": {
+      "keys": 0
+     }
+    }
+   },
+   "run": 1.5
+  },
+  {
+   "hold": {
+    "panel": {
+     "sense": {
+      "keys": 4
+     }
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "panel": {
+     "sense": {
+      "keys": 0
+     }
+    }
+   },
+   "run": 0.7
+  },
+  {
+   "hold": {
+    "panel": {
+     "sense": {
+      "keys": 5
+     }
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "panel": {
+     "sense": {
+      "keys": 0
+     }
+    }
+   },
+   "run": 1.5
+  },
+  {
+   "hold": {
+    "panel": {
+     "sense": {
+      "keys": 6
+     }
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "panel": {
+     "sense": {
+      "keys": 0
+     }
+    }
+   },
+   "run": 0.7
+  },
+  {
+   "hold": {
+    "panel": {
+     "sense": {
+      "keys": 7
+     }
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "panel": {
+     "sense": {
+      "keys": 0
+     }
+    }
+   },
+   "run": 1.5,
+   "unsaid": "Pairs left: 4"
+  }
+ ]
+}

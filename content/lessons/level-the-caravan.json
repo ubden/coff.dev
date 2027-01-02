@@ -1,0 +1,482 @@
+{
+ "id": "level-the-caravan",
+ "order": 901,
+ "minutes": 25,
+ "topic": "sensors",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Karavan düz dursun",
+  "en": "Level the caravan"
+ },
+ "summary": {
+  "tr": "Derece yerine santimetre söyler: hangi tekerin altına ne kadar yüksek bir takoz koyacağını hesaplar.",
+  "en": "It talks in centimetres and not in degrees: it works out which wheel needs a block and how high it has to be."
+ },
+ "project": {
+  "format": 1,
+  "name": "Level the caravan",
+  "items": [
+   {
+    "uid": "board",
+    "item": "sparkfun/redboard-turbo",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     82.07,
+     -0.48
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "tilt",
+    "item": "seeed/grove-adxl345",
+    "at": [
+     190.07,
+     14.755
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "ok",
+    "item": "generic/push-button-6mm",
+    "at": [
+     114.58,
+     22.51
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "oled",
+    "item": "generic/ssd1306-128x64-i2c",
+    "at": [
+     110.42,
+     67.82
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "board",
+     "3V3"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "board",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "L-2"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "L+24"
+    ],
+    "to": [
+     "bb",
+     "R+24"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "L-23"
+    ],
+    "to": [
+     "bb",
+     "R-23"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "board",
+     "SCL"
+    ],
+    "to": [
+     "bb",
+     "j3"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "f3"
+    ],
+    "to": [
+     "bb",
+     "e3"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "a3"
+    ],
+    "to": [
+     "oled",
+     "SCL"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "i3"
+    ],
+    "to": [
+     "bb",
+     "i26"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "j26"
+    ],
+    "to": [
+     "tilt",
+     "SCL"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "board",
+     "SDA"
+    ],
+    "to": [
+     "bb",
+     "j5"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "f5"
+    ],
+    "to": [
+     "bb",
+     "e5"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "a5"
+    ],
+    "to": [
+     "oled",
+     "SDA"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "h5"
+    ],
+    "to": [
+     "bb",
+     "h28"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "j28"
+    ],
+    "to": [
+     "tilt",
+     "SDA"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "bb",
+     "R+25"
+    ],
+    "to": [
+     "tilt",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "bb",
+     "R-25"
+    ],
+    "to": [
+     "tilt",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "board",
+     "D2"
+    ],
+    "to": [
+     "bb",
+     "j12"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w18",
+    "from": [
+     "bb",
+     "a14"
+    ],
+    "to": [
+     "bb",
+     "L-11"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w19",
+    "from": [
+     "bb",
+     "L+15"
+    ],
+    "to": [
+     "oled",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w20",
+    "from": [
+     "bb",
+     "L-14"
+    ],
+    "to": [
+     "oled",
+     "GND"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Yerçekimi bir terazidir",
+    "en": "Gravity is a level"
+   },
+   "text": {
+    "tr": "ADXL345 üç yönde ivme ölçer. Dururken duyduğu tek ivme yerçekimidir. Yana yatınca yerçekiminin bir parçası yana düşer; bu parça, eğimin tam istediğimiz sayısıdır: genişliğin kaçta kaçı kadar alçaktayız?",
+    "en": "The ADXL345 measures acceleration in three directions. At rest the only one it feels is gravity. When it tilts, a part of gravity points to the side, and this part is just the number we need: by what share of its width is one side lower?"
+   },
+   "pins": [
+    [
+     "tilt",
+     "SDA"
+    ],
+    [
+     "tilt",
+     "SCL"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Dereceden takoza",
+    "en": "From tilt to blocks"
+   },
+   "text": {
+    "tr": "Tekerlekler arası 200 santimetre olsun, yan pay 0,035 çıksın: 200 × 0,035 = 7 santimetre. Öndeki destek tekerine uzaklık 350 santimetredir, o da ayrı hesaplanır. Kendi karavanını ölç ve iki sayıyı programa yaz.",
+    "en": "Say the wheels are 200 centimetres apart and the sideways share is 0.035: 200 × 0.035 = 7 centimetres. The front support is 350 centimetres away and gets its own sum. Measure your own caravan and write both numbers into the program."
+   },
+   "pins": [
+    [
+     "oled",
+     "SDA"
+    ],
+    [
+     "oled",
+     "SCL"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Önce düz olanı öğret",
+    "en": "Teach it what level is"
+   },
+   "text": {
+    "tr": "Sensör rafa hep biraz eğri vidalanır. Karavan bir kez su terazisiyle düz durdurulunca düğmeye bas: program o anki eğriliği saklar ve her ölçümden çıkarır. Böyle bir kaymaya sıfır hatası denir. Sol ile sağ ters çıkarsa sensörü yarım tur çevir.",
+    "en": "A sensor is never screwed to the shelf quite straight. Once the caravan stands level by a spirit level, press the button: the program keeps the error of that moment and takes it from every reading. This is called a zero offset. If left and right come out swapped, turn the sensor by half a turn."
+   },
+   "pins": [
+    [
+     "ok",
+     "1"
+    ],
+    [
+     "board",
+     "D2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Yana yatır",
+    "en": "Tilt it"
+   },
+   "text": {
+    "tr": "Masada yana yatmayı 2 derece yap: sol tarafa 7 santimetre. Gerçekte takozu tekerin önüne koy, bir yetişkin karavanı üstüne sürsün ve el frenini çeksin; kaldırılmış karavanın altına girme. İnsanlar içeride yürürken ölçme, sayı oynar.",
+    "en": "On the desk set the roll to 2 degrees: 7 centimetres under the left side. In real life an adult drives the wheel up onto the block and pulls the handbrake; never crawl under a raised caravan. Do not measure while people walk about inside, because the number will jump."
+   },
+   "pins": [
+    [
+     "tilt",
+     "VCC"
+    ],
+    [
+     "tilt",
+     "GND"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <Wire.h>\n#include <Adafruit_GFX.h>\n#include <Adafruit_SSD1306.h>\n#include <Adafruit_Sensor.h>\n#include <Adafruit_ADXL345_U.h>\n\nconst float WIDTH = 200;                  // tekerlekler arası, cm\nconst float LENGTH = 350;                 // tekerden ön desteğe, cm\nconst float G = 9.807;\n\nAdafruit_SSD1306 screen(128, 64, &Wire, -1);\nAdafruit_ADXL345_Unified tilt(1);\nfloat zeroSide = 0, zeroFront = 0;\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(2, INPUT_PULLUP);\n  screen.begin(SSD1306_SWITCHCAPVCC, 0x3C);\n  screen.setTextColor(SSD1306_WHITE);\n  tilt.begin();\n}\n\nString advice(float cm, const char *plus, const char *minus) {\n  int whole = round(abs(cm));\n  if (whole == 0) return \"duz\";\n  return String(cm > 0 ? plus : minus) + \" +\" + String(whole) + \" cm\";\n}\n\nvoid loop() {\n  float side = 0, front = 0;\n  for (int i = 0; i < 50; i++) {          // elli ölçümün ortalaması\n    sensors_event_t event;\n    tilt.getEvent(&event);\n    side += event.acceleration.y / G / 50;\n    front += event.acceleration.x / G / 50;\n    delay(5);\n  }\n  if (digitalRead(2) == LOW) {\n    zeroSide = side;\n    zeroFront = front;\n  }\n\n  String wheel = advice((side - zeroSide) * WIDTH, \"Sol \", \"Sag \");\n  String nose = advice((front - zeroFront) * LENGTH, \"On  \", \"Arka\");\n  screen.clearDisplay();\n  screen.setTextSize(1);\n  screen.setCursor(0, 0);\n  screen.print(\"Takoz koy:\");\n  screen.setTextSize(2);\n  screen.setCursor(0, 18);\n  screen.print(wheel);\n  screen.setCursor(0, 42);\n  screen.print(nose);\n  screen.display();\n  Serial.println(wheel + \" | \" + nose);\n}\n",
+  "en": "#include <Wire.h>\n#include <Adafruit_GFX.h>\n#include <Adafruit_SSD1306.h>\n#include <Adafruit_Sensor.h>\n#include <Adafruit_ADXL345_U.h>\n\nconst float WIDTH = 200;                  // between the wheels, cm\nconst float LENGTH = 350;                 // from the wheels to the front support, cm\nconst float G = 9.807;\n\nAdafruit_SSD1306 screen(128, 64, &Wire, -1);\nAdafruit_ADXL345_Unified tilt(1);\nfloat zeroSide = 0, zeroFront = 0;\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(2, INPUT_PULLUP);\n  screen.begin(SSD1306_SWITCHCAPVCC, 0x3C);\n  screen.setTextColor(SSD1306_WHITE);\n  tilt.begin();\n}\n\nString advice(float cm, const char *plus, const char *minus) {\n  int whole = round(abs(cm));\n  if (whole == 0) return \"level\";\n  return String(cm > 0 ? plus : minus) + \" +\" + String(whole) + \" cm\";\n}\n\nvoid loop() {\n  float side = 0, front = 0;\n  for (int i = 0; i < 50; i++) {          // the mean of fifty readings\n    sensors_event_t event;\n    tilt.getEvent(&event);\n    side += event.acceleration.y / G / 50;\n    front += event.acceleration.x / G / 50;\n    delay(5);\n  }\n  if (digitalRead(2) == LOW) {\n    zeroSide = side;\n    zeroFront = front;\n  }\n\n  String wheel = advice((side - zeroSide) * WIDTH, \"Left \", \"Right\");\n  String nose = advice((front - zeroFront) * LENGTH, \"Front\", \"Back \");\n  screen.clearDisplay();\n  screen.setTextSize(1);\n  screen.setCursor(0, 0);\n  screen.print(\"Put blocks under:\");\n  screen.setTextSize(2);\n  screen.setCursor(0, 18);\n  screen.print(wheel);\n  screen.setCursor(0, 42);\n  screen.print(nose);\n  screen.display();\n  Serial.println(wheel + \" | \" + nose);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Niçin sinüsün kendisini hesaplamadık?",
+    "en": "Why did we never work out a sine?"
+   },
+   "answer": {
+    "tr": "Çünkü yerçekiminin yana düşen payı zaten eğim açısının sinüsüdür, sensör bu işi bizim yerimize yapar. Takozun yüksekliği de genişlik çarpı sinüstür; açıyı hiç bulmadan santimetreye varırız.",
+    "en": "Because the share of gravity that points sideways is already the sine of the tilt: the sensor does that sum for us. The height of the block is the width times the sine, so we get centimetres without ever knowing the angle."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "tilt": {
+     "sense": {
+      "roll": 0,
+      "pitch": 0
+     }
+    }
+   },
+   "run": 1.2,
+   "said": "level | level",
+   "drawn": {
+    "oled": [
+     3,
+     30
+    ]
+   }
+  },
+  {
+   "hold": {
+    "tilt": {
+     "sense": {
+      "roll": 2,
+      "pitch": 0
+     }
+    }
+   },
+   "run": 1,
+   "said": "Left  +7 cm | level",
+   "changed": [
+    "oled"
+   ]
+  },
+  {
+   "hold": {
+    "tilt": {
+     "sense": {
+      "roll": -2,
+      "pitch": 1
+     }
+    }
+   },
+   "run": 1,
+   "said": "Right +7 cm | Back  +6 cm"
+  },
+  {
+   "hold": {
+    "ok": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 1
+  },
+  {
+   "hold": {
+    "ok": {}
+   },
+   "run": 1,
+   "said": "level | level"
+  },
+  {
+   "hold": {
+    "tilt": {
+     "sense": {
+      "roll": 0,
+      "pitch": 1
+     }
+    }
+   },
+   "run": 1,
+   "said": "Left  +7 cm | level"
+  }
+ ]
+}

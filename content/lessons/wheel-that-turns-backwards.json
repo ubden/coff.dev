@@ -1,0 +1,381 @@
+{
+ "id": "wheel-that-turns-backwards",
+ "order": 871,
+ "minutes": 30,
+ "topic": "light",
+ "level": "middle",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Filmde geri dönen tekerlek",
+  "en": "The wheel that turns backwards"
+ },
+ "summary": {
+  "tr": "Tekerlek hep ileri döner ama filmde bazen durur, bazen geri gider. Düğmeyi çevir ve nedenini gör.",
+  "en": "A wheel always turns ahead, yet in a film it sometimes stands still or runs backwards. Turn the knob and see why."
+ },
+ "project": {
+  "format": 1,
+  "name": "The wheel that turns backwards",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "knob",
+    "item": "generic/potentiometer",
+    "at": [
+     143.35,
+     17.16
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 10000
+    }
+   },
+   {
+    "uid": "r",
+    "item": "generic/resistor",
+    "at": [
+     110.35,
+     36.78
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 470
+    }
+   },
+   {
+    "uid": "ring",
+    "item": "adafruit/neopixel-ring-12",
+    "at": [
+     131.585,
+     -59.33
+    ],
+    "rot": 90
+   },
+   {
+    "uid": "supply",
+    "item": "mean-well/sga12e05-p1j",
+    "at": [
+     -56.135,
+     -67.4
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "supply",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "R+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "supply",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "R-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "uno",
+     "5V"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "uno",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "L-24"
+    ],
+    "to": [
+     "bb",
+     "R-24"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "uno",
+     "D6"
+    ],
+    "to": [
+     "bb",
+     "e8"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "e12"
+    ],
+    "to": [
+     "ring",
+     "IN"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "uno",
+     "A0"
+    ],
+    "to": [
+     "bb",
+     "a23"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "L+20"
+    ],
+    "to": [
+     "bb",
+     "a24"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "R+10"
+    ],
+    "to": [
+     "ring",
+     "PWR"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "ring",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "R-16"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "a22"
+    ],
+    "to": [
+     "bb",
+     "L-18"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Halka bir tekerlektir",
+    "en": "The ring is a wheel"
+   },
+   "text": {
+    "tr": "On iki ışıktan yalnız biri yanar: tekerleğin boyalı noktası. Halkanın IN ucu 470 Ω üzerinden D6'ya gider. Gücünü ayrı bir 5 V adaptörden alır; GND'ler birleşir.",
+    "en": "Only one of the twelve lights is on: the painted spot of the wheel. IN of the ring goes to D6 through 470 Ω. It gets its power from a 5 V adapter of its own, and all GNDs are joined."
+   },
+   "pins": [
+    [
+     "ring",
+     "IN"
+    ],
+    [
+     "ring",
+     "PWR"
+    ],
+    [
+     "ring",
+     "GND"
+    ],
+    [
+     "r",
+     "1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Saniyede beş resim",
+    "en": "Five pictures a second"
+   },
+   "text": {
+    "tr": "Film kamerası tekerleği durmadan değil, resim resim görür. Program da öyle yapar: saniyede beş kez bakar ve noktayı o an nerede ise orada gösterir.",
+    "en": "A film camera does not see the wheel all the time but picture by picture. So does the program: it looks five times a second and shows the spot where it is at that moment."
+   },
+   "pins": [
+    [
+     "uno",
+     "D6"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Düğme hızdır",
+    "en": "The knob is the speed"
+   },
+   "text": {
+    "tr": "Düğme, tekerleğin iki resim arasında kaç ışık ilerlediğini seçer: 0 ile 12 arası. 1'de nokta yavaşça ileri gider. 11'de neredeyse tam bir tur atar.",
+    "en": "The knob chooses how many lights the wheel moves between two pictures: 0 to 12. At 1 the spot creeps ahead. At 11 it makes almost a full turn."
+   },
+   "pins": [
+    [
+     "knob",
+     "2"
+    ],
+    [
+     "uno",
+     "A0"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Göz kısa yolu seçer",
+    "en": "The eye takes the short way"
+   },
+   "text": {
+    "tr": "11 ışık ileri ile 1 ışık geri aynı yere varır. Arada ne olduğunu gören olmadı, gözün de kısa yolu seçer: tekerlek geri döner. 12'de ise durur. Bir şeyi doğru görmek için, o şeyin değiştiğinden en az iki kat sık bakmalısın.",
+    "en": "11 lights ahead and 1 light back end at the same place. Nobody saw what happened in between, and your eye takes the short way: the wheel turns backwards. At 12 it stands still. To see something as it is, you must look at least twice as often as it changes."
+   }
+  }
+ ],
+ "code": {
+  "tr": "#include <Adafruit_NeoPixel.h>\n\nconst int LIGHTS = 12;\nAdafruit_NeoPixel ring(LIGHTS, 6);\n\nint place = 0;\nint before = -1;\n\nvoid setup() {\n  Serial.begin(9600);\n  ring.begin();\n  ring.setBrightness(40);\n}\n\nvoid loop() {\n  int ahead = analogRead(A0) * 13L / 1024;   // iki resim arasında kaç ışık: 0 ile 12 arası\n\n  if (ahead != before) {\n    before = ahead;\n    place = 0;\n    int seen = ahead <= LIGHTS / 2 ? ahead : ahead - LIGHTS;   // kısa yol; eksi sayı: geri\n    Serial.print(\"Gerçek: \");\n    Serial.print(ahead);\n    Serial.print(\", görünen: \");\n    Serial.println(seen);\n  }\n\n  ring.clear();\n  ring.setPixelColor(place, ring.Color(255, 160, 0));\n  ring.show();\n  place = (place + ahead) % LIGHTS;\n  delay(200);\n}\n",
+  "en": "#include <Adafruit_NeoPixel.h>\n\nconst int LIGHTS = 12;\nAdafruit_NeoPixel ring(LIGHTS, 6);\n\nint place = 0;\nint before = -1;\n\nvoid setup() {\n  Serial.begin(9600);\n  ring.begin();\n  ring.setBrightness(40);\n}\n\nvoid loop() {\n  int ahead = analogRead(A0) * 13L / 1024;   // lights between two pictures: 0 to 12\n\n  if (ahead != before) {\n    before = ahead;\n    place = 0;\n    int seen = ahead <= LIGHTS / 2 ? ahead : ahead - LIGHTS;   // the short way; minus means back\n    Serial.print(\"Real: \");\n    Serial.print(ahead);\n    Serial.print(\", seen: \");\n    Serial.println(seen);\n  }\n\n  ring.clear();\n  ring.setPixelColor(place, ring.Color(255, 160, 0));\n  ring.show();\n  place = (place + ahead) % LIGHTS;\n  delay(200);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Sinema saniyede 24 resim gösterir. Dört kanatlı bir pervane filmde duruyor gibi görünüyor. En az kaç tur atıyor olabilir?",
+    "en": "Cinema shows 24 pictures a second. A propeller with four blades seems to stand still in a film. How fast does it turn at least?"
+   },
+   "answer": {
+    "tr": "Kanatlar birbirinin aynısıdır, resimler arasında çeyrek tur yeter: 24 / 4 = saniyede 6 tur.",
+    "en": "All blades look alike, so a quarter of a turn between two pictures is enough: 24 / 4 = 6 turns a second."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "knob": {
+     "turned": 0.1
+    }
+   },
+   "run": 0.1,
+   "said": "Real: 1, seen: 1",
+   "lit": {
+    "ring.0": "#ffa000"
+   }
+  },
+  {
+   "run": 0.4,
+   "lit": {
+    "ring.2": true,
+    "ring.0": false
+   }
+  },
+  {
+   "hold": {
+    "knob": {
+     "turned": 0.88
+    }
+   },
+   "run": 0.3,
+   "said": "Real: 11, seen: -1"
+  },
+  {
+   "run": 0.2,
+   "lit": {
+    "ring.11": true
+   }
+  },
+  {
+   "run": 0.2,
+   "lit": {
+    "ring.10": true,
+    "ring.11": false
+   }
+  },
+  {
+   "hold": {
+    "knob": {
+     "turned": 1
+    }
+   },
+   "run": 0.5,
+   "said": "Real: 12, seen: 0",
+   "lit": {
+    "ring.0": true
+   }
+  },
+  {
+   "run": 0.7,
+   "lit": {
+    "ring.0": true
+   }
+  }
+ ]
+}

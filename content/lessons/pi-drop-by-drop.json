@@ -1,0 +1,104 @@
+{
+ "id": "pi-drop-by-drop",
+ "order": 725,
+ "minutes": 20,
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Damla damla pi",
+  "en": "Pi, drop by drop"
+ },
+ "summary": {
+  "tr": "Bir sayı yaz: kart pi'nin o kadar basamağını hesaplar ve ekrana birer birer damlatır, bin taneye kadar.",
+  "en": "Type a number and the board works out that many digits of pi and lets them drip onto the screen one by one, up to a thousand."
+ },
+ "project": {
+  "format": 1,
+  "name": "Pi, drop by drop",
+  "items": [
+   {
+    "uid": "nucleo",
+    "item": "stmicroelectronics/nucleo-f767zi",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": []
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Neden bu kart?",
+    "en": "Why this board?"
+   },
+   "text": {
+    "tr": "Bin basamak için 3373 sayı akılda tutulur, bu 13 kilobayttır. Uno'nun bütün belleği 2 kilobayttır. Bu kartta 512 kilobayt vardır ve saniyede 216 milyon adım atar.",
+    "en": "A thousand digits mean keeping 3373 numbers in mind, which is 13 kilobytes. The whole memory of an Uno is 2 kilobytes. This board has 512 and makes 216 million steps a second."
+   }
+  },
+  {
+   "title": {
+    "tr": "Pi bir kesirler zinciridir",
+    "en": "Pi is a chain of fractions"
+   },
+   "text": {
+    "tr": "pi = 2 + 1/3 · (2 + 2/5 · (2 + 3/7 · (2 + ...))). Dizi işte bu 2'leri tutar. Program diziyi sondan başa 10 ile çarpıp böler; en başta bir basamak taşar. Buna musluk yöntemi denir.",
+    "en": "pi = 2 + 1/3 · (2 + 2/5 · (2 + 3/7 · (2 + ...))). The array holds these twos. The program goes through it from the end to the beginning, multiplying by 10 and dividing, and one digit spills over at the front. This is called a spigot."
+   }
+  },
+  {
+   "title": {
+    "tr": "Dokuzlar bekletilir",
+    "en": "The nines have to wait"
+   },
+   "text": {
+    "tr": "Ardından bir elde gelirse 9, 0 olur ve önündeki basamak artar. Bu yüzden son basamak ve dokuzlar, arkası belli olana kadar yazılmaz.",
+    "en": "If a carry comes after it, a 9 turns into 0 and the digit before it grows by one. So the last digit and all nines are held back until it is clear what follows."
+   }
+  },
+  {
+   "title": {
+    "tr": "50 yaz, sonra 300",
+    "en": "Type 50, then 300"
+   },
+   "text": {
+    "tr": "Basamak altı katına çıkınca süre yaklaşık 30 katına çıkar: hem daha çok damla düşer hem de her damla için zincir daha uzundur.",
+    "en": "Six times as many digits take about 30 times as long: there are more drops, and for each drop the chain is longer too."
+   }
+  }
+ ],
+ "code": {
+  "tr": "const int MOST = 1000;\nint chain[MOST * 10 / 3 + 40];\nint wanted = 0, printed = 0;\n\nvoid drip(int digit) {\n  if (printed == wanted) return;\n  Serial.print(digit);\n  if (++printed == 1) Serial.print('.');\n}\n\nvoid pi(int digits) {\n  int size = digits * 10 / 3 + 40;\n  for (int i = 0; i < size; i++) chain[i] = 2;\n  wanted = digits;\n  printed = 0;\n  int held = -1, nines = 0;\n\n  while (printed < wanted) {\n    int carry = 0;\n    for (int i = size; i > 0; i--) {\n      int x = 10 * chain[i - 1] + carry * i;\n      chain[i - 1] = x % (2 * i - 1);\n      carry = x / (2 * i - 1);\n    }\n    chain[0] = carry % 10;\n    int digit = carry / 10;\n\n    if (digit == 9) {\n      nines++;\n      continue;\n    }\n    bool over = digit == 10;             // elde var: bekleyenler bir artar\n    if (held >= 0) drip(held + over);\n    for (; nines > 0; nines--) drip(over ? 0 : 9);\n    held = digit % 10;\n  }\n  Serial.println();\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  Serial.println(\"Kaç basamak? (1 ile 1000 arası)\");\n}\n\nvoid loop() {\n  int digits = Serial.parseInt();\n  if (digits < 1) return;\n  unsigned long start = millis();\n  pi(min(digits, MOST));\n  Serial.print(millis() - start);\n  Serial.println(\" ms\");\n}\n",
+  "en": "const int MOST = 1000;\nint chain[MOST * 10 / 3 + 40];\nint wanted = 0, printed = 0;\n\nvoid drip(int digit) {\n  if (printed == wanted) return;\n  Serial.print(digit);\n  if (++printed == 1) Serial.print('.');\n}\n\nvoid pi(int digits) {\n  int size = digits * 10 / 3 + 40;\n  for (int i = 0; i < size; i++) chain[i] = 2;\n  wanted = digits;\n  printed = 0;\n  int held = -1, nines = 0;\n\n  while (printed < wanted) {\n    int carry = 0;\n    for (int i = size; i > 0; i--) {\n      int x = 10 * chain[i - 1] + carry * i;\n      chain[i - 1] = x % (2 * i - 1);\n      carry = x / (2 * i - 1);\n    }\n    chain[0] = carry % 10;\n    int digit = carry / 10;\n\n    if (digit == 9) {\n      nines++;\n      continue;\n    }\n    bool over = digit == 10;             // a carry: the digits that wait go up\n    if (held >= 0) drip(held + over);\n    for (; nines > 0; nines--) drip(over ? 0 : 9);\n    held = digit % 10;\n  }\n  Serial.println();\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  Serial.println(\"How many digits? (1 to 1000)\");\n}\n\nvoid loop() {\n  int digits = Serial.parseInt();\n  if (digits < 1) return;\n  unsigned long start = millis();\n  pi(min(digits, MOST));\n  Serial.print(millis() - start);\n  Serial.println(\" ms\");\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Bu kadar basamak ne işe yarar?",
+    "en": "What are so many digits good for?"
+   },
+   "answer": {
+    "tr": "Ölçmek için hiçbir şeye: 40 basamak, evren büyüklüğünde bir çemberi bir atom payıyla hesaplar. Ama pi hesabı bir bilgisayarı sınamanın güzel yoludur, tek bir hata bütün sonrasını bozar.",
+    "en": "For measuring, nothing: 40 digits give the circle around the whole visible universe to the width of an atom. But pi is a fine test for a computer, because a single mistake spoils everything after it."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.3,
+   "said": "How many digits"
+  },
+  {
+   "send": "50\n",
+   "run": 1,
+   "said": "3.1415926535897932384626433832795028841971693993751\n"
+  },
+  {
+   "send": "100\n",
+   "run": 1,
+   "said": "8628034825342117067\n"
+  }
+ ]
+}

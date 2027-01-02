@@ -1,0 +1,566 @@
+{
+ "id": "camera-that-follows-the-stars",
+ "order": 771,
+ "minutes": 50,
+ "topic": "motors",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Yıldızları izleyen kamera",
+  "en": "A camera that follows the stars"
+ },
+ "summary": {
+  "tr": "Dünya döndüğü için uzun pozda yıldızlar çizgi olur. Menteşeli iki tahta ve dakikada tam bir tur dönen motor kamerayı gökle birlikte çevirir.",
+  "en": "The Earth turns, so in a long exposure the stars become lines. Two boards on a hinge and a motor at exactly one turn a minute carry the camera along with the sky."
+ },
+ "project": {
+  "format": 1,
+  "name": "A camera that follows the stars",
+  "items": [
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "drv",
+    "item": "pololu/drv8834-carrier",
+    "at": [
+     102.06,
+     16.49
+    ],
+    "rot": 90
+   },
+   {
+    "uid": "cells",
+    "item": "generic/battery-aa-4",
+    "at": [
+     -16,
+     72
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "motor",
+    "item": "stepperonline/14hs13-0804s",
+    "at": [
+     91.5,
+     82
+    ],
+    "rot": 180
+   },
+   {
+    "uid": "c1",
+    "item": "generic/capacitor-electrolytic",
+    "at": [
+     131.76,
+     42.57
+    ],
+    "rot": 270,
+    "props": {
+     "microfarads": 100
+    }
+   },
+   {
+    "uid": "go",
+    "item": "generic/push-button-6mm",
+    "at": [
+     133.21,
+     22.49
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "back",
+    "item": "generic/push-button-6mm",
+    "at": [
+     150.99,
+     22.49
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "cells",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "L+2"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "cells",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "L-3"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "uno",
+     "5V"
+    ],
+    "to": [
+     "bb",
+     "a1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "uno",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "e1"
+    ],
+    "to": [
+     "bb",
+     "R+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "a11"
+    ],
+    "to": [
+     "bb",
+     "L+9"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "a10"
+    ],
+    "to": [
+     "bb",
+     "L-9"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "a4"
+    ],
+    "to": [
+     "bb",
+     "L-4"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "motor",
+     "B-"
+    ],
+    "to": [
+     "bb",
+     "a6"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "motor",
+     "B+"
+    ],
+    "to": [
+     "bb",
+     "a7"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "motor",
+     "A-"
+    ],
+    "to": [
+     "bb",
+     "a8"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "motor",
+     "A+"
+    ],
+    "to": [
+     "bb",
+     "a9"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "uno",
+     "D3"
+    ],
+    "to": [
+     "bb",
+     "j4"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "uno",
+     "D4"
+    ],
+    "to": [
+     "bb",
+     "j5"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "bb",
+     "R+5"
+    ],
+    "to": [
+     "bb",
+     "j6"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "bb",
+     "R+8"
+    ],
+    "to": [
+     "bb",
+     "j9"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "bb",
+     "R+9"
+    ],
+    "to": [
+     "bb",
+     "j10"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w18",
+    "from": [
+     "uno",
+     "D5"
+    ],
+    "to": [
+     "bb",
+     "j17"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w19",
+    "from": [
+     "uno",
+     "D6"
+    ],
+    "to": [
+     "bb",
+     "j24"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w20",
+    "from": [
+     "bb",
+     "a19"
+    ],
+    "to": [
+     "bb",
+     "L-17"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w21",
+    "from": [
+     "bb",
+     "a26"
+    ],
+    "to": [
+     "bb",
+     "L-22"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Gök ne kadar hızlı döner?",
+    "en": "How fast does the sky turn?"
+   },
+   "text": {
+    "tr": "Yıldızlar 23 saat 56 dakikada bir tur atar. Üst tahta menteşeden 228,5 mm uzakta bir vidayla kaldırılırsa ucunun dakikada 1,00 mm yükselmesi gerekir. M6 vidanın bir turu tam 1 mm'dir: dakikada bir tur yeter.",
+    "en": "The stars go round once in 23 hours and 56 minutes. If a screw lifts the upper board 228.5 mm away from the hinge, that place has to rise by 1.00 mm a minute. One turn of an M6 screw is exactly 1 mm, so one turn a minute is all it takes."
+   },
+   "pins": [
+    [
+     "motor",
+     "A+"
+    ],
+    [
+     "motor",
+     "A-"
+    ],
+    [
+     "motor",
+     "B+"
+    ],
+    [
+     "motor",
+     "B-"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Tarlada 12 V yok",
+    "en": "No 12 volts in a field"
+   },
+   "text": {
+    "tr": "DRV8834 2,5 volttan başlar; dört kalem pil yeter. A4988 ile DRV8825 8 volttan azında çalışmaz. Uno'yu telefon için taşınan bir şarj bataryası besler. Dikkat: bu sürücü 10,8 volttan fazlasında bozulur, 12 V adaptör ona bağlanmaz.",
+    "en": "The DRV8834 starts at 2.5 volts, so four AA cells will do. An A4988 or a DRV8825 does not work below 8 volts. A power bank for phones feeds the Uno. Take care: above 10.8 volts this driver breaks, so never give it a 12 V adapter."
+   },
+   "pins": [
+    [
+     "drv",
+     "VMOT"
+    ],
+    [
+     "drv",
+     "GND1"
+    ],
+    [
+     "cells",
+     "+"
+    ],
+    [
+     "cells",
+     "-"
+    ],
+    [
+     "c1",
+     "+"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Akımı sürücü ayarlar",
+    "en": "The driver sets the current"
+   },
+   "text": {
+    "tr": "Bu motorun bobini 6,8 Ω'dur; 6 V'a doğrudan bağlansa 0,9 A çeker, piller bir saatte biterdi. Sürücü akımı hızla açıp kapatarak 0,4 A'de tutar; bu kadar yavaş dönen bir vidaya yeter. Sınırı üstündeki küçük vida ayarlar.",
+    "en": "A coil of this motor has 6.8 Ω; joined straight to 6 V it would draw 0.9 A, and the cells would be flat in an hour. The driver switches the current on and off quickly and holds it at 0.4 A, which is enough for a screw that turns so slowly. The tiny screw on the board sets this limit."
+   },
+   "pins": [
+    [
+     "drv",
+     "A1"
+    ],
+    [
+     "drv",
+     "A2"
+    ],
+    [
+     "drv",
+     "B1"
+    ],
+    [
+     "drv",
+     "B2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Titreme yıldızı bozar",
+    "en": "Shaking spoils a star"
+   },
+   "text": {
+    "tr": "M0 ve M1 5 V'tadır: her adım 16 parçaya bölünür. Bir tur 3200 küçük adım eder; dakikada bir tur için her 18.750 mikrosaniyede bir adım gerekir.",
+    "en": "M0 and M1 sit at 5 V: every step is cut into 16. A turn has 3200 small steps, and one turn a minute needs a step every 18,750 microseconds."
+   },
+   "pins": [
+    [
+     "drv",
+     "M0"
+    ],
+    [
+     "drv",
+     "M1"
+    ],
+    [
+     "drv",
+     "SLP"
+    ],
+    [
+     "drv",
+     "STEP"
+    ],
+    [
+     "drv",
+     "DIR"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Kutup yıldızına nişan al",
+    "en": "Aim at the pole star"
+   },
+   "text": {
+    "tr": "Menteşeyi Kutup Yıldızı'na doğrult, yeşil telin düğmesine bas ve kameranın pozunu aç. Bitince öteki düğmeyi basılı tut: motor saydığı adımları geri sarar. Düz vida on beş dakikadan sonra biraz geri kalmaya başlar.",
+    "en": "Point the hinge at the pole star, press the button on the green wire and open the camera. Afterwards hold the other button: the motor winds back the steps it has counted. After a quarter of an hour a straight screw slowly begins to fall behind."
+   },
+   "pins": [
+    [
+     "go",
+     "1"
+    ],
+    [
+     "back",
+     "1"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "const int DIR_PIN = 3;\nconst int STEP_PIN = 4;\nconst int GO = 5;\nconst int BACK = 6;\n\nconst unsigned long STAR = 60000000UL / 3200;   // 18750 mikrosaniye: dakikada bir tur\n\nbool running = false;\nlong steps = 0;                        // başlangıçtan beri\nunsigned long last;\n\nvoid stepOnce(bool forwards) {\n  digitalWrite(DIR_PIN, forwards);\n  digitalWrite(STEP_PIN, HIGH);\n  delayMicroseconds(5);\n  digitalWrite(STEP_PIN, LOW);\n  steps += forwards ? 1 : -1;\n}\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(DIR_PIN, OUTPUT);\n  pinMode(STEP_PIN, OUTPUT);\n  pinMode(GO, INPUT_PULLUP);\n  pinMode(BACK, INPUT_PULLUP);\n}\n\nvoid loop() {\n  if (digitalRead(GO) == LOW && !running) {\n    running = true;\n    last = micros();\n    Serial.println(\"Gökle birlikte\");\n  }\n\n  if (digitalRead(BACK) == LOW) {\n    running = false;\n    while (digitalRead(BACK) == LOW && steps > 0) {\n      stepOnce(false);\n      delay(1);\n    }\n    Serial.print(\"Kalan adım: \");\n    Serial.println(steps);\n    while (digitalRead(BACK) == LOW) {}\n  }\n\n  // last = micros() yazılsa her adımın küçük gecikmesi birikirdi\n  if (running && micros() - last >= STAR) {\n    last += STAR;\n    stepOnce(true);\n  }\n}\n",
+  "en": "const int DIR_PIN = 3;\nconst int STEP_PIN = 4;\nconst int GO = 5;\nconst int BACK = 6;\n\nconst unsigned long STAR = 60000000UL / 3200;   // 18750 microseconds: one turn a minute\n\nbool running = false;\nlong steps = 0;                        // since the start\nunsigned long last;\n\nvoid stepOnce(bool forwards) {\n  digitalWrite(DIR_PIN, forwards);\n  digitalWrite(STEP_PIN, HIGH);\n  delayMicroseconds(5);\n  digitalWrite(STEP_PIN, LOW);\n  steps += forwards ? 1 : -1;\n}\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(DIR_PIN, OUTPUT);\n  pinMode(STEP_PIN, OUTPUT);\n  pinMode(GO, INPUT_PULLUP);\n  pinMode(BACK, INPUT_PULLUP);\n}\n\nvoid loop() {\n  if (digitalRead(GO) == LOW && !running) {\n    running = true;\n    last = micros();\n    Serial.println(\"With the sky\");\n  }\n\n  if (digitalRead(BACK) == LOW) {\n    running = false;\n    while (digitalRead(BACK) == LOW && steps > 0) {\n      stepOnce(false);\n      delay(1);\n    }\n    Serial.print(\"Steps left: \");\n    Serial.println(steps);\n    while (digitalRead(BACK) == LOW) {}\n  }\n\n  // With last = micros() the small delay of every step would add up\n  if (running && micros() - last >= STAR) {\n    last += STAR;\n    stepOnce(true);\n  }\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Pozu 2 dakika açık tuttun. Motorsuz olsa yıldızlar ne kadar kayardı?",
+    "en": "You kept the camera open for 2 minutes. How far would the stars move without the motor?"
+   },
+   "answer": {
+    "tr": "Gök 1436 dakikada 360 derece, yani dakikada 0,25 derece döner. İki dakikada yarım derece eder: dolunayın boyu kadar.",
+    "en": "The sky turns 360 degrees in 1436 minutes, 0.25 degrees a minute. In two minutes that is half a degree, as wide as the full moon."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.3
+  },
+  {
+   "hold": {
+    "go": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1,
+   "said": "With the sky"
+  },
+  {
+   "hold": {
+    "go": {}
+   },
+   "run": 5,
+   "degrees": {
+    "motor": [
+     32.7,
+     33.7
+    ]
+   }
+  },
+  {
+   "hold": {
+    "back": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.6,
+   "said": "Steps left: 0",
+   "degrees": {
+    "motor": [
+     2,
+     3.4
+    ]
+   }
+  },
+  {
+   "hold": {
+    "back": {}
+   },
+   "run": 0.5,
+   "unsaid": "With the sky",
+   "degrees": {
+    "motor": [
+     2,
+     3.4
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,572 @@
+{
+ "id": "price-of-a-drip",
+ "order": 744,
+ "minutes": 25,
+ "topic": "sensors",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Damlayan musluğun faturası",
+  "en": "The price of a dripping tap"
+ },
+ "summary": {
+  "tr": "Düşen damlaları ışıkla sayar ve günde, yılda kaç litre suyun boşa aktığını yazar.",
+  "en": "It counts falling drops with a light beam and tells how many litres a day and a year go down the drain."
+ },
+ "project": {
+  "format": 1,
+  "name": "The price of a dripping tap",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "nano",
+    "item": "arduino/nano-r4",
+    "at": [
+     101.325,
+     3.055
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "gate",
+    "item": "generic/infrared-counting-sensor",
+    "at": [
+     150,
+     -41.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "lcd",
+    "item": "generic/lcd1602-i2c",
+    "at": [
+     91.5,
+     73.8
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "a12"
+    ],
+    "to": [
+     "bb",
+     "L+10"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "a14"
+    ],
+    "to": [
+     "bb",
+     "L-12"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "L+23"
+    ],
+    "to": [
+     "bb",
+     "R+23"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "L-24"
+    ],
+    "to": [
+     "bb",
+     "R-24"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a8"
+    ],
+    "to": [
+     "lcd",
+     "SDA"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "a9"
+    ],
+    "to": [
+     "lcd",
+     "SCL"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "L+1"
+    ],
+    "to": [
+     "lcd",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "L-1"
+    ],
+    "to": [
+     "lcd",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "j11"
+    ],
+    "to": [
+     "gate",
+     "OUT"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "R+17"
+    ],
+    "to": [
+     "gate",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "R-15"
+    ],
+    "to": [
+     "gate",
+     "GND"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Damla ışığı keser",
+    "en": "A drop breaks the light"
+   },
+   "text": {
+    "tr": "Çatalın bir kolundan kızılötesi ışık çıkar, karşısındaki onu görür. Düşen damla ışığı birkaç milisaniye keser ve OUT 1 olur. Çatalı musluğun 10 santimetre altına yan tut; devrenin geri kalanı kuru bir yerde, sudan uzakta dursun.",
+    "en": "Infrared light crosses from one arm of the fork to the other. A falling drop breaks it for a few milliseconds and OUT becomes 1. Hold the fork sideways 10 centimetres below the tap, and keep the rest of the circuit in a dry place away from the water."
+   },
+   "pins": [
+    [
+     "gate",
+     "OUT"
+    ],
+    [
+     "gate",
+     "VCC"
+    ],
+    [
+     "gate",
+     "GND"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Kaçırmamak için kesme",
+    "en": "An interrupt misses nothing"
+   },
+   "text": {
+    "tr": "Ekrana yazmak bile birkaç milisaniye sürer, o arada damla geçip gidebilir. attachInterrupt ise D2 yükselir yükselmez işi böler ve saati not eder. 30 milisaniyeden çabuk gelen ikinci işaret aynı damlanın sıçramasıdır, sayılmaz.",
+    "en": "Even writing to the display takes some milliseconds, enough for a drop to slip by. With attachInterrupt the board drops everything as soon as D2 goes up and notes the time. A second signal within 30 milliseconds is a splash of the same drop and does not count."
+   },
+   "pins": [
+    [
+     "nano",
+     "D2"
+    ],
+    [
+     "gate",
+     "OUT"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Damladan litreye",
+    "en": "From drops to litres"
+   },
+   "text": {
+    "tr": "20 damla yaklaşık 1 mililitredir, yani damla başına 0,05 ml. Program son altı damlanın arasındaki beş süreyi ölçer, bir güne kaç tane sığdığını bulur ve 0,05 ile çarpar. Kendi musluğun için 100 damlayı bir kaba topla ve mutfak tartısında tart: 1 gram 1 mililitredir.",
+    "en": "20 drops make about 1 millilitre, so a drop is 0.05 ml. The program measures the five gaps between the last six drops, works out how many fit into a day and multiplies by 0.05. For your own tap collect 100 drops and weigh them on a kitchen scale: 1 gram is 1 millilitre."
+   },
+   "pins": [
+    [
+     "lcd",
+     "SDA"
+    ],
+    [
+     "lcd",
+     "SCL"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Damlat",
+    "en": "Let it drip"
+   },
+   "text": {
+    "tr": "Masada çatalın \"parmak\" ayarını saniyede bir kısaca açıp kapat: günde 4,3 litre, yılda 1577 litre, yani on küvet su. 10 saniye damla gelmezse \"Musluk kapalı\" yazar. Tamiri çoğu zaman birkaç liralık bir contadır.",
+    "en": "On the desk switch the finger of the fork on and off briefly once a second: 4.3 litres a day and 1577 litres a year, about ten bathtubs. After 10 seconds without a drop it says that the tap is shut. The repair is often just a rubber ring that costs next to nothing."
+   },
+   "pins": [
+    [
+     "nano",
+     "5V"
+    ],
+    [
+     "nano",
+     "GND1"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <LiquidCrystal_I2C.h>\n\nconst float DROP = 0.05;            // bir damla kaç mililitre\nconst int N = 6;\n\nLiquidCrystal_I2C lcd(0x27, 16, 2);\nvolatile unsigned long times[N];    // son altı damlanın saati\nvolatile unsigned int drops = 0;\n\nvoid drop() {\n  unsigned long now = millis();\n  if (drops > 0 && now - times[(drops - 1) % N] < 30) return;     // aynı damla\n  times[drops % N] = now;\n  drops++;\n}\n\nvoid setup() {\n  Serial.begin(9600);\n  lcd.init();\n  lcd.backlight();\n  pinMode(2, INPUT);\n  attachInterrupt(digitalPinToInterrupt(2), drop, RISING);\n}\n\nvoid loop() {\n  unsigned int count = drops;\n  String first = \"Damla bekliyorum\";\n  String second = \"\";\n  if (count > 0 && millis() - times[(count - 1) % N] > 10000) {\n    first = \"Musluk kapali\";\n  } else if (count >= N) {\n    unsigned long five = times[(count - 1) % N] - times[count % N];   // beş aralık, ms\n    float perDay = 5 * 86400000.0 / five * DROP / 1000;\n    first = String(perDay, 1) + \" litre/gun\";\n    second = String(perDay * 365, 0) + \" litre/yil\";\n  }\n  lcd.clear();\n  lcd.print(first);\n  lcd.setCursor(0, 1);\n  lcd.print(second);\n  Serial.println(first + \"  \" + second);\n  delay(500);\n}\n",
+  "en": "#include <LiquidCrystal_I2C.h>\n\nconst float DROP = 0.05;            // millilitres in a drop\nconst int N = 6;\n\nLiquidCrystal_I2C lcd(0x27, 16, 2);\nvolatile unsigned long times[N];    // when the last six drops fell\nvolatile unsigned int drops = 0;\n\nvoid drop() {\n  unsigned long now = millis();\n  if (drops > 0 && now - times[(drops - 1) % N] < 30) return;     // the same drop\n  times[drops % N] = now;\n  drops++;\n}\n\nvoid setup() {\n  Serial.begin(9600);\n  lcd.init();\n  lcd.backlight();\n  pinMode(2, INPUT);\n  attachInterrupt(digitalPinToInterrupt(2), drop, RISING);\n}\n\nvoid loop() {\n  unsigned int count = drops;\n  String first = \"Waiting for drops\";\n  String second = \"\";\n  if (count > 0 && millis() - times[(count - 1) % N] > 10000) {\n    first = \"The tap is shut\";\n  } else if (count >= N) {\n    unsigned long five = times[(count - 1) % N] - times[count % N];   // five gaps, ms\n    float perDay = 5 * 86400000.0 / five * DROP / 1000;\n    first = String(perDay, 1) + \" litres/day\";\n    second = String(perDay * 365, 0) + \" litres/year\";\n  }\n  lcd.clear();\n  lcd.print(first);\n  lcd.setCursor(0, 1);\n  lcd.print(second);\n  Serial.println(first + \"  \" + second);\n  delay(500);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Musluk ip gibi ince akarsa devre ne gösterir?",
+    "en": "What does the circuit show if the water runs in a thin stream?"
+   },
+   "answer": {
+    "tr": "Işık sürekli kesik kalır, OUT hiç yeniden yükselmez ve 10 saniye sonra \"Musluk kapalı\" yazar. Yani en kötü kaçakta yanılır. Böyle bir sayacın neyi göremediğini bilmek de ölçümün parçasıdır.",
+    "en": "The light stays broken, OUT never goes up again, and after 10 seconds it says that the tap is shut. So it is wrong in the worst case of all. Knowing what a counter cannot see is part of measuring."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "gate": {
+     "sense": {
+      "touch": 0
+     }
+    }
+   },
+   "run": 1.6,
+   "shows": {
+    "lcd": [
+     "Waiting for drop"
+    ]
+   }
+  },
+  {
+   "hold": {
+    "gate": {
+     "sense": {
+      "touch": 1
+     }
+    }
+   },
+   "run": 0.01
+  },
+  {
+   "hold": {
+    "gate": {
+     "sense": {
+      "touch": 0
+     }
+    }
+   },
+   "run": 0.99
+  },
+  {
+   "hold": {
+    "gate": {
+     "sense": {
+      "touch": 1
+     }
+    }
+   },
+   "run": 0.01
+  },
+  {
+   "hold": {
+    "gate": {
+     "sense": {
+      "touch": 0
+     }
+    }
+   },
+   "run": 0.99
+  },
+  {
+   "hold": {
+    "gate": {
+     "sense": {
+      "touch": 1
+     }
+    }
+   },
+   "run": 0.01
+  },
+  {
+   "hold": {
+    "gate": {
+     "sense": {
+      "touch": 0
+     }
+    }
+   },
+   "run": 0.99
+  },
+  {
+   "hold": {
+    "gate": {
+     "sense": {
+      "touch": 1
+     }
+    }
+   },
+   "run": 0.01
+  },
+  {
+   "hold": {
+    "gate": {
+     "sense": {
+      "touch": 0
+     }
+    }
+   },
+   "run": 0.99
+  },
+  {
+   "hold": {
+    "gate": {
+     "sense": {
+      "touch": 1
+     }
+    }
+   },
+   "run": 0.01
+  },
+  {
+   "hold": {
+    "gate": {
+     "sense": {
+      "touch": 0
+     }
+    }
+   },
+   "run": 0.99
+  },
+  {
+   "hold": {
+    "gate": {
+     "sense": {
+      "touch": 1
+     }
+    }
+   },
+   "run": 0.01
+  },
+  {
+   "hold": {
+    "gate": {
+     "sense": {
+      "touch": 0
+     }
+    }
+   },
+   "run": 0.99
+  },
+  {
+   "run": 0.6,
+   "said": "4.3 litres/day  1577 litres/year",
+   "shows": {
+    "lcd": [
+     "4.3 litres/day",
+     "1577 litres/year"
+    ]
+   }
+  },
+  {
+   "hold": {
+    "gate": {
+     "sense": {
+      "touch": 1
+     }
+    }
+   },
+   "run": 0.01
+  },
+  {
+   "hold": {
+    "gate": {
+     "sense": {
+      "touch": 0
+     }
+    }
+   },
+   "run": 0.39
+  },
+  {
+   "hold": {
+    "gate": {
+     "sense": {
+      "touch": 1
+     }
+    }
+   },
+   "run": 0.01
+  },
+  {
+   "hold": {
+    "gate": {
+     "sense": {
+      "touch": 0
+     }
+    }
+   },
+   "run": 0.39
+  },
+  {
+   "hold": {
+    "gate": {
+     "sense": {
+      "touch": 1
+     }
+    }
+   },
+   "run": 0.01
+  },
+  {
+   "hold": {
+    "gate": {
+     "sense": {
+      "touch": 0
+     }
+    }
+   },
+   "run": 0.39
+  },
+  {
+   "hold": {
+    "gate": {
+     "sense": {
+      "touch": 1
+     }
+    }
+   },
+   "run": 0.01
+  },
+  {
+   "hold": {
+    "gate": {
+     "sense": {
+      "touch": 0
+     }
+    }
+   },
+   "run": 0.39
+  },
+  {
+   "hold": {
+    "gate": {
+     "sense": {
+      "touch": 1
+     }
+    }
+   },
+   "run": 0.01
+  },
+  {
+   "hold": {
+    "gate": {
+     "sense": {
+      "touch": 0
+     }
+    }
+   },
+   "run": 0.39
+  },
+  {
+   "hold": {
+    "gate": {
+     "sense": {
+      "touch": 1
+     }
+    }
+   },
+   "run": 0.01
+  },
+  {
+   "hold": {
+    "gate": {
+     "sense": {
+      "touch": 0
+     }
+    }
+   },
+   "run": 0.39
+  },
+  {
+   "run": 0.5,
+   "said": "10.8 litres/day  3942 litres/year"
+  },
+  {
+   "run": 10.2,
+   "shows": {
+    "lcd": [
+     "The tap is shut"
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,403 @@
+{
+ "id": "how-far-is-the-storm",
+ "order": 743,
+ "minutes": 25,
+ "topic": "sensors",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Fırtına ne kadar uzakta?",
+  "en": "How far is the storm?"
+ },
+ "summary": {
+  "tr": "Şimşeği görür, gök gürültüsünü duyar ve aradaki saniyelerden fırtınanın uzaklığını bulur.",
+  "en": "It sees the lightning, hears the thunder and works out from the seconds in between how far away the storm is."
+ },
+ "project": {
+  "format": 1,
+  "name": "How far is the storm?",
+  "items": [
+   {
+    "uid": "esp",
+    "item": "adafruit/feather-esp32-s3-tft",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     -29.9,
+     46.86
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "eye",
+    "item": "seeed/grove-light",
+    "at": [
+     78.1,
+     62.095
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "ear",
+    "item": "adafruit/max9814-mic",
+    "at": [
+     -79.3,
+     66.96
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "esp",
+     "3V3_2"
+    ],
+    "to": [
+     "bb",
+     "R+10"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "esp",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "R-11"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "R+25"
+    ],
+    "to": [
+     "eye",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "R-25"
+    ],
+    "to": [
+     "eye",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "R+1"
+    ],
+    "to": [
+     "ear",
+     "VDD"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "R-1"
+    ],
+    "to": [
+     "ear",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "esp",
+     "A5"
+    ],
+    "to": [
+     "bb",
+     "j27"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "i27"
+    ],
+    "to": [
+     "eye",
+     "SIG"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "esp",
+     "A4"
+    ],
+    "to": [
+     "bb",
+     "j5"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "i5"
+    ],
+    "to": [
+     "ear",
+     "OUT"
+    ],
+    "color": "yellow"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Işık hemen gelir, ses yolda kalır",
+    "en": "Light is instant, sound takes its time"
+   },
+   "text": {
+    "tr": "Şimşekle gürültü aynı anda doğar. Işık sana bir anda ulaşır, ses ise saniyede 343 metre yürür: 3 saniye yaklaşık 1 kilometredir. Program şimşeği görünce saati başlatır, gürültüyü duyunca durdurur.",
+    "en": "Lightning and thunder are born at the same moment. The light reaches you at once, but sound travels 343 metres a second: 3 seconds are about 1 kilometre. The program starts its clock at the flash and stops it at the thunder."
+   },
+   "pins": [
+    [
+     "eye",
+     "SIG"
+    ],
+    [
+     "ear",
+     "OUT"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Farka bakan göz",
+    "en": "An eye for changes"
+   },
+   "text": {
+    "tr": "Akşam ışığı yavaşça azalır, şimşek ise bir anda parlar. Program alışılmış ışığı izler ve birden çok daha parlak olan bir şey arar. Bu sensör loş ışık içindir, 20 lüksten sonra doyar: devreyi gece, lambası kapalı bir odada kullan.",
+    "en": "The evening light fades slowly, but lightning is sudden. The program follows the usual light and looks for something that is suddenly much brighter. This sensor is made for dim light and is full at 20 lux, so use the circuit at night in a room with the lamp off."
+   },
+   "pins": [
+    [
+     "esp",
+     "A5"
+    ],
+    [
+     "eye",
+     "VCC"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Sesi salınımından tanı",
+    "en": "Know a sound by its swing"
+   },
+   "text": {
+    "tr": "Mikrofonun gerilimi sesle aşağı yukarı salınır, ortalaması hiç değişmez. Program 20 milisaniye boyunca en büyük ve en küçük değeri bulur; aradaki fark sesin gücüdür. Mikrofonu pencereye yakın koy, televizyondan uzak tut.",
+    "en": "The voltage of the microphone swings up and down with the sound while its mean stays the same. For 20 milliseconds the program looks for the highest and the lowest value; the difference is the loudness. Put the microphone near the window and away from the television."
+   },
+   "pins": [
+    [
+     "ear",
+     "OUT"
+    ],
+    [
+     "esp",
+     "A4"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "30 saniye kuralı",
+    "en": "The 30 second rule"
+   },
+   "text": {
+    "tr": "Masada ışığı 1'den 100'e çıkarıp indir, 3 saniye bekle, sonra sesi 80 yap. Gerçekte süre 30 saniyeden azsa fırtına 10 kilometreden yakındır: içeri gir, son gürültüden sonra yarım saat bekle. Deneyi pencere kapalıyken, içeriden yap.",
+    "en": "On the desk raise the light from 1 to 100 and back, wait 3 seconds and set the sound to 80. In a real storm, less than 30 seconds means it is closer than 10 kilometres: go inside and stay there until half an hour after the last thunder. Do this experiment indoors with the window shut."
+   },
+   "pins": [
+    [
+     "esp",
+     "3V3_2"
+    ],
+    [
+     "esp",
+     "GND"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <SPI.h>\n#include <Adafruit_GFX.h>\n#include <Adafruit_ST7789.h>\n\nconst float SOUND = 0.343;              // kilometre, saniyede\n\nAdafruit_ST7789 screen(TFT_CS, TFT_DC, TFT_RST);\nfloat usual = 0;                        // alışılmış ışık\nbool counting = false;\nunsigned long flash = 0;\nfloat before = 0;                       // önceki uzaklık, km\n\nint loudness() {\n  int low = 4095, high = 0;\n  for (unsigned long start = millis(); millis() - start < 20;) {\n    int value = analogRead(A4);\n    low = min(low, value);\n    high = max(high, value);\n  }\n  return high - low;\n}\n\nvoid show(float km, const char *word, int color) {\n  screen.fillScreen(ST77XX_BLACK);\n  screen.setTextColor(color);\n  screen.setTextSize(5);\n  screen.setCursor(10, 20);\n  screen.print(km, 1);\n  screen.print(\" km\");\n  screen.setTextSize(3);\n  screen.setCursor(10, 85);\n  screen.print(word);\n  Serial.print(km, 1);\n  Serial.print(\" km, \");\n  Serial.println(word);\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(TFT_I2C_POWER, OUTPUT);\n  digitalWrite(TFT_I2C_POWER, HIGH);\n  pinMode(TFT_BACKLITE, OUTPUT);\n  digitalWrite(TFT_BACKLITE, HIGH);\n  delay(10);\n  screen.init(135, 240);\n  screen.setRotation(3);\n  screen.fillScreen(ST77XX_BLACK);\n  usual = analogRead(A5);\n}\n\nvoid loop() {\n  int light = analogRead(A5);\n  if (light > usual + 800) {\n    if (!counting) Serial.println(\"Şimşek\");\n    counting = true;\n    flash = millis();\n  }\n  usual += (light - usual) * 0.1;\n\n  if (loudness() > 500 && counting) {\n    float km = (millis() - flash) / 1000.0 * SOUND;\n    bool closer = before > 0 && km < before;\n    show(km, closer ? \"Yaklasiyor\" : \"Izle\", closer ? ST77XX_RED : ST77XX_YELLOW);\n    before = km;\n    counting = false;\n  }\n  if (counting && millis() - flash > 60000) counting = false;      // 20 km'den uzağı duyulmaz\n}\n",
+  "en": "#include <SPI.h>\n#include <Adafruit_GFX.h>\n#include <Adafruit_ST7789.h>\n\nconst float SOUND = 0.343;              // kilometres per second\n\nAdafruit_ST7789 screen(TFT_CS, TFT_DC, TFT_RST);\nfloat usual = 0;                        // the usual light\nbool counting = false;\nunsigned long flash = 0;\nfloat before = 0;                       // the last distance, km\n\nint loudness() {\n  int low = 4095, high = 0;\n  for (unsigned long start = millis(); millis() - start < 20;) {\n    int value = analogRead(A4);\n    low = min(low, value);\n    high = max(high, value);\n  }\n  return high - low;\n}\n\nvoid show(float km, const char *word, int color) {\n  screen.fillScreen(ST77XX_BLACK);\n  screen.setTextColor(color);\n  screen.setTextSize(5);\n  screen.setCursor(10, 20);\n  screen.print(km, 1);\n  screen.print(\" km\");\n  screen.setTextSize(3);\n  screen.setCursor(10, 85);\n  screen.print(word);\n  Serial.print(km, 1);\n  Serial.print(\" km, \");\n  Serial.println(word);\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(TFT_I2C_POWER, OUTPUT);\n  digitalWrite(TFT_I2C_POWER, HIGH);\n  pinMode(TFT_BACKLITE, OUTPUT);\n  digitalWrite(TFT_BACKLITE, HIGH);\n  delay(10);\n  screen.init(135, 240);\n  screen.setRotation(3);\n  screen.fillScreen(ST77XX_BLACK);\n  usual = analogRead(A5);\n}\n\nvoid loop() {\n  int light = analogRead(A5);\n  if (light > usual + 800) {\n    if (!counting) Serial.println(\"Flash\");\n    counting = true;\n    flash = millis();\n  }\n  usual += (light - usual) * 0.1;\n\n  if (loudness() > 500 && counting) {\n    float km = (millis() - flash) / 1000.0 * SOUND;\n    bool closer = before > 0 && km < before;\n    show(km, closer ? \"Coming closer\" : \"Watch it\", closer ? ST77XX_RED : ST77XX_YELLOW);\n    before = km;\n    counting = false;\n  }\n  if (counting && millis() - flash > 60000) counting = false;      // beyond 20 km nobody hears it\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Kapı çarpınca da ses gelir. Program niçin çoğu zaman aldanmaz?",
+    "en": "A slamming door is loud too. Why does it usually not fool the program?"
+   },
+   "answer": {
+    "tr": "Çünkü ses ancak şimşekten sonra dinlenir; şimşek yoksa saat durur ve gürültü bir şey ölçmez. Şimşeğin hemen ardından çarpan kapı ise onu aldatır. Bu yüzden tek ölçüme değil, birkaçının gidişine bak.",
+    "en": "Because it only listens after a flash. Without one the clock is not running and a noise measures nothing. A door that slams right after lightning does fool it, so do not trust one reading but look at several in a row."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "eye": {
+     "sense": {
+      "lux": 1
+     }
+    },
+    "ear": {
+     "sense": {
+      "loudness": 5
+     }
+    }
+   },
+   "run": 1.5,
+   "unsaid": [
+    "Flash",
+    "km"
+   ]
+  },
+  {
+   "hold": {
+    "ear": {
+     "sense": {
+      "loudness": 80
+     }
+    }
+   },
+   "run": 0.3,
+   "unsaid": "km"
+  },
+  {
+   "hold": {
+    "ear": {
+     "sense": {
+      "loudness": 5
+     }
+    }
+   },
+   "run": 0.3
+  },
+  {
+   "hold": {
+    "eye": {
+     "sense": {
+      "lux": 100
+     }
+    }
+   },
+   "run": 0.08,
+   "said": "Flash"
+  },
+  {
+   "hold": {
+    "eye": {
+     "sense": {
+      "lux": 1
+     }
+    }
+   },
+   "run": 2.92,
+   "unsaid": "km"
+  },
+  {
+   "hold": {
+    "ear": {
+     "sense": {
+      "loudness": 80
+     }
+    }
+   },
+   "run": 0.4,
+   "said": "1.0 km, Watch it",
+   "drawn": {
+    "esp": [
+     3,
+     40
+    ]
+   }
+  },
+  {
+   "hold": {
+    "ear": {
+     "sense": {
+      "loudness": 5
+     }
+    }
+   },
+   "run": 1
+  },
+  {
+   "hold": {
+    "eye": {
+     "sense": {
+      "lux": 100
+     }
+    }
+   },
+   "run": 0.08,
+   "said": "Flash"
+  },
+  {
+   "hold": {
+    "eye": {
+     "sense": {
+      "lux": 1
+     }
+    }
+   },
+   "run": 1.42
+  },
+  {
+   "hold": {
+    "ear": {
+     "sense": {
+      "loudness": 80
+     }
+    }
+   },
+   "run": 0.4,
+   "said": "0.5 km, Coming closer",
+   "changed": [
+    "esp"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,477 @@
+{
+ "id": "best-job-for-a-solar-cell",
+ "order": 865,
+ "minutes": 45,
+ "topic": "power",
+ "level": "advanced",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Güneş pilinin en iyi noktası",
+  "en": "A solar panel's best point"
+ },
+ "summary": {
+  "tr": "Düğmeyi çevirip güneş panelinden en çok gücü aldığın yeri ararsın; ekran gücü bir dikdörtgen olarak çizer.",
+  "en": "Turn a knob and look for the spot where a solar panel gives the most power; the display draws the power as a rectangle."
+ },
+ "project": {
+  "format": 1,
+  "name": "A solar panel's best point",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-830",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "pico",
+    "item": "raspberry-pi/pico",
+    "at": [
+     16.79,
+     1.15
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "load",
+    "item": "generic/potentiometer",
+    "at": [
+     135.27,
+     17.81
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 5000
+    }
+   },
+   {
+    "uid": "panel",
+    "item": "voltaic/p122-solar-panel",
+    "at": [
+     108.55,
+     -74.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "meter",
+    "item": "generic/ina219-module",
+    "at": [
+     71.85,
+     -44
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "oled",
+    "item": "generic/ssd1306-128x64-i2c",
+    "at": [
+     23.9,
+     74.6
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "j5"
+    ],
+    "to": [
+     "bb",
+     "R+3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "a3"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "R+18"
+    ],
+    "to": [
+     "bb",
+     "L+18"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "a6"
+    ],
+    "to": [
+     "oled",
+     "SDA"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "b7"
+    ],
+    "to": [
+     "oled",
+     "SCL"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "oled",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "L+11"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "oled",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "L-10"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "j17"
+    ],
+    "to": [
+     "meter",
+     "SDA"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "j16"
+    ],
+    "to": [
+     "meter",
+     "SCL"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "meter",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "R+24"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "j13"
+    ],
+    "to": [
+     "bb",
+     "R-10"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "meter",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "R-23"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "R-26"
+    ],
+    "to": [
+     "bb",
+     "R-25"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "panel",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "R-44"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "panel",
+     "+"
+    ],
+    "to": [
+     "meter",
+     "VIN+2"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "meter",
+     "VIN-2"
+    ],
+    "to": [
+     "bb",
+     "a55"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "bb",
+     "L-25"
+    ],
+    "to": [
+     "bb",
+     "L-26"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w18",
+    "from": [
+     "bb",
+     "a54"
+    ],
+    "to": [
+     "bb",
+     "L-44"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Panel, ölçer, yük",
+    "en": "Panel, meter, load"
+   },
+   "text": {
+    "tr": "Akım panelin artısından çıkar, INA219'un içinden geçer, potansiyometrede ısıya dönüşür ve eksiye döner. Potansiyometre burada panelin \"işi\"dir.",
+    "en": "The current leaves the plus of the panel, goes through the INA219, turns into heat in the potentiometer and comes back to minus. Here the potentiometer is the job that the panel does."
+   },
+   "pins": [
+    [
+     "panel",
+     "+"
+    ],
+    [
+     "panel",
+     "-"
+    ],
+    [
+     "meter",
+     "VIN+2"
+    ],
+    [
+     "meter",
+     "VIN-2"
+    ],
+    [
+     "load",
+     "2"
+    ],
+    [
+     "load",
+     "1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Pencere ışığı yeter",
+    "en": "Window light is enough"
+   },
+   "text": {
+    "tr": "Paneli aydınlık bir pencerenin önüne koy, doğrudan güneşe değil. Bu potansiyometreden en çok 3 mA geçebilir; öğle güneşinde panel 57 mA verir ve onu yakar.",
+    "en": "Put the panel at a bright window, not straight in the sun. No more than 3 mA may flow through this potentiometer; in the midday sun the panel gives 57 mA and would burn it."
+   },
+   "pins": [
+    [
+     "panel",
+     "+"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Dikdörtgen",
+    "en": "The rectangle"
+   },
+   "text": {
+    "tr": "Ekranda sağa doğru gerilim, yukarı doğru akım vardır. Güç, ikisinin çarpımıdır; yani dikdörtgenin alanı. Düğmeyi çevirirken bıraktığı noktalar panelin eğrisini çizer.",
+    "en": "On the display the voltage goes to the right and the current upwards. Power is one times the other, so it is the area of the rectangle. The dots it leaves while you turn the knob draw the curve of the panel."
+   },
+   "pins": [
+    [
+     "oled",
+     "SDA"
+    ],
+    [
+     "oled",
+     "SCL"
+    ],
+    [
+     "meter",
+     "SDA"
+    ],
+    [
+     "meter",
+     "SCL"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "En büyüğünü bul",
+    "en": "Find the biggest one"
+   },
+   "text": {
+    "tr": "Bir uçta akım çok ama gerilim azdır: dikdörtgen ince uzun. Öbür uçta gerilim çok ama akım azdır: dikdörtgen yassı. En büyüğü eğrinin dirseğindedir. Çatıdaki panellerde bu yeri bir cihaz durmadan arar.",
+    "en": "At one end there is much current but little voltage: a tall, thin rectangle. At the other end much voltage but little current: a flat one. The biggest sits at the bend of the curve. For panels on a roof a device looks for this spot all day long."
+   }
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "from time import sleep_ms\nfrom ustruct import unpack\nfrom machine import I2C, Pin\nfrom ssd1306 import SSD1306_I2C\n\nMETER = 0x40\n\noled = SSD1306_I2C(128, 64, I2C(0, sda=Pin(4), scl=Pin(5), freq=400000))\nwires = I2C(1, sda=Pin(18), scl=Pin(19), freq=400000)\ndots = set()\nbest = 0\n\n\ndef measure():\n    shunt = unpack(\">h\", wires.readfrom_mem(METER, 1, 2))[0]\n    bus = unpack(\">H\", wires.readfrom_mem(METER, 2, 2))[0]\n    return (bus >> 3) * 0.004, shunt * 0.1  # volt ve miliamper\n\n\nwhile True:\n    volts, milliamps = measure()\n    power = volts * milliamps\n    best = max(best, power)\n    x = min(int(volts * 20), 127)\n    y = max(63 - int(milliamps * 20), 0)  # en üst sıra: 3 mA\n    dots.add((x, y))\n\n    oled.fill(0)\n    oled.rect(0, y, x + 1, 64 - y, 1)  # alanı güçtür\n    for dot in dots:\n        oled.pixel(dot[0], dot[1], 1)\n    oled.text(\"{:.1f} mW\".format(power), 56, 0)\n    oled.show()\n    print(\"{:.2f} V x {:.1f} mA = {:.1f} mW, en iyi {:.1f}\".format(volts, milliamps, power, best))\n    sleep_ms(200)\n",
+  "en": "from time import sleep_ms\nfrom ustruct import unpack\nfrom machine import I2C, Pin\nfrom ssd1306 import SSD1306_I2C\n\nMETER = 0x40\n\noled = SSD1306_I2C(128, 64, I2C(0, sda=Pin(4), scl=Pin(5), freq=400000))\nwires = I2C(1, sda=Pin(18), scl=Pin(19), freq=400000)\ndots = set()\nbest = 0\n\n\ndef measure():\n    shunt = unpack(\">h\", wires.readfrom_mem(METER, 1, 2))[0]\n    bus = unpack(\">H\", wires.readfrom_mem(METER, 2, 2))[0]\n    return (bus >> 3) * 0.004, shunt * 0.1  # volts and milliamps\n\n\nwhile True:\n    volts, milliamps = measure()\n    power = volts * milliamps\n    best = max(best, power)\n    x = min(int(volts * 20), 127)\n    y = max(63 - int(milliamps * 20), 0)  # the top row is 3 mA\n    dots.add((x, y))\n\n    oled.fill(0)\n    oled.rect(0, y, x + 1, 64 - y, 1)  # its area is the power\n    for dot in dots:\n        oled.pixel(dot[0], dot[1], 1)\n    oled.text(\"{:.1f} mW\".format(power), 56, 0)\n    oled.show()\n    print(\"{:.2f} V x {:.1f} mA = {:.1f} mW, best {:.1f}\".format(volts, milliamps, power, best))\n    sleep_ms(200)\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Panelin iki ucunu birleştirirsen en büyük akım geçer. Neden yine de hiç güç alamazsın?",
+    "en": "Join the two ends of the panel and the biggest current flows. Why do you still get no power?"
+   },
+   "answer": {
+    "tr": "Güç = gerilim x akım. İki uç birleşince aralarında gerilim kalmaz; sıfırla çarpılan her akım sıfır güç eder.",
+    "en": "Power = voltage x current. When the ends touch there is no voltage between them, and any current times zero is zero."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "panel": {
+     "sense": {
+      "lux": 6000
+     }
+    },
+    "load": {
+     "turned": 0.04
+    }
+   },
+   "run": 1,
+   "said": "= 1.",
+   "unsaid": "best 8.",
+   "milliamps": {
+    "load.2": [
+     2.8,
+     2.95
+    ]
+   },
+   "volts": {
+    "load.2": [
+     0.56,
+     0.59
+    ]
+   }
+  },
+  {
+   "hold": {
+    "load": {
+     "turned": 0.292
+    }
+   },
+   "run": 0.6,
+   "said": [
+    "= 8.",
+    "best 8."
+   ],
+   "volts": {
+    "load.2": [
+     3.4,
+     3.7
+    ]
+   },
+   "drawn": {
+    "oled": [
+     2,
+     8
+    ]
+   }
+  },
+  {
+   "hold": {
+    "load": {
+     "turned": 0.9
+    }
+   },
+   "run": 0.6,
+   "said": [
+    "= 4.",
+    "best 8."
+   ],
+   "volts": {
+    "load.2": [
+     4.4,
+     4.6
+    ]
+   }
+  }
+ ]
+}

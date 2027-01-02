@@ -1,0 +1,480 @@
+{
+ "id": "menu-that-remembers",
+ "order": 762,
+ "minutes": 45,
+ "topic": "displays",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Hatırlayan ayar menüsü",
+  "en": "A menu that remembers"
+ },
+ "summary": {
+  "tr": "Lambanın parlaklığı, süresi ve sönüşü tek düğmeyle küçük ekrandan ayarlanır; elektrik kesilse de unutulmaz.",
+  "en": "One knob and a small display set how bright a lamp is, how long it stays on and how it goes out; a power cut does not wipe it."
+ },
+ "project": {
+  "format": 1,
+  "name": "A menu that remembers",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "esp",
+    "item": "heltec/wifi-lora-32-v3",
+    "at": [
+     15.25,
+     -62.25
+    ],
+    "rot": 90
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     22.35,
+     14.42
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 100
+    }
+   },
+   {
+    "uid": "lamp",
+    "item": "generic/led-5mm",
+    "at": [
+     28.94,
+     23.04
+    ],
+    "rot": 180,
+    "props": {
+     "color": "yellow"
+    }
+   },
+   {
+    "uid": "knob",
+    "item": "bourns/pec11r-4220f-s0024",
+    "at": [
+     77.5,
+     -39.05
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "esp",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "R-2"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "esp",
+     "GPIO33"
+    ],
+    "to": [
+     "bb",
+     "j8"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "j11"
+    ],
+    "to": [
+     "bb",
+     "R-9"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "esp",
+     "GPIO47"
+    ],
+    "to": [
+     "knob",
+     "A"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "esp",
+     "GPIO48"
+    ],
+    "to": [
+     "knob",
+     "B"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "R-21"
+    ],
+    "to": [
+     "knob",
+     "C"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "esp",
+     "GPIO7"
+    ],
+    "to": [
+     "knob",
+     "1"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "esp",
+     "GND1"
+    ],
+    "to": [
+     "knob",
+     "2"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Ekranı üstünde bir kart",
+    "en": "A board with its display"
+   },
+   "text": {
+    "tr": "Bu ESP32-S3 kartının OLED ekranı 17, 18 ve 21 numaralı pinlere içeriden bağlıdır; kablo gerekmez. Yalnız gücünü program açar: GPIO36 0 olunca ekran çalışır.",
+    "en": "The OLED display of this ESP32-S3 board is wired inside to pins 17, 18 and 21, so it needs no wires. Only its power waits for the program: the display works while GPIO36 is 0."
+   },
+   "pins": [
+    [
+     "esp",
+     "GPIO36"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Lamba yerine bir LED",
+    "en": "An LED for the lamp"
+   },
+   "text": {
+    "tr": "GPIO33, 100 Ω üzerinden sarı LED'i yakar: yaklaşık 11 mA, pin için rahat bir akım. Gerçek bir lambada bu pin bir MOSFET modülünü sürer.",
+    "en": "GPIO33 drives the yellow LED through 100 Ω: about 11 mA, easy for the pin. With a real lamp this pin would drive a MOSFET module."
+   },
+   "pins": [
+    [
+     "r1",
+     "1"
+    ],
+    [
+     "r1",
+     "2"
+    ],
+    [
+     "lamp",
+     "A"
+    ],
+    [
+     "lamp",
+     "K"
+    ],
+    [
+     "esp",
+     "GPIO33"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Dönen düğme",
+    "en": "The turning knob"
+   },
+   "text": {
+    "tr": "Döner kodlayıcının içinde iki anahtar vardır: A ve B. Sağa çevirince önce A, sola çevirince önce B değişir; program yönü buradan anlar. C GND'ye gider. Arkadaki iki bacak, mile basınca birleşen düğmedir.",
+    "en": "A rotary encoder has two switches inside, A and B. Turned to the right A changes first, turned to the left B does; that is how the program knows the direction. C goes to GND. The two legs at the back are a button that closes when you press the shaft."
+   },
+   "pins": [
+    [
+     "knob",
+     "A"
+    ],
+    [
+     "knob",
+     "B"
+    ],
+    [
+     "knob",
+     "C"
+    ],
+    [
+     "knob",
+     "1"
+    ],
+    [
+     "knob",
+     "2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Menü bir tablodur",
+    "en": "The menu is a table"
+   },
+   "text": {
+    "tr": "Her satır bir ayardır: adı, değeri, en azı, en çoğu, adımı ve birimi. Çizen ve değiştiren program satırların ne olduğunu bilmez. Yeni bir ayar için tabloya bir satır eklemen yeter.",
+    "en": "Every line is a setting: its name, value, least, most, step and unit. The program that draws and changes them does not know what they mean. For a new setting you add one line to the table."
+   },
+   "pins": [
+    [
+     "esp",
+     "GPIO7"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Yalnız bitince kaydet",
+    "en": "Save only at the end"
+   },
+   "text": {
+    "tr": "Ayarlar çipin flash belleğinde durur ve elektrik kesilince silinmez. Ama bir göz yaklaşık 100.000 yazmaya dayanır. Bu yüzden program her tıkta değil, yalnız basıp ayardan çıkınca yazar.",
+    "en": "The settings live in the flash memory of the chip, and a power cut does not erase them. But a cell of it stands about 100,000 writes. So the program does not write at every click, only when you press and leave the setting."
+   },
+   "pins": [
+    [
+     "knob",
+     "1"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <Wire.h>\n#include <U8g2lib.h>\n#include <Encoder.h>\n#include <Preferences.h>\n\nconst int SCREEN_POWER = 36;\nconst int LAMP = 33;\nconst int BUTTON = 7;\n\nU8G2_SSD1306_128X64_NONAME_F_HW_I2C screen(U8G2_R0, 21, 18, 17);   // RESET, SCL, SDA\nEncoder knob(48, 47);                  // önce B yazılır: sağa çevirince sayı artsın\nPreferences memory;\n\nstruct Setting {\n  const char* key;                     // bellekteki adı\n  const char* name;\n  int value, least, most, step;\n  const char* unit;\n};\n\nSetting menu[] = {\n  {\"bright\", \"Parlaklık\", 60, 10, 100, 10, \"%\"},\n  {\"stay\", \"Açık kalma\", 20, 5, 60, 5, \"sn\"},\n  {\"soft\", \"Yumuşak sönme\", 1, 0, 1, 1, \"\"},\n};\nconst int COUNT = sizeof(menu) / sizeof(menu[0]);\n\nint chosen = 0;\nbool editing = false;\nlong lastClicks = 0;\nunsigned long touched = 0;             // düğmeye en son ne zaman dokunuldu?\n\nvoid draw() {\n  screen.clearBuffer();\n  for (int i = 0; i < COUNT; i++) {\n    int y = i * 21;\n    if (i == chosen) screen.drawBox(0, y, 128, 20);\n    screen.setDrawColor(i == chosen ? 0 : 1);\n    screen.drawUTF8(3, y + 14, menu[i].name);\n\n    String value = String(menu[i].value) + \" \" + menu[i].unit;\n    if (menu[i].most == 1) value = menu[i].value ? \"evet\" : \"hayır\";\n    if (editing && i == chosen) value = \"<\" + value + \">\";\n    screen.drawUTF8(125 - screen.getUTF8Width(value.c_str()), y + 14, value.c_str());\n    screen.setDrawColor(1);\n  }\n  screen.sendBuffer();\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(BUTTON, INPUT_PULLUP);\n  pinMode(SCREEN_POWER, OUTPUT);\n  digitalWrite(SCREEN_POWER, LOW);     // ekranın gücü gelsin\n  delay(20);\n  screen.begin();\n  screen.setFont(u8g2_font_7x13_te);\n  memory.begin(\"lamp\");\n  for (Setting& s : menu) s.value = memory.getInt(s.key, s.value);\n  draw();\n}\n\nvoid loop() {\n  long clicks = knob.read() / 4;       // bir tık dört adımdır\n  if (clicks != lastClicks) {\n    int turned = clicks - lastClicks;\n    lastClicks = clicks;\n    touched = millis();\n    Setting& s = menu[chosen];\n    if (editing) s.value = constrain(s.value + turned * s.step, s.least, s.most);\n    else chosen = constrain(chosen + turned, 0, COUNT - 1);\n    draw();\n  }\n\n  if (digitalRead(BUTTON) == LOW) {\n    touched = millis();\n    editing = !editing;\n    Setting& s = menu[chosen];\n    if (!editing && memory.getInt(s.key, -1) != s.value) {\n      memory.putInt(s.key, s.value);\n      Serial.printf(\"kaydedildi: %s = %d\\n\", s.key, s.value);\n    }\n    draw();\n    while (digitalRead(BUTTON) == LOW) delay(10);\n    delay(20);\n  }\n\n  // Süre dolunca söner; istenirse bir saniyede yavaşça\n  long late = (long)(millis() - touched) - menu[1].value * 1000L;\n  long share = late < 0 ? 1000 : menu[2].value ? max(1000 - late, 0L) : 0;\n  analogWrite(LAMP, menu[0].value * 255 / 100 * share / 1000);\n  delay(5);\n}\n",
+  "en": "#include <Wire.h>\n#include <U8g2lib.h>\n#include <Encoder.h>\n#include <Preferences.h>\n\nconst int SCREEN_POWER = 36;\nconst int LAMP = 33;\nconst int BUTTON = 7;\n\nU8G2_SSD1306_128X64_NONAME_F_HW_I2C screen(U8G2_R0, 21, 18, 17);   // RESET, SCL, SDA\nEncoder knob(48, 47);                  // B first: turning right counts up\nPreferences memory;\n\nstruct Setting {\n  const char* key;                     // its name in the memory\n  const char* name;\n  int value, least, most, step;\n  const char* unit;\n};\n\nSetting menu[] = {\n  {\"bright\", \"Brightness\", 60, 10, 100, 10, \"%\"},\n  {\"stay\", \"Stays on\", 20, 5, 60, 5, \"s\"},\n  {\"soft\", \"Soft end\", 1, 0, 1, 1, \"\"},\n};\nconst int COUNT = sizeof(menu) / sizeof(menu[0]);\n\nint chosen = 0;\nbool editing = false;\nlong lastClicks = 0;\nunsigned long touched = 0;             // when was the knob last touched?\n\nvoid draw() {\n  screen.clearBuffer();\n  for (int i = 0; i < COUNT; i++) {\n    int y = i * 21;\n    if (i == chosen) screen.drawBox(0, y, 128, 20);\n    screen.setDrawColor(i == chosen ? 0 : 1);\n    screen.drawUTF8(3, y + 14, menu[i].name);\n\n    String value = String(menu[i].value) + \" \" + menu[i].unit;\n    if (menu[i].most == 1) value = menu[i].value ? \"yes\" : \"no\";\n    if (editing && i == chosen) value = \"<\" + value + \">\";\n    screen.drawUTF8(125 - screen.getUTF8Width(value.c_str()), y + 14, value.c_str());\n    screen.setDrawColor(1);\n  }\n  screen.sendBuffer();\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(BUTTON, INPUT_PULLUP);\n  pinMode(SCREEN_POWER, OUTPUT);\n  digitalWrite(SCREEN_POWER, LOW);     // power for the display\n  delay(20);\n  screen.begin();\n  screen.setFont(u8g2_font_7x13_te);\n  memory.begin(\"lamp\");\n  for (Setting& s : menu) s.value = memory.getInt(s.key, s.value);\n  draw();\n}\n\nvoid loop() {\n  long clicks = knob.read() / 4;       // one click is four steps\n  if (clicks != lastClicks) {\n    int turned = clicks - lastClicks;\n    lastClicks = clicks;\n    touched = millis();\n    Setting& s = menu[chosen];\n    if (editing) s.value = constrain(s.value + turned * s.step, s.least, s.most);\n    else chosen = constrain(chosen + turned, 0, COUNT - 1);\n    draw();\n  }\n\n  if (digitalRead(BUTTON) == LOW) {\n    touched = millis();\n    editing = !editing;\n    Setting& s = menu[chosen];\n    if (!editing && memory.getInt(s.key, -1) != s.value) {\n      memory.putInt(s.key, s.value);\n      Serial.printf(\"saved: %s = %d\\n\", s.key, s.value);\n    }\n    draw();\n    while (digitalRead(BUTTON) == LOW) delay(10);\n    delay(20);\n  }\n\n  // Goes out when the time is up; if wanted, softly within a second\n  long late = (long)(millis() - touched) - menu[1].value * 1000L;\n  long share = late < 0 ? 1000 : menu[2].value ? max(1000 - late, 0L) : 0;\n  analogWrite(LAMP, menu[0].value * 255 / 100 * share / 1000);\n  delay(5);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Menüye \"Renk\" adlı bir ayar eklemek istiyorsun. Programın kaç yerini değiştirirsin?",
+    "en": "You want to add a setting called \"Colour\". How many places of the program do you change?"
+   },
+   "answer": {
+    "tr": "Menüde yalnız bir yeri: tabloya bir satır eklersin; çizme, çevirme ve kaydetme kendiliğinden çalışır. Sonra lambayı yakan satırda bu değeri kullanırsın.",
+    "en": "For the menu only one: you add a line to the table, and drawing, turning and saving work by themselves. After that you use the value in the line that lights the lamp."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.5,
+   "lit": {
+    "lamp": true
+   },
+   "volts": {
+    "esp.GPIO33": [
+     1.76,
+     1.88
+    ]
+   },
+   "drawn": {
+    "esp": [
+     10,
+     50
+    ]
+   },
+   "noted": "plain font of the same height"
+  },
+  {
+   "hold": {
+    "knob": {
+     "closed": [
+      2
+     ]
+    }
+   },
+   "run": 0.1,
+   "changed": [
+    "esp"
+   ]
+  },
+  {
+   "hold": {
+    "knob": {
+     "sense": {
+      "notches": 2
+     }
+    }
+   },
+   "run": 0.2,
+   "volts": {
+    "esp.GPIO33": [
+     2.36,
+     2.49
+    ]
+   },
+   "unsaid": "saved"
+  },
+  {
+   "hold": {
+    "knob": {
+     "sense": {
+      "notches": 2
+     },
+     "closed": [
+      2
+     ]
+    }
+   },
+   "run": 0.1,
+   "said": "saved: bright = 80"
+  },
+  {
+   "hold": {
+    "knob": {
+     "sense": {
+      "notches": 2
+     }
+    },
+    "esp": {
+     "pressed": [
+      "RESET"
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "esp": {}
+   },
+   "run": 0.5,
+   "volts": {
+    "esp.GPIO33": [
+     2.36,
+     2.49
+    ]
+   }
+  },
+  {
+   "hold": {
+    "knob": {
+     "sense": {
+      "notches": 3
+     }
+    }
+   },
+   "run": 0.2,
+   "changed": [
+    "esp"
+   ]
+  },
+  {
+   "hold": {
+    "knob": {
+     "sense": {
+      "notches": 3
+     },
+     "closed": [
+      2
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "knob": {
+     "sense": {
+      "notches": 0
+     }
+    }
+   },
+   "run": 0.2
+  },
+  {
+   "hold": {
+    "knob": {
+     "sense": {
+      "notches": 0
+     },
+     "closed": [
+      2
+     ]
+    }
+   },
+   "run": 0.1,
+   "said": "saved: stay = 5"
+  },
+  {
+   "hold": {
+    "knob": {
+     "sense": {
+      "notches": 0
+     }
+    }
+   },
+   "run": 5.3,
+   "lit": {
+    "lamp": true
+   },
+   "volts": {
+    "esp.GPIO33": [
+     0.8,
+     2.5
+    ]
+   }
+  },
+  {
+   "run": 1,
+   "lit": {
+    "lamp": false
+   }
+  },
+  {
+   "hold": {
+    "knob": {
+     "sense": {
+      "notches": 1
+     }
+    }
+   },
+   "run": 0.2,
+   "lit": {
+    "lamp": true
+   }
+  }
+ ]
+}

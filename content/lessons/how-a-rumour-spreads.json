@@ -1,0 +1,282 @@
+{
+ "id": "how-a-rumour-spreads",
+ "order": 884,
+ "minutes": 25,
+ "topic": "light",
+ "level": "first",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Söylenti nasıl yayılır?",
+  "en": "How a rumour spreads"
+ },
+ "summary": {
+  "tr": "35 ışık 35 öğrencidir ve bir sırrı yalnız biri bilir; dakikada bir herkes birine söylerse sır ne zaman biter?",
+  "en": "35 lights are 35 pupils and only one knows a secret; if everyone who knows it tells one person a minute, when is it no secret any more?"
+ },
+ "project": {
+  "format": 1,
+  "name": "How a rumour spreads",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-830",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "pico",
+    "item": "raspberry-pi/pico",
+    "at": [
+     16.79,
+     1.15
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "supply",
+    "item": "mean-well/sga12e05-p1j",
+    "at": [
+     -85.05,
+     -57.4
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "ear",
+    "item": "m5stack/unit-neco",
+    "at": [
+     68.15,
+     -66
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "button",
+    "item": "generic/push-button-6mm",
+    "at": [
+     71.79,
+     23.14
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "j3"
+    ],
+    "to": [
+     "bb",
+     "R-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "supply",
+     "+"
+    ],
+    "to": [
+     "ear",
+     "5V2"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "supply",
+     "-"
+    ],
+    "to": [
+     "ear",
+     "GND2"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "ear",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "R-30"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "i20"
+    ],
+    "to": [
+     "ear",
+     "IN"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "i19"
+    ],
+    "to": [
+     "bb",
+     "j28"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "j30"
+    ],
+    "to": [
+     "bb",
+     "R-24"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Kulağın kendi adaptörü",
+    "en": "An adapter for the ear"
+   },
+   "text": {
+    "tr": "Kedi kulağındaki 35 ışık en parlakken 525 mA çeker; Pico'nun USB pini 500 mA verir. Bu yüzden 5 V adaptörden gelir. Kulağın iki soketi içeride aynı 5V ve GND'ye bağlıdır: birine adaptör, öbürüne Pico gelir. Böylece iki GND birleşir; IN ucu GP16'ya gider.",
+    "en": "The 35 lights in the cat ear take 525 mA at their brightest, and the USB pin of the Pico gives 500 mA. So they get their 5 V from an adapter. Both sockets of the ear lead to the same 5V and GND inside: one is for the adapter, the other for the Pico. That joins the two GNDs; IN goes to GP16."
+   },
+   "pins": [
+    [
+     "ear",
+     "5V2"
+    ],
+    [
+     "ear",
+     "GND2"
+    ],
+    [
+     "ear",
+     "GND"
+    ],
+    [
+     "ear",
+     "IN"
+    ],
+    [
+     "supply",
+     "+"
+    ],
+    [
+     "supply",
+     "-"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Düğmeyi basılı tut",
+    "en": "Keep the button down"
+   },
+   "text": {
+    "tr": "Her yarım saniye sınıfta bir dakikadır. Sırrı bilen herkes onu rastgele birine anlatır. Yeni duyan beyaz, bilen turuncu yanar.",
+    "en": "Every half second is one minute in the classroom. Everyone who knows the secret tells it to somebody chosen by luck. Those who have just heard it are white, those who know it orange."
+   },
+   "pins": [
+    [
+     "button",
+     "1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Önce patlama",
+    "en": "First an explosion"
+   },
+   "text": {
+    "tr": "Seri pencerede çizgiler uzar: 1, 2, 4, 7, 13... Başta sayı neredeyse her dakika iki katına çıkar, çünkü anlatılan herkes için yenidir.",
+    "en": "In the serial window the lines grow: 1, 2, 4, 7, 13... At first the number nearly doubles every minute, because the news is new to everybody who hears it."
+   }
+  },
+  {
+   "title": {
+    "tr": "Sonra yavaşlama",
+    "en": "Then it slows down"
+   },
+   "text": {
+    "tr": "Sınıfın yarısı öğrenince büyüme yavaşlar: anlatılanların çoğu zaten bilir. Ortaya S biçimli bir eğri çıkar. Hastalıklar ve yeni sözcükler de böyle yayılır.",
+    "en": "When half the class knows it, the growth slows down: most of those who are told know it already. The curve has the shape of an S. Illnesses and new words spread in the same way."
+   }
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "import random\nfrom time import sleep_ms\nfrom machine import Pin\nfrom neopixel import NeoPixel\n\nPUPILS = 35\nDARK = (0, 0, 2)\nKNOWS = (30, 10, 0)\nNEW = (30, 30, 30)\n\nlights = NeoPixel(Pin(16), PUPILS)\nbutton = Pin(17, Pin.IN, Pin.PULL_UP)\n\nwhile True:\n    lights.fill(DARK)\n    lights[random.randrange(PUPILS)] = KNOWS\n    lights.write()\n    minute = 0\n\n    while DARK in list(lights):\n        while button.value():\n            sleep_ms(10)\n        minute += 1\n        tellers = [i for i in range(PUPILS) if lights[i] != DARK]\n        for i in tellers:\n            lights[i] = KNOWS\n        for i in tellers:\n            friend = random.randrange(PUPILS - 1)\n            if friend >= i:\n                friend += 1  # kimse kendine anlatmaz\n            if lights[friend] == DARK:\n                lights[friend] = NEW\n        lights.write()\n        know = PUPILS - list(lights).count(DARK)\n        print(\"{:2} {:2} {}\".format(minute, know, \"#\" * know))\n        sleep_ms(500)\n\n    print(\"Herkes biliyor. Geçen dakika:\", minute)\n    while not button.value():\n        sleep_ms(10)\n    while button.value():\n        sleep_ms(10)\n",
+  "en": "import random\nfrom time import sleep_ms\nfrom machine import Pin\nfrom neopixel import NeoPixel\n\nPUPILS = 35\nDARK = (0, 0, 2)\nKNOWS = (30, 10, 0)\nNEW = (30, 30, 30)\n\nlights = NeoPixel(Pin(16), PUPILS)\nbutton = Pin(17, Pin.IN, Pin.PULL_UP)\n\nwhile True:\n    lights.fill(DARK)\n    lights[random.randrange(PUPILS)] = KNOWS\n    lights.write()\n    minute = 0\n\n    while DARK in list(lights):\n        while button.value():\n            sleep_ms(10)\n        minute += 1\n        tellers = [i for i in range(PUPILS) if lights[i] != DARK]\n        for i in tellers:\n            lights[i] = KNOWS\n        for i in tellers:\n            friend = random.randrange(PUPILS - 1)\n            if friend >= i:\n                friend += 1  # nobody tells it to himself\n            if lights[friend] == DARK:\n                lights[friend] = NEW\n        lights.write()\n        know = PUPILS - list(lights).count(DARK)\n        print(\"{:2} {:2} {}\".format(minute, know, \"#\" * know))\n        sleep_ms(500)\n\n    print(\"Everybody knows it. Minutes:\", minute)\n    while not button.value():\n        sleep_ms(10)\n    while button.value():\n        sleep_ms(10)\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Sınıf iki kat kalabalık olsaydı, yani 70 kişi, iki kat uzun mu sürerdi?",
+    "en": "If the class were twice as big, with 70 pupils, would it take twice as long?"
+   },
+   "answer": {
+    "tr": "Hayır, yalnız iki dakika kadar daha uzun sürerdi. Baştaki ikiye katlanma bir adım uzar, sondaki yavaş bölüm de biraz. Bu yüzden söylentiler büyük şehirlere de çabuk yayılır.",
+    "en": "No, only about two minutes longer. The doubling at the start needs one more step, and the slow part at the end a little more. That is why rumours run quickly even through a big city."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.5,
+   "unsaid": "#"
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.2,
+   "said": " 1  2 ##"
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 14,
+   "said": "Everybody knows it. Minutes: "
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 0.3,
+   "lit": {
+    "ear.0": true,
+    "ear.34": true
+   }
+  }
+ ]
+}

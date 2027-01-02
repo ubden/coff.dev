@@ -1,0 +1,366 @@
+{
+ "id": "tug-of-war",
+ "order": 703,
+ "minutes": 20,
+ "topic": "displays",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Parmakla halat çekme",
+  "en": "Tug of war with two fingers"
+ },
+ "summary": {
+  "tr": "İki oyuncu, iki pin, hiç düğme yok: pine kim daha hızlı dokunursa halat ekranda onun tarafına kayar.",
+  "en": "Two players, two pins and not one button: whoever taps the pin faster pulls the rope on the display to their side."
+ },
+ "project": {
+  "format": 1,
+  "name": "Tug of war with two fingers",
+  "items": [
+   {
+    "uid": "s2",
+    "item": "wemos/s2-pico",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 90
+   }
+  ],
+  "wires": []
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Neden bu kart?",
+    "en": "Why this board?"
+   },
+   "text": {
+    "tr": "ESP32-S2'nin 14 pini dokunmayı kendi başına duyar ve bu kartın ekranı da üstündedir. Oyun için ne düğme ne kablo gerekir. Uno'nun pinlerinde dokunma sensörü yoktur.",
+    "en": "On an ESP32-S2, 14 pins feel a touch by themselves, and this board also has its display on it. The game needs no button and no wire. The pins of an Uno have no touch sensor."
+   },
+   "pins": [
+    [
+     "s2",
+     "GPIO11"
+    ],
+    [
+     "s2",
+     "GPIO1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Pinini seç",
+    "en": "Take your pin"
+   },
+   "text": {
+    "tr": "Kartı USB solda kalacak biçimde masaya koy. Soldaki 1. oyuncu GPIO11'e, sağdaki 2. oyuncu GPIO1'e dokunur. Pinler parmağına küçük geliyorsa her pine bir kablo tak, kablonun ucunu alüminyum folyoya sar ve folyoya vur.",
+    "en": "Lay the board down with USB on the left. Player 1 on the left touches GPIO11, player 2 on the right GPIO1. If the pins are too small for a finger, connect a wire to each, wrap its end in kitchen foil and tap the foil."
+   },
+   "pins": [
+    [
+     "s2",
+     "GPIO11"
+    ],
+    [
+     "s2",
+     "GPIO1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Önce boş hâlini ölç",
+    "en": "Measure the pin alone first"
+   },
+   "text": {
+    "tr": "Kart açılırken pinlere dokunma: program o andaki sayıyı hatırlar. Bu çipte dokununca sayı büyür; eski ESP32'de ise küçülür, orada işareti ters çevirirsin.",
+    "en": "Keep your fingers off while the board starts: the program remembers the number of that moment. On this chip a touch makes the number grow; on the first ESP32 it shrinks, and there you turn the sign around."
+   },
+   "pins": [
+    [
+     "s2",
+     "GPIO1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Basılı tutmak sayılmaz",
+    "en": "Holding does not count"
+   },
+   "text": {
+    "tr": "Halat yalnız dokunmanın başladığı anda bir adım kayar. Parmağını pinde bırakan hiçbir şey kazanmaz. Bir taraf 10 adım öne geçince oyun biter, BOOT düğmesi yenisini başlatır.",
+    "en": "The rope moves one step only when a touch begins. A finger that stays on the pin wins nothing. The game ends when one side is 10 steps ahead, and the BOOT button starts a new one."
+   },
+   "pins": [
+    [
+     "s2",
+     "GPIO11"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <Wire.h>\n#include <Adafruit_GFX.h>\n#include <Adafruit_SSD1306.h>\n\nconst int PADS[2] = {11, 1};           // soldaki ve sağdaki oyuncu\nconst int BOOT = 0;\nconst int TO_WIN = 10;\n\nAdafruit_SSD1306 oled(128, 32, &Wire, 18);\nunsigned long calm[2];               // kimse dokunmazkenki sayı\nbool was[2];\nint rope = 0;                        // eksi: 1. oyuncu, artı: 2. oyuncu\n\nvoid draw() {\n  oled.clearDisplay();\n  oled.drawFastVLine(4, 0, 32, SSD1306_WHITE);\n  oled.drawFastVLine(123, 0, 32, SSD1306_WHITE);\n  oled.drawFastHLine(0, 16, 128, SSD1306_WHITE);\n  oled.fillCircle(64 + rope * 6, 16, 6, SSD1306_WHITE);\n  oled.display();\n}\n\nvoid winner(int player) {\n  oled.clearDisplay();\n  oled.setTextColor(SSD1306_WHITE);\n  oled.setTextSize(2);\n  oled.setCursor(0, 8);\n  oled.print(\"Kazanan: \");\n  oled.print(player);\n  oled.display();\n  Serial.print(\"Kazanan: \");\n  Serial.println(player);\n  while (digitalRead(BOOT) == HIGH) delay(10);\n  rope = 0;\n  draw();\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(BOOT, INPUT_PULLUP);\n  Wire.begin(8, 9);\n  oled.begin(SSD1306_SWITCHCAPVCC, 0x3C);\n  for (int i = 0; i < 2; i++) calm[i] = touchRead(PADS[i]);\n  draw();\n}\n\nvoid loop() {\n  for (int i = 0; i < 2; i++) {\n    bool now = touchRead(PADS[i]) > calm[i] * 3 / 2;\n    if (now && !was[i]) {\n      rope += i == 0 ? -1 : 1;\n      draw();\n    }\n    was[i] = now;\n  }\n  if (abs(rope) >= TO_WIN) winner(rope < 0 ? 1 : 2);\n  delay(5);\n}\n",
+  "en": "#include <Wire.h>\n#include <Adafruit_GFX.h>\n#include <Adafruit_SSD1306.h>\n\nconst int PADS[2] = {11, 1};           // the player on the left and the one on the right\nconst int BOOT = 0;\nconst int TO_WIN = 10;\n\nAdafruit_SSD1306 oled(128, 32, &Wire, 18);\nunsigned long calm[2];               // the number while nobody touches\nbool was[2];\nint rope = 0;                        // minus: player 1, plus: player 2\n\nvoid draw() {\n  oled.clearDisplay();\n  oled.drawFastVLine(4, 0, 32, SSD1306_WHITE);\n  oled.drawFastVLine(123, 0, 32, SSD1306_WHITE);\n  oled.drawFastHLine(0, 16, 128, SSD1306_WHITE);\n  oled.fillCircle(64 + rope * 6, 16, 6, SSD1306_WHITE);\n  oled.display();\n}\n\nvoid winner(int player) {\n  oled.clearDisplay();\n  oled.setTextColor(SSD1306_WHITE);\n  oled.setTextSize(2);\n  oled.setCursor(0, 8);\n  oled.print(\"Winner: \");\n  oled.print(player);\n  oled.display();\n  Serial.print(\"Winner: \");\n  Serial.println(player);\n  while (digitalRead(BOOT) == HIGH) delay(10);\n  rope = 0;\n  draw();\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(BOOT, INPUT_PULLUP);\n  Wire.begin(8, 9);\n  oled.begin(SSD1306_SWITCHCAPVCC, 0x3C);\n  for (int i = 0; i < 2; i++) calm[i] = touchRead(PADS[i]);\n  draw();\n}\n\nvoid loop() {\n  for (int i = 0; i < 2; i++) {\n    bool now = touchRead(PADS[i]) > calm[i] * 3 / 2;\n    if (now && !was[i]) {\n      rope += i == 0 ? -1 : 1;\n      draw();\n    }\n    was[i] = now;\n  }\n  if (abs(rope) >= TO_WIN) winner(rope < 0 ? 1 : 2);\n  delay(5);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Biri çok hızlı vurursa program vuruş kaçırır mı?",
+    "en": "Can the program miss a very fast tap?"
+   },
+   "answer": {
+    "tr": "Bir tur okuma, bekleme ve çizim yaklaşık 20 ms sürer. İnsan parmağı saniyede 10 kez bile vursa her vuruş yaklaşık 50 ms sürer, yani program onu yakalar.",
+    "en": "One round of reading, waiting and drawing takes about 20 ms. Even at 10 taps a second a finger stays for about 50 ms, so the program catches it."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.5,
+   "drawn": {
+    "s2": [
+     5,
+     15
+    ]
+   },
+   "unsaid": "Winner"
+  },
+  {
+   "hold": {
+    "s2": {
+     "touched": [
+      "GPIO11"
+     ]
+    }
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "s2": {
+     "touched": []
+    }
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "s2": {
+     "touched": [
+      "GPIO1"
+     ]
+    }
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "s2": {
+     "touched": []
+    }
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "s2": {
+     "touched": [
+      "GPIO1"
+     ]
+    }
+   },
+   "run": 1,
+   "changed": [
+    "s2"
+   ],
+   "unsaid": "Winner"
+  },
+  {
+   "hold": {
+    "s2": {
+     "touched": []
+    }
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "s2": {
+     "touched": [
+      "GPIO1"
+     ]
+    }
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "s2": {
+     "touched": []
+    }
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "s2": {
+     "touched": [
+      "GPIO1"
+     ]
+    }
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "s2": {
+     "touched": []
+    }
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "s2": {
+     "touched": [
+      "GPIO1"
+     ]
+    }
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "s2": {
+     "touched": []
+    }
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "s2": {
+     "touched": [
+      "GPIO1"
+     ]
+    }
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "s2": {
+     "touched": []
+    }
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "s2": {
+     "touched": [
+      "GPIO1"
+     ]
+    }
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "s2": {
+     "touched": []
+    }
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "s2": {
+     "touched": [
+      "GPIO1"
+     ]
+    }
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "s2": {
+     "touched": []
+    }
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "s2": {
+     "touched": [
+      "GPIO1"
+     ]
+    }
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "s2": {
+     "touched": []
+    }
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "s2": {
+     "touched": [
+      "GPIO1"
+     ]
+    }
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "s2": {
+     "touched": []
+    }
+   },
+   "run": 0.06
+  },
+  {
+   "run": 0.1,
+   "unsaid": "Winner"
+  },
+  {
+   "hold": {
+    "s2": {
+     "touched": [
+      "GPIO1"
+     ]
+    }
+   },
+   "run": 0.2,
+   "said": "Winner: 2",
+   "changed": [
+    "s2"
+   ]
+  },
+  {
+   "hold": {
+    "s2": {
+     "pressed": [
+      "GPIO0"
+     ]
+    }
+   },
+   "run": 0.2,
+   "changed": [
+    "s2"
+   ]
+  }
+ ]
+}

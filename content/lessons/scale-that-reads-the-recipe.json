@@ -1,0 +1,506 @@
+{
+ "id": "scale-that-reads-the-recipe",
+ "order": 767,
+ "minutes": 50,
+ "topic": "sensors",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Tarifi okuyan terazi",
+  "en": "A scale that reads the recipe"
+ },
+ "summary": {
+  "tr": "Renkli ekran sıradaki malzemeyi ve kaç gram kaldığını gösterir; miktar tamam olunca terazi kendini sıfırlayıp ötekine geçer.",
+  "en": "A colour display shows what to add and how many grams are missing; when it is enough, the scale sets itself to zero and goes on."
+ },
+ "project": {
+  "format": 1,
+  "name": "A scale that reads the recipe",
+  "items": [
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "screen",
+    "item": "adafruit/ili9341-tft-24",
+    "at": [
+     10.35,
+     -78.58
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "amp",
+    "item": "m5stack/unit-weight",
+    "at": [
+     69.465,
+     79.34
+    ],
+    "rot": 180
+   },
+   {
+    "uid": "cell",
+    "item": "generic/load-cell-5kg",
+    "at": [
+     -38,
+     128
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "uno",
+     "5V"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "uno",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "L+25"
+    ],
+    "to": [
+     "bb",
+     "R+25"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "screen",
+     "GND"
+    ],
+    "to": [
+     "uno",
+     "GND1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "screen",
+     "VIN"
+    ],
+    "to": [
+     "bb",
+     "R+3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "screen",
+     "SCK"
+    ],
+    "to": [
+     "uno",
+     "D13"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "screen",
+     "MOSI"
+    ],
+    "to": [
+     "uno",
+     "D11"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "screen",
+     "TFT_CS"
+    ],
+    "to": [
+     "uno",
+     "D10"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "screen",
+     "DC"
+    ],
+    "to": [
+     "uno",
+     "D9"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "screen",
+     "RST"
+    ],
+    "to": [
+     "uno",
+     "D8"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "amp",
+     "DAT"
+    ],
+    "to": [
+     "uno",
+     "A4"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "amp",
+     "CLK"
+    ],
+    "to": [
+     "uno",
+     "A5"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "amp",
+     "5V"
+    ],
+    "to": [
+     "bb",
+     "L+4"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "amp",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "L-4"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "cell",
+     "E+"
+    ],
+    "to": [
+     "amp",
+     "E+"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "cell",
+     "E-"
+    ],
+    "to": [
+     "amp",
+     "E-"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "cell",
+     "A-"
+    ],
+    "to": [
+     "amp",
+     "A-"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w18",
+    "from": [
+     "cell",
+     "A+"
+    ],
+    "to": [
+     "amp",
+     "A+"
+    ],
+    "color": "green"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Bükülen çubuk",
+    "en": "The bar that bends"
+   },
+   "text": {
+    "tr": "Yük hücresinin bir ucu sabittir, kabı öteki uca koyarsın. Çubuk gözle görülmeyecek kadar bükülür; üstündeki incecik teller uzar ve A+ ile A- arasında bir fark doğar: gram başına yaklaşık 1 mikrovolt, yani voltun milyonda biri.",
+    "en": "One end of the load cell is fixed and the bowl stands on the other. The bar bends too little to see; the fine wires on it stretch, and a difference appears between A+ and A-: about a millionth of a volt for each gram."
+   },
+   "pins": [
+    [
+     "cell",
+     "E+"
+    ],
+    [
+     "cell",
+     "E-"
+    ],
+    [
+     "cell",
+     "A+"
+    ],
+    [
+     "cell",
+     "A-"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Küçük farkı ölç",
+    "en": "Measure the small difference"
+   },
+   "text": {
+    "tr": "Uno'nun en küçük adımı 4,9 mV'tur, bu iş için çok kabadır. Birimin içindeki HX711 farkı 128 kat büyütür ve 24 bitle ölçer. CLK ile DAT sıradan pinlere gider.",
+    "en": "The smallest step of the Uno is 4.9 mV, far too coarse for this. The HX711 in the unit makes the difference 128 times bigger and measures it with 24 bits. CLK and DAT go to ordinary pins."
+   },
+   "pins": [
+    [
+     "amp",
+     "CLK"
+    ],
+    [
+     "amp",
+     "DAT"
+    ],
+    [
+     "amp",
+     "5V"
+    ],
+    [
+     "amp",
+     "GND"
+    ],
+    [
+     "uno",
+     "A4"
+    ],
+    [
+     "uno",
+     "A5"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "5 V'a dayanan ekran",
+    "en": "A display that stands 5 V"
+   },
+   "text": {
+    "tr": "Bu ekran kartında seviye çevirici vardır, o yüzden Uno'nun 5 V'luk pinlerine doğrudan bağlanır. Çevirici olmayan 3,3 V'luk bir ekran bu bağlantıda bozulur.",
+    "en": "This display board carries level shifters, so it may sit directly on the 5 V pins of an Uno. A 3.3 V display without them would break in this circuit."
+   },
+   "pins": [
+    [
+     "screen",
+     "SCK"
+    ],
+    [
+     "screen",
+     "MOSI"
+    ],
+    [
+     "screen",
+     "TFT_CS"
+    ],
+    [
+     "screen",
+     "DC"
+    ],
+    [
+     "screen",
+     "RST"
+    ],
+    [
+     "screen",
+     "VIN"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Terazini ayarla",
+    "en": "Set up your scale"
+   },
+   "text": {
+    "tr": "Bir gram kaç sayı eder? Her hücrede biraz başkadır. 200 g ağırlığında bir şey koy, ekrandaki sayı 200 değilse COUNTS değerini aynı oranda değiştir.",
+    "en": "How many counts make a gram? It differs a little from cell to cell. Put on something of 200 g, and if the display does not say 200, change COUNTS by the same share."
+   },
+   "pins": [
+    [
+     "cell",
+     "A+"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Kendiliğinden ilerle",
+    "en": "It goes on by itself"
+   },
+   "text": {
+    "tr": "Miktar tamam ve sayı yarım saniye değişmiyorsa program o anki ağırlığı yeni sıfır yapar. Kabı boşaltman gerekmez; üstüne eklersin. Fazla koyarsan kaç gram fazla olduğunu yazar.",
+    "en": "When there is enough and the number has been still for half a second, the program makes the present weight the new zero. You need not empty the bowl, you simply add. If you pour too much, it tells you by how many grams."
+   },
+   "pins": [
+    [
+     "uno",
+     "A4"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <SPI.h>\n#include <Adafruit_GFX.h>\n#include <Adafruit_ILI9341.h>\n#include <HX711.h>\n\nAdafruit_ILI9341 screen(10, 9, 8);     // CS, DC, RESET\nHX711 scale;\n\nconst float COUNTS = 429.5;            // bir gramın sayısı, kendi hücrene göre değiştir\n\nstruct Step { const char* name; int grams; };\nconst Step RECIPE[] = {{\"Un\", 200}, {\"Seker\", 40}, {\"Sut\", 300}};\nconst int COUNT = sizeof(RECIPE) / sizeof(RECIPE[0]);\n\nconst uint16_t BACK = screen.color565(20, 24, 40);\nconst uint16_t EMPTY = screen.color565(60, 64, 80);\n\nint step = 0;\nfloat zero = 0;                        // bu adım başlarken terazide duran\nint lastGrams = 0;\nint lastBar = 0;\nint still = 0;                         // sayı kaç ölçümdür aynı?\n\nvoid showStep() {\n  screen.fillScreen(BACK);\n  screen.setTextColor(ILI9341_WHITE, BACK);\n  screen.setTextSize(4);\n  screen.setCursor(20, 20);\n  if (step == COUNT) {\n    screen.print(\"Karistir\");\n    Serial.println(\"Hepsi tamam\");\n    return;\n  }\n  screen.print(RECIPE[step].name);\n  screen.print(\" \");\n  screen.print(RECIPE[step].grams);\n  screen.print(\" g\");\n  screen.fillRect(20, 180, 280, 36, EMPTY);\n  lastBar = 0;\n  lastGrams = -1000;\n}\n\nvoid showGrams(int grams) {\n  int missing = RECIPE[step].grams - grams;\n  char text[6];\n  sprintf(text, \"%4d\", abs(missing));\n  screen.setTextColor(missing < -2 ? ILI9341_RED : ILI9341_YELLOW, BACK);\n  screen.setTextSize(8);\n  screen.setCursor(20, 80);\n  screen.print(text);\n  screen.setTextSize(3);\n  screen.setCursor(226, 112);\n  screen.print(missing < -2 ? \"fazla\" : \"kaldi\");\n\n  // Çubuğun yalnız değişen parçasını boya\n  int bar = constrain(280L * grams / RECIPE[step].grams, 0, 280);\n  if (bar > lastBar) screen.fillRect(20 + lastBar, 180, bar - lastBar, 36, ILI9341_GREEN);\n  if (bar < lastBar) screen.fillRect(20 + bar, 180, lastBar - bar, 36, EMPTY);\n  lastBar = bar;\n}\n\nvoid setup() {\n  Serial.begin(9600);\n  screen.begin();\n  screen.setRotation(1);\n  scale.begin(A4, A5);                 // DAT, CLK\n  scale.set_scale(COUNTS);\n  zero = scale.get_units(5);           // kap zaten duruyor olabilir\n  showStep();\n}\n\nvoid loop() {\n  if (step == COUNT) return;\n  float total = scale.get_units();     // yeni ölçüm 0,1 saniyede bir gelir\n  int grams = round(total - zero);\n  still = abs(grams - lastGrams) <= 1 ? still + 1 : 0;\n  if (grams != lastGrams) showGrams(grams);\n  lastGrams = grams;\n\n  if (still >= 5 && grams >= RECIPE[step].grams - 2) {\n    Serial.print(RECIPE[step].name);\n    Serial.print(\": \");\n    Serial.print(grams);\n    Serial.println(\" g\");\n    zero = total;\n    step++;\n    showStep();\n  }\n}\n",
+  "en": "#include <SPI.h>\n#include <Adafruit_GFX.h>\n#include <Adafruit_ILI9341.h>\n#include <HX711.h>\n\nAdafruit_ILI9341 screen(10, 9, 8);     // CS, DC, RESET\nHX711 scale;\n\nconst float COUNTS = 429.5;            // counts for a gram, change it for your own cell\n\nstruct Step { const char* name; int grams; };\nconst Step RECIPE[] = {{\"Flour\", 200}, {\"Sugar\", 40}, {\"Milk\", 300}};\nconst int COUNT = sizeof(RECIPE) / sizeof(RECIPE[0]);\n\nconst uint16_t BACK = screen.color565(20, 24, 40);\nconst uint16_t EMPTY = screen.color565(60, 64, 80);\n\nint step = 0;\nfloat zero = 0;                        // what lay on the scale when this step began\nint lastGrams = 0;\nint lastBar = 0;\nint still = 0;                         // for how many readings has the number stood still?\n\nvoid showStep() {\n  screen.fillScreen(BACK);\n  screen.setTextColor(ILI9341_WHITE, BACK);\n  screen.setTextSize(4);\n  screen.setCursor(20, 20);\n  if (step == COUNT) {\n    screen.print(\"Mix it\");\n    Serial.println(\"All done\");\n    return;\n  }\n  screen.print(RECIPE[step].name);\n  screen.print(\" \");\n  screen.print(RECIPE[step].grams);\n  screen.print(\" g\");\n  screen.fillRect(20, 180, 280, 36, EMPTY);\n  lastBar = 0;\n  lastGrams = -1000;\n}\n\nvoid showGrams(int grams) {\n  int missing = RECIPE[step].grams - grams;\n  char text[6];\n  sprintf(text, \"%4d\", abs(missing));\n  screen.setTextColor(missing < -2 ? ILI9341_RED : ILI9341_YELLOW, BACK);\n  screen.setTextSize(8);\n  screen.setCursor(20, 80);\n  screen.print(text);\n  screen.setTextSize(3);\n  screen.setCursor(226, 112);\n  screen.print(missing < -2 ? \"over \" : \"to go\");\n\n  // Paint only the part of the bar that changed\n  int bar = constrain(280L * grams / RECIPE[step].grams, 0, 280);\n  if (bar > lastBar) screen.fillRect(20 + lastBar, 180, bar - lastBar, 36, ILI9341_GREEN);\n  if (bar < lastBar) screen.fillRect(20 + bar, 180, lastBar - bar, 36, EMPTY);\n  lastBar = bar;\n}\n\nvoid setup() {\n  Serial.begin(9600);\n  screen.begin();\n  screen.setRotation(1);\n  scale.begin(A4, A5);                 // DAT, CLK\n  scale.set_scale(COUNTS);\n  zero = scale.get_units(5);           // the bowl may stand there already\n  showStep();\n}\n\nvoid loop() {\n  if (step == COUNT) return;\n  float total = scale.get_units();     // a new reading comes every 0.1 seconds\n  int grams = round(total - zero);\n  still = abs(grams - lastGrams) <= 1 ? still + 1 : 0;\n  if (grams != lastGrams) showGrams(grams);\n  lastGrams = grams;\n\n  if (still >= 5 && grams >= RECIPE[step].grams - 2) {\n    Serial.print(RECIPE[step].name);\n    Serial.print(\": \");\n    Serial.print(grams);\n    Serial.println(\" g\");\n    zero = total;\n    step++;\n    showStep();\n  }\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Una 230 g koydun, 30 g fazla. Şekeri hâlâ doğru tartabilir misin?",
+    "en": "You poured 230 g of flour, 30 g too much. Can you still weigh the sugar correctly?"
+   },
+   "answer": {
+    "tr": "Evet. Program yeni sıfırı 200'e göre değil, o an terazide duran ağırlığa göre koyar. Yanlış yalnız unda kalır.",
+    "en": "Yes. The program sets the new zero by what lies on the scale at that moment, not by the 200 it wanted. The mistake stays with the flour."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "cell": {
+     "sense": {
+      "grams": 350
+     }
+    }
+   },
+   "run": 2,
+   "drawn": {
+    "screen": [
+     1,
+     30
+    ]
+   },
+   "unsaid": "Flour"
+  },
+  {
+   "hold": {
+    "cell": {
+     "sense": {
+      "grams": 470
+     }
+    }
+   },
+   "run": 1,
+   "changed": [
+    "screen"
+   ],
+   "unsaid": "Flour"
+  },
+  {
+   "hold": {
+    "cell": {
+     "sense": {
+      "grams": 553
+     }
+    }
+   },
+   "run": 1.5,
+   "said": "Flour: 203 g",
+   "changed": [
+    "screen"
+   ]
+  },
+  {
+   "hold": {
+    "cell": {
+     "sense": {
+      "grams": 594
+     }
+    }
+   },
+   "run": 1.5,
+   "said": "Sugar: 41 g"
+  },
+  {
+   "hold": {
+    "cell": {
+     "sense": {
+      "grams": 894
+     }
+    }
+   },
+   "run": 1.5,
+   "said": [
+    "Milk: 300 g",
+    "All done"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,405 @@
+{
+ "id": "straight-on-in-the-dark",
+ "order": 900,
+ "minutes": 25,
+ "topic": "sensors",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Karanlıkta dümdüz",
+  "en": "Straight on in the dark"
+ },
+ "summary": {
+  "tr": "Gözün kapalıyken düz yürüyemezsin, daire çizersin; pusula yönünü aklında tutar ve saptığında seni sesle geri çağırır.",
+  "en": "With your eyes shut you cannot walk straight, you go round in circles. The compass remembers your direction and a sound calls you back."
+ },
+ "project": {
+  "format": 1,
+  "name": "Straight on in the dark",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "nano",
+    "item": "arduino/nano-33-ble",
+    "at": [
+     101.325,
+     3.055
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "go",
+    "item": "generic/push-button-6mm",
+    "at": [
+     140.83,
+     22.49
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "horn",
+    "item": "m5stack/unit-buzzer",
+    "at": [
+     100,
+     -42.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "compass",
+    "item": "generic/gy-273",
+    "at": [
+     104.75,
+     76.3
+    ],
+    "rot": 270
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "a2"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "a14"
+    ],
+    "to": [
+     "bb",
+     "L-12"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "L+25"
+    ],
+    "to": [
+     "bb",
+     "R+25"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "L-24"
+    ],
+    "to": [
+     "bb",
+     "R-24"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "L+4"
+    ],
+    "to": [
+     "compass",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "L-5"
+    ],
+    "to": [
+     "compass",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "a8"
+    ],
+    "to": [
+     "compass",
+     "SDA"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "a9"
+    ],
+    "to": [
+     "compass",
+     "SCL"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "i4"
+    ],
+    "to": [
+     "horn",
+     "SIG"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "R+3"
+    ],
+    "to": [
+     "horn",
+     "5V"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "R-1"
+    ],
+    "to": [
+     "horn",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "i11"
+    ],
+    "to": [
+     "bb",
+     "i20"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "a22"
+    ],
+    "to": [
+     "bb",
+     "L-18"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Dünya büyük bir mıknatıstır",
+    "en": "The Earth is a big magnet"
+   },
+   "text": {
+    "tr": "HMC5883L, Dünya'nın manyetik alanını iki yönde ölçer: kartın ilerisine ve yanına doğru. İki sayının oranı, kartın kuzeye göre kaç derece döndüğünü verir. Telefonu ve anahtarı yarım metre uzakta tut. Buzzer'ın içinde de mıknatıs vardır, onu kablosunun ucunda bırak.",
+    "en": "The HMC5883L measures the magnetic field of the Earth in two directions: ahead of the board and to its side. The two numbers tell by how many degrees the board is turned from north. Keep phones and keys half a metre away. The buzzer has a magnet inside too, so leave it at the end of its cable."
+   },
+   "pins": [
+    [
+     "compass",
+     "SDA"
+    ],
+    [
+     "compass",
+     "SCL"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Yönünü kilitle",
+    "en": "Lock your course"
+   },
+   "text": {
+    "tr": "Gideceğin yere bak ve düğmeye bas. Program o açıyı aklında tutar. Sapma, şimdiki açıdan bu açıyı çıkarınca kalandır: artıysa sağa kaymışsındır ve kalın ses \"sola dön\" der. Eksiyse ince ses \"sağa dön\" der.",
+    "en": "Look at where you want to go and press the button. The program remembers that angle. Your error is the present angle minus that one: if it is more than zero you have drifted to the right, and a low note says \"turn left\". Below zero a high note says \"turn right\"."
+   },
+   "pins": [
+    [
+     "go",
+     "1"
+    ],
+    [
+     "nano",
+     "D2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "360'tan sonra 0 gelir",
+    "en": "After 360 comes 0"
+   },
+   "text": {
+    "tr": "350 dereceye yürürken 10 dereceye kaydın. 10 eksi 350, eksi 340 eder; oysa yalnız 20 derece saptın. Program 180'den büyük farktan 360 çıkarır, eksi 180'den küçüğüne 360 ekler; böylece hep kısa yolu bulur.",
+    "en": "You walk towards 350 degrees and drift to 10. Ten minus 350 is minus 340, but you are only 20 degrees off. The program takes 360 from a difference above 180 and adds 360 to one below minus 180, and so it always finds the short way round."
+   },
+   "pins": [
+    [
+     "horn",
+     "SIG"
+    ],
+    [
+     "horn",
+     "5V"
+    ],
+    [
+     "horn",
+     "GND"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Yürü",
+    "en": "Walk"
+   },
+   "text": {
+    "tr": "Masada pusulayı 350 yap ve düğmeye bas. 10 yapınca kalın ses, 330 yapınca ince ses çıkar; 5 dereceye kadar sapma sessizdir. Denemeyi açık bir bahçede yap, yanında gözü açık bir arkadaşın yürüsün. Sensörü yatay tut; eğersen açı yanlış çıkar.",
+    "en": "On the desk set the compass to 350 and press the button. At 10 you hear the low note, at 330 the high one; up to 5 degrees it stays silent. Try it in an open garden with a friend beside you whose eyes are open. Hold the sensor level, because tilting it spoils the angle."
+   },
+   "pins": [
+    [
+     "compass",
+     "VCC"
+    ],
+    [
+     "compass",
+     "GND"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <Wire.h>\n#include <Adafruit_Sensor.h>\n#include <Adafruit_HMC5883_U.h>\n\nconst int GO = 2;\nconst int HORN = 9;\nconst int FREE = 5;                       // bu kadar sapma serbest, derece\n\nAdafruit_HMC5883_Unified compass(1);\nfloat course = 0;\nbool walking = false;\nbool pressed = false;\n\nfloat heading() {\n  sensors_event_t field;\n  compass.getEvent(&field);\n  float angle = atan2(field.magnetic.y, field.magnetic.x) * 180 / PI;\n  return angle < 0 ? angle + 360 : angle;\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(GO, INPUT_PULLUP);\n  compass.begin();\n}\n\nvoid loop() {\n  float now = heading();\n  bool press = digitalRead(GO) == LOW;\n  if (press && !pressed) {\n    course = now;\n    walking = true;\n    Serial.println(\"Yön: \" + String(course, 0));\n  }\n  pressed = press;\n\n  float error = now - course;\n  if (error > 180) error -= 360;          // kısa yol\n  if (error < -180) error += 360;\n\n  if (walking && error > FREE) tone(HORN, 330);         // kalın: sola dön\n  else if (walking && error < -FREE) tone(HORN, 990);   // ince: sağa dön\n  else noTone(HORN);\n  if (walking) Serial.println(String(error, 0) + \" derece\");\n  delay(200);\n}\n",
+  "en": "#include <Wire.h>\n#include <Adafruit_Sensor.h>\n#include <Adafruit_HMC5883_U.h>\n\nconst int GO = 2;\nconst int HORN = 9;\nconst int FREE = 5;                       // you may be off by this much, degrees\n\nAdafruit_HMC5883_Unified compass(1);\nfloat course = 0;\nbool walking = false;\nbool pressed = false;\n\nfloat heading() {\n  sensors_event_t field;\n  compass.getEvent(&field);\n  float angle = atan2(field.magnetic.y, field.magnetic.x) * 180 / PI;\n  return angle < 0 ? angle + 360 : angle;\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(GO, INPUT_PULLUP);\n  compass.begin();\n}\n\nvoid loop() {\n  float now = heading();\n  bool press = digitalRead(GO) == LOW;\n  if (press && !pressed) {\n    course = now;\n    walking = true;\n    Serial.println(\"Course: \" + String(course, 0));\n  }\n  pressed = press;\n\n  float error = now - course;\n  if (error > 180) error -= 360;          // the short way round\n  if (error < -180) error += 360;\n\n  if (walking && error > FREE) tone(HORN, 330);         // low: turn left\n  else if (walking && error < -FREE) tone(HORN, 990);   // high: turn right\n  else noTone(HORN);\n  if (walking) Serial.println(String(error, 0) + \" degrees\");\n  delay(200);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Harita kuzeyi ile pusula kuzeyi aynı değildir. Bu programda niçin önemli değil?",
+    "en": "North on a map and north on a compass are not the same. Why does it not matter here?"
+   },
+   "answer": {
+    "tr": "Çünkü program kuzeyi aramaz, yalnız başladığın yönle şimdiki yönü karşılaştırır. Pusula birkaç derece yanlış gösterse de iki sayıda aynı yanlış vardır ve çıkarınca kaybolur.",
+    "en": "Because the program does not look for north; it only compares your direction now with the one at the start. Even if the compass is a few degrees off, the same error is in both numbers and disappears when you subtract them."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "compass": {
+     "sense": {
+      "heading": 350
+     }
+    }
+   },
+   "run": 0.6,
+   "sounds": {
+    "horn": false
+   },
+   "unsaid": "degrees"
+  },
+  {
+   "hold": {
+    "go": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.5,
+   "said": "Course: 350",
+   "sounds": {
+    "horn": false
+   }
+  },
+  {
+   "hold": {
+    "go": {},
+    "compass": {
+     "sense": {
+      "heading": 10
+     }
+    }
+   },
+   "run": 0.5,
+   "said": "20 degrees",
+   "sounds": {
+    "horn": [
+     320,
+     340
+    ]
+   }
+  },
+  {
+   "hold": {
+    "compass": {
+     "sense": {
+      "heading": 330
+     }
+    }
+   },
+   "run": 0.5,
+   "said": "-20 degrees",
+   "sounds": {
+    "horn": [
+     970,
+     1010
+    ]
+   }
+  },
+  {
+   "hold": {
+    "compass": {
+     "sense": {
+      "heading": 353
+     }
+    }
+   },
+   "run": 0.5,
+   "said": "3 degrees",
+   "sounds": {
+    "horn": false
+   }
+  }
+ ]
+}

@@ -1,0 +1,409 @@
+{
+ "id": "how-hot-does-it-feel",
+ "order": 754,
+ "minutes": 25,
+ "topic": "sensors",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Hava kaç derece hissettiriyor?",
+  "en": "How hot does it feel?"
+ },
+ "summary": {
+  "tr": "32 derece kuru havada 32'dir, nemli havada 40 gibi gelir; kart hissedilen sıcaklığı hesaplar ve ne zaman gölgeye geçeceğini söyler.",
+  "en": "32 degrees in dry air are just 32, in humid air they feel like 40. The board works out the felt temperature and sends you to the shade."
+ },
+ "project": {
+  "format": 1,
+  "name": "How hot does it feel?",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "pico",
+    "item": "generic/yd-rp2040",
+    "at": [
+     108.57,
+     -58.8
+    ],
+    "rot": 90
+   },
+   {
+    "uid": "air",
+    "item": "generic/aht20-module",
+    "at": [
+     145.48,
+     18.93
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "oled",
+    "item": "generic/ssd1306-128x64-i2c",
+    "at": [
+     108.35,
+     67.8
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "pico",
+     "3V3"
+    ],
+    "to": [
+     "bb",
+     "R+17"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "pico",
+     "GND6"
+    ],
+    "to": [
+     "bb",
+     "R-15"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "L+25"
+    ],
+    "to": [
+     "bb",
+     "R+25"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "L-24"
+    ],
+    "to": [
+     "bb",
+     "R-24"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "pico",
+     "GP26"
+    ],
+    "to": [
+     "bb",
+     "j11"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "f11"
+    ],
+    "to": [
+     "bb",
+     "e11"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "a11"
+    ],
+    "to": [
+     "bb",
+     "a23"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "b11"
+    ],
+    "to": [
+     "oled",
+     "SDA"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "pico",
+     "GP27"
+    ],
+    "to": [
+     "bb",
+     "j13"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "f13"
+    ],
+    "to": [
+     "bb",
+     "e13"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "a13"
+    ],
+    "to": [
+     "bb",
+     "a24"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "b13"
+    ],
+    "to": [
+     "oled",
+     "SCL"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "a25"
+    ],
+    "to": [
+     "bb",
+     "L-21"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "a26"
+    ],
+    "to": [
+     "bb",
+     "L+21"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "bb",
+     "L+8"
+    ],
+    "to": [
+     "oled",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "bb",
+     "L-7"
+    ],
+    "to": [
+     "oled",
+     "GND"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Terleyince serinleriz",
+    "en": "We cool down by sweating"
+   },
+   "text": {
+    "tr": "Ter buharlaşırken derinden ısı alır. Hava zaten nemliyse ter buharlaşamaz, akar gider ve sen serinleyemezsin. Bu yüzden aynı 32 derece çölde başka, deniz kıyısında başka gelir.",
+    "en": "When sweat evaporates it takes heat from your skin. In humid air it cannot evaporate; it just runs down and you do not cool. That is why the same 32 degrees feel different in the desert and at the seaside."
+   },
+   "pins": [
+    [
+     "air",
+     "SDA"
+    ],
+    [
+     "air",
+     "SCL"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Kütüphane yok, üç bayt var",
+    "en": "No library, just three bytes"
+   },
+   "text": {
+    "tr": "AHT20'ye 0xAC komutunu yolla, 80 milisaniye bekle, altı bayt oku. İlk yirmi bit nem, son yirmi bit sıcaklıktır. Program bu bitleri kaydırıp birleştirir; veri sayfasında yazan da budur.",
+    "en": "Send the command 0xAC to the AHT20, wait 80 milliseconds and read six bytes. The first twenty bits are the humidity, the last twenty the temperature. The program shifts and joins them just as the data sheet says."
+   },
+   "pins": [
+    [
+     "pico",
+     "GP26"
+    ],
+    [
+     "pico",
+     "GP27"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Gölge için bir formül",
+    "en": "A formula for the shade"
+   },
+   "text": {
+    "tr": "Isı indeksi formülü gölgede yürüyen bir yetişkin için yapılmıştır ve 27 derecenin üstünde geçerlidir. Güneşin altında 8 dereceye kadar daha sıcak hissedersin. Sensörü de gölgeye koy, kartın ısısından birkaç santimetre uzak tut.",
+    "en": "The heat index formula was made for an adult walking in the shade and works above 27 degrees. In full sun it can feel up to 8 degrees hotter. Keep the sensor in the shade too, a few centimetres away from the warmth of the board."
+   },
+   "pins": [
+    [
+     "air",
+     "VIN"
+    ],
+    [
+     "air",
+     "GND"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Nemi artır",
+    "en": "Raise the humidity"
+   },
+   "text": {
+    "tr": "Masada sıcaklığı 32 yap, nemi 40'tan 70'e çıkar: hissedilen 32'den 40'a fırlar. 32'nin üstünde mola ver, 41'in üstünde dışarıda koşma. Küçük çocuklar ve yaşlılar sıcaktan daha çabuk etkilenir.",
+    "en": "On the desk set the temperature to 32 and raise the humidity from 40 to 70: the felt temperature jumps from 32 to 40. Above 32 take breaks, above 41 do not run outside. Small children and old people suffer sooner."
+   },
+   "pins": [
+    [
+     "oled",
+     "SDA"
+    ],
+    [
+     "oled",
+     "SCL"
+    ]
+   ]
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "from machine import I2C, Pin\nfrom ssd1306 import SSD1306_I2C\nimport time\n\ni2c = I2C(1, sda=Pin(26), scl=Pin(27))\nscreen = SSD1306_I2C(128, 64, i2c)\nAHT20 = 0x38\n\n\ndef read_air():\n    i2c.writeto(AHT20, b\"\\xac\\x33\\x00\")      # ölç\n    time.sleep_ms(80)\n    d = i2c.readfrom(AHT20, 6)\n    humidity = (d[1] << 12 | d[2] << 4 | d[3] >> 4) * 100 / 1048576\n    celsius = ((d[3] & 15) << 16 | d[4] << 8 | d[5]) * 200 / 1048576 - 50\n    return celsius, humidity\n\n\ndef feels_like(t, h):                         # ısı indeksi, derece\n    if t < 27 or h < 40:\n        return t\n    return (-8.7847 + 1.61139 * t + 2.338549 * h - 0.14611605 * t * h\n            - 0.012308094 * t * t - 0.0164248278 * h * h\n            + 0.002211732 * t * t * h + 0.00072546 * t * h * h\n            - 0.000003582 * t * t * h * h)\n\n\nwhile True:\n    celsius, humidity = read_air()\n    felt = feels_like(celsius, humidity)\n    if felt > 41:\n        advice = \"disarida kosma\"\n    elif felt > 32:\n        advice = \"mola ver\"\n    else:\n        advice = \"iyi\"\n    print(\"%.0f C, %% %.0f -> %.0f C, %s\" % (celsius, humidity, felt, advice))\n\n    screen.fill(0)\n    screen.text(\"Hava %.0f C  %% %.0f\" % (celsius, humidity), 0, 0)\n    screen.text(\"Hissedilen\", 0, 20)\n    screen.text(\"%.0f C\" % felt, 40, 34)\n    screen.text(advice, 0, 54)\n    screen.show()\n    time.sleep(1)\n",
+  "en": "from machine import I2C, Pin\nfrom ssd1306 import SSD1306_I2C\nimport time\n\ni2c = I2C(1, sda=Pin(26), scl=Pin(27))\nscreen = SSD1306_I2C(128, 64, i2c)\nAHT20 = 0x38\n\n\ndef read_air():\n    i2c.writeto(AHT20, b\"\\xac\\x33\\x00\")      # measure\n    time.sleep_ms(80)\n    d = i2c.readfrom(AHT20, 6)\n    humidity = (d[1] << 12 | d[2] << 4 | d[3] >> 4) * 100 / 1048576\n    celsius = ((d[3] & 15) << 16 | d[4] << 8 | d[5]) * 200 / 1048576 - 50\n    return celsius, humidity\n\n\ndef feels_like(t, h):                         # heat index, degrees\n    if t < 27 or h < 40:\n        return t\n    return (-8.7847 + 1.61139 * t + 2.338549 * h - 0.14611605 * t * h\n            - 0.012308094 * t * t - 0.0164248278 * h * h\n            + 0.002211732 * t * t * h + 0.00072546 * t * h * h\n            - 0.000003582 * t * t * h * h)\n\n\nwhile True:\n    celsius, humidity = read_air()\n    felt = feels_like(celsius, humidity)\n    if felt > 41:\n        advice = \"no running\"\n    elif felt > 32:\n        advice = \"take breaks\"\n    else:\n        advice = \"fine\"\n    print(\"%.0f C, %% %.0f -> %.0f C, %s\" % (celsius, humidity, felt, advice))\n\n    screen.fill(0)\n    screen.text(\"Air %.0f C  %% %.0f\" % (celsius, humidity), 0, 0)\n    screen.text(\"Feels like\", 0, 20)\n    screen.text(\"%.0f C\" % felt, 40, 34)\n    screen.text(advice, 0, 54)\n    screen.show()\n    time.sleep(1)\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Vantilatör havayı soğutmaz. Öyleyse niçin serinletir?",
+    "en": "A fan does not make the air colder. Why does it cool you?"
+   },
+   "answer": {
+    "tr": "Derinin üstündeki nemli havayı uzaklaştırır, ter yeniden buharlaşır. Hava 35 dereceden sıcaksa ve çok nemliyse bu da işe yaramaz: o zaman vantilatör sana yalnız sıcak hava üfler.",
+    "en": "It blows away the damp air above your skin, so sweat can evaporate again. If the air is hotter than 35 degrees and very humid, even that fails: then the fan only blows hot air at you."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "air": {
+     "sense": {
+      "celsius": 32,
+      "humidity": 40
+     }
+    }
+   },
+   "run": 1.5,
+   "said": "32 C, % 40 -> 32 C",
+   "drawn": {
+    "oled": [
+     4,
+     25
+    ]
+   }
+  },
+  {
+   "hold": {
+    "air": {
+     "sense": {
+      "celsius": 32,
+      "humidity": 70
+     }
+    }
+   },
+   "run": 1.5,
+   "said": "32 C, % 70 -> 40 C, take breaks",
+   "changed": [
+    "oled"
+   ]
+  },
+  {
+   "hold": {
+    "air": {
+     "sense": {
+      "celsius": 36,
+      "humidity": 60
+     }
+    }
+   },
+   "run": 1.5,
+   "said": "36 C, % 60 -> 48 C, no running"
+  },
+  {
+   "hold": {
+    "air": {
+     "sense": {
+      "celsius": 24,
+      "humidity": 80
+     }
+    }
+   },
+   "run": 1.5,
+   "said": "24 C, % 80 -> 24 C, fine"
+  }
+ ]
+}

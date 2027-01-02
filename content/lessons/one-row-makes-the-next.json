@@ -1,0 +1,127 @@
+{
+ "id": "one-row-makes-the-next",
+ "order": 879,
+ "minutes": 25,
+ "topic": "displays",
+ "level": "middle",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Her satır sıradakini yapar",
+  "en": "One row makes the next"
+ },
+ "summary": {
+  "tr": "Bir nokta, bir kural ve 64 satır: 0 ile 255 arasında bir sayı yaz, ekranda nasıl bir desen büyüdüğünü gör.",
+  "en": "One dot, one rule and 64 rows: type a number from 0 to 255 and see what pattern grows on the display."
+ },
+ "project": {
+  "format": 1,
+  "name": "One row makes the next",
+  "items": [
+   {
+    "uid": "board",
+    "item": "heltec/wifi-lora-32-v3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": []
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Kablo yok",
+    "en": "No wires"
+   },
+   "text": {
+    "tr": "Ekran kartın üstündedir. GPIO36 LOW olunca ekrana elektrik gelir, GPIO21 onu baştan başlatır.",
+    "en": "The display sits on the board. It gets power when GPIO36 is LOW, and GPIO21 resets it."
+   }
+  },
+  {
+   "title": {
+    "tr": "Üç komşuya bak",
+    "en": "Look at three neighbours"
+   },
+   "text": {
+    "tr": "En üst satırda tek nokta vardır. Alt satırdaki her nokta üstündeki üç noktaya bakar: sol, orta, sağ. Kural, bu üçüne göre \"yan\" ya da \"sönük kal\" der.",
+    "en": "The top row has a single dot. Every dot in the row below looks at the three above it: left, middle, right. Depending on these three, the rule says \"light up\" or \"stay dark\"."
+   }
+  },
+  {
+   "title": {
+    "tr": "Kural bir sayıdır",
+    "en": "A rule is a number"
+   },
+   "text": {
+    "tr": "Üç nokta 8 türlü durabilir. Kural bu 8 durumun her birine evet ya da hayır der: 8 bit, yani 0 ile 255 arasında bir sayı. Demek ki 256 kural vardır.",
+    "en": "Three dots can stand in 8 ways. The rule answers yes or no to each of them: that is 8 bits, a number from 0 to 255. So there are 256 rules."
+   }
+  },
+  {
+   "title": {
+    "tr": "Dene",
+    "en": "Try it"
+   },
+   "text": {
+    "tr": "Seri pencereye 90 yaz: üçgenlerin içinde üçgenler. 30 yaz: kural yine o kadar kısa, ama desen hiç düzene girmez; bir program ondan rastgele sayı bile üretti. Sonra 110, 150 ve kendi sayını dene.",
+    "en": "Type 90 in the serial window: triangles inside triangles. Type 30: a rule just as short, but the pattern never settles; one program even made random numbers from it. Then try 110, 150 and a number of your own."
+   }
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "from time import sleep_ms\nfrom machine import I2C, Pin\nfrom ssd1306 import SSD1306_I2C\n\nWIDE = 128\nHIGH = 64\n\npower = Pin(36, Pin.OUT, value=0)  # LOW: ekrana elektrik var\nreset = Pin(21, Pin.OUT, value=0)\nsleep_ms(20)\nreset.value(1)\noled = SSD1306_I2C(WIDE, HIGH, I2C(0, sda=Pin(17), scl=Pin(18), freq=400000))\n\n\ndef grow(rule):\n    oled.fill(0)\n    row = [0] * WIDE\n    row[WIDE // 2] = 1\n    for y in range(HIGH):\n        for x in range(WIDE):\n            oled.pixel(x, y, row[x])\n        oled.show()\n        below = []\n        for x in range(WIDE):\n            left, middle, right = row[x - 1], row[x], row[(x + 1) % WIDE]\n            case = 4 * left + 2 * middle + right  # 0 ile 7 arası\n            below.append(rule >> case & 1)\n        row = below\n\n\nwhile True:\n    grow(int(input(\"Kural (0-255): \")))\n",
+  "en": "from time import sleep_ms\nfrom machine import I2C, Pin\nfrom ssd1306 import SSD1306_I2C\n\nWIDE = 128\nHIGH = 64\n\npower = Pin(36, Pin.OUT, value=0)  # LOW: the display has power\nreset = Pin(21, Pin.OUT, value=0)\nsleep_ms(20)\nreset.value(1)\noled = SSD1306_I2C(WIDE, HIGH, I2C(0, sda=Pin(17), scl=Pin(18), freq=400000))\n\n\ndef grow(rule):\n    oled.fill(0)\n    row = [0] * WIDE\n    row[WIDE // 2] = 1\n    for y in range(HIGH):\n        for x in range(WIDE):\n            oled.pixel(x, y, row[x])\n        oled.show()\n        below = []\n        for x in range(WIDE):\n            left, middle, right = row[x - 1], row[x], row[(x + 1) % WIDE]\n            case = 4 * left + 2 * middle + right  # from 0 to 7\n            below.append(rule >> case & 1)\n        row = below\n\n\nwhile True:\n    grow(int(input(\"Rule (0-255): \")))\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Kural 0 ve kural 255 nasıl bir resim çizer?",
+    "en": "What picture do rule 0 and rule 255 draw?"
+   },
+   "answer": {
+    "tr": "Kural 0 sekiz durumun hepsine hayır der: ilk noktadan sonra her yer karanlık kalır. Kural 255 hepsine evet der: ikinci satırdan başlayarak bütün ekran yanar.",
+    "en": "Rule 0 says no to all eight cases: after the first dot everything stays dark. Rule 255 says yes to all: from the second row on the whole display is lit."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 1,
+   "said": "Rule (0-255)"
+  },
+  {
+   "send": "90",
+   "run": 5,
+   "drawn": {
+    "board": [
+     8.8,
+     9
+    ]
+   }
+  },
+  {
+   "send": "30",
+   "run": 5,
+   "drawn": {
+    "board": [
+     26.4,
+     26.7
+    ]
+   }
+  },
+  {
+   "send": "0",
+   "run": 5,
+   "drawn": {
+    "board": [
+     0,
+     0.1
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,318 @@
+{
+ "id": "hill-that-luck-builds",
+ "order": 873,
+ "minutes": 35,
+ "topic": "light",
+ "level": "middle",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Şansın yaptığı tepe",
+  "en": "The hill that luck builds"
+ },
+ "summary": {
+  "tr": "Her topun yolunu yedi yazı tura belirler, yine de yüz top hep aynı tepeyi yapar.",
+  "en": "Seven coin tosses decide the way of each ball, and still a hundred balls always build the same hill."
+ },
+ "project": {
+  "format": 1,
+  "name": "The hill that luck builds",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r",
+    "item": "generic/resistor",
+    "at": [
+     115.43,
+     36.78
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 470
+    }
+   },
+   {
+    "uid": "button",
+    "item": "generic/push-button-6mm",
+    "at": [
+     150.99,
+     22.49
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "lights",
+    "item": "m5stack/unit-puzzle",
+    "at": [
+     124,
+     79.8
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "supply",
+    "item": "mean-well/sga12e05-p1j",
+    "at": [
+     -46.135,
+     79.34
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "supply",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "supply",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "uno",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "L-3"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "uno",
+     "D6"
+    ],
+    "to": [
+     "bb",
+     "e10"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a14"
+    ],
+    "to": [
+     "lights",
+     "IN"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "uno",
+     "D2"
+    ],
+    "to": [
+     "bb",
+     "d24"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "lights",
+     "5V"
+    ],
+    "to": [
+     "bb",
+     "L+15"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "lights",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "L-16"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "a26"
+    ],
+    "to": [
+     "bb",
+     "L-22"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "64 ışıklık tahta",
+    "en": "A board of 64 lights"
+   },
+   "text": {
+    "tr": "Panonun IN ucu 470 Ω üzerinden D6'ya gider. 64 renkli ışık Uno'nun 5V pininden çok akım ister; bu yüzden pano ayrı bir 5 V adaptörden beslenir. GND'ler birleşir.",
+    "en": "IN of the panel goes to D6 through 470 Ω. 64 colour lights want more current than the 5V pin of the Uno can give, so the panel has a 5 V adapter of its own. All GNDs are joined."
+   },
+   "pins": [
+    [
+     "lights",
+     "IN"
+    ],
+    [
+     "lights",
+     "5V"
+    ],
+    [
+     "lights",
+     "GND"
+    ],
+    [
+     "r",
+     "1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Top düşer",
+    "en": "A ball falls"
+   },
+   "text": {
+    "tr": "Düğmeye bas. Mavi top her satırda yazı tura atar: ya düz iner ya da bir sağa kayar. Yedi satır sonra sekiz kutudan birine düşer.",
+    "en": "Press the button. In every row the blue ball tosses a coin: it falls straight down or moves one to the right. After seven rows it lands in one of eight boxes."
+   },
+   "pins": [
+    [
+     "button",
+     "1"
+    ],
+    [
+     "uno",
+     "D2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Tepe büyür",
+    "en": "The hill grows"
+   },
+   "text": {
+    "tr": "Sarı sütunlar hangi kutuda kaç top olduğunu gösterir. Tek bir topun nereye düşeceğini kimse bilemez. Ama yüz topun şeklini önceden çizebilirsin.",
+    "en": "The yellow columns show how many balls are in each box. Nobody can tell where a single ball will land. But you can draw the shape of a hundred balls beforehand."
+   }
+  },
+  {
+   "title": {
+    "tr": "Neden ortada?",
+    "en": "Why in the middle?"
+   },
+   "text": {
+    "tr": "En soldaki kutuya giden tek yol vardır: yedi kez düz. Ortadaki kutulara ise 35'er yol gider. Toplam 128 yol var; ortadaki iki kutu topların yarısından çoğunu alır.",
+    "en": "There is just one way to the box on the far left: seven times straight. To each of the two middle boxes lead 35 ways. There are 128 ways in all, so these two boxes get more than half of the balls."
+   }
+  }
+ ],
+ "code": {
+  "tr": "#include <Adafruit_NeoPixel.h>\n\nconst int BUTTON_PIN = 2;\nconst int BALLS = 100;\nAdafruit_NeoPixel lights(64, 6);\nint boxes[8];\n\nvoid dot(int x, int y, uint32_t colour) {\n  lights.setPixelColor(y * 8 + x, colour);\n}\n\nvoid drawHill() {\n  int highest = 1;\n  for (int count : boxes) highest = max(highest, count);\n  lights.clear();\n  for (int x = 0; x < 8; x++) {\n    int height = boxes[x] == 0 ? 0 : max(1, boxes[x] * 7 / max(highest, 7));\n    for (int i = 0; i < height; i++) dot(x, 7 - i, lights.Color(60, 40, 0));\n  }\n}\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(BUTTON_PIN, INPUT_PULLUP);\n  lights.begin();\n  lights.show();\n  Serial.println(\"Düğmeye bas\");\n}\n\nvoid loop() {\n  if (digitalRead(BUTTON_PIN) == HIGH) return;\n  randomSeed(micros());  // basış anı her seferinde başka\n  for (int &count : boxes) count = 0;\n\n  for (int ball = 1; ball <= BALLS; ball++) {\n    int x = 0;\n    for (int y = 0; y < 8; y++) {\n      if (y > 0) x += random(2);               // 0: düz, 1: bir sağa\n      if (ball > 10 && y < 7) continue;        // ilk on topu izle, kalanlar hızlı düşsün\n      drawHill();\n      dot(x, y, lights.Color(0, 0, 80));\n      lights.show();\n      delay(ball > 10 ? 30 : 60);\n    }\n    boxes[x]++;\n  }\n  drawHill();\n  lights.show();\n\n  Serial.print(BALLS);\n  Serial.print(\" top:\");\n  for (int count : boxes) {\n    Serial.print(\" \");\n    Serial.print(count);\n  }\n  Serial.println();\n}\n",
+  "en": "#include <Adafruit_NeoPixel.h>\n\nconst int BUTTON_PIN = 2;\nconst int BALLS = 100;\nAdafruit_NeoPixel lights(64, 6);\nint boxes[8];\n\nvoid dot(int x, int y, uint32_t colour) {\n  lights.setPixelColor(y * 8 + x, colour);\n}\n\nvoid drawHill() {\n  int highest = 1;\n  for (int count : boxes) highest = max(highest, count);\n  lights.clear();\n  for (int x = 0; x < 8; x++) {\n    int height = boxes[x] == 0 ? 0 : max(1, boxes[x] * 7 / max(highest, 7));\n    for (int i = 0; i < height; i++) dot(x, 7 - i, lights.Color(60, 40, 0));\n  }\n}\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(BUTTON_PIN, INPUT_PULLUP);\n  lights.begin();\n  lights.show();\n  Serial.println(\"Press the button\");\n}\n\nvoid loop() {\n  if (digitalRead(BUTTON_PIN) == HIGH) return;\n  randomSeed(micros());  // the moment of the press is never the same\n  for (int &count : boxes) count = 0;\n\n  for (int ball = 1; ball <= BALLS; ball++) {\n    int x = 0;\n    for (int y = 0; y < 8; y++) {\n      if (y > 0) x += random(2);               // 0: straight down, 1: one to the right\n      if (ball > 10 && y < 7) continue;        // watch the first ten, the others fall fast\n      drawHill();\n      dot(x, y, lights.Color(0, 0, 80));\n      lights.show();\n      delay(ball > 10 ? 30 : 60);\n    }\n    boxes[x]++;\n  }\n  drawHill();\n  lights.show();\n\n  Serial.print(BALLS);\n  Serial.print(\" balls:\");\n  for (int count : boxes) {\n    Serial.print(\" \");\n    Serial.print(count);\n  }\n  Serial.println();\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Yazı tura hileli olsa ve sağ %70 gelse tepe nereye gider?",
+    "en": "If the coin is not fair and \"right\" comes up 70% of the time, where does the hill go?"
+   },
+   "answer": {
+    "tr": "Sağa: ortalama 7 x 0,7 = 4,9 adım, yani tepe 5. kutunun (sıfırdan sayınca) üstünde olur. Şekli yine bir tepedir.",
+    "en": "To the right: 7 x 0.7 = 4.9 steps on average, so the top is over box 5, counted from 0. It is still a hill."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.3,
+   "said": "Press the button",
+   "lit": {
+    "lights.0": false
+   }
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 0.3,
+   "unsaid": "balls"
+  },
+  {
+   "run": 8.5,
+   "said": "100 balls:",
+   "lit": {
+    "lights.0": false,
+    "lights.8": false,
+    "lights.15": false,
+    "lights.58": true,
+    "lights.61": true,
+    "lights.43": true,
+    "lights.44": true,
+    "lights.40": false,
+    "lights.41": false,
+    "lights.46": false,
+    "lights.47": false
+   }
+  }
+ ]
+}

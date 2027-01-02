@@ -1,0 +1,402 @@
+{
+ "id": "pi-from-raindrops",
+ "order": 874,
+ "minutes": 35,
+ "topic": "displays",
+ "level": "middle",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Yağmurdan pi sayısı",
+  "en": "Pi from raindrops"
+ },
+ "summary": {
+  "tr": "Kare bir tablaya rastgele damlalar düşer; dairenin içine düşenleri saymak pi sayısını bulmaya yeter.",
+  "en": "Drops fall by luck on a square board, and counting those inside the circle is enough to find the number pi."
+ },
+ "project": {
+  "format": 1,
+  "name": "Pi from raindrops",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-830",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "pico",
+    "item": "raspberry-pi/pico",
+    "at": [
+     16.79,
+     1.15
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "screen",
+    "item": "generic/st7735-tft-144",
+    "at": [
+     87.7,
+     -65.36
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "button",
+    "item": "generic/push-button-6mm",
+    "at": [
+     76.87,
+     23.14
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "j5"
+    ],
+    "to": [
+     "bb",
+     "R+3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "a3"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "R+18"
+    ],
+    "to": [
+     "bb",
+     "L+18"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "j3"
+    ],
+    "to": [
+     "bb",
+     "R-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "j16"
+    ],
+    "to": [
+     "screen",
+     "SDA"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "i17"
+    ],
+    "to": [
+     "screen",
+     "SCK"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "j19"
+    ],
+    "to": [
+     "screen",
+     "CS"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "i15"
+    ],
+    "to": [
+     "screen",
+     "A0"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "j14"
+    ],
+    "to": [
+     "screen",
+     "RESET"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "screen",
+     "LED"
+    ],
+    "to": [
+     "bb",
+     "R+40"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "screen",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "R-30"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "j1"
+    ],
+    "to": [
+     "screen",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "b20"
+    ],
+    "to": [
+     "bb",
+     "b30"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "a32"
+    ],
+    "to": [
+     "bb",
+     "L-24"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "bb",
+     "L-25"
+    ],
+    "to": [
+     "bb",
+     "L-26"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "bb",
+     "R-25"
+    ],
+    "to": [
+     "bb",
+     "R-26"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "bb",
+     "R+25"
+    ],
+    "to": [
+     "bb",
+     "R+26"
+    ],
+    "color": "red"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Ekranı bağla",
+    "en": "Connect the display"
+   },
+   "text": {
+    "tr": "SDA GP19'a, SCK GP18'e, CS GP17'ye, A0 GP20'ye, RESET GP21'e gider. VCC 5 V ister, LED ucu (ekranın ışığı) 3V3'e bağlanır.",
+    "en": "SDA goes to GP19, SCK to GP18, CS to GP17, A0 to GP20 and RESET to GP21. VCC wants 5 V, and LED, the light of the display, goes to 3V3."
+   },
+   "pins": [
+    [
+     "screen",
+     "SDA"
+    ],
+    [
+     "screen",
+     "SCK"
+    ],
+    [
+     "screen",
+     "CS"
+    ],
+    [
+     "screen",
+     "A0"
+    ],
+    [
+     "screen",
+     "RESET"
+    ],
+    [
+     "screen",
+     "VCC"
+    ],
+    [
+     "screen",
+     "LED"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Yağmur yağsın",
+    "en": "Let it rain"
+   },
+   "text": {
+    "tr": "Program kareye 10 000 damla düşürür. Her damlanın yerini iki rastgele sayı seçer. Merkeze uzaklığı 1'den küçükse damla dairenin içindedir ve mavi olur.",
+    "en": "The program lets 10,000 drops fall on the square. Two random numbers choose the place of each drop. If it is less than 1 away from the middle, it is inside the circle and turns blue."
+   }
+  },
+  {
+   "title": {
+    "tr": "Pi nereden çıkar?",
+    "en": "Where does pi come from?"
+   },
+   "text": {
+    "tr": "Karenin kenarı 2, alanı 4'tür. İçindeki dairenin yarıçapı 1, alanı pi'dir. Demek ki damlaların pi / 4 kadarı içeri düşer. Geri sayarsak: pi = 4 x içeridekiler / hepsi.",
+    "en": "The square is 2 wide, so its area is 4. The circle inside has a radius of 1 and an area of pi. So pi / 4 of the drops fall inside. Turned around: pi = 4 x inside / all."
+   }
+  },
+  {
+   "title": {
+    "tr": "Sabır ister",
+    "en": "It takes patience"
+   },
+   "text": {
+    "tr": "Düğmeye bas, yeniden yağsın. 100 damlada sonuç 3,0 da çıkabilir 3,3 de. 10 000 damlada neredeyse hep 3,1 ile 3,2 arasındadır. 100 kat çok damla yalnız 10 kat daha doğru sonuç verir.",
+    "en": "Press the button and let it rain again. With 100 drops you may get 3.0 or 3.3. With 10,000 it is nearly always between 3.1 and 3.2. 100 times as many drops make the result only 10 times better."
+   },
+   "pins": [
+    [
+     "button",
+     "1"
+    ],
+    [
+     "pico",
+     "GP15"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <Adafruit_ST7735.h>\n#include <SPI.h>\n\nconst int BUTTON_PIN = 15;\nconst int SIZE = 112;                     // karenin kenarı, nokta\nAdafruit_ST7735 screen(17, 20, 21);       // CS, A0, RESET\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(BUTTON_PIN, INPUT_PULLUP);\n  SPI.setSCK(18);\n  SPI.setTX(19);\n  screen.initR(INITR_144GREENTAB);\n}\n\nvoid showPi(long inside, long drops) {\n  float pi = 4.0 * inside / drops;\n  screen.setCursor(0, 118);\n  screen.setTextColor(ST77XX_WHITE, ST77XX_BLACK);\n  screen.print(String(drops) + \": \" + String(pi, 3) + \"  \");\n}\n\nvoid loop() {\n  screen.fillScreen(ST77XX_BLACK);\n  screen.drawRect(8, 0, SIZE, SIZE, ST77XX_WHITE);\n  long inside = 0;\n\n  for (long drops = 1; drops <= 10000; drops++) {\n    float x = random(-1000, 1001) / 1000.0;\n    float y = random(-1000, 1001) / 1000.0;\n    bool hit = x * x + y * y < 1;\n    if (hit) inside++;\n    screen.drawPixel(8 + (x + 1) * (SIZE - 1) / 2, (y + 1) * (SIZE - 1) / 2, hit ? ST77XX_CYAN : ST77XX_RED);\n    if (drops < 100) delay(20);           // ilk damlaları tek tek gör\n\n    if (drops % 100 == 0) showPi(inside, drops);\n    if (drops == 100 || drops == 1000 || drops == 10000) {\n      Serial.print(drops);\n      Serial.print(\" damla: pi = \");\n      Serial.println(4.0 * inside / drops, 3);\n    }\n  }\n  while (digitalRead(BUTTON_PIN) == HIGH) delay(5);\n}\n",
+  "en": "#include <Adafruit_ST7735.h>\n#include <SPI.h>\n\nconst int BUTTON_PIN = 15;\nconst int SIZE = 112;                     // side of the square in dots\nAdafruit_ST7735 screen(17, 20, 21);       // CS, A0, RESET\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(BUTTON_PIN, INPUT_PULLUP);\n  SPI.setSCK(18);\n  SPI.setTX(19);\n  screen.initR(INITR_144GREENTAB);\n}\n\nvoid showPi(long inside, long drops) {\n  float pi = 4.0 * inside / drops;\n  screen.setCursor(0, 118);\n  screen.setTextColor(ST77XX_WHITE, ST77XX_BLACK);\n  screen.print(String(drops) + \": \" + String(pi, 3) + \"  \");\n}\n\nvoid loop() {\n  screen.fillScreen(ST77XX_BLACK);\n  screen.drawRect(8, 0, SIZE, SIZE, ST77XX_WHITE);\n  long inside = 0;\n\n  for (long drops = 1; drops <= 10000; drops++) {\n    float x = random(-1000, 1001) / 1000.0;\n    float y = random(-1000, 1001) / 1000.0;\n    bool hit = x * x + y * y < 1;\n    if (hit) inside++;\n    screen.drawPixel(8 + (x + 1) * (SIZE - 1) / 2, (y + 1) * (SIZE - 1) / 2, hit ? ST77XX_CYAN : ST77XX_RED);\n    if (drops < 100) delay(20);           // see the first drops one by one\n\n    if (drops % 100 == 0) showPi(inside, drops);\n    if (drops == 100 || drops == 1000 || drops == 10000) {\n      Serial.print(drops);\n      Serial.print(\" drops: pi = \");\n      Serial.println(4.0 * inside / drops, 3);\n    }\n  }\n  while (digitalRead(BUTTON_PIN) == HIGH) delay(5);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Bu yolla bir gölün alanını da bulabilir misin?",
+    "en": "Could you find the area of a lake in this way too?"
+   },
+   "answer": {
+    "tr": "Evet. Gölün haritasının çevresine bir dikdörtgen çiz, rastgele noktalar seç ve kaçının suya düştüğünü say. Noktaların yarısı sudaysa göl, dikdörtgenin yarısıdır.",
+    "en": "Yes. Draw a rectangle around the lake on a map, choose points by luck and count how many fall into the water. If half of them do, the lake is half of the rectangle."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 5,
+   "said": [
+    "100 drops: pi = ",
+    "1000 drops: pi = 3.",
+    "10000 drops: pi = 3.1"
+   ],
+   "drawn": {
+    "screen": [
+     40,
+     90
+    ]
+   }
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1,
+   "unsaid": "pi"
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 5,
+   "said": [
+    "100 drops: pi = ",
+    "10000 drops: pi = 3.1"
+   ],
+   "changed": [
+    "screen"
+   ]
+  }
+ ]
+}

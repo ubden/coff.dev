@@ -1,0 +1,457 @@
+{
+ "id": "lamp-that-waits-for-the-dark",
+ "order": 787,
+ "minutes": 35,
+ "topic": "power",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Karanlığı bekleyen lamba",
+  "en": "A lamp that waits for the dark"
+ },
+ "summary": {
+  "tr": "Gündüz güneşi saklar, karanlık olunca kendiliğinden yanar. Bahçe lambalarının sırrı: aynı panel hem santral hem gözdür.",
+  "en": "By day it stores sunshine, and when it gets dark it lights up by itself. The secret of garden lamps: one panel is both the power station and the eye."
+ },
+ "project": {
+  "format": 1,
+  "name": "A lamp that waits for the dark",
+  "items": [
+   {
+    "uid": "panel",
+    "item": "voltaic/p124-solar-panel",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     94,
+     50
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "d1",
+    "item": "vishay/1n4007",
+    "at": [
+     108.73,
+     81.95
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     98.57,
+     87.28
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 10000
+    }
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     108.73,
+     69.5
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 10000
+    }
+   },
+   {
+    "uid": "store",
+    "item": "generic/capacitor-electrolytic",
+    "at": [
+     135.84,
+     74.34
+    ],
+    "rot": 0,
+    "props": {
+     "microfarads": 10000
+    }
+   },
+   {
+    "uid": "q1",
+    "item": "diotec/bc557b",
+    "at": [
+     116.64,
+     54.02
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r3",
+    "item": "generic/resistor",
+    "at": [
+     116.35,
+     72.04
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 1000
+    }
+   },
+   {
+    "uid": "lamp",
+    "item": "generic/led-5mm",
+    "at": [
+     125.48,
+     59.1
+    ],
+    "rot": 0,
+    "props": {
+     "color": "yellow"
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "panel",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "a5"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "panel",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "L-3"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "a1"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "e5"
+    ],
+    "to": [
+     "bb",
+     "f5"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "e9"
+    ],
+    "to": [
+     "bb",
+     "f10"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "b9"
+    ],
+    "to": [
+     "bb",
+     "b16"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "a17"
+    ],
+    "to": [
+     "bb",
+     "L-15"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "f13"
+    ],
+    "to": [
+     "bb",
+     "e13"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "a13"
+    ],
+    "to": [
+     "bb",
+     "L-11"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Gündüz doldur",
+    "en": "Fill up by day"
+   },
+   "text": {
+    "tr": "Panel, d1 diyotundan geçerek store kondansatörünü doldurur. Tam güneşte bu bir saniyeden kısa sürer. Panel 7 V'a kadar çıkar: üstünde en az 10 V yazan bir kondansatör al. Gece panelin gerilimi düşer; diyot, saklanan yükün panele geri kaçmasını önler.",
+    "en": "Through the diode d1 the panel fills the capacitor \"store\". In full sun that takes less than a second. The panel reaches 7 V, so take a capacitor marked 10 V or more. At night the voltage of the panel drops, and the diode keeps the stored charge from running back into it."
+   },
+   "pins": [
+    [
+     "panel",
+     "+"
+    ],
+    [
+     "d1",
+     "A"
+    ],
+    [
+     "d1",
+     "K"
+    ],
+    [
+     "store",
+     "+"
+    ],
+    [
+     "store",
+     "-"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Panel aynı zamanda göz",
+    "en": "The panel is the eye too"
+   },
+   "text": {
+    "tr": "Ayrı ışık sensörü yok. Güneş varken panelin artısı yüksektir ve PNP transistör kapalı kalır. Karanlıkta r1 o ucu 0 V'a çeker, r2'den küçük bir akım geçer ve transistör açılır.",
+    "en": "There is no extra light sensor. In the sun the plus of the panel is high, and the PNP transistor stays shut. In the dark r1 pulls that end down to 0 V, a small current flows through r2, and the transistor opens."
+   },
+   "pins": [
+    [
+     "r1",
+     "1"
+    ],
+    [
+     "r1",
+     "2"
+    ],
+    [
+     "r2",
+     "1"
+    ],
+    [
+     "r2",
+     "2"
+    ],
+    [
+     "q1",
+     "B"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Neden PNP?",
+    "en": "Why a PNP?"
+   },
+   "text": {
+    "tr": "PNP, tabanı düşük gerilime çekilince açılır. Lamba da panel düşükken yanmalıdır, yani tam aradığımız davranış. NPN kullansaydın ters çevirmek için bir transistör daha gerekirdi.",
+    "en": "A PNP opens when its base is pulled low. The lamp has to shine when the panel is low, so that is just what we need. With an NPN you would want a second transistor to turn the signal around."
+   },
+   "pins": [
+    [
+     "q1",
+     "E"
+    ],
+    [
+     "q1",
+     "B"
+    ],
+    [
+     "q1",
+     "C"
+    ],
+    [
+     "r3",
+     "1"
+    ],
+    [
+     "lamp",
+     "A"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Ne kadar yanar?",
+    "en": "How long does it shine?"
+   },
+   "text": {
+    "tr": "Lamba 4 mA ile başlar ve yavaşça söner: yaklaşık 20 saniye. 10 saatlik gece için bunun yaklaşık iki bin katı yük gerekir. Gerçek bahçe lambasında bu yüzden kondansatör yerine şarjlı pil vardır; devrenin gerisi aynı fikirdir.",
+    "en": "The lamp begins with 4 mA and fades slowly, in about 20 seconds. A night of 10 hours needs about two thousand times as much charge. That is why a real garden lamp has a rechargeable battery in place of the capacitor; the rest is the same idea."
+   },
+   "pins": [
+    [
+     "store",
+     "+"
+    ],
+    [
+     "lamp",
+     "K"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Dene",
+    "en": "Try it"
+   },
+   "text": {
+    "tr": "Panelin ışığını 100 000 lüks yap ve bir saniye bekle. Sonra 1 yap ya da gerçek paneli elinle ört: lamba yanar. Işığı geri aç: lamba söner ve kondansatör yeniden dolar.",
+    "en": "Set the light of the panel to 100,000 lux and wait for a second. Then make it 1, or cover a real panel with your hand: the lamp comes on. Bring the light back: it goes out, and the capacitor fills up again."
+   },
+   "pins": [
+    [
+     "panel",
+     "+"
+    ],
+    [
+     "panel",
+     "-"
+    ]
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "ask": {
+    "tr": "Sokak lambası yanındaki bahçe lambası neden bazen yanmaz?",
+    "en": "Why does a garden lamp next to a street lamp sometimes stay dark?"
+   },
+   "answer": {
+    "tr": "Sokak lambasının ışığı panelde küçük bir gerilim doğurur. Bu gerilim transistörü kapalı tutmaya yeterse lamba hâlâ gündüz sanır.",
+    "en": "The light of the street lamp makes a small voltage in the panel. If that is enough to keep the transistor shut, the lamp believes it is still day."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "panel": {
+     "sense": {
+      "lux": 100000
+     }
+    }
+   },
+   "run": 2,
+   "lit": {
+    "lamp": false
+   },
+   "milliamps": {
+    "lamp.A": [
+     -0.1,
+     0.1
+    ]
+   }
+  },
+  {
+   "hold": {
+    "panel": {
+     "sense": {
+      "lux": 1
+     }
+    }
+   },
+   "run": 1,
+   "lit": {
+    "lamp": true
+   },
+   "milliamps": {
+    "lamp.A": [
+     3.3,
+     4.6
+    ]
+   }
+  },
+  {
+   "run": 8,
+   "lit": {
+    "lamp": true
+   },
+   "milliamps": {
+    "lamp.A": [
+     1.2,
+     2.4
+    ]
+   }
+  },
+  {
+   "run": 15,
+   "milliamps": {
+    "lamp.A": [
+     0.1,
+     0.8
+    ]
+   }
+  },
+  {
+   "hold": {
+    "panel": {
+     "sense": {
+      "lux": 100000
+     }
+    }
+   },
+   "run": 2,
+   "lit": {
+    "lamp": false
+   },
+   "milliamps": {
+    "lamp.A": [
+     -0.1,
+     0.1
+    ]
+   }
+  }
+ ]
+}

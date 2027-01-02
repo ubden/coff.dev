@@ -1,0 +1,314 @@
+{
+ "id": "wisdom-of-the-crowd",
+ "order": 892,
+ "minutes": 35,
+ "topic": "wireless",
+ "level": "middle",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Kalabalığın aklı",
+  "en": "The wisdom of the crowd"
+ },
+ "summary": {
+  "tr": "Kavanozda kaç şeker var? Herkes telefonundan tahmin eder ve ortadaki sayı çoğu kişiden daha iyi bilir.",
+  "en": "How many sweets are in the jar? Everybody guesses on the phone, and the number in the middle knows better than most of you."
+ },
+ "project": {
+  "format": 1,
+  "name": "The wisdom of the crowd",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     42,
+     -84
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "pi",
+    "item": "raspberry-pi/2-model-b",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "oled",
+    "item": "generic/ssd1306-128x64-i2c",
+    "at": [
+     5.85,
+     -51.8
+    ],
+    "rot": 180
+   },
+   {
+    "uid": "button",
+    "item": "generic/push-button-6mm",
+    "at": [
+     54.19,
+     -61.01
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "pi",
+     "3V3_1"
+    ],
+    "to": [
+     "oled",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "pi",
+     "GND1"
+    ],
+    "to": [
+     "oled",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "pi",
+     "GPIO2"
+    ],
+    "to": [
+     "oled",
+     "SDA"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "pi",
+     "GPIO3"
+    ],
+    "to": [
+     "oled",
+     "SCL"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "pi",
+     "GPIO17"
+    ],
+    "to": [
+     "bb",
+     "a4"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "pi",
+     "GND3"
+    ],
+    "to": [
+     "bb",
+     "a6"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Ekran ve düğme",
+    "en": "Display and button"
+   },
+   "text": {
+    "tr": "Ekranın SDA ucu GPIO2'ye, SCL ucu GPIO3'e, düğme GPIO17'ye gider. Bu Raspberry Pi'de WiFi yoktur, onu ağ kablosuyla modeme bağla.",
+    "en": "SDA of the display goes to GPIO2, SCL to GPIO3 and the button to GPIO17. This Raspberry Pi has no WiFi, so connect it to your router with a network cable."
+   },
+   "pins": [
+    [
+     "oled",
+     "SDA"
+    ],
+    [
+     "oled",
+     "SCL"
+    ],
+    [
+     "button",
+     "1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Herkes tahmin etsin",
+    "en": "Let everybody guess"
+   },
+   "text": {
+    "tr": "Bir kavanoza şeker doldur ve say, sayıyı kimseye söyleme. Herkes telefonunda http://raspberrypi.local:5000 adresini açar ve tahminini yazar. Tahminler gizlidir; birbirini duyan kalabalık aynı yanlışı yapar.",
+    "en": "Fill a jar with sweets, count them and keep the number to yourself. Everybody opens http://raspberrypi.local:5000 on the phone and types a guess. The guesses are secret: a crowd whose members listen to each other makes the same mistake together."
+   }
+  },
+  {
+   "title": {
+    "tr": "Düğmeye bas",
+    "en": "Press the button"
+   },
+   "text": {
+    "tr": "Ekranda iki sayı çıkar: ortalama ve ortanca. Ortanca, tahminler sıraya dizilince tam ortada duran sayıdır. Kimin tahmini ortancadan daha yakın?",
+    "en": "Two numbers appear on the display: the average and the median. The median is the one that stands right in the middle when all guesses are put in order. Whose guess is nearer than the median?"
+   },
+   "pins": [
+    [
+     "button",
+     "1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Bir şakacı",
+    "en": "One joker"
+   },
+   "text": {
+    "tr": "Biri bir milyon yazsın ve düğmeye yeniden bas. Ortalama uçar gider, ortanca neredeyse yerinden oynamaz. 1907'de bir bilim insanı, 787 kişinin bir öküzün ağırlığı için yaptığı tahminlere baktı: ortanca gerçekten yüzde 1 bile sapmamıştı.",
+    "en": "Let one person type a million and press the button again. The average flies away, the median hardly moves. In 1907 a scientist looked at the guesses of 787 people for the weight of an ox: the median was less than 1 percent off."
+   }
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "from statistics import mean, median\n\nimport adafruit_ssd1306\nimport board\nfrom flask import Flask, request\nfrom gpiozero import Button\nfrom PIL import Image, ImageDraw, ImageFont\n\nPAGE = \"\"\"<meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width\">\n<h1>Kavanozda kaç şeker var?</h1>\n<form method=\"post\"><input name=\"guess\" type=\"number\" min=\"1\" required> <button>Yolla</button></form>\n<p>{}</p>\"\"\"\n\noled = adafruit_ssd1306.SSD1306_I2C(128, 64, board.I2C())\nfont = ImageFont.load_default(14)\nbutton = Button(17)\napp = Flask(__name__)\nguesses = []\n\n\ndef write(*lines):\n    picture = Image.new(\"1\", (128, 64))\n    pen = ImageDraw.Draw(picture)\n    for i, line in enumerate(lines):\n        pen.text((0, 20 * i), line, font=font, fill=1)\n    oled.image(picture)\n    oled.show()\n\n\n@app.route(\"/\", methods=[\"GET\", \"POST\"])\ndef home():\n    answer = \"\"\n    if request.method == \"POST\":\n        guesses.append(int(request.form[\"guess\"]))\n        write(f\"{len(guesses)} tahmin\")\n        answer = \"Teşekkürler. Sayını kimseye söyleme.\"\n    return PAGE.format(answer)\n\n\ndef show_result():\n    if guesses:\n        lines = [f\"{len(guesses)} tahmin\", f\"Ortalama {mean(guesses):.0f}\", f\"Ortanca {median(guesses):.0f}\"]\n        write(*lines)\n        print(\", \".join(lines))\n\n\nbutton.when_pressed = show_result\nwrite(\"raspberrypi.local\", \":5000\")\napp.run(host=\"0.0.0.0\", port=5000)\n",
+  "en": "from statistics import mean, median\n\nimport adafruit_ssd1306\nimport board\nfrom flask import Flask, request\nfrom gpiozero import Button\nfrom PIL import Image, ImageDraw, ImageFont\n\nPAGE = \"\"\"<meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width\">\n<h1>How many sweets are in the jar?</h1>\n<form method=\"post\"><input name=\"guess\" type=\"number\" min=\"1\" required> <button>Send</button></form>\n<p>{}</p>\"\"\"\n\noled = adafruit_ssd1306.SSD1306_I2C(128, 64, board.I2C())\nfont = ImageFont.load_default(14)\nbutton = Button(17)\napp = Flask(__name__)\nguesses = []\n\n\ndef write(*lines):\n    picture = Image.new(\"1\", (128, 64))\n    pen = ImageDraw.Draw(picture)\n    for i, line in enumerate(lines):\n        pen.text((0, 20 * i), line, font=font, fill=1)\n    oled.image(picture)\n    oled.show()\n\n\n@app.route(\"/\", methods=[\"GET\", \"POST\"])\ndef home():\n    answer = \"\"\n    if request.method == \"POST\":\n        guesses.append(int(request.form[\"guess\"]))\n        write(f\"{len(guesses)} guesses\")\n        answer = \"Thank you. Do not tell anybody your number.\"\n    return PAGE.format(answer)\n\n\ndef show_result():\n    if guesses:\n        lines = [f\"{len(guesses)} guesses\", f\"Average {mean(guesses):.0f}\", f\"Median {median(guesses):.0f}\"]\n        write(*lines)\n        print(\", \".join(lines))\n\n\nbutton.when_pressed = show_result\nwrite(\"raspberrypi.local\", \":5000\")\napp.run(host=\"0.0.0.0\", port=5000)\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Bir kentte evlerin ortalama fiyatı 5 milyon, ortancası 3 milyon. Sıradan bir evi hangisi daha iyi anlatır?",
+    "en": "In a city the average price of a home is 500,000, the median 300,000. Which one tells you more about an ordinary home?"
+   },
+   "answer": {
+    "tr": "Ortanca: evlerin yarısı ondan ucuz, yarısı pahalıdır. Birkaç saray ortalamayı yukarı çeker, tıpkı bir milyon yazan şakacı gibi.",
+    "en": "The median: half of the homes cost less and half cost more. A few palaces pull the average up, just like the joker with the million."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 1.5,
+   "drawn": {
+    "oled": [
+     1,
+     15
+    ]
+   }
+  },
+  {
+   "visit": {
+    "address": "http://raspberrypi.local:5000/"
+   },
+   "page": "How many sweets are in the jar?",
+   "run": 0.3
+  },
+  {
+   "visit": {
+    "address": "http://raspberrypi.local:5000/",
+    "method": "POST",
+    "body": "guess=120"
+   },
+   "page": "Thank you",
+   "run": 0.3
+  },
+  {
+   "visit": {
+    "address": "http://raspberrypi.local:5000/",
+    "method": "POST",
+    "body": "guess=150"
+   },
+   "page": "Thank you",
+   "run": 0.3
+  },
+  {
+   "visit": {
+    "address": "http://raspberrypi.local:5000/",
+    "method": "POST",
+    "body": "guess=180"
+   },
+   "page": "Thank you",
+   "run": 0.3
+  },
+  {
+   "visit": {
+    "address": "http://raspberrypi.local:5000/",
+    "method": "POST",
+    "body": "guess=160"
+   },
+   "page": "Thank you",
+   "run": 0.3
+  },
+  {
+   "visit": {
+    "address": "http://raspberrypi.local:5000/",
+    "method": "POST",
+    "body": "guess=200"
+   },
+   "page": "Thank you",
+   "run": 0.3
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.3,
+   "said": "5 guesses, Average 162, Median 160",
+   "changed": [
+    "oled"
+   ]
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 0.2
+  },
+  {
+   "visit": {
+    "address": "http://raspberrypi.local:5000/",
+    "method": "POST",
+    "body": "guess=1000000"
+   },
+   "page": "Thank you",
+   "run": 0.3
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.3,
+   "said": "6 guesses, Average 166802, Median 170"
+  }
+ ]
+}

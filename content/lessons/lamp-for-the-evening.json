@@ -1,0 +1,356 @@
+{
+ "id": "lamp-for-the-evening",
+ "order": 753,
+ "minutes": 20,
+ "topic": "sensors",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Akşama hangi lamba?",
+  "en": "Which lamp for the evening?"
+ },
+ "summary": {
+  "tr": "Işığın rengini kelvin olarak ölçer: 2700 K eski ampul gibi sıcak, 6500 K gündüz ışığı gibi soğuktur.",
+  "en": "It measures the colour of light in kelvin: 2700 K is warm like an old light bulb, 6500 K cold like daylight."
+ },
+ "project": {
+  "format": 1,
+  "name": "Which lamp for the evening?",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "esp",
+    "item": "wemos/s2-pico",
+    "at": [
+     79.925,
+     -57.875
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "color",
+    "item": "generic/tcs34725-module",
+    "at": [
+     141.43,
+     11.49
+    ],
+    "rot": 270
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "esp",
+     "3V3"
+    ],
+    "to": [
+     "bb",
+     "R+5"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "esp",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "R-24"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "R+2"
+    ],
+    "to": [
+     "bb",
+     "L+2"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "R-1"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "esp",
+     "GPIO3"
+    ],
+    "to": [
+     "bb",
+     "j3"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "f3"
+    ],
+    "to": [
+     "bb",
+     "e3"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "a3"
+    ],
+    "to": [
+     "bb",
+     "a23"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "esp",
+     "GPIO4"
+    ],
+    "to": [
+     "bb",
+     "j5"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "f5"
+    ],
+    "to": [
+     "bb",
+     "e5"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "a5"
+    ],
+    "to": [
+     "bb",
+     "a24"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "a21"
+    ],
+    "to": [
+     "bb",
+     "L-17"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "a26"
+    ],
+    "to": [
+     "bb",
+     "L-21"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "a27"
+    ],
+    "to": [
+     "bb",
+     "L+22"
+    ],
+    "color": "red"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Üç renk süzgeci",
+    "en": "Three colour filters"
+   },
+   "text": {
+    "tr": "TCS34725'in içinde kırmızı, yeşil ve mavi camların arkasında küçük ışık ölçerler vardır. Mum ışığında kırmızı çoktur, bulutlu gökyüzünde mavi. Üçünün oranından ışığın rengi tek bir sayıya çevrilir: renk sıcaklığı.",
+    "en": "The TCS34725 has tiny light meters behind red, green and blue glass. Candle light is rich in red, a cloudy sky in blue. From the shares of the three it works out a single number for the colour of light: the colour temperature."
+   },
+   "pins": [
+    [
+     "color",
+     "SDA"
+    ],
+    [
+     "color",
+     "SCL"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Kendi ışığını kapat",
+    "en": "Switch off its own light"
+   },
+   "text": {
+    "tr": "Modülün üstünde beyaz bir LED vardır; nesnelerin rengini ölçmek için konmuştur. Biz lambayı ölçüyoruz, bu yüzden LED ucunu GND'ye bağla. Yoksa program lambayı değil kendi ışığını ölçer.",
+    "en": "There is a white LED on the module, meant for measuring the colour of things. We want to measure the lamp, so connect the LED pin to GND. Otherwise the program measures its own light and not your lamp."
+   },
+   "pins": [
+    [
+     "color",
+     "LED"
+    ],
+    [
+     "color",
+     "GND"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Küçük sayı, sıcak renk",
+    "en": "A small number, a warm colour"
+   },
+   "text": {
+    "tr": "Sayı kelvindir: 2700 kelvine ısınan bir tel tam o renkte parlar. Ne tuhaftır ki \"sıcak\" dediğimiz sarı ışığın sayısı küçüktür, \"soğuk\" dediğimiz mavi ışığınki büyüktür. 3300'ün altı akşam içindir, 5300'ün üstü uykuyu kaçırabilir.",
+    "en": "The number is in kelvin: a wire heated to 2700 kelvin glows in just that colour. Oddly, the yellow light that we call warm has the small number and the bluish light that we call cold has the big one. Below 3300 is for the evening; above 5300 may keep you awake."
+   },
+   "pins": [
+    [
+     "esp",
+     "GPIO3"
+    ],
+    [
+     "esp",
+     "GPIO4"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Lambaları karşılaştır",
+    "en": "Compare lamps"
+   },
+   "text": {
+    "tr": "Masada kırmızı, yeşil ve maviyi 60, 50, 30 yap: yaklaşık 3000 K çıkar. 45, 50, 45 yap: yaklaşık 7000 K. Evde sensörü lambaya 20 santimetreden tut ve perdeyi kapat; duvardan dönen ışık duvarın rengini de taşır.",
+    "en": "On the desk set red, green and blue to 60, 50, 30 and you get about 3000 K. With 45, 50, 45 it is about 7000 K. At home hold the sensor 20 centimetres from the lamp and close the curtains. Light that bounces off a wall carries the colour of the wall too."
+   },
+   "pins": [
+    [
+     "color",
+     "VIN"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <Wire.h>\n#include <Adafruit_GFX.h>\n#include <Adafruit_SSD1306.h>\n#include <Adafruit_TCS34725.h>\n\nAdafruit_SSD1306 screen(128, 32, &Wire, 18);      // karttaki ekran\nAdafruit_TCS34725 sensor(TCS34725_INTEGRATIONTIME_50MS, TCS34725_GAIN_4X);\n\nvoid setup() {\n  Serial.begin(115200);\n  Wire.begin(8, 9);                               // ekranın telleri\n  Wire1.begin(3, 4);                              // sensörün telleri\n  screen.begin(SSD1306_SWITCHCAPVCC, 0x3C);\n  screen.setTextColor(SSD1306_WHITE);\n  if (!sensor.begin(TCS34725_ADDRESS, &Wire1)) Serial.println(\"Sensör cevap vermiyor\");\n}\n\nvoid loop() {\n  uint16_t red, green, blue, all;\n  sensor.getRawData(&red, &green, &blue, &all);\n  int kelvin = sensor.calculateColorTemperature(red, green, blue);\n\n  String advice = \"calismak icin\";\n  if (kelvin < 3300) advice = \"aksam icin\";\n  if (kelvin > 5300) advice = \"gunduz icin\";\n  if (all < 20) advice = \"cok karanlik\";\n\n  screen.clearDisplay();\n  screen.setTextSize(2);\n  screen.setCursor(0, 0);\n  screen.print(String(kelvin) + \" K\");\n  screen.setTextSize(1);\n  screen.setCursor(0, 22);\n  screen.print(advice);\n  screen.display();\n  Serial.println(String(kelvin) + \" K, \" + advice);\n  delay(500);\n}\n",
+  "en": "#include <Wire.h>\n#include <Adafruit_GFX.h>\n#include <Adafruit_SSD1306.h>\n#include <Adafruit_TCS34725.h>\n\nAdafruit_SSD1306 screen(128, 32, &Wire, 18);      // the display on the board\nAdafruit_TCS34725 sensor(TCS34725_INTEGRATIONTIME_50MS, TCS34725_GAIN_4X);\n\nvoid setup() {\n  Serial.begin(115200);\n  Wire.begin(8, 9);                               // the wires of the display\n  Wire1.begin(3, 4);                              // the wires of the sensor\n  screen.begin(SSD1306_SWITCHCAPVCC, 0x3C);\n  screen.setTextColor(SSD1306_WHITE);\n  if (!sensor.begin(TCS34725_ADDRESS, &Wire1)) Serial.println(\"The sensor does not answer\");\n}\n\nvoid loop() {\n  uint16_t red, green, blue, all;\n  sensor.getRawData(&red, &green, &blue, &all);\n  int kelvin = sensor.calculateColorTemperature(red, green, blue);\n\n  String advice = \"for working\";\n  if (kelvin < 3300) advice = \"for the evening\";\n  if (kelvin > 5300) advice = \"for the day\";\n  if (all < 20) advice = \"too dark\";\n\n  screen.clearDisplay();\n  screen.setTextSize(2);\n  screen.setCursor(0, 0);\n  screen.print(String(kelvin) + \" K\");\n  screen.setTextSize(1);\n  screen.setCursor(0, 22);\n  screen.print(advice);\n  screen.display();\n  Serial.println(String(kelvin) + \" K, \" + advice);\n  delay(500);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "İki lamba da 2700 K. Birinin altında domates solgun görünüyor. Niçin?",
+    "en": "Two lamps both show 2700 K, but under one of them a tomato looks pale. Why?"
+   },
+   "answer": {
+    "tr": "Renk sıcaklığı yalnız ışığın genel rengini söyler. Ucuz bir lambanın ışığında koyu kırmızı eksik olabilir; domatesten geri dönecek renk yoksa göz onu göremez. Kutudaki CRI (Ra) değeri bunu anlatır: 90'ın üstü iyidir.",
+    "en": "The colour temperature only tells the overall colour of the light. The light of a cheap lamp may lack deep red, and without it the tomato has nothing to send back to your eye. The CRI (Ra) value on the box tells you about that: above 90 is good."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "color": {
+     "sense": {
+      "red": 60,
+      "green": 50,
+      "blue": 30,
+      "lux": 300
+     }
+    }
+   },
+   "run": 1,
+   "said": "3053 K, for the evening",
+   "drawn": {
+    "esp": [
+     4,
+     40
+    ]
+   },
+   "volts": {
+    "color.LED": [
+     0,
+     0.1
+    ]
+   }
+  },
+  {
+   "hold": {
+    "color": {
+     "sense": {
+      "red": 55,
+      "green": 50,
+      "blue": 40,
+      "lux": 300
+     }
+    }
+   },
+   "run": 1,
+   "said": "4511 K, for working"
+  },
+  {
+   "hold": {
+    "color": {
+     "sense": {
+      "red": 45,
+      "green": 50,
+      "blue": 45,
+      "lux": 300
+     }
+    }
+   },
+   "run": 1,
+   "said": "6980 K, for the day"
+  }
+ ]
+}

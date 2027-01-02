@@ -1,0 +1,468 @@
+{
+ "id": "teach-the-glass",
+ "order": 764,
+ "minutes": 40,
+ "topic": "displays",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Dokunmayı öğret",
+  "en": "Teach the glass to aim"
+ },
+ "summary": {
+  "tr": "Ekrandaki iki artıya dokun; kart her camda başka olan dokunma sayılarını noktalara çevirmeyi öğrenir ve unutmaz.",
+  "en": "Touch two crosses on the display, and the board learns to turn the numbers of your touch glass into dots. It does not forget them."
+ },
+ "project": {
+  "format": 1,
+  "name": "Teach the glass to aim",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "esp",
+    "item": "doit/esp32-devkit-v1",
+    "at": [
+     -54.33,
+     25.175
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "screen",
+    "item": "generic/ili9341-touch-24",
+    "at": [
+     33.34,
+     -62
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "esp",
+     "3V3"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "esp",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "L+12"
+    ],
+    "to": [
+     "bb",
+     "f14"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "L-13"
+    ],
+    "to": [
+     "bb",
+     "f15"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "L+18"
+    ],
+    "to": [
+     "bb",
+     "f21"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "esp",
+     "D5"
+    ],
+    "to": [
+     "bb",
+     "h16"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "esp",
+     "D4"
+    ],
+    "to": [
+     "bb",
+     "g17"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "esp",
+     "D2"
+    ],
+    "to": [
+     "bb",
+     "f18"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "esp",
+     "D23"
+    ],
+    "to": [
+     "bb",
+     "h19"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "esp",
+     "D18"
+    ],
+    "to": [
+     "bb",
+     "g20"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "esp",
+     "D19"
+    ],
+    "to": [
+     "bb",
+     "g22"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "esp",
+     "D15"
+    ],
+    "to": [
+     "bb",
+     "f24"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "h20"
+    ],
+    "to": [
+     "bb",
+     "h23"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "g19"
+    ],
+    "to": [
+     "bb",
+     "g25"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "bb",
+     "i22"
+    ],
+    "to": [
+     "bb",
+     "i26"
+    ],
+    "color": "orange"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Resmin telleri",
+    "en": "The wires of the picture"
+   },
+   "text": {
+    "tr": "CS D5'e, RESET D4'e, DC D2'ye, MOSI D23'e, SCK D18'e gider. VCC ile LED, yani arka ışık, 3,3 V alır.",
+    "en": "CS goes to D5, RESET to D4, DC to D2, MOSI to D23 and SCK to D18. VCC and LED, the light behind the picture, get 3.3 V."
+   },
+   "pins": [
+    [
+     "screen",
+     "CS"
+    ],
+    [
+     "screen",
+     "RESET"
+    ],
+    [
+     "screen",
+     "DC"
+    ],
+    [
+     "screen",
+     "MOSI"
+    ],
+    [
+     "screen",
+     "SCK"
+    ],
+    [
+     "screen",
+     "LED"
+    ],
+    [
+     "screen",
+     "VCC"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Dokunmanın telleri",
+    "en": "The wires of the touch"
+   },
+   "text": {
+    "tr": "Dokunma çipi saat ve veri tellerini ekranla paylaşır; üç kısa kablo bunun içindir. Kimin dinleyeceğini seçme telleri söyler: ekran için D5, dokunma için D15.",
+    "en": "The touch chip shares the clock and data wires with the display; that is what the three short wires are for. The select wires say who has to listen: D5 is the display, D15 the touch chip."
+   },
+   "pins": [
+    [
+     "screen",
+     "T_CLK"
+    ],
+    [
+     "screen",
+     "T_DIN"
+    ],
+    [
+     "screen",
+     "T_DO"
+    ],
+    [
+     "screen",
+     "T_CS"
+    ],
+    [
+     "screen",
+     "MISO"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Cam nokta bilmez",
+    "en": "The glass knows no dots"
+   },
+   "text": {
+    "tr": "Bu cam basınçla birleşen iki ince kattır ve 0 ile 4095 arası bir gerilim ölçer. Sol kenar bir camda 240, ötekinde 310 olabilir. Başkasının sayılarıyla çizersen daire parmağının yanına düşer.",
+    "en": "This glass is two thin layers that meet when you press, and it gives a voltage as a number from 0 to 4095. The left edge may be 240 on one glass and 310 on another. With the numbers of someone else the circle lands beside your finger."
+   },
+   "pins": [
+    [
+     "screen",
+     "T_DO"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "İki nokta yeter",
+    "en": "Two points are enough"
+   },
+   "text": {
+    "tr": "Artılar 20 ve 220 numaralı noktalardadır. Arada 200 nokta var; ölçülen iki sayının farkını 200'e bölünce bir noktanın payı çıkar. Gerisi basit bir orandır. Boy için de aynısı yapılır.",
+    "en": "The crosses stand at dots 20 and 220, which is 200 dots apart. Divide the difference of the two readings by 200 and you have the share of one dot. The rest is a simple ratio. The height works the same way."
+   },
+   "pins": [
+    [
+     "screen",
+     "T_DO"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Dene, sonra baştan öğret",
+    "en": "Try it, then teach again"
+   },
+   "text": {
+    "tr": "Artık dokunduğun yere bir daire çizilir. Dört sayı flash bellekte durur. Yeniden öğretmek için parmağını ekranda tutarken EN düğmesine bas.",
+    "en": "Now a circle appears where you touch. The four numbers stay in the flash memory. To teach again, press EN while a finger rests on the display."
+   },
+   "pins": [
+    [
+     "esp",
+     "EN"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <SPI.h>\n#include <Adafruit_GFX.h>\n#include <Adafruit_ILI9341.h>\n#include <XPT2046_Touchscreen.h>\n#include <Preferences.h>\n\nAdafruit_ILI9341 screen(5, 2, 4);      // CS, DC, RESET\nXPT2046_Touchscreen glass(15);         // T_CS\nPreferences memory;\n\nconst int NEAR = 20;                   // artıların kenara uzaklığı\nconst int WIDE = 240, TALL = 320;\n\nstruct Edges { int left, right, top, bottom; } edges;   // camın dört kenarında okunan sayılar\n\nvoid cross(int x, int y, uint16_t color) {\n  screen.drawFastHLine(x - 12, y, 25, color);\n  screen.drawFastVLine(x, y - 12, 25, color);\n}\n\nvoid say(const char* text) {\n  screen.fillRect(0, 50, WIDE, 40, ILI9341_BLACK);\n  screen.setCursor((WIDE - (int)strlen(text) * 12) / 2, 60);\n  screen.print(text);\n}\n\n// Artıya basılmasını bekler, 16 ölçümün ortalamasını verir\nTS_Point ask(int x, int y) {\n  cross(x, y, ILI9341_YELLOW);\n  while (glass.touched()) delay(10);\n  while (!glass.touched()) delay(10);\n  delay(50);\n  long sumX = 0, sumY = 0;\n  for (int i = 0; i < 16; i++) {\n    TS_Point p = glass.getPoint();\n    sumX += p.x;\n    sumY += p.y;\n    delay(4);\n  }\n  cross(x, y, ILI9341_BLACK);\n  return TS_Point(sumX / 16, sumY / 16, 0);\n}\n\nvoid teach() {\n  screen.fillScreen(ILI9341_BLACK);\n  say(\"Artiya dokun\");\n  TS_Point a = ask(NEAR, NEAR);\n  TS_Point b = ask(WIDE - NEAR, TALL - NEAR);\n  float dotX = (b.x - a.x) / (float)(WIDE - 2 * NEAR);   // bir noktanın payı\n  float dotY = (b.y - a.y) / (float)(TALL - 2 * NEAR);\n  edges.left = round(a.x - NEAR * dotX);\n  edges.right = round(b.x + NEAR * dotX);\n  edges.top = round(a.y - NEAR * dotY);\n  edges.bottom = round(b.y + NEAR * dotY);\n  memory.putBytes(\"edges\", &edges, sizeof(edges));\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  screen.begin();\n  screen.setTextSize(2);\n  glass.begin();\n  glass.setRotation(0);\n  memory.begin(\"glass\");\n  bool known = memory.getBytes(\"edges\", &edges, sizeof(edges)) == sizeof(edges);\n  if (!known || glass.touched()) teach();\n  Serial.printf(\"kenarlar x %d..%d, y %d..%d\\n\", edges.left, edges.right, edges.top, edges.bottom);\n  screen.fillScreen(ILI9341_BLACK);\n  say(\"Simdi bir yere dokun\");\n  while (glass.touched()) delay(10);\n}\n\nvoid loop() {\n  if (!glass.touched()) return;\n  delay(30);\n  TS_Point p = glass.getPoint();\n  int x = map(p.x, edges.left, edges.right, 0, WIDE);\n  int y = map(p.y, edges.top, edges.bottom, 0, TALL);\n  screen.drawCircle(x, y, 10, ILI9341_CYAN);\n  screen.fillCircle(x, y, 2, ILI9341_WHITE);\n  Serial.printf(\"ham %d, %d -> nokta %d, %d\\n\", p.x, p.y, x, y);\n  while (glass.touched()) delay(10);\n}\n",
+  "en": "#include <SPI.h>\n#include <Adafruit_GFX.h>\n#include <Adafruit_ILI9341.h>\n#include <XPT2046_Touchscreen.h>\n#include <Preferences.h>\n\nAdafruit_ILI9341 screen(5, 2, 4);      // CS, DC, RESET\nXPT2046_Touchscreen glass(15);         // T_CS\nPreferences memory;\n\nconst int NEAR = 20;                   // how far the crosses are from the edge\nconst int WIDE = 240, TALL = 320;\n\nstruct Edges { int left, right, top, bottom; } edges;   // readings at the four edges of the glass\n\nvoid cross(int x, int y, uint16_t color) {\n  screen.drawFastHLine(x - 12, y, 25, color);\n  screen.drawFastVLine(x, y - 12, 25, color);\n}\n\nvoid say(const char* text) {\n  screen.fillRect(0, 50, WIDE, 40, ILI9341_BLACK);\n  screen.setCursor((WIDE - (int)strlen(text) * 12) / 2, 60);\n  screen.print(text);\n}\n\n// Waits for a touch on the cross and gives the mean of 16 readings\nTS_Point ask(int x, int y) {\n  cross(x, y, ILI9341_YELLOW);\n  while (glass.touched()) delay(10);\n  while (!glass.touched()) delay(10);\n  delay(50);\n  long sumX = 0, sumY = 0;\n  for (int i = 0; i < 16; i++) {\n    TS_Point p = glass.getPoint();\n    sumX += p.x;\n    sumY += p.y;\n    delay(4);\n  }\n  cross(x, y, ILI9341_BLACK);\n  return TS_Point(sumX / 16, sumY / 16, 0);\n}\n\nvoid teach() {\n  screen.fillScreen(ILI9341_BLACK);\n  say(\"Touch the cross\");\n  TS_Point a = ask(NEAR, NEAR);\n  TS_Point b = ask(WIDE - NEAR, TALL - NEAR);\n  float dotX = (b.x - a.x) / (float)(WIDE - 2 * NEAR);   // the share of one dot\n  float dotY = (b.y - a.y) / (float)(TALL - 2 * NEAR);\n  edges.left = round(a.x - NEAR * dotX);\n  edges.right = round(b.x + NEAR * dotX);\n  edges.top = round(a.y - NEAR * dotY);\n  edges.bottom = round(b.y + NEAR * dotY);\n  memory.putBytes(\"edges\", &edges, sizeof(edges));\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  screen.begin();\n  screen.setTextSize(2);\n  glass.begin();\n  glass.setRotation(0);\n  memory.begin(\"glass\");\n  bool known = memory.getBytes(\"edges\", &edges, sizeof(edges)) == sizeof(edges);\n  if (!known || glass.touched()) teach();\n  Serial.printf(\"edges x %d..%d, y %d..%d\\n\", edges.left, edges.right, edges.top, edges.bottom);\n  screen.fillScreen(ILI9341_BLACK);\n  say(\"Now touch anywhere\");\n  while (glass.touched()) delay(10);\n}\n\nvoid loop() {\n  if (!glass.touched()) return;\n  delay(30);\n  TS_Point p = glass.getPoint();\n  int x = map(p.x, edges.left, edges.right, 0, WIDE);\n  int y = map(p.y, edges.top, edges.bottom, 0, TALL);\n  screen.drawCircle(x, y, 10, ILI9341_CYAN);\n  screen.fillCircle(x, y, 2, ILI9341_WHITE);\n  Serial.printf(\"raw %d, %d -> dot %d, %d\\n\", p.x, p.y, x, y);\n  while (glass.touched()) delay(10);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Artılar neden köşelerin tam ucunda değil de biraz içeride?",
+    "en": "Why do the crosses stand a little inside and not right in the corners?"
+   },
+   "answer": {
+    "tr": "Camın en ucunda ölçüm düzgün değildir, parmak da oraya tam basamaz. Program kenarın sayısını iki artıdan kendisi hesaplar.",
+    "en": "At the very edge the glass does not measure evenly, and a finger cannot hit it well. The program works out the numbers of the edges from the two crosses."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.6,
+   "drawn": {
+    "screen": [
+     0.5,
+     6
+    ]
+   },
+   "unsaid": "edges"
+  },
+  {
+   "hold": {
+    "screen": {
+     "finger": [
+      0.08333333333333333,
+      0.0625
+     ]
+    }
+   },
+   "run": 0.3,
+   "changed": [
+    "screen"
+   ]
+  },
+  {
+   "hold": {
+    "screen": {}
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "screen": {
+     "finger": [
+      0.9166666666666666,
+      0.9375
+     ]
+    }
+   },
+   "run": 0.3,
+   "said": "edges x 295..3855, y 200..3700"
+  },
+  {
+   "hold": {
+    "screen": {}
+   },
+   "run": 0.2
+  },
+  {
+   "hold": {
+    "screen": {
+     "finger": [
+      0.5,
+      0.5
+     ]
+    }
+   },
+   "run": 0.1,
+   "said": "raw 2075, 1950 -> dot 120, 160",
+   "changed": [
+    "screen"
+   ]
+  },
+  {
+   "hold": {
+    "screen": {}
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "esp": {
+     "pressed": [
+      "RESET"
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "esp": {}
+   },
+   "run": 0.6,
+   "said": "edges x 295..3855, y 200..3700"
+  },
+  {
+   "hold": {
+    "screen": {
+     "finger": [
+      0.25,
+      0.75
+     ]
+    }
+   },
+   "run": 0.1,
+   "said": "-> dot 60, 240"
+  }
+ ]
+}

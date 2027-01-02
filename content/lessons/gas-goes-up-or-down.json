@@ -1,0 +1,627 @@
+{
+ "id": "gas-goes-up-or-down",
+ "order": 732,
+ "minutes": 20,
+ "topic": "sensors",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Gaz tavana mı, yere mi?",
+  "en": "Does gas rise or sink?"
+ },
+ "summary": {
+  "tr": "Doğalgazı tavanda, tüp gazını yerde arayan iki sensör, hangisinin kaçtığını söyler.",
+  "en": "Two sensors, one near the ceiling for natural gas and one near the floor for bottled gas, tell which of them is leaking."
+ },
+ "project": {
+  "format": 1,
+  "name": "Does gas rise or sink?",
+  "items": [
+   {
+    "uid": "uno",
+    "item": "sparkfun/redboard",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "high",
+    "item": "generic/mq-4-module",
+    "at": [
+     100,
+     -34.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "low",
+    "item": "generic/mq-6-module",
+    "at": [
+     120,
+     67.8
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     120.51,
+     31.7
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 220
+    }
+   },
+   {
+    "uid": "up",
+    "item": "generic/led-5mm",
+    "at": [
+     129.64,
+     18.76
+    ],
+    "rot": 0,
+    "props": {
+     "color": "yellow"
+    }
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     140.83,
+     31.7
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 220
+    }
+   },
+   {
+    "uid": "down",
+    "item": "generic/led-5mm",
+    "at": [
+     149.96,
+     18.76
+    ],
+    "rot": 0,
+    "props": {
+     "color": "red"
+    }
+   },
+   {
+    "uid": "buzzer",
+    "item": "seeed/grove-buzzer",
+    "at": [
+     188,
+     16.65
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "uno",
+     "5V"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "uno",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "L+22"
+    ],
+    "to": [
+     "bb",
+     "R+22"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "L-23"
+    ],
+    "to": [
+     "bb",
+     "R-23"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "R+2"
+    ],
+    "to": [
+     "high",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "R-2"
+    ],
+    "to": [
+     "high",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "uno",
+     "A0"
+    ],
+    "to": [
+     "bb",
+     "a2"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "e2"
+    ],
+    "to": [
+     "bb",
+     "f2"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "j2"
+    ],
+    "to": [
+     "high",
+     "AO"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "L+6"
+    ],
+    "to": [
+     "low",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "L-6"
+    ],
+    "to": [
+     "low",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "uno",
+     "A1"
+    ],
+    "to": [
+     "bb",
+     "a5"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "b5"
+    ],
+    "to": [
+     "low",
+     "AO"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "uno",
+     "D5"
+    ],
+    "to": [
+     "bb",
+     "j12"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "bb",
+     "f12"
+    ],
+    "to": [
+     "bb",
+     "e12"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "uno",
+     "D6"
+    ],
+    "to": [
+     "bb",
+     "j20"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "bb",
+     "f20"
+    ],
+    "to": [
+     "bb",
+     "e20"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w18",
+    "from": [
+     "bb",
+     "a17"
+    ],
+    "to": [
+     "bb",
+     "L-14"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w19",
+    "from": [
+     "bb",
+     "a25"
+    ],
+    "to": [
+     "bb",
+     "L-21"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w20",
+    "from": [
+     "uno",
+     "D7"
+    ],
+    "to": [
+     "bb",
+     "j28"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w21",
+    "from": [
+     "bb",
+     "i28"
+    ],
+    "to": [
+     "buzzer",
+     "SIG"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w22",
+    "from": [
+     "bb",
+     "R+24"
+    ],
+    "to": [
+     "buzzer",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w23",
+    "from": [
+     "bb",
+     "R-24"
+    ],
+    "to": [
+     "buzzer",
+     "GND"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Hafif gaz, ağır gaz",
+    "en": "A light gas and a heavy one"
+   },
+   "text": {
+    "tr": "Doğalgazın çoğu metandır ve havadan hafiftir: kaçınca tavanda toplanır. Tüpteki LPG (propan ve bütan) havadan ağırdır: su gibi yere yayılır, çukura dolar. Bu yüzden MQ-4'ü tavanın 30 santimetre altına, MQ-6'yı yerin 30 santimetre üstüne koy.",
+    "en": "Natural gas is mostly methane and lighter than air: a leak gathers under the ceiling. Bottled gas (propane and butane) is heavier: it spreads on the floor like water and fills every hollow. So put the MQ-4 30 centimetres below the ceiling and the MQ-6 30 centimetres above the floor."
+   },
+   "pins": [
+    [
+     "high",
+     "VCC"
+    ],
+    [
+     "low",
+     "VCC"
+    ],
+    [
+     "high",
+     "AO"
+    ],
+    [
+     "low",
+     "AO"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Eşiği tehlike belirler",
+    "en": "The danger sets the limit"
+   },
+   "text": {
+    "tr": "Metan havanın yaklaşık %5'i olunca patlayabilir, propan %2'si olunca. Alarm bunun onda birinde, yani 5000 ve 2000 ppm'de çalar. Üreticinin eğrisinde bu değerler analogRead'in 318 ve 340 sayısına denk gelir.",
+    "en": "Methane can explode once it makes up about 5 % of the air, propane already at 2 %. The alarm goes off at a tenth of that, 5000 and 2000 ppm. On the curves of the maker these are the numbers 318 and 340 of analogRead."
+   },
+   "pins": [
+    [
+     "uno",
+     "A0"
+    ],
+    [
+     "uno",
+     "A1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "İki küçük soba",
+    "en": "Two small heaters"
+   },
+   "text": {
+    "tr": "Her modülün içindeki ısıtıcı 150 mA çeker, ikisi 300 mA eder; USB'nin verdiği 500 mA'nın yarısından çoğu. Elle dokununca ılık olmaları normaldir. Yeni sensörü ilk kez bir gün açık bırak, sonra her açılışta 2 dakika ısınmasını bekle.",
+    "en": "The heater in each module takes 150 mA, 300 mA for both: more than half of the 500 mA that USB gives. It is normal that they feel warm. Leave a new sensor on for a day before its first use, and give it 2 minutes to warm up each time after that."
+   },
+   "pins": [
+    [
+     "uno",
+     "5V"
+    ],
+    [
+     "high",
+     "VCC"
+    ],
+    [
+     "low",
+     "VCC"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Kaçak olursa",
+    "en": "If there is a leak"
+   },
+   "text": {
+    "tr": "Üsttekinin gazını 6000, alttakinin gazını 3000 yap ve hangi ışığın yandığına bak. Gerçek kaçakta elektrik düğmesine hiç dokunma, çünkü kıvılcım yeter; pencereyi aç, vanayı kapat, dışarı çık ve oradan ara. Bu devre öğretir, satılan gaz alarmının yerini tutmaz.",
+    "en": "Set the gas of the upper sensor to 6000 and that of the lower one to 3000 and see which light comes on. In a real leak do not touch any switch, as one spark is enough: open the window, close the valve, go out and call for help from there. This circuit is for learning and does not replace an alarm from a shop."
+   },
+   "pins": [
+    [
+     "up",
+     "A"
+    ],
+    [
+     "down",
+     "A"
+    ],
+    [
+     "buzzer",
+     "SIG"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "const int UP = 5;           // sarı ışık\nconst int DOWN = 6;         // kırmızı ışık\nconst int BUZZER = 7;\nconst int METHANE = 318;    // 5000 ppm\nconst int PROPANE = 340;    // 2000 ppm\n\nbool leakUp = false;\nbool leakDown = false;\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(UP, OUTPUT);\n  pinMode(DOWN, OUTPUT);\n  pinMode(BUZZER, OUTPUT);\n}\n\n// Alarm eşikte başlar, ancak değer epey düşünce biter.\nbool leaking(bool was, int value, int limit) {\n  return value > (was ? limit - 60 : limit);\n}\n\nvoid loop() {\n  bool wasUp = leakUp;\n  bool wasDown = leakDown;\n  leakUp = leaking(leakUp, analogRead(A0), METHANE);\n  leakDown = leaking(leakDown, analogRead(A1), PROPANE);\n  if (leakUp && !wasUp) Serial.println(\"Tavanda gaz: dogalgaz kacagi\");\n  if (leakDown && !wasDown) Serial.println(\"Yerde gaz: tup kaciriyor\");\n\n  digitalWrite(UP, leakUp);\n  digitalWrite(DOWN, leakDown);\n  digitalWrite(BUZZER, leakUp || leakDown);\n  delay(200);\n}\n",
+  "en": "const int UP = 5;           // yellow light\nconst int DOWN = 6;         // red light\nconst int BUZZER = 7;\nconst int METHANE = 318;    // 5000 ppm\nconst int PROPANE = 340;    // 2000 ppm\n\nbool leakUp = false;\nbool leakDown = false;\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(UP, OUTPUT);\n  pinMode(DOWN, OUTPUT);\n  pinMode(BUZZER, OUTPUT);\n}\n\n// The alarm starts at the limit and ends only when the value is well below it.\nbool leaking(bool was, int value, int limit) {\n  return value > (was ? limit - 60 : limit);\n}\n\nvoid loop() {\n  bool wasUp = leakUp;\n  bool wasDown = leakDown;\n  leakUp = leaking(leakUp, analogRead(A0), METHANE);\n  leakDown = leaking(leakDown, analogRead(A1), PROPANE);\n  if (leakUp && !wasUp) Serial.println(\"Gas at the ceiling: natural gas is leaking\");\n  if (leakDown && !wasDown) Serial.println(\"Gas at the floor: the bottle is leaking\");\n\n  digitalWrite(UP, leakUp);\n  digitalWrite(DOWN, leakDown);\n  digitalWrite(BUZZER, leakUp || leakDown);\n  delay(200);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "İki sensör de iki gazı az çok görür. Öyleyse hangi gazın kaçtığını ne söylüyor?",
+    "en": "Both sensors see both gases to some degree. So what tells you which gas is leaking?"
+   },
+   "answer": {
+    "tr": "Sensörün cinsinden çok yeri söyler. Metan önce tavandakine, LPG önce yerdekine ulaşır. Sensörlerin yerini değiştirirsen ikisi de geç haber verir.",
+    "en": "More than the kind of sensor, its place tells you. Methane reaches the one at the ceiling first and bottled gas the one at the floor. Swap their places and both warn you too late."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 1,
+   "lit": {
+    "up": false,
+    "down": false
+   },
+   "volts": {
+    "buzzer.SIG": [
+     0,
+     0.2
+    ]
+   },
+   "unsaid": "Gas"
+  },
+  {
+   "hold": {
+    "high": {
+     "sense": {
+      "gas": 4000
+     }
+    }
+   },
+   "run": 0.5,
+   "lit": {
+    "up": false
+   },
+   "unsaid": "Gas"
+  },
+  {
+   "hold": {
+    "high": {
+     "sense": {
+      "gas": 6000
+     }
+    }
+   },
+   "run": 0.5,
+   "lit": {
+    "up": true,
+    "down": false
+   },
+   "said": "Gas at the ceiling: natural gas is leaking",
+   "volts": {
+    "buzzer.SIG": [
+     4.5,
+     5.1
+    ]
+   },
+   "milliamps": {
+    "up.A": [
+     10,
+     17
+    ],
+    "high.VCC": [
+     140,
+     200
+    ]
+   }
+  },
+  {
+   "hold": {
+    "high": {
+     "sense": {
+      "gas": 4500
+     }
+    }
+   },
+   "run": 0.5,
+   "lit": {
+    "up": true
+   },
+   "unsaid": "Gas"
+  },
+  {
+   "hold": {
+    "high": {
+     "sense": {
+      "gas": 10
+     }
+    },
+    "low": {
+     "sense": {
+      "gas": 1000
+     }
+    }
+   },
+   "run": 0.5,
+   "lit": {
+    "up": false,
+    "down": false
+   },
+   "volts": {
+    "buzzer.SIG": [
+     0,
+     0.2
+    ]
+   }
+  },
+  {
+   "hold": {
+    "low": {
+     "sense": {
+      "gas": 3000
+     }
+    }
+   },
+   "run": 0.5,
+   "lit": {
+    "up": false,
+    "down": true
+   },
+   "said": "Gas at the floor: the bottle is leaking",
+   "volts": {
+    "buzzer.SIG": [
+     4.5,
+     5.1
+    ]
+   }
+  }
+ ]
+}

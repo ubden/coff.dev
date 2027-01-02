@@ -1,0 +1,280 @@
+{
+ "id": "watts-from-a-blink",
+ "order": 741,
+ "minutes": 25,
+ "topic": "sensors",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Ev kaç watt çekiyor?",
+  "en": "The power of the house in a blink"
+ },
+ "summary": {
+  "tr": "Elektrik sayacının yanıp sönen ışığını izler ve evin şu an kaç watt çektiğini gösterir.",
+  "en": "It watches the blinking light of the electricity meter and shows how many watts the house is using right now."
+ },
+ "project": {
+  "format": 1,
+  "name": "The power of the house in a blink",
+  "items": [
+   {
+    "uid": "esp",
+    "item": "lilygo/t-display",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "eye",
+    "item": "adafruit/als-pt19-light-sensor",
+    "at": [
+     57.18,
+     9.62
+    ],
+    "rot": 90
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "esp",
+     "3V3_2"
+    ],
+    "to": [
+     "eye",
+     "V+"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "esp",
+     "GND5"
+    ],
+    "to": [
+     "eye",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "esp",
+     "GPIO36"
+    ],
+    "to": [
+     "eye",
+     "OUT"
+    ],
+    "color": "green"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Sayaç göz kırpar",
+    "en": "The meter winks"
+   },
+   "text": {
+    "tr": "Yeni elektrik sayaçlarında kırmızı bir ışık yanıp söner. Yanında \"1000 imp/kWh\" yazar: bir kilowatt saat, bin yanıp sönme demektir. Öyleyse her yanış 1 watt saat, yani 3600 joule enerjidir.",
+    "en": "Modern electricity meters have a small red light that blinks. Next to it you read \"1000 imp/kWh\": a thousand blinks make one kilowatt hour. So each blink stands for 1 watt hour, which is 3600 joules of energy."
+   },
+   "pins": [
+    [
+     "eye",
+     "OUT"
+    ],
+    [
+     "esp",
+     "GPIO36"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Saniyeye böl",
+    "en": "Divide by the seconds"
+   },
+   "text": {
+    "tr": "Watt, saniyede kaç joule demektir. İki yanış arası 1,8 saniyeyse ev 3600 ÷ 1,8 = 2000 watt çeker: su ısıtıcısı çalışıyordur. Arası uzadıkça güç azalır; 36 saniye ise yalnız 100 watt.",
+    "en": "A watt is one joule per second. If 1.8 seconds pass between two blinks, the house uses 3600 ÷ 1.8 = 2000 watts: the kettle must be on. The longer the gap, the lower the power; 36 seconds mean only 100 watts."
+   },
+   "pins": [
+    [
+     "esp",
+     "3V3_2"
+    ],
+    [
+     "esp",
+     "GND5"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Sayaca yalnız dışarıdan dokun",
+    "en": "Only touch the outside of the meter"
+   },
+   "text": {
+    "tr": "Sensörü ışığın tam önüne bantla ve üstünü koyu kartonla ört; gün ışığı yanışı boğar. Sayacın kapağını açma, mührüne ve kablolarına dokunma: içinde öldüren gerilim vardır. Sayaç ortak bir dolaptaysa önce yöneticiye sor.",
+    "en": "Tape the sensor right in front of the light and cover it with dark card, as daylight drowns the blink. Never open the meter or touch its seal or cables: the voltage inside kills. If it is in a shared cupboard, ask the caretaker first."
+   },
+   "pins": [
+    [
+     "eye",
+     "V+"
+    ],
+    [
+     "eye",
+     "GND"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Ne çok yiyor?",
+    "en": "What eats the most?"
+   },
+   "text": {
+    "tr": "Masada sensörün ışığını 5 ile 400 lüks arasında elinle oynat, yani göz kırp; hızlandıkça sayı büyür. Evde su ısıtıcısını aç ve kapat: aradaki fark onun gücüdür. Yanış gelmezse ekran \"en çok bu kadar\" diye azalır.",
+    "en": "On the desk move the light of the sensor between 5 and 400 lux by hand, as if it blinked; the faster, the bigger the number. At home switch the kettle on and off: the difference is its power. When no blink comes, the display counts down and says \"at most\"."
+   },
+   "pins": [
+    [
+     "eye",
+     "OUT"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <SPI.h>\n#include <Adafruit_GFX.h>\n#include <Adafruit_ST7789.h>\n\nconst float PER_KWH = 1000;                  // sayacın üstünde yazar: imp/kWh\nconst float JOULES = 3600000 / PER_KWH;      // bir yanışın enerjisi\nconst int EYE = 36;\nconst int BACKLIGHT = 4;\n\nAdafruit_ST7789 screen(5, 16, 23);           // CS, DC, RST\nunsigned long lastBlink = 0;\nfloat gap = 0;                               // son iki yanış arası, saniye\nfloat usual = 0;                             // yanış dışındaki ışık, mV\nbool bright = false;\n\nvoid show(float watts, const char *before) {\n  int rounded = round(watts / 10) * 10;\n  screen.fillRect(0, 30, 240, 70, ST77XX_BLACK);\n  screen.setCursor(10, 30);\n  screen.setTextSize(2);\n  screen.print(before);\n  screen.setCursor(10, 56);\n  screen.setTextSize(5);\n  screen.print(rounded);\n  screen.print(\" W\");\n  Serial.print(before);\n  Serial.print(rounded);\n  Serial.println(\" W\");\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(BACKLIGHT, OUTPUT);\n  digitalWrite(BACKLIGHT, HIGH);\n  SPI.begin(18, -1, 19, 5);\n  screen.init(135, 240);\n  screen.setRotation(1);\n  screen.fillScreen(ST77XX_BLACK);\n  usual = analogReadMilliVolts(EYE);\n}\n\nvoid loop() {\n  int light = analogReadMilliVolts(EYE);\n  bool now = light > usual + 100;\n  if (!now) usual += (light - usual) * 0.05;          // gün ışığı yavaş değişir\n\n  unsigned long time = millis();\n  float since = (time - lastBlink) / 1000.0;\n  if (now && !bright) {                               // yeni yandı\n    gap = lastBlink ? since : 0;\n    lastBlink = time;\n    if (gap) show(JOULES / since, \"\");\n  } else if (gap && since > gap * 1.5) {              // beklenen yanış gelmedi\n    gap = since;\n    show(JOULES / since, \"en çok \");\n  }\n  bright = now;\n  delay(3);\n}\n",
+  "en": "#include <SPI.h>\n#include <Adafruit_GFX.h>\n#include <Adafruit_ST7789.h>\n\nconst float PER_KWH = 1000;                  // printed on the meter: imp/kWh\nconst float JOULES = 3600000 / PER_KWH;      // the energy of one blink\nconst int EYE = 36;\nconst int BACKLIGHT = 4;\n\nAdafruit_ST7789 screen(5, 16, 23);           // CS, DC, RST\nunsigned long lastBlink = 0;\nfloat gap = 0;                               // seconds between the last two blinks\nfloat usual = 0;                             // the light between blinks, mV\nbool bright = false;\n\nvoid show(float watts, const char *before) {\n  int rounded = round(watts / 10) * 10;\n  screen.fillRect(0, 30, 240, 70, ST77XX_BLACK);\n  screen.setCursor(10, 30);\n  screen.setTextSize(2);\n  screen.print(before);\n  screen.setCursor(10, 56);\n  screen.setTextSize(5);\n  screen.print(rounded);\n  screen.print(\" W\");\n  Serial.print(before);\n  Serial.print(rounded);\n  Serial.println(\" W\");\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(BACKLIGHT, OUTPUT);\n  digitalWrite(BACKLIGHT, HIGH);\n  SPI.begin(18, -1, 19, 5);\n  screen.init(135, 240);\n  screen.setRotation(1);\n  screen.fillScreen(ST77XX_BLACK);\n  usual = analogReadMilliVolts(EYE);\n}\n\nvoid loop() {\n  int light = analogReadMilliVolts(EYE);\n  bool now = light > usual + 100;\n  if (!now) usual += (light - usual) * 0.05;          // daylight changes slowly\n\n  unsigned long time = millis();\n  float since = (time - lastBlink) / 1000.0;\n  if (now && !bright) {                               // it has just come on\n    gap = lastBlink ? since : 0;\n    lastBlink = time;\n    if (gap) show(JOULES / since, \"\");\n  } else if (gap && since > gap * 1.5) {              // the next blink is late\n    gap = since;\n    show(JOULES / since, \"at most \");\n  }\n  bright = now;\n  delay(3);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Gece herkes uyurken 90 watt görünüyor. Bu çok mu?",
+    "en": "At night, with everybody asleep, it shows 90 watts. Is that a lot?"
+   },
+   "answer": {
+    "tr": "Yılda 8760 saat vardır: 90 W × 8760 = 788 kWh, küçük bir evin yıllık elektriğinin üçte biri kadar. Buzdolabı bunun bir kısmıdır; gerisi hep fişte duran aygıtlardır ve aramaya değer.",
+    "en": "A year has 8760 hours: 90 W × 8760 = 788 kWh, about a third of what a small home uses in a year. The fridge is part of it. The rest comes from things that are always plugged in, and it is worth looking for them."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "eye": {
+     "sense": {
+      "lux": 5
+     }
+    }
+   },
+   "run": 1,
+   "unsaid": "W",
+   "drawn": {
+    "esp": [
+     0,
+     2
+    ]
+   }
+  },
+  {
+   "hold": {
+    "eye": {
+     "sense": {
+      "lux": 400
+     }
+    }
+   },
+   "run": 0.05
+  },
+  {
+   "hold": {
+    "eye": {
+     "sense": {
+      "lux": 5
+     }
+    }
+   },
+   "run": 1.75,
+   "unsaid": "W"
+  },
+  {
+   "hold": {
+    "eye": {
+     "sense": {
+      "lux": 400
+     }
+    }
+   },
+   "run": 0.05,
+   "said": "2000 W",
+   "changed": [
+    "esp"
+   ]
+  },
+  {
+   "hold": {
+    "eye": {
+     "sense": {
+      "lux": 5
+     }
+    }
+   },
+   "run": 1.75,
+   "unsaid": "W"
+  },
+  {
+   "hold": {
+    "eye": {
+     "sense": {
+      "lux": 400
+     }
+    }
+   },
+   "run": 0.05,
+   "said": "2000 W"
+  },
+  {
+   "hold": {
+    "eye": {
+     "sense": {
+      "lux": 5
+     }
+    }
+   },
+   "run": 3.55,
+   "said": "at most"
+  },
+  {
+   "hold": {
+    "eye": {
+     "sense": {
+      "lux": 400
+     }
+    }
+   },
+   "run": 0.05,
+   "said": "1000 W"
+  },
+  {
+   "hold": {
+    "eye": {
+     "sense": {
+      "lux": 60
+     }
+    }
+   },
+   "run": 1,
+   "unsaid": "W"
+  }
+ ]
+}

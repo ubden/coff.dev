@@ -1,0 +1,722 @@
+{
+ "id": "wheels-that-count-along",
+ "order": 772,
+ "minutes": 50,
+ "topic": "motors",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Birlikte sayan tekerlekler",
+  "en": "Wheels that count along"
+ },
+ "summary": {
+  "tr": "İki motor hiçbir zaman aynı hızda dönmez. İkisi de dönüşünü sayar, geride kalan güç alır ve araba tam bir metreyi dümdüz gider.",
+  "en": "Two motors never turn equally fast. Both count their turning, the one that falls behind gets more power, and the car drives exactly one metre in a straight line."
+ },
+ "project": {
+  "format": 1,
+  "name": "Wheels that count along",
+  "items": [
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "drv",
+    "item": "sparkfun/tb6612fng-driver",
+    "at": [
+     114.76,
+     15.22
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "cells",
+    "item": "generic/battery-aa-4",
+    "at": [
+     -16,
+     72
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "left",
+    "item": "pololu/4865-gearmotor-encoder",
+    "at": [
+     92,
+     80
+    ],
+    "rot": 180
+   },
+   {
+    "uid": "right",
+    "item": "pololu/4865-gearmotor-encoder",
+    "at": [
+     134,
+     80
+    ],
+    "rot": 180
+   },
+   {
+    "uid": "go",
+    "item": "generic/push-button-6mm",
+    "at": [
+     156.07,
+     22.49
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "cells",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "a2"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "c2"
+    ],
+    "to": [
+     "bb",
+     "c10"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "cells",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "L-3"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "uno",
+     "5V"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "uno",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "L+9"
+    ],
+    "to": [
+     "bb",
+     "a11"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "L-10"
+    ],
+    "to": [
+     "bb",
+     "a12"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "left",
+     "A"
+    ],
+    "to": [
+     "bb",
+     "a4"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "left",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "L+4"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "left",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "L-5"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "left",
+     "M2"
+    ],
+    "to": [
+     "bb",
+     "a13"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "left",
+     "M1"
+    ],
+    "to": [
+     "bb",
+     "a14"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "right",
+     "M2"
+    ],
+    "to": [
+     "bb",
+     "a15"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "right",
+     "M1"
+    ],
+    "to": [
+     "bb",
+     "a16"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "right",
+     "A"
+    ],
+    "to": [
+     "bb",
+     "a20"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "right",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "L+18"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "right",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "L-19"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w18",
+    "from": [
+     "bb",
+     "e4"
+    ],
+    "to": [
+     "bb",
+     "f4"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w19",
+    "from": [
+     "bb",
+     "e20"
+    ],
+    "to": [
+     "bb",
+     "f20"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w20",
+    "from": [
+     "uno",
+     "D2"
+    ],
+    "to": [
+     "bb",
+     "j4"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w21",
+    "from": [
+     "uno",
+     "D3"
+    ],
+    "to": [
+     "bb",
+     "j20"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w22",
+    "from": [
+     "uno",
+     "D5"
+    ],
+    "to": [
+     "bb",
+     "j10"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w23",
+    "from": [
+     "bb",
+     "R-9"
+    ],
+    "to": [
+     "bb",
+     "j11"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w24",
+    "from": [
+     "bb",
+     "R+10"
+    ],
+    "to": [
+     "bb",
+     "j12"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w25",
+    "from": [
+     "bb",
+     "R+11"
+    ],
+    "to": [
+     "bb",
+     "j13"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w26",
+    "from": [
+     "bb",
+     "R+12"
+    ],
+    "to": [
+     "bb",
+     "j14"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w27",
+    "from": [
+     "bb",
+     "R-13"
+    ],
+    "to": [
+     "bb",
+     "j15"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w28",
+    "from": [
+     "uno",
+     "D6"
+    ],
+    "to": [
+     "bb",
+     "j16"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w29",
+    "from": [
+     "bb",
+     "L+24"
+    ],
+    "to": [
+     "bb",
+     "R+24"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w30",
+    "from": [
+     "bb",
+     "L-25"
+    ],
+    "to": [
+     "bb",
+     "R-25"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w31",
+    "from": [
+     "uno",
+     "D7"
+    ],
+    "to": [
+     "bb",
+     "j26"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w32",
+    "from": [
+     "bb",
+     "a28"
+    ],
+    "to": [
+     "bb",
+     "L-23"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Pili az yiyen sürücü",
+    "en": "A driver that spares the cells"
+   },
+   "text": {
+    "tr": "Motorlar 6 V ile döner ve mili tutulursa 0,9 A çeker. TB6612 motor başına 1,2 A taşır ve kendine yalnız 0,1 V kadar ayırır. L298N 2 V kadar yerdi: pillerin üçte biri ısı olurdu.",
+    "en": "The motors run on 6 V and draw 0.9 A if a shaft is held. A TB6612 carries 1.2 A for each motor and keeps only about 0.1 V for itself. An L298N would eat about 2 V, a third of the cells, as heat."
+   },
+   "pins": [
+    [
+     "drv",
+     "VM"
+    ],
+    [
+     "drv",
+     "AO1"
+    ],
+    [
+     "drv",
+     "AO2"
+    ],
+    [
+     "drv",
+     "BO1"
+    ],
+    [
+     "drv",
+     "BO2"
+    ],
+    [
+     "left",
+     "M1"
+    ],
+    [
+     "right",
+     "M1"
+    ],
+    [
+     "cells",
+     "+"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Biri saat yönünde, biri tersine",
+    "en": "One clockwise, one against"
+   },
+   "text": {
+    "tr": "Motorlar arabada birbirine sırtını döner. Araba ileri gitsin diye biri sağa, öteki sola dönmelidir; bu yüzden soldakinin iki teli yer değiştirmiştir. STBY 5 V ister, yoksa sürücü uyur.",
+    "en": "In the car the motors sit back to back. To drive ahead, one has to turn to the right and the other to the left, so the two wires of the left one are swapped. STBY wants 5 V, or the driver sleeps."
+   },
+   "pins": [
+    [
+     "drv",
+     "AIN1"
+    ],
+    [
+     "drv",
+     "AIN2"
+    ],
+    [
+     "drv",
+     "BIN1"
+    ],
+    [
+     "drv",
+     "BIN2"
+    ],
+    [
+     "drv",
+     "STBY"
+    ],
+    [
+     "drv",
+     "PWMA"
+    ],
+    [
+     "drv",
+     "PWMB"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Sayan motorlar",
+    "en": "Motors that count"
+   },
+   "text": {
+    "tr": "Motorun arkasındaki küçük mıknatıs iki sensörün önünden geçer. Tekerlek bir tur atınca A teli 562 kez 1 olur. D2 ile D3 kesme pinleridir: program ne yaparsa yapsın tek bir sinyali kaçırmaz.",
+    "en": "A small magnet at the back of the motor passes two sensors. In one turn of the wheel the wire A becomes 1 for 562 times. D2 and D3 are interrupt pins: whatever the program is doing, it does not miss a single one."
+   },
+   "pins": [
+    [
+     "left",
+     "A"
+    ],
+    [
+     "right",
+     "A"
+    ],
+    [
+     "left",
+     "VCC"
+    ],
+    [
+     "left",
+     "GND"
+    ],
+    [
+     "uno",
+     "D2"
+    ],
+    [
+     "uno",
+     "D3"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Geride kalana güç ver",
+    "en": "Power for the one behind"
+   },
+   "text": {
+    "tr": "Program iki sayının farkına bakar. Soldaki ilerdeyse onun gücü azalır, sağdakinin artar. Hızları değil sayıları eşitlediği için bir an yavaşlayan teker sonra arayı kapatır; araba yönüne geri döner.",
+    "en": "The program looks at the difference of the two counts. If the left one is ahead, it gets less power and the right one more. It evens out the counts, not the speeds, so a wheel that was slow for a moment catches up and the car points straight again."
+   },
+   "pins": [
+    [
+     "drv",
+     "PWMA"
+    ],
+    [
+     "drv",
+     "PWMB"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Bir metre kaç sayı?",
+    "en": "How many counts make a metre?"
+   },
+   "text": {
+    "tr": "65 mm'lik tekerlek bir turda 65 x 3,14 = 204 mm gider. Bir metre 4,9 tur, yani 2753 sayıdır. Başka tekerlek takarsan WHEEL sayısını değiştir.",
+    "en": "A wheel of 65 mm rolls 65 x 3.14 = 204 mm in one turn. A metre is 4.9 turns, or 2753 counts. With another wheel change the number WHEEL."
+   },
+   "pins": [
+    [
+     "go",
+     "1"
+    ],
+    [
+     "go",
+     "2"
+    ],
+    [
+     "uno",
+     "D7"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "const int LEFT_A = 2, RIGHT_A = 3;\nconst int LEFT_POWER = 5, RIGHT_POWER = 6;\nconst int BUTTON = 7;\n\nconst float WHEEL = 65;                // tekerleğin çapı, mm\nconst float TURN = 562.2;              // bir turda A telinin sayısı\nconst long GOAL = 1000 / (WHEEL * PI) * TURN;\nconst int BASE = 170;\nconst int STRAIGHT = 30;               // 30 sayı yaklaşık 1 cm eder\n\nvolatile long leftCount = 0, rightCount = 0;\n\nvoid leftTick() { leftCount++; }\nvoid rightTick() { rightCount++; }\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(BUTTON, INPUT_PULLUP);\n  pinMode(LEFT_POWER, OUTPUT);\n  pinMode(RIGHT_POWER, OUTPUT);\n  attachInterrupt(digitalPinToInterrupt(LEFT_A), leftTick, RISING);\n  attachInterrupt(digitalPinToInterrupt(RIGHT_A), rightTick, RISING);\n}\n\nvoid loop() {\n  if (digitalRead(BUTTON) == HIGH) return;\n  leftCount = rightCount = 0;\n  long left = 0, right = 0;\n  int worst = 0;\n  unsigned long told = millis();\n\n  while ((left + right) / 2 < GOAL) {\n    noInterrupts();                    // iki sayı aynı anda okunsun\n    left = leftCount;\n    right = rightCount;\n    interrupts();\n\n    int ahead = left - right;          // artı ise sol teker önde\n    worst = max(worst, abs(ahead));\n    analogWrite(LEFT_POWER, constrain(BASE - 4 * ahead, 0, 255));\n    analogWrite(RIGHT_POWER, constrain(BASE + 4 * ahead, 0, 255));\n\n    if (millis() - told >= 1000) {\n      told += 1000;\n      Serial.print(left);\n      Serial.print(\" \");\n      Serial.println(right);\n    }\n    delay(5);\n  }\n  analogWrite(LEFT_POWER, 0);\n  analogWrite(RIGHT_POWER, 0);\n  Serial.print(\"Bir metre, en büyük fark \");\n  Serial.println(worst);\n  Serial.println(worst <= STRAIGHT ? \"Dümdüz gitti\" : \"Yana kaydı\");\n}\n",
+  "en": "const int LEFT_A = 2, RIGHT_A = 3;\nconst int LEFT_POWER = 5, RIGHT_POWER = 6;\nconst int BUTTON = 7;\n\nconst float WHEEL = 65;                // diameter of the wheel, mm\nconst float TURN = 562.2;              // counts of wire A in one turn\nconst long GOAL = 1000 / (WHEEL * PI) * TURN;\nconst int BASE = 170;\nconst int STRAIGHT = 30;               // 30 counts are about 1 cm\n\nvolatile long leftCount = 0, rightCount = 0;\n\nvoid leftTick() { leftCount++; }\nvoid rightTick() { rightCount++; }\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(BUTTON, INPUT_PULLUP);\n  pinMode(LEFT_POWER, OUTPUT);\n  pinMode(RIGHT_POWER, OUTPUT);\n  attachInterrupt(digitalPinToInterrupt(LEFT_A), leftTick, RISING);\n  attachInterrupt(digitalPinToInterrupt(RIGHT_A), rightTick, RISING);\n}\n\nvoid loop() {\n  if (digitalRead(BUTTON) == HIGH) return;\n  leftCount = rightCount = 0;\n  long left = 0, right = 0;\n  int worst = 0;\n  unsigned long told = millis();\n\n  while ((left + right) / 2 < GOAL) {\n    noInterrupts();                    // read both counts at the same moment\n    left = leftCount;\n    right = rightCount;\n    interrupts();\n\n    int ahead = left - right;          // plus means the left wheel is ahead\n    worst = max(worst, abs(ahead));\n    analogWrite(LEFT_POWER, constrain(BASE - 4 * ahead, 0, 255));\n    analogWrite(RIGHT_POWER, constrain(BASE + 4 * ahead, 0, 255));\n\n    if (millis() - told >= 1000) {\n      told += 1000;\n      Serial.print(left);\n      Serial.print(\" \");\n      Serial.println(right);\n    }\n    delay(5);\n  }\n  analogWrite(LEFT_POWER, 0);\n  analogWrite(RIGHT_POWER, 0);\n  Serial.print(\"One metre, biggest difference \");\n  Serial.println(worst);\n  Serial.println(worst <= STRAIGHT ? \"It went straight\" : \"It drifted\");\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "İki tekere de aynı PWM'i verip saymasaydık ne olurdu?",
+    "en": "What if both wheels got the same PWM and nobody counted?"
+   },
+   "answer": {
+    "tr": "Motorlardan biri hep biraz daha hızlıdır ya da biraz daha çok yük taşır. Yüzde beş farkla, tekerlekleri 15 cm arayla duran araba bir metre sonunda yaklaşık 17 cm yana kayar.",
+    "en": "One of the motors is always a little quicker or carries a little more. With a difference of five in a hundred, a car whose wheels stand 15 cm apart ends up about 17 cm to the side after a metre."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.3,
+   "rpm": {
+    "left": [
+     -1,
+     1
+    ],
+    "right": [
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "hold": {
+    "go": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "go": {}
+   },
+   "run": 1.5,
+   "rpm": {
+    "left": [
+     -85,
+     -40
+    ],
+    "right": [
+     40,
+     85
+    ]
+   }
+  },
+  {
+   "hold": {
+    "right": {
+     "sense": {
+      "load": 25
+     }
+    }
+   },
+   "run": 1.5
+  },
+  {
+   "until": [
+    "It went straight"
+   ],
+   "run": 8
+  },
+  {
+   "run": 1,
+   "rpm": {
+    "left": [
+     -2,
+     2
+    ],
+    "right": [
+     0,
+     2
+    ]
+   }
+  }
+ ]
+}

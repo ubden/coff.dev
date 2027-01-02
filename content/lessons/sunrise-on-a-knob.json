@@ -1,0 +1,392 @@
+{
+ "id": "sunrise-on-a-knob",
+ "order": 760,
+ "minutes": 40,
+ "topic": "displays",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Düğmeyle doğan güneş",
+  "en": "A sunrise on a knob"
+ },
+ "summary": {
+  "tr": "Düğmeyi çevir, güneş tepelerin arkasından yükselir ve gök geceden gündüze döner; resim hiç titremez.",
+  "en": "Turn the knob: the sun climbs from behind the hills and the sky goes from night to day, without any flicker."
+ },
+ "project": {
+  "format": 1,
+  "name": "A sunrise on a knob",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "esp",
+    "item": "doit/esp32-devkit-v1",
+    "at": [
+     -54.33,
+     23.175
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "screen",
+    "item": "generic/st7735-tft-18",
+    "at": [
+     19.67,
+     -42.32
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "knob",
+    "item": "generic/potentiometer",
+    "at": [
+     62.97,
+     17.66
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "esp",
+     "3V3"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "esp",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "L+8"
+    ],
+    "to": [
+     "bb",
+     "f10"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "L-10"
+    ],
+    "to": [
+     "bb",
+     "f11"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "L+15"
+    ],
+    "to": [
+     "bb",
+     "f17"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "esp",
+     "D5"
+    ],
+    "to": [
+     "bb",
+     "h12"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "esp",
+     "D15"
+    ],
+    "to": [
+     "bb",
+     "g13"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "esp",
+     "D2"
+    ],
+    "to": [
+     "bb",
+     "f14"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "esp",
+     "D23"
+    ],
+    "to": [
+     "bb",
+     "h15"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "esp",
+     "D18"
+    ],
+    "to": [
+     "bb",
+     "g16"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "a25"
+    ],
+    "to": [
+     "bb",
+     "L-21"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "a27"
+    ],
+    "to": [
+     "bb",
+     "L+22"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "esp",
+     "D4"
+    ],
+    "to": [
+     "bb",
+     "b26"
+    ],
+    "color": "orange"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Ekranı tak",
+    "en": "Plug in the display"
+   },
+   "text": {
+    "tr": "1,8 inçlik ekran 128 x 160 noktalıdır ve 3,3 volt sinyal ister; ESP32 tam bunu verir. LED pini arka ışığın gücüdür: sinyal pinine değil, 3,3 V hattına gider.",
+    "en": "The 1.8 inch display has 128 x 160 dots and wants signals of 3.3 volts, just what an ESP32 gives. The pin LED is the power of the backlight: it goes to the 3.3 V rail, not to a signal pin."
+   },
+   "pins": [
+    [
+     "screen",
+     "VCC"
+    ],
+    [
+     "screen",
+     "GND"
+    ],
+    [
+     "screen",
+     "LED"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Beş sinyal teli",
+    "en": "Five signal wires"
+   },
+   "text": {
+    "tr": "SCK saat, SDA veridir; SPI donanımının D18 ve D23 pinlerine gider. CS D5'e, RESET D15'e, A0 D2'ye. A0, gelen baytın emir mi yoksa renk mi olduğunu söyler.",
+    "en": "SCK is the clock and SDA the data; they go to D18 and D23, the pins of the SPI hardware. CS goes to D5, RESET to D15 and A0 to D2. A0 says whether a byte is an order or a colour."
+   },
+   "pins": [
+    [
+     "screen",
+     "SCK"
+    ],
+    [
+     "screen",
+     "SDA"
+    ],
+    [
+     "screen",
+     "CS"
+    ],
+    [
+     "screen",
+     "RESET"
+    ],
+    [
+     "screen",
+     "A0"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Güneşin düğmesi",
+    "en": "The knob of the sun"
+   },
+   "text": {
+    "tr": "Potansiyometrenin uçları 3,3 V ile GND'ye, ortası D4'e gider. Program 0 ile 4095 arası bir sayı okur ve onu güneşin yüksekliğine çevirir.",
+    "en": "The ends of the potentiometer go to 3.3 V and GND, its middle to D4. The program reads a number from 0 to 4095 and turns it into the height of the sun."
+   },
+   "pins": [
+    [
+     "knob",
+     "1"
+    ],
+    [
+     "knob",
+     "2"
+    ],
+    [
+     "knob",
+     "3"
+    ],
+    [
+     "esp",
+     "D4"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Uzaktan yakına çiz",
+    "en": "Draw from far to near"
+   },
+   "text": {
+    "tr": "Önce gök, sonra güneş, sonra tepeler, en son ev çizilir. Her yeni şekil altındakini örter; güneş bu yüzden tepelerin arkasında kalır. Ressamlar da böyle çalışır.",
+    "en": "First the sky, then the sun, then the hills and the house last. Each new shape covers what is below it, and that is why the sun stays behind the hills. Painters work in the same way."
+   },
+   "pins": [
+    [
+     "screen",
+     "SDA"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Önce kâğıda, sonra ekrana",
+    "en": "On paper first"
+   },
+   "text": {
+    "tr": "Her şekli doğrudan ekrana çizseydik gök bir an güneşi silerdi ve göz bunu titreme olarak görürdü. Program resmi önce kendi belleğinde bitirir, sonra tek seferde gönderir. Bu 40 KB ister; Uno'nun yalnız 2 KB'si var, ESP32'nin 520 KB'si.",
+    "en": "If we drew each shape right on the display, the sky would wipe out the sun for a moment, and the eye would see that as flicker. The program finishes the picture in its own memory and sends it in one go. That takes 40 KB; an Uno has only 2 KB, an ESP32 has 520 KB."
+   },
+   "pins": [
+    [
+     "esp",
+     "D23"
+    ],
+    [
+     "esp",
+     "D18"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <SPI.h>\n#include <Adafruit_GFX.h>\n#include <Adafruit_ST7735.h>\n\nAdafruit_ST7735 screen(5, 2, 15);      // CS, A0, RESET\nGFXcanvas16 picture(128, 160);         // bellekteki kâğıt: 128 x 160 x 2 bayt\nconst int KNOB = 4;\nint shown = -1;\n\n// Üç sayı: kırmızı, yeşil, mavi\nconst int NIGHT[3] = {6, 8, 40};\nconst int DAY[3] = {70, 150, 235};\nconst int DAWN[3] = {255, 120, 50};\n\nuint16_t mix(const int from[3], const int to[3], float part) {\n  return screen.color565(from[0] + (to[0] - from[0]) * part,\n                         from[1] + (to[1] - from[1]) * part,\n                         from[2] + (to[2] - from[2]) * part);\n}\n\nvoid paint(int height) {               // 0: tepelerin arkasında, 100: gökte\n  float day = height / 100.0;\n  int top[3];\n  for (int i = 0; i < 3; i++) top[i] = NIGHT[i] + (DAY[i] - NIGHT[i]) * day;\n\n  float glow = day < 0.3 ? day / 0.3 : (1 - day) / 0.7;   // ufuk en çok gün doğarken kızarır\n  for (int y = 0; y < 120; y++) {\n    picture.drawFastHLine(0, y, 128, mix(top, DAWN, glow * y / 120));\n  }\n  picture.fillCircle(64, 130 - height, 13, screen.color565(255, 225, 90));\n  picture.fillTriangle(-30, 120, 30, 82, 90, 120, mix(NIGHT, DAY, 0.15 + day * 0.35));\n  picture.fillTriangle(40, 120, 105, 70, 170, 120, mix(NIGHT, DAY, 0.1 + day * 0.25));\n  picture.fillRect(0, 120, 128, 40, screen.color565(10 + 50 * day, 40 + 110 * day, 20 + 30 * day));\n  picture.fillRect(18, 118, 26, 20, screen.color565(70 + 130 * day, 50 + 110 * day, 50 + 80 * day));\n  picture.fillTriangle(14, 118, 31, 104, 48, 118, screen.color565(90 + 90 * day, 30, 30));\n  picture.fillRect(27, 124, 8, 8, day < 0.4 ? 0xFFE0 : 0x39E7);   // gece penceresi yanar\n\n  screen.drawRGBBitmap(0, 0, picture.getBuffer(), 128, 160);\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  screen.initR(INITR_BLACKTAB);\n}\n\nvoid loop() {\n  int height = analogRead(KNOB) * 101L / 4096;\n  if (abs(height - shown) < 2 && shown >= 0) return;   // düğme durdu, resim aynı\n  shown = height;\n  paint(height);\n  Serial.printf(\"güneş %d yüksekte\\n\", height);\n}\n",
+  "en": "#include <SPI.h>\n#include <Adafruit_GFX.h>\n#include <Adafruit_ST7735.h>\n\nAdafruit_ST7735 screen(5, 2, 15);      // CS, A0, RESET\nGFXcanvas16 picture(128, 160);         // the paper in the memory: 128 x 160 x 2 bytes\nconst int KNOB = 4;\nint shown = -1;\n\n// Three numbers: red, green, blue\nconst int NIGHT[3] = {6, 8, 40};\nconst int DAY[3] = {70, 150, 235};\nconst int DAWN[3] = {255, 120, 50};\n\nuint16_t mix(const int from[3], const int to[3], float part) {\n  return screen.color565(from[0] + (to[0] - from[0]) * part,\n                         from[1] + (to[1] - from[1]) * part,\n                         from[2] + (to[2] - from[2]) * part);\n}\n\nvoid paint(int height) {               // 0: behind the hills, 100: high up\n  float day = height / 100.0;\n  int top[3];\n  for (int i = 0; i < 3; i++) top[i] = NIGHT[i] + (DAY[i] - NIGHT[i]) * day;\n\n  float glow = day < 0.3 ? day / 0.3 : (1 - day) / 0.7;   // the horizon is reddest at dawn\n  for (int y = 0; y < 120; y++) {\n    picture.drawFastHLine(0, y, 128, mix(top, DAWN, glow * y / 120));\n  }\n  picture.fillCircle(64, 130 - height, 13, screen.color565(255, 225, 90));\n  picture.fillTriangle(-30, 120, 30, 82, 90, 120, mix(NIGHT, DAY, 0.15 + day * 0.35));\n  picture.fillTriangle(40, 120, 105, 70, 170, 120, mix(NIGHT, DAY, 0.1 + day * 0.25));\n  picture.fillRect(0, 120, 128, 40, screen.color565(10 + 50 * day, 40 + 110 * day, 20 + 30 * day));\n  picture.fillRect(18, 118, 26, 20, screen.color565(70 + 130 * day, 50 + 110 * day, 50 + 80 * day));\n  picture.fillTriangle(14, 118, 31, 104, 48, 118, screen.color565(90 + 90 * day, 30, 30));\n  picture.fillRect(27, 124, 8, 8, day < 0.4 ? 0xFFE0 : 0x39E7);   // its window is lit at night\n\n  screen.drawRGBBitmap(0, 0, picture.getBuffer(), 128, 160);\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  screen.initR(INITR_BLACKTAB);\n}\n\nvoid loop() {\n  int height = analogRead(KNOB) * 101L / 4096;\n  if (abs(height - shown) < 2 && shown >= 0) return;   // the knob rests, same picture\n  shown = height;\n  paint(height);\n  Serial.printf(\"sun at %d\\n\", height);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Güneşi en son çizseydin ne görürdün?",
+    "en": "What would you see if the sun were drawn last?"
+   },
+   "answer": {
+    "tr": "Güneş tepelerin önünde dururdu: dağın içinden geçen bir top gibi. Sıra, resimde neyin önde olduğunu belirler.",
+    "en": "The sun would hang in front of the hills, like a ball in front of a picture. The order decides what is in front."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "knob": {
+     "turned": 0
+    }
+   },
+   "run": 0.5,
+   "said": "sun at 0"
+  },
+  {
+   "hold": {
+    "knob": {
+     "turned": 0.5
+    }
+   },
+   "run": 0.3,
+   "said": "sun at 50",
+   "changed": [
+    "screen"
+   ]
+  },
+  {
+   "hold": {
+    "knob": {
+     "turned": 1
+    }
+   },
+   "run": 0.3,
+   "said": "sun at 100",
+   "changed": [
+    "screen"
+   ]
+  },
+  {
+   "run": 0.3,
+   "unsaid": "sun"
+  }
+ ]
+}

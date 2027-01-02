@@ -1,0 +1,311 @@
+{
+ "id": "two-birthdays-on-one-day",
+ "order": 885,
+ "minutes": 30,
+ "topic": "displays",
+ "level": "middle",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Aynı günde iki doğum günü",
+  "en": "Two birthdays on one day"
+ },
+ "summary": {
+  "tr": "Sınıfında iki kişinin doğum günü aynı mı? Kart 1000 sınıf kurar, sayar ve sonucu formülle karşılaştırır.",
+  "en": "Do two people in your class share a birthday? The board makes up 1000 classes, counts them and compares the result with the formula."
+ },
+ "project": {
+  "format": 1,
+  "name": "Two birthdays on one day",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "display",
+    "item": "seeed/grove-4-digit-display",
+    "at": [
+     8.51,
+     -49.85
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "knob",
+    "item": "generic/potentiometer",
+    "at": [
+     117.95,
+     17.16
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 10000
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "uno",
+     "5V"
+    ],
+    "to": [
+     "bb",
+     "L+3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "uno",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "L-3"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "a14"
+    ],
+    "to": [
+     "bb",
+     "L+11"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "a12"
+    ],
+    "to": [
+     "bb",
+     "L-10"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "uno",
+     "A0"
+    ],
+    "to": [
+     "bb",
+     "a13"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "uno",
+     "D2"
+    ],
+    "to": [
+     "display",
+     "CLK"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "uno",
+     "D3"
+    ],
+    "to": [
+     "display",
+     "DIO"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "L+24"
+    ],
+    "to": [
+     "bb",
+     "R+24"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "L-25"
+    ],
+    "to": [
+     "bb",
+     "R-25"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "display",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "R+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "display",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "R-2"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Ekran ve düğme",
+    "en": "Display and knob"
+   },
+   "text": {
+    "tr": "Ekranın CLK ucu D2'ye, DIO ucu D3'e, düğmenin orta bacağı A0'a gider.",
+    "en": "CLK of the display goes to D2 and DIO to D3. The middle leg of the knob goes to A0."
+   },
+   "pins": [
+    [
+     "display",
+     "CLK"
+    ],
+    [
+     "display",
+     "DIO"
+    ],
+    [
+     "knob",
+     "2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Önce tahmin et",
+    "en": "Guess first"
+   },
+   "text": {
+    "tr": "Yılda 365 gün var. Bir sınıfta kaç kişi olmalı ki iki kişinin aynı gün doğmuş olma olasılığı yarı yarıya olsun? 183 mü, 100 mü?",
+    "en": "A year has 365 days. How many people must there be in a class, so that the chance of two with the same birthday is one half? 183? Or 100?"
+   }
+  },
+  {
+   "title": {
+    "tr": "Düğmeyi çevir",
+    "en": "Turn the knob"
+   },
+   "text": {
+    "tr": "Soldaki iki hane kişi sayısı, sağdaki iki hane yüzdedir. Kart her seferinde 1000 sınıf uydurur ve herkese rastgele bir gün verir. 23'te dur: yaklaşık yüzde 50 çıkar.",
+    "en": "The two digits on the left are the number of people, the two on the right the percent. Each time the board makes up 1000 classes and gives everyone a day by luck. Stop at 23: you get about 50 percent."
+   },
+   "pins": [
+    [
+     "knob",
+     "2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Formülle karşılaştır",
+    "en": "Compare with the formula"
+   },
+   "text": {
+    "tr": "Herkesin günü farklı olsun: ikinci kişi için 364/365, üçüncü için 363/365... Bunları çarp ve 1'den çıkar. 23 kişide 50,7 çıkar; 50 kişide 97,0. Seri pencerede ikisini yan yana görürsün.",
+    "en": "Let all days be different: 364/365 for the second person, 363/365 for the third... Multiply them and take the result from 1. For 23 people that is 50.7 percent, for 50 people 97.0. The serial window shows both side by side."
+   }
+  }
+ ],
+ "code": {
+  "tr": "#include <TM1637Display.h>\n\nconst int KNOB_PIN = A0;\nconst int CLASSES = 1000;\nTM1637Display display(2, 3);           // CLK, DIO\nint shown = 0;\n\nbool sharedBirthday(int people) {\n  bool taken[365] = {false};\n  for (int i = 0; i < people; i++) {\n    int day = random(365);\n    if (taken[day]) return true;\n    taken[day] = true;\n  }\n  return false;\n}\n\nfloat formula(int people) {\n  float allDifferent = 1;\n  for (int i = 1; i < people; i++) allDifferent *= (365.0 - i) / 365.0;\n  return 100 * (1 - allDifferent);\n}\n\nvoid setup() {\n  Serial.begin(9600);\n  display.setBrightness(5);\n}\n\nvoid loop() {\n  int people = map(analogRead(KNOB_PIN), 0, 1023, 2, 60);\n  if (people == shown) return;\n  shown = people;\n  display.showNumberDecEx(people * 100, 0b01000000, true);\n\n  int hits = 0;\n  for (int i = 0; i < CLASSES; i++) {\n    if (sharedBirthday(people)) hits++;\n  }\n  float percent = 100.0 * hits / CLASSES;\n  display.showNumberDecEx(people * 100 + min(99, round(percent)), 0b01000000, true);\n\n  Serial.print(people);\n  Serial.print(\" kişi: yüzde \");\n  Serial.print(percent, 1);\n  Serial.print(\", formül \");\n  Serial.println(formula(people), 1);\n}\n",
+  "en": "#include <TM1637Display.h>\n\nconst int KNOB_PIN = A0;\nconst int CLASSES = 1000;\nTM1637Display display(2, 3);           // CLK, DIO\nint shown = 0;\n\nbool sharedBirthday(int people) {\n  bool taken[365] = {false};\n  for (int i = 0; i < people; i++) {\n    int day = random(365);\n    if (taken[day]) return true;\n    taken[day] = true;\n  }\n  return false;\n}\n\nfloat formula(int people) {\n  float allDifferent = 1;\n  for (int i = 1; i < people; i++) allDifferent *= (365.0 - i) / 365.0;\n  return 100 * (1 - allDifferent);\n}\n\nvoid setup() {\n  Serial.begin(9600);\n  display.setBrightness(5);\n}\n\nvoid loop() {\n  int people = map(analogRead(KNOB_PIN), 0, 1023, 2, 60);\n  if (people == shown) return;\n  shown = people;\n  display.showNumberDecEx(people * 100, 0b01000000, true);\n\n  int hits = 0;\n  for (int i = 0; i < CLASSES; i++) {\n    if (sharedBirthday(people)) hits++;\n  }\n  float percent = 100.0 * hits / CLASSES;\n  display.showNumberDecEx(people * 100 + min(99, round(percent)), 0b01000000, true);\n\n  Serial.print(people);\n  Serial.print(\" people: percent \");\n  Serial.print(percent, 1);\n  Serial.print(\", formula \");\n  Serial.println(formula(people), 1);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "23 kişi 365 günün yanında çok az. Neden yetiyor?",
+    "en": "23 people are few next to 365 days. Why are they enough?"
+   },
+   "answer": {
+    "tr": "Kişileri değil çiftleri say. 23 kişiden 23 x 22 / 2 = 253 çift çıkar ve her çift için ayrı bir şans vardır.",
+    "en": "Do not count people, count pairs. 23 people make 23 x 22 / 2 = 253 pairs, and each pair is a chance of its own."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "knob": {
+     "turned": 0.371
+    }
+   },
+   "run": 6,
+   "said": [
+    "23 people: percent 5",
+    "formula 50.7"
+   ]
+  },
+  {
+   "hold": {
+    "knob": {
+     "turned": 0.1466
+    }
+   },
+   "run": 5,
+   "said": [
+    "10 people: percent 1",
+    "formula 11.7"
+   ]
+  },
+  {
+   "hold": {
+    "knob": {
+     "turned": 0.836
+    }
+   },
+   "run": 6,
+   "said": [
+    "50 people: percent 9",
+    "formula 97.0"
+   ]
+  }
+ ]
+}

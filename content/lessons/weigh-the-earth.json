@@ -1,0 +1,753 @@
+{
+ "id": "weigh-the-earth",
+ "order": 742,
+ "minutes": 30,
+ "topic": "sensors",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Bir iple Dünya'yı tart",
+  "en": "Weigh the Earth with a string"
+ },
+ "summary": {
+  "tr": "Sallanan bir ağırlığın süresinden yerçekimini, ondan da Dünya'nın kütlesini hesaplar.",
+  "en": "From the time a weight takes to swing it works out gravity, and from that the mass of the Earth."
+ },
+ "project": {
+  "format": 1,
+  "name": "Weigh the Earth with a string",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "pico",
+    "item": "raspberry-pi/pico",
+    "at": [
+     106.15,
+     0.5
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "gate",
+    "item": "generic/speed-sensor-lm393",
+    "at": [
+     196,
+     11.15
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "oled",
+    "item": "generic/ssd1306-128x64-i2c",
+    "at": [
+     126.35,
+     67.8
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "j5"
+    ],
+    "to": [
+     "bb",
+     "R+4"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "j3"
+    ],
+    "to": [
+     "bb",
+     "R-2"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "R+22"
+    ],
+    "to": [
+     "bb",
+     "L+22"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "R-23"
+    ],
+    "to": [
+     "bb",
+     "L-23"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a6"
+    ],
+    "to": [
+     "oled",
+     "SDA"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "a7"
+    ],
+    "to": [
+     "oled",
+     "SCL"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "L+6"
+    ],
+    "to": [
+     "oled",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "L-5"
+    ],
+    "to": [
+     "oled",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "a20"
+    ],
+    "to": [
+     "bb",
+     "a29"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "b29"
+    ],
+    "to": [
+     "gate",
+     "DO"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "L+25"
+    ],
+    "to": [
+     "gate",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "L-25"
+    ],
+    "to": [
+     "gate",
+     "GND"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Işıktan bir kapı",
+    "en": "A gate made of light"
+   },
+   "text": {
+    "tr": "Modülün çatalında bir uçtan öbürüne görünmez ışık geçer. Araya bir şey girince DO 1 olur. İpin ucuna bir somun bağla, altına bir kürdan yapıştır: somun en alçak yerinden geçerken kürdan çatalın arasından geçsin.",
+    "en": "Invisible light crosses the fork of the module. When something gets in between, DO becomes 1. Tie a nut to a string and glue a toothpick under it, so that the toothpick passes through the fork when the nut is at its lowest point."
+   },
+   "pins": [
+    [
+     "gate",
+     "DO"
+    ],
+    [
+     "pico",
+     "GP15"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Ağırlığın önemi yok",
+    "en": "The weight does not matter"
+   },
+   "text": {
+    "tr": "Sallanma süresini yalnız ipin boyu ve yerçekimi belirler: T = 2π × √(boy ÷ g). Formülü çevirirsen g = 4π² × boy ÷ T² olur. 25 santimetrelik ip Dünya'da 1,003 saniyede gidip gelir; taşın ağır ya da hafif olması bunu değiştirmez.",
+    "en": "Only the length of the string and gravity decide how long a swing takes: T = 2π × √(length ÷ g). Turned around this gives g = 4π² × length ÷ T². On Earth a 25 centimetre string needs 1.003 seconds to go and come back, whether the nut is heavy or light."
+   },
+   "pins": [
+    [
+     "gate",
+     "VCC"
+    ],
+    [
+     "gate",
+     "GND"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Beş sallanmayı birden ölç",
+    "en": "Time five swings at once"
+   },
+   "text": {
+    "tr": "Başlangıçta yapılan 5 milisaniyelik hata bir sallanmada %0,5 eder, beş sallanmaya bölününce %0,1'e iner. Kapıdan gidişte ve dönüşte geçildiği için beş sallanma on geçiştir. İpi düğümden somunun ortasına kadar ölç ve çok açma: 10 dereceyi geçme.",
+    "en": "A mistake of 5 milliseconds is 0.5 % of one swing, but only 0.1 % of five. The nut passes the gate on its way there and back, so five swings are ten passes. Measure the string from the knot to the middle of the nut, and do not swing it by more than 10 degrees."
+   },
+   "pins": [
+    [
+     "pico",
+     "GP15"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Ve Dünya'nın kütlesi",
+    "en": "And the mass of the Earth"
+   },
+   "text": {
+    "tr": "Newton'un formülünde g yalnız Dünya'nın kütlesine ve yarıçapına (6371 km) bağlıdır. Yarıçapı bilince kütle çıkar: 6 sayısının arkasına 24 sıfır koy, o kadar kilogram. Masada \"parmak\" ayarını yarım saniyede bir kısaca aç ve kapat. Saniyede üç kez yaparsan g, Jüpiter'deki değerine yaklaşır.",
+    "en": "In Newton's formula g depends only on the mass of the Earth and its radius, 6371 km. Once you know the radius, the mass follows: a 6 with 24 zeros, in kilograms. On the desk switch the finger on and off briefly every half second. Do it three times a second and g comes close to that of Jupiter."
+   },
+   "pins": [
+    [
+     "oled",
+     "SDA"
+    ],
+    [
+     "oled",
+     "SCL"
+    ]
+   ]
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "from machine import I2C, Pin\nfrom ssd1306 import SSD1306_I2C\nimport math\nimport time\n\nLENGTH = 0.25            # ipin boyu, metre\nSWINGS = 5\nRADIUS = 6371000         # Dünya'nın yarıçapı, metre\nNEWTON = 6.674e-11\n\nscreen = SSD1306_I2C(128, 64, I2C(0, sda=Pin(4), scl=Pin(5)))\ntimes = []\n\n\ndef passed(pin):\n    times.append(time.ticks_us())\n\n\ngate = Pin(15, Pin.IN)\ngate.irq(passed, Pin.IRQ_RISING)\nprint(\"Salla\")\n\nwhile True:\n    if len(times) > 2 * SWINGS:\n        period = time.ticks_diff(times[2 * SWINGS], times[0]) / 1000000 / SWINGS\n        times.clear()\n        g = 4 * math.pi ** 2 * LENGTH / period ** 2\n        mass = g * RADIUS ** 2 / NEWTON / 1e24\n        print(\"T = %.3f s, g = %.2f m/s2, kütle = %.2f x 10^24 kg\" % (period, g, mass))\n\n        screen.fill(0)\n        screen.text(\"T = %.3f s\" % period, 0, 0)\n        screen.text(\"g = %.2f m/s2\" % g, 0, 20)\n        screen.text(\"Dunya %.2f\" % mass, 0, 40)\n        screen.text(\"x 10^24 kg\", 0, 52)\n        screen.show()\n    time.sleep_ms(50)\n",
+  "en": "from machine import I2C, Pin\nfrom ssd1306 import SSD1306_I2C\nimport math\nimport time\n\nLENGTH = 0.25            # length of the string, metres\nSWINGS = 5\nRADIUS = 6371000         # radius of the Earth, metres\nNEWTON = 6.674e-11\n\nscreen = SSD1306_I2C(128, 64, I2C(0, sda=Pin(4), scl=Pin(5)))\ntimes = []\n\n\ndef passed(pin):\n    times.append(time.ticks_us())\n\n\ngate = Pin(15, Pin.IN)\ngate.irq(passed, Pin.IRQ_RISING)\nprint(\"Let it swing\")\n\nwhile True:\n    if len(times) > 2 * SWINGS:\n        period = time.ticks_diff(times[2 * SWINGS], times[0]) / 1000000 / SWINGS\n        times.clear()\n        g = 4 * math.pi ** 2 * LENGTH / period ** 2\n        mass = g * RADIUS ** 2 / NEWTON / 1e24\n        print(\"T = %.3f s, g = %.2f m/s2, mass = %.2f x 10^24 kg\" % (period, g, mass))\n\n        screen.fill(0)\n        screen.text(\"T = %.3f s\" % period, 0, 0)\n        screen.text(\"g = %.2f m/s2\" % g, 0, 20)\n        screen.text(\"Earth %.2f\" % mass, 0, 40)\n        screen.text(\"x 10^24 kg\", 0, 52)\n        screen.show()\n    time.sleep_ms(50)\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "g = 9,4 çıktı. İlk neye bakarsın?",
+    "en": "You got g = 9.4. What do you check first?"
+   },
+   "answer": {
+    "tr": "İpin boyuna. g boyla doğru orantılıdır: %4 düşük sonuç, ipi 1 santimetre kısa ölçtüğün anlamına gelir. Boy somunun altına değil ortasına kadar ölçülür.",
+    "en": "The length of the string. g grows in step with it: a result that is 4 % too low means you measured the string 1 centimetre too short. It goes to the middle of the nut and starts at the knot."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "gate": {
+     "sense": {
+      "touch": 0
+     }
+    }
+   },
+   "run": 0.8,
+   "said": "Let it swing",
+   "unsaid": "g ="
+  },
+  {
+   "hold": {
+    "gate": {
+     "sense": {
+      "touch": 1
+     }
+    }
+   },
+   "run": 0.02
+  },
+  {
+   "hold": {
+    "gate": {
+     "sense": {
+      "touch": 0
+     }
+    }
+   },
+   "run": 0.4815
+  },
+  {
+   "hold": {
+    "gate": {
+     "sense": {
+      "touch": 1
+     }
+    }
+   },
+   "run": 0.02
+  },
+  {
+   "hold": {
+    "gate": {
+     "sense": {
+      "touch": 0
+     }
+    }
+   },
+   "run": 0.4815
+  },
+  {
+   "hold": {
+    "gate": {
+     "sense": {
+      "touch": 1
+     }
+    }
+   },
+   "run": 0.02
+  },
+  {
+   "hold": {
+    "gate": {
+     "sense": {
+      "touch": 0
+     }
+    }
+   },
+   "run": 0.4815
+  },
+  {
+   "hold": {
+    "gate": {
+     "sense": {
+      "touch": 1
+     }
+    }
+   },
+   "run": 0.02
+  },
+  {
+   "hold": {
+    "gate": {
+     "sense": {
+      "touch": 0
+     }
+    }
+   },
+   "run": 0.4815
+  },
+  {
+   "hold": {
+    "gate": {
+     "sense": {
+      "touch": 1
+     }
+    }
+   },
+   "run": 0.02
+  },
+  {
+   "hold": {
+    "gate": {
+     "sense": {
+      "touch": 0
+     }
+    }
+   },
+   "run": 0.4815
+  },
+  {
+   "hold": {
+    "gate": {
+     "sense": {
+      "touch": 1
+     }
+    }
+   },
+   "run": 0.02
+  },
+  {
+   "hold": {
+    "gate": {
+     "sense": {
+      "touch": 0
+     }
+    }
+   },
+   "run": 0.4815
+  },
+  {
+   "hold": {
+    "gate": {
+     "sense": {
+      "touch": 1
+     }
+    }
+   },
+   "run": 0.02
+  },
+  {
+   "hold": {
+    "gate": {
+     "sense": {
+      "touch": 0
+     }
+    }
+   },
+   "run": 0.4815
+  },
+  {
+   "hold": {
+    "gate": {
+     "sense": {
+      "touch": 1
+     }
+    }
+   },
+   "run": 0.02
+  },
+  {
+   "hold": {
+    "gate": {
+     "sense": {
+      "touch": 0
+     }
+    }
+   },
+   "run": 0.4815
+  },
+  {
+   "hold": {
+    "gate": {
+     "sense": {
+      "touch": 1
+     }
+    }
+   },
+   "run": 0.02
+  },
+  {
+   "hold": {
+    "gate": {
+     "sense": {
+      "touch": 0
+     }
+    }
+   },
+   "run": 0.4815
+  },
+  {
+   "hold": {
+    "gate": {
+     "sense": {
+      "touch": 1
+     }
+    }
+   },
+   "run": 0.02
+  },
+  {
+   "hold": {
+    "gate": {
+     "sense": {
+      "touch": 0
+     }
+    }
+   },
+   "run": 0.4815
+  },
+  {
+   "hold": {
+    "gate": {
+     "sense": {
+      "touch": 1
+     }
+    }
+   },
+   "run": 0.1,
+   "said": "T = 1.003 s, g = 9.81 m/s2, mass = 5.97 x 10^24 kg",
+   "drawn": {
+    "oled": [
+     3,
+     20
+    ]
+   }
+  },
+  {
+   "hold": {
+    "gate": {
+     "sense": {
+      "touch": 0
+     }
+    }
+   },
+   "run": 0.5
+  },
+  {
+   "hold": {
+    "gate": {
+     "sense": {
+      "touch": 1
+     }
+    }
+   },
+   "run": 0.02
+  },
+  {
+   "hold": {
+    "gate": {
+     "sense": {
+      "touch": 0
+     }
+    }
+   },
+   "run": 0.2955
+  },
+  {
+   "hold": {
+    "gate": {
+     "sense": {
+      "touch": 1
+     }
+    }
+   },
+   "run": 0.02
+  },
+  {
+   "hold": {
+    "gate": {
+     "sense": {
+      "touch": 0
+     }
+    }
+   },
+   "run": 0.2955
+  },
+  {
+   "hold": {
+    "gate": {
+     "sense": {
+      "touch": 1
+     }
+    }
+   },
+   "run": 0.02
+  },
+  {
+   "hold": {
+    "gate": {
+     "sense": {
+      "touch": 0
+     }
+    }
+   },
+   "run": 0.2955
+  },
+  {
+   "hold": {
+    "gate": {
+     "sense": {
+      "touch": 1
+     }
+    }
+   },
+   "run": 0.02
+  },
+  {
+   "hold": {
+    "gate": {
+     "sense": {
+      "touch": 0
+     }
+    }
+   },
+   "run": 0.2955
+  },
+  {
+   "hold": {
+    "gate": {
+     "sense": {
+      "touch": 1
+     }
+    }
+   },
+   "run": 0.02
+  },
+  {
+   "hold": {
+    "gate": {
+     "sense": {
+      "touch": 0
+     }
+    }
+   },
+   "run": 0.2955
+  },
+  {
+   "hold": {
+    "gate": {
+     "sense": {
+      "touch": 1
+     }
+    }
+   },
+   "run": 0.02
+  },
+  {
+   "hold": {
+    "gate": {
+     "sense": {
+      "touch": 0
+     }
+    }
+   },
+   "run": 0.2955
+  },
+  {
+   "hold": {
+    "gate": {
+     "sense": {
+      "touch": 1
+     }
+    }
+   },
+   "run": 0.02
+  },
+  {
+   "hold": {
+    "gate": {
+     "sense": {
+      "touch": 0
+     }
+    }
+   },
+   "run": 0.2955
+  },
+  {
+   "hold": {
+    "gate": {
+     "sense": {
+      "touch": 1
+     }
+    }
+   },
+   "run": 0.02
+  },
+  {
+   "hold": {
+    "gate": {
+     "sense": {
+      "touch": 0
+     }
+    }
+   },
+   "run": 0.2955
+  },
+  {
+   "hold": {
+    "gate": {
+     "sense": {
+      "touch": 1
+     }
+    }
+   },
+   "run": 0.02
+  },
+  {
+   "hold": {
+    "gate": {
+     "sense": {
+      "touch": 0
+     }
+    }
+   },
+   "run": 0.2955
+  },
+  {
+   "hold": {
+    "gate": {
+     "sense": {
+      "touch": 1
+     }
+    }
+   },
+   "run": 0.02
+  },
+  {
+   "hold": {
+    "gate": {
+     "sense": {
+      "touch": 0
+     }
+    }
+   },
+   "run": 0.2955
+  },
+  {
+   "hold": {
+    "gate": {
+     "sense": {
+      "touch": 1
+     }
+    }
+   },
+   "run": 0.1,
+   "said": "T = 0.631 s, g = 24.79 m/s2",
+   "changed": [
+    "oled"
+   ]
+  }
+ ]
+}

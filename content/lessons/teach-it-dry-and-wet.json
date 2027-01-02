@@ -1,0 +1,485 @@
+{
+ "id": "teach-it-dry-and-wet",
+ "order": 735,
+ "minutes": 30,
+ "topic": "sensors",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Kuruyu ve ıslağı öğret",
+  "en": "Teach it dry and wet"
+ },
+ "summary": {
+  "tr": "İki düğmeyle sensöre kuru ve ıslak toprağı gösterirsin, o da yüzdeyi kendisi hesaplar ve unutmaz.",
+  "en": "With two buttons you show the sensor dry and wet soil; it works out the percent by itself and does not forget."
+ },
+ "project": {
+  "format": 1,
+  "name": "Teach it dry and wet",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "kb",
+    "item": "adafruit/kb2040",
+    "at": [
+     90.7,
+     16.49
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "dry",
+    "item": "generic/push-button-6mm",
+    "at": [
+     135.75,
+     22.49
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "wet",
+    "item": "generic/push-button-6mm",
+    "at": [
+     148.45,
+     22.49
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "oled",
+    "item": "generic/ssd1306-128x64-i2c",
+    "at": [
+     122.35,
+     69.8
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "soil",
+    "item": "generic/capacitive-soil-moisture-sensor",
+    "at": [
+     196,
+     -2.35
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "j5"
+    ],
+    "to": [
+     "bb",
+     "R+4"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "j3"
+    ],
+    "to": [
+     "bb",
+     "R-2"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "L+25"
+    ],
+    "to": [
+     "bb",
+     "R+22"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "L-25"
+    ],
+    "to": [
+     "bb",
+     "R-25"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "L+4"
+    ],
+    "to": [
+     "oled",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "L-3"
+    ],
+    "to": [
+     "oled",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "a6"
+    ],
+    "to": [
+     "oled",
+     "SDA"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "a7"
+    ],
+    "to": [
+     "oled",
+     "SCL"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "a8"
+    ],
+    "to": [
+     "bb",
+     "a18"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "a9"
+    ],
+    "to": [
+     "bb",
+     "a23"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "a20"
+    ],
+    "to": [
+     "bb",
+     "L-16"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "a25"
+    ],
+    "to": [
+     "bb",
+     "L-20"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "R+24"
+    ],
+    "to": [
+     "soil",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "R-24"
+    ],
+    "to": [
+     "soil",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "bb",
+     "j9"
+    ],
+    "to": [
+     "bb",
+     "j29"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "bb",
+     "i29"
+    ],
+    "to": [
+     "soil",
+     "AOUT"
+    ],
+    "color": "purple"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Metali toprağa değmeyen sensör",
+    "en": "A sensor whose metal stays dry"
+   },
+   "text": {
+    "tr": "Bu sensör toprağa akım vermez; boyasının altındaki iki bakır yüzeyle çevresindeki suyu hisseder. Paslanmaz ama sayısı tersinedir: havada yaklaşık 2,9 V, suda 1,35 V verir. Kendi sensörün biraz başka sayılar verir, hepsi öyledir.",
+    "en": "This sensor sends no current through the soil. Two copper areas under the paint feel the water around them. It does not rust, but its number runs backwards: about 2.9 V in air and 1.35 V in water. Yours will give slightly different numbers, as each of them does."
+   },
+   "pins": [
+    [
+     "soil",
+     "AOUT"
+    ],
+    [
+     "soil",
+     "VCC"
+    ],
+    [
+     "soil",
+     "GND"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "İki noktadan bir doğru",
+    "en": "A line through two points"
+   },
+   "text": {
+    "tr": "Sayıyı yüzdeye çevirmek için iki şey bilmek yeter: kuruda kaç, ıslakta kaç. Aradaki her değer bu ikisinin arasına oranla yerleşir. Programdaki tek formül budur: (kuru − şimdi) ÷ (kuru − ıslak).",
+    "en": "To turn the number into percent you need only two things: what it is when dry and what it is when wet. Every value in between finds its place by proportion. That is the one formula in the program: (dry − now) ÷ (dry − wet)."
+   },
+   "pins": [
+    [
+     "kb",
+     "A0"
+    ],
+    [
+     "soil",
+     "AOUT"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Öğretme günü",
+    "en": "The day you teach it"
+   },
+   "text": {
+    "tr": "Saksı iyice kuruyunca (masada nem 20) soldaki düğmeye bas. Sonra bolca sula, yarım saat bekle (nem 70) ve sağdakine bas. Artık %0 senin kuru toprağın, %100 senin ıslak toprağındır. Sensörü çizgisine kadar batır; elektronik kısmı suya değmesin.",
+    "en": "When the pot is really dry (moisture 20 on the desk), press the left button. Then water it well, wait half an hour (moisture 70) and press the right one. From now on 0 % is your dry soil and 100 % your wet soil. Push the sensor in up to its line; the electronics must stay out of the water."
+   },
+   "pins": [
+    [
+     "dry",
+     "1"
+    ],
+    [
+     "wet",
+     "1"
+    ],
+    [
+     "kb",
+     "D4"
+    ],
+    [
+     "kb",
+     "D5"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Dosya elektrik gidince de durur",
+    "en": "A file survives without power"
+   },
+   "text": {
+    "tr": "Program iki sayıyı kartın belleğinde soil.txt adlı dosyaya yazar. Karttaki RST düğmesine bas: program baştan başlar ama öğrendiğini dosyadan okur. Başka saksıya geçince iki düğmeyle yeniden öğret.",
+    "en": "The program writes the two numbers into a file called soil.txt on the board. Press the RST button on the board: the program starts again and reads what it has learned from the file. For another pot teach it again with the two buttons."
+   },
+   "pins": [
+    [
+     "oled",
+     "SDA"
+    ],
+    [
+     "oled",
+     "SCL"
+    ]
+   ]
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "from machine import ADC, I2C, Pin\nfrom ssd1306 import SSD1306_I2C\nimport time\n\nsensor = ADC(26)                             # A0\ndry_button = Pin(4, Pin.IN, Pin.PULL_UP)\nwet_button = Pin(5, Pin.IN, Pin.PULL_UP)\nscreen = SSD1306_I2C(128, 64, I2C(1, sda=Pin(2), scl=Pin(3)))\n\n\ndef average():\n    total = 0\n    for _ in range(20):\n        total += sensor.read_u16()\n        time.sleep_ms(2)\n    return total // 20\n\n\ndef save():\n    with open(\"soil.txt\", \"w\") as file:\n        file.write(\"%d %d\" % (dry, wet))\n\n\ntry:\n    with open(\"soil.txt\") as file:\n        dry, wet = [int(n) for n in file.read().split()]\nexcept OSError:                              # ilk açılış: dosya yok\n    dry, wet = 0, 0\n\nwhile True:\n    now = average()\n    if not dry_button.value():\n        dry = now\n        save()\n        print(\"Kuru öğrenildi\")\n    if not wet_button.value():\n        wet = now\n        save()\n        print(\"Islak öğrenildi\")\n\n    screen.fill(0)\n    if dry and wet and dry != wet:\n        percent = round((dry - now) * 100 / (dry - wet))\n        percent = max(0, min(100, percent))\n        screen.text(\"Toprak %%%d\" % percent, 0, 0)\n        screen.rect(0, 20, 102, 20, 1)\n        screen.fill_rect(1, 21, percent, 18, 1)\n        print(\"Toprak %%%d\" % percent)\n    else:\n        screen.text(\"Once ogret:\", 0, 0)\n        screen.text(\"kuru ve islak\", 0, 16)\n        print(\"Önce öğret\")\n    screen.show()\n    time.sleep_ms(400)\n",
+  "en": "from machine import ADC, I2C, Pin\nfrom ssd1306 import SSD1306_I2C\nimport time\n\nsensor = ADC(26)                             # A0\ndry_button = Pin(4, Pin.IN, Pin.PULL_UP)\nwet_button = Pin(5, Pin.IN, Pin.PULL_UP)\nscreen = SSD1306_I2C(128, 64, I2C(1, sda=Pin(2), scl=Pin(3)))\n\n\ndef average():\n    total = 0\n    for _ in range(20):\n        total += sensor.read_u16()\n        time.sleep_ms(2)\n    return total // 20\n\n\ndef save():\n    with open(\"soil.txt\", \"w\") as file:\n        file.write(\"%d %d\" % (dry, wet))\n\n\ntry:\n    with open(\"soil.txt\") as file:\n        dry, wet = [int(n) for n in file.read().split()]\nexcept OSError:                              # first start: there is no file\n    dry, wet = 0, 0\n\nwhile True:\n    now = average()\n    if not dry_button.value():\n        dry = now\n        save()\n        print(\"Learned dry\")\n    if not wet_button.value():\n        wet = now\n        save()\n        print(\"Learned wet\")\n\n    screen.fill(0)\n    if dry and wet and dry != wet:\n        percent = round((dry - now) * 100 / (dry - wet))\n        percent = max(0, min(100, percent))\n        screen.text(\"Soil %d %%\" % percent, 0, 0)\n        screen.rect(0, 20, 102, 20, 1)\n        screen.fill_rect(1, 21, percent, 18, 1)\n        print(\"Soil %d %%\" % percent)\n    else:\n        screen.text(\"Teach me first:\", 0, 0)\n        screen.text(\"dry and wet\", 0, 16)\n        print(\"Teach me first\")\n    screen.show()\n    time.sleep_ms(400)\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Kuru ile ıslağın sayısı ters, yani kuru daha büyük. Formül niçin yine de doğru?",
+    "en": "Dry gives the bigger number and wet the smaller one. Why does the formula still work?"
+   },
+   "answer": {
+    "tr": "Çünkü hem üstte hem altta kurudan çıkarılır, işaretler birbirini götürür. Sayısı düz giden eski çatal sensörde de aynı formül çalışır.",
+    "en": "Because both the top and the bottom are counted from dry, so the signs cancel. The same formula also works for the old fork sensor, whose number runs the other way."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "soil": {
+     "sense": {
+      "moisture": 20
+     }
+    }
+   },
+   "run": 1.2,
+   "said": "Teach me first",
+   "unsaid": "Soil",
+   "drawn": {
+    "oled": [
+     2,
+     20
+    ]
+   },
+   "volts": {
+    "soil.AOUT": [
+     2.55,
+     2.65
+    ]
+   }
+  },
+  {
+   "hold": {
+    "soil": {
+     "sense": {
+      "moisture": 20
+     }
+    },
+    "dry": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.6,
+   "said": "Learned dry"
+  },
+  {
+   "hold": {
+    "dry": {},
+    "soil": {
+     "sense": {
+      "moisture": 70
+     }
+    }
+   },
+   "run": 0.6
+  },
+  {
+   "hold": {
+    "wet": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.6,
+   "said": [
+    "Learned wet",
+    "Soil 100 %"
+   ]
+  },
+  {
+   "hold": {
+    "wet": {},
+    "soil": {
+     "sense": {
+      "moisture": 45
+     }
+    }
+   },
+   "run": 1.1,
+   "said": "Soil 50 %",
+   "changed": [
+    "oled"
+   ]
+  },
+  {
+   "hold": {
+    "kb": {
+     "pressed": [
+      "RESET"
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "kb": {},
+    "soil": {
+     "sense": {
+      "moisture": 60
+     }
+    }
+   },
+   "run": 2,
+   "said": "Soil 80 %",
+   "unsaid": "Teach me first"
+  }
+ ]
+}

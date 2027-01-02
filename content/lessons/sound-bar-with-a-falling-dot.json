@@ -1,0 +1,446 @@
+{
+ "id": "sound-bar-with-a-falling-dot",
+ "order": 779,
+ "minutes": 30,
+ "topic": "sound",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Sesi hatırlayan çubuk",
+  "en": "A sound bar that remembers"
+ },
+ "summary": {
+  "tr": "Müzik güçlendikçe renkli çubuk uzar; en yüksek yerde kalan beyaz nokta yavaşça iner, çok kısa bir vuruşu bile görürsün.",
+  "en": "The louder the music, the longer the coloured bar. A white dot stays at the highest place and sinks slowly, so you can see even the shortest beat."
+ },
+ "project": {
+  "format": 1,
+  "name": "A sound bar that remembers",
+  "items": [
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "ear",
+    "item": "adafruit/max9814-mic",
+    "at": [
+     123.3,
+     -40.25
+    ],
+    "rot": 90
+   },
+   {
+    "uid": "strip",
+    "item": "generic/ws2812-strip-60",
+    "at": [
+     102,
+     80
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     102.73,
+     16.46
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 330
+    }
+   },
+   {
+    "uid": "c1",
+    "item": "generic/capacitor-electrolytic",
+    "at": [
+     136.84,
+     42.57
+    ],
+    "rot": 270,
+    "props": {
+     "microfarads": 470
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "uno",
+     "5V"
+    ],
+    "to": [
+     "bb",
+     "a1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "uno",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "b1"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "e1"
+    ],
+    "to": [
+     "bb",
+     "R+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "L-25"
+    ],
+    "to": [
+     "bb",
+     "R-25"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "R+15"
+    ],
+    "to": [
+     "ear",
+     "VDD"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "R-17"
+    ],
+    "to": [
+     "ear",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "ear",
+     "OUT"
+    ],
+    "to": [
+     "bb",
+     "j17"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "e17"
+    ],
+    "to": [
+     "bb",
+     "f17"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "a17"
+    ],
+    "to": [
+     "uno",
+     "A0"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "uno",
+     "D6"
+    ],
+    "to": [
+     "bb",
+     "j5"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "e9"
+    ],
+    "to": [
+     "bb",
+     "f9"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "a9"
+    ],
+    "to": [
+     "strip",
+     "DIN"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "L+5"
+    ],
+    "to": [
+     "strip",
+     "5V"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "bb",
+     "L-4"
+    ],
+    "to": [
+     "strip",
+     "GND"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Kulağı kendini ayarlar",
+    "en": "An ear that adjusts itself"
+   },
+   "text": {
+    "tr": "MAX9814'ün kazancı değişir: uzaktaki fısıltıyı 1000 kat büyütür, yanındaki bağırışı daha az. Sıradan mikrofon modülünde küçük vidayı her odada yeniden çevirmen gerekirdi.",
+    "en": "The gain of a MAX9814 changes: a whisper far away is made 1000 times bigger, a shout beside it much less. With a plain microphone module you would turn its small screw again in every room."
+   },
+   "pins": [
+    [
+     "ear",
+     "VDD"
+    ],
+    [
+     "ear",
+     "GND"
+    ],
+    [
+     "ear",
+     "OUT"
+    ],
+    [
+     "uno",
+     "A0"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Sesin boyu",
+    "en": "The size of a sound"
+   },
+   "text": {
+    "tr": "Çıkış sessizken 1,25 V'ta durur, ses onu yukarı aşağı sallar. Tek bir ölçüm hiçbir şey söylemez: tam ortadan geçerken ölçmüş olabilirsin. Program 20 ms boyunca en büyük ve en küçük değeri tutar; farkları sesin boyudur.",
+    "en": "In silence the output rests at 1.25 V, and sound swings it up and down. One reading tells nothing, because it may catch the middle of a swing. For 20 ms the program keeps the biggest and the smallest reading; the difference is the size of the sound."
+   },
+   "pins": [
+    [
+     "ear",
+     "OUT"
+    ],
+    [
+     "uno",
+     "A0"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Nokta düşer",
+    "en": "The dot sinks"
+   },
+   "text": {
+    "tr": "Bir davul vuruşu o kadar kısadır ki göz çubuğu kaçırır. Beyaz nokta en yüksek yere sıçrar ve saniyede beş ışık iner. Ses stüdyolarındaki göstergeler de bunu yapar; adı tepe tutmadır.",
+    "en": "A beat of a drum is so short that your eye misses the bar. The white dot jumps to the highest place and sinks by five lights a second. The meters of a sound studio do the same and call it peak hold."
+   },
+   "pins": [
+    [
+     "strip",
+     "DIN"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Şeridin hakkı",
+    "en": "What the strip needs"
+   },
+   "text": {
+    "tr": "Sekiz ışık tam beyazda 0,48 A çekebilir. setBrightness(60) ile en çok 0,1 A olur ve Uno'nun 5 V pini buna yeter. 330 Ω ilk ışığın girişini korur, kondansatör ani akımı verir. Daha uzun şerit kendi adaptörünü ister.",
+    "en": "Eight lights in full white can draw 0.48 A. With setBrightness(60) it is 0.1 A at most, which the 5 V pin of the Uno can give. The 330 Ω protect the input of the first light, and the capacitor covers sudden jumps. A longer strip wants an adapter of its own."
+   },
+   "pins": [
+    [
+     "strip",
+     "5V"
+    ],
+    [
+     "strip",
+     "GND"
+    ],
+    [
+     "r1",
+     "1"
+    ],
+    [
+     "r1",
+     "2"
+    ],
+    [
+     "c1",
+     "+"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <FastLED.h>\n\nconst int MIC = A0;\nconst int LIGHTS = 8;\nCRGB light[LIGHTS];\n\nfloat dot = 0;                         // beyaz noktanın yeri, 0 ile 8 arası\n\nint loudness() {\n  int low = 1023, high = 0;\n  unsigned long start = millis();\n  while (millis() - start < 20) {      // 50 hertzlik sesin bile bir salınımı sığar\n    int now = analogRead(MIC);\n    low = min(low, now);\n    high = max(high, now);\n  }\n  return high - low;                   // en çok 400: 2 V\n}\n\nvoid setup() {\n  Serial.begin(9600);\n  FastLED.addLeds<WS2812B, 6, GRB>(light, LIGHTS);\n  FastLED.setBrightness(60);\n}\n\nvoid loop() {\n  float bar = loudness() / 400.0 * LIGHTS;\n  bar = constrain(bar, 0, LIGHTS);\n\n  dot = max(bar, dot - 0.1f);          // 20 ms'de 0,1: saniyede beş ışık\n\n  for (int i = 0; i < LIGHTS; i++) {\n    if (i + 0.5 > bar) light[i] = CRGB::Black;\n    else if (i < 5) light[i] = CRGB::Green;\n    else if (i < 7) light[i] = CRGB::Orange;\n    else light[i] = CRGB::Red;\n  }\n  if (dot > 0.5) light[(int)(dot - 0.5)] = CRGB::White;\n  FastLED.show();\n}\n",
+  "en": "#include <FastLED.h>\n\nconst int MIC = A0;\nconst int LIGHTS = 8;\nCRGB light[LIGHTS];\n\nfloat dot = 0;                         // place of the white dot, from 0 to 8\n\nint loudness() {\n  int low = 1023, high = 0;\n  unsigned long start = millis();\n  while (millis() - start < 20) {      // even one swing of 50 hertz fits in\n    int now = analogRead(MIC);\n    low = min(low, now);\n    high = max(high, now);\n  }\n  return high - low;                   // 400 at most: 2 V\n}\n\nvoid setup() {\n  Serial.begin(9600);\n  FastLED.addLeds<WS2812B, 6, GRB>(light, LIGHTS);\n  FastLED.setBrightness(60);\n}\n\nvoid loop() {\n  float bar = loudness() / 400.0 * LIGHTS;\n  bar = constrain(bar, 0, LIGHTS);\n\n  dot = max(bar, dot - 0.1f);          // 0.1 in 20 ms: five lights a second\n\n  for (int i = 0; i < LIGHTS; i++) {\n    if (i + 0.5 > bar) light[i] = CRGB::Black;\n    else if (i < 5) light[i] = CRGB::Green;\n    else if (i < 7) light[i] = CRGB::Orange;\n    else light[i] = CRGB::Red;\n  }\n  if (dot > 0.5) light[(int)(dot - 0.5)] = CRGB::White;\n  FastLED.show();\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Nokta çok hızlı iniyor. Neyi değiştirirsin?",
+    "en": "The dot sinks too fast. What do you change?"
+   },
+   "answer": {
+    "tr": "0.1 sayısını küçült. 0.02 yazarsan saniyede bir ışık iner, çünkü döngü saniyede yaklaşık 50 kez döner.",
+    "en": "Make the number 0.1 smaller. With 0.02 it sinks by one light a second, because the loop runs about 50 times a second."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "ear": {
+     "sense": {
+      "loudness": 0
+     }
+    }
+   },
+   "run": 0.4,
+   "lit": {
+    "strip.0": false,
+    "strip.7": false
+   }
+  },
+  {
+   "hold": {
+    "ear": {
+     "sense": {
+      "loudness": 100
+     }
+    }
+   },
+   "run": 0.3,
+   "lit": {
+    "strip.0": true,
+    "strip.4": true,
+    "strip.7": true
+   }
+  },
+  {
+   "hold": {
+    "ear": {
+     "sense": {
+      "loudness": 0
+     }
+    }
+   },
+   "run": 0.43,
+   "lit": {
+    "strip.0": false,
+    "strip.4": false,
+    "strip.5": true,
+    "strip.7": false
+   }
+  },
+  {
+   "run": 1.4,
+   "lit": {
+    "strip.0": false,
+    "strip.5": false
+   }
+  },
+  {
+   "hold": {
+    "ear": {
+     "sense": {
+      "loudness": 50
+     }
+    }
+   },
+   "run": 0.3,
+   "lit": {
+    "strip.0": true,
+    "strip.3": true,
+    "strip.5": false
+   }
+  }
+ ]
+}

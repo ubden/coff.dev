@@ -1,0 +1,296 @@
+{
+ "id": "a-timer-only-you-feel",
+ "order": 780,
+ "minutes": 30,
+ "topic": "sound",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Yalnız senin hissettiğin süre",
+  "en": "A timer only you can feel"
+ },
+ "summary": {
+  "tr": "Sınıfta ya da sahnede konuşurken beş dakika kalınca bir kez, bir dakika kalınca iki kez titrer: saate bakmazsın, kimse de fark etmez.",
+  "en": "While you talk in class or on a stage it buzzes once when five minutes are left and twice when one is left. You never look at a clock, and nobody notices."
+ },
+ "project": {
+  "format": 1,
+  "name": "A timer only you can feel",
+  "items": [
+   {
+    "uid": "stick",
+    "item": "m5stack/stickc-plus2",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "buzz",
+    "item": "m5stack/hat-vibrator",
+    "at": [
+     0,
+     -42
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "stick",
+     "BAT"
+    ],
+    "to": [
+     "buzz",
+     "BAT"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "stick",
+     "GPIO26"
+    ],
+    "to": [
+     "buzz",
+     "MOTOR"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "stick",
+     "GND1"
+    ],
+    "to": [
+     "buzz",
+     "GND"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Ses yerine titreşim",
+    "en": "Buzz, do not beep"
+   },
+   "text": {
+    "tr": "Alarm çalsa herkes sana bakardı. Titreşim motorunun miline yarım ay biçiminde bir ağırlık takılıdır: dönerken dengesi bozuk olduğu için bütün kutuyu sallar. Telefonunun içinde de bunun bir benzeri vardır.",
+    "en": "A beep would make everybody look at you. The motor in the hat has a weight like a half moon on its shaft: it turns out of balance and shakes the whole box. There is something like it in your phone too."
+   },
+   "pins": [
+    [
+     "buzz",
+     "BAT"
+    ],
+    [
+     "buzz",
+     "MOTOR"
+    ],
+    [
+     "buzz",
+     "GND"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Motor pinden beslenmez",
+    "en": "The pin only gives the order"
+   },
+   "text": {
+    "tr": "Motor 85 mA ister, pin en çok 40 mA verir. Gücü doğrudan pilden (BAT) alır; GPIO26 yalnız başlıktaki transistörü açar. Masada üç tel görünüyor ama gerçekte başlık çubuğun üstüne geçer, tel gerekmez.",
+    "en": "The motor wants 85 mA and a pin gives 40 mA at most. It takes its power straight from the battery (BAT), and GPIO26 only opens the transistor in the hat. The desk shows three wires, but the real hat simply plugs onto the stick."
+   },
+   "pins": [
+    [
+     "stick",
+     "BAT"
+    ],
+    [
+     "stick",
+     "GPIO26"
+    ],
+    [
+     "stick",
+     "GND1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Renk uzaktan okunur",
+    "en": "A colour you can read from afar"
+   },
+   "text": {
+    "tr": "Çubuğu masaya koy. Ekran yeşilken vaktin boldur, sarıda toparla, kırmızıda bitir. Yan gözle renk görmek, rakam okumaktan çok daha kolaydır.",
+    "en": "Put the stick on the table. Green means plenty of time, yellow means come to the point, red means stop. From the corner of your eye a colour is much easier to see than a number."
+   },
+   "pins": [
+    [
+     "stick",
+     "GPIO26"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Ayarla ve başlat",
+    "en": "Set it and go"
+   },
+   "text": {
+    "tr": "Yandaki düğme süreyi beşer dakika artırır, öndeki büyük düğme başlatır. Denerken bir dakika bir saniye sürer; gerçek konuşmadan önce MINUTE satırına 60000 yaz.",
+    "en": "The button on the side adds five minutes, the big one on the front starts. While you try it a minute lasts one second; write 60000 into the line MINUTE before a real talk."
+   },
+   "pins": [
+    [
+     "stick",
+     "GPIO26"
+    ],
+    [
+     "buzz",
+     "MOTOR"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <SPI.h>\n#include <Adafruit_GFX.h>\n#include <Adafruit_ST7789.h>\n\nconst unsigned long MINUTE = 1000;     // denemek için; gerçeği 60000\n\nAdafruit_ST7789 screen(5, 14, 12);     // CS, DC, RST\nconst int HOLD_POWER = 4, LIGHT = 27;\nconst int START = 37, MORE = 39;\nconst int MOTOR = 26;\n\nint length = 10;                       // dakika\nint left = 0;                          // 0: bekliyor\nunsigned long startedAt;\n\nvoid show(int number, uint16_t color) {\n  screen.fillScreen(color);\n  screen.setTextColor(ST77XX_BLACK);\n  screen.setTextSize(10);\n  screen.setCursor(number < 10 ? 90 : 60, 30);\n  screen.print(number);\n}\n\nvoid buzz(int times) {\n  Serial.print(\"titreşim: \");\n  Serial.println(times);\n  for (int i = 0; i < times; i++) {\n    digitalWrite(MOTOR, HIGH);\n    delay(250);\n    digitalWrite(MOTOR, LOW);\n    delay(150);\n  }\n}\n\nbool pressed(int button) {\n  if (digitalRead(button) == HIGH) return false;\n  delay(20);\n  while (digitalRead(button) == LOW) delay(1);\n  return true;\n}\n\nvoid setup() {\n  pinMode(HOLD_POWER, OUTPUT);\n  digitalWrite(HOLD_POWER, HIGH);      // pil bağlı kalsın\n  Serial.begin(115200);\n  pinMode(START, INPUT);\n  pinMode(MORE, INPUT);\n  pinMode(MOTOR, OUTPUT);\n  pinMode(LIGHT, OUTPUT);\n  digitalWrite(LIGHT, HIGH);\n  SPI.begin(13, -1, 15, 5);\n  screen.init(135, 240);\n  screen.setRotation(1);\n  show(length, ST77XX_WHITE);\n}\n\nvoid loop() {\n  if (left == 0) {\n    if (pressed(MORE)) {\n      length = length % 60 + 5;        // 60'tan sonra yine 5\n      show(length, ST77XX_WHITE);\n    }\n    if (pressed(START)) {\n      left = length;\n      startedAt = millis();\n      show(left, left > 5 ? ST77XX_GREEN : ST77XX_YELLOW);\n    }\n    return;\n  }\n\n  int now = length - (millis() - startedAt) / MINUTE;\n  if (now == left) return;\n  left = max(now, 0);\n  if (left == 0) {\n    show(0, ST77XX_RED);\n    buzz(3);\n    delay(1000);\n    show(length, ST77XX_WHITE);\n    return;\n  }\n  show(left, left > 5 ? ST77XX_GREEN : left > 1 ? ST77XX_YELLOW : ST77XX_RED);\n  if (left == 5) buzz(1);\n  if (left == 1) buzz(2);\n}\n",
+  "en": "#include <SPI.h>\n#include <Adafruit_GFX.h>\n#include <Adafruit_ST7789.h>\n\nconst unsigned long MINUTE = 1000;     // for trying it; the real one is 60000\n\nAdafruit_ST7789 screen(5, 14, 12);     // CS, DC, RST\nconst int HOLD_POWER = 4, LIGHT = 27;\nconst int START = 37, MORE = 39;\nconst int MOTOR = 26;\n\nint length = 10;                       // minutes\nint left = 0;                          // 0: waiting\nunsigned long startedAt;\n\nvoid show(int number, uint16_t color) {\n  screen.fillScreen(color);\n  screen.setTextColor(ST77XX_BLACK);\n  screen.setTextSize(10);\n  screen.setCursor(number < 10 ? 90 : 60, 30);\n  screen.print(number);\n}\n\nvoid buzz(int times) {\n  Serial.print(\"buzz: \");\n  Serial.println(times);\n  for (int i = 0; i < times; i++) {\n    digitalWrite(MOTOR, HIGH);\n    delay(250);\n    digitalWrite(MOTOR, LOW);\n    delay(150);\n  }\n}\n\nbool pressed(int button) {\n  if (digitalRead(button) == HIGH) return false;\n  delay(20);\n  while (digitalRead(button) == LOW) delay(1);\n  return true;\n}\n\nvoid setup() {\n  pinMode(HOLD_POWER, OUTPUT);\n  digitalWrite(HOLD_POWER, HIGH);      // keep the battery connected\n  Serial.begin(115200);\n  pinMode(START, INPUT);\n  pinMode(MORE, INPUT);\n  pinMode(MOTOR, OUTPUT);\n  pinMode(LIGHT, OUTPUT);\n  digitalWrite(LIGHT, HIGH);\n  SPI.begin(13, -1, 15, 5);\n  screen.init(135, 240);\n  screen.setRotation(1);\n  show(length, ST77XX_WHITE);\n}\n\nvoid loop() {\n  if (left == 0) {\n    if (pressed(MORE)) {\n      length = length % 60 + 5;        // 5 again after 60\n      show(length, ST77XX_WHITE);\n    }\n    if (pressed(START)) {\n      left = length;\n      startedAt = millis();\n      show(left, left > 5 ? ST77XX_GREEN : ST77XX_YELLOW);\n    }\n    return;\n  }\n\n  int now = length - (millis() - startedAt) / MINUTE;\n  if (now == left) return;\n  left = max(now, 0);\n  if (left == 0) {\n    show(0, ST77XX_RED);\n    buzz(3);\n    delay(1000);\n    show(length, ST77XX_WHITE);\n    return;\n  }\n  show(left, left > 5 ? ST77XX_GREEN : left > 1 ? ST77XX_YELLOW : ST77XX_RED);\n  if (left == 5) buzz(1);\n  if (left == 1) buzz(2);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Program süreyi neden delay(60000) ile saymıyor?",
+    "en": "Why does the program not count with delay(60000)?"
+   },
+   "answer": {
+    "tr": "Titreşim ve ekran da zaman alır; her dakikaya eklenince süre kayardı. Program başlangıç anını bilir ve her seferinde saatten çıkarır, bu yüzden hata birikmez.",
+    "en": "The buzzing and the display take time as well, and added to every minute they would make the timer late. The program knows the moment of the start and always subtracts it from the clock, so no error can add up."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 1,
+   "rpm": {
+    "buzz": [
+     0,
+     1
+    ]
+   },
+   "drawn": {
+    "stick": [
+     5,
+     16
+    ]
+   }
+  },
+  {
+   "hold": {
+    "stick": {
+     "pressed": [
+      "GPIO37"
+     ]
+    }
+   },
+   "run": 0.2
+  },
+  {
+   "hold": {
+    "stick": {
+     "pressed": []
+    }
+   },
+   "run": 3,
+   "rpm": {
+    "buzz": [
+     0,
+     1
+    ]
+   },
+   "unsaid": "buzz",
+   "changed": [
+    "stick"
+   ]
+  },
+  {
+   "until": [
+    "buzz: 1"
+   ],
+   "run": 2.5
+  },
+  {
+   "run": 0.15,
+   "rpm": {
+    "buzz": [
+     9000,
+     15500
+    ]
+   }
+  },
+  {
+   "run": 0.6,
+   "rpm": {
+    "buzz": [
+     0,
+     3000
+    ]
+   }
+  },
+  {
+   "until": [
+    "buzz: 2"
+   ],
+   "run": 3.6
+  },
+  {
+   "run": 0.2,
+   "rpm": {
+    "buzz": [
+     9000,
+     15500
+    ]
+   }
+  },
+  {
+   "run": 0.15,
+   "rpm": {
+    "buzz": [
+     0,
+     3000
+    ]
+   }
+  },
+  {
+   "run": 0.25,
+   "rpm": {
+    "buzz": [
+     9000,
+     15500
+    ]
+   }
+  },
+  {
+   "run": 0.2,
+   "rpm": {
+    "buzz": [
+     0,
+     3000
+    ]
+   }
+  },
+  {
+   "until": [
+    "buzz: 3"
+   ],
+   "run": 1.5
+  }
+ ]
+}

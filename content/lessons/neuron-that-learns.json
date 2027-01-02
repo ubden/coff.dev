@@ -1,0 +1,596 @@
+{
+ "id": "neuron-that-learns",
+ "order": 887,
+ "minutes": 40,
+ "topic": "light",
+ "level": "advanced",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Öğrenen tek hücre",
+  "en": "One cell that learns"
+ },
+ "summary": {
+  "tr": "İki anahtar, bir lamba ve \"yanlış\" düğmesi: birkaç düzeltmeden sonra yapay bir sinir hücresi kuralını öğrenir.",
+  "en": "Two switches, a lamp and a button for \"wrong\": after a few corrections an artificial nerve cell has learned your rule."
+ },
+ "project": {
+  "format": 1,
+  "name": "One cell that learns",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-830",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "pico",
+    "item": "raspberry-pi/pico",
+    "at": [
+     16.79,
+     1.15
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "oled",
+    "item": "generic/sh1106-128x64-i2c",
+    "at": [
+     24.85,
+     78.6
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "wrong",
+    "item": "generic/push-button-6mm",
+    "at": [
+     61.63,
+     23.14
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "a",
+    "item": "generic/slide-switch",
+    "at": [
+     79.29,
+     23.81
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "b",
+    "item": "generic/slide-switch",
+    "at": [
+     99.61,
+     23.81
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r",
+    "item": "generic/resistor",
+    "at": [
+     109.89,
+     19.65
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 330
+    }
+   },
+   {
+    "uid": "lamp",
+    "item": "generic/led-5mm",
+    "at": [
+     119.02,
+     6.71
+    ],
+    "rot": 0,
+    "props": {
+     "color": "green"
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "j5"
+    ],
+    "to": [
+     "bb",
+     "R+3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "a3"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "R+18"
+    ],
+    "to": [
+     "bb",
+     "L+18"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "j3"
+    ],
+    "to": [
+     "bb",
+     "R-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "L-25"
+    ],
+    "to": [
+     "bb",
+     "L-26"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "R-25"
+    ],
+    "to": [
+     "bb",
+     "R-26"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "oled",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "L+12"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "oled",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "L-11"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "a6"
+    ],
+    "to": [
+     "oled",
+     "SDA"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "a7"
+    ],
+    "to": [
+     "oled",
+     "SCL"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "a19"
+    ],
+    "to": [
+     "bb",
+     "c33"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "b20"
+    ],
+    "to": [
+     "bb",
+     "b41"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "a34"
+    ],
+    "to": [
+     "bb",
+     "L-27"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "a42"
+    ],
+    "to": [
+     "bb",
+     "L-34"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "bb",
+     "j17"
+    ],
+    "to": [
+     "bb",
+     "j43"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "bb",
+     "f48"
+    ],
+    "to": [
+     "bb",
+     "R-46"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "bb",
+     "b17"
+    ],
+    "to": [
+     "bb",
+     "b24"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w18",
+    "from": [
+     "bb",
+     "a26"
+    ],
+    "to": [
+     "bb",
+     "L-21"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Devreyi kur",
+    "en": "Build the circuit"
+   },
+   "text": {
+    "tr": "Soldaki anahtar A'dır ve GP14'e gider, sağdaki B'dir ve GP15'e gider. Lamba GP18'de, \"yanlış\" düğmesi GP13'tedir.",
+    "en": "The switch on the left is A and goes to GP14, the one on the right is B and goes to GP15. The lamp is on GP18, the button for \"wrong\" on GP13."
+   },
+   "pins": [
+    [
+     "a",
+     "2"
+    ],
+    [
+     "b",
+     "2"
+    ],
+    [
+     "lamp",
+     "A"
+    ],
+    [
+     "wrong",
+     "1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Hücre ne yapar?",
+    "en": "What does the cell do?"
+   },
+   "text": {
+    "tr": "Her anahtarın bir ağırlığı vardır. Hücre açık anahtarların ağırlıklarını toplar, kendi payını ekler. Toplam sıfırdan büyükse lambayı yakar. Başta bütün sayılar sıfırdır: hiçbir şey bilmez.",
+    "en": "Each switch has a weight. The cell adds up the weights of the switches that are on and adds a number of its own. If the sum is more than zero, it turns on the lamp. At the start all numbers are zero: it knows nothing."
+   }
+  },
+  {
+   "title": {
+    "tr": "\"A ya da B\" öğret",
+    "en": "Teach it \"A or B\""
+   },
+   "text": {
+    "tr": "İstediğin: en az bir anahtar açıksa lamba yansın. Dört durumu sırayla gez ve yalnız lamba yanlışsa düğmeye bas. Her basışta açık anahtarların ağırlığı ve hücrenin payı 1 artar ya da 1 azalır.",
+    "en": "You want the lamp on when at least one switch is on. Go through the four cases again and again, and press the button only when the lamp is wrong. Each press makes the weights of the switches that are on, and the number of the cell, 1 larger or 1 smaller."
+   },
+   "pins": [
+    [
+     "a",
+     "2"
+    ],
+    [
+     "b",
+     "2"
+    ],
+    [
+     "wrong",
+     "1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Başka bir kural",
+    "en": "Another rule"
+   },
+   "text": {
+    "tr": "Dört düzeltme kadar sonra hiç yanılmaz. Şimdi aynı hücreye \"A ve B birlikte\" kuralını öğret; program değişmez, yalnız sayılar değişir. Büyük yapay zekâ sistemleri de küçük düzeltmelerle öğrenir, ama milyarlarca ağırlıkla.",
+    "en": "After about four corrections it is never wrong. Now teach the same cell the rule \"A and B together\": the program stays the same, only the numbers change. Large AI systems learn by small corrections too, but with billions of weights."
+   }
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "from time import sleep_ms\nfrom machine import I2C, Pin\nfrom sh1106 import SH1106_I2C\n\noled = SH1106_I2C(128, 64, I2C(0, sda=Pin(4), scl=Pin(5), freq=400000))\nswitches = [Pin(14, Pin.IN, Pin.PULL_UP), Pin(15, Pin.IN, Pin.PULL_UP)]\nwrong = Pin(13, Pin.IN, Pin.PULL_UP)\nlamp = Pin(18, Pin.OUT)\n\nweights = [0, 0]\nown = 0  # hücrenin kendi payı\n\nwhile True:\n    inputs = [1 - switch.value() for switch in switches]  # 1: açık\n    total = own + inputs[0] * weights[0] + inputs[1] * weights[1]\n    answer = total > 0\n    lamp.value(answer)\n\n    oled.fill(0)\n    oled.text(\"A {} x {:2}\".format(inputs[0], weights[0]), 0, 0)\n    oled.text(\"B {} x {:2}\".format(inputs[1], weights[1]), 0, 16)\n    oled.text(\"    + {:2}\".format(own), 0, 32)\n    oled.text(\"    = {:2} {}\".format(total, \"YAN\" if answer else \"SÖN\"), 0, 48)\n    oled.show()\n\n    if not wrong.value():\n        change = -1 if answer else 1\n        weights[0] += change * inputs[0]\n        weights[1] += change * inputs[1]\n        own += change\n        print(\"Ağırlıklar\", weights, \"hücrenin payı\", own)\n        while not wrong.value():\n            sleep_ms(10)\n    sleep_ms(20)\n",
+  "en": "from time import sleep_ms\nfrom machine import I2C, Pin\nfrom sh1106 import SH1106_I2C\n\noled = SH1106_I2C(128, 64, I2C(0, sda=Pin(4), scl=Pin(5), freq=400000))\nswitches = [Pin(14, Pin.IN, Pin.PULL_UP), Pin(15, Pin.IN, Pin.PULL_UP)]\nwrong = Pin(13, Pin.IN, Pin.PULL_UP)\nlamp = Pin(18, Pin.OUT)\n\nweights = [0, 0]\nown = 0  # the number of the cell itself\n\nwhile True:\n    inputs = [1 - switch.value() for switch in switches]  # 1: on\n    total = own + inputs[0] * weights[0] + inputs[1] * weights[1]\n    answer = total > 0\n    lamp.value(answer)\n\n    oled.fill(0)\n    oled.text(\"A {} x {:2}\".format(inputs[0], weights[0]), 0, 0)\n    oled.text(\"B {} x {:2}\".format(inputs[1], weights[1]), 0, 16)\n    oled.text(\"    + {:2}\".format(own), 0, 32)\n    oled.text(\"    = {:2} {}\".format(total, \"ON\" if answer else \"OFF\"), 0, 48)\n    oled.show()\n\n    if not wrong.value():\n        change = -1 if answer else 1\n        weights[0] += change * inputs[0]\n        weights[1] += change * inputs[1]\n        own += change\n        print(\"Weights\", weights, \"own number\", own)\n        while not wrong.value():\n            sleep_ms(10)\n    sleep_ms(20)\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "\"Yalnız biri açıksa yan, ikisi birden açıksa sön\" kuralını dene. Hücre neden hiç öğrenemez?",
+    "en": "Try the rule \"on when just one of them is on, off when both are\". Why does the cell never learn it?"
+   },
+   "answer": {
+    "tr": "A tek başına yetiyorsa ve B tek başına yetiyorsa, ikisinin toplamı daha da büyüktür; hücre onu söndüremez. Bunun için birden çok hücreyi birbirine bağlamak gerekir. Büyük ağların nedeni budur.",
+    "en": "If A alone is enough and B alone is enough, both together give an even larger sum, and the cell cannot turn the lamp off. For that you have to connect several cells. This is the reason for big networks."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "a": {},
+    "b": {}
+   },
+   "run": 0.5,
+   "lit": {
+    "lamp": false
+   },
+   "drawn": {
+    "oled": [
+     2,
+     15
+    ]
+   }
+  },
+  {
+   "hold": {
+    "a": {
+     "closed": [
+      1
+     ]
+    }
+   },
+   "run": 0.3,
+   "lit": {
+    "lamp": false
+   }
+  },
+  {
+   "hold": {
+    "wrong": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.2,
+   "said": "Weights [1, 0] own number 1"
+  },
+  {
+   "hold": {
+    "wrong": {}
+   },
+   "run": 0.2,
+   "lit": {
+    "lamp": true
+   }
+  },
+  {
+   "hold": {
+    "a": {},
+    "b": {}
+   },
+   "run": 0.2,
+   "lit": {
+    "lamp": true
+   }
+  },
+  {
+   "hold": {
+    "wrong": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.2,
+   "said": "Weights [1, 0] own number 0"
+  },
+  {
+   "hold": {
+    "wrong": {}
+   },
+   "run": 0.2,
+   "lit": {
+    "lamp": false
+   }
+  },
+  {
+   "hold": {
+    "b": {
+     "closed": [
+      1
+     ]
+    }
+   },
+   "run": 0.2,
+   "lit": {
+    "lamp": false
+   }
+  },
+  {
+   "hold": {
+    "wrong": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.2,
+   "said": "Weights [1, 1] own number 1"
+  },
+  {
+   "hold": {
+    "wrong": {}
+   },
+   "run": 0.2,
+   "lit": {
+    "lamp": true
+   }
+  },
+  {
+   "hold": {
+    "b": {}
+   },
+   "run": 0.2,
+   "lit": {
+    "lamp": true
+   }
+  },
+  {
+   "hold": {
+    "wrong": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.2,
+   "said": "Weights [1, 1] own number 0"
+  },
+  {
+   "hold": {
+    "wrong": {}
+   },
+   "run": 0.2,
+   "lit": {
+    "lamp": false
+   }
+  },
+  {
+   "hold": {
+    "a": {
+     "closed": [
+      1
+     ]
+    }
+   },
+   "run": 0.2,
+   "lit": {
+    "lamp": true
+   }
+  },
+  {
+   "hold": {
+    "b": {
+     "closed": [
+      1
+     ]
+    }
+   },
+   "run": 0.2,
+   "lit": {
+    "lamp": true
+   }
+  },
+  {
+   "hold": {
+    "a": {}
+   },
+   "run": 0.2,
+   "lit": {
+    "lamp": true
+   }
+  },
+  {
+   "hold": {
+    "b": {}
+   },
+   "run": 0.2,
+   "lit": {
+    "lamp": false
+   }
+  }
+ ]
+}

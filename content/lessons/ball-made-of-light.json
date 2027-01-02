@@ -1,0 +1,288 @@
+{
+ "id": "ball-made-of-light",
+ "order": 729,
+ "minutes": 25,
+ "topic": "light",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Işıktan top",
+  "en": "A ball made of light"
+ },
+ "summary": {
+  "tr": "Düğmeye bas: ışıktan bir top şeridin tepesine çıkar, düşer ve seker; öbür düğme seni Ay'a ve Jüpiter'e götürür.",
+  "en": "Press a button and a ball of light flies to the top of the strip, falls and bounces; the other button takes you to the Moon and to Jupiter."
+ },
+ "project": {
+  "format": 1,
+  "name": "A ball made of light",
+  "items": [
+   {
+    "uid": "plasma",
+    "item": "pimoroni/plasma-2350",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "strip",
+    "item": "generic/ws2812-strip-60",
+    "at": [
+     95,
+     6
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "plasma",
+     "LED_5V"
+    ],
+    "to": [
+     "strip",
+     "5V"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "plasma",
+     "LED_GND"
+    ],
+    "to": [
+     "strip",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "plasma",
+     "GP15"
+    ],
+    "to": [
+     "strip",
+     "DIN"
+    ],
+    "color": "green"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Neden bu kart?",
+    "en": "Why this board?"
+   },
+   "text": {
+    "tr": "Plasma 2350 ışık şeritleri için yapılmıştır: dört vidalı ucu ve işareti 5 V'a çıkaran çipi vardır, iki düğmesi üstündedir. Uno'ya şerit takmak için lehim, direnç, düğmeler ve bir breadboard gerekir.",
+    "en": "The Plasma 2350 is made for strips of light: it has four screw terminals, a chip that lifts the signal to 5 V and two buttons. To put a strip on an Uno you need solder, a resistor, buttons and a breadboard."
+   },
+   "pins": [
+    [
+     "plasma",
+     "LED_5V"
+    ],
+    [
+     "plasma",
+     "LED_GND"
+    ],
+    [
+     "plasma",
+     "GP15"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Şeridi dik as",
+    "en": "Hang the strip upright"
+   },
+   "text": {
+    "tr": "Kartın yanındaki uç aşağıda kalsın. Programda iki ışığın arası 5 cm sayılır, sekiz ışık 35 cm'lik bir atışı küçültülmüş olarak gösterir.",
+    "en": "Keep the end beside the board at the bottom. The program counts 5 cm from light to light, so the eight lights show a throw of 35 cm in miniature."
+   },
+   "pins": [
+    [
+     "strip",
+     "DIN"
+    ],
+    [
+     "strip",
+     "5V"
+    ],
+    [
+     "strip",
+     "GND"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Gerçek fizik",
+    "en": "Real physics"
+   },
+   "text": {
+    "tr": "Yer çekimi her saniye hızdan 9,81 m/s alır; program bunu saniyede 200 kadar küçük adımla yapar. Yere çarpınca hız ters döner ve beşte biri kaybolur, gerçek bir topta olduğu gibi.",
+    "en": "Gravity takes 9.81 m/s off the speed in every second; the program does it in small steps, about 200 times a second. At the floor the speed turns round and loses a fifth, as with a real ball."
+   },
+   "pins": [
+    [
+     "strip",
+     "DIN"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Ay'da dene",
+    "en": "Try it on the Moon"
+   },
+   "text": {
+    "tr": "BOOT düğmesi yeri değiştirir, A topu atar. Top her yerde aynı yüksekliğe çıkar ama Ay'da iki buçuk kat ağır çekim gibidir, Jüpiter'de ise gözün zor yetişir.",
+    "en": "The BOOT button changes the place, button A throws the ball. It rises to the same height everywhere, but on the Moon it looks like slow motion, two and a half times slower, and on Jupiter you can hardly follow it."
+   }
+  }
+ ],
+ "code": {
+  "tr": "#include <Adafruit_NeoPixel.h>\n\nconst int THROW = 12, TRAVEL = 22;\nconst int LIGHTS = 8;\nconst float GAP = 0.05;                      // iki ışığın arası, metre\n\nconst char* PLACES[3] = {\"Dünya\", \"Ay\", \"Jüpiter\"};\nconst float GRAVITY[3] = {9.81, 1.62, 24.79};   // m/s²\n\nAdafruit_NeoPixel strip(LIGHTS, 15, NEO_GRB + NEO_KHZ800);\nint place = 0;\nfloat height = 0, speed = 0;                 // m, m/s\nunsigned long before = 0;                    // mikrosaniye\n\nvoid draw() {\n  strip.clear();\n  strip.setPixelColor(constrain(round(height / GAP), 0, LIGHTS - 1), strip.Color(255, 120, 0));\n  strip.show();\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(THROW, INPUT_PULLUP);\n  pinMode(TRAVEL, INPUT_PULLUP);\n  strip.begin();\n  draw();\n}\n\nvoid loop() {\n  delay(4);\n  unsigned long now = micros();\n  float step = (now - before) / 1000000.0;   // son turdan beri geçen saniye\n  before = now;\n\n  if (digitalRead(THROW) == LOW && height == 0) {\n    speed = sqrt(2 * GRAVITY[place] * (LIGHTS - 1) * GAP);   // tam tepeye yetecek kadar\n  }\n  if (digitalRead(TRAVEL) == LOW) {\n    place = (place + 1) % 3;\n    Serial.println(PLACES[place]);\n    while (digitalRead(TRAVEL) == LOW) delay(5);\n  }\n\n  if (height == 0 && speed == 0) return;\n  speed -= GRAVITY[place] * step;\n  height += speed * step;\n  if (height <= 0) {\n    height = 0;\n    speed = -speed * 0.8;\n    if (speed < 0.1) speed = 0;              // artık sekmiyor, yerde yatıyor\n  }\n  draw();\n}\n",
+  "en": "#include <Adafruit_NeoPixel.h>\n\nconst int THROW = 12, TRAVEL = 22;\nconst int LIGHTS = 8;\nconst float GAP = 0.05;                      // metres from light to light\n\nconst char* PLACES[3] = {\"Earth\", \"Moon\", \"Jupiter\"};\nconst float GRAVITY[3] = {9.81, 1.62, 24.79};   // m/s²\n\nAdafruit_NeoPixel strip(LIGHTS, 15, NEO_GRB + NEO_KHZ800);\nint place = 0;\nfloat height = 0, speed = 0;                 // m, m/s\nunsigned long before = 0;                    // microseconds\n\nvoid draw() {\n  strip.clear();\n  strip.setPixelColor(constrain(round(height / GAP), 0, LIGHTS - 1), strip.Color(255, 120, 0));\n  strip.show();\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(THROW, INPUT_PULLUP);\n  pinMode(TRAVEL, INPUT_PULLUP);\n  strip.begin();\n  draw();\n}\n\nvoid loop() {\n  delay(4);\n  unsigned long now = micros();\n  float step = (now - before) / 1000000.0;   // seconds since the last round\n  before = now;\n\n  if (digitalRead(THROW) == LOW && height == 0) {\n    speed = sqrt(2 * GRAVITY[place] * (LIGHTS - 1) * GAP);   // just enough to reach the top\n  }\n  if (digitalRead(TRAVEL) == LOW) {\n    place = (place + 1) % 3;\n    Serial.println(PLACES[place]);\n    while (digitalRead(TRAVEL) == LOW) delay(5);\n  }\n\n  if (height == 0 && speed == 0) return;\n  speed -= GRAVITY[place] * step;\n  height += speed * step;\n  if (height <= 0) {\n    height = 0;\n    speed = -speed * 0.8;\n    if (speed < 0.1) speed = 0;              // too slow to bounce: it lies still\n  }\n  draw();\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Top neden her yerde aynı yüksekliğe çıkıyor?",
+    "en": "Why does it rise to the same height everywhere?"
+   },
+   "answer": {
+    "tr": "Program öyle istedi: her yerde tam tepeye yetecek hızla atar. Dünya'daki atış hızını hep kullansaydın top Ay'da altı kat yükselir, yani 2 metreyi geçer ve şeritten taşardı.",
+    "en": "Because the program wants it: everywhere it throws just fast enough to reach the top. If you always used the speed from Earth, the ball would rise six times as high on the Moon, over 2 metres, far beyond the strip."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.2,
+   "lit": {
+    "strip.0": "#ff7800",
+    "strip.1": false
+   }
+  },
+  {
+   "hold": {
+    "plasma": {
+     "pressed": [
+      "GP12"
+     ]
+    }
+   },
+   "run": 0.05
+  },
+  {
+   "hold": {
+    "plasma": {
+     "pressed": []
+    }
+   },
+   "run": 0.17,
+   "lit": {
+    "strip.7": "#ff7800",
+    "strip.0": false
+   }
+  },
+  {
+   "run": 3.5,
+   "lit": {
+    "strip.0": "#ff7800",
+    "strip.7": false
+   }
+  },
+  {
+   "hold": {
+    "plasma": {
+     "pressed": [
+      "GP22"
+     ]
+    }
+   },
+   "run": 0.1,
+   "said": "Moon"
+  },
+  {
+   "hold": {
+    "plasma": {
+     "pressed": [
+      "GP12"
+     ]
+    }
+   },
+   "run": 0.05
+  },
+  {
+   "hold": {
+    "plasma": {
+     "pressed": []
+    }
+   },
+   "run": 0.17,
+   "lit": {
+    "strip.7": false
+   }
+  },
+  {
+   "run": 0.42,
+   "lit": {
+    "strip.7": "#ff7800"
+   }
+  },
+  {
+   "hold": {
+    "plasma": {
+     "pressed": [
+      "GP22"
+     ]
+    }
+   },
+   "run": 0.1,
+   "said": "Jupiter"
+  },
+  {
+   "hold": {
+    "plasma": {
+     "pressed": []
+    }
+   },
+   "run": 2.5,
+   "lit": {
+    "strip.0": "#ff7800"
+   }
+  },
+  {
+   "hold": {
+    "plasma": {
+     "pressed": [
+      "GP12"
+     ]
+    }
+   },
+   "run": 0.05
+  },
+  {
+   "hold": {
+    "plasma": {
+     "pressed": []
+    }
+   },
+   "run": 0.1,
+   "lit": {
+    "strip.7": "#ff7800"
+   }
+  }
+ ]
+}

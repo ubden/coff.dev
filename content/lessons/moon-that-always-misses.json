@@ -1,0 +1,446 @@
+{
+ "id": "moon-that-always-misses",
+ "order": 883,
+ "minutes": 35,
+ "topic": "displays",
+ "level": "middle",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Hep ıskalayan Ay",
+  "en": "The moon that always misses"
+ },
+ "summary": {
+  "tr": "Yüksek bir dağın tepesinden top at: yavaşsa yere düşer, tam hızındaysa düşe düşe Dünya'nın çevresinde döner.",
+  "en": "Fire a ball from a very high mountain: too slow and it hits the ground, just right and it falls around the Earth for ever."
+ },
+ "project": {
+  "format": 1,
+  "name": "The moon that always misses",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-830",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "pico",
+    "item": "raspberry-pi/pico",
+    "at": [
+     16.79,
+     1.15
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "oled",
+    "item": "generic/sh1106-128x64-i2c",
+    "at": [
+     24.85,
+     78.6
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "knob",
+    "item": "generic/potentiometer",
+    "at": [
+     79.39,
+     17.81
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 10000
+    }
+   },
+   {
+    "uid": "button",
+    "item": "generic/push-button-6mm",
+    "at": [
+     102.27,
+     23.14
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "j5"
+    ],
+    "to": [
+     "bb",
+     "R+3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "a3"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "R+18"
+    ],
+    "to": [
+     "bb",
+     "L+18"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "j3"
+    ],
+    "to": [
+     "bb",
+     "R-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "L-25"
+    ],
+    "to": [
+     "bb",
+     "L-26"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "L+25"
+    ],
+    "to": [
+     "bb",
+     "L+26"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "oled",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "L+12"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "oled",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "L-11"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "a6"
+    ],
+    "to": [
+     "oled",
+     "SDA"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "a7"
+    ],
+    "to": [
+     "oled",
+     "SCL"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "j10"
+    ],
+    "to": [
+     "bb",
+     "j27"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "f27"
+    ],
+    "to": [
+     "bb",
+     "c33"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "a34"
+    ],
+    "to": [
+     "bb",
+     "L+27"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "a32"
+    ],
+    "to": [
+     "bb",
+     "L-24"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "bb",
+     "b20"
+    ],
+    "to": [
+     "bb",
+     "a40"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "bb",
+     "a42"
+    ],
+    "to": [
+     "bb",
+     "L-34"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Ekran, düğme ve tuş",
+    "en": "Display, knob and button"
+   },
+   "text": {
+    "tr": "Ekranın SDA ucu GP4'e, SCL ucu GP5'e gider. Hız düğmesi GP26'da, ateş tuşu GP15'tedir.",
+    "en": "SDA of the display goes to GP4 and SCL to GP5. The knob for the speed is on GP26, the button that fires on GP15."
+   },
+   "pins": [
+    [
+     "oled",
+     "SDA"
+    ],
+    [
+     "oled",
+     "SCL"
+    ],
+    [
+     "knob",
+     "2"
+    ],
+    [
+     "button",
+     "1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Yavaş at",
+    "en": "Fire slowly"
+   },
+   "text": {
+    "tr": "Hızı 80 yap ve tuşa bas. Top ileri gider, ama Dünya onu hep kendine çeker; yere çarpar.",
+    "en": "Set the speed to 80 and press the button. The ball moves ahead, but the Earth pulls it all the time, and it hits the ground."
+   },
+   "pins": [
+    [
+     "knob",
+     "2"
+    ],
+    [
+     "button",
+     "1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Tam 100",
+    "en": "Exactly 100"
+   },
+   "text": {
+    "tr": "Top yine durmadan düşer, ama düştüğü kadar yer de altından kıvrılır. Sonuç bir dairedir. Ay da böyle: durmadan düşer ve hep ıskalar. Yerin hemen üstünde bu hız saniyede 7,9 km'dir.",
+    "en": "The ball still falls all the time, but the ground curves away under it just as fast. The result is a circle. The Moon does the same: it keeps falling and keeps missing. Just above the ground this speed is 7.9 km a second."
+   }
+  },
+  {
+   "title": {
+    "tr": "Daha hızlı",
+    "en": "Faster"
+   },
+   "text": {
+    "tr": "120'de yol yumurta gibi uzar: top Dünya'nın bir yanından yakın, öbür yanından uzak geçer. 135'ten sonra gözden kaybolur, 142'den sonra ise gerçekten bir daha geri gelmez. Dünya'dan kaçış hızı da budur: 7,9 yerine saniyede 11,2 km.",
+    "en": "At 120 the path stretches like an egg: the ball passes close on one side of the Earth and far out on the other. From 135 on it flies out of sight, and from 142 on it really never comes back. That is the speed for leaving the Earth: 11.2 km a second in place of 7.9."
+   }
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "from math import sqrt\nfrom time import sleep_ms\nfrom machine import ADC, I2C, Pin\nfrom sh1106 import SH1106_I2C\n\nEARTH = 12  # yarıçap, nokta\nSTART = 20  # dağın tepesi, merkezden uzaklık\nPULL = 20   # hız 100 iken yol daire olsun diye\n\noled = SH1106_I2C(128, 64, I2C(0, sda=Pin(4), scl=Pin(5), freq=400000))\nknob = ADC(26)\nbutton = Pin(15, Pin.IN, Pin.PULL_UP)\nshown = 0\n\n\ndef draw_earth(speed):\n    oled.fill(0)\n    oled.ellipse(64, 32, EARTH, EARTH, 1, True)\n    oled.hline(64, 32, START, 1)\n    oled.text(str(speed), 0, 0)\n    oled.show()\n\n\ndef fire(speed):\n    x, y = START, 0\n    speed_x, speed_y = 0, -speed / 100\n    steps = 0\n    while True:\n        before = y\n        for _ in range(4):  # küçük adım, doğru yol\n            far = sqrt(x * x + y * y)\n            speed_x -= PULL * x / far ** 3 / 4\n            speed_y -= PULL * y / far ** 3 / 4\n            x += speed_x / 4\n            y += speed_y / 4\n        steps += 1\n        if far < EARTH:\n            return \"yere çarptı\"\n        if far > 200:\n            return \"gözden kayboldu\"\n        if before > 0 >= y and x > 0:\n            return \"bir tur attı\"\n        oled.pixel(64 + round(x), 32 + round(y), 1)\n        if steps % 3 == 0:\n            oled.show()\n\n\nwhile True:\n    speed = 60 + round(knob.read_u16() / 65535 * 100)\n    if speed != shown:\n        shown = speed\n        draw_earth(speed)\n    if not button.value():\n        print(\"Hız\", speed, \"-\", fire(speed))\n    sleep_ms(20)\n",
+  "en": "from math import sqrt\nfrom time import sleep_ms\nfrom machine import ADC, I2C, Pin\nfrom sh1106 import SH1106_I2C\n\nEARTH = 12  # radius in dots\nSTART = 20  # top of the mountain, distance from the middle\nPULL = 20   # chosen so that speed 100 gives a circle\n\noled = SH1106_I2C(128, 64, I2C(0, sda=Pin(4), scl=Pin(5), freq=400000))\nknob = ADC(26)\nbutton = Pin(15, Pin.IN, Pin.PULL_UP)\nshown = 0\n\n\ndef draw_earth(speed):\n    oled.fill(0)\n    oled.ellipse(64, 32, EARTH, EARTH, 1, True)\n    oled.hline(64, 32, START, 1)\n    oled.text(str(speed), 0, 0)\n    oled.show()\n\n\ndef fire(speed):\n    x, y = START, 0\n    speed_x, speed_y = 0, -speed / 100\n    steps = 0\n    while True:\n        before = y\n        for _ in range(4):  # small steps, a true path\n            far = sqrt(x * x + y * y)\n            speed_x -= PULL * x / far ** 3 / 4\n            speed_y -= PULL * y / far ** 3 / 4\n            x += speed_x / 4\n            y += speed_y / 4\n        steps += 1\n        if far < EARTH:\n            return \"hit the ground\"\n        if far > 200:\n            return \"out of sight\"\n        if before > 0 >= y and x > 0:\n            return \"went right round\"\n        oled.pixel(64 + round(x), 32 + round(y), 1)\n        if steps % 3 == 0:\n            oled.show()\n\n\nwhile True:\n    speed = 60 + round(knob.read_u16() / 65535 * 100)\n    if speed != shown:\n        shown = speed\n        draw_earth(speed)\n    if not button.value():\n        print(\"Speed\", speed, \"-\", fire(speed))\n    sleep_ms(20)\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Uzay istasyonunda insanlar neden havada yüzer? Orada çekim yok mudur?",
+    "en": "Why do people float in the space station? Is there no gravity up there?"
+   },
+   "answer": {
+    "tr": "Çekim vardır, yerdekinin yaklaşık onda dokuzu kadar. Ama istasyon ve içindekiler birlikte düşer; aynı hızla düşen bir zeminin üstünde kimse duramaz.",
+    "en": "There is, about nine tenths of what we have on the ground. But the station and the people in it fall together, and nobody can stand on a floor that falls as fast as they do."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "knob": {
+     "turned": 0.2
+    }
+   },
+   "run": 0.5,
+   "unsaid": "Speed",
+   "drawn": {
+    "oled": [
+     4,
+     12
+    ]
+   }
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.2
+  },
+  {
+   "hold": {
+    "button": {},
+    "knob": {
+     "turned": 0.2
+    }
+   },
+   "run": 2,
+   "said": "Speed 80 - hit the ground"
+  },
+  {
+   "hold": {
+    "button": {},
+    "knob": {
+     "turned": 0.4
+    }
+   },
+   "run": 0.3,
+   "changed": [
+    "oled"
+   ]
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.2
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 4,
+   "said": "Speed 100 - went right round",
+   "changed": [
+    "oled"
+   ]
+  },
+  {
+   "hold": {
+    "button": {},
+    "knob": {
+     "turned": 0.9
+    }
+   },
+   "run": 0.3
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.2
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 8,
+   "said": "Speed 150 - out of sight"
+  }
+ ]
+}

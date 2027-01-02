@@ -1,0 +1,1023 @@
+{
+ "id": "lock-that-keeps-a-diary",
+ "order": 782,
+ "minutes": 60,
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Günlük tutan kilit",
+  "en": "A lock that keeps a diary"
+ },
+ "summary": {
+  "tr": "Herkesin şifresi başkadır: dolap açılınca kimin, hangi gün ve saatte açtığı hafıza kartına bir satır olarak yazılır.",
+  "en": "Everybody has a code of their own. When the cupboard opens, the memory card gets a line with the name, the day and the time."
+ },
+ "project": {
+  "format": 1,
+  "name": "A lock that keeps a diary",
+  "items": [
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "keys",
+    "item": "adafruit/419-keypad-3x4",
+    "at": [
+     6.465,
+     -136
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "card",
+    "item": "sparkfun/level-shifting-microsd",
+    "at": [
+     103.11,
+     -48.63
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "clock",
+    "item": "adafruit/ds1307-breakout",
+    "at": [
+     199.905,
+     -0.05
+    ],
+    "rot": 90
+   },
+   {
+    "uid": "psu",
+    "item": "mean-well/gst25a12-p1j",
+    "at": [
+     -92,
+     84
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "mos",
+    "item": "generic/lr7843-mosfet-module",
+    "at": [
+     86.5,
+     81.3
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "d1",
+    "item": "vishay/1n4007",
+    "at": [
+     134,
+     92.5
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "lock",
+    "item": "generic/door-lock-12v",
+    "at": [
+     182,
+     54
+    ],
+    "rot": 90
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "uno",
+     "5V"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "uno",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "L+25"
+    ],
+    "to": [
+     "bb",
+     "R+25"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "L-24"
+    ],
+    "to": [
+     "bb",
+     "R-24"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "keys",
+     "R1"
+    ],
+    "to": [
+     "uno",
+     "D8"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "keys",
+     "R2"
+    ],
+    "to": [
+     "uno",
+     "D7"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "keys",
+     "R3"
+    ],
+    "to": [
+     "uno",
+     "D6"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "keys",
+     "R4"
+    ],
+    "to": [
+     "uno",
+     "D5"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "keys",
+     "C1"
+    ],
+    "to": [
+     "uno",
+     "D4"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "keys",
+     "C2"
+    ],
+    "to": [
+     "uno",
+     "D3"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "keys",
+     "C3"
+    ],
+    "to": [
+     "uno",
+     "D2"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "card",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "R+2"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "card",
+     "CS"
+    ],
+    "to": [
+     "uno",
+     "D10"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "card",
+     "DI"
+    ],
+    "to": [
+     "uno",
+     "D11"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "card",
+     "SCK"
+    ],
+    "to": [
+     "uno",
+     "D13"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "card",
+     "DO"
+    ],
+    "to": [
+     "uno",
+     "D12"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "card",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "R-8"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w18",
+    "from": [
+     "clock",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "R-23"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w19",
+    "from": [
+     "clock",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "R+22"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w20",
+    "from": [
+     "clock",
+     "SDA"
+    ],
+    "to": [
+     "bb",
+     "j23"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w21",
+    "from": [
+     "clock",
+     "SCL"
+    ],
+    "to": [
+     "bb",
+     "j24"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w22",
+    "from": [
+     "bb",
+     "e23"
+    ],
+    "to": [
+     "bb",
+     "f23"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w23",
+    "from": [
+     "bb",
+     "e24"
+    ],
+    "to": [
+     "bb",
+     "f24"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w24",
+    "from": [
+     "bb",
+     "a23"
+    ],
+    "to": [
+     "uno",
+     "A4"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w25",
+    "from": [
+     "bb",
+     "a24"
+    ],
+    "to": [
+     "uno",
+     "A5"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w26",
+    "from": [
+     "uno",
+     "D9"
+    ],
+    "to": [
+     "bb",
+     "j3"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w27",
+    "from": [
+     "bb",
+     "e3"
+    ],
+    "to": [
+     "bb",
+     "f3"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w28",
+    "from": [
+     "bb",
+     "a3"
+    ],
+    "to": [
+     "mos",
+     "PWM"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w29",
+    "from": [
+     "mos",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "L-5"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w30",
+    "from": [
+     "psu",
+     "+"
+    ],
+    "to": [
+     "mos",
+     "+"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w31",
+    "from": [
+     "psu",
+     "-"
+    ],
+    "to": [
+     "mos",
+     "-"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w32",
+    "from": [
+     "mos",
+     "+"
+    ],
+    "to": [
+     "d1",
+     "K"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w33",
+    "from": [
+     "mos",
+     "LOAD"
+    ],
+    "to": [
+     "d1",
+     "A"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w34",
+    "from": [
+     "d1",
+     "K"
+    ],
+    "to": [
+     "lock",
+     "+"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w35",
+    "from": [
+     "d1",
+     "A"
+    ],
+    "to": [
+     "lock",
+     "-"
+    ],
+    "color": "orange"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Kimin şifresi?",
+    "en": "Whose code is it?"
+   },
+   "text": {
+    "tr": "Ortak şifre yalnız \"biri açtı\" der. Herkese ayrı şifre verirsen kilit ismi de bilir. Yanlış şifre de günlüğe girer ama yazılan rakamlar girmez: bir rakamı yanlış bir şifre, doğrusunu ele verirdi.",
+    "en": "A code that all share only says \"somebody opened it\". With a code for each person the lock knows the name too. A wrong code goes into the diary as well, but not its digits: a code with one wrong digit would give the right one away."
+   },
+   "pins": [
+    [
+     "keys",
+     "R1"
+    ],
+    [
+     "keys",
+     "R4"
+    ],
+    [
+     "keys",
+     "C1"
+    ],
+    [
+     "keys",
+     "C3"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Kilidin bobini",
+    "en": "The coil of the lock"
+   },
+   "text": {
+    "tr": "Kilit 12 V ile 0,88 A çeker; pinin verebileceğinin 40 katından fazla. Modüldeki MOSFET 5 V sinyalle açılır ve 15 A'e dayanır. Röleden farkı hareketli parçasının olmamasıdır: ses çıkarmaz, aşınmaz.",
+    "en": "The lock takes 0.88 A at 12 V, over 40 times what a pin may give. The MOSFET of the module opens with a signal of 5 V and stands up to 15 A. Unlike a relay it has no moving part: it makes no noise and does not wear out."
+   },
+   "pins": [
+    [
+     "mos",
+     "PWM"
+    ],
+    [
+     "mos",
+     "+"
+    ],
+    [
+     "mos",
+     "LOAD"
+    ],
+    [
+     "mos",
+     "-"
+    ],
+    [
+     "lock",
+     "+"
+    ],
+    [
+     "lock",
+     "-"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Diyot ve üç saniye",
+    "en": "A diode and three seconds"
+   },
+   "text": {
+    "tr": "Akım kesilince bobin ters yönde yüksek gerilim üretir; diyot onu kısa yoldan söndürür, çizgili ucu artı tarafa gelir. Bobin uzun süre açık kalırsa ısınır. Bu yüzden program onu 3 saniye sonra bırakır.",
+    "en": "When the current stops, the coil pushes back a high voltage; the diode lets it die out, with its ring on the plus side. A coil that stays on gets hot, so the program lets go after 3 seconds."
+   },
+   "pins": [
+    [
+     "d1",
+     "K"
+    ],
+    [
+     "d1",
+     "A"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Saat ve kart",
+    "en": "Clock and card"
+   },
+   "text": {
+    "tr": "DS1307 pili sayesinde elektrik gitse de saati bilir. Uno'nun kendi belleği 1 KB'tır, 40 satırda dolar; karta milyonlarca satır sığar. Kartı bilgisayara takınca dosya tablo olarak açılır.",
+    "en": "A DS1307 has a battery and knows the time even after a power cut. The Uno's own memory holds 1 KB, full after 40 lines; the card has room for millions. Put it into a computer and the file opens as a table."
+   },
+   "pins": [
+    [
+     "clock",
+     "SDA"
+    ],
+    [
+     "clock",
+     "SCL"
+    ],
+    [
+     "card",
+     "CS"
+    ],
+    [
+     "card",
+     "DI"
+    ],
+    [
+     "card",
+     "DO"
+    ],
+    [
+     "card",
+     "SCK"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Dene",
+    "en": "Try it"
+   },
+   "text": {
+    "tr": "2714 ve # bas, dolap açılır. Yanlış başlarsan * her şeyi siler. Seri pencereye d yazarsan günlüğü okursun. Kart takılı değilse kapı yine açılır: günlük bozuldu diye kimse dışarıda kalmamalı.",
+    "en": "Press 2714 and #, and the cupboard opens. * wipes what you typed. Send d in the serial window to read the diary. Without a card the door still opens: nobody should be locked out because the diary is broken."
+   },
+   "pins": [
+    [
+     "keys",
+     "R1"
+    ],
+    [
+     "uno",
+     "D9"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <SPI.h>\n#include <SD.h>\n#include <Wire.h>\n#include <RTClib.h>\n#include <Keypad.h>\n\nconst int LOCK = 9, CARD = 10;\nconst int PEOPLE = 2;\nconst char *NAME[PEOPLE] = {\"Ada\", \"Efe\"};\nconst char *CODE[PEOPLE] = {\"2714\", \"9035\"};\n\nchar KEYS[4][3] = {{'1', '2', '3'}, {'4', '5', '6'}, {'7', '8', '9'}, {'*', '0', '#'}};\nbyte ROWS[] = {8, 7, 6, 5};\nbyte COLUMNS[] = {4, 3, 2};\nKeypad keypad = Keypad(makeKeymap(KEYS), ROWS, COLUMNS, 4, 3);\nRTC_DS1307 rtc;\nString typed = \"\";\n\nvoid note(const char *name) {\n  DateTime now = rtc.now();\n  char line[40];\n  sprintf(line, \"%04d-%02d-%02d;%02d:%02d:%02d;%s\", now.year(), now.month(), now.day(), now.hour(), now.minute(), now.second(), name);\n  Serial.println(line);\n  File file = SD.open(\"DIARY.CSV\", FILE_WRITE);      // sonuna ekler\n  if (!file) {\n    Serial.println(\"Kart yok, satır yazılmadı\");\n    return;\n  }\n  file.println(line);\n  file.close();                        // ancak şimdi güvenle karttadır\n}\n\nvoid open() {\n  digitalWrite(LOCK, HIGH);\n  delay(3000);\n  digitalWrite(LOCK, LOW);\n}\n\nvoid printDiary() {\n  File file = SD.open(\"DIARY.CSV\");\n  while (file && file.available()) Serial.write(file.read());\n  file.close();\n}\n\nvoid setup() {\n  pinMode(LOCK, OUTPUT);\n  Serial.begin(9600);\n  rtc.begin();\n  if (!rtc.isrunning()) rtc.adjust(DateTime(F(__DATE__), F(__TIME__)));   // yükleme anı\n  Serial.println(SD.begin(CARD) ? \"Günlük hazır\" : \"Kart bulunamadı\");\n}\n\nvoid loop() {\n  if (Serial.read() == 'd') printDiary();\n\n  char key = keypad.getKey();\n  if (!key) return;\n  if (key == '*') {\n    typed = \"\";\n  } else if (key != '#') {\n    if (typed.length() < 8) typed += key;\n  } else {\n    int who = -1;\n    for (int i = 0; i < PEOPLE; i++) {\n      if (typed == CODE[i]) who = i;\n    }\n    typed = \"\";\n    note(who >= 0 ? NAME[who] : \"yanlış şifre\");\n    if (who >= 0) open();\n  }\n}\n",
+  "en": "#include <SPI.h>\n#include <SD.h>\n#include <Wire.h>\n#include <RTClib.h>\n#include <Keypad.h>\n\nconst int LOCK = 9, CARD = 10;\nconst int PEOPLE = 2;\nconst char *NAME[PEOPLE] = {\"Ada\", \"Efe\"};\nconst char *CODE[PEOPLE] = {\"2714\", \"9035\"};\n\nchar KEYS[4][3] = {{'1', '2', '3'}, {'4', '5', '6'}, {'7', '8', '9'}, {'*', '0', '#'}};\nbyte ROWS[] = {8, 7, 6, 5};\nbyte COLUMNS[] = {4, 3, 2};\nKeypad keypad = Keypad(makeKeymap(KEYS), ROWS, COLUMNS, 4, 3);\nRTC_DS1307 rtc;\nString typed = \"\";\n\nvoid note(const char *name) {\n  DateTime now = rtc.now();\n  char line[40];\n  sprintf(line, \"%04d-%02d-%02d;%02d:%02d:%02d;%s\", now.year(), now.month(), now.day(), now.hour(), now.minute(), now.second(), name);\n  Serial.println(line);\n  File file = SD.open(\"DIARY.CSV\", FILE_WRITE);      // adds to the end\n  if (!file) {\n    Serial.println(\"No card, the line is lost\");\n    return;\n  }\n  file.println(line);\n  file.close();                        // only now it is safe on the card\n}\n\nvoid open() {\n  digitalWrite(LOCK, HIGH);\n  delay(3000);\n  digitalWrite(LOCK, LOW);\n}\n\nvoid printDiary() {\n  File file = SD.open(\"DIARY.CSV\");\n  while (file && file.available()) Serial.write(file.read());\n  file.close();\n}\n\nvoid setup() {\n  pinMode(LOCK, OUTPUT);\n  Serial.begin(9600);\n  rtc.begin();\n  if (!rtc.isrunning()) rtc.adjust(DateTime(F(__DATE__), F(__TIME__)));   // the moment of the upload\n  Serial.println(SD.begin(CARD) ? \"The diary is ready\" : \"No card found\");\n}\n\nvoid loop() {\n  if (Serial.read() == 'd') printDiary();\n\n  char key = keypad.getKey();\n  if (!key) return;\n  if (key == '*') {\n    typed = \"\";\n  } else if (key != '#') {\n    if (typed.length() < 8) typed += key;\n  } else {\n    int who = -1;\n    for (int i = 0; i < PEOPLE; i++) {\n      if (typed == CODE[i]) who = i;\n    }\n    typed = \"\";\n    note(who >= 0 ? NAME[who] : \"wrong code\");\n    if (who >= 0) open();\n  }\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Biri bütün şifreleri sırayla denerse ne olur, kilidi nasıl zorlaştırırsın?",
+    "en": "What if somebody tries all codes one after the other, and how do you make that harder?"
+   },
+   "answer": {
+    "tr": "Dört rakamla 10 000 şifre vardır. Her yanlıştan sonra 5 saniye beklersen hepsini denemek 14 saat sürer, günlükte de binlerce \"yanlış şifre\" satırı durur.",
+    "en": "Four digits make 10,000 codes. Wait 5 seconds after each wrong one, and trying them all takes 14 hours, with thousands of lines \"wrong code\" in the diary."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.5,
+   "said": "The diary is ready",
+   "pulled": {
+    "lock": false
+   }
+  },
+  {
+   "hold": {
+    "keys": {
+     "closed": [
+      1
+     ]
+    }
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "keys": {}
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "keys": {
+     "closed": [
+      6
+     ]
+    }
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "keys": {}
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "keys": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "keys": {}
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "keys": {
+     "closed": [
+      3
+     ]
+    }
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "keys": {}
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "keys": {
+     "closed": [
+      11
+     ]
+    }
+   },
+   "run": 0.06,
+   "said": ";Ada",
+   "pulled": {
+    "lock": true
+   },
+   "milliamps": {
+    "lock.+": [
+     840,
+     890
+    ]
+   }
+  },
+  {
+   "hold": {
+    "keys": {}
+   },
+   "run": 0.06
+  },
+  {
+   "run": 3.1,
+   "pulled": {
+    "lock": false
+   },
+   "milliamps": {
+    "lock.+": [
+     -2,
+     2
+    ]
+   }
+  },
+  {
+   "hold": {
+    "keys": {
+     "closed": [
+      1
+     ]
+    }
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "keys": {}
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "keys": {
+     "closed": [
+      6
+     ]
+    }
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "keys": {}
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "keys": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "keys": {}
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "keys": {
+     "closed": [
+      4
+     ]
+    }
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "keys": {}
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "keys": {
+     "closed": [
+      11
+     ]
+    }
+   },
+   "run": 0.06,
+   "said": ";wrong code",
+   "pulled": {
+    "lock": false
+   }
+  },
+  {
+   "hold": {
+    "keys": {}
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "keys": {
+     "closed": [
+      1
+     ]
+    }
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "keys": {}
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "keys": {
+     "closed": [
+      6
+     ]
+    }
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "keys": {}
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "keys": {
+     "closed": [
+      9
+     ]
+    }
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "keys": {}
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "keys": {
+     "closed": [
+      8
+     ]
+    }
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "keys": {}
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "keys": {
+     "closed": [
+      10
+     ]
+    }
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "keys": {}
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "keys": {
+     "closed": [
+      2
+     ]
+    }
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "keys": {}
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "keys": {
+     "closed": [
+      4
+     ]
+    }
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "keys": {}
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "keys": {
+     "closed": [
+      11
+     ]
+    }
+   },
+   "run": 0.06,
+   "said": ";Efe",
+   "pulled": {
+    "lock": true
+   }
+  },
+  {
+   "hold": {
+    "keys": {}
+   },
+   "run": 0.06
+  },
+  {
+   "run": 3.1,
+   "pulled": {
+    "lock": false
+   }
+  },
+  {
+   "send": "d",
+   "run": 0.5,
+   "said": [
+    ";Ada",
+    ";wrong code",
+    ";Efe"
+   ]
+  }
+ ]
+}

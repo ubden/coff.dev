@@ -1,0 +1,234 @@
+{
+ "id": "too-close-to-the-screen",
+ "order": 728,
+ "minutes": 20,
+ "topic": "sensors",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Ekrana çok yaklaştın",
+  "en": "Too close to the screen"
+ },
+ "summary": {
+  "tr": "Monitörün üstündeki sensör yüzünün uzaklığını ölçer; 50 santimden yakın iki saniye kalırsan ışık yanar.",
+  "en": "A sensor on top of the monitor measures how far your face is: stay closer than 50 centimetres for two seconds and a light comes on."
+ },
+ "project": {
+  "format": 1,
+  "name": "Too close to the screen",
+  "items": [
+   {
+    "uid": "nucleo",
+    "item": "stmicroelectronics/nucleo-f401re",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "eye",
+    "item": "generic/hc-sr04",
+    "at": [
+     110,
+     32.05
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "nucleo",
+     "5V"
+    ],
+    "to": [
+     "eye",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "nucleo",
+     "GND_3"
+    ],
+    "to": [
+     "eye",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "nucleo",
+     "D9"
+    ],
+    "to": [
+     "eye",
+     "Trig"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "nucleo",
+     "D8"
+    ],
+    "to": [
+     "eye",
+     "Echo"
+    ],
+    "color": "green"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Neden bu kart?",
+    "en": "Why this board?"
+   },
+   "text": {
+    "tr": "HC-SR04 5 V ile çalışır ve yanıtını 5 V ile verir. ESP32 ya da Pico'nun pini bundan bozulur, araya iki direnç ister. Nucleo-F401RE 3,3 V'luk bir karttır ama pinleri 5 V'luk işarete dayanır.",
+    "en": "The HC-SR04 runs on 5 V and answers with 5 V. That harms a pin of an ESP32 or a Pico; they need two resistors in between. The Nucleo-F401RE is a 3.3 V board too, but its pins withstand a signal of 5 V."
+   },
+   "pins": [
+    [
+     "nucleo",
+     "D8"
+    ],
+    [
+     "eye",
+     "Echo"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "İki dünyayla da konuşur",
+    "en": "It talks to both worlds"
+   },
+   "text": {
+    "tr": "Uno da 5 V alır, ama 5 V verir ve 3,3 V'luk yeni bir sensörü bozar. Nucleo 3,3 V verir: eski 5 V'luk modüller de yeniler de doğrudan bağlanır. HC-SR04 tetiği 2 V'tan sonra anlar, 3,3 V yeter.",
+    "en": "An Uno takes 5 V as well, but it also gives 5 V and harms a modern 3.3 V sensor. The Nucleo gives 3.3 V, so old 5 V modules and new ones both connect directly. The trigger of the HC-SR04 understands anything above 2 V."
+   },
+   "pins": [
+    [
+     "nucleo",
+     "D9"
+    ],
+    [
+     "eye",
+     "Trig"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Yalnız dijital işarette",
+    "en": "Only for digital signals"
+   },
+   "text": {
+    "tr": "Dayanıklılık yalnız digitalRead için geçerlidir. analogRead ile ölçülen bir pine 3,3 V'tan çoğu verilmez. Kart güç almıyorken de 5 V verme.",
+    "en": "This holds for digitalRead only. A pin that you measure with analogRead must not get more than 3.3 V. And give it no 5 V while the board itself has no power."
+   },
+   "pins": [
+    [
+     "nucleo",
+     "A0"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Yankıyı uzaklığa çevir",
+    "en": "From echo to distance"
+   },
+   "text": {
+    "tr": "Ses 1 cm gidip dönmek için 58 mikrosaniye harcar. 50 cm yaklaşık bir kol boyudur ve göz doktorlarının ekran için önerdiği en kısa uzaklıktır. Burnunu kaşırken uyarmasın diye iki saniye beklenir.",
+    "en": "Sound needs 58 microseconds for 1 cm there and back. 50 cm is about the length of an arm and the least that eye doctors advise for a screen. The two seconds are there so that it does not complain when you lean in for a moment."
+   },
+   "pins": [
+    [
+     "eye",
+     "Echo"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "const int TRIGGER = 9;\nconst int ECHO = 8;\nconst int NEAREST = 50;                       // cm\nconst unsigned long PATIENCE = 2000;          // ms\nunsigned long lastFar = 0;\n\nint centimetres() {\n  digitalWrite(TRIGGER, HIGH);\n  delayMicroseconds(10);\n  digitalWrite(TRIGGER, LOW);\n  unsigned long echo = pulseIn(ECHO, HIGH, 30000);\n  return echo == 0 ? 999 : echo / 58;         // yankı yoksa karşıda kimse yok\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(TRIGGER, OUTPUT);\n  pinMode(ECHO, INPUT);\n  pinMode(LED_BUILTIN, OUTPUT);\n}\n\nvoid loop() {\n  int distance = centimetres();\n  Serial.print(distance);\n  Serial.println(\" cm\");\n  if (distance >= NEAREST) lastFar = millis();\n  digitalWrite(LED_BUILTIN, millis() - lastFar > PATIENCE);\n  delay(200);\n}\n",
+  "en": "const int TRIGGER = 9;\nconst int ECHO = 8;\nconst int NEAREST = 50;                       // cm\nconst unsigned long PATIENCE = 2000;          // ms\nunsigned long lastFar = 0;\n\nint centimetres() {\n  digitalWrite(TRIGGER, HIGH);\n  delayMicroseconds(10);\n  digitalWrite(TRIGGER, LOW);\n  unsigned long echo = pulseIn(ECHO, HIGH, 30000);\n  return echo == 0 ? 999 : echo / 58;         // no echo: nobody is there\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(TRIGGER, OUTPUT);\n  pinMode(ECHO, INPUT);\n  pinMode(LED_BUILTIN, OUTPUT);\n}\n\nvoid loop() {\n  int distance = centimetres();\n  Serial.print(distance);\n  Serial.println(\" cm\");\n  if (distance >= NEAREST) lastFar = millis();\n  digitalWrite(LED_BUILTIN, millis() - lastFar > PATIENCE);\n  delay(200);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Ekrana yakın bakmak gözü neden yorar?",
+    "en": "Why does looking at a near screen tire your eyes?"
+   },
+   "answer": {
+    "tr": "Yakına bakarken gözün içindeki küçük kaslar merceği sıkıp yuvarlatır ve saatlerce kasılı kalır. Yirmi dakikada bir, altı metre uzağa yirmi saniye bakmak onları dinlendirir.",
+    "en": "To see something near, small muscles in the eye squeeze the lens rounder, and they stay tight for hours. Looking at something six metres away for twenty seconds, every twenty minutes, gives them a rest."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "eye": {
+     "sense": {
+      "centimetres": 70
+     }
+    }
+   },
+   "run": 1,
+   "said": "70 cm",
+   "lit": {
+    "nucleo.D13": false
+   },
+   "volts": {
+    "eye.VCC": [
+     4.8,
+     5.1
+    ]
+   }
+  },
+  {
+   "hold": {
+    "eye": {
+     "sense": {
+      "centimetres": 40
+     }
+    }
+   },
+   "run": 1.3,
+   "said": "40 cm",
+   "lit": {
+    "nucleo.D13": false
+   }
+  },
+  {
+   "run": 1.2,
+   "lit": {
+    "nucleo.D13": true
+   }
+  },
+  {
+   "hold": {
+    "eye": {
+     "sense": {
+      "centimetres": 70
+     }
+    }
+   },
+   "run": 0.5,
+   "lit": {
+    "nucleo.D13": false
+   }
+  }
+ ]
+}

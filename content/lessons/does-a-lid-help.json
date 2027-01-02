@@ -1,0 +1,631 @@
+{
+ "id": "does-a-lid-help",
+ "order": 861,
+ "minutes": 40,
+ "topic": "sensors",
+ "level": "middle",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Kapak çayı sıcak tutar mı?",
+  "en": "Does a lid really help?"
+ },
+ "summary": {
+  "tr": "İki bardağın odayla arasındaki sıcaklık farkını ölçer ve bu farkın her birinde kaç dakikada yarıya indiğini söyler.",
+  "en": "It measures how fast two cups cool and tells in how many minutes each loses half of its warmth."
+ },
+ "project": {
+  "format": 1,
+  "name": "Does a lid really help?",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-830",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "pico",
+    "item": "raspberry-pi/pico",
+    "at": [
+     16.79,
+     1.15
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "pullups",
+    "item": "bourns/4606x-101-472lf",
+    "at": [
+     68.61,
+     14.59
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "room",
+    "item": "generic/ds18b20-probe",
+    "at": [
+     45.47,
+     -130
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "open",
+    "item": "generic/ds18b20-probe",
+    "at": [
+     77.47,
+     -130
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "lid",
+    "item": "generic/ds18b20-probe",
+    "at": [
+     109.47,
+     -130
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     97.19,
+     37.43
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 470
+    }
+   },
+   {
+    "uid": "openlamp",
+    "item": "generic/led-5mm",
+    "at": [
+     106.32,
+     19.41
+    ],
+    "rot": 0,
+    "props": {
+     "color": "yellow"
+    }
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     117.51,
+     37.43
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 470
+    }
+   },
+   {
+    "uid": "lidlamp",
+    "item": "generic/led-5mm",
+    "at": [
+     126.64,
+     19.41
+    ],
+    "rot": 0,
+    "props": {
+     "color": "green"
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "j5"
+    ],
+    "to": [
+     "bb",
+     "R+3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "a3"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "R+18"
+    ],
+    "to": [
+     "bb",
+     "L+18"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "j3"
+    ],
+    "to": [
+     "bb",
+     "R-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "L+25"
+    ],
+    "to": [
+     "bb",
+     "L+26"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "L-25"
+    ],
+    "to": [
+     "bb",
+     "L-26"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "R+25"
+    ],
+    "to": [
+     "bb",
+     "R+26"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "R-25"
+    ],
+    "to": [
+     "bb",
+     "R-26"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "j27"
+    ],
+    "to": [
+     "bb",
+     "R+21"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "room",
+     "VDD"
+    ],
+    "to": [
+     "bb",
+     "R+15"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "open",
+     "VDD"
+    ],
+    "to": [
+     "bb",
+     "R+24"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "lid",
+     "VDD"
+    ],
+    "to": [
+     "bb",
+     "R+36"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "room",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "R-18"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "open",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "R-29"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "lid",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "R-39"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "bb",
+     "a43"
+    ],
+    "to": [
+     "bb",
+     "L-35"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "bb",
+     "a51"
+    ],
+    "to": [
+     "bb",
+     "L-41"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w18",
+    "from": [
+     "bb",
+     "j17"
+    ],
+    "to": [
+     "bb",
+     "j28"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w19",
+    "from": [
+     "bb",
+     "i17"
+    ],
+    "to": [
+     "room",
+     "DQ"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w20",
+    "from": [
+     "bb",
+     "i19"
+    ],
+    "to": [
+     "bb",
+     "j30"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w21",
+    "from": [
+     "bb",
+     "j19"
+    ],
+    "to": [
+     "open",
+     "DQ"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w22",
+    "from": [
+     "bb",
+     "j20"
+    ],
+    "to": [
+     "bb",
+     "j32"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w23",
+    "from": [
+     "bb",
+     "i32"
+    ],
+    "to": [
+     "lid",
+     "DQ"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w24",
+    "from": [
+     "bb",
+     "a19"
+    ],
+    "to": [
+     "bb",
+     "c38"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w25",
+    "from": [
+     "bb",
+     "a20"
+    ],
+    "to": [
+     "bb",
+     "a46"
+    ],
+    "color": "purple"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Üç sonda",
+    "en": "Three probes"
+   },
+   "text": {
+    "tr": "Birinci sonda odanın havasını ölçer, öteki ikisi bardaklara girer. Her birinin sinyal teli ayrı bir pine gider: GP18, GP17, GP16. Böylece program hangi sayının hangi bardağa ait olduğunu hep bilir.",
+    "en": "The first probe measures the air of the room, the other two go into the cups. The signal wire of each has a pin of its own: GP18, GP17 and GP16. So the program always knows which number belongs to which cup."
+   },
+   "pins": [
+    [
+     "room",
+     "DQ"
+    ],
+    [
+     "open",
+     "DQ"
+    ],
+    [
+     "lid",
+     "DQ"
+    ],
+    [
+     "pico",
+     "GP18"
+    ],
+    [
+     "pico",
+     "GP17"
+    ],
+    [
+     "pico",
+     "GP16"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Tek parçada beş direnç",
+    "en": "Five resistors in one part"
+   },
+   "text": {
+    "tr": "Sonda yalnız 0 çekebilir; 1'i 3,3V'a giden 4,7 kΩ'luk direnç yapar. Turuncu yassı parçanın içinde bundan beş tane vardır, hepsinin bir ucu ortaktır. Üçünü kullanıyoruz.",
+    "en": "A probe can only pull the wire down to 0; a 4.7 kΩ resistor to 3.3V brings it back to 1. The flat orange part has five of them inside with one end in common. We use three."
+   },
+   "pins": [
+    [
+     "pullups",
+     "COM"
+    ],
+    [
+     "pullups",
+     "R1"
+    ],
+    [
+     "pullups",
+     "R3"
+    ],
+    [
+     "pullups",
+     "R5"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Aynı anda başlat",
+    "en": "Start them together"
+   },
+   "text": {
+    "tr": "İki bardağa aynı miktarda sıcak su koy, birini kapat ve programı başlat. Sıcak su yakar: bardakları devrilmeyecek bir yere koy.",
+    "en": "Pour the same amount of hot water into both cups, cover one of them and start the program. Hot water burns: put the cups where nobody knocks them over."
+   },
+   "pins": [
+    [
+     "open",
+     "VDD"
+    ],
+    [
+     "lid",
+     "VDD"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Newton'un kuralı",
+    "en": "Newton's rule"
+   },
+   "text": {
+    "tr": "Bardak odadan ne kadar sıcaksa o kadar hızlı soğur. Bu yüzden önemli olan sıcaklığın kendisi değil, odayla arasındaki farktır. Bu fark eşit sürelerde hep yarıya iner: 60, 30, 15 derece.",
+    "en": "The hotter a cup is than the room, the faster it cools. So it is not the temperature that counts but the gap to the room. In equal times this gap always halves: 60, 30, 15 degrees."
+   }
+  },
+  {
+   "title": {
+    "tr": "Hangi ışık yanıyor?",
+    "en": "Which light is on?"
+   },
+   "text": {
+    "tr": "Program farkın yarıya inme süresini hesaplar. Süresi uzun olan bardağın LED'i yanar: sarı açık bardak, yeşil kapaklı bardak.",
+    "en": "The program works out how long the gap needs to halve. The LED of the cup that needs longer comes on: yellow for the open cup, green for the one with a lid."
+   },
+   "pins": [
+    [
+     "openlamp",
+     "A"
+    ],
+    [
+     "lidlamp",
+     "A"
+    ]
+   ]
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "from math import log\nfrom time import sleep_ms, ticks_diff, ticks_ms\nfrom ds18x20 import DS18X20\nfrom machine import Pin\nfrom onewire import OneWire\n\nPAUSE = 10  # saniye; gerçek çayda 60 yaz\nNAMES = [\"Açık bardak\", \"Kapaklı bardak\"]\nlamps = [Pin(14, Pin.OUT), Pin(15, Pin.OUT)]\nwires = [DS18X20(OneWire(Pin(number))) for number in (18, 17, 16)]\nprobes = [(wire, wire.scan()[0]) for wire in wires]\n\n\ndef gaps():\n    # her bardak odadan kaç derece sıcak?\n    for wire, _ in probes:\n        wire.convert_temp()\n    sleep_ms(750)\n    room, *cups = [wire.read_temp(rom) for wire, rom in probes]\n    return [cup - room for cup in cups]\n\n\nfirst = gaps()\nstart = ticks_ms()\n\nwhile True:\n    sleep_ms(PAUSE * 1000)\n    now = gaps()\n    minutes = ticks_diff(ticks_ms(), start) / 60000\n    halves = []\n    for name, before, after in zip(NAMES, first, now):\n        half = minutes * log(2) / log(before / after) if 0 < after < before else 0\n        halves.append(half)\n        print(\"{}: {:.1f} derece sıcak, yarısı {:.1f} dakikada\".format(name, after, half))\n    for lamp, half in zip(lamps, halves):\n        lamp.value(half > 0 and half == max(halves))\n",
+  "en": "from math import log\nfrom time import sleep_ms, ticks_diff, ticks_ms\nfrom ds18x20 import DS18X20\nfrom machine import Pin\nfrom onewire import OneWire\n\nPAUSE = 10  # seconds; write 60 for real tea\nNAMES = [\"Open cup\", \"Cup with a lid\"]\nlamps = [Pin(14, Pin.OUT), Pin(15, Pin.OUT)]\nwires = [DS18X20(OneWire(Pin(number))) for number in (18, 17, 16)]\nprobes = [(wire, wire.scan()[0]) for wire in wires]\n\n\ndef gaps():\n    # how many degrees warmer than the room is each cup?\n    for wire, _ in probes:\n        wire.convert_temp()\n    sleep_ms(750)\n    room, *cups = [wire.read_temp(rom) for wire, rom in probes]\n    return [cup - room for cup in cups]\n\n\nfirst = gaps()\nstart = ticks_ms()\n\nwhile True:\n    sleep_ms(PAUSE * 1000)\n    now = gaps()\n    minutes = ticks_diff(ticks_ms(), start) / 60000\n    halves = []\n    for name, before, after in zip(NAMES, first, now):\n        half = minutes * log(2) / log(before / after) if 0 < after < before else 0\n        halves.append(half)\n        print(\"{}: {:.1f} degrees warmer, half in {:.1f} minutes\".format(name, after, half))\n    for lamp, half in zip(lamps, halves):\n        lamp.value(half > 0 and half == max(halves))\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Çayını 10 dakika sonra içeceksin. Daha sıcak kalması için soğuk sütü hemen mi koymalısın, içmeden hemen önce mi?",
+    "en": "You want to drink your tea in 10 minutes. To keep it hotter, should the cold milk go in now or just before you drink?"
+   },
+   "answer": {
+    "tr": "Hemen. Süt çayı biraz soğutur, odayla fark küçülür ve çay o 10 dakikada daha az ısı kaybeder. İki bardakla deneyebilirsin.",
+    "en": "Now. The milk cools the tea a little, the gap to the room gets smaller, and so the tea loses less warmth in those 10 minutes. You can try it with two cups."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "room": {
+     "sense": {
+      "celsius": 20
+     }
+    },
+    "open": {
+     "sense": {
+      "celsius": 80
+     }
+    },
+    "lid": {
+     "sense": {
+      "celsius": 80
+     }
+    }
+   },
+   "run": 3,
+   "lit": {
+    "openlamp": false,
+    "lidlamp": false
+   },
+   "unsaid": "half in"
+  },
+  {
+   "hold": {
+    "open": {
+     "sense": {
+      "celsius": 77.5
+     }
+    },
+    "lid": {
+     "sense": {
+      "celsius": 79
+     }
+    }
+   },
+   "run": 9.5,
+   "said": [
+    "Open cup: 57.5 degrees warmer, half in 2.9 minutes",
+    "Cup with a lid: 59.0 degrees warmer, half in 7.4 minutes"
+   ],
+   "lit": {
+    "openlamp": false,
+    "lidlamp": true
+   }
+  },
+  {
+   "hold": {
+    "open": {
+     "sense": {
+      "celsius": 75.125
+     }
+    },
+    "lid": {
+     "sense": {
+      "celsius": 78
+     }
+    }
+   },
+   "run": 10.8,
+   "said": [
+    "55.1 degrees warmer, half in 2.9 minutes",
+    "58.0 degrees warmer, half in 7.4 minutes"
+   ],
+   "lit": {
+    "lidlamp": true
+   }
+  }
+ ]
+}

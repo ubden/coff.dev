@@ -1,0 +1,677 @@
+{
+ "id": "turntable-for-photos",
+ "order": 768,
+ "minutes": 50,
+ "topic": "motors",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Fotoğraf için döner tabla",
+  "en": "A turntable for photos"
+ },
+ "summary": {
+  "tr": "Oyuncağını tablaya koy: motor onu 15 derece çevirir, titreme bitince kamera çeker; 24 fotoğraftan dönen bir resim çıkar.",
+  "en": "Put a toy on the table: the motor turns it by 15 degrees, waits until nothing shakes and the camera shoots; 24 photos become a picture that spins."
+ },
+ "project": {
+  "format": 1,
+  "name": "A turntable for photos",
+  "items": [
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "drv",
+    "item": "generic/drv8825-stepstick",
+    "at": [
+     102.06,
+     16.49
+    ],
+    "rot": 90
+   },
+   {
+    "uid": "psu",
+    "item": "mean-well/gst25a12-p1j",
+    "at": [
+     -92,
+     74
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "motor",
+    "item": "adafruit/324-stepper-nema17",
+    "at": [
+     88,
+     82
+    ],
+    "rot": 180
+   },
+   {
+    "uid": "c1",
+    "item": "generic/capacitor-electrolytic",
+    "at": [
+     131.76,
+     42.57
+    ],
+    "rot": 270,
+    "props": {
+     "microfarads": 100
+    }
+   },
+   {
+    "uid": "relay",
+    "item": "seeed/grove-dry-reed-relay",
+    "at": [
+     113.045,
+     -53.37
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "camera",
+    "item": "generic/led-5mm",
+    "at": [
+     132.18,
+     22.54
+    ],
+    "rot": 180,
+    "props": {
+     "color": "green"
+    }
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     135.75,
+     13.92
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 330
+    }
+   },
+   {
+    "uid": "start",
+    "item": "generic/push-button-6mm",
+    "at": [
+     158.61,
+     22.49
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "psu",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "L+2"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "psu",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "L-3"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "uno",
+     "5V"
+    ],
+    "to": [
+     "bb",
+     "a1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "uno",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "e1"
+    ],
+    "to": [
+     "bb",
+     "R+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "L-25"
+    ],
+    "to": [
+     "bb",
+     "R-25"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "a11"
+    ],
+    "to": [
+     "bb",
+     "L+9"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "a10"
+    ],
+    "to": [
+     "bb",
+     "L-9"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "a4"
+    ],
+    "to": [
+     "bb",
+     "L-4"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "motor",
+     "B-"
+    ],
+    "to": [
+     "bb",
+     "a6"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "motor",
+     "B+"
+    ],
+    "to": [
+     "bb",
+     "a7"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "motor",
+     "A-"
+    ],
+    "to": [
+     "bb",
+     "a8"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "motor",
+     "A+"
+    ],
+    "to": [
+     "bb",
+     "a9"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "uno",
+     "D3"
+    ],
+    "to": [
+     "bb",
+     "j4"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "uno",
+     "D4"
+    ],
+    "to": [
+     "bb",
+     "j5"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "bb",
+     "R+5"
+    ],
+    "to": [
+     "bb",
+     "j6"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "bb",
+     "i6"
+    ],
+    "to": [
+     "bb",
+     "i7"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w18",
+    "from": [
+     "bb",
+     "R+8"
+    ],
+    "to": [
+     "bb",
+     "j9"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w19",
+    "from": [
+     "uno",
+     "D5"
+    ],
+    "to": [
+     "relay",
+     "SIG"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w20",
+    "from": [
+     "bb",
+     "R+10"
+    ],
+    "to": [
+     "relay",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w21",
+    "from": [
+     "bb",
+     "R-10"
+    ],
+    "to": [
+     "relay",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w22",
+    "from": [
+     "bb",
+     "R+18"
+    ],
+    "to": [
+     "bb",
+     "j22"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w23",
+    "from": [
+     "relay",
+     "SW2"
+    ],
+    "to": [
+     "bb",
+     "j17"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w24",
+    "from": [
+     "relay",
+     "SW1"
+    ],
+    "to": [
+     "bb",
+     "R-17"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w25",
+    "from": [
+     "uno",
+     "D2"
+    ],
+    "to": [
+     "bb",
+     "j27"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w26",
+    "from": [
+     "bb",
+     "a29"
+    ],
+    "to": [
+     "bb",
+     "L-24"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Motor ve sürücüsü",
+    "en": "The motor and its driver"
+   },
+   "text": {
+    "tr": "Bu motorun bobini 34 Ω'dur: 12 V'ta 12 / 34 = 0,35 A çeker. DRV8825 bobin başına 1,5 A taşır, hiç zorlanmaz. Kendi mantık gerilimini 12 V'tan yaptığı için üstünde 5 V pini yoktur.",
+    "en": "A coil of this motor has 34 Ω: at 12 V it draws 12 / 34 = 0.35 A. The DRV8825 carries 1.5 A for each coil, so this is easy work. It makes its own logic supply out of the 12 V, which is why it has no pin for 5 V."
+   },
+   "pins": [
+    [
+     "drv",
+     "VMOT"
+    ],
+    [
+     "drv",
+     "GND1"
+    ],
+    [
+     "drv",
+     "1A"
+    ],
+    [
+     "drv",
+     "2A"
+    ],
+    [
+     "drv",
+     "1B"
+    ],
+    [
+     "drv",
+     "2B"
+    ],
+    [
+     "motor",
+     "A+"
+    ],
+    [
+     "motor",
+     "A-"
+    ],
+    [
+     "motor",
+     "B+"
+    ],
+    [
+     "motor",
+     "B-"
+    ],
+    [
+     "c1",
+     "+"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Uyandır ve yumuşat",
+    "en": "Wake it up, make it smooth"
+   },
+   "text": {
+    "tr": "RST ile SLP 5 V'a gider, yoksa sürücü uyur. M1 de 5 V'tadır: sürücü her adımı dörde böler. Bir tur 200 yerine 800 küçük adım olur ve oyuncak sarsılmaz.",
+    "en": "RST and SLP go to 5 V, or the driver stays asleep. M1 sits at 5 V too: the driver cuts each step into four. A turn now has 800 small steps in place of 200, and the toy is not shaken."
+   },
+   "pins": [
+    [
+     "drv",
+     "RST"
+    ],
+    [
+     "drv",
+     "SLP"
+    ],
+    [
+     "drv",
+     "M1"
+    ],
+    [
+     "drv",
+     "STEP"
+    ],
+    [
+     "drv",
+     "DIR"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Kameranın düğmesi röle",
+    "en": "A relay presses the camera"
+   },
+   "text": {
+    "tr": "Kameranın kumanda yuvasında iki tel birbirine değince fotoğraf çekilir. Röle bu iki teli değdirir; Uno ile kamera arasında hiçbir elektrik bağı kalmaz. Masada kameranın yerinde yeşil LED var.",
+    "en": "In the remote socket of a camera two wires touch and a photo is taken. The relay joins those two wires, so the Uno and the camera have no electric link at all. On this desk a green LED stands in for the camera."
+   },
+   "pins": [
+    [
+     "relay",
+     "SIG"
+    ],
+    [
+     "relay",
+     "VCC"
+    ],
+    [
+     "relay",
+     "GND"
+    ],
+    [
+     "relay",
+     "SW1"
+    ],
+    [
+     "relay",
+     "SW2"
+    ],
+    [
+     "camera",
+     "A"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "24'e bölünmeyen tur",
+    "en": "A turn that 24 does not divide"
+   },
+   "text": {
+    "tr": "800 / 24 = 33,3: kesirli adım yoktur. Hep 33 adım atsaydı tur 8 adım eksik biterdi. Program her fotoğrafın yerini baştan hesaplar: 33, 66, 100. Küçük hata hiç büyümez ve tur tam kapanır.",
+    "en": "800 / 24 = 33.3, and there is no third of a step. With 33 steps each time the turn would end 8 steps short. The program works out each place from the start instead: 33, 66, 100. The small error never grows, and the turn closes exactly."
+   },
+   "pins": [
+    [
+     "drv",
+     "STEP"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Başlat",
+    "en": "Start"
+   },
+   "text": {
+    "tr": "Düğmeye bas. Motor her durakta 0,4 saniye bekler, çünkü oyuncağın sallanması fotoğrafı bulanık yapar.",
+    "en": "Press the button. At each stop the motor waits 0.4 seconds, because a toy that still shakes makes a blurred photo."
+   },
+   "pins": [
+    [
+     "start",
+     "1"
+    ],
+    [
+     "start",
+     "2"
+    ],
+    [
+     "uno",
+     "D2"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <AccelStepper.h>\n\nconst int START = 2;\nconst int SHUTTER = 5;\n\nAccelStepper table(AccelStepper::DRIVER, 4, 3);   // STEP, DIR\n\nconst long TURN = 200 * 4;             // adım dörde bölünüyor\nconst int PHOTOS = 24;\n\nvoid takePhoto() {\n  delay(400);                          // titreme bitsin\n  digitalWrite(SHUTTER, HIGH);\n  delay(150);\n  digitalWrite(SHUTTER, LOW);\n  delay(300);                          // kamera resmi kaydetsin\n}\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(START, INPUT_PULLUP);\n  pinMode(SHUTTER, OUTPUT);\n  table.setMaxSpeed(400);\n  table.setAcceleration(400);\n}\n\nvoid loop() {\n  if (digitalRead(START) == HIGH) return;\n  for (int i = 0; i < PHOTOS; i++) {\n    table.runToNewPosition(TURN * i / PHOTOS);\n    takePhoto();\n    Serial.print(\"Fotoğraf \");\n    Serial.println(i + 1);\n  }\n  table.runToNewPosition(TURN);\n  table.setCurrentPosition(0);\n  Serial.println(\"Tur tamam\");\n}\n",
+  "en": "#include <AccelStepper.h>\n\nconst int START = 2;\nconst int SHUTTER = 5;\n\nAccelStepper table(AccelStepper::DRIVER, 4, 3);   // STEP, DIR\n\nconst long TURN = 200 * 4;             // each step is cut into four\nconst int PHOTOS = 24;\n\nvoid takePhoto() {\n  delay(400);                          // let it stop shaking\n  digitalWrite(SHUTTER, HIGH);\n  delay(150);\n  digitalWrite(SHUTTER, LOW);\n  delay(300);                          // let the camera save the picture\n}\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(START, INPUT_PULLUP);\n  pinMode(SHUTTER, OUTPUT);\n  table.setMaxSpeed(400);\n  table.setAcceleration(400);\n}\n\nvoid loop() {\n  if (digitalRead(START) == HIGH) return;\n  for (int i = 0; i < PHOTOS; i++) {\n    table.runToNewPosition(TURN * i / PHOTOS);\n    takePhoto();\n    Serial.print(\"Photo \");\n    Serial.println(i + 1);\n  }\n  table.runToNewPosition(TURN);\n  table.setCurrentPosition(0);\n  Serial.println(\"Full turn\");\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "36 fotoğraf istersen programda neyi değiştirirsin?",
+    "en": "What do you change for 36 photos?"
+   },
+   "answer": {
+    "tr": "Yalnız PHOTOS sayısını. Yerler TURN * i / PHOTOS ile hesaplandığı için her durak kendiliğinden 10 derece olur.",
+    "en": "Only the number PHOTOS. The places come from TURN * i / PHOTOS, so every stop becomes 10 degrees by itself."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.3,
+   "lit": {
+    "camera": false
+   },
+   "degrees": {
+    "motor": [
+     2,
+     3.4
+    ]
+   }
+  },
+  {
+   "hold": {
+    "start": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.45,
+   "lit": {
+    "camera": true
+   }
+  },
+  {
+   "hold": {
+    "start": {}
+   },
+   "run": 0.5,
+   "lit": {
+    "camera": false
+   },
+   "said": "Photo 1"
+  },
+  {
+   "until": [
+    "Photo 2"
+   ],
+   "run": 3,
+   "degrees": {
+    "motor": [
+     17.5,
+     18.2
+    ]
+   }
+  },
+  {
+   "until": [
+    "Photo 4"
+   ],
+   "run": 4,
+   "degrees": {
+    "motor": [
+     47.9,
+     48.4
+    ]
+   }
+  }
+ ]
+}

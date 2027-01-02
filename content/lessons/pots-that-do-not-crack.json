@@ -1,0 +1,294 @@
+{
+ "id": "pots-that-do-not-crack",
+ "order": 756,
+ "minutes": 30,
+ "topic": "sensors",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Çömlek çatlamasın",
+  "en": "Pots that do not crack"
+ },
+ "summary": {
+  "tr": "Seramik fırınında önemli olan yalnız kaç derece olduğu değil, ne hızla ısındığıdır; fazla hızlıysa ışık kırmızı yanar.",
+  "en": "In a pottery kiln it matters not only how hot it is but how fast it gets hot; the light turns red to say \"slow down\"."
+ },
+ "project": {
+  "format": 1,
+  "name": "Pots that do not crack",
+  "items": [
+   {
+    "uid": "metro",
+    "item": "adafruit/metro-rp2040",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "probe",
+    "item": "sparkfun/max31855k-breakout",
+    "at": [
+     106.08,
+     10.765
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "metro",
+     "D12"
+    ],
+    "to": [
+     "probe",
+     "SO"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "metro",
+     "D10"
+    ],
+    "to": [
+     "probe",
+     "SCK"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "metro",
+     "D9"
+    ],
+    "to": [
+     "probe",
+     "CS"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "metro",
+     "3V3_1"
+    ],
+    "to": [
+     "probe",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "metro",
+     "GND_1"
+    ],
+    "to": [
+     "probe",
+     "GND"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "İki metal, bir gerilim",
+    "en": "Two metals, one voltage"
+   },
+   "text": {
+    "tr": "Termokupl, uçları birbirine kaynaklanmış iki ayrı teldir. Uç ısınınca teller arasında küçücük bir gerilim doğar: derece başına 41 mikrovolt. MAX31855 bunu sayıya çevirir. K tipi uç 1000 derecelik fırına dayanır, kartın kendisi dayanmaz; onu fırından bir metre uzağa koy.",
+    "en": "A thermocouple is two different wires welded together at the tip. When the tip gets hot, a tiny voltage appears between them: 41 microvolts for each degree. The MAX31855 turns it into a number. A type K tip survives a kiln at 1000 degrees, but the board does not: keep it a metre away."
+   },
+   "pins": [
+    [
+     "probe",
+     "SO"
+    ],
+    [
+     "probe",
+     "SCK"
+    ],
+    [
+     "probe",
+     "CS"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Çömlek niçin çatlar?",
+    "en": "Why do pots crack?"
+   },
+   "text": {
+    "tr": "Kuru görünen kilde hâlâ su vardır. 100 dereceden hızla geçersen su buhara dönüp dışarı çıkamaz ve çömleği patlatır. 573 derecede kildeki kuvars birden genleşir; orada da acele çömleği çatlatır.",
+    "en": "Clay that looks dry still holds water. If you rush past 100 degrees, the water turns to steam, cannot get out and blows the pot apart. At 573 degrees the quartz in the clay suddenly expands, and hurrying there cracks the pot too."
+   },
+   "pins": [
+    [
+     "probe",
+     "VCC"
+    ],
+    [
+     "probe",
+     "GND"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Saatte kaç derece?",
+    "en": "How many degrees an hour?"
+   },
+   "text": {
+    "tr": "Program on dakikada bir ölçer ve farkı altıyla çarpar. Saatte 60 derece ilk bölüm için, 150 orta bölüm için, 50 ise 573 çevresi için sınırdır. Kendi kilinin sınırlarını paketinden oku ve programa yaz.",
+    "en": "The program measures every ten minutes and multiplies the difference by six. The limits are 60 degrees an hour at the start, 150 in the middle and 50 around 573. Read the limits of your own clay on its bag and write them into the program."
+   },
+   "pins": [
+    [
+     "metro",
+     "D9"
+    ],
+    [
+     "metro",
+     "D10"
+    ],
+    [
+     "metro",
+     "D12"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Fırını ısıt",
+    "en": "Heat the kiln"
+   },
+   "text": {
+    "tr": "Masada bir saniye on dakikadır. Ucun sıcaklığını 20'den 28'e çıkar: yeşil. Birden 50 yap: kırmızı. Fırın şebeke elektriğiyle çalışır; devreyi ona bağlama, ucu yalnız bir yetişkinle ve fırın soğukken gözetleme deliğinden sok.",
+    "en": "On the desk one second is ten minutes. Raise the tip from 20 to 28: green. Jump to 50: red. A kiln runs on mains power, so never connect this circuit to it. Put the tip in through the spy hole together with an adult, while the kiln is cold."
+   },
+   "pins": [
+    [
+     "metro",
+     "3V3_1"
+    ],
+    [
+     "metro",
+     "GND_1"
+    ]
+   ]
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "from machine import Pin, SPI\nfrom neopixel import NeoPixel\nimport time\n\nTEN_MINUTES = 1000                  # gerçekte 600000 milisaniye\n\nspi = SPI(1, baudrate=1000000, sck=Pin(10), mosi=Pin(11), miso=Pin(12))\nselect = Pin(9, Pin.OUT, value=1)\nlight = NeoPixel(Pin(14), 1)        # karttaki renkli ışık\n\n\ndef tip():\n    select.value(0)\n    b = spi.read(4)\n    select.value(1)\n    if b[1] & 1:                    # uç kopuk ya da takılı değil\n        return None\n    value = (b[0] << 8 | b[1]) >> 2\n    if value > 8191:                # sıfırın altı\n        value -= 16384\n    return value / 4\n\n\ndef limit(t):                       # saatte en çok kaç derece\n    if t < 120:\n        return 60\n    if 540 < t < 610:\n        return 50\n    return 150\n\n\ntime.sleep_ms(300)                  # çipin ilk ölçümü\nbefore = tip()\nnext_time = time.ticks_ms() + TEN_MINUTES\n\nwhile True:\n    if time.ticks_diff(time.ticks_ms(), next_time) >= 0:\n        next_time += TEN_MINUTES\n        now = tip()\n        if now is None or before is None:\n            print(\"Ucu kontrol et\")\n            light[0] = (0, 0, 80)\n        else:\n            rate = (now - before) * 6\n            too_fast = rate > limit(now)\n            light[0] = (80, 0, 0) if too_fast else (0, 60, 0)\n            print(\"%.0f C, saatte %.0f / %d%s\" % (now, rate, limit(now), \"  YAVAŞLA\" if too_fast else \"\"))\n        light.write()\n        before = now\n    time.sleep_ms(20)\n",
+  "en": "from machine import Pin, SPI\nfrom neopixel import NeoPixel\nimport time\n\nTEN_MINUTES = 1000                  # really 600000 milliseconds\n\nspi = SPI(1, baudrate=1000000, sck=Pin(10), mosi=Pin(11), miso=Pin(12))\nselect = Pin(9, Pin.OUT, value=1)\nlight = NeoPixel(Pin(14), 1)        # the colour light on the board\n\n\ndef tip():\n    select.value(0)\n    b = spi.read(4)\n    select.value(1)\n    if b[1] & 1:                    # the tip is broken or missing\n        return None\n    value = (b[0] << 8 | b[1]) >> 2\n    if value > 8191:                # below zero\n        value -= 16384\n    return value / 4\n\n\ndef limit(t):                       # degrees an hour at most\n    if t < 120:\n        return 60\n    if 540 < t < 610:\n        return 50\n    return 150\n\n\ntime.sleep_ms(300)                  # the chip's first reading\nbefore = tip()\nnext_time = time.ticks_ms() + TEN_MINUTES\n\nwhile True:\n    if time.ticks_diff(time.ticks_ms(), next_time) >= 0:\n        next_time += TEN_MINUTES\n        now = tip()\n        if now is None or before is None:\n            print(\"Check the tip\")\n            light[0] = (0, 0, 80)\n        else:\n            rate = (now - before) * 6\n            too_fast = rate > limit(now)\n            light[0] = (80, 0, 0) if too_fast else (0, 60, 0)\n            print(\"%.0f C, per hour %.0f / %d%s\" % (now, rate, limit(now), \"  SLOW DOWN\" if too_fast else \"\"))\n        light.write()\n        before = now\n    time.sleep_ms(20)\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Fırın kapandı, içerisi 400 derece. Kapağı açabilir miyiz?",
+    "en": "The kiln is off and it is 400 degrees inside. May we open the lid?"
+   },
+   "answer": {
+    "tr": "Hayır. Soğurken de hız önemlidir: soğuk hava çömleğin dışını bir anda büzer, içi sıcak kalır ve çömlek çatlar. 100 derecenin altını bekle. Programa soğuma için de bir sınır ekleyebilirsin.",
+    "en": "No. Speed matters on the way down too: cold air shrinks the outside at once while the inside is still hot, and the pot cracks. Wait until it is below 100 degrees. You could add a limit for cooling to the program."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "probe": {
+     "sense": {
+      "tip": 20
+     }
+    }
+   },
+   "run": 1.5,
+   "said": "20 C, per hour 0 / 60",
+   "unsaid": "SLOW",
+   "lit": {
+    "metro.0": "#00ff00"
+   }
+  },
+  {
+   "hold": {
+    "probe": {
+     "sense": {
+      "tip": 28
+     }
+    }
+   },
+   "run": 1,
+   "said": "28 C, per hour 48 / 60",
+   "unsaid": "SLOW"
+  },
+  {
+   "hold": {
+    "probe": {
+     "sense": {
+      "tip": 50
+     }
+    }
+   },
+   "run": 1,
+   "said": "50 C, per hour 132 / 60  SLOW DOWN",
+   "lit": {
+    "metro.0": "#ff0000"
+   }
+  },
+  {
+   "hold": {
+    "probe": {
+     "sense": {
+      "tip": 300
+     }
+    }
+   },
+   "run": 1
+  },
+  {
+   "hold": {
+    "probe": {
+     "sense": {
+      "tip": 320
+     }
+    }
+   },
+   "run": 1,
+   "said": "320 C, per hour 120 / 150",
+   "unsaid": "SLOW"
+  },
+  {
+   "hold": {
+    "probe": {
+     "sense": {
+      "tip": 560
+     }
+    }
+   },
+   "run": 1
+  },
+  {
+   "hold": {
+    "probe": {
+     "sense": {
+      "tip": 575
+     }
+    }
+   },
+   "run": 1,
+   "said": "575 C, per hour 90 / 50  SLOW DOWN"
+  }
+ ]
+}

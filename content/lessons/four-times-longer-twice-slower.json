@@ -1,0 +1,609 @@
+{
+ "id": "four-times-longer-twice-slower",
+ "order": 860,
+ "minutes": 25,
+ "topic": "sensors",
+ "level": "middle",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Sarkacın gizli kuralı",
+  "en": "The hidden rule of pendulums"
+ },
+ "summary": {
+  "tr": "Bir ışık kapısı ipe bağlı bir somunun salınımını ölçer; iki farklı iple gizli kuralı kendin bulursun.",
+  "en": "A light gate times a nut that swings on a string, and with two different strings you find the hidden rule yourself."
+ },
+ "project": {
+  "format": 1,
+  "name": "The hidden rule of pendulums",
+  "items": [
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "gate",
+    "item": "sparkfun/photo-interrupter-breakout",
+    "at": [
+     104.93,
+     23.05
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "uno",
+     "5V"
+    ],
+    "to": [
+     "gate",
+     "PWR"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "uno",
+     "GND1"
+    ],
+    "to": [
+     "gate",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "uno",
+     "D2"
+    ],
+    "to": [
+     "gate",
+     "SIG"
+    ],
+    "color": "yellow"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Işık kapısı",
+    "en": "The light gate"
+   },
+   "text": {
+    "tr": "Çatalın bir kolundan öbürüne görünmez bir ışık gider. Arası açıkken SIG 1'dir; bir şey girince 0 olur.",
+    "en": "Invisible light goes from one arm of the fork to the other. SIG is 1 while the gap is free and turns 0 when something is in it."
+   },
+   "pins": [
+    [
+     "gate",
+     "PWR"
+    ],
+    [
+     "gate",
+     "GND"
+    ],
+    [
+     "gate",
+     "SIG"
+    ],
+    [
+     "uno",
+     "D2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Sarkacı as",
+    "en": "Hang up the pendulum"
+   },
+   "text": {
+    "tr": "Bir somunu ipe bağla ve masanın kenarından sarkıt. Altına bantladığın kürdan, en alttan geçerken çatalın arasından geçsin. Boyu, ipin asıldığı yerden somunun ortasına kadar ölç.",
+    "en": "Tie a nut to a string and hang it from the edge of the table. Tape a toothpick under it, so that it goes through the fork at the lowest point. Measure from where the string hangs to the middle of the nut."
+   }
+  },
+  {
+   "title": {
+    "tr": "25 santimetre ile başla",
+    "en": "Start with 25 centimetres"
+   },
+   "text": {
+    "tr": "Seri ekrana 25 yaz, somunu birkaç santimetre yana çek ve bırak. Kart beş salınımın ortalamasını alır: bir salınım 1 saniye sürer.",
+    "en": "Type 25 into the serial monitor, pull the nut a few centimetres to the side and let go. The board takes the mean of five swings: one swing takes 1 second."
+   },
+   "pins": [
+    [
+     "gate",
+     "SIG"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Sonra 100 santimetre",
+    "en": "Then 100 centimetres"
+   },
+   "text": {
+    "tr": "Ölçmeden önce tahmin et: ip dört kat uzun, süre de dört kat olur mu? Hayır, iki kat. Uzun ipte yol uzar ama somun daha çok hızlanır. Kural: süre, boyun karekökü kadar artar. 4'ün karekökü 2'dir.",
+    "en": "Guess before you measure: the string is four times as long, so does it take four times as long? No, only twice. On a long string the way is longer, but the nut also gets faster. The rule: the time grows with the square root of the length. The square root of 4 is 2."
+   }
+  }
+ ],
+ "code": {
+  "tr": "const int GATE_PIN = 2;\nconst int SWINGS = 5;\n\nfloat firstLength = 0;\nfloat firstTime = 0;\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(GATE_PIN, INPUT);\n  Serial.println(\"İpin boyu kaç santimetre?\");\n}\n\nunsigned long nextPass() {\n  while (digitalRead(GATE_PIN) == LOW) {}   // önceki geçiş bitsin\n  while (digitalRead(GATE_PIN) == HIGH) {}  // ışık kesilene kadar bekle\n  return micros();\n}\n\nvoid loop() {\n  float length = Serial.parseFloat();\n  if (length <= 0) return;\n\n  Serial.println(\"Şimdi salla\");\n  unsigned long start = nextPass();\n  unsigned long end = start;\n  for (int pass = 0; pass < 2 * SWINGS; pass++) end = nextPass();  // bir salınımda alttan iki kez geçer\n  float seconds = (end - start) / 1e6 / SWINGS;\n\n  Serial.print(\"Bir salınım: \");\n  Serial.print(seconds, 2);\n  Serial.println(\" s\");\n\n  if (firstTime == 0) {\n    firstLength = length;\n    firstTime = seconds;\n    return;\n  }\n  Serial.print(\"Boy x \");\n  Serial.print(length / firstLength, 2);\n  Serial.print(\", süre x \");\n  Serial.print(seconds / firstTime, 2);\n  Serial.print(\", boyun karekökü \");\n  Serial.println(sqrt(length / firstLength), 2);\n}\n",
+  "en": "const int GATE_PIN = 2;\nconst int SWINGS = 5;\n\nfloat firstLength = 0;\nfloat firstTime = 0;\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(GATE_PIN, INPUT);\n  Serial.println(\"How many centimetres is the string?\");\n}\n\nunsigned long nextPass() {\n  while (digitalRead(GATE_PIN) == LOW) {}   // let the last pass end\n  while (digitalRead(GATE_PIN) == HIGH) {}  // wait until the light is cut\n  return micros();\n}\n\nvoid loop() {\n  float length = Serial.parseFloat();\n  if (length <= 0) return;\n\n  Serial.println(\"Now let it swing\");\n  unsigned long start = nextPass();\n  unsigned long end = start;\n  for (int pass = 0; pass < 2 * SWINGS; pass++) end = nextPass();  // it passes the bottom twice in a swing\n  float seconds = (end - start) / 1e6 / SWINGS;\n\n  Serial.print(\"One swing: \");\n  Serial.print(seconds, 2);\n  Serial.println(\" s\");\n\n  if (firstTime == 0) {\n    firstLength = length;\n    firstTime = seconds;\n    return;\n  }\n  Serial.print(\"Length x \");\n  Serial.print(length / firstLength, 2);\n  Serial.print(\", time x \");\n  Serial.print(seconds / firstTime, 2);\n  Serial.print(\", square root of the length \");\n  Serial.println(sqrt(length / firstLength), 2);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Büyük bir ayaklı saatin sarkacı gidip gelirken 2 saniye harcar. Sarkaç ne kadar uzundur?",
+    "en": "The pendulum of a grandfather clock takes 2 seconds there and back. How long is it?"
+   },
+   "answer": {
+    "tr": "25 cm'lik sarkaç 1 saniyede gidip gelir. İki kat süre için dört kat boy gerekir: yaklaşık 1 metre. Ayaklı saatler bu yüzden o kadar uzundur.",
+    "en": "A pendulum of 25 cm takes 1 second. Twice the time needs four times the length: about 1 metre. That is why these clocks are so tall."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.2,
+   "said": "How many centimetres"
+  },
+  {
+   "send": "25\n",
+   "run": 0.2,
+   "said": "Now let it swing"
+  },
+  {
+   "hold": {
+    "gate": {
+     "sense": {
+      "touch": 1
+     }
+    }
+   },
+   "run": 0.03
+  },
+  {
+   "hold": {
+    "gate": {
+     "sense": {
+      "touch": 0
+     }
+    }
+   },
+   "run": 0.4714999999999999
+  },
+  {
+   "hold": {
+    "gate": {
+     "sense": {
+      "touch": 1
+     }
+    }
+   },
+   "run": 0.03
+  },
+  {
+   "hold": {
+    "gate": {
+     "sense": {
+      "touch": 0
+     }
+    }
+   },
+   "run": 0.4714999999999999
+  },
+  {
+   "hold": {
+    "gate": {
+     "sense": {
+      "touch": 1
+     }
+    }
+   },
+   "run": 0.03
+  },
+  {
+   "hold": {
+    "gate": {
+     "sense": {
+      "touch": 0
+     }
+    }
+   },
+   "run": 0.4714999999999999
+  },
+  {
+   "hold": {
+    "gate": {
+     "sense": {
+      "touch": 1
+     }
+    }
+   },
+   "run": 0.03
+  },
+  {
+   "hold": {
+    "gate": {
+     "sense": {
+      "touch": 0
+     }
+    }
+   },
+   "run": 0.4714999999999999
+  },
+  {
+   "hold": {
+    "gate": {
+     "sense": {
+      "touch": 1
+     }
+    }
+   },
+   "run": 0.03
+  },
+  {
+   "hold": {
+    "gate": {
+     "sense": {
+      "touch": 0
+     }
+    }
+   },
+   "run": 0.4714999999999999
+  },
+  {
+   "hold": {
+    "gate": {
+     "sense": {
+      "touch": 1
+     }
+    }
+   },
+   "run": 0.03
+  },
+  {
+   "hold": {
+    "gate": {
+     "sense": {
+      "touch": 0
+     }
+    }
+   },
+   "run": 0.4714999999999999
+  },
+  {
+   "hold": {
+    "gate": {
+     "sense": {
+      "touch": 1
+     }
+    }
+   },
+   "run": 0.03
+  },
+  {
+   "hold": {
+    "gate": {
+     "sense": {
+      "touch": 0
+     }
+    }
+   },
+   "run": 0.4714999999999999
+  },
+  {
+   "hold": {
+    "gate": {
+     "sense": {
+      "touch": 1
+     }
+    }
+   },
+   "run": 0.03
+  },
+  {
+   "hold": {
+    "gate": {
+     "sense": {
+      "touch": 0
+     }
+    }
+   },
+   "run": 0.4714999999999999
+  },
+  {
+   "hold": {
+    "gate": {
+     "sense": {
+      "touch": 1
+     }
+    }
+   },
+   "run": 0.03
+  },
+  {
+   "hold": {
+    "gate": {
+     "sense": {
+      "touch": 0
+     }
+    }
+   },
+   "run": 0.4714999999999999
+  },
+  {
+   "hold": {
+    "gate": {
+     "sense": {
+      "touch": 1
+     }
+    }
+   },
+   "run": 0.03
+  },
+  {
+   "hold": {
+    "gate": {
+     "sense": {
+      "touch": 0
+     }
+    }
+   },
+   "run": 0.4714999999999999
+  },
+  {
+   "hold": {
+    "gate": {
+     "sense": {
+      "touch": 1
+     }
+    }
+   },
+   "run": 0.1,
+   "said": "One swing: 1.00 s",
+   "unsaid": "Length x"
+  },
+  {
+   "hold": {
+    "gate": {
+     "sense": {
+      "touch": 0
+     }
+    }
+   },
+   "send": "100\n",
+   "run": 0.3,
+   "said": "Now let it swing"
+  },
+  {
+   "hold": {
+    "gate": {
+     "sense": {
+      "touch": 1
+     }
+    }
+   },
+   "run": 0.03
+  },
+  {
+   "hold": {
+    "gate": {
+     "sense": {
+      "touch": 0
+     }
+    }
+   },
+   "run": 0.9729999999999999
+  },
+  {
+   "hold": {
+    "gate": {
+     "sense": {
+      "touch": 1
+     }
+    }
+   },
+   "run": 0.03
+  },
+  {
+   "hold": {
+    "gate": {
+     "sense": {
+      "touch": 0
+     }
+    }
+   },
+   "run": 0.9729999999999999
+  },
+  {
+   "hold": {
+    "gate": {
+     "sense": {
+      "touch": 1
+     }
+    }
+   },
+   "run": 0.03
+  },
+  {
+   "hold": {
+    "gate": {
+     "sense": {
+      "touch": 0
+     }
+    }
+   },
+   "run": 0.9729999999999999
+  },
+  {
+   "hold": {
+    "gate": {
+     "sense": {
+      "touch": 1
+     }
+    }
+   },
+   "run": 0.03
+  },
+  {
+   "hold": {
+    "gate": {
+     "sense": {
+      "touch": 0
+     }
+    }
+   },
+   "run": 0.9729999999999999
+  },
+  {
+   "hold": {
+    "gate": {
+     "sense": {
+      "touch": 1
+     }
+    }
+   },
+   "run": 0.03
+  },
+  {
+   "hold": {
+    "gate": {
+     "sense": {
+      "touch": 0
+     }
+    }
+   },
+   "run": 0.9729999999999999
+  },
+  {
+   "hold": {
+    "gate": {
+     "sense": {
+      "touch": 1
+     }
+    }
+   },
+   "run": 0.03
+  },
+  {
+   "hold": {
+    "gate": {
+     "sense": {
+      "touch": 0
+     }
+    }
+   },
+   "run": 0.9729999999999999
+  },
+  {
+   "hold": {
+    "gate": {
+     "sense": {
+      "touch": 1
+     }
+    }
+   },
+   "run": 0.03
+  },
+  {
+   "hold": {
+    "gate": {
+     "sense": {
+      "touch": 0
+     }
+    }
+   },
+   "run": 0.9729999999999999
+  },
+  {
+   "hold": {
+    "gate": {
+     "sense": {
+      "touch": 1
+     }
+    }
+   },
+   "run": 0.03
+  },
+  {
+   "hold": {
+    "gate": {
+     "sense": {
+      "touch": 0
+     }
+    }
+   },
+   "run": 0.9729999999999999
+  },
+  {
+   "hold": {
+    "gate": {
+     "sense": {
+      "touch": 1
+     }
+    }
+   },
+   "run": 0.03
+  },
+  {
+   "hold": {
+    "gate": {
+     "sense": {
+      "touch": 0
+     }
+    }
+   },
+   "run": 0.9729999999999999
+  },
+  {
+   "hold": {
+    "gate": {
+     "sense": {
+      "touch": 1
+     }
+    }
+   },
+   "run": 0.03
+  },
+  {
+   "hold": {
+    "gate": {
+     "sense": {
+      "touch": 0
+     }
+    }
+   },
+   "run": 0.9729999999999999
+  },
+  {
+   "hold": {
+    "gate": {
+     "sense": {
+      "touch": 1
+     }
+    }
+   },
+   "run": 0.1,
+   "said": [
+    "One swing: 2.01 s",
+    "Length x 4.00, time x 2.00, square root of the length 2.00"
+   ]
+  }
+ ]
+}

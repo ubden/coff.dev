@@ -1,0 +1,321 @@
+{
+ "id": "did-i-lock-the-door",
+ "order": 740,
+ "minutes": 30,
+ "topic": "sensors",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Kapıyı kilitledim mi?",
+  "en": "Did I lock the door?"
+ },
+ "summary": {
+  "tr": "Yataktan telefonuna bakarsın: kapı açık mı, kapalı mı, kilitli mi? Üç cevabı da tek mıknatıs sensörü verir.",
+  "en": "Look at your phone in bed: is the door open, closed or locked? One magnet sensor knows all three."
+ },
+ "project": {
+  "format": 1,
+  "name": "Did I lock the door?",
+  "items": [
+   {
+    "uid": "esp",
+    "item": "adafruit/feather-esp32-c6",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     -30,
+     46.86
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "hall",
+    "item": "texas-instruments/drv5055a2qlpg",
+    "at": [
+     23.12,
+     66.12
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "esp",
+     "3V3_2"
+    ],
+    "to": [
+     "bb",
+     "R+10"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "esp",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "R-11"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "R+1"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "R-2"
+    ],
+    "to": [
+     "bb",
+     "L-2"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a20"
+    ],
+    "to": [
+     "bb",
+     "L+16"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "a21"
+    ],
+    "to": [
+     "bb",
+     "L-17"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "esp",
+     "A0"
+    ],
+    "to": [
+     "bb",
+     "j26"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "f26"
+    ],
+    "to": [
+     "bb",
+     "e26"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "a26"
+    ],
+    "to": [
+     "bb",
+     "a22"
+    ],
+    "color": "green"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Kutbu da gören sensör",
+    "en": "A sensor that sees the pole too"
+   },
+   "text": {
+    "tr": "Sıradan mıknatıs anahtarı yalnız \"var\" ya da \"yok\" der. DRV5055 ise doğrusal bir Hall sensörüdür: mıknatıs yokken beslemenin yarısını, yani 1,65 V verir. Güney kutbu yaklaşınca gerilim yükselir, kuzey kutbu yaklaşınca düşer.",
+    "en": "An ordinary magnet switch only says \"here\" or \"not here\". The DRV5055 is a linear Hall sensor: without a magnet it gives half of its supply, 1.65 V. A south pole makes the voltage rise, a north pole makes it fall."
+   },
+   "pins": [
+    [
+     "hall",
+     "OUT"
+    ],
+    [
+     "hall",
+     "VCC"
+    ],
+    [
+     "hall",
+     "GND"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Anahtarla dönen mıknatıs",
+    "en": "A magnet that turns with the key"
+   },
+   "text": {
+    "tr": "Kilidin içerideki koluna küçük bir mıknatıs yapıştır, sensörü kapının kasasına koy. Kilitliyken sensöre güney kutbu, kilitsizken kuzey kutbu bakar. Kapı açılınca mıknatıs uzaklaşır ve hiçbirini görmez. Kilidin kendisini sökmene gerek yoktur.",
+    "en": "Glue a small magnet to the turning knob of the lock on the inside and put the sensor on the door frame. Locked, the south pole faces the sensor; unlocked, the north pole does. When the door opens, the magnet moves away and the sensor sees neither. You do not have to take the lock apart."
+   },
+   "pins": [
+    [
+     "hall",
+     "OUT"
+    ],
+    [
+     "esp",
+     "A0"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Telefonda gör",
+    "en": "See it on your phone"
+   },
+   "text": {
+    "tr": "Kart kendi ağını kurar: Kapi ağına door1234 parolasıyla gir, 192.168.4.1 adresini aç. Sayfa üç saniyede bir yenilenir. Masada mıknatısı 20, -20 ve 0 mT yapıp sayfaya bak.",
+    "en": "The board makes its own network: join Door with the password door1234 and open 192.168.4.1. The page refreshes every three seconds. On the desk set the magnet to 20, -20 and 0 mT and look at the page."
+   },
+   "pins": [
+    [
+     "esp",
+     "3V3_2"
+    ],
+    [
+     "esp",
+     "GND"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Neye dikkat?",
+    "en": "What can go wrong?"
+   },
+   "text": {
+    "tr": "Mıknatısın alanı uzaklaştıkça çok hızlı zayıflar: iki kat uzakta yaklaşık sekizde biri kalır. Sensörle arası 1 santimetreyi geçmesin. Sayfa yalnız durumu gösterir, kapıyı açamaz; kimsenin kapını uzaktan açmasını istemezsin.",
+    "en": "The field of a magnet fades very fast: at twice the distance about an eighth is left. Keep it within 1 centimetre of the sensor. The page only shows the state and cannot open the door, and that is good: nobody should open your door from afar."
+   },
+   "pins": [
+    [
+     "hall",
+     "VCC"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <WiFi.h>\n#include <WebServer.h>\n\nconst int MIDDLE = 1650;      // mıknatıs yokken, milivolt\nconst int CLEAR = 160;        // yaklaşık 5 mT: bundan azı sayılmaz\n\nWebServer server(80);\nString before = \"\";\n\nString door() {\n  int change = analogReadMilliVolts(A0) - MIDDLE;\n  if (change > CLEAR) return \"KİLİTLİ\";            // güney kutbu\n  if (change < -CLEAR) return \"KAPALI, KİLİTSİZ\";   // kuzey kutbu\n  return \"AÇIK\";\n}\n\nvoid showPage() {\n  String color = door() == \"KİLİTLİ\" ? \"green\" : \"red\";\n  server.send(200, \"text/html; charset=utf-8\",\n    \"<meta http-equiv=refresh content=3><meta name=viewport content='width=device-width'>\"\n    \"<h1 style='color:\" + color + \"'>\" + door() + \"</h1>\");\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  WiFi.softAP(\"Kapi\", \"door1234\");\n  server.on(\"/\", showPage);\n  server.begin();\n}\n\nvoid loop() {\n  server.handleClient();\n  String now = door();\n  if (now != before) Serial.println(now);\n  before = now;\n  delay(20);\n}\n",
+  "en": "#include <WiFi.h>\n#include <WebServer.h>\n\nconst int MIDDLE = 1650;      // without a magnet, millivolts\nconst int CLEAR = 160;        // about 5 mT: less than this does not count\n\nWebServer server(80);\nString before = \"\";\n\nString door() {\n  int change = analogReadMilliVolts(A0) - MIDDLE;\n  if (change > CLEAR) return \"LOCKED\";            // south pole\n  if (change < -CLEAR) return \"CLOSED, NOT LOCKED\";   // north pole\n  return \"OPEN\";\n}\n\nvoid showPage() {\n  String color = door() == \"LOCKED\" ? \"green\" : \"red\";\n  server.send(200, \"text/html; charset=utf-8\",\n    \"<meta http-equiv=refresh content=3><meta name=viewport content='width=device-width'>\"\n    \"<h1 style='color:\" + color + \"'>\" + door() + \"</h1>\");\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  WiFi.softAP(\"Door\", \"door1234\");\n  server.on(\"/\", showPage);\n  server.begin();\n}\n\nvoid loop() {\n  server.handleClient();\n  String now = door();\n  if (now != before) Serial.println(now);\n  before = now;\n  delay(20);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Elektrik kesilir ya da mıknatıs düşerse sayfa ne der?",
+    "en": "What does the page say if the power fails or the magnet falls off?"
+   },
+   "answer": {
+    "tr": "Elektrik yoksa sayfa hiç açılmaz. Mıknatıs düşerse \"AÇIK\" der. İkisi de seni kapıya baktırır: güvenlikte bozulan şey \"her şey yolunda\" dememeli.",
+    "en": "Without power there is no page at all. If the magnet falls off, it says OPEN. Both make you go and check, and that is how it should be: in matters of safety a fault must never say that all is well."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "hall": {
+     "sense": {
+      "field": 20
+     }
+    }
+   },
+   "visit": {
+    "address": "http://192.168.4.1/",
+    "network": "Door",
+    "password": "door1234"
+   },
+   "run": 1,
+   "said": "LOCKED",
+   "page": "color:green'>LOCKED",
+   "volts": {
+    "hall.OUT": [
+     2.2,
+     2.35
+    ]
+   }
+  },
+  {
+   "hold": {
+    "hall": {
+     "sense": {
+      "field": -20
+     }
+    }
+   },
+   "visit": {
+    "address": "http://192.168.4.1/",
+    "network": "Door",
+    "password": "door1234"
+   },
+   "run": 0.5,
+   "said": "CLOSED, NOT LOCKED",
+   "page": "color:red'>CLOSED, NOT LOCKED",
+   "volts": {
+    "hall.OUT": [
+     0.97,
+     1.07
+    ]
+   }
+  },
+  {
+   "hold": {
+    "hall": {
+     "sense": {
+      "field": 3
+     }
+    }
+   },
+   "visit": {
+    "address": "http://192.168.4.1/",
+    "network": "Door",
+    "password": "door1234"
+   },
+   "run": 0.5,
+   "said": "OPEN",
+   "page": "OPEN"
+  }
+ ]
+}

@@ -1,0 +1,326 @@
+{
+ "id": "not-every-pin-can-dim",
+ "order": 727,
+ "minutes": 20,
+ "topic": "light",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Her pin ışığı kısamaz",
+  "en": "Not every pin can dim"
+ },
+ "summary": {
+  "tr": "İki LED aynı sayıyı alır: biri yavaşça kısılır, öbürü ya yanar ya söner; düğmeye basınca program o pinin eksiğini kendi kapatır.",
+  "en": "Two LEDs get the same number: one dims, the other is only on or off, until you press the button and the program makes up for what the pin lacks."
+ },
+ "project": {
+  "format": 1,
+  "name": "Not every pin can dim",
+  "items": [
+   {
+    "uid": "nucleo",
+    "item": "stmicroelectronics/nucleo-f030r8",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     96,
+     -3.1
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     113.27,
+     31.64
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 330
+    }
+   },
+   {
+    "uid": "plain",
+    "item": "generic/led-5mm",
+    "at": [
+     122.4,
+     16.16
+    ],
+    "rot": 0,
+    "props": {
+     "color": "red"
+    }
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     138.67,
+     31.64
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 330
+    }
+   },
+   {
+    "uid": "smooth",
+    "item": "generic/led-5mm",
+    "at": [
+     147.8,
+     16.16
+    ],
+    "rot": 0,
+    "props": {
+     "color": "green"
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "nucleo",
+     "D3"
+    ],
+    "to": [
+     "bb",
+     "a6"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "nucleo",
+     "D5"
+    ],
+    "to": [
+     "bb",
+     "a16"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "nucleo",
+     "GND_3"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "a11"
+    ],
+    "to": [
+     "bb",
+     "L-9"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a21"
+    ],
+    "to": [
+     "bb",
+     "L-17"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Neden bu kart?",
+    "en": "Why this board?"
+   },
+   "text": {
+    "tr": "Nucleo-F030R8 ucuzdur ve Uno shield'leri üstüne oturur, pin numaraları aynıdır. Ama içi başkadır: Uno'da yanında ~ olan D3 ve D6 burada PWM veremez.",
+    "en": "The Nucleo-F030R8 is cheap, and shields for an Uno fit on it with the same pin numbers. Inside it is different: D3 and D6, which have a ~ on an Uno, cannot give PWM here."
+   },
+   "pins": [
+    [
+     "nucleo",
+     "D3"
+    ],
+    [
+     "nucleo",
+     "D5"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "İki eş LED",
+    "en": "Two equal LEDs"
+   },
+   "text": {
+    "tr": "Kırmızı LED D3'e, yeşil LED D5'e bağlı; her biri 330 ohm dirençle. Dirençsiz bir LED hem kendini hem pini bozar.",
+    "en": "The red LED hangs on D3, the green one on D5, each with 330 ohms. Without a resistor an LED harms both itself and the pin."
+   },
+   "pins": [
+    [
+     "plain",
+     "A"
+    ],
+    [
+     "r1",
+     "1"
+    ],
+    [
+     "smooth",
+     "A"
+    ],
+    [
+     "r2",
+     "1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Sayı gönder",
+    "en": "Send a number"
+   },
+   "text": {
+    "tr": "Önce 60, sonra 200 yaz. Yeşil LED önce sönük, sonra parlak yanar. Kırmızı 60'ta söner, 200'de tam yanar: PWM'i olmayan pin yalnız yarıdan azına LOW, çoğuna HIGH der.",
+    "en": "Type 60 and then 200. The green LED is dim first and then bright. The red one is off at 60 and fully on at 200: a pin without PWM only says LOW to less than half and HIGH to more."
+   },
+   "pins": [
+    [
+     "nucleo",
+     "D3"
+    ],
+    [
+     "nucleo",
+     "D5"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Eksiği programla kapat",
+    "en": "Let the program fill the gap"
+   },
+   "text": {
+    "tr": "PWM, pini saniyede yüzlerce kez açıp kapatmaktır. Mavi düğmeyi basılı tut: program bunu D3 için eliyle yapar ve iki LED eşitlenir. Bedeli vardır, program başka işe zaman bulamaz.",
+    "en": "PWM means switching a pin on and off hundreds of times a second. Hold the blue button: the program does it for D3 by hand, and the two LEDs become equal. It has a price: the program has no time for anything else."
+   },
+   "pins": [
+    [
+     "nucleo",
+     "D3"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "const int PLAIN = 3;                     // bu kartta PWM yok\nconst int SMOOTH = 5;                    // PWM var\nconst int BUTTON = PC13;                 // mavi düğme, basılınca LOW\nint level = 128;\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(PLAIN, OUTPUT);\n  pinMode(SMOOTH, OUTPUT);\n  pinMode(BUTTON, INPUT);\n  Serial.println(\"0 ile 255 arasında bir sayı yaz\");\n}\n\nvoid loop() {\n  if (Serial.available()) {\n    level = constrain(Serial.parseInt(), 0, 255);\n    while (Serial.available()) Serial.read();\n  }\n  analogWrite(SMOOTH, level);\n\n  if (digitalRead(BUTTON) == LOW) {\n    digitalWrite(PLAIN, HIGH);           // 2 ms'nin level / 255 kadarı açık\n    delayMicroseconds(level * 8);\n    digitalWrite(PLAIN, LOW);\n    delayMicroseconds((255 - level) * 8);\n  } else {\n    analogWrite(PLAIN, level);\n  }\n}\n",
+  "en": "const int PLAIN = 3;                     // no PWM on this board\nconst int SMOOTH = 5;                    // has PWM\nconst int BUTTON = PC13;                 // the blue button, LOW when pressed\nint level = 128;\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(PLAIN, OUTPUT);\n  pinMode(SMOOTH, OUTPUT);\n  pinMode(BUTTON, INPUT);\n  Serial.println(\"Type a number from 0 to 255\");\n}\n\nvoid loop() {\n  if (Serial.available()) {\n    level = constrain(Serial.parseInt(), 0, 255);\n    while (Serial.available()) Serial.read();\n  }\n  analogWrite(SMOOTH, level);\n\n  if (digitalRead(BUTTON) == LOW) {\n    digitalWrite(PLAIN, HIGH);           // on for level / 255 of 2 ms\n    delayMicroseconds(level * 8);\n    digitalWrite(PLAIN, LOW);\n    delayMicroseconds((255 - level) * 8);\n  } else {\n    analogWrite(PLAIN, level);\n  }\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Bir kartta hangi pin PWM verir, nereden bilirim?",
+    "en": "How do I know which pins of a board have PWM?"
+   },
+   "answer": {
+    "tr": "Kartın pin resmine bak: PWM ya da ~ yazan pinler. Coff.dev'de pine dokununca da yazar. Aynı boydaki kartlar aynı işi yapmayabilir; shield takmadan önce bunu denetle.",
+    "en": "Look at the pin drawing of the board: PWM or ~ stands beside those pins, and on Coff.dev it is shown when you touch a pin. Boards of the same shape may differ, so check before you put a shield on."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.2,
+   "send": "60\n",
+   "said": "Type a number",
+   "noted": "cannot do PWM"
+  },
+  {
+   "run": 0.5,
+   "volts": {
+    "nucleo.D5": [
+     0.7,
+     0.85
+    ],
+    "nucleo.D3": [
+     0,
+     0.1
+    ]
+   }
+  },
+  {
+   "send": "200\n",
+   "run": 0.5,
+   "volts": {
+    "nucleo.D5": [
+     2.5,
+     2.7
+    ],
+    "nucleo.D3": [
+     3.2,
+     3.4
+    ]
+   }
+  },
+  {
+   "hold": {
+    "nucleo": {
+     "pressed": [
+      "PC13"
+     ]
+    }
+   },
+   "run": 0.3,
+   "hertz": {
+    "nucleo.D3": [
+     450,
+     500
+    ]
+   },
+   "volts": {
+    "nucleo.D3": [
+     2.5,
+     2.7
+    ],
+    "nucleo.D5": [
+     2.5,
+     2.7
+    ]
+   }
+  },
+  {
+   "hold": {
+    "nucleo": {
+     "pressed": []
+    }
+   },
+   "run": 0.2,
+   "volts": {
+    "nucleo.D3": [
+     3.2,
+     3.4
+    ]
+   }
+  }
+ ]
+}

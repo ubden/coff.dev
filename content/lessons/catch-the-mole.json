@@ -1,0 +1,181 @@
+{
+ "id": "catch-the-mole",
+ "order": 708,
+ "minutes": 20,
+ "topic": "light",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Köstebeği yakala",
+  "en": "Catch the mole"
+ },
+ "summary": {
+  "tr": "On iki tuştan biri yeşil yanar; sönmeden ona basarsan puan alırsın ve sonraki köstebek daha çabuk kaçar.",
+  "en": "One of twelve keys lights up green: press it before it goes out to score, and the next mole runs away a little sooner."
+ },
+ "project": {
+  "format": 1,
+  "name": "Catch the mole",
+  "items": [
+   {
+    "uid": "pad",
+    "item": "adafruit/macropad-rp2040",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": []
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Neden bu kart?",
+    "en": "Why this board?"
+   },
+   "text": {
+    "tr": "On iki tuş, her tuşun altında renkli ışık, üstte ekran ve topuz hazır gelir. Aynı oyun Uno ile 12 düğme, 12 ışık ve 30'dan çok kablo ister. Uno'nun pinleri buna yetmez bile.",
+    "en": "Twelve keys, a colour light under each of them, a display and a knob are already there. With an Uno the same game takes 12 buttons, 12 lights and more than 30 wires, and it does not even have enough pins."
+   }
+  },
+  {
+   "title": {
+    "tr": "Başlat",
+    "en": "Start"
+   },
+   "text": {
+    "tr": "Topuza bas. Yeşil yanan tuşa sönmeden basarsan tuş mavi olur ve puan alırsın, geç kalırsan kırmızı yanar.",
+    "en": "Press the knob. If you press the green key in time it turns blue and you score; if you are late it turns red."
+   }
+  },
+  {
+   "title": {
+    "tr": "Oyun sana uyar",
+    "en": "The game adapts to you"
+   },
+   "text": {
+    "tr": "İlk köstebek 1000 ms bekler. Her yakalayışta süre onda bir kısalır: 900, 810, 729... Hepsini yakalarsan sonuncusu yalnız 386 ms kalır. İyi oynayan hızlı, yeni başlayan yavaş oyun bulur.",
+    "en": "The first mole waits 1000 ms. Each catch takes off a tenth: 900, 810, 729... If you catch them all, the last one stays for only 386 ms. Good players get a fast game and beginners a slow one."
+   }
+  },
+  {
+   "title": {
+    "tr": "Şans nereden gelir?",
+    "en": "Where does the luck come from?"
+   },
+   "text": {
+    "tr": "random aynı başlangıçla hep aynı sırayı verir. Topuza tam ne zaman bastığın mikrosaniyeyle ölçülür ve başlangıç sayısı o olur; kimse iki kez aynı mikrosaniyede basamaz.",
+    "en": "From the same start, random always gives the same order. The moment you press the knob is measured in microseconds and becomes the start number, and nobody hits the same microsecond twice."
+   }
+  }
+ ],
+ "code": {
+  "tr": "#include <SPI.h>\n#include <Adafruit_GFX.h>\n#include <Adafruit_SH110X.h>\n#include <Adafruit_NeoPixel.h>\n\nAdafruit_SH1106G screen(128, 64, &SPI1, OLED_DC, OLED_RST, OLED_CS);\nAdafruit_NeoPixel lights(NUM_NEOPIXEL, PIN_NEOPIXEL, NEO_GRB + NEO_KHZ800);\n\nconst int KNOB = 0;                  // tuşlar 1 ile 12 arasındaki pinlerde\nconst int MOLES = 10;\n\nvoid show(const char* words, int score) {\n  screen.clearDisplay();\n  screen.setTextColor(SH110X_WHITE);\n  screen.setTextSize(1);\n  screen.setCursor(0, 0);\n  screen.print(words);\n  screen.setTextSize(4);\n  screen.setCursor(40, 24);\n  screen.print(score);\n  screen.display();\n}\n\nvoid light(int key, uint32_t color) {\n  lights.clear();\n  lights.setPixelColor(key - 1, color);\n  lights.show();\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  for (int pin = 0; pin <= 12; pin++) pinMode(pin, INPUT_PULLUP);\n  lights.begin();\n  lights.setBrightness(60);\n  screen.begin(0, true);\n  show(\"Topuza bas\", 0);\n}\n\nvoid loop() {\n  if (digitalRead(KNOB) == HIGH) return;\n  randomSeed(micros());\n  int score = 0;\n  unsigned long patience = 1000;     // ms, köstebek bu kadar bekler\n\n  for (int i = 0; i < MOLES; i++) {\n    show(\"Yakala\", score);\n    int mole = random(1, 13);\n    light(mole, lights.Color(0, 255, 0));\n    unsigned long start = millis();\n    bool caught = false;\n    while (!caught && millis() - start < patience) {\n      caught = digitalRead(mole) == LOW;\n      delay(2);\n    }\n\n    if (caught) {\n      score++;\n      patience = patience * 9 / 10;\n      Serial.println(score);\n    }\n    light(mole, caught ? lights.Color(0, 0, 255) : lights.Color(255, 0, 0));\n    delay(300);\n    light(mole, 0);\n    while (digitalRead(mole) == LOW) delay(5);\n  }\n  show(\"Bitti. Topuza bas\", score);\n  Serial.print(\"Yakaladığın: \");\n  Serial.println(score);\n}\n",
+  "en": "#include <SPI.h>\n#include <Adafruit_GFX.h>\n#include <Adafruit_SH110X.h>\n#include <Adafruit_NeoPixel.h>\n\nAdafruit_SH1106G screen(128, 64, &SPI1, OLED_DC, OLED_RST, OLED_CS);\nAdafruit_NeoPixel lights(NUM_NEOPIXEL, PIN_NEOPIXEL, NEO_GRB + NEO_KHZ800);\n\nconst int KNOB = 0;                  // the keys are on pins 1 to 12\nconst int MOLES = 10;\n\nvoid show(const char* words, int score) {\n  screen.clearDisplay();\n  screen.setTextColor(SH110X_WHITE);\n  screen.setTextSize(1);\n  screen.setCursor(0, 0);\n  screen.print(words);\n  screen.setTextSize(4);\n  screen.setCursor(40, 24);\n  screen.print(score);\n  screen.display();\n}\n\nvoid light(int key, uint32_t color) {\n  lights.clear();\n  lights.setPixelColor(key - 1, color);\n  lights.show();\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  for (int pin = 0; pin <= 12; pin++) pinMode(pin, INPUT_PULLUP);\n  lights.begin();\n  lights.setBrightness(60);\n  screen.begin(0, true);\n  show(\"Press the knob\", 0);\n}\n\nvoid loop() {\n  if (digitalRead(KNOB) == HIGH) return;\n  randomSeed(micros());\n  int score = 0;\n  unsigned long patience = 1000;     // ms that a mole waits\n\n  for (int i = 0; i < MOLES; i++) {\n    show(\"Catch it\", score);\n    int mole = random(1, 13);\n    light(mole, lights.Color(0, 255, 0));\n    unsigned long start = millis();\n    bool caught = false;\n    while (!caught && millis() - start < patience) {\n      caught = digitalRead(mole) == LOW;\n      delay(2);\n    }\n\n    if (caught) {\n      score++;\n      patience = patience * 9 / 10;\n      Serial.println(score);\n    }\n    light(mole, caught ? lights.Color(0, 0, 255) : lights.Color(255, 0, 0));\n    delay(300);\n    light(mole, 0);\n    while (digitalRead(mole) == LOW) delay(5);\n  }\n  show(\"Done. Press the knob\", score);\n  Serial.print(\"Caught: \");\n  Serial.println(score);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Bütün tuşlara birden basıp kazanabilir misin?",
+    "en": "Can you win by holding down all the keys?"
+   },
+   "answer": {
+    "tr": "Bir kez. Program, köstebeğin tuşu bırakılana kadar sonrakini göstermez, yani on iki tuşu her seferinde bırakıp yeniden basman gerekir. Bir kişi için bu, doğru tuşu bulmaktan zordur.",
+    "en": "Once. The program does not show the next mole until you let go of the last one, so you would have to lift all twelve fingers and press again each time. For one person that is harder than finding the right key."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.5,
+   "drawn": {
+    "pad": [
+     3,
+     20
+    ]
+   },
+   "lit": {
+    "pad.0": false,
+    "pad.11": false
+   }
+  },
+  {
+   "hold": {
+    "pad": {
+     "pressed": [
+      "GPIO0"
+     ]
+    }
+   },
+   "run": 0.05
+  },
+  {
+   "hold": {
+    "pad": {
+     "pressed": [
+      "GPIO1",
+      "GPIO2",
+      "GPIO3",
+      "GPIO4",
+      "GPIO5",
+      "GPIO6",
+      "GPIO7",
+      "GPIO8",
+      "GPIO9",
+      "GPIO10",
+      "GPIO11",
+      "GPIO12"
+     ]
+    }
+   },
+   "run": 0.2,
+   "said": "1"
+  },
+  {
+   "hold": {
+    "pad": {
+     "pressed": []
+    }
+   },
+   "run": 0.4,
+   "changed": [
+    "pad"
+   ]
+  },
+  {
+   "hold": {
+    "pad": {
+     "pressed": [
+      "GPIO1",
+      "GPIO2",
+      "GPIO3",
+      "GPIO4",
+      "GPIO5",
+      "GPIO6",
+      "GPIO7",
+      "GPIO8",
+      "GPIO9",
+      "GPIO10",
+      "GPIO11",
+      "GPIO12"
+     ]
+    }
+   },
+   "run": 0.2,
+   "said": "2"
+  },
+  {
+   "hold": {
+    "pad": {
+     "pressed": []
+    }
+   },
+   "run": 9.9,
+   "said": "Caught: 2",
+   "changed": [
+    "pad"
+   ]
+  }
+ ]
+}

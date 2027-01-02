@@ -1,0 +1,168 @@
+{
+ "id": "how-far-luck-carries-you",
+ "order": 881,
+ "minutes": 25,
+ "topic": "displays",
+ "level": "middle",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Şans seni nereye götürür?",
+  "en": "How far luck carries you"
+ },
+ "summary": {
+  "tr": "200 gezgin her adımda yönünü şansa bırakır; dört kat çok adım onları yalnız iki kat uzağa götürür.",
+  "en": "200 walkers let luck choose the way at every step, and four times as many steps take them only twice as far."
+ },
+ "project": {
+  "format": 1,
+  "name": "How far luck carries you",
+  "items": [
+   {
+    "uid": "stick",
+    "item": "m5stack/stickc-plus2",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": []
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Kablo yok",
+    "en": "No wires"
+   },
+   "text": {
+    "tr": "Ekran, düğme ve pil bu küçük kartın içindedir. Program GPIO4'ü HIGH tutar; yoksa pille çalışırken kart kendini kapatır.",
+    "en": "The display, the button and the battery are in this small board. The program keeps GPIO4 HIGH; otherwise the board switches itself off when it runs on the battery."
+   }
+  },
+  {
+   "title": {
+    "tr": "Herkes ortadan başlar",
+    "en": "All start in the middle"
+   },
+   "text": {
+    "tr": "200 nokta aynı yerde durur. Her adımda her biri yukarı, aşağı, sağa ya da sola gider; yönü şans seçer. Sarı daire, ortadan ortalama ne kadar uzaklaştıklarını gösterir.",
+    "en": "200 dots stand in the same place. At every step each of them goes up, down, right or left; luck chooses which. The yellow circle shows how far from the middle they are on average."
+   }
+  },
+  {
+   "title": {
+    "tr": "Önce tahmin et",
+    "en": "Guess first"
+   },
+   "text": {
+    "tr": "16 adımda yaklaşık 3,5 adım uzaklaşırlar. Büyük düğmeye bas: 64 adım. Sence 4 kat uzağa mı gittiler? Hayır, yalnız 2 kat: 7. Sonra 256 adımda 14, 1024 adımda 28.",
+    "en": "After 16 steps they are about 3.5 steps away. Press the big button: 64 steps. Do you think they are 4 times as far away? No, only twice: 7. Then 14 after 256 steps and 28 after 1024."
+   }
+  },
+  {
+   "title": {
+    "tr": "Kokular da böyle yayılır",
+    "en": "Smells spread like this"
+   },
+   "text": {
+    "tr": "Çoğu adım bir öncekini geri alır, bu yüzden uzaklık adım sayısının kareköküyle büyür. Havadaki koku tanecikleri de böyle çarpışa çarpışa ilerler. Hiç kıpırdamayan havada bir kokunun odayı geçmesi günler sürer; onu çabuk getiren esintidir.",
+    "en": "Many steps undo earlier ones, so the distance grows with the square root of the number of steps. The particles of a smell bump their way through the air in the same manner. In perfectly still air a smell would need days to cross a room; it is the draught that brings it quickly."
+   }
+  }
+ ],
+ "code": {
+  "tr": "#include <Adafruit_ST7789.h>\n#include <SPI.h>\n\nconst int HOLD_PIN = 4;                  // HIGH: kart açık kalır\nconst int LIGHT_PIN = 27;\nconst int BUTTON_PIN = 37;\nconst int WALKERS = 200;\nconst int MIDDLE_X = 67;\nconst int MIDDLE_Y = 130;\n\nAdafruit_ST7789 screen(5, 14, 12);       // CS, DC, RST\nint x[WALKERS];\nint y[WALKERS];\nint steps = 0;\n\nvoid walk(int count) {\n  for (int i = 0; i < WALKERS; i++) {\n    for (int step = 0; step < count; step++) {\n      int way = random(4);\n      if (way == 0) x[i]++;\n      if (way == 1) x[i]--;\n      if (way == 2) y[i]++;\n      if (way == 3) y[i]--;\n    }\n  }\n  steps += count;\n}\n\nvoid draw() {\n  float sum = 0;\n  screen.fillScreen(ST77XX_BLACK);\n  for (int i = 0; i < WALKERS; i++) {\n    sum += sqrt(x[i] * x[i] + y[i] * y[i]);\n    screen.fillRect(MIDDLE_X + x[i], MIDDLE_Y + y[i], 2, 2, ST77XX_CYAN);\n  }\n  float distance = sum / WALKERS;\n  screen.drawCircle(MIDDLE_X, MIDDLE_Y, round(distance), ST77XX_YELLOW);\n\n  screen.setTextSize(2);\n  screen.setTextColor(ST77XX_WHITE);\n  screen.setCursor(4, 8);\n  screen.print(String(steps) + \" adım\");\n  screen.setTextColor(ST77XX_YELLOW);\n  screen.setCursor(4, 216);\n  screen.print(\"uzak: \" + String(distance, 1));\n  Serial.println(String(steps) + \" adım, ortalama uzaklık \" + String(distance, 1));\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(HOLD_PIN, OUTPUT);\n  digitalWrite(HOLD_PIN, HIGH);\n  pinMode(LIGHT_PIN, OUTPUT);\n  digitalWrite(LIGHT_PIN, HIGH);\n  pinMode(BUTTON_PIN, INPUT);\n  SPI.begin(13, -1, 15);                 // SCK, MISO, MOSI\n  screen.init(135, 240);\n  screen.setRotation(2);                 // düğme altta\n  walk(16);\n  draw();\n}\n\nvoid loop() {\n  if (digitalRead(BUTTON_PIN) == HIGH) return;\n  if (steps < 1024) {\n    walk(3 * steps);                     // toplam 4 katına çıkar\n  } else {\n    memset(x, 0, sizeof(x));             // herkes ortaya döner\n    memset(y, 0, sizeof(y));\n    steps = 0;\n    walk(16);\n  }\n  draw();\n  while (digitalRead(BUTTON_PIN) == LOW) delay(10);\n}\n",
+  "en": "#include <Adafruit_ST7789.h>\n#include <SPI.h>\n\nconst int HOLD_PIN = 4;                  // HIGH: the board stays on\nconst int LIGHT_PIN = 27;\nconst int BUTTON_PIN = 37;\nconst int WALKERS = 200;\nconst int MIDDLE_X = 67;\nconst int MIDDLE_Y = 130;\n\nAdafruit_ST7789 screen(5, 14, 12);       // CS, DC, RST\nint x[WALKERS];\nint y[WALKERS];\nint steps = 0;\n\nvoid walk(int count) {\n  for (int i = 0; i < WALKERS; i++) {\n    for (int step = 0; step < count; step++) {\n      int way = random(4);\n      if (way == 0) x[i]++;\n      if (way == 1) x[i]--;\n      if (way == 2) y[i]++;\n      if (way == 3) y[i]--;\n    }\n  }\n  steps += count;\n}\n\nvoid draw() {\n  float sum = 0;\n  screen.fillScreen(ST77XX_BLACK);\n  for (int i = 0; i < WALKERS; i++) {\n    sum += sqrt(x[i] * x[i] + y[i] * y[i]);\n    screen.fillRect(MIDDLE_X + x[i], MIDDLE_Y + y[i], 2, 2, ST77XX_CYAN);\n  }\n  float distance = sum / WALKERS;\n  screen.drawCircle(MIDDLE_X, MIDDLE_Y, round(distance), ST77XX_YELLOW);\n\n  screen.setTextSize(2);\n  screen.setTextColor(ST77XX_WHITE);\n  screen.setCursor(4, 8);\n  screen.print(String(steps) + \" steps\");\n  screen.setTextColor(ST77XX_YELLOW);\n  screen.setCursor(4, 216);\n  screen.print(\"away: \" + String(distance, 1));\n  Serial.println(String(steps) + \" steps, average distance \" + String(distance, 1));\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(HOLD_PIN, OUTPUT);\n  digitalWrite(HOLD_PIN, HIGH);\n  pinMode(LIGHT_PIN, OUTPUT);\n  digitalWrite(LIGHT_PIN, HIGH);\n  pinMode(BUTTON_PIN, INPUT);\n  SPI.begin(13, -1, 15);                 // SCK, MISO, MOSI\n  screen.init(135, 240);\n  screen.setRotation(2);                 // the button is at the bottom\n  walk(16);\n  draw();\n}\n\nvoid loop() {\n  if (digitalRead(BUTTON_PIN) == HIGH) return;\n  if (steps < 1024) {\n    walk(3 * steps);                     // makes 4 times as many in all\n  } else {\n    memset(x, 0, sizeof(x));             // all go back to the middle\n    memset(y, 0, sizeof(y));\n    steps = 0;\n    walk(16);\n  }\n  draw();\n  while (digitalRead(BUTTON_PIN) == LOW) delay(10);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "16 adımda ulaştıkları uzaklığın 10 katına varmak için kaç adım gerekir?",
+    "en": "How many steps do they need to get 10 times as far as after 16 steps?"
+   },
+   "answer": {
+    "tr": "100 kat: 1600 adım. Uzaklık adım sayısının kareköküyle büyür ve 100'ün karekökü 10'dur.",
+    "en": "100 times as many: 1600 steps. The distance grows with the square root of the steps, and the square root of 100 is 10."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 1,
+   "said": "16 steps, average distance 3.",
+   "drawn": {
+    "stick": [
+     1,
+     12
+    ]
+   }
+  },
+  {
+   "hold": {
+    "stick": {
+     "pressed": [
+      "GPIO37"
+     ]
+    }
+   },
+   "run": 0.5,
+   "said": "64 steps, average distance ",
+   "changed": [
+    "stick"
+   ]
+  },
+  {
+   "hold": {
+    "stick": {}
+   },
+   "run": 0.2
+  },
+  {
+   "hold": {
+    "stick": {
+     "pressed": [
+      "GPIO37"
+     ]
+    }
+   },
+   "run": 0.5,
+   "said": "256 steps, average distance 1"
+  },
+  {
+   "hold": {
+    "stick": {}
+   },
+   "run": 0.2
+  },
+  {
+   "hold": {
+    "stick": {
+     "pressed": [
+      "GPIO37"
+     ]
+    }
+   },
+   "run": 1,
+   "said": "1024 steps, average distance 2"
+  },
+  {
+   "hold": {
+    "stick": {}
+   },
+   "run": 0.2
+  },
+  {
+   "hold": {
+    "stick": {
+     "pressed": [
+      "GPIO37"
+     ]
+    }
+   },
+   "run": 0.5,
+   "said": "16 steps, average distance 3.",
+   "unsaid": "1024 steps"
+  }
+ ]
+}

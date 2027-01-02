@@ -1,0 +1,198 @@
+{
+ "id": "letters-you-cannot-see",
+ "order": 722,
+ "minutes": 20,
+ "topic": "wireless",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Göremediğin harfler",
+  "en": "Letters you cannot see"
+ },
+ "summary": {
+  "tr": "Tek telle iki cihazın konuşmasını dinler ve satırın sonundaki görünmez harfleri de yazar; \"aynı yazı ama çalışmıyor\" derdi böyle çözülür.",
+  "en": "With one wire it listens to what a device says and also prints the invisible letters at the end of a line: the cure for \"same text, but it does not work\"."
+ },
+ "project": {
+  "format": 1,
+  "name": "Letters you cannot see",
+  "items": [
+   {
+    "uid": "spy",
+    "item": "sparkfun/pro-micro-5v",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r3",
+    "at": [
+     -124.93,
+     -27.27
+    ],
+    "rot": 0,
+    "code": "void setup() {\n  Serial.begin(9600);\n}\n\nvoid loop() {\n  Serial.println(\"OPEN\");\n  delay(1000);\n}\n"
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "uno",
+     "D1"
+    ],
+    "to": [
+     "spy",
+     "D0"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "uno",
+     "GND3"
+    ],
+    "to": [
+     "spy",
+     "GND1"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Neden bu kart?",
+    "en": "Why this board?"
+   },
+   "text": {
+    "tr": "Uno'nun tek seri hattı vardır ve onu bilgisayarla konuşmak için kullanır. Pro Micro'nun USB'si çipin içindedir; D0 ve D1'deki ikinci hat, Serial1, başkasını dinlemek için boş kalır.",
+    "en": "An Uno has one serial line, and it needs it for the computer. The Pro Micro has USB inside its chip, so the second line on D0 and D1, called Serial1, is free to listen to somebody else."
+   },
+   "pins": [
+    [
+     "spy",
+     "D0"
+    ],
+    [
+     "spy",
+     "D1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Bir tel ve GND",
+    "en": "One wire and GND"
+   },
+   "text": {
+    "tr": "Uno'nun konuşan pini D1 (TX), Pro Micro'nun dinleyen pini D0'a (RX) gider. GND'ler birleşmezse gerilimler karşılaştırılamaz ve harfler bozulur. Aynı bilgisayara takılı kartların GND'leri USB'den de birleşir, ama pille çalışan cihazda bu tel şarttır.",
+    "en": "D1 (TX), the talking pin of the Uno, goes to D0 (RX), the listening pin of the Pro Micro. Without a common GND the voltages cannot be compared and the letters come out broken. Boards on the same computer also share GND through USB, but a device on a battery needs this wire."
+   },
+   "pins": [
+    [
+     "uno",
+     "D1"
+    ],
+    [
+     "spy",
+     "D0"
+    ],
+    [
+     "uno",
+     "GND3"
+    ],
+    [
+     "spy",
+     "GND1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "5 V ile 5 V",
+    "en": "5 V to 5 V"
+   },
+   "text": {
+    "tr": "İki kart da 5 V ile çalışır, tel doğrudan bağlanır. 3,3 V'luk bir kartla dinleseydin araya iki direnç gerekirdi.",
+    "en": "Both boards work at 5 V, so the wire goes straight across. If you listened with a 3.3 V board, you would need two resistors in between."
+   },
+   "pins": [
+    [
+     "spy",
+     "VCC"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Gizli iki harf",
+    "en": "Two hidden letters"
+   },
+   "text": {
+    "tr": "Uno \"OPEN\" yazar ama ekranda OPEN[CR][LF] görürsün. println her satırın sonuna iki görünmez harf koyar: satır başı ve yeni satır.",
+    "en": "The Uno writes \"OPEN\", but on the screen you see OPEN[CR][LF]. At the end of each line println adds two invisible letters: carriage return and line feed."
+   },
+   "pins": [
+    [
+     "spy",
+     "D0"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Sayılarla bak",
+    "en": "Look at the numbers"
+   },
+   "text": {
+    "tr": "Seri pencereye n yaz: aynı satır 79 80 69 78 13 10 olarak gelir. t yazınca harflere döner.",
+    "en": "Type n into the serial window and the same line comes as 79 80 69 78 13 10. With t you get the letters back."
+   },
+   "pins": [
+    [
+     "spy",
+     "D0"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "bool numbers = false;\n\nvoid setup() {\n  Serial.begin(115200);                // bilgisayara\n  Serial1.begin(9600);                 // D0'daki telden\n}\n\nvoid loop() {\n  if (Serial.available()) {\n    char key = Serial.read();\n    if (key == 'n') numbers = true;\n    if (key == 't') numbers = false;\n  }\n  if (!Serial1.available()) return;\n\n  byte letter = Serial1.read();\n  if (numbers) {\n    Serial.print(letter);\n    Serial.print(' ');\n  } else if (letter == '\\r') {\n    Serial.print(\"[CR]\");\n  } else if (letter == '\\n') {\n    Serial.print(\"[LF]\");\n  } else {\n    Serial.write(letter);\n  }\n  if (letter == '\\n') Serial.println();\n}\n",
+  "en": "bool numbers = false;\n\nvoid setup() {\n  Serial.begin(115200);                // to the computer\n  Serial1.begin(9600);                 // from the wire at D0\n}\n\nvoid loop() {\n  if (Serial.available()) {\n    char key = Serial.read();\n    if (key == 'n') numbers = true;\n    if (key == 't') numbers = false;\n  }\n  if (!Serial1.available()) return;\n\n  byte letter = Serial1.read();\n  if (numbers) {\n    Serial.print(letter);\n    Serial.print(' ');\n  } else if (letter == '\\r') {\n    Serial.print(\"[CR]\");\n  } else if (letter == '\\n') {\n    Serial.print(\"[LF]\");\n  } else {\n    Serial.write(letter);\n  }\n  if (letter == '\\n') Serial.println();\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Bu harfler neden sorun çıkarır?",
+    "en": "Why do these letters cause trouble?"
+   },
+   "answer": {
+    "tr": "Kapı programı gelen yazıyı \"OPEN\" ile karşılaştırırsa eşit bulmaz, çünkü gelen \"OPEN\" ve bir de CR'dir. Yazı ekranda aynı görünür ama kapı açılmaz. Çözüm: karşılaştırmadan önce trim() ile sondaki görünmez harfleri at.",
+    "en": "If the program of the door compares what it got with \"OPEN\", the two are not equal, because it got \"OPEN\" and a CR. On the screen they look the same, and yet the door stays shut. The cure: cut off the invisible letters with trim() before you compare."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 2.5,
+   "said": "OPEN[CR][LF]",
+   "unsaid": "79"
+  },
+  {
+   "send": "n",
+   "run": 2,
+   "said": "79 80 69 78 13 10",
+   "unsaid": "[CR]"
+  },
+  {
+   "send": "t",
+   "run": 1.5,
+   "said": "OPEN[CR][LF]"
+  }
+ ]
+}

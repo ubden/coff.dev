@@ -1,0 +1,346 @@
+{
+ "id": "somebody-is-home",
+ "order": 721,
+ "minutes": 25,
+ "topic": "light",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Evde biri var gibi",
+  "en": "As if somebody were home"
+ },
+ "summary": {
+  "tr": "Hava kararınca perdenin arkasında televizyon açıkmış gibi renkli ışıklar oynar; sen tatildeyken ev boş görünmez.",
+  "en": "When it gets dark, colours flicker behind the curtain as if a television were on, and your house does not look empty while you are away."
+ },
+ "project": {
+  "format": 1,
+  "name": "As if somebody were home",
+  "items": [
+   {
+    "uid": "zero",
+    "item": "waveshare/rp2040-zero",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     -108,
+     -14.8
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bar",
+    "item": "seeed/grove-led-stick-10",
+    "at": [
+     -62.92,
+     -44.8
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "eye",
+    "item": "generic/ldr-5mm",
+    "at": [
+     -76.17,
+     -2.16
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     -72.95,
+     19.94
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 10000
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "zero",
+     "3V3"
+    ],
+    "to": [
+     "bb",
+     "R+25"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "zero",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "R-25"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "zero",
+     "GP26"
+    ],
+    "to": [
+     "bb",
+     "a13"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "e13"
+    ],
+    "to": [
+     "bb",
+     "g13"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "j12"
+    ],
+    "to": [
+     "bb",
+     "R+10"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "a17"
+    ],
+    "to": [
+     "bb",
+     "L-15"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "L-25"
+    ],
+    "to": [
+     "bb",
+     "R-24"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bar",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "R+22"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bar",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "R-23"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "zero",
+     "GP15"
+    ],
+    "to": [
+     "bar",
+     "SIG"
+    ],
+    "color": "green"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Neden bu kart?",
+    "en": "Why this board?"
+   },
+   "text": {
+    "tr": "RP2040-Zero bir posta pulu kadardır ve USB-C'si vardır: eski bir telefon şarjına takılı, perdenin arkasında aylarca durur. Uno onun yanında kocamandır, kimse onu pencerenin önünde görmek istemez.",
+    "en": "The RP2040-Zero is as big as a postage stamp and has USB-C: plugged into an old phone charger, it can stay behind the curtain for months. An Uno is many times its size, and nobody wants it on the window sill."
+   }
+  },
+  {
+   "title": {
+    "tr": "Işık çubuğu",
+    "en": "The light bar"
+   },
+   "text": {
+    "tr": "On ışıklı çubuğu 3V3'ten besle. 5 V ile beslenirse işareti 3,5 V'un üstünde bekler, kartın 3,3 V'u buna yetmeyebilir. 3,3 V ile ışıklar biraz sönük kalır ve renkler kayabilir; solgun film renklerine bunun zararı yoktur.",
+    "en": "Feed the bar with its ten lights from 3V3. On 5 V it expects a signal above 3.5 V, and the 3.3 V of the board may not be enough. On 3.3 V the lights are a little weaker and the colours can shift, which does no harm to the pale colours of a film."
+   },
+   "pins": [
+    [
+     "bar",
+     "VCC"
+    ],
+    [
+     "bar",
+     "GND"
+    ],
+    [
+     "bar",
+     "SIG"
+    ],
+    [
+     "zero",
+     "GP15"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Karanlığı gören göz",
+    "en": "An eye for the dark"
+   },
+   "text": {
+    "tr": "LDR ile 10 kΩ direnç gerilimi böler: aydınlıkta GP26'daki gerilim yüksek, karanlıkta alçaktır. LDR'yi pencereye çevir, çubuğa değil; yoksa kendi ışığını gündüz sanır.",
+    "en": "The LDR and the 10 kΩ resistor divide the voltage: at GP26 it is high in the light and low in the dark. Turn the LDR towards the window and not towards the bar, or it takes its own light for the day."
+   },
+   "pins": [
+    [
+     "eye",
+     "1"
+    ],
+    [
+     "eye",
+     "2"
+    ],
+    [
+     "r1",
+     "1"
+    ],
+    [
+     "zero",
+     "GP26"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Televizyon nasıl titrer?",
+    "en": "How does a television flicker?"
+   },
+   "text": {
+    "tr": "Perdeye düşen ışık sahne değişince sıçrar, sahne içinde az oynar. Program da öyle yapar: yarım ile dört saniye arasında yeni bir renk seçer. Çok hızlı değişirse disko sanılır.",
+    "en": "The light on the curtain jumps when the scene changes and moves only a little within a scene. The program does the same: after half a second to four seconds it picks a new colour. Any faster and it looks like a disco."
+   },
+   "pins": [
+    [
+     "bar",
+     "SIG"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <Adafruit_NeoPixel.h>\n\nconst int EYE = 26;\nAdafruit_NeoPixel bar(10, 15, NEO_GRB + NEO_KHZ800);\n\nvoid setup() {\n  Serial.begin(115200);\n  bar.begin();\n  bar.setBrightness(120);\n  bar.show();\n}\n\n// Gri, soluk mavi ya da sıcak: filmlerin renkleri canlı değil solgundur\nvoid newScene() {\n  int light = random(40, 256);\n  int warm = random(-60, 30);\n  int red = constrain(light + warm, 0, 255);\n  int blue = constrain(light - warm, 0, 255);\n  bar.fill(bar.Color(red, light * 9 / 10, blue));\n  bar.show();\n  Serial.println(\"yeni sahne\");\n}\n\nvoid loop() {\n  if (analogRead(EYE) < 300) {           // karanlık\n    newScene();\n    delay(random(500, 4000));\n  } else {\n    bar.clear();\n    bar.show();\n    delay(500);\n  }\n}\n",
+  "en": "#include <Adafruit_NeoPixel.h>\n\nconst int EYE = 26;\nAdafruit_NeoPixel bar(10, 15, NEO_GRB + NEO_KHZ800);\n\nvoid setup() {\n  Serial.begin(115200);\n  bar.begin();\n  bar.setBrightness(120);\n  bar.show();\n}\n\n// Grey, pale blue or warm: films have pale colours, not bright ones\nvoid newScene() {\n  int light = random(40, 256);\n  int warm = random(-60, 30);\n  int red = constrain(light + warm, 0, 255);\n  int blue = constrain(light - warm, 0, 255);\n  bar.fill(bar.Color(red, light * 9 / 10, blue));\n  bar.show();\n  Serial.println(\"new scene\");\n}\n\nvoid loop() {\n  if (analogRead(EYE) < 300) {           // dark\n    newScene();\n    delay(random(500, 4000));\n  } else {\n    bar.clear();\n    bar.show();\n    delay(500);\n  }\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Bütün gece yansa daha mı iyi olur?",
+    "en": "Would it be better to leave it on all night?"
+   },
+   "answer": {
+    "tr": "Hayır. Kimse gece dörtte her gün televizyon izlemez. Karardığı anı millis() ile sakla ve dört saat sonra söndür; her gün birkaç dakika farklı olsun.",
+    "en": "No. Nobody watches television at four in the morning every day. Remember with millis() when it got dark and switch off after four hours, each day a few minutes earlier or later."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "eye": {
+     "turned": 0.4
+    }
+   },
+   "run": 1,
+   "lit": {
+    "bar.0": false,
+    "bar.9": false
+   },
+   "unsaid": "scene"
+  },
+  {
+   "hold": {
+    "eye": {
+     "turned": 0.02
+    }
+   },
+   "run": 1,
+   "lit": {
+    "bar.0": true,
+    "bar.9": true
+   }
+  },
+  {
+   "run": 8,
+   "said": [
+    "new scene",
+    "new scene"
+   ],
+   "lit": {
+    "bar.0": true
+   }
+  },
+  {
+   "hold": {
+    "eye": {
+     "turned": 0.4
+    }
+   },
+   "run": 4.6,
+   "lit": {
+    "bar.0": false
+   }
+  },
+  {
+   "run": 4,
+   "lit": {
+    "bar.0": false
+   },
+   "unsaid": "scene"
+  }
+ ]
+}

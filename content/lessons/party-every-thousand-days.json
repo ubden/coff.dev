@@ -1,0 +1,121 @@
+{
+ "id": "party-every-thousand-days",
+ "order": 716,
+ "minutes": 15,
+ "topic": "wireless",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Her bin günde bir kutlama",
+  "en": "A party every thousand days"
+ },
+ "summary": {
+  "tr": "Doğum gününü yaz: kart bugünün tarihini internetten öğrenir, kaç günlük olduğunu ve sıradaki bin günlük kutlamanın tarihini söyler.",
+  "en": "Type your birthday: the board gets today's date from the internet and tells how many days old you are and when your next thousandth day comes."
+ },
+ "project": {
+  "format": 1,
+  "name": "A party every thousand days",
+  "items": [
+   {
+    "uid": "nano",
+    "item": "arduino/nano-rp2040-connect",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": []
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Neden bu kart?",
+    "en": "Why this board?"
+   },
+   "text": {
+    "tr": "Uno bugünün tarihini bilmez; öğrenmesi için saat modülü ve pil takarsın. Bu kart bir Nano kadardır ama üstünde WiFi çipi vardır, tarihi kendisi sorar.",
+    "en": "An Uno does not know the date; it needs a clock module with a battery. This board is as small as a Nano, yet it has a WiFi chip and simply asks for the date."
+   }
+  },
+  {
+   "title": {
+    "tr": "Ağın adını yaz",
+    "en": "Write the name of your network"
+   },
+   "text": {
+    "tr": "İlk iki satıra evindeki WiFi'nin adını ve parolasını yaz. Masadaki deneme ağının adı Coff-WiFi'dir.",
+    "en": "Put the name and the password of your WiFi at home into the first two lines. The network on this desk is called Coff-WiFi."
+   }
+  },
+  {
+   "title": {
+    "tr": "Tek sayılık tarih",
+    "en": "A date in one number"
+   },
+   "text": {
+    "tr": "WiFi.getTime() tek bir sayı verir: 1 Ocak 1970'ten beri geçen saniye. İki tarihi çıkarıp 86400'e, yani bir günün saniyesine bölersen aradaki günü bulursun.",
+    "en": "WiFi.getTime() gives a single number: the seconds since 1 January 1970. Subtract two dates and divide by 86400, the seconds of a day, and you have the days in between."
+   }
+  },
+  {
+   "title": {
+    "tr": "Doğum gününü gönder",
+    "en": "Send your birthday"
+   },
+   "text": {
+    "tr": "Seri pencereye 17.5.2013 gibi yaz. Bin gün 2 yıl 9 ay kadar sürer; herkesin kutlama günü başkadır ve takvimde yazmaz.",
+    "en": "Type it into the serial window like this: 17.5.2013. A thousand days are about 2 years and 9 months; everybody has a different day to celebrate, and no calendar shows it."
+   }
+  }
+ ],
+ "code": {
+  "tr": "#include <WiFiNINA.h>\n#include <time.h>\n\nconst char* NETWORK = \"Coff-WiFi\";\nconst char* PASSWORD = \"coffcoff\";\nconst time_t DAY = 86400;               // bir günün saniyesi\ntime_t today = 0;\n\nvoid setup() {\n  Serial.begin(115200);\n  while (WiFi.begin(NETWORK, PASSWORD) != WL_CONNECTED) delay(1000);\n  while (today == 0) {\n    today = WiFi.getTime();             // yanıt gelene kadar 0 verir\n    delay(200);\n  }\n  Serial.println(\"Doğum günün? Örnek: 17.5.2013\");\n}\n\nvoid printDate(time_t when) {\n  tm* date = gmtime(&when);\n  Serial.print(date->tm_mday);\n  Serial.print('.');\n  Serial.print(date->tm_mon + 1);       // aylar 0'dan sayılır\n  Serial.print('.');\n  Serial.println(date->tm_year + 1900);\n}\n\nvoid loop() {\n  if (Serial.available() == 0) return;\n  tm birthday = {};\n  birthday.tm_mday = Serial.parseInt();\n  birthday.tm_mon = Serial.parseInt() - 1;\n  birthday.tm_year = Serial.parseInt() - 1900;\n  while (Serial.available()) Serial.read();\n\n  time_t born = mktime(&birthday);\n  long days = (today - born) / DAY;\n  long party = (days / 1000 + 1) * 1000;\n  Serial.print(days);\n  Serial.println(\" günlüksün\");\n  if (days > 0 && days % 1000 == 0) Serial.println(\"Kutlama günü bugün\");\n  Serial.print(party);\n  Serial.print(\". günün: \");\n  printDate(born + party * DAY);\n}\n",
+  "en": "#include <WiFiNINA.h>\n#include <time.h>\n\nconst char* NETWORK = \"Coff-WiFi\";\nconst char* PASSWORD = \"coffcoff\";\nconst time_t DAY = 86400;               // seconds in a day\ntime_t today = 0;\n\nvoid setup() {\n  Serial.begin(115200);\n  while (WiFi.begin(NETWORK, PASSWORD) != WL_CONNECTED) delay(1000);\n  while (today == 0) {\n    today = WiFi.getTime();             // gives 0 until the answer is there\n    delay(200);\n  }\n  Serial.println(\"Your birthday? For example 17.5.2013\");\n}\n\nvoid printDate(time_t when) {\n  tm* date = gmtime(&when);\n  Serial.print(date->tm_mday);\n  Serial.print('.');\n  Serial.print(date->tm_mon + 1);       // months count from 0\n  Serial.print('.');\n  Serial.println(date->tm_year + 1900);\n}\n\nvoid loop() {\n  if (Serial.available() == 0) return;\n  tm birthday = {};\n  birthday.tm_mday = Serial.parseInt();\n  birthday.tm_mon = Serial.parseInt() - 1;\n  birthday.tm_year = Serial.parseInt() - 1900;\n  while (Serial.available()) Serial.read();\n\n  time_t born = mktime(&birthday);\n  long days = (today - born) / DAY;\n  long party = (days / 1000 + 1) * 1000;\n  Serial.print(days);\n  Serial.println(\" days old\");\n  if (days > 0 && days % 1000 == 0) Serial.println(\"The party is today\");\n  Serial.print(party);\n  Serial.print(\" days on \");\n  printDate(born + party * DAY);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Yaşını 365 ile çarpmak neden yetmez?",
+    "en": "Why not just multiply your age by 365?"
+   },
+   "answer": {
+    "tr": "Dört yılda bir şubat 29 gün çeker. 13 yaşındaki biri en az 3 artık gün yaşamıştır, hesap o kadar geri kalır. Saniyeleri sayan kart artık günleri de saymış olur.",
+    "en": "Every fourth year February has 29 days. Somebody aged 13 has lived through at least 3 of them, and the sum would fall short by as many. A board that counts seconds has counted those days too."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 3,
+   "said": "Your birthday?"
+  },
+  {
+   "send": "17.5.2013\n",
+   "run": 1,
+   "said": [
+    "5049 days old",
+    "6000 days on 20.10.2029"
+   ]
+  },
+  {
+   "send": "5.7.2013\n",
+   "run": 1,
+   "said": [
+    "5000 days old",
+    "The party is today",
+    "6000 days on 8.12.2029"
+   ]
+  },
+  {
+   "send": "2.1.1955\n",
+   "run": 1,
+   "said": [
+    "26369 days old",
+    "27000 days on 4.12.2028"
+   ],
+   "unsaid": "today"
+  }
+ ]
+}

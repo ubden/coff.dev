@@ -1,0 +1,557 @@
+{
+ "id": "drum-of-eight-relays",
+ "order": 785,
+ "minutes": 45,
+ "topic": "sound",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Sekiz röleden davul",
+  "en": "A drum of eight relays"
+ },
+ "summary": {
+  "tr": "Rölelerin tık sesi müzik olur: kaç röle aynı anda çekerse vuruş o kadar güçlü duyulur. Sekizini de iki tel yönetir.",
+  "en": "The click of relays turns into music: the more of them pull at once, the louder the beat. Two wires command all eight."
+ },
+ "project": {
+  "format": 1,
+  "name": "A drum of eight relays",
+  "items": [
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "key",
+    "item": "generic/push-button-6mm",
+    "at": [
+     105.27,
+     22.49
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "more",
+    "item": "generic/pcf8574-module",
+    "at": [
+     83,
+     70
+    ],
+    "rot": 180
+   },
+   {
+    "uid": "relays",
+    "item": "generic/relay-module-5v-8",
+    "at": [
+     50,
+     110
+    ],
+    "rot": 180
+   },
+   {
+    "uid": "psu",
+    "item": "mean-well/sga12e05-p1j",
+    "at": [
+     -108,
+     104
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "uno",
+     "5V"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "uno",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "uno",
+     "D2"
+    ],
+    "to": [
+     "bb",
+     "j6"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "a8"
+    ],
+    "to": [
+     "bb",
+     "L-6"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "more",
+     "VCC2"
+    ],
+    "to": [
+     "bb",
+     "L+3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "more",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "L-3"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "uno",
+     "A4"
+    ],
+    "to": [
+     "more",
+     "SDA2"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "uno",
+     "A5"
+    ],
+    "to": [
+     "more",
+     "SCL2"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "more",
+     "P0"
+    ],
+    "to": [
+     "relays",
+     "IN8"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "more",
+     "P1"
+    ],
+    "to": [
+     "relays",
+     "IN7"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "more",
+     "P2"
+    ],
+    "to": [
+     "relays",
+     "IN6"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "more",
+     "P3"
+    ],
+    "to": [
+     "relays",
+     "IN5"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "more",
+     "P4"
+    ],
+    "to": [
+     "relays",
+     "IN4"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "more",
+     "P5"
+    ],
+    "to": [
+     "relays",
+     "IN3"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "more",
+     "P6"
+    ],
+    "to": [
+     "relays",
+     "IN2"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "more",
+     "P7"
+    ],
+    "to": [
+     "relays",
+     "IN1"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "relays",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "L-25"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w18",
+    "from": [
+     "psu",
+     "+"
+    ],
+    "to": [
+     "relays",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w19",
+    "from": [
+     "psu",
+     "-"
+    ],
+    "to": [
+     "relays",
+     "GND2"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Sesin gücü bir sayıdır",
+    "en": "Loudness is a number"
+   },
+   "text": {
+    "tr": "Röle içinde küçük bir kol mıknatısa çarpar: tık. Hepsi aynı ses olduğundan program gücü sayıyla verir: \"8\" yazan yerde sekiz röle birden çeker, \"2\" yazan yerde ikisi, \"0\" ise susar.",
+    "en": "Inside a relay a small arm hits a magnet: click. They all sound the same, so the program makes loudness out of numbers: at an 8 all eight pull together, at a 2 only two, and a 0 is silence."
+   },
+   "pins": [
+    [
+     "relays",
+     "IN1"
+    ],
+    [
+     "relays",
+     "IN8"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Sekiz pin yerine iki tel",
+    "en": "Two wires, not eight pins"
+   },
+   "text": {
+    "tr": "PCF8574 tek bir bayt alır ve sekiz çıkışını aynı anda ona göre kurar: bir bit, bir röle. Her röleye bir pin verseydin Uno'nun sekiz pini giderdi. A4 ve A5'e aynı çipten yedi tane daha takabilirsin.",
+    "en": "A PCF8574 takes one byte and sets its eight outputs by it at the same moment: one bit, one relay. With one pin for each relay you would spend eight pins of the Uno. Seven more of these chips fit on A4 and A5."
+   },
+   "pins": [
+    [
+     "more",
+     "SDA2"
+    ],
+    [
+     "more",
+     "SCL2"
+    ],
+    [
+     "more",
+     "P0"
+    ],
+    [
+     "more",
+     "P7"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "0 çeker, 1 bırakır",
+    "en": "0 pulls, 1 lets go"
+   },
+   "text": {
+    "tr": "Bu modülde röle, girişi 0 olunca çeker. Çip de tam buna uygundur: 1 verirken çok zayıftır ama GND'ye güçlü çeker. Ayrıca fişi takınca bütün çıkışları 1'dir, hiçbir röle kendiliğinden tıklamaz. Kodda ~ işareti bitleri ters çevirir.",
+    "en": "On this module a relay pulls when its input is 0. The chip fits that perfectly: its 1 is very weak, but it pulls strongly to GND. And when you plug it in, all its outputs are 1, so no relay clicks by itself. In the code the sign ~ turns the bits around."
+   },
+   "pins": [
+    [
+     "more",
+     "P0"
+    ],
+    [
+     "relays",
+     "IN8"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Bobinlere kendi gücü",
+    "en": "Coils have power of their own"
+   },
+   "text": {
+    "tr": "Bir bobin 71 mA çeker, sekizi 0,57 A. USB'deki Uno bunu veremez, bu yüzden modülün VCC ucu adaptörden beslenir. GND'ler birleşmek zorundadır: yoksa çipin 0'ı modül için 0 değildir ve hiçbir röle çekmez.",
+    "en": "A coil takes 71 mA, all eight 0.57 A. An Uno on USB cannot give that, so VCC of the module comes from the adapter. The GNDs have to be joined: without that the 0 of the chip is no 0 for the module, and not one relay pulls."
+   },
+   "pins": [
+    [
+     "psu",
+     "+"
+    ],
+    [
+     "psu",
+     "-"
+    ],
+    [
+     "relays",
+     "VCC"
+    ],
+    [
+     "relays",
+     "GND"
+    ],
+    [
+     "relays",
+     "GND2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Çal",
+    "en": "Play"
+   },
+   "text": {
+    "tr": "Düğme ritmi değiştirir. Modülün üstündeki küçük ışıklar çeken röleleri gösterir; gerçek modülde tıkları odanın öbür ucundan da duyarsın. Bir röle yaklaşık 10 milyon kez tıklar: bu davul bir ay boyunca susmadan çalabilir.",
+    "en": "The button changes the rhythm. The small lights on the module show which relays pull; with a real module you hear the clicks across the room as well. A relay lasts about 10 million clicks: this drum can play for a month without a break."
+   },
+   "pins": [
+    [
+     "key",
+     "1"
+    ],
+    [
+     "uno",
+     "D2"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <Wire.h>\n\nconst int MORE_PINS = 0x20;            // PCF8574'ün adresi\nconst int BUTTON = 2;\nconst int STEP = 125;                  // saniyede 8 adım\n\n// Her rakam bir adımdır ve kaç rölenin çekeceğini söyler.\nconst int RHYTHMS = 3;\nconst char *RHYTHM[RHYTHMS] = {\n  \"8000400080004020\",\n  \"8020402080204422\",\n  \"8003008030803000\",\n};\nint now = 0;\n\nvoid relays(byte closed) {\n  Wire.beginTransmission(MORE_PINS);\n  Wire.write((byte)~closed);           // 0 çeker, 1 bırakır\n  Wire.endTransmission();\n}\n\nvoid strike(int count) {\n  relays((1 << count) - 1);            // 3 için 00000111\n  delay(60);\n  relays(0);\n  delay(STEP - 60);\n}\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(BUTTON, INPUT_PULLUP);\n  Wire.begin();\n  relays(0);\n}\n\nvoid loop() {\n  for (int i = 0; i < 16; i++) {\n    strike(RHYTHM[now][i] - '0');      // '8' harfinden 8 sayısına\n    if (digitalRead(BUTTON) == LOW) {\n      now = (now + 1) % RHYTHMS;\n      Serial.print(\"Ritim \");\n      Serial.println(now + 1);\n      while (digitalRead(BUTTON) == LOW) {}\n      return;\n    }\n  }\n}\n",
+  "en": "#include <Wire.h>\n\nconst int MORE_PINS = 0x20;            // address of the PCF8574\nconst int BUTTON = 2;\nconst int STEP = 125;                  // 8 steps a second\n\n// Each digit is a step and says how many relays pull.\nconst int RHYTHMS = 3;\nconst char *RHYTHM[RHYTHMS] = {\n  \"8000400080004020\",\n  \"8020402080204422\",\n  \"8003008030803000\",\n};\nint now = 0;\n\nvoid relays(byte closed) {\n  Wire.beginTransmission(MORE_PINS);\n  Wire.write((byte)~closed);           // 0 pulls, 1 lets go\n  Wire.endTransmission();\n}\n\nvoid strike(int count) {\n  relays((1 << count) - 1);            // for 3 this is 00000111\n  delay(60);\n  relays(0);\n  delay(STEP - 60);\n}\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(BUTTON, INPUT_PULLUP);\n  Wire.begin();\n  relays(0);\n}\n\nvoid loop() {\n  for (int i = 0; i < 16; i++) {\n    strike(RHYTHM[now][i] - '0');      // from the letter '8' to the number 8\n    if (digitalRead(BUTTON) == LOW) {\n      now = (now + 1) % RHYTHMS;\n      Serial.print(\"Rhythm \");\n      Serial.println(now + 1);\n      while (digitalRead(BUTTON) == LOW) {}\n      return;\n    }\n  }\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "\"5\" yazınca çipe hangi bayt gider?",
+    "en": "Which byte goes to the chip for a \"5\"?"
+   },
+   "answer": {
+    "tr": "(1 << 5) - 1 = 31, yani 00011111. ~ bunu 11100000 yapar: beş çıkış 0 olur ve beş röle çeker.",
+    "en": "(1 << 5) - 1 = 31, which is 00011111. ~ makes 11100000 of it: five outputs are 0, and five relays pull."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.03,
+   "volts": {
+    "relays.IN1": [
+     0,
+     0.6
+    ],
+    "relays.IN8": [
+     0,
+     0.6
+    ]
+   },
+   "milliamps": {
+    "relays.VCC": [
+     540,
+     600
+    ]
+   }
+  },
+  {
+   "run": 0.07,
+   "volts": {
+    "relays.IN1": [
+     3.5,
+     5
+    ],
+    "relays.IN8": [
+     3.5,
+     5
+    ]
+   },
+   "milliamps": {
+    "relays.VCC": [
+     0,
+     20
+    ]
+   }
+  },
+  {
+   "run": 0.43,
+   "volts": {
+    "relays.IN4": [
+     3.5,
+     5
+    ],
+    "relays.IN5": [
+     0,
+     0.6
+    ]
+   },
+   "milliamps": {
+    "relays.VCC": [
+     265,
+     310
+    ]
+   }
+  },
+  {
+   "run": 0.5,
+   "milliamps": {
+    "relays.VCC": [
+     540,
+     600
+    ]
+   }
+  },
+  {
+   "hold": {
+    "key": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.15,
+   "said": "Rhythm 2"
+  },
+  {
+   "hold": {
+    "key": {}
+   },
+   "run": 0.03,
+   "milliamps": {
+    "relays.VCC": [
+     540,
+     600
+    ]
+   }
+  },
+  {
+   "run": 0.25,
+   "volts": {
+    "relays.IN6": [
+     3.5,
+     5
+    ],
+    "relays.IN7": [
+     0,
+     0.6
+    ],
+    "relays.IN8": [
+     0,
+     0.6
+    ]
+   },
+   "milliamps": {
+    "relays.VCC": [
+     130,
+     165
+    ]
+   }
+  }
+ ]
+}

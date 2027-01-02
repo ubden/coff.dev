@@ -1,0 +1,202 @@
+{
+ "id": "tap-the-beat",
+ "order": 710,
+ "minutes": 20,
+ "topic": "light",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Şarkı kaç vuruş?",
+  "en": "How fast is this song?"
+ },
+ "summary": {
+  "tr": "Şarkıyla birlikte düğmeye vur; kart dakikada kaç vuruş olduğunu yazar ve ışıkları aynı tempoda yakmaya devam eder.",
+  "en": "Tap the button along with a song: the board writes the beats per minute and keeps its lights flashing in the same tempo."
+ },
+ "project": {
+  "format": 1,
+  "name": "How fast is this song?",
+  "items": [
+   {
+    "uid": "cpb",
+    "item": "adafruit/circuit-playground-bluefruit",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": []
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Neden bu kart?",
+    "en": "Why this board?"
+   },
+   "text": {
+    "tr": "Yuvarlak, hafif ve pil yuvası var; ışıkları ve düğmeleri üstünde. Kurdeleyle yakana asıp dans edebilirsin. Uno'yu yakana asamazsın.",
+    "en": "It is round and light, has a battery socket, and the lights and buttons are on it. Hang it on a ribbon and dance with it. Nobody wears an Uno on a ribbon."
+   }
+  },
+  {
+   "title": {
+    "tr": "En az dört kez vur",
+    "en": "Tap at least four times"
+   },
+   "text": {
+    "tr": "Müziği aç, A düğmesine her vuruşta bir kez bas. İlk üç basışta bastığın kadar ışık yanar, dördüncüden sonra tempo ortaya çıkar. 2 saniye ara verirsen yeni ölçüm başlar.",
+    "en": "Put on some music and press button A once on each beat. During the first three presses as many lights come on as you have tapped; from the fourth one on you get the tempo. After a pause of 2 seconds a new measurement begins."
+   }
+  },
+  {
+   "title": {
+    "tr": "Neden çok vuruş?",
+    "en": "Why so many taps?"
+   },
+   "text": {
+    "tr": "Parmağın 20 ms şaşabilir. İki vuruşun arası 500 ms ise bu yüzde 4 hatadır: 120 yerine 125. Dokuz vuruşun arası 4000 ms eder, aynı 20 ms artık yalnız binde 5 hatadır.",
+    "en": "Your finger may be 20 ms off. Between two taps of 500 ms that is an error of 4 percent: 125 instead of 120. Nine taps last 4000 ms, and the same 20 ms are only half a percent."
+   }
+  },
+  {
+   "title": {
+    "tr": "Hesap",
+    "en": "The sum"
+   },
+   "text": {
+    "tr": "Program yalnız ilk ve son vuruşa bakar: aradaki süre, vuruş sayısının bir eksiğine bölünür. Dört parmağın arasında üç boşluk vardır, vuruşlarda da öyle.",
+    "en": "The program looks at the first and the last tap only: the time between them is divided by one less than the number of taps. Four fingers have three gaps between them, and so do taps."
+   }
+  }
+ ],
+ "code": {
+  "tr": "#include <Adafruit_NeoPixel.h>\n\nconst int BUTTON = 4;\nAdafruit_NeoPixel ring(10, 8, NEO_GRB + NEO_KHZ800);\n\nint taps = 0;\nunsigned long first, last;\nunsigned long beat = 0;                   // iki vuruşun arası, ms\nbool wasPressed = false;\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(BUTTON, INPUT_PULLDOWN);        // basılınca HIGH\n  ring.begin();\n  ring.setBrightness(40);\n  ring.show();\n}\n\nvoid tapped() {\n  unsigned long now = millis();\n  if (taps == 0 || now - last > 2000) {\n    taps = 0;\n    beat = 0;\n    first = now;\n  }\n  last = now;\n  taps++;\n  if (taps < 4) return;\n  beat = (last - first) / (taps - 1);\n  Serial.print((60000 + beat / 2) / beat);\n  Serial.println(\" vuruş/dakika\");\n}\n\nvoid loop() {\n  bool pressed = digitalRead(BUTTON) == HIGH;\n  if (pressed && !wasPressed) tapped();\n  wasPressed = pressed;\n\n  ring.clear();\n  if (beat > 0 && (millis() - last) % beat < 100) ring.fill(ring.Color(255, 0, 120));\n  if (beat == 0 && taps > 0) ring.fill(ring.Color(0, 0, 255), 0, taps);   // 0 yazılsa hepsi yanardı\n  ring.show();\n  delay(5);\n}\n",
+  "en": "#include <Adafruit_NeoPixel.h>\n\nconst int BUTTON = 4;\nAdafruit_NeoPixel ring(10, 8, NEO_GRB + NEO_KHZ800);\n\nint taps = 0;\nunsigned long first, last;\nunsigned long beat = 0;                   // ms from beat to beat\nbool wasPressed = false;\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(BUTTON, INPUT_PULLDOWN);        // HIGH when pressed\n  ring.begin();\n  ring.setBrightness(40);\n  ring.show();\n}\n\nvoid tapped() {\n  unsigned long now = millis();\n  if (taps == 0 || now - last > 2000) {\n    taps = 0;\n    beat = 0;\n    first = now;\n  }\n  last = now;\n  taps++;\n  if (taps < 4) return;\n  beat = (last - first) / (taps - 1);\n  Serial.print((60000 + beat / 2) / beat);\n  Serial.println(\" beats a minute\");\n}\n\nvoid loop() {\n  bool pressed = digitalRead(BUTTON) == HIGH;\n  if (pressed && !wasPressed) tapped();\n  wasPressed = pressed;\n\n  ring.clear();\n  if (beat > 0 && (millis() - last) % beat < 100) ring.fill(ring.Color(255, 0, 120));\n  if (beat == 0 && taps > 0) ring.fill(ring.Color(0, 0, 255), 0, taps);   // a 0 would light them all\n  ring.show();\n  delay(5);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Hangi şarkı kaç vuruştur?",
+    "en": "How fast are songs?"
+   },
+   "answer": {
+    "tr": "Sakin bir ninni 60 ile 80, yürüyüş temposu 100 ile 120, dans müziği 120 ile 140 arasındadır. Kalbin dinlenirken 60 ile 100 kez atar: parmağını bileğine koy, her atışta düğmeye bas ve bunu da ölç.",
+    "en": "A calm lullaby has 60 to 80 beats a minute, walking pace is 100 to 120 and dance music 120 to 140. Your heart beats 60 to 100 times at rest: put a finger on your wrist, tap the button once on each beat and measure that too."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.3,
+   "lit": {
+    "cpb.0": false
+   }
+  },
+  {
+   "hold": {
+    "cpb": {
+     "pressed": [
+      "D4"
+     ]
+    }
+   },
+   "run": 0.1,
+   "lit": {
+    "cpb.0": "#0000ff",
+    "cpb.1": false
+   }
+  },
+  {
+   "hold": {
+    "cpb": {
+     "pressed": []
+    }
+   },
+   "run": 0.4
+  },
+  {
+   "hold": {
+    "cpb": {
+     "pressed": [
+      "D4"
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "cpb": {
+     "pressed": []
+    }
+   },
+   "run": 0.4,
+   "lit": {
+    "cpb.1": "#0000ff",
+    "cpb.2": false
+   }
+  },
+  {
+   "hold": {
+    "cpb": {
+     "pressed": [
+      "D4"
+     ]
+    }
+   },
+   "run": 0.1,
+   "unsaid": "beats",
+   "lit": {
+    "cpb.2": "#0000ff",
+    "cpb.3": false
+   }
+  },
+  {
+   "hold": {
+    "cpb": {
+     "pressed": []
+    }
+   },
+   "run": 0.4,
+   "unsaid": "beats"
+  },
+  {
+   "hold": {
+    "cpb": {
+     "pressed": [
+      "D4"
+     ]
+    }
+   },
+   "run": 0.05,
+   "said": "120 beats a minute",
+   "lit": {
+    "cpb.9": "#ff0078"
+   }
+  },
+  {
+   "hold": {
+    "cpb": {
+     "pressed": []
+    }
+   },
+   "run": 0.25,
+   "lit": {
+    "cpb.9": false
+   }
+  },
+  {
+   "run": 1.25,
+   "lit": {
+    "cpb.9": "#ff0078"
+   }
+  },
+  {
+   "run": 0.25,
+   "lit": {
+    "cpb.9": false
+   }
+  }
+ ]
+}

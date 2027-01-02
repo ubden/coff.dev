@@ -1,0 +1,429 @@
+{
+ "id": "typewriter-for-one-hand",
+ "order": 714,
+ "minutes": 25,
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Tek elle daktilo",
+  "en": "A typewriter for one hand"
+ },
+ "summary": {
+  "tr": "Beş düğme, beş parmak: hangi parmakların birlikte bastığı harfi belirler ve 26 harfin hepsi tek elle yazılır.",
+  "en": "Five buttons for five fingers: which fingers press together decides the letter, and one hand can type the whole alphabet."
+ },
+ "project": {
+  "format": 1,
+  "name": "A typewriter for one hand",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "kb",
+    "item": "adafruit/kb2040",
+    "at": [
+     24.89,
+     -33.78
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "key1",
+    "item": "generic/push-button-6mm",
+    "at": [
+     9.65,
+     22.99
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "key2",
+    "item": "generic/push-button-6mm",
+    "at": [
+     24.89,
+     22.99
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "key3",
+    "item": "generic/push-button-6mm",
+    "at": [
+     40.13,
+     22.99
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "key4",
+    "item": "generic/push-button-6mm",
+    "at": [
+     55.37,
+     22.99
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "key5",
+    "item": "generic/push-button-6mm",
+    "at": [
+     70.61,
+     22.99
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "kb",
+     "D2"
+    ],
+    "to": [
+     "bb",
+     "j3"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "kb",
+     "D3"
+    ],
+    "to": [
+     "bb",
+     "j9"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "kb",
+     "D4"
+    ],
+    "to": [
+     "bb",
+     "j15"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "kb",
+     "D5"
+    ],
+    "to": [
+     "bb",
+     "j21"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "kb",
+     "D6"
+    ],
+    "to": [
+     "bb",
+     "j27"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "kb",
+     "GND_3"
+    ],
+    "to": [
+     "bb",
+     "R-6"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "i5"
+    ],
+    "to": [
+     "bb",
+     "R-4"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "i11"
+    ],
+    "to": [
+     "bb",
+     "R-9"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "i17"
+    ],
+    "to": [
+     "bb",
+     "R-15"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "i23"
+    ],
+    "to": [
+     "bb",
+     "R-19"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "i29"
+    ],
+    "to": [
+     "bb",
+     "R-25"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Neden bu kart?",
+    "en": "Why this board?"
+   },
+   "text": {
+    "tr": "KB2040 klavye yapanlar için tasarlandı: küçük, 18 pini var ve bilgisayar onu klavye olarak tanıyabilir. Uno'nun USB'si yalnız seri hat açar, klavye olamaz. Burada harfler seri pencereye gelir; gerçek kartta Keyboard kütüphanesi onları istediğin programa yazar.",
+    "en": "The KB2040 was designed for people who build keyboards: it is small, has 18 pins and a computer can take it for a keyboard. The USB of an Uno only opens a serial line and cannot be a keyboard. Here the letters come in the serial window; on a real board the Keyboard library types them into any program."
+   },
+   "pins": [
+    [
+     "kb",
+     "D2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Beş düğme, direnç yok",
+    "en": "Five buttons, no resistors"
+   },
+   "text": {
+    "tr": "Her düğme bir pinle GND arasındadır. INPUT_PULLUP çipin içindeki direnci açar, düğme boştayken pin 1, basılıyken 0 okunur.",
+    "en": "Each button sits between a pin and GND. INPUT_PULLUP switches on a resistor inside the chip: the pin reads 1 while the button rests and 0 when it is pressed."
+   },
+   "pins": [
+    [
+     "key1",
+     "1"
+    ],
+    [
+     "key1",
+     "3"
+    ],
+    [
+     "kb",
+     "GND_3"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Her parmağın bir değeri var",
+    "en": "Each finger has a value"
+   },
+   "text": {
+    "tr": "Parmaklar soldan sağa 1, 2, 4, 8, 16 eder. Basılanları topla: 1 A'dır, 2 B, 1 + 2 = 3 C, 26 = 16 + 8 + 2 ise Z'dir. 31 olasılık vardır, 26 harf ve boşluk (27) rahat sığar.",
+    "en": "From left to right the fingers count 1, 2, 4, 8 and 16. Add up the ones you press: 1 is A, 2 is B, 1 + 2 = 3 is C and 26 = 16 + 8 + 2 is Z. There are 31 possibilities, enough for 26 letters and a space (27)."
+   },
+   "pins": [
+    [
+     "key1",
+     "1"
+    ],
+    [
+     "key2",
+     "1"
+    ],
+    [
+     "key3",
+     "1"
+    ],
+    [
+     "key4",
+     "1"
+    ],
+    [
+     "key5",
+     "1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Harf bırakınca yazılır",
+    "en": "The letter comes when you let go"
+   },
+   "text": {
+    "tr": "Parmaklar hiçbir zaman tam aynı anda basmaz. Program basılan bütün parmakları toplar, hepsi kalkınca harfi yazar. Böylece C yazarken araya A ya da B girmez.",
+    "en": "Fingers never land at exactly the same moment. The program collects all of them and prints the letter once they are all up again. So no A or B slips in while you type a C."
+   },
+   "pins": [
+    [
+     "kb",
+     "D6"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "const int KEYS[5] = {2, 3, 4, 5, 6};\nint chord = 0;                         // basılan parmakların toplamı\n\nvoid setup() {\n  Serial.begin(115200);\n  for (int i = 0; i < 5; i++) pinMode(KEYS[i], INPUT_PULLUP);\n}\n\nvoid loop() {\n  int now = 0;\n  for (int i = 0; i < 5; i++) {\n    if (digitalRead(KEYS[i]) == LOW) now += 1 << i;     // 1, 2, 4, 8, 16\n  }\n  chord |= now;\n  if (now == 0 && chord > 0) {\n    if (chord <= 26) Serial.print((char)('A' + chord - 1));\n    else if (chord == 27) Serial.print(' ');\n    else Serial.println();\n    chord = 0;\n  }\n  delay(10);\n}\n",
+  "en": "const int KEYS[5] = {2, 3, 4, 5, 6};\nint chord = 0;                         // sum of the fingers pressed so far\n\nvoid setup() {\n  Serial.begin(115200);\n  for (int i = 0; i < 5; i++) pinMode(KEYS[i], INPUT_PULLUP);\n}\n\nvoid loop() {\n  int now = 0;\n  for (int i = 0; i < 5; i++) {\n    if (digitalRead(KEYS[i]) == LOW) now += 1 << i;     // 1, 2, 4, 8, 16\n  }\n  chord |= now;\n  if (now == 0 && chord > 0) {\n    if (chord <= 26) Serial.print((char)('A' + chord - 1));\n    else if (chord == 27) Serial.print(' ');\n    else Serial.println();\n    chord = 0;\n  }\n  delay(10);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Böyle klavyeler gerçekten var mı?",
+    "en": "Do keyboards like this really exist?"
+   },
+   "answer": {
+    "tr": "Evet. Mahkemelerde konuşmayı yazan stenograflar birkaç tuşa birlikte basar ve her basışta bir hece yazar. İyi biri dakikada 200 kelimeyi geçer, normal klavyede çoğu insan 40 kelime yazar.",
+    "en": "Yes. Court reporters press several keys together and write a whole syllable at a time. A good one passes 200 words a minute, where most people type about 40 on a usual keyboard."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.1,
+   "unsaid": [
+    "A",
+    "B"
+   ]
+  },
+  {
+   "hold": {
+    "key4": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1,
+   "unsaid": "H"
+  },
+  {
+   "hold": {
+    "key4": {
+     "closed": []
+    }
+   },
+   "run": 0.05,
+   "said": "H"
+  },
+  {
+   "hold": {
+    "key1": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.05
+  },
+  {
+   "hold": {
+    "key4": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.05
+  },
+  {
+   "hold": {
+    "key1": {
+     "closed": []
+    }
+   },
+   "run": 0.05,
+   "unsaid": "I"
+  },
+  {
+   "hold": {
+    "key4": {
+     "closed": []
+    }
+   },
+   "run": 0.05,
+   "said": "I",
+   "unsaid": [
+    "A",
+    "H"
+   ]
+  },
+  {
+   "hold": {
+    "key5": {
+     "closed": [
+      0
+     ]
+    },
+    "key4": {
+     "closed": [
+      0
+     ]
+    },
+    "key2": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.05
+  },
+  {
+   "hold": {
+    "key5": {
+     "closed": []
+    },
+    "key4": {
+     "closed": []
+    },
+    "key2": {
+     "closed": []
+    }
+   },
+   "run": 0.05,
+   "said": "Z"
+  }
+ ]
+}

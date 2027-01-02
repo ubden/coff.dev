@@ -1,0 +1,493 @@
+{
+ "id": "alarm-with-two-witnesses",
+ "order": 748,
+ "minutes": 25,
+ "topic": "sensors",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "İki tanıklı alarm",
+  "en": "An alarm with two witnesses"
+ },
+ "summary": {
+  "tr": "Radar duvarın arkasını da görür, ısı sensörü güneşe kanar; alarm ancak ikisi aynı anda \"biri var\" derse çalar.",
+  "en": "The radar sees through walls and the heat sensor falls for sunlight, so the alarm only believes them when both say \"somebody is here\"."
+ },
+ "project": {
+  "format": 1,
+  "name": "An alarm with two witnesses",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "zero",
+    "item": "waveshare/rp2040-zero",
+    "at": [
+     121,
+     -41.85
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "radar",
+    "item": "generic/rcwl-0516",
+    "at": [
+     196,
+     18
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "warm",
+    "item": "dfrobot/sen0171",
+    "at": [
+     27.6,
+     15.65
+    ],
+    "rot": 180
+   },
+   {
+    "uid": "buzzer",
+    "item": "seeed/grove-buzzer",
+    "at": [
+     117.9,
+     67.8
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "zero",
+     "5V"
+    ],
+    "to": [
+     "bb",
+     "R+10"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "zero",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "R-11"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "zero",
+     "GP29"
+    ],
+    "to": [
+     "bb",
+     "j14"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "g14"
+    ],
+    "to": [
+     "bb",
+     "g3"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "j3"
+    ],
+    "to": [
+     "warm",
+     "D"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "R+1"
+    ],
+    "to": [
+     "warm",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "R-2"
+    ],
+    "to": [
+     "warm",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "zero",
+     "GP27"
+    ],
+    "to": [
+     "bb",
+     "j18"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "g18"
+    ],
+    "to": [
+     "bb",
+     "g27"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "j27"
+    ],
+    "to": [
+     "radar",
+     "OUT"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "R+23"
+    ],
+    "to": [
+     "radar",
+     "VIN"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "R-22"
+    ],
+    "to": [
+     "radar",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "zero",
+     "GP26"
+    ],
+    "to": [
+     "bb",
+     "j16"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "f16"
+    ],
+    "to": [
+     "bb",
+     "e16"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "bb",
+     "a16"
+    ],
+    "to": [
+     "buzzer",
+     "SIG"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "bb",
+     "R+25"
+    ],
+    "to": [
+     "bb",
+     "L+25"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "bb",
+     "R-24"
+    ],
+    "to": [
+     "bb",
+     "L-24"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w18",
+    "from": [
+     "bb",
+     "L+13"
+    ],
+    "to": [
+     "buzzer",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w19",
+    "from": [
+     "bb",
+     "L-14"
+    ],
+    "to": [
+     "buzzer",
+     "GND"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Birinci tanık: radar",
+    "en": "First witness: the radar"
+   },
+   "text": {
+    "tr": "RCWL-0516 radyo dalgası yollar; hareket eden her şey dalgayı biraz değiştirerek geri verir. Kapının, perdenin, ince duvarın arkasını görür. Bu yüzden komşunu da, dönen vantilatörü de ihbar eder. Yalnız metal onu durdurur.",
+    "en": "The RCWL-0516 sends out radio waves, and whatever moves sends them back slightly changed. It sees through doors, curtains and thin walls, so it also reports your neighbour and a turning fan. Only metal stops it."
+   },
+   "pins": [
+    [
+     "radar",
+     "OUT"
+    ],
+    [
+     "radar",
+     "VIN"
+    ],
+    [
+     "radar",
+     "GND"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "İkinci tanık: ısı",
+    "en": "Second witness: warmth"
+   },
+   "text": {
+    "tr": "Öteki sensör yer değiştiren sıcaklığı görür. Duvarın, hatta pencere camının arkasını göremez. Ama üstünden geçen güneş lekesi ya da kaloriferin salladığı perde onu aldatır.",
+    "en": "The other sensor sees warmth that moves. It cannot look through a wall, not even through window glass. But a patch of sunlight that wanders across it, or a curtain that sways above a heater, fools it."
+   },
+   "pins": [
+    [
+     "warm",
+     "D"
+    ],
+    [
+     "warm",
+     "VCC"
+    ],
+    [
+     "warm",
+     "GND"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "İkisi birden yanılır mı?",
+    "en": "Can both be wrong?"
+   },
+   "text": {
+    "tr": "Her biri günde bir kez yanılsın ve yanlış alarmı 2,5 saniye sürsün. İkisinin üst üste gelmesi için 5 saniyelik aralığa denk gelmeleri gerekir: 5 ÷ 86 400, yani yaklaşık 47 yılda bir. Bunun şartı, ikisini aynı şeyin aldatmamasıdır.",
+    "en": "Say each of them is wrong once a day and its false alarm lasts 2.5 seconds. To overlap, both must fall within the same 5 seconds: 5 ÷ 86,400 a day, or about once in 47 years. This only holds if the same thing does not fool both of them."
+   },
+   "pins": [
+    [
+     "zero",
+     "GP29"
+    ],
+    [
+     "zero",
+     "GP27"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Tanıkları dinle",
+    "en": "Listen to the witnesses"
+   },
+   "text": {
+    "tr": "Yalnız radara hareket ver: karttaki ışık mavi yanar. Yalnız ısı sensörüne ver: sarı. İkisine birden ver: kırmızı yanar ve buzzer öter. Sensörler gerçekte açılışta yarım dakika kadar yanlış haber verebilir, o sürede alarmı kurma.",
+    "en": "Give movement to the radar only: the light on the board turns blue. Only to the heat sensor: yellow. To both: it turns red and the buzzer sounds. Real sensors may report nonsense for half a minute after power-on, so do not arm the alarm during that time."
+   },
+   "pins": [
+    [
+     "buzzer",
+     "SIG"
+    ],
+    [
+     "zero",
+     "GP26"
+    ]
+   ]
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "from machine import Pin\nfrom neopixel import NeoPixel\nimport time\n\nradar = Pin(27, Pin.IN)\nwarmth = Pin(29, Pin.IN)\nbuzzer = Pin(26, Pin.OUT)\nlight = NeoPixel(Pin(16), 1)          # karttaki renkli ışık\n\nSTORY = {\n    (0, 0): (\"Sessiz\", (0, 0, 0)),\n    (1, 0): (\"Yalnız radar: vantilatör mü, komşu mu?\", (0, 0, 80)),\n    (0, 1): (\"Yalnız ısı: güneş mi, kalorifer mi?\", (80, 50, 0)),\n    (1, 1): (\"İkisi de gördü: BİRİ VAR\", (120, 0, 0)),\n}\nbefore = None\n\nwhile True:\n    now = (radar.value(), warmth.value())\n    if now != before:\n        text, color = STORY[now]\n        print(text)\n        light[0] = color\n        light.write()\n        buzzer.value(now == (1, 1))\n        before = now\n    time.sleep_ms(50)\n",
+  "en": "from machine import Pin\nfrom neopixel import NeoPixel\nimport time\n\nradar = Pin(27, Pin.IN)\nwarmth = Pin(29, Pin.IN)\nbuzzer = Pin(26, Pin.OUT)\nlight = NeoPixel(Pin(16), 1)          # the colour light on the board\n\nSTORY = {\n    (0, 0): (\"All quiet\", (0, 0, 0)),\n    (1, 0): (\"Only the radar: a fan, or the neighbour?\", (0, 0, 80)),\n    (0, 1): (\"Only warmth: the sun, or a heater?\", (80, 50, 0)),\n    (1, 1): (\"Both saw it: SOMEBODY IS HERE\", (120, 0, 0)),\n}\nbefore = None\n\nwhile True:\n    now = (radar.value(), warmth.value())\n    if now != before:\n        text, color = STORY[now]\n        print(text)\n        light[0] = color\n        light.write()\n        buzzer.value(now == (1, 1))\n        before = now\n    time.sleep_ms(50)\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "\"Biri görürse çal\" desen ne kazanır, ne kaybedersin?",
+    "en": "What would you win and lose with \"sound if either of them sees something\"?"
+   },
+   "answer": {
+    "tr": "Hırsızı kaçırma ihtimalin azalır ama yanlış alarmlar toplanır: günde iki kez boşuna çalar. Kimsenin artık inanmadığı bir alarm da işe yaramaz.",
+    "en": "You would miss fewer burglars, but the false alarms add up: twice a day for nothing. And an alarm that nobody believes any more is no alarm."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "radar": {
+     "sense": {
+      "motion": 0
+     }
+    },
+    "warm": {
+     "sense": {
+      "motion": 0
+     }
+    }
+   },
+   "run": 0.6,
+   "said": "All quiet",
+   "volts": {
+    "buzzer.SIG": [
+     0,
+     0.2
+    ]
+   }
+  },
+  {
+   "hold": {
+    "radar": {
+     "sense": {
+      "motion": 1
+     }
+    }
+   },
+   "run": 0.5,
+   "said": "Only the radar",
+   "unsaid": "SOMEBODY",
+   "lit": {
+    "zero.0": "#0000ff"
+   }
+  },
+  {
+   "hold": {
+    "radar": {
+     "sense": {
+      "motion": 0
+     }
+    }
+   },
+   "run": 3,
+   "said": "All quiet",
+   "lit": {
+    "zero.0": false
+   }
+  },
+  {
+   "hold": {
+    "warm": {
+     "sense": {
+      "motion": 1
+     }
+    }
+   },
+   "run": 0.5,
+   "said": "Only warmth",
+   "volts": {
+    "buzzer.SIG": [
+     0,
+     0.2
+    ]
+   }
+  },
+  {
+   "hold": {
+    "radar": {
+     "sense": {
+      "motion": 1
+     }
+    }
+   },
+   "run": 0.5,
+   "said": "SOMEBODY IS HERE",
+   "lit": {
+    "zero.0": true
+   },
+   "volts": {
+    "buzzer.SIG": [
+     3,
+     3.4
+    ]
+   }
+  }
+ ]
+}

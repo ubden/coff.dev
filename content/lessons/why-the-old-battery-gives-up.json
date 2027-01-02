@@ -1,0 +1,522 @@
+{
+ "id": "why-the-old-battery-gives-up",
+ "order": 752,
+ "minutes": 25,
+ "topic": "sensors",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Eski pil niçin pes eder?",
+  "en": "Why does the old battery give up?"
+ },
+ "summary": {
+  "tr": "Yaşlı pil boştayken 1,5 volt gösterir ama iş verince çöker; bu devre pilin içindeki direnci ölçer ve yaşını söyler.",
+  "en": "An old battery shows 1.5 volts while it rests but sags as soon as it has to work; this circuit measures the resistance inside it."
+ },
+ "project": {
+  "format": 1,
+  "name": "Why does the old battery give up?",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "stm",
+    "item": "weact/black-pill-f401cc",
+    "at": [
+     87.61,
+     -57.295
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "meter",
+    "item": "generic/ina219-module",
+    "at": [
+     96.98,
+     11.51
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "age",
+    "item": "generic/resistor",
+    "at": [
+     153.53,
+     31.7
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 1
+    }
+   },
+   {
+    "uid": "load",
+    "item": "generic/resistor",
+    "at": [
+     125.59,
+     31.7
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 10
+    }
+   },
+   {
+    "uid": "work",
+    "item": "generic/push-button-6mm",
+    "at": [
+     135.75,
+     22.49
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "cell",
+    "item": "generic/battery-aa-1",
+    "at": [
+     138.405,
+     -46.54
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "oled",
+    "item": "generic/ssd1306-128x64-i2c",
+    "at": [
+     98.35,
+     69.8
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "stm",
+     "3V3_1"
+    ],
+    "to": [
+     "bb",
+     "R+14"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "stm",
+     "GND1"
+    ],
+    "to": [
+     "bb",
+     "R-13"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "L+19"
+    ],
+    "to": [
+     "bb",
+     "R+19"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "L-20"
+    ],
+    "to": [
+     "bb",
+     "R-20"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a5"
+    ],
+    "to": [
+     "bb",
+     "L+4"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "a6"
+    ],
+    "to": [
+     "bb",
+     "L-5"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "stm",
+     "PB6"
+    ],
+    "to": [
+     "bb",
+     "j1"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "f1"
+    ],
+    "to": [
+     "bb",
+     "e1"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "a1"
+    ],
+    "to": [
+     "bb",
+     "a7"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "stm",
+     "PB7"
+    ],
+    "to": [
+     "bb",
+     "j2"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "f2"
+    ],
+    "to": [
+     "bb",
+     "e2"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "a2"
+    ],
+    "to": [
+     "bb",
+     "a8"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "b7"
+    ],
+    "to": [
+     "oled",
+     "SCL"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "b8"
+    ],
+    "to": [
+     "oled",
+     "SDA"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "bb",
+     "L+3"
+    ],
+    "to": [
+     "oled",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "bb",
+     "L-2"
+    ],
+    "to": [
+     "oled",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "cell",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "j29"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w18",
+    "from": [
+     "bb",
+     "f29"
+    ],
+    "to": [
+     "bb",
+     "e29"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w19",
+    "from": [
+     "cell",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "R-22"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w20",
+    "from": [
+     "bb",
+     "a25"
+    ],
+    "to": [
+     "bb",
+     "a10"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w21",
+    "from": [
+     "bb",
+     "a9"
+    ],
+    "to": [
+     "bb",
+     "a14"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w22",
+    "from": [
+     "bb",
+     "a20"
+    ],
+    "to": [
+     "bb",
+     "L-16"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Pilin içinde bir direnç saklıdır",
+    "en": "A resistor hides in the battery"
+   },
+   "text": {
+    "tr": "Her pilin içinde gözle görülmeyen bir direnç vardır: iç direnç. Yeni bir AA pilde 0,2 ohm kadardır, pil yaşlandıkça büyür. Akım çekmezsen hiç belli olmaz. Masadaki 1 ohm'luk direnç yaşlı bir pili oynar; gerçek devrede onu takma, pili doğrudan VIN+ ucuna bağla.",
+    "en": "Every battery has a resistance inside that you cannot see. In a fresh AA cell it is about 0.2 ohms, and it grows as the cell gets old. As long as no current flows you do not notice it. Here a 1 ohm resistor plays the old cell; in the real circuit leave it out and connect the cell straight to VIN+."
+   },
+   "pins": [
+    [
+     "cell",
+     "+"
+    ],
+    [
+     "cell",
+     "-"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Ona bir iş ver",
+    "en": "Give it some work"
+   },
+   "text": {
+    "tr": "Düğmeye basınca pil 10 ohm'luk dirence akım verir: yaklaşık 134 miliamper, küçük bir fener kadar. INA219 hem akımı hem gerilimi aynı anda ölçer. Direnç ısınır; düğmeye birkaç saniyeden uzun basma.",
+    "en": "Press the button and the cell feeds a 10 ohm resistor with about 134 milliamps, as much as a small torch needs. The INA219 measures the current and the voltage at the same moment. The resistor gets warm, so do not press for more than a few seconds."
+   },
+   "pins": [
+    [
+     "work",
+     "1"
+    ],
+    [
+     "work",
+     "2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Farkı akıma böl",
+    "en": "Divide the drop by the current"
+   },
+   "text": {
+    "tr": "Boşta 1,50 V, çalışırken 1,36 V. Ohm yasası: kaybolan 0,143 V ÷ 0,134 A = 1,07 ohm. Bunun 1 ohm'u pilin içindedir, kalanı kablolarda ve breadboard'un deliklerinde. Yarım amper isteyen bir fenerde bu pil yarım volt kaybeder ve fener sönük yanar.",
+    "en": "At rest 1.50 V, at work 1.36 V. Ohm's law: the missing 0.143 V ÷ 0.134 A = 1.07 ohms. One ohm of it is inside the cell, the rest is in the wires and the holes of the breadboard. In a torch that wants half an amp this cell would lose half a volt, and the light is dim."
+   },
+   "pins": [
+    [
+     "meter",
+     "VIN+2"
+    ],
+    [
+     "meter",
+     "VIN-2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Gençleştir",
+    "en": "Make it young again"
+   },
+   "text": {
+    "tr": "e29'daki turuncu kabloyu e25'e taşı ve yeniden bas: akım artık 1 ohm'luk dirençten geçmez, ekranda GENC yazar. Boştaki gerilim ise aynı kalır; voltmetrenin \"1,5 V, pil iyi\" demesine bu yüzden güvenme. Eski pili duvar saatine tak: saat çok az akım ister, orada aylarca çalışır.",
+    "en": "Move the orange wire from e29 to e25 and press again: the current no longer passes the 1 ohm resistor and the display says YOUNG. The voltage at rest stays the same, and that is why you should not trust a voltmeter that says \"1.5 V, fine\". Put the old cell into a wall clock: a clock needs very little current and runs on it for months."
+   },
+   "pins": [
+    [
+     "bb",
+     "e29"
+    ],
+    [
+     "bb",
+     "e25"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <Wire.h>\n#include <Adafruit_GFX.h>\n#include <Adafruit_SSD1306.h>\n#include <Adafruit_INA219.h>\n\nAdafruit_SSD1306 screen(128, 64, &Wire, -1);\nAdafruit_INA219 meter;\nfloat rest = 0;                        // pil boştayken gerilim\nbool done = false;\n\nvoid setup() {\n  Serial.begin(115200);\n  meter.begin();\n  screen.begin(SSD1306_SWITCHCAPVCC, 0x3C);\n  screen.setTextColor(SSD1306_WHITE);\n}\n\nvoid line(int y, const char *name, float value, const char *unit) {\n  screen.setCursor(0, y);\n  screen.print(name);\n  screen.print(value, 2);\n  screen.print(unit);\n}\n\nvoid loop() {\n  float volts = meter.getBusVoltage_V() + meter.getShuntVoltage_mV() / 1000;     // pilin ucundaki gerilim\n  float amps = meter.getCurrent_mA() / 1000;\n\n  if (amps < 0.01) {                   // düğmeye basılmıyor\n    rest = volts;\n    done = false;\n  } else if (!done) {\n    delay(200);                        // gerilim otursun\n    volts = meter.getBusVoltage_V() + meter.getShuntVoltage_mV() / 1000;\n    amps = meter.getCurrent_mA() / 1000;\n    float inside = (rest - volts) / amps;\n    const char *verdict = inside < 0.4 ? \"GENC\" : inside < 0.8 ? \"ORTA YASLI\" : \"YASLI\";\n\n    screen.clearDisplay();\n    line(0, \"Bosta    \", rest, \" V\");\n    line(14, \"Calisirken \", volts, \" V\");\n    line(28, \"Ic direnc \", inside, \" ohm\");\n    screen.setTextSize(2);\n    screen.setCursor(0, 46);\n    screen.print(verdict);\n    screen.setTextSize(1);\n    screen.display();\n    Serial.println(String(rest, 2) + \" V, \" + String(volts, 2) + \" V, \" + String(inside, 2) + \" ohm, \" + verdict);\n    done = true;\n  }\n  delay(50);\n}\n",
+  "en": "#include <Wire.h>\n#include <Adafruit_GFX.h>\n#include <Adafruit_SSD1306.h>\n#include <Adafruit_INA219.h>\n\nAdafruit_SSD1306 screen(128, 64, &Wire, -1);\nAdafruit_INA219 meter;\nfloat rest = 0;                        // the voltage while the cell rests\nbool done = false;\n\nvoid setup() {\n  Serial.begin(115200);\n  meter.begin();\n  screen.begin(SSD1306_SWITCHCAPVCC, 0x3C);\n  screen.setTextColor(SSD1306_WHITE);\n}\n\nvoid line(int y, const char *name, float value, const char *unit) {\n  screen.setCursor(0, y);\n  screen.print(name);\n  screen.print(value, 2);\n  screen.print(unit);\n}\n\nvoid loop() {\n  float volts = meter.getBusVoltage_V() + meter.getShuntVoltage_mV() / 1000;     // the voltage at the cell\n  float amps = meter.getCurrent_mA() / 1000;\n\n  if (amps < 0.01) {                   // the button is not pressed\n    rest = volts;\n    done = false;\n  } else if (!done) {\n    delay(200);                        // let the voltage settle\n    volts = meter.getBusVoltage_V() + meter.getShuntVoltage_mV() / 1000;\n    amps = meter.getCurrent_mA() / 1000;\n    float inside = (rest - volts) / amps;\n    const char *verdict = inside < 0.4 ? \"YOUNG\" : inside < 0.8 ? \"MIDDLE-AGED\" : \"OLD\";\n\n    screen.clearDisplay();\n    line(0, \"At rest  \", rest, \" V\");\n    line(14, \"At work  \", volts, \" V\");\n    line(28, \"Inside   \", inside, \" ohm\");\n    screen.setTextSize(2);\n    screen.setCursor(0, 46);\n    screen.print(verdict);\n    screen.setTextSize(1);\n    screen.display();\n    Serial.println(String(rest, 2) + \" V, \" + String(volts, 2) + \" V, \" + String(inside, 2) + \" ohm, \" + verdict);\n    done = true;\n  }\n  delay(50);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Üç pilli bir fenerde bir pil yaşlı, ikisi yeni. Ne olur?",
+    "en": "A torch has three cells in a row: one old, two fresh. What happens?"
+   },
+   "answer": {
+    "tr": "Aynı akım üçünün de içinden geçer; yaşlı pilin iç direnci bütün fenerin ışığını kısar. Bu yüzden pillerin hepsi birlikte değiştirilir, eskiyle yeni karıştırılmaz.",
+    "en": "The same current flows through all three, and the resistance inside the old one dims the whole torch. That is why you change all batteries together and never mix old and new ones."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 1,
+   "unsaid": "ohm",
+   "milliamps": {
+    "cell.+": [
+     -1,
+     1
+    ]
+   }
+  },
+  {
+   "hold": {
+    "work": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.8,
+   "said": "1.50 V, 1.36 V, 1.07 ohm, OLD",
+   "milliamps": {
+    "cell.+": [
+     -140,
+     -130
+    ]
+   },
+   "volts": {
+    "meter.VIN+2": [
+     1.34,
+     1.38
+    ]
+   },
+   "drawn": {
+    "oled": [
+     4,
+     30
+    ]
+   }
+  },
+  {
+   "hold": {
+    "work": {}
+   },
+   "run": 0.5,
+   "unsaid": "ohm"
+  },
+  {
+   "hold": {
+    "work": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.8,
+   "said": "OLD"
+  }
+ ]
+}

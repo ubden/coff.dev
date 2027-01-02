@@ -1,0 +1,376 @@
+{
+ "id": "sieve-for-prime-numbers",
+ "order": 875,
+ "minutes": 30,
+ "topic": "displays",
+ "level": "middle",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Asal sayı eleği",
+  "en": "A sieve for prime numbers"
+ },
+ "summary": {
+  "tr": "Ekranda 1'den 49'a kadar sayılar durur; her basışta bir sayının katları silinir ve sonunda yalnız asallar kalır.",
+  "en": "The numbers from 1 to 49 stand on the display; each press wipes out the multiples of one, and in the end only the primes are left."
+ },
+ "project": {
+  "format": 1,
+  "name": "A sieve for prime numbers",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-830",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "pico",
+    "item": "raspberry-pi/pico",
+    "at": [
+     16.79,
+     1.15
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "oled",
+    "item": "joy-it/sbc-oled01v2",
+    "at": [
+     24.05,
+     76.6
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "button",
+    "item": "generic/push-button-6mm",
+    "at": [
+     76.87,
+     23.14
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "j5"
+    ],
+    "to": [
+     "bb",
+     "R+3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "a3"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "R+18"
+    ],
+    "to": [
+     "bb",
+     "L+18"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "a6"
+    ],
+    "to": [
+     "oled",
+     "SDA"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a7"
+    ],
+    "to": [
+     "oled",
+     "SCL"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "oled",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "L+6"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "oled",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "L-5"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "b20"
+    ],
+    "to": [
+     "bb",
+     "b30"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "L-25"
+    ],
+    "to": [
+     "bb",
+     "L-26"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "a32"
+    ],
+    "to": [
+     "bb",
+     "L-24"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Ekran ve düğme",
+    "en": "Display and button"
+   },
+   "text": {
+    "tr": "Ekranın SDA ucu GP4'e, SCL ucu GP5'e, düğme GP15'e gider. Öteki üç pini boş bırak.",
+    "en": "SDA of the display goes to GP4, SCL to GP5 and the button to GP15. Leave its other three pins free."
+   },
+   "pins": [
+    [
+     "oled",
+     "SDA"
+    ],
+    [
+     "oled",
+     "SCL"
+    ],
+    [
+     "button",
+     "1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "2 kalır, katları gider",
+    "en": "2 stays, its multiples go"
+   },
+   "text": {
+    "tr": "Düğmeye bas. 2 yerinde kalır; 4, 6, 8 ve bütün öteki çift sayılar silinir. Çünkü hepsi 2'ye bölünür, asal olamazlar.",
+    "en": "Press the button. 2 stays where it is; 4, 6, 8 and all the other even numbers are wiped out. They can be divided by 2, so they are not prime."
+   },
+   "pins": [
+    [
+     "button",
+     "1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Sıradaki sayı",
+    "en": "The next number"
+   },
+   "text": {
+    "tr": "Silinmemiş sıradaki sayı 3'tür: katları silinir. 4 zaten gitti, sıra 5'te, sonra 7'de. Hiç bölme yapmıyoruz, yalnız ileri sayıyoruz.",
+    "en": "The next number still there is 3: wipe out its multiples. 4 is gone already, so 5 is next and then 7. We never divide, we only count ahead."
+   }
+  },
+  {
+   "title": {
+    "tr": "Neden 7'de biter?",
+    "en": "Why does it end at 7?"
+   },
+   "text": {
+    "tr": "Sıradaki 11'in katları 22, 33 ve 44'tür; hepsi daha önce 2 ya da 3 ile silindi. 49'a kadar 7'ye bakmak yeter, çünkü 7 x 7 = 49. Kalanların hepsi asaldır.",
+    "en": "The multiples of 11, the next one, are 22, 33 and 44, and 2 or 3 have wiped them out before. Up to 49 it is enough to go as far as 7, because 7 x 7 = 49. All that are left are prime."
+   }
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "from time import sleep_ms\nfrom machine import I2C, Pin\nfrom ssd1306 import SSD1306_I2C\n\nLAST = 49\n\noled = SSD1306_I2C(128, 64, I2C(0, sda=Pin(4), scl=Pin(5), freq=400000))\nbutton = Pin(15, Pin.IN, Pin.PULL_UP)\n\n\ndef draw(n, text):\n    row, column = divmod(n - 1, 7)\n    oled.fill_rect(column * 18, row * 9, 18, 9, 0)\n    oled.text(text, column * 18, row * 9)\n\n\nwhile True:\n    there = [True] * (LAST + 1)\n    there[0] = there[1] = False  # 1 asal değildir\n    for n in range(1, LAST + 1):\n        draw(n, str(n) if there[n] else \"\")\n    oled.show()\n\n    for n in range(2, LAST + 1):\n        if n * n > LAST:\n            break\n        if not there[n]:\n            continue\n        while button.value():\n            sleep_ms(5)\n        print(\"Kalan\", n, \", silinen\", list(range(2 * n, LAST + 1, n)))\n        for multiple in range(2 * n, LAST + 1, n):\n            there[multiple] = False\n            draw(multiple, \"\")\n            oled.show()\n            sleep_ms(50)\n        while not button.value():\n            sleep_ms(5)\n\n    print(\"Asallar:\", [n for n in range(LAST + 1) if there[n]])\n    while button.value():\n        sleep_ms(5)\n    while not button.value():\n        sleep_ms(5)\n",
+  "en": "from time import sleep_ms\nfrom machine import I2C, Pin\nfrom ssd1306 import SSD1306_I2C\n\nLAST = 49\n\noled = SSD1306_I2C(128, 64, I2C(0, sda=Pin(4), scl=Pin(5), freq=400000))\nbutton = Pin(15, Pin.IN, Pin.PULL_UP)\n\n\ndef draw(n, text):\n    row, column = divmod(n - 1, 7)\n    oled.fill_rect(column * 18, row * 9, 18, 9, 0)\n    oled.text(text, column * 18, row * 9)\n\n\nwhile True:\n    there = [True] * (LAST + 1)\n    there[0] = there[1] = False  # 1 is not prime\n    for n in range(1, LAST + 1):\n        draw(n, str(n) if there[n] else \"\")\n    oled.show()\n\n    for n in range(2, LAST + 1):\n        if n * n > LAST:\n            break\n        if not there[n]:\n            continue\n        while button.value():\n            sleep_ms(5)\n        print(\"Keep\", n, \"and wipe out\", list(range(2 * n, LAST + 1, n)))\n        for multiple in range(2 * n, LAST + 1, n):\n            there[multiple] = False\n            draw(multiple, \"\")\n            oled.show()\n            sleep_ms(50)\n        while not button.value():\n            sleep_ms(5)\n\n    print(\"Primes:\", [n for n in range(LAST + 1) if there[n]])\n    while button.value():\n        sleep_ms(5)\n    while not button.value():\n        sleep_ms(5)\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "100'e kadar asal sayıları bulmak için hangi sayıların katlarını silmen gerekir?",
+    "en": "Which multiples must you wipe out to find all primes up to 100?"
+   },
+   "answer": {
+    "tr": "Yine yalnız 2, 3, 5 ve 7'nin. Çünkü 10 x 10 = 100 ve 7'den sonraki asal 11'dir. 121'den (11 x 11) başlayarak 11'e de gerek olur.",
+    "en": "Again only those of 2, 3, 5 and 7. For 10 x 10 = 100, and the next prime after 7 is 11. You need 11 only from 121 on, which is 11 x 11."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.5,
+   "drawn": {
+    "oled": [
+     10,
+     35
+    ]
+   },
+   "unsaid": "Keep"
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1,
+   "said": [
+    "Keep 2",
+    "4, 6, 8"
+   ]
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 2,
+   "changed": [
+    "oled"
+   ],
+   "unsaid": "Primes"
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1,
+   "said": [
+    "Keep 3",
+    "6, 9, 12"
+   ]
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 2,
+   "changed": [
+    "oled"
+   ],
+   "unsaid": "Primes"
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1,
+   "said": [
+    "Keep 5",
+    "10, 15, 20"
+   ]
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 2,
+   "changed": [
+    "oled"
+   ],
+   "unsaid": "Primes"
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1,
+   "said": [
+    "Keep 7",
+    "14, 21, 28, 35, 42, 49"
+   ]
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 2,
+   "changed": [
+    "oled"
+   ],
+   "said": "Primes: [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47]"
+  },
+  {
+   "run": 0.2,
+   "drawn": {
+    "oled": [
+     4,
+     15
+    ]
+   }
+  }
+ ]
+}

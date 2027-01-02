@@ -1,0 +1,322 @@
+{
+ "id": "three-waves-make-zero",
+ "order": 724,
+ "minutes": 25,
+ "topic": "power",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Üç dalga birbirini siler",
+  "en": "Three waves cancel out"
+ },
+ "summary": {
+  "tr": "Üç dalga aynı noktada buluşur ve nokta hiç kıpırdamaz; fabrikalara elektriğin dönüş teli olmadan gitmesinin sırrı budur.",
+  "en": "Three waves meet in one point, and the point does not move at all: that is why power lines reach a factory without a wire back."
+ },
+ "project": {
+  "format": 1,
+  "name": "Three waves cancel out",
+  "items": [
+   {
+    "uid": "nucleo",
+    "item": "stmicroelectronics/nucleo-f303k8",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     44.54,
+     -26.175
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     61.81,
+     8.565
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 100000
+    }
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     71.97,
+     6.025
+    ],
+    "rot": 180,
+    "props": {
+     "ohms": 100000
+    }
+   },
+   {
+    "uid": "r3",
+    "item": "generic/resistor",
+    "at": [
+     92.29,
+     8.565
+    ],
+    "rot": 180,
+    "props": {
+     "ohms": 100000
+    }
+   },
+   {
+    "uid": "cut",
+    "item": "generic/slide-switch",
+    "at": [
+     99.79,
+     -2.515
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "nucleo",
+     "A3"
+    ],
+    "to": [
+     "bb",
+     "a6"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "nucleo",
+     "A4"
+    ],
+    "to": [
+     "bb",
+     "a14"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "nucleo",
+     "A5"
+    ],
+    "to": [
+     "bb",
+     "a23"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "b10"
+    ],
+    "to": [
+     "bb",
+     "b18"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "nucleo",
+     "A0"
+    ],
+    "to": [
+     "bb",
+     "a10"
+    ],
+    "color": "purple"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Neden bu kart?",
+    "en": "Why this board?"
+   },
+   "text": {
+    "tr": "Bu iş için aynı anda üç gerçek gerilim gerekir. Nucleo-F303K8 bir Nano boyundadır ama A3, A4 ve A5 pinleri 0 ile 3,3 V arasında istediğin gerilimi verir. Uno'da böyle tek bir pin bile yoktur.",
+    "en": "The job needs three real voltages at once. The Nucleo-F303K8 is as small as a Nano, but its pins A3, A4 and A5 give any voltage between 0 and 3.3 V. An Uno has not one pin of that kind."
+   },
+   "pins": [
+    [
+     "nucleo",
+     "A3"
+    ],
+    [
+     "nucleo",
+     "A4"
+    ],
+    [
+     "nucleo",
+     "A5"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Yıldız noktası",
+    "en": "The star point"
+   },
+   "text": {
+    "tr": "Her dalga 100 kΩ'luk bir dirençten geçer ve üçü 10. sütunda buluşur; A0 o noktayı ölçer. Dirençler büyük, çünkü A4 ve A5 çok zayıf çıkışlardır: 1 kΩ onların dalgasını ezerdi. A4 ile D4, A5 ile D5 kartın üstünde birleşiktir; D4 ve D5'i boş bırak.",
+    "en": "Each wave goes through 100 kΩ, and the three meet in column 10, where A0 measures them. The resistors are large because A4 and A5 are very weak outputs: 1 kΩ would squash their waves. On the board A4 is joined to D4 and A5 to D5; leave D4 and D5 empty."
+   },
+   "pins": [
+    [
+     "r1",
+     "2"
+    ],
+    [
+     "r2",
+     "2"
+    ],
+    [
+     "r3",
+     "2"
+    ],
+    [
+     "nucleo",
+     "A0"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Üçte bir tur geriden",
+    "en": "A third of a turn behind"
+   },
+   "text": {
+    "tr": "Üç dalga aynıdır, yalnız her biri öncekinden üçte bir tur sonra gelir. Biri yukarı çıkarken öbür ikisi tam o kadar aşağı iner. Seri çizicide üç dalga ve ortada düz bir çizgi görürsün.",
+    "en": "The three waves are alike, only each of them comes a third of a turn after the one before. While one goes up, the other two go down by just as much. The serial plotter shows three waves and a flat line in the middle."
+   },
+   "pins": [
+    [
+     "nucleo",
+     "A0"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Bir teli kopar",
+    "en": "Cut one wire"
+   },
+   "text": {
+    "tr": "Anahtarı kaydır: A5'in yolu açılır ve düz çizgi dalgalanmaya başlar. Bir evde lambaların bir kısmı çok parlak, bir kısmı sönük yanıyorsa orada da bu nokta kaymıştır: ana şalteri indir ve elektrikçi çağır.",
+    "en": "Move the switch: the way of A5 is open, and the flat line begins to swing. When some lamps in a house are far too bright and others dim, this point has shifted there too: switch off the main breaker and call an electrician."
+   },
+   "pins": [
+    [
+     "cut",
+     "1"
+    ],
+    [
+     "cut",
+     "2"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "const int WAVES[3] = {A3, A4, A5};\nconst int STAR = A0;\n\nvoid setup() {\n  Serial.begin(115200);\n  analogReadResolution(12);\n  analogWriteResolution(12);\n}\n\nvoid loop() {\n  float turn = millis() / 2000.0;               // iki saniyede bir tur\n  for (int i = 0; i < 3; i++) {\n    int level = 2048 + 1500 * sin(2 * PI * (turn - i / 3.0));\n    analogWrite(WAVES[i], level);\n    Serial.print(level * 3.3 / 4095);\n    Serial.print(' ');\n  }\n  Serial.println(analogRead(STAR) * 3.3 / 4095);\n  delay(20);\n}\n",
+  "en": "const int WAVES[3] = {A3, A4, A5};\nconst int STAR = A0;\n\nvoid setup() {\n  Serial.begin(115200);\n  analogReadResolution(12);\n  analogWriteResolution(12);\n}\n\nvoid loop() {\n  float turn = millis() / 2000.0;               // one turn in two seconds\n  for (int i = 0; i < 3; i++) {\n    int level = 2048 + 1500 * sin(2 * PI * (turn - i / 3.0));\n    analogWrite(WAVES[i], level);\n    Serial.print(level * 3.3 / 4095);\n    Serial.print(' ');\n  }\n  Serial.println(analogRead(STAR) * 3.3 / 4095);\n  delay(20);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Bu neden para kazandırır?",
+    "en": "Why does this save money?"
+   },
+   "answer": {
+    "tr": "Ortadaki nokta kıpırdamıyorsa dönüş telinden akım geçmez, o teli çekmek gerekmez. Direklerde üç telin yan yana gitmesi bundandır: üç tel, altı telin işini görür.",
+    "en": "If the point in the middle does not move, no current flows in a wire back, so nobody has to build that wire. That is why you see wires in threes on the pylons: three of them do the work of six."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.5,
+   "volts": {
+    "nucleo.A3": [
+     2.8,
+     2.9
+    ],
+    "nucleo.A0": [
+     1.6,
+     1.7
+    ]
+   }
+  },
+  {
+   "run": 0.4,
+   "volts": {
+    "nucleo.A0": [
+     1.6,
+     1.7
+    ]
+   }
+  },
+  {
+   "run": 0.6,
+   "volts": {
+    "nucleo.A3": [
+     0.4,
+     0.5
+    ],
+    "nucleo.A0": [
+     1.6,
+     1.7
+    ]
+   }
+  },
+  {
+   "hold": {
+    "cut": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 1,
+   "volts": {
+    "nucleo.A3": [
+     2.8,
+     2.9
+    ],
+    "nucleo.A0": [
+     1.9,
+     2.1
+    ]
+   }
+  },
+  {
+   "run": 1,
+   "volts": {
+    "nucleo.A3": [
+     0.4,
+     0.5
+    ],
+    "nucleo.A0": [
+     1.2,
+     1.4
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,543 @@
+{
+ "id": "kilometres-for-a-lifetime",
+ "order": 784,
+ "minutes": 50,
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Ömürlük kilometre sayacı",
+  "en": "A kilometre counter for life"
+ },
+ "summary": {
+  "tr": "Bisikletin her tekerlek turunu kalıcı belleğe yazar. Yazdıkça eskiyen belleği yormamak için her kaydı sıradaki yere koyar.",
+  "en": "It writes every turn of your bicycle wheel into a memory that needs no power. Writing wears a memory out, so each record goes to the next place."
+ },
+ "project": {
+  "format": 1,
+  "name": "A kilometre counter for life",
+  "items": [
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "reed",
+    "item": "sunfounder/reed-switch-module",
+    "at": [
+     93.5,
+     78.3
+    ],
+    "rot": 90
+   },
+   {
+    "uid": "store",
+    "item": "joy-it/com-eeprom-32",
+    "at": [
+     101.5,
+     -59.5
+    ],
+    "rot": 180
+   },
+   {
+    "uid": "oled",
+    "item": "generic/ssd1306-128x32-i2c",
+    "at": [
+     131,
+     -51.5
+    ],
+    "rot": 270
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "uno",
+     "5V"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "uno",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "L+25"
+    ],
+    "to": [
+     "bb",
+     "R+25"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "L-24"
+    ],
+    "to": [
+     "bb",
+     "R-24"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "uno",
+     "SDA"
+    ],
+    "to": [
+     "bb",
+     "j12"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "uno",
+     "SCL"
+    ],
+    "to": [
+     "bb",
+     "j13"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "store",
+     "SDA"
+    ],
+    "to": [
+     "bb",
+     "h12"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "store",
+     "SCL"
+    ],
+    "to": [
+     "bb",
+     "h13"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "store",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "R+11"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "store",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "R-4"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "oled",
+     "SDA"
+    ],
+    "to": [
+     "bb",
+     "g12"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "oled",
+     "SCL"
+    ],
+    "to": [
+     "bb",
+     "g13"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "oled",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "R+16"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "oled",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "R-18"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "reed",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "L+5"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "reed",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "L-4"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "reed",
+     "SIG"
+    ],
+    "to": [
+     "bb",
+     "a8"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w18",
+    "from": [
+     "bb",
+     "e8"
+    ],
+    "to": [
+     "bb",
+     "f8"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w19",
+    "from": [
+     "bb",
+     "j8"
+    ],
+    "to": [
+     "uno",
+     "D2"
+    ],
+    "color": "yellow"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Bir tur, bir mıknatıs",
+    "en": "One turn, one magnet"
+   },
+   "text": {
+    "tr": "Jant teline küçük bir mıknatıs, çatala da bu modülü tak. Mıknatıs geçerken camın içindeki iki ince metal birbirine değer. Tekerlek bir turda 2,10 m yol alır; kendi tekerleğini yerde ölç ve AROUND satırına yaz.",
+    "en": "Fix a small magnet to a spoke and this module to the fork. When the magnet passes, two thin pieces of metal inside the glass touch. One turn takes you 2.10 m; measure your own wheel on the ground and put it into the line AROUND."
+   },
+   "pins": [
+    [
+     "reed",
+     "SIG"
+    ],
+    [
+     "reed",
+     "VCC"
+    ],
+    [
+     "reed",
+     "GND"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Bellek de eskir",
+    "en": "A memory wears out too"
+   },
+   "text": {
+    "tr": "EEPROM'un bir hücresi yaklaşık 1 milyon kez yazılabilir. Her turu aynı yere yazarsan bellek 1 000 000 x 2,1 m = 2100 km sonra biter. Birçok bisiklet bunu bir yılda yapar.",
+    "en": "A cell of an EEPROM can be written about a million times. Write every turn to the same place, and the memory is worn out after 1,000,000 x 2.1 m = 2100 km. Many bicycles do that in a year."
+   },
+   "pins": [
+    [
+     "store",
+     "VCC"
+    ],
+    [
+     "store",
+     "GND"
+    ],
+    [
+     "store",
+     "SDA"
+    ],
+    [
+     "store",
+     "SCL"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Yükü paylaştır",
+    "en": "Share the work"
+   },
+   "text": {
+    "tr": "Çipte 64 baytlık 512 sayfa vardır. Program her kaydı bir sonraki sayfaya yazar, sonuncudan sonra başa döner. Yorgunluk 512 yere bölünür: 512 x 2100 km, 1 milyon km'den fazla eder. Ay'a gidip dönmek 770 000 km'dir.",
+    "en": "The chip has 512 pages of 64 bytes. The program puts each record into the next page and after the last one begins again. The wear is shared by 512 places: 512 x 2100 km is more than a million km. To the Moon and back is 770,000 km."
+   },
+   "pins": [
+    [
+     "store",
+     "SDA"
+    ],
+    [
+     "store",
+     "SCL"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Son kayıt hangisi?",
+    "en": "Which record is the last?"
+   },
+   "text": {
+    "tr": "Açılışta program 512 sayfanın hepsine bakar. Turlar hep arttığı için en büyük sayı en yenisidir. Hiç yazılmamış sayfada bütün bitler 1'dir; onlar atlanır.",
+    "en": "At the start the program looks at all 512 pages. The turns only ever grow, so the biggest number is the newest. In a page that was never written all bits are 1, and it is skipped."
+   },
+   "pins": [
+    [
+     "store",
+     "SCL"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Hiçbir turu kaçırma",
+    "en": "Miss no turn"
+   },
+   "text": {
+    "tr": "Saatte 30 km hızda tekerlek saniyede 4 kez döner, mıknatıs ise bir an görünür. Bu yüzden D2 programı keser ve count hemen çalışır, ekran çizilirken bile. 50 ms kuralı, titreyen kontağın bir turu iki saymasını önler.",
+    "en": "At 30 km/h the wheel turns 4 times a second, and the magnet is there only for a moment. So D2 interrupts the program and count runs at once, even while the display is being drawn. The rule of 50 ms stops a bouncing contact from counting one turn twice."
+   },
+   "pins": [
+    [
+     "uno",
+     "D2"
+    ],
+    [
+     "reed",
+     "SIG"
+    ],
+    [
+     "oled",
+     "SDA"
+    ],
+    [
+     "oled",
+     "SCL"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <Wire.h>\n#include <SparkFun_External_EEPROM.h>\n#include <Adafruit_GFX.h>\n#include <Adafruit_SSD1306.h>\n\nconst int REED = 2;\nconst float AROUND = 2.10;             // bir turda metre\nconst int PLACES = 512;\nconst int PAGE = 64;                   // bir sayfada bayt\nconst uint32_t EMPTY = 0xFFFFFFFF;     // hiç yazılmamış\n\nExternalEEPROM store;\nAdafruit_SSD1306 oled(128, 32, &Wire, -1);\n\nvolatile uint32_t turns = 0;           // volatile: kesme de değiştirir\nvolatile unsigned long lastPass = 0;\nuint32_t saved = 0;\nint place = 0;                         // sıradaki kaydın yeri\n\nvoid count() {\n  if (millis() - lastPass < 50) return;\n  lastPass = millis();\n  turns++;\n}\n\nvoid findLast() {\n  for (int i = 0; i < PLACES; i++) {\n    uint32_t value;\n    store.get((uint32_t)i * PAGE, value);\n    if (value != EMPTY && value > saved) {\n      saved = value;\n      place = (i + 1) % PLACES;\n    }\n  }\n  turns = saved;\n}\n\nvoid show() {\n  oled.clearDisplay();\n  oled.setTextColor(SSD1306_WHITE);\n  oled.setTextSize(2);\n  oled.setCursor(0, 8);\n  oled.print(saved * AROUND / 1000, 2);\n  oled.print(\" km\");\n  oled.display();\n}\n\nvoid setup() {\n  Serial.begin(9600);\n  Wire.begin();\n  store.setMemoryType(256);\n  if (!store.begin(0x50)) Serial.println(\"Bellek cevap vermiyor\");\n  oled.begin(SSD1306_SWITCHCAPVCC, 0x3C);\n  findLast();\n  Serial.print(\"Bulunan tur: \");\n  Serial.println(saved);\n  show();\n  pinMode(REED, INPUT);\n  attachInterrupt(digitalPinToInterrupt(REED), count, FALLING);\n}\n\nvoid loop() {\n  noInterrupts();                      // dört bayt okunurken araya girilmesin\n  uint32_t now = turns;\n  interrupts();\n  if (now == saved) return;\n\n  saved = now;\n  store.put((uint32_t)place * PAGE, saved);\n  Serial.print(saved);\n  Serial.print(\". tur, yer \");\n  Serial.println(place);\n  place = (place + 1) % PLACES;\n  show();\n}\n",
+  "en": "#include <Wire.h>\n#include <SparkFun_External_EEPROM.h>\n#include <Adafruit_GFX.h>\n#include <Adafruit_SSD1306.h>\n\nconst int REED = 2;\nconst float AROUND = 2.10;             // metres in one turn\nconst int PLACES = 512;\nconst int PAGE = 64;                   // bytes in a page\nconst uint32_t EMPTY = 0xFFFFFFFF;     // never written\n\nExternalEEPROM store;\nAdafruit_SSD1306 oled(128, 32, &Wire, -1);\n\nvolatile uint32_t turns = 0;           // volatile: the interrupt changes it too\nvolatile unsigned long lastPass = 0;\nuint32_t saved = 0;\nint place = 0;                         // where the next record goes\n\nvoid count() {\n  if (millis() - lastPass < 50) return;\n  lastPass = millis();\n  turns++;\n}\n\nvoid findLast() {\n  for (int i = 0; i < PLACES; i++) {\n    uint32_t value;\n    store.get((uint32_t)i * PAGE, value);\n    if (value != EMPTY && value > saved) {\n      saved = value;\n      place = (i + 1) % PLACES;\n    }\n  }\n  turns = saved;\n}\n\nvoid show() {\n  oled.clearDisplay();\n  oled.setTextColor(SSD1306_WHITE);\n  oled.setTextSize(2);\n  oled.setCursor(0, 8);\n  oled.print(saved * AROUND / 1000, 2);\n  oled.print(\" km\");\n  oled.display();\n}\n\nvoid setup() {\n  Serial.begin(9600);\n  Wire.begin();\n  store.setMemoryType(256);\n  if (!store.begin(0x50)) Serial.println(\"The memory does not answer\");\n  oled.begin(SSD1306_SWITCHCAPVCC, 0x3C);\n  findLast();\n  Serial.print(\"Turns found: \");\n  Serial.println(saved);\n  show();\n  pinMode(REED, INPUT);\n  attachInterrupt(digitalPinToInterrupt(REED), count, FALLING);\n}\n\nvoid loop() {\n  noInterrupts();                      // nobody may step in while four bytes are read\n  uint32_t now = turns;\n  interrupts();\n  if (now == saved) return;\n\n  saved = now;\n  store.put((uint32_t)place * PAGE, saved);\n  Serial.print(saved);\n  Serial.print(\" turns, place \");\n  Serial.println(place);\n  place = (place + 1) % PLACES;\n  show();\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Kayıt yazılırken elektrik kesilirse ne kaybedersin?",
+    "en": "What do you lose when the power fails while a record is being written?"
+   },
+   "answer": {
+    "tr": "En çok son turu, yani 2 metreyi. Önceki kayıtlar başka sayfalarda durduğu için zarar görmez. Tek bir yere yazsaydın bütün kilometreler gidebilirdi.",
+    "en": "The last turn at most, so 2 metres. The records before it lie in other pages and are not harmed. With a single place all your kilometres could be gone."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 1.2,
+   "said": "Turns found: 0",
+   "unsaid": "not answer"
+  },
+  {
+   "hold": {
+    "reed": {
+     "sense": {
+      "field": 5
+     }
+    }
+   },
+   "run": 0.05,
+   "said": "1 turns, place 0"
+  },
+  {
+   "hold": {
+    "reed": {
+     "sense": {
+      "field": 0
+     }
+    }
+   },
+   "run": 0.2
+  },
+  {
+   "hold": {
+    "reed": {
+     "sense": {
+      "field": 5
+     }
+    }
+   },
+   "run": 0.05,
+   "said": "2 turns, place 1"
+  },
+  {
+   "hold": {
+    "reed": {
+     "sense": {
+      "field": 0
+     }
+    }
+   },
+   "run": 0.2
+  },
+  {
+   "hold": {
+    "reed": {
+     "sense": {
+      "field": 5
+     }
+    }
+   },
+   "run": 0.05,
+   "said": "3 turns, place 2"
+  },
+  {
+   "hold": {
+    "reed": {
+     "sense": {
+      "field": 0
+     }
+    }
+   },
+   "run": 0.2,
+   "drawn": {
+    "oled": [
+     3,
+     20
+    ]
+   }
+  },
+  {
+   "hold": {
+    "uno": {
+     "pressed": [
+      "RESET"
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "uno": {}
+   },
+   "run": 1.2,
+   "said": "Turns found: 3"
+  },
+  {
+   "hold": {
+    "reed": {
+     "sense": {
+      "field": 5
+     }
+    }
+   },
+   "run": 0.05,
+   "said": "4 turns, place 3"
+  },
+  {
+   "hold": {
+    "reed": {
+     "sense": {
+      "field": 0
+     }
+    }
+   },
+   "run": 0.2
+  }
+ ]
+}

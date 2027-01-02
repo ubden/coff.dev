@@ -14,7 +14,7 @@
 - Bir program birkaç dosyadan oluşabilir; hazır gelmeyen kütüphaneyi `.zip` ya da klasör olarak eklersin. Katalogda olmayan çipi C ile kendin yazarsın.
 - Wokwi projeleri dosyaları, kütüphaneleri ve denemeleriyle açılır, seninki de öyle kaydedilir. Projeyi git için düz dosyalar olarak da saklayabilirsin.
 - Çalışan devreyi kaydet, oynat, paylaştığın sayfanın içine koy. Hafıza kartındaki dosyalar projeyle birlikte gider.
-- 468 örnek ve 17 kit: ekranlar, robotlar, taret, konveyör, WiFi.
+- 592 örnek ve 17 kit: ekranlar, robotlar, taret, konveyör, WiFi.
 - Devreleri terminalde ya da GitHub’da çalıştırıp sına. Claude Code ya da Codex de Coff.dev ile devre kurup çalıştırabilir.
 - İstersen masanın yanında bir yapay zekâ: devre kurar, hatayı bulur, alıştırma verir. Kendi anahtarınla ya da bilgisayarındaki bir modelle çalışır; sen açana kadar kapalıdır. Henüz gerçek hizmetlerle denenmedi.
 - Kendi kartını USB ile bağla, yazdıklarını terminalde oku. Henüz gerçek kartta denenmedi.
@@ -34,7 +34,7 @@
 - A program can have several files, and a library that is not built in is added as a `.zip` or a folder. A chip that is not in the catalogue can be written in C.
 - Projects of Wokwi open with their files, libraries and tests, and yours can be saved as one. For git a project is saved as plain files.
 - Record the running circuit, play it back and put it into the page that you hand on. The files of a memory card travel with the project.
-- 468 examples and 17 kits: displays, robots, a turret, a conveyor belt, WiFi.
+- 592 examples and 17 kits: displays, robots, a turret, a conveyor belt, WiFi.
 - Run and test circuits in a terminal or on GitHub. Claude Code or Codex can build and run circuits with Coff.dev too.
 - An assistant beside the desk if you want one: it builds circuits, finds faults and gives exercises. It works with your own key or with a model on your computer, and it is off until you switch it on. It has not been tried with the real services yet.
 - Connect your own board with USB and read what it writes. This has not been tried with a real board yet.

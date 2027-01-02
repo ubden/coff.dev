@@ -1,0 +1,379 @@
+{
+ "id": "feel-ten-seconds",
+ "order": 872,
+ "minutes": 20,
+ "topic": "light",
+ "level": "first",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "On saniyeyi hisset",
+  "en": "Feel ten seconds"
+ },
+ "summary": {
+  "tr": "İki kişi, iki tuş, saat yok: on saniye dolduğunu sanınca bas. En yakın olan kazanır.",
+  "en": "Two players, two keys and no clock: press when you think that ten seconds are over. The closest wins."
+ },
+ "project": {
+  "format": 1,
+  "name": "Feel ten seconds",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-830",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "pico",
+    "item": "raspberry-pi/pico",
+    "at": [
+     16.79,
+     1.15
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "left",
+    "item": "m5stack/unit-key",
+    "at": [
+     30.55,
+     78.6
+    ],
+    "rot": 180
+   },
+   {
+    "uid": "right",
+    "item": "m5stack/unit-key",
+    "at": [
+     110.55,
+     78.6
+    ],
+    "rot": 180
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "a3"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "R+18"
+    ],
+    "to": [
+     "bb",
+     "L+18"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "j1"
+    ],
+    "to": [
+     "bb",
+     "R+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "a19"
+    ],
+    "to": [
+     "left",
+     "KEY"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a17"
+    ],
+    "to": [
+     "left",
+     "LED"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "a20"
+    ],
+    "to": [
+     "right",
+     "KEY"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "a16"
+    ],
+    "to": [
+     "right",
+     "LED"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "left",
+     "5V"
+    ],
+    "to": [
+     "bb",
+     "L+14"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "right",
+     "5V"
+    ],
+    "to": [
+     "bb",
+     "L+39"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "left",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "L-15"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "right",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "L-40"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "L+25"
+    ],
+    "to": [
+     "bb",
+     "L+26"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "L-25"
+    ],
+    "to": [
+     "bb",
+     "L-26"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "İki ışıklı tuş",
+    "en": "Two keys with a light"
+   },
+   "text": {
+    "tr": "Her tuşta bir anahtar ve bir renkli ışık vardır. KEY ucu GP14 ve GP15'e, LED ucu GP13 ve GP12'ye gider.",
+    "en": "Each key holds a switch and a coloured light. KEY goes to GP14 and GP15, LED to GP13 and GP12."
+   },
+   "pins": [
+    [
+     "left",
+     "KEY"
+    ],
+    [
+     "right",
+     "KEY"
+    ],
+    [
+     "left",
+     "LED"
+    ],
+    [
+     "right",
+     "LED"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Başlangıç",
+    "en": "The start"
+   },
+   "text": {
+    "tr": "Biriniz bir tuşa basar. İki ışık da beyaz yanar; sönünce süre başlar. Saate bakmak ve yüksek sesle saymak yasak.",
+    "en": "One of you presses a key. Both lights turn white; when they go out, the time runs. No looking at a clock and no counting aloud."
+   },
+   "pins": [
+    [
+     "left",
+     "KEY"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Kim daha yakın?",
+    "en": "Who is closer?"
+   },
+   "text": {
+    "tr": "Biri 9,2, öbürü 11,5 saniyede bassın. Farklar -0,8 ve +1,5. Erken ya da geç olması önemli değildir, yalnız büyüklüğü sayılır: 0,8 ve 1,5. Matematikte buna mutlak değer denir, programda abs().",
+    "en": "Say one presses at 9.2 and the other at 11.5 seconds. They are off by -0.8 and +1.5. Too early or too late does not matter, only how much: 0.8 and 1.5. In maths this is called the absolute value, in the program abs()."
+   }
+  },
+  {
+   "title": {
+    "tr": "Yeşil kazanır",
+    "en": "Green wins"
+   },
+   "text": {
+    "tr": "Yakın olanın tuşu yeşil, öbürününki kırmızı yanar. Birkaç tur oyna: çoğu insan hep aynı yöne kaçar. Seninki hangisi?",
+    "en": "The key of the closer one turns green, the other one red. Play a few rounds: most people are always off in the same direction. Which is yours?"
+   },
+   "pins": [
+    [
+     "left",
+     "LED"
+    ],
+    [
+     "right",
+     "LED"
+    ]
+   ]
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "from time import sleep, sleep_ms, ticks_diff, ticks_ms\nfrom machine import Pin\nfrom neopixel import NeoPixel\n\nGOAL = 10  # saniye\nNAMES = [\"Sol\", \"Sağ\"]\nkeys = [Pin(14, Pin.IN, Pin.PULL_UP), Pin(15, Pin.IN, Pin.PULL_UP)]\nlights = [NeoPixel(Pin(13), 1), NeoPixel(Pin(12), 1)]\n\n\ndef paint(i, colour):\n    lights[i][0] = colour\n    lights[i].write()\n\n\nwhile True:\n    print(\"Başlamak için bir tuşa bas\")\n    while keys[0].value() and keys[1].value():\n        sleep_ms(10)\n    for i in (0, 1):\n        paint(i, (40, 40, 40))\n    sleep(2)\n    for i in (0, 1):\n        paint(i, (0, 0, 0))\n\n    start = ticks_ms()\n    times = [0, 0]\n    while not all(times):\n        for i in (0, 1):\n            if not times[i] and not keys[i].value():\n                times[i] = ticks_diff(ticks_ms(), start) / 1000\n\n    for i in (0, 1):\n        print(\"{}: {:.1f} s, fark {:+.1f}\".format(NAMES[i], times[i], times[i] - GOAL))\n    winner = 0 if abs(times[0] - GOAL) < abs(times[1] - GOAL) else 1\n    paint(winner, (0, 60, 0))\n    paint(1 - winner, (60, 0, 0))\n    sleep(3)\n",
+  "en": "from time import sleep, sleep_ms, ticks_diff, ticks_ms\nfrom machine import Pin\nfrom neopixel import NeoPixel\n\nGOAL = 10  # seconds\nNAMES = [\"Left\", \"Right\"]\nkeys = [Pin(14, Pin.IN, Pin.PULL_UP), Pin(15, Pin.IN, Pin.PULL_UP)]\nlights = [NeoPixel(Pin(13), 1), NeoPixel(Pin(12), 1)]\n\n\ndef paint(i, colour):\n    lights[i][0] = colour\n    lights[i].write()\n\n\nwhile True:\n    print(\"Press a key to start\")\n    while keys[0].value() and keys[1].value():\n        sleep_ms(10)\n    for i in (0, 1):\n        paint(i, (40, 40, 40))\n    sleep(2)\n    for i in (0, 1):\n        paint(i, (0, 0, 0))\n\n    start = ticks_ms()\n    times = [0, 0]\n    while not all(times):\n        for i in (0, 1):\n            if not times[i] and not keys[i].value():\n                times[i] = ticks_diff(ticks_ms(), start) / 1000\n\n    for i in (0, 1):\n        print(\"{}: {:.1f} s, off by {:+.1f}\".format(NAMES[i], times[i], times[i] - GOAL))\n    winner = 0 if abs(times[0] - GOAL) < abs(times[1] - GOAL) else 1\n    paint(winner, (0, 60, 0))\n    paint(1 - winner, (60, 0, 0))\n    sleep(3)\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "On turda farkların ortalaması 0 çıktı. Bu, iç saatinin çok iyi olduğunu mu gösterir?",
+    "en": "Over ten rounds your differences have an average of 0. Does that mean your inner clock is very good?"
+   },
+   "answer": {
+    "tr": "Hayır. Beş kez +3, beş kez -3 de 0 eder. Önce mutlak değerlerini al, sonra ortalamayı hesapla: 3 saniye.",
+    "en": "No. Five times +3 and five times -3 also make 0. Take the absolute values first and then the average: 3 seconds."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.3,
+   "said": "Press a key to start"
+  },
+  {
+   "hold": {
+    "left": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.2,
+   "lit": {
+    "left.0": true,
+    "right.0": true
+   }
+  },
+  {
+   "hold": {
+    "left": {}
+   },
+   "run": 1.9,
+   "lit": {
+    "left.0": false,
+    "right.0": false
+   }
+  },
+  {
+   "run": 7.5
+  },
+  {
+   "hold": {
+    "left": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.2
+  },
+  {
+   "hold": {
+    "left": {}
+   },
+   "run": 3.7,
+   "unsaid": "off by"
+  },
+  {
+   "hold": {
+    "right": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.3,
+   "said": [
+    "Left: 7.",
+    "off by -2.",
+    "Right: 11.",
+    "off by +1."
+   ],
+   "lit": {
+    "left.0": "#ff0000",
+    "right.0": "#00ff00"
+   }
+  }
+ ]
+}

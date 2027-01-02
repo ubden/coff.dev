@@ -1,0 +1,496 @@
+{
+ "id": "bin-that-opens-for-you",
+ "order": 774,
+ "minutes": 40,
+ "topic": "motors",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Kapağını açan çöp kutusu",
+  "en": "A bin that opens for you"
+ },
+ "summary": {
+  "tr": "Elinde çöple yaklaş, kapak yumuşakça kalkar; uzaklaşınca kendi kapanır. Kapağı kaldıracak servoyu tartıp hesaplayarak seçersin.",
+  "en": "Come near with your rubbish and the lid rises gently; walk away and it closes again. You weigh the lid and work out which servo can lift it."
+ },
+ "project": {
+  "format": 1,
+  "name": "A bin that opens for you",
+  "items": [
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "psu",
+    "item": "mean-well/sga12e05-p1j",
+    "at": [
+     -58,
+     76
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "lid",
+    "item": "towerpro/mg996r",
+    "at": [
+     104,
+     82
+    ],
+    "rot": 180
+   },
+   {
+    "uid": "eyes",
+    "item": "generic/hc-sr04p",
+    "at": [
+     121.5,
+     -40.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "c1",
+    "item": "generic/capacitor-electrolytic",
+    "at": [
+     136.84,
+     42.57
+    ],
+    "rot": 270,
+    "props": {
+     "microfarads": 470
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "psu",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "L+2"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "psu",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "L-3"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "uno",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "uno",
+     "5V"
+    ],
+    "to": [
+     "bb",
+     "a1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "e1"
+    ],
+    "to": [
+     "bb",
+     "R+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "L-25"
+    ],
+    "to": [
+     "bb",
+     "R-25"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "lid",
+     "Signal"
+    ],
+    "to": [
+     "bb",
+     "a9"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "lid",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "L+8"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "lid",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "L-10"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "e9"
+    ],
+    "to": [
+     "bb",
+     "f9"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "uno",
+     "D9"
+    ],
+    "to": [
+     "bb",
+     "j9"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "uno",
+     "D3"
+    ],
+    "to": [
+     "eyes",
+     "Trig"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "uno",
+     "D4"
+    ],
+    "to": [
+     "eyes",
+     "Echo"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "R+15"
+    ],
+    "to": [
+     "eyes",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "bb",
+     "R-19"
+    ],
+    "to": [
+     "eyes",
+     "GND"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Kapak ne kadar ağır?",
+    "en": "How heavy is the lid?"
+   },
+   "text": {
+    "tr": "Kapağı tart: 300 gram olsun. Ağırlık ortası menteşeden 12 cm uzaktaysa servonun 0,3 x 12 = 3,6 kg·cm güce ihtiyacı vardır. Küçük mavi SG90 1,8 verir, kapağı yerinden oynatamaz. MG996R 9,4 verir.",
+    "en": "Weigh the lid, say 300 grams. If its middle is 12 cm away from the hinge, the servo needs 0.3 x 12 = 3.6 kg·cm. The small blue SG90 gives 1.8 and cannot move it. An MG996R gives 9.4."
+   },
+   "pins": [
+    [
+     "lid",
+     "Signal"
+    ],
+    [
+     "lid",
+     "VCC"
+    ],
+    [
+     "lid",
+     "GND"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Güçlü servo çok akım ister",
+    "en": "A strong servo is hungry"
+   },
+   "text": {
+    "tr": "MG996R kalkarken 1,4 A çeker. Bilgisayarın USB girişi 0,5 A verir; kart her açılışta yeniden başlardı. 2,4 A'lik adaptör yalnız servoyu besler, büyük kondansatör de ilk anı yumuşatır.",
+    "en": "An MG996R draws 1.4 A when it starts. A USB port gives 0.5 A, so the board would restart at every opening. The adapter for 2.4 A feeds only the servo, and the big capacitor softens the first moment."
+   },
+   "pins": [
+    [
+     "psu",
+     "+"
+    ],
+    [
+     "psu",
+     "-"
+    ],
+    [
+     "c1",
+     "+"
+    ],
+    [
+     "c1",
+     "-"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "GND'ler birleşir",
+    "en": "Join the GNDs"
+   },
+   "text": {
+    "tr": "Adaptörün eksisi Uno'nun GND'sine de bağlıdır. Bağlı olmasa servo sinyalin 0 mı 1 mi olduğunu anlayamaz. Artılar ise birleşmez: iki ayrı besleme birbirini zorlar.",
+    "en": "The minus of the adapter is joined to the GND of the Uno. Without that the servo cannot tell a 0 from a 1. The pluses stay apart, because two supplies would push against each other."
+   },
+   "pins": [
+    [
+     "uno",
+     "GND2"
+    ],
+    [
+     "psu",
+     "-"
+    ],
+    [
+     "uno",
+     "5V"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "İki kez gör, sonra aç",
+    "en": "See it twice, then open"
+   },
+   "text": {
+    "tr": "Sensör 30 cm'den yakın bir şey görürse hemen inanmaz, 60 ms sonra bir daha bakar. Uçan bir sinek ya da şaşkın bir yankı kapağı açmaz.",
+    "en": "When the sensor sees something closer than 30 cm, the program does not believe it at once and looks again after 60 ms. A passing fly or a stray echo does not open the lid."
+   },
+   "pins": [
+    [
+     "eyes",
+     "Trig"
+    ],
+    [
+     "eyes",
+     "Echo"
+    ],
+    [
+     "uno",
+     "D3"
+    ],
+    [
+     "uno",
+     "D4"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Yumuşak ve sessiz",
+    "en": "Gentle and quiet"
+   },
+   "text": {
+    "tr": "Kapak saniyede 90 derece döner. Kapanınca program servoyu detach() ile bırakır: kapak kendi ağırlığıyla durur, servo vızıldamaz ve ısınmaz. Açıkken bırakmaz, çünkü kapak düşer.",
+    "en": "The lid moves at 90 degrees a second. Once it is shut, detach() lets the servo go: the lid rests by its own weight, and the servo neither hums nor gets warm. While it is open the program keeps hold of it, or the lid would fall."
+   },
+   "pins": [
+    [
+     "uno",
+     "D9"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <Servo.h>\n\nconst int TRIG = 3, ECHO = 4, SERVO = 9;\nconst int SHUT = 10, OPEN = 100;       // kapağın iki yeri, derece\nconst int NEAR = 30;                   // cm\nconst unsigned long STAY = 3000;\n\nServo lid;\nint angle = SHUT;\nunsigned long lastSeen = 0;\n\nlong distance() {\n  digitalWrite(TRIG, HIGH);\n  delayMicroseconds(10);\n  digitalWrite(TRIG, LOW);\n  long time = pulseIn(ECHO, HIGH, 30000);\n  return time == 0 ? 400 : time / 58;  // yankı yoksa çok uzak\n}\n\nbool someoneNear() {\n  if (distance() >= NEAR) return false;\n  delay(60);                           // eski yankı sönsün\n  return distance() < NEAR;\n}\n\nvoid moveTo(int goal) {\n  if (!lid.attached()) {\n    lid.attach(SERVO, 500, 2500);\n    lid.write(angle);                  // bıraktığı yerden başlasın\n  }\n  while (angle != goal) {\n    angle += goal > angle ? 1 : -1;\n    lid.write(angle);\n    delay(11);\n  }\n}\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(TRIG, OUTPUT);\n  pinMode(ECHO, INPUT);\n  moveTo(SHUT);\n  delay(1000);\n  lid.detach();\n}\n\nvoid loop() {\n  if (someoneNear()) {\n    lastSeen = millis();\n    if (angle == SHUT) {\n      moveTo(OPEN);\n      Serial.println(\"Açık\");\n    }\n  }\n  if (angle == OPEN && millis() - lastSeen > STAY) {\n    moveTo(SHUT);\n    delay(300);\n    lid.detach();\n    Serial.println(\"Kapalı\");\n  }\n  delay(60);\n}\n",
+  "en": "#include <Servo.h>\n\nconst int TRIG = 3, ECHO = 4, SERVO = 9;\nconst int SHUT = 10, OPEN = 100;       // the two places of the lid, degrees\nconst int NEAR = 30;                   // cm\nconst unsigned long STAY = 3000;\n\nServo lid;\nint angle = SHUT;\nunsigned long lastSeen = 0;\n\nlong distance() {\n  digitalWrite(TRIG, HIGH);\n  delayMicroseconds(10);\n  digitalWrite(TRIG, LOW);\n  long time = pulseIn(ECHO, HIGH, 30000);\n  return time == 0 ? 400 : time / 58;  // no echo means far away\n}\n\nbool someoneNear() {\n  if (distance() >= NEAR) return false;\n  delay(60);                           // let the old echo die away\n  return distance() < NEAR;\n}\n\nvoid moveTo(int goal) {\n  if (!lid.attached()) {\n    lid.attach(SERVO, 500, 2500);\n    lid.write(angle);                  // start where it was\n  }\n  while (angle != goal) {\n    angle += goal > angle ? 1 : -1;\n    lid.write(angle);\n    delay(11);\n  }\n}\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(TRIG, OUTPUT);\n  pinMode(ECHO, INPUT);\n  moveTo(SHUT);\n  delay(1000);\n  lid.detach();\n}\n\nvoid loop() {\n  if (someoneNear()) {\n    lastSeen = millis();\n    if (angle == SHUT) {\n      moveTo(OPEN);\n      Serial.println(\"Open\");\n    }\n  }\n  if (angle == OPEN && millis() - lastSeen > STAY) {\n    moveTo(SHUT);\n    delay(300);\n    lid.detach();\n    Serial.println(\"Shut\");\n  }\n  delay(60);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Çubuğu menteşeye daha yakın bir yerden itersek servo daha mı az zorlanır?",
+    "en": "If the arm pushes the lid closer to the hinge, is it easier for the servo?"
+   },
+   "answer": {
+    "tr": "Hayır. Kapağın menteşede istediği 3,6 kg·cm değişmez; yakından itince daha büyük bir kuvvet gerekir. Servoya yardım eden şey, kapağın arkasına asılan bir karşı ağırlıktır.",
+    "en": "No. The 3.6 kg·cm that the lid needs at the hinge stay the same, and pushing closer takes a bigger force. What helps the servo is a counterweight behind the hinge."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "eyes": {
+     "sense": {
+      "centimetres": 120
+     }
+    }
+   },
+   "run": 1.3,
+   "degrees": {
+    "lid": [
+     8,
+     12
+    ]
+   }
+  },
+  {
+   "hold": {
+    "eyes": {
+     "sense": {
+      "centimetres": 18
+     }
+    }
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "eyes": {
+     "sense": {
+      "centimetres": 120
+     }
+    }
+   },
+   "run": 0.5,
+   "unsaid": "Open",
+   "degrees": {
+    "lid": [
+     8,
+     12
+    ]
+   }
+  },
+  {
+   "hold": {
+    "eyes": {
+     "sense": {
+      "centimetres": 18
+     }
+    }
+   },
+   "run": 1.6,
+   "said": "Open",
+   "degrees": {
+    "lid": [
+     97,
+     103
+    ]
+   }
+  },
+  {
+   "run": 3.5,
+   "degrees": {
+    "lid": [
+     97,
+     103
+    ]
+   },
+   "unsaid": "Shut"
+  },
+  {
+   "hold": {
+    "eyes": {
+     "sense": {
+      "centimetres": 120
+     }
+    }
+   },
+   "run": 2,
+   "degrees": {
+    "lid": [
+     97,
+     103
+    ]
+   }
+  },
+  {
+   "run": 2.8,
+   "said": "Shut",
+   "degrees": {
+    "lid": [
+     8,
+     12
+    ]
+   }
+  }
+ ]
+}

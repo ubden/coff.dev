@@ -1,0 +1,255 @@
+{
+ "id": "what-shall-we-eat",
+ "order": 704,
+ "minutes": 20,
+ "topic": "displays",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Bugün ne yesek?",
+  "en": "What shall we eat?"
+ },
+ "summary": {
+  "tr": "Sekiz yemek ikişer ikişer yarışır; yanındaki düğmeye basıp birini seçersin, yedi seçimde tek bir yemek kalır.",
+  "en": "Eight dishes compete two at a time; you press the button beside the one you like, and after seven choices one dish is left."
+ },
+ "project": {
+  "format": 1,
+  "name": "What shall we eat?",
+  "items": [
+   {
+    "uid": "tft",
+    "item": "adafruit/feather-esp32-s3-reverse-tft",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": []
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Neden bu kart?",
+    "en": "Why this board?"
+   },
+   "text": {
+    "tr": "Ekran ve üç düğme ön yüzde, geri kalan her şey arkada. Bir kutunun kapağında delik açıp arkasına koyunca hazır bir kumanda paneli olur. Uno'da bunun için ekran, düğmeler ve bir yığın kablo gerekir.",
+    "en": "The display and three buttons are on the front, everything else on the back. Behind a hole in the lid of a box it is a finished control panel. An Uno needs a display, buttons and a bunch of wires for that."
+   }
+  },
+  {
+   "title": {
+    "tr": "Düğmeler aynı değildir",
+    "en": "The buttons are not alike"
+   },
+   "text": {
+    "tr": "D0 basılınca LOW verir, D1 ve D2 ise HIGH verir. Bu yüzden D0'a INPUT_PULLUP, öbürlerine INPUT_PULLDOWN yazılır. Üçüne de aynısını yazarsan bazıları hep basılı görünür.",
+    "en": "D0 gives LOW when pressed, but D1 and D2 give HIGH. So D0 gets INPUT_PULLUP and the other two INPUT_PULLDOWN. With the same setting for all three, some would always look pressed."
+   }
+  },
+  {
+   "title": {
+    "tr": "Ekrana güç ver",
+    "en": "Give the display power"
+   },
+   "text": {
+    "tr": "Ekranın gücü TFT_I2C_POWER pininden, ışığı TFT_BACKLITE pininden açılır. Biri eksikse program çalışır ama cam siyah kalır.",
+    "en": "The display gets its power from the pin TFT_I2C_POWER and its light from TFT_BACKLITE. If one of them is missing, the program runs but the glass stays black."
+   }
+  },
+  {
+   "title": {
+    "tr": "Seç",
+    "en": "Choose"
+   },
+   "text": {
+    "tr": "Üstteki yemek için D2'ye, alttaki için D0'a bas. Kaybeden elenir, kazanan bir sonrakiyle karşılaşır. D1 baştan başlatır.",
+    "en": "Press D2 for the upper dish and D0 for the lower one. The loser is out, and the winner meets the next dish. D1 starts again."
+   }
+  }
+ ],
+ "code": {
+  "tr": "#include <SPI.h>\n#include <Adafruit_GFX.h>\n#include <Adafruit_ST7789.h>\n\nAdafruit_ST7789 screen(TFT_CS, TFT_DC, TFT_RST);\n\nconst int COUNT = 8;\nconst char* DISHES[COUNT] = {\"Makarna\", \"Corba\", \"Pizza\", \"Pilav\", \"Borek\", \"Omlet\", \"Salata\", \"Mercimek\"};\nint best, next;\n\nvoid showPair() {\n  screen.fillScreen(ST77XX_BLACK);\n  screen.setTextSize(4);\n  if (next == COUNT) {\n    screen.setTextColor(ST77XX_GREEN);\n    screen.setCursor(10, 52);\n    screen.print(DISHES[best]);\n    Serial.print(\"Karar: \");\n    Serial.println(DISHES[best]);\n    return;\n  }\n  screen.setTextColor(ST77XX_YELLOW);\n  screen.setCursor(10, 16);\n  screen.print(DISHES[best]);\n  screen.setTextColor(ST77XX_CYAN);\n  screen.setCursor(10, 88);\n  screen.print(DISHES[next]);\n  Serial.print(DISHES[best]);\n  Serial.print(\" ya da \");\n  Serial.print(DISHES[next]);\n  Serial.println(\"?\");\n}\n\nvoid restart() {\n  best = 0;\n  next = 1;\n  showPair();\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(0, INPUT_PULLUP);            // basılınca LOW\n  pinMode(1, INPUT_PULLDOWN);          // basılınca HIGH\n  pinMode(2, INPUT_PULLDOWN);\n  pinMode(TFT_I2C_POWER, OUTPUT);\n  digitalWrite(TFT_I2C_POWER, HIGH);\n  pinMode(TFT_BACKLITE, OUTPUT);\n  digitalWrite(TFT_BACKLITE, HIGH);\n  delay(10);\n  screen.init(135, 240);\n  screen.setRotation(1);\n  restart();\n}\n\nvoid loop() {\n  bool upper = digitalRead(2) == HIGH;\n  bool lower = digitalRead(0) == LOW;\n  if (digitalRead(1) == HIGH) restart();\n  else if ((upper || lower) && next < COUNT) {\n    if (lower) best = next;\n    next++;\n    showPair();\n  } else return;\n  while (digitalRead(0) == LOW || digitalRead(1) == HIGH || digitalRead(2) == HIGH) delay(10);\n  delay(30);\n}\n",
+  "en": "#include <SPI.h>\n#include <Adafruit_GFX.h>\n#include <Adafruit_ST7789.h>\n\nAdafruit_ST7789 screen(TFT_CS, TFT_DC, TFT_RST);\n\nconst int COUNT = 8;\nconst char* DISHES[COUNT] = {\"Pasta\", \"Soup\", \"Pizza\", \"Rice\", \"Pie\", \"Omelette\", \"Salad\", \"Lentils\"};\nint best, next;\n\nvoid showPair() {\n  screen.fillScreen(ST77XX_BLACK);\n  screen.setTextSize(4);\n  if (next == COUNT) {\n    screen.setTextColor(ST77XX_GREEN);\n    screen.setCursor(10, 52);\n    screen.print(DISHES[best]);\n    Serial.print(\"Decided: \");\n    Serial.println(DISHES[best]);\n    return;\n  }\n  screen.setTextColor(ST77XX_YELLOW);\n  screen.setCursor(10, 16);\n  screen.print(DISHES[best]);\n  screen.setTextColor(ST77XX_CYAN);\n  screen.setCursor(10, 88);\n  screen.print(DISHES[next]);\n  Serial.print(DISHES[best]);\n  Serial.print(\" or \");\n  Serial.print(DISHES[next]);\n  Serial.println(\"?\");\n}\n\nvoid restart() {\n  best = 0;\n  next = 1;\n  showPair();\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(0, INPUT_PULLUP);            // LOW when pressed\n  pinMode(1, INPUT_PULLDOWN);          // HIGH when pressed\n  pinMode(2, INPUT_PULLDOWN);\n  pinMode(TFT_I2C_POWER, OUTPUT);\n  digitalWrite(TFT_I2C_POWER, HIGH);\n  pinMode(TFT_BACKLITE, OUTPUT);\n  digitalWrite(TFT_BACKLITE, HIGH);\n  delay(10);\n  screen.init(135, 240);\n  screen.setRotation(1);\n  restart();\n}\n\nvoid loop() {\n  bool upper = digitalRead(2) == HIGH;\n  bool lower = digitalRead(0) == LOW;\n  if (digitalRead(1) == HIGH) restart();\n  else if ((upper || lower) && next < COUNT) {\n    if (lower) best = next;\n    next++;\n    showPair();\n  } else return;\n  while (digitalRead(0) == LOW || digitalRead(1) == HIGH || digitalRead(2) == HIGH) delay(10);\n  delay(30);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "100 yemek olsaydı kaç seçim gerekirdi?",
+    "en": "How many choices would 100 dishes need?"
+   },
+   "answer": {
+    "tr": "99. Her seçimde tam bir yemek elenir ve sonunda bir tane kalır, yani seçim sayısı hep yemek sayısından bir eksiktir. Futbol kupalarında da maç sayısı böyle bulunur.",
+    "en": "99. Each choice throws out exactly one dish and one is left at the end, so you always need one choice less than there are dishes. The matches of a football cup are counted the same way."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.6,
+   "said": "Pasta or Soup?",
+   "drawn": {
+    "tft": [
+     5,
+     30
+    ]
+   }
+  },
+  {
+   "hold": {
+    "tft": {
+     "pressed": [
+      "GPIO2"
+     ]
+    }
+   },
+   "run": 0.2,
+   "said": "Pasta or Pizza?",
+   "changed": [
+    "tft"
+   ]
+  },
+  {
+   "hold": {
+    "tft": {
+     "pressed": []
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "tft": {
+     "pressed": [
+      "GPIO0"
+     ]
+    }
+   },
+   "run": 0.2,
+   "said": "Pizza or Rice?"
+  },
+  {
+   "hold": {
+    "tft": {
+     "pressed": []
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "tft": {
+     "pressed": [
+      "GPIO2"
+     ]
+    }
+   },
+   "run": 0.2,
+   "said": "Pizza or Pie?"
+  },
+  {
+   "hold": {
+    "tft": {
+     "pressed": []
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "tft": {
+     "pressed": [
+      "GPIO2"
+     ]
+    }
+   },
+   "run": 0.2,
+   "said": "Pizza or Omelette?"
+  },
+  {
+   "hold": {
+    "tft": {
+     "pressed": []
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "tft": {
+     "pressed": [
+      "GPIO2"
+     ]
+    }
+   },
+   "run": 0.2,
+   "said": "Pizza or Salad?"
+  },
+  {
+   "hold": {
+    "tft": {
+     "pressed": []
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "tft": {
+     "pressed": [
+      "GPIO2"
+     ]
+    }
+   },
+   "run": 0.2,
+   "said": "Pizza or Lentils?"
+  },
+  {
+   "hold": {
+    "tft": {
+     "pressed": []
+    }
+   },
+   "run": 0.1,
+   "unsaid": "Decided"
+  },
+  {
+   "hold": {
+    "tft": {
+     "pressed": [
+      "GPIO2"
+     ]
+    }
+   },
+   "run": 0.2,
+   "said": "Decided: Pizza",
+   "changed": [
+    "tft"
+   ]
+  },
+  {
+   "hold": {
+    "tft": {
+     "pressed": []
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "tft": {
+     "pressed": [
+      "GPIO1"
+     ]
+    }
+   },
+   "run": 0.2,
+   "said": "Pasta or Soup?",
+   "changed": [
+    "tft"
+   ]
+  }
+ ]
+}

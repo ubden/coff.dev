@@ -1,0 +1,275 @@
+{
+ "id": "water-finds-the-way-out",
+ "order": 876,
+ "minutes": 50,
+ "topic": "displays",
+ "level": "advanced",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Su çıkışı bulur",
+  "en": "Water finds the way out"
+ },
+ "summary": {
+  "tr": "Her basışta yeni bir labirent çizilir, içine su dolar ve su çıkışa vardığında en kısa yol da bulunmuş olur.",
+  "en": "Every press draws a new maze and floods it with water, and when the water reaches the way out the shortest path is known."
+ },
+ "project": {
+  "format": 1,
+  "name": "Water finds the way out",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "board",
+    "item": "arduino/nano-rp2040-connect",
+    "at": [
+     20.945,
+     3.555
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "oled",
+    "item": "seeed/grove-oled-yellow-blue",
+    "at": [
+     32.95,
+     80.3
+    ],
+    "rot": 180
+   },
+   {
+    "uid": "button",
+    "item": "generic/push-button-6mm",
+    "at": [
+     62.99,
+     22.99
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "a5"
+    ],
+    "to": [
+     "bb",
+     "L+4"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "a17"
+    ],
+    "to": [
+     "bb",
+     "L-16"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "oled",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "L+24"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "oled",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "L-13"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "c11"
+    ],
+    "to": [
+     "oled",
+     "SDA"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "c12"
+    ],
+    "to": [
+     "oled",
+     "SCL"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "i14"
+    ],
+    "to": [
+     "bb",
+     "i24"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "a26"
+    ],
+    "to": [
+     "bb",
+     "L-21"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Kart ve ekran",
+    "en": "Board and display"
+   },
+   "text": {
+    "tr": "Ekranın SDA ucu A4'e, SCL ucu A5'e gider; bu kartın sinyalleri 3,3 V'tur, bu yüzden ekranı da 3V3'ten besle. Düğme D2 ile GND arasındadır.",
+    "en": "SDA of the display goes to A4 and SCL to A5. This board speaks with 3.3 V, so feed the display from 3V3 too. The button sits between D2 and GND."
+   },
+   "pins": [
+    [
+     "oled",
+     "SDA"
+    ],
+    [
+     "oled",
+     "SCL"
+    ],
+    [
+     "oled",
+     "VCC"
+    ],
+    [
+     "button",
+     "1"
+    ],
+    [
+     "board",
+     "D2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Labirent kazılır",
+    "en": "Digging the maze"
+   },
+   "text": {
+    "tr": "Program sol üstten başlar, rastgele bir komşuya tünel kazar ve oradan devam eder. Çıkmaza girince geri döner. Sonra birkaç duvar daha yıkar ki birden çok yol olsun.",
+    "en": "The program starts at the top left, digs into a neighbour chosen by luck and goes on from there. At a dead end it goes back. Then it breaks a few more walls, so that there is more than one way."
+   }
+  },
+  {
+   "title": {
+    "tr": "Su doldur",
+    "en": "Let the water in"
+   },
+   "text": {
+    "tr": "Su her yöne aynı hızda yayılır: önce 1 adım uzaktaki kareler ıslanır, sonra 2, sonra 3. Her kareye kaçıncı adımda ıslandığı yazılır. Bunun için ıslanan kareler sıraya girer: ilk giren ilk çıkar.",
+    "en": "The water spreads at the same speed in every direction: first the squares 1 step away get wet, then those at 2, then 3. Each square remembers at which step it got wet. For that the wet squares stand in a queue: first in, first out."
+   }
+  },
+  {
+   "title": {
+    "tr": "Yokuş aşağı geri dön",
+    "en": "Walk back downhill"
+   },
+   "text": {
+    "tr": "Çıkıştan başla ve hep sayısı bir küçük olan komşuya geç. Böylece başlangıca en kısa yoldan dönersin. Navigasyon programları da yolları buna çok benzer bir yolla arar.",
+    "en": "Start at the way out and always go to a neighbour whose number is one smaller. That brings you back to the start on the shortest path. Programs that guide cars search in a very similar way."
+   }
+  }
+ ],
+ "code": {
+  "tr": "#include <Adafruit_SSD1306.h>\n#include <Wire.h>\n\nconst int WIDE = 16;\nconst int TALL = 8;\nconst int CELLS = WIDE * TALL;\nconst int GO_X[4] = {1, 0, -1, 0};\nconst int GO_Y[4] = {0, 1, 0, -1};\nconst int BUTTON_PIN = 2;\n\nAdafruit_SSD1306 screen(128, 64, &Wire, -1);\nbool passage[CELLS][4];   // bu yöne geçit var mı?\nint steps[CELLS];         // su buraya kaçıncı adımda geldi, -1: kuru\n\nint neighbour(int cell, int way) {\n  int x = cell % WIDE + GO_X[way];\n  int y = cell / WIDE + GO_Y[way];\n  if (x < 0 || x >= WIDE || y < 0 || y >= TALL) return -1;\n  return y * WIDE + x;\n}\n\nvoid breakWall(int cell, int way) {\n  int next = neighbour(cell, way);\n  if (next < 0) return;\n  passage[cell][way] = true;\n  passage[next][(way + 2) % 4] = true;\n}\n\nvoid dig(int cell) {\n  steps[cell] = 0;     // burası kazıldı\n  int first = random(4);\n  for (int i = 0; i < 4; i++) {\n    int way = (first + i) % 4;\n    int next = neighbour(cell, way);\n    if (next < 0 || steps[next] == 0) continue;\n    breakWall(cell, way);\n    dig(next);\n  }\n}\n\nvoid drawMaze() {\n  screen.clearDisplay();\n  for (int cell = 0; cell < CELLS; cell++) {\n    int x = cell % WIDE * 8;\n    int y = cell / WIDE * 8;\n    if (!passage[cell][0]) screen.drawFastVLine(x + 7, y, 8, SSD1306_WHITE);\n    if (!passage[cell][1]) screen.drawFastHLine(x, y + 7, 8, SSD1306_WHITE);\n  }\n  screen.display();\n}\n\nvoid flood() {\n  int queue[CELLS];\n  int out = 0;\n  int in = 0;\n  for (int &step : steps) step = -1;\n  steps[0] = 0;\n  queue[in++] = 0;\n\n  while (steps[CELLS - 1] < 0) {\n    int cell = queue[out++];\n    for (int way = 0; way < 4; way++) {\n      int next = neighbour(cell, way);\n      if (!passage[cell][way] || steps[next] >= 0) continue;\n      steps[next] = steps[cell] + 1;\n      queue[in++] = next;\n      screen.drawPixel(next % WIDE * 8 + 3, next / WIDE * 8 + 3, SSD1306_WHITE);\n    }\n    screen.display();\n  }\n}\n\nvoid walkBack() {\n  int cell = CELLS - 1;\n  while (true) {\n    screen.fillRect(cell % WIDE * 8 + 2, cell / WIDE * 8 + 2, 3, 3, SSD1306_WHITE);\n    screen.display();\n    if (cell == 0) break;\n    for (int way = 0; way < 4; way++) {\n      int next = neighbour(cell, way);\n      if (passage[cell][way] && steps[next] == steps[cell] - 1) {\n        cell = next;\n        break;\n      }\n    }\n  }\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(BUTTON_PIN, INPUT_PULLUP);\n  screen.begin(SSD1306_SWITCHCAPVCC, 0x3C);\n}\n\nvoid loop() {\n  memset(passage, 0, sizeof(passage));\n  for (int &step : steps) step = -1;\n  dig(0);\n  for (int i = 0; i < 12; i++) breakWall(random(CELLS), random(4));\n\n  drawMaze();\n  flood();\n  walkBack();\n  Serial.print(\"En kısa yol: \");\n  Serial.print(steps[CELLS - 1]);\n  Serial.println(\" adım\");\n\n  while (digitalRead(BUTTON_PIN) == HIGH) delay(5);\n  randomSeed(micros());   // basış anı her seferinde başka\n}\n",
+  "en": "#include <Adafruit_SSD1306.h>\n#include <Wire.h>\n\nconst int WIDE = 16;\nconst int TALL = 8;\nconst int CELLS = WIDE * TALL;\nconst int GO_X[4] = {1, 0, -1, 0};\nconst int GO_Y[4] = {0, 1, 0, -1};\nconst int BUTTON_PIN = 2;\n\nAdafruit_SSD1306 screen(128, 64, &Wire, -1);\nbool passage[CELLS][4];   // is there a way in this direction?\nint steps[CELLS];         // the step at which water came, -1: dry\n\nint neighbour(int cell, int way) {\n  int x = cell % WIDE + GO_X[way];\n  int y = cell / WIDE + GO_Y[way];\n  if (x < 0 || x >= WIDE || y < 0 || y >= TALL) return -1;\n  return y * WIDE + x;\n}\n\nvoid breakWall(int cell, int way) {\n  int next = neighbour(cell, way);\n  if (next < 0) return;\n  passage[cell][way] = true;\n  passage[next][(way + 2) % 4] = true;\n}\n\nvoid dig(int cell) {\n  steps[cell] = 0;     // this one is dug\n  int first = random(4);\n  for (int i = 0; i < 4; i++) {\n    int way = (first + i) % 4;\n    int next = neighbour(cell, way);\n    if (next < 0 || steps[next] == 0) continue;\n    breakWall(cell, way);\n    dig(next);\n  }\n}\n\nvoid drawMaze() {\n  screen.clearDisplay();\n  for (int cell = 0; cell < CELLS; cell++) {\n    int x = cell % WIDE * 8;\n    int y = cell / WIDE * 8;\n    if (!passage[cell][0]) screen.drawFastVLine(x + 7, y, 8, SSD1306_WHITE);\n    if (!passage[cell][1]) screen.drawFastHLine(x, y + 7, 8, SSD1306_WHITE);\n  }\n  screen.display();\n}\n\nvoid flood() {\n  int queue[CELLS];\n  int out = 0;\n  int in = 0;\n  for (int &step : steps) step = -1;\n  steps[0] = 0;\n  queue[in++] = 0;\n\n  while (steps[CELLS - 1] < 0) {\n    int cell = queue[out++];\n    for (int way = 0; way < 4; way++) {\n      int next = neighbour(cell, way);\n      if (!passage[cell][way] || steps[next] >= 0) continue;\n      steps[next] = steps[cell] + 1;\n      queue[in++] = next;\n      screen.drawPixel(next % WIDE * 8 + 3, next / WIDE * 8 + 3, SSD1306_WHITE);\n    }\n    screen.display();\n  }\n}\n\nvoid walkBack() {\n  int cell = CELLS - 1;\n  while (true) {\n    screen.fillRect(cell % WIDE * 8 + 2, cell / WIDE * 8 + 2, 3, 3, SSD1306_WHITE);\n    screen.display();\n    if (cell == 0) break;\n    for (int way = 0; way < 4; way++) {\n      int next = neighbour(cell, way);\n      if (passage[cell][way] && steps[next] == steps[cell] - 1) {\n        cell = next;\n        break;\n      }\n    }\n  }\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(BUTTON_PIN, INPUT_PULLUP);\n  screen.begin(SSD1306_SWITCHCAPVCC, 0x3C);\n}\n\nvoid loop() {\n  memset(passage, 0, sizeof(passage));\n  for (int &step : steps) step = -1;\n  dig(0);\n  for (int i = 0; i < 12; i++) breakWall(random(CELLS), random(4));\n\n  drawMaze();\n  flood();\n  walkBack();\n  Serial.print(\"Shortest way: \");\n  Serial.print(steps[CELLS - 1]);\n  Serial.println(\" steps\");\n\n  while (digitalRead(BUTTON_PIN) == HIGH) delay(5);\n  randomSeed(micros());   // the moment of the press is never the same\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Suyun çıkışa ilk ulaştığı yol neden hep en kısa yoldur?",
+    "en": "Why is the way by which the water arrives first always the shortest?"
+   },
+   "answer": {
+    "tr": "Su her adımda yalnız bir kare ilerler. Daha kısa bir yol olsaydı, su çıkışa o yoldan daha önce varmış olurdu.",
+    "en": "In each step the water moves just one square. If there were a shorter way, the water would have reached the exit along it earlier."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.4,
+   "drawn": {
+    "oled": [
+     5,
+     45
+    ]
+   }
+  },
+  {
+   "run": 6,
+   "said": "Shortest way: 28 steps",
+   "changed": [
+    "oled"
+   ]
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1,
+   "unsaid": "Shortest"
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 6,
+   "said": "Shortest way: ",
+   "changed": [
+    "oled"
+   ]
+  }
+ ]
+}

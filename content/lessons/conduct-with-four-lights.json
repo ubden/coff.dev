@@ -1,0 +1,234 @@
+{
+ "id": "conduct-with-four-lights",
+ "order": 726,
+ "minutes": 15,
+ "topic": "light",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Orkestra şefi",
+  "en": "The conductor"
+ },
+ "summary": {
+  "tr": "Dört ışık bir şefin elini izler: aşağı, sol, sağ, yukarı; düğme 4/4, 3/4 ve 2/4 ölçü arasında geçer.",
+  "en": "Four lights follow the hand of a conductor, down, left, right and up, and the button changes between 4/4, 3/4 and 2/4 time."
+ },
+ "project": {
+  "format": 1,
+  "name": "The conductor",
+  "items": [
+   {
+    "uid": "disco",
+    "item": "stmicroelectronics/stm32f4-discovery",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": []
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Neden bu kart?",
+    "en": "Why this board?"
+   },
+   "text": {
+    "tr": "Dört ışığı artı işareti gibi dizilidir: bir şefin elinin gittiği dört yön. Ortasında düğmesi de vardır. Uno'da bunun için dört LED, dört direnç ve bir düğme dizersin.",
+    "en": "Its four lights stand in a cross, just like the four directions of a conductor's hand, and a button is next to them. With an Uno you would set up four LEDs, four resistors and a button."
+   },
+   "pins": [
+    [
+     "disco",
+     "PD12"
+    ],
+    [
+     "disco",
+     "PD13"
+    ],
+    [
+     "disco",
+     "PD14"
+    ],
+    [
+     "disco",
+     "PD15"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Bilmen gereken",
+    "en": "What you should know"
+   },
+   "text": {
+    "tr": "Bu kartın seri penceresi USB'den çalışmaz, yani Serial.println görünmez. Programın ne yaptığını ışıklardan anlarsın. Pin adları da çipin kendi adlarıdır: PD12, PA0.",
+    "en": "The serial window does not work over the USB port of this board, so you never see a Serial.println. The lights tell you what the program does. The pins have the names of the chip: PD12, PA0."
+   },
+   "pins": [
+    [
+     "disco",
+     "PA0"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Şefin eli",
+    "en": "The hand of the conductor"
+   },
+   "text": {
+    "tr": "Bir, hep aşağıdır ve en güçlü vuruştur; herkes ölçünün başını oradan bulur. Son vuruş hep yukarıdır. 4/4: aşağı, sol, sağ, yukarı. 3/4 (vals): aşağı, sağ, yukarı. 2/4 (marş): aşağı, yukarı.",
+    "en": "One is always down and the strongest beat, so everybody finds the start of the bar. The last beat is always up. 4/4: down, left, right, up. 3/4, a waltz: down, right, up. 2/4, a march: down, up."
+   },
+   "pins": [
+    [
+     "disco",
+     "PD15"
+    ],
+    [
+     "disco",
+     "PD13"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Mavi düğme",
+    "en": "The blue button"
+   },
+   "text": {
+    "tr": "Düğme basılıyken 1 (HIGH) verir, çünkü PA0'ı 3 V'a bağlar. Kartın üstündeki direnç onu boşken 0'da tutar. Basınca ölçü değişir ve sayma birden başlar.",
+    "en": "While pressed, the button gives 1 (HIGH), because it joins PA0 to 3 V. A resistor on the board holds it at 0 while it rests. A press changes the time, and the count starts again at one."
+   },
+   "pins": [
+    [
+     "disco",
+     "PA0"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "const int LEFT_LIGHT = PD12, UP_LIGHT = PD13, RIGHT_LIGHT = PD14, DOWN_LIGHT = PD15;\nconst int ALL[4] = {LEFT_LIGHT, UP_LIGHT, RIGHT_LIGHT, DOWN_LIGHT};\nconst int BUTTON = PA0;\nconst int BEAT = 500;                       // ms: dakikada 120 vuruş\n\nconst int BEATS[3] = {4, 3, 2};\nconst int HAND[3][4] = {\n  {DOWN_LIGHT, LEFT_LIGHT, RIGHT_LIGHT, UP_LIGHT},\n  {DOWN_LIGHT, RIGHT_LIGHT, UP_LIGHT},\n  {DOWN_LIGHT, UP_LIGHT},\n};\n\nint kind = 0;\nint beat = 0;\nunsigned long next = 0;\n\nvoid setup() {\n  for (int pin : ALL) pinMode(pin, OUTPUT);\n  pinMode(BUTTON, INPUT);\n}\n\nvoid loop() {\n  if (digitalRead(BUTTON) == HIGH) {\n    kind = (kind + 1) % 3;\n    beat = 0;\n    while (digitalRead(BUTTON) == HIGH) delay(5);\n    next = millis();\n  }\n  if ((long)(millis() - next) >= 0) {\n    next += BEAT;\n    for (int pin : ALL) digitalWrite(pin, LOW);\n    digitalWrite(HAND[kind][beat], HIGH);\n    beat = (beat + 1) % BEATS[kind];\n  }\n}\n",
+  "en": "const int LEFT_LIGHT = PD12, UP_LIGHT = PD13, RIGHT_LIGHT = PD14, DOWN_LIGHT = PD15;\nconst int ALL[4] = {LEFT_LIGHT, UP_LIGHT, RIGHT_LIGHT, DOWN_LIGHT};\nconst int BUTTON = PA0;\nconst int BEAT = 500;                       // ms: 120 beats a minute\n\nconst int BEATS[3] = {4, 3, 2};\nconst int HAND[3][4] = {\n  {DOWN_LIGHT, LEFT_LIGHT, RIGHT_LIGHT, UP_LIGHT},\n  {DOWN_LIGHT, RIGHT_LIGHT, UP_LIGHT},\n  {DOWN_LIGHT, UP_LIGHT},\n};\n\nint kind = 0;\nint beat = 0;\nunsigned long next = 0;\n\nvoid setup() {\n  for (int pin : ALL) pinMode(pin, OUTPUT);\n  pinMode(BUTTON, INPUT);\n}\n\nvoid loop() {\n  if (digitalRead(BUTTON) == HIGH) {\n    kind = (kind + 1) % 3;\n    beat = 0;\n    while (digitalRead(BUTTON) == HIGH) delay(5);\n    next = millis();\n  }\n  if ((long)(millis() - next) >= 0) {\n    next += BEAT;\n    for (int pin : ALL) digitalWrite(pin, LOW);\n    digitalWrite(HAND[kind][beat], HIGH);\n    beat = (beat + 1) % BEATS[kind];\n  }\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Aksak ritimleri nasıl eklersin?",
+    "en": "How would you add an uneven time?"
+   },
+   "answer": {
+    "tr": "9/8'lik bir oyun havasında vuruşlar eşit değildir: 2 + 2 + 2 + 3. HAND tablosunun yanına her vuruşun süresini tutan ikinci bir tablo koy; son vuruşun süresi öbürlerinin bir buçuk katı olsun.",
+    "en": "In dances from Turkey or Bulgaria the beats are not equal: 9/8 is 2 + 2 + 2 + 3. Put a second table beside HAND that keeps the length of each beat, and make the last one one and a half times as long."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.2,
+   "lit": {
+    "disco.PD15": true,
+    "disco.PD12": false,
+    "disco.PD13": false,
+    "disco.PD14": false
+   }
+  },
+  {
+   "run": 0.5,
+   "lit": {
+    "disco.PD12": true,
+    "disco.PD15": false
+   }
+  },
+  {
+   "run": 0.5,
+   "lit": {
+    "disco.PD14": true
+   }
+  },
+  {
+   "run": 0.5,
+   "lit": {
+    "disco.PD13": true
+   }
+  },
+  {
+   "hold": {
+    "disco": {
+     "pressed": [
+      "PA0"
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "disco": {
+     "pressed": []
+    }
+   },
+   "run": 0.2,
+   "lit": {
+    "disco.PD15": true
+   }
+  },
+  {
+   "run": 0.5,
+   "lit": {
+    "disco.PD14": true,
+    "disco.PD12": false
+   }
+  },
+  {
+   "run": 0.5,
+   "lit": {
+    "disco.PD13": true
+   }
+  },
+  {
+   "run": 0.5,
+   "lit": {
+    "disco.PD15": true
+   }
+  },
+  {
+   "hold": {
+    "disco": {
+     "pressed": [
+      "PA0"
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "disco": {
+     "pressed": []
+    }
+   },
+   "run": 0.2,
+   "lit": {
+    "disco.PD15": true
+   }
+  },
+  {
+   "run": 0.5,
+   "lit": {
+    "disco.PD13": true,
+    "disco.PD14": false
+   }
+  },
+  {
+   "run": 0.5,
+   "lit": {
+    "disco.PD15": true,
+    "disco.PD13": false
+   }
+  }
+ ]
+}

@@ -1,0 +1,625 @@
+{
+ "id": "scores-on-paper",
+ "order": 761,
+ "minutes": 40,
+ "topic": "displays",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Kâğıt üstünde puan tablosu",
+  "en": "Scores on paper"
+ },
+ "summary": {
+  "tr": "Oyun gecesinin puanları e-kâğıtta durur; her basışta yalnız bir kutu değişir ve fiş çekilse de puanlar kalır.",
+  "en": "The points of your game night stand on e-paper; a press changes only one box, and the points stay when you pull the plug."
+ },
+ "project": {
+  "format": 1,
+  "name": "Scores on paper",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "esp",
+    "item": "doit/esp32-devkit-v1",
+    "at": [
+     23.835,
+     -60.14
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "ada",
+    "item": "generic/push-button-6mm",
+    "at": [
+     9.65,
+     22.99
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "can",
+    "item": "generic/push-button-6mm",
+    "at": [
+     24.89,
+     22.99
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "efe",
+    "item": "generic/push-button-6mm",
+    "at": [
+     40.13,
+     22.99
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "mia",
+    "item": "generic/push-button-6mm",
+    "at": [
+     55.37,
+     22.99
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "paper",
+    "item": "weact/epaper-module-213",
+    "at": [
+     93.975,
+     -87.165
+    ],
+    "rot": 180
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "esp",
+     "GND1"
+    ],
+    "to": [
+     "bb",
+     "R-20"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "R-25"
+    ],
+    "to": [
+     "bb",
+     "L-25"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "a5"
+    ],
+    "to": [
+     "bb",
+     "L-4"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "a11"
+    ],
+    "to": [
+     "bb",
+     "L-9"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a17"
+    ],
+    "to": [
+     "bb",
+     "L-14"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "a23"
+    ],
+    "to": [
+     "bb",
+     "L-19"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "esp",
+     "D32"
+    ],
+    "to": [
+     "bb",
+     "j3"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "esp",
+     "D33"
+    ],
+    "to": [
+     "bb",
+     "j9"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "esp",
+     "D25"
+    ],
+    "to": [
+     "bb",
+     "j15"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "esp",
+     "D26"
+    ],
+    "to": [
+     "bb",
+     "j21"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "esp",
+     "3V3"
+    ],
+    "to": [
+     "paper",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "esp",
+     "GND2"
+    ],
+    "to": [
+     "paper",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "esp",
+     "D23"
+    ],
+    "to": [
+     "paper",
+     "SDA"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "esp",
+     "D18"
+    ],
+    "to": [
+     "paper",
+     "SCL"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "esp",
+     "D5"
+    ],
+    "to": [
+     "paper",
+     "CS"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "esp",
+     "TX2"
+    ],
+    "to": [
+     "paper",
+     "DC"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "esp",
+     "RX2"
+    ],
+    "to": [
+     "paper",
+     "RES"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w18",
+    "from": [
+     "esp",
+     "D4"
+    ],
+    "to": [
+     "paper",
+     "BUSY"
+    ],
+    "color": "orange"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Herkese bir düğme",
+    "en": "A button for everybody"
+   },
+   "text": {
+    "tr": "Dört düğme D32, D33, D25 ve D26 pinlerini GND'ye bağlar. Program içerideki dirençleri açar, bu yüzden basılı olmayan pin 1 okunur.",
+    "en": "Four buttons connect D32, D33, D25 and D26 to GND. The program switches on the resistors inside the board, so a pin reads 1 while nobody presses."
+   },
+   "pins": [
+    [
+     "ada",
+     "1"
+    ],
+    [
+     "can",
+     "1"
+    ],
+    [
+     "efe",
+     "1"
+    ],
+    [
+     "mia",
+     "1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "E-kâğıdı bağla",
+    "en": "Connect the e-paper"
+   },
+   "text": {
+    "tr": "Bu modülde seviye çevirici yoktur, 3,3 volt ister; ESP32 uyar, Uno uymaz. BUSY pini resim değişirken 1 olur ve programı bekletir.",
+    "en": "This module has no level shifter and wants 3.3 volts: an ESP32 fits, an Uno does not. Its pin BUSY is 1 while the picture changes, and the program waits for that."
+   },
+   "pins": [
+    [
+     "paper",
+     "VCC"
+    ],
+    [
+     "paper",
+     "GND"
+    ],
+    [
+     "paper",
+     "SDA"
+    ],
+    [
+     "paper",
+     "SCL"
+    ],
+    [
+     "paper",
+     "CS"
+    ],
+    [
+     "paper",
+     "DC"
+    ],
+    [
+     "paper",
+     "RES"
+    ],
+    [
+     "paper",
+     "BUSY"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Yalnız bir kutu",
+    "en": "Only one box"
+   },
+   "text": {
+    "tr": "Bütün kâğıdı yenilemek üç saniye kadar sürer ve ekran siyah beyaz göz kırpar. Program setPartialWindow ile yalnız değişen kutuyu yeniler: bir saniyeden az sürer ve göz kırpmaz.",
+    "en": "A new picture on the whole paper takes about three seconds, and it blinks black and white. With setPartialWindow the program renews only the box that changed: less than a second, no blinking."
+   },
+   "pins": [
+    [
+     "paper",
+     "CS"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Sekizin katları",
+    "en": "Multiples of eight"
+   },
+   "text": {
+    "tr": "Ekranın çipi kısa kenarı sekizer noktalık şeritler halinde yazar. Kutular bu yüzden 0. ve 64. noktadan başlar; 61'den başlasaydı komşu kutudan bir parça da silinirdi.",
+    "en": "The chip of the display writes the short side in strips of eight dots. That is why the boxes begin at dot 0 and 64; if one began at 61, a piece of its neighbour would be wiped out too."
+   },
+   "pins": [
+    [
+     "paper",
+     "SDA"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Gölgeleri temizle",
+    "en": "Clean away the ghosts"
+   },
+   "text": {
+    "tr": "Hızlı yenilemede eski rakamın soluk bir izi kalır. Program beş değişiklikte bir bütün kâğıdı yeniler ve izler gider. Yeni oyun için karttaki BOOT düğmesine bas.",
+    "en": "After a quick change a pale ghost of the old digit stays behind. At every fifth change the program renews the whole paper, and the ghosts are gone. For a new game press the button BOOT on the board."
+   },
+   "pins": [
+    [
+     "paper",
+     "BUSY"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <GxEPD2_BW.h>\n#include <Fonts/FreeSansBold18pt7b.h>\n#include <Preferences.h>\n\nGxEPD2_BW<GxEPD2_213_BN, 250> paper(GxEPD2_213_BN(5, 17, 16, 4));  // CS, DC, RES, BUSY\nPreferences memory;\n\nconst int NEW_GAME = 0;                // BOOT\nconst int BUTTONS[4] = {32, 33, 25, 26};\nconst char* NAMES[4] = {\"Ada\", \"Can\", \"Efe\", \"Mia\"};\nint points[4];\nint quick = 0;                         // bütün kâğıttan beri kaç hızlı değişiklik?\n\nvoid drawBox(int who) {\n  int x = who % 2 * 125, y = who / 2 * 64;\n  paper.drawRect(x + 2, y + 2, 121, 54, GxEPD_BLACK);\n  paper.setFont();                     // küçük harfler\n  paper.setTextSize(2);\n  paper.setCursor(x + 10, y + 22);\n  paper.print(NAMES[who]);\n  paper.setFont(&FreeSansBold18pt7b);\n  paper.setTextSize(1);\n  paper.setCursor(x + 64, y + 42);\n  paper.print(points[who]);\n}\n\nvoid showAll() {\n  paper.setFullWindow();\n  paper.fillScreen(GxEPD_WHITE);\n  for (int who = 0; who < 4; who++) drawBox(who);\n  paper.display();\n  quick = 0;\n}\n\nvoid showOne(int who) {\n  paper.setPartialWindow(who % 2 * 125, who / 2 * 64, 125, 58);\n  paper.firstPage();\n  do {\n    paper.fillScreen(GxEPD_WHITE);\n    drawBox(who);\n  } while (paper.nextPage());\n  quick++;\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  for (int pin : BUTTONS) pinMode(pin, INPUT_PULLUP);\n  pinMode(NEW_GAME, INPUT_PULLUP);\n  memory.begin(\"scores\");\n  memory.getBytes(\"points\", points, sizeof(points));\n  paper.init();\n  paper.setRotation(1);\n  paper.setTextColor(GxEPD_BLACK);\n  showAll();\n  Serial.println(\"Hazır\");\n}\n\nvoid loop() {\n  if (digitalRead(NEW_GAME) == LOW) {\n    memset(points, 0, sizeof(points));\n    memory.putBytes(\"points\", points, sizeof(points));\n    showAll();\n    Serial.println(\"Yeni oyun\");\n  }\n  for (int who = 0; who < 4; who++) {\n    if (digitalRead(BUTTONS[who]) == HIGH) continue;\n    points[who]++;\n    memory.putBytes(\"points\", points, sizeof(points));\n    unsigned long start = millis();\n    if (quick < 4) showOne(who);\n    else showAll();\n    Serial.printf(\"%s %d, %s\\n\", NAMES[who], points[who], millis() - start < 1000 ? \"hızlı\" : \"bütün kâğıt\");\n    while (digitalRead(BUTTONS[who]) == LOW) delay(10);\n  }\n}\n",
+  "en": "#include <GxEPD2_BW.h>\n#include <Fonts/FreeSansBold18pt7b.h>\n#include <Preferences.h>\n\nGxEPD2_BW<GxEPD2_213_BN, 250> paper(GxEPD2_213_BN(5, 17, 16, 4));  // CS, DC, RES, BUSY\nPreferences memory;\n\nconst int NEW_GAME = 0;                // BOOT\nconst int BUTTONS[4] = {32, 33, 25, 26};\nconst char* NAMES[4] = {\"Ada\", \"Can\", \"Efe\", \"Mia\"};\nint points[4];\nint quick = 0;                         // quick changes since the whole paper was renewed\n\nvoid drawBox(int who) {\n  int x = who % 2 * 125, y = who / 2 * 64;\n  paper.drawRect(x + 2, y + 2, 121, 54, GxEPD_BLACK);\n  paper.setFont();                     // the small letters\n  paper.setTextSize(2);\n  paper.setCursor(x + 10, y + 22);\n  paper.print(NAMES[who]);\n  paper.setFont(&FreeSansBold18pt7b);\n  paper.setTextSize(1);\n  paper.setCursor(x + 64, y + 42);\n  paper.print(points[who]);\n}\n\nvoid showAll() {\n  paper.setFullWindow();\n  paper.fillScreen(GxEPD_WHITE);\n  for (int who = 0; who < 4; who++) drawBox(who);\n  paper.display();\n  quick = 0;\n}\n\nvoid showOne(int who) {\n  paper.setPartialWindow(who % 2 * 125, who / 2 * 64, 125, 58);\n  paper.firstPage();\n  do {\n    paper.fillScreen(GxEPD_WHITE);\n    drawBox(who);\n  } while (paper.nextPage());\n  quick++;\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  for (int pin : BUTTONS) pinMode(pin, INPUT_PULLUP);\n  pinMode(NEW_GAME, INPUT_PULLUP);\n  memory.begin(\"scores\");\n  memory.getBytes(\"points\", points, sizeof(points));\n  paper.init();\n  paper.setRotation(1);\n  paper.setTextColor(GxEPD_BLACK);\n  showAll();\n  Serial.println(\"Ready\");\n}\n\nvoid loop() {\n  if (digitalRead(NEW_GAME) == LOW) {\n    memset(points, 0, sizeof(points));\n    memory.putBytes(\"points\", points, sizeof(points));\n    showAll();\n    Serial.println(\"New game\");\n  }\n  for (int who = 0; who < 4; who++) {\n    if (digitalRead(BUTTONS[who]) == HIGH) continue;\n    points[who]++;\n    memory.putBytes(\"points\", points, sizeof(points));\n    unsigned long start = millis();\n    if (quick < 4) showOne(who);\n    else showAll();\n    Serial.printf(\"%s %d, %s\\n\", NAMES[who], points[who], millis() - start < 1000 ? \"quick\" : \"whole paper\");\n    while (digitalRead(BUTTONS[who]) == LOW) delay(10);\n  }\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Saniyeleri de gösteren bir saat için hangi ekranı seçerdin: e-kâğıt mı, OLED mi?",
+    "en": "Which display would you choose for a clock with seconds: e-paper or OLED?"
+   },
+   "answer": {
+    "tr": "OLED'i. E-kâğıdın her değişikliği yarım saniye sürer ve ömrü yaklaşık bir milyon yenilemedir; saniyede bir yenilesen on iki günde biter.",
+    "en": "The OLED. Every change of e-paper takes half a second, and it is made for about a million changes; with one a second that is over after twelve days."
+   }
+  }
+ ],
+ "check": [
+  {
+   "until": [
+    "Ready"
+   ],
+   "run": 5,
+   "drawn": {
+    "paper": [
+     5,
+     20
+    ]
+   }
+  },
+  {
+   "hold": {
+    "can": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.9,
+   "said": "Can 1, quick",
+   "changed": [
+    "paper"
+   ]
+  },
+  {
+   "hold": {
+    "can": {}
+   },
+   "run": 0.05
+  },
+  {
+   "hold": {
+    "mia": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.9,
+   "said": "Mia 1, quick",
+   "changed": [
+    "paper"
+   ]
+  },
+  {
+   "hold": {
+    "mia": {}
+   },
+   "run": 0.05
+  },
+  {
+   "hold": {
+    "esp": {
+     "pressed": [
+      "RESET"
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "esp": {}
+   },
+   "until": [
+    "Ready"
+   ],
+   "run": 5
+  },
+  {
+   "hold": {
+    "can": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.9,
+   "said": "Can 2, quick"
+  },
+  {
+   "hold": {
+    "can": {}
+   },
+   "run": 0.05
+  },
+  {
+   "hold": {
+    "can": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.9,
+   "said": "Can 3, quick"
+  },
+  {
+   "hold": {
+    "can": {}
+   },
+   "run": 0.05
+  },
+  {
+   "hold": {
+    "can": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.9,
+   "said": "Can 4, quick"
+  },
+  {
+   "hold": {
+    "can": {}
+   },
+   "run": 0.05
+  },
+  {
+   "hold": {
+    "can": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.9,
+   "said": "Can 5, quick"
+  },
+  {
+   "hold": {
+    "can": {}
+   },
+   "run": 0.05
+  },
+  {
+   "hold": {
+    "can": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 5,
+   "until": [
+    "Can 6, whole paper"
+   ],
+   "changed": [
+    "paper"
+   ]
+  },
+  {
+   "hold": {
+    "can": {}
+   },
+   "run": 0.05
+  },
+  {
+   "hold": {
+    "esp": {
+     "pressed": [
+      "GPIO0"
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "esp": {}
+   },
+   "until": [
+    "New game"
+   ],
+   "run": 5,
+   "changed": [
+    "paper"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,242 @@
+{
+ "id": "has-the-dough-doubled",
+ "order": 750,
+ "minutes": 25,
+ "topic": "sensors",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Hamur iki katına çıktı mı?",
+  "en": "Has the dough doubled?"
+ },
+ "summary": {
+  "tr": "Kapaktaki lazer hamurun yükselişini izler ve iki katına çıkınca haber verir; tarifteki \"bir saat\" yerine hamurun kendisine bakar.",
+  "en": "A laser in the lid watches the dough rise and tells you when it has doubled: it asks the dough, not the \"one hour\" in the recipe."
+ },
+ "project": {
+  "format": 1,
+  "name": "Has the dough doubled?",
+  "items": [
+   {
+    "uid": "esp",
+    "item": "waveshare/esp32-c6-lcd-147",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "laser",
+    "item": "generic/tof050c",
+    "at": [
+     48.17,
+     13.26
+    ],
+    "rot": 90
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "esp",
+     "3V3"
+    ],
+    "to": [
+     "laser",
+     "VIN"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "esp",
+     "GND"
+    ],
+    "to": [
+     "laser",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "esp",
+     "GPIO1"
+    ],
+    "to": [
+     "laser",
+     "SDA"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "esp",
+     "GPIO2"
+    ],
+    "to": [
+     "laser",
+     "SCL"
+    ],
+    "color": "yellow"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Işığın yolunu ölçer",
+    "en": "It times the light"
+   },
+   "text": {
+    "tr": "Çip, gözün görmediği bir ışık yollar ve gidip gelme süresinden uzaklığı bulur. TOF050C yakın işler içindir: 1 santimetreden 20 santimetreye kadar, milimetreyle. Sensörü 16 cm yüksek, düz bir kavanozun kapağına, ortaya bakacak biçimde tak.",
+    "en": "The chip sends out light that our eyes do not see and works out the distance from the time it takes to return. The TOF050C is made for short distances: from 1 to 20 centimetres, in millimetres. Fix it in the lid of a straight jar 16 cm high so that it looks at the middle."
+   },
+   "pins": [
+    [
+     "laser",
+     "SDA"
+    ],
+    [
+     "laser",
+     "SCL"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Uzaklıktan yüksekliğe",
+    "en": "From distance to height"
+   },
+   "text": {
+    "tr": "Lazer hamura olan uzaklığı ölçer, bize hamurun yüksekliği gerekir: 160 mm eksi uzaklık. Düz kavanozda yükseklik iki katına çıkınca hacim de iki katına çıkar. Yukarı doğru genişleyen kâsede bu doğru olmaz.",
+    "en": "The laser measures the distance down to the dough, but we need the height of the dough: 160 mm minus the distance. In a straight jar twice the height is twice the volume. In a bowl that gets wider towards the top this is not true."
+   },
+   "pins": [
+    [
+     "laser",
+     "VIN"
+    ],
+    [
+     "laser",
+     "GND"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Başlangıcı işaretle",
+    "en": "Mark the start"
+   },
+   "text": {
+    "tr": "Hamuru koy, yüzeyini düzle ve karttaki BOOT düğmesine bas. Program o anki yüksekliği sıfır noktası sayar; un, su ve miktar ne olursa olsun çalışır. Masada uzaklığı 11 yap, düğmeye bas, sonra 6'ya kadar indir.",
+    "en": "Put the dough in, flatten it and press the BOOT button on the board. The program takes this height as its zero point, so it works for any flour and any amount. On the desk set the distance to 11, press the button and then go down to 6."
+   },
+   "pins": [
+    [
+     "esp",
+     "GPIO9"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Neye dikkat?",
+    "en": "What can go wrong?"
+   },
+   "text": {
+    "tr": "Buğu: kapağın içi ıslanırsa lazer damlayı ölçer ve yükseklik birden fırlar; sensörün önünü kuru tut. Hamura değdirme, aralarında en az 2 cm kalsın. Mutfak 20 dereceyse hamur 27 derecedekinden çok daha yavaş kabarır, saat bu yüzden yanıltır.",
+    "en": "Steam: if the lid gets wet, the laser measures a drop and the height jumps, so keep the sensor dry. Do not let the dough touch it; leave at least 2 cm. In a kitchen at 20 degrees dough rises much more slowly than at 27, and that is why the clock misleads you."
+   },
+   "pins": [
+    [
+     "laser",
+     "SDA"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <SPI.h>\n#include <Wire.h>\n#include <Adafruit_GFX.h>\n#include <Adafruit_ST7789.h>\n#include <Adafruit_VL6180X.h>\n\nconst int JAR = 160;                    // sensörden kavanozun dibine, mm\nconst int BUTTON = 9;                   // karttaki BOOT düğmesi\n\nAdafruit_ST7789 screen(14, 15, 21);     // CS, DC, RST\nAdafruit_VL6180X laser;\nint start = 0;                          // düğmeye basınca hamurun boyu, mm\nint shown = -1000;\n\nint dough() {\n  long sum = 0;\n  for (int i = 0; i < 8; i++) sum += laser.readRange();\n  return JAR - sum / 8;\n}\n\nvoid show(int height) {\n  int percent = start ? (height - start) * 100 / start : 0;\n  if (percent == shown) return;\n  shown = percent;\n  bool ready = percent >= 100;\n  uint16_t color = ready ? ST77XX_GREEN : ST77XX_YELLOW;\n\n  screen.fillScreen(ST77XX_BLACK);\n  screen.drawRect(40, 60, 92, 244, ST77XX_WHITE);                  // kavanoz\n  int tall = height * 240 / JAR;\n  screen.fillRect(42, 302 - tall, 88, tall, color);\n  if (start) screen.drawFastHLine(30, 302 - 2 * start * 240 / JAR, 112, ST77XX_RED);    // hedef çizgisi\n  screen.setTextColor(color);\n  screen.setTextSize(3);\n  screen.setCursor(20, 16);\n  screen.print(\"+\" + String(percent) + \" %\");\n  Serial.println(String(height) + \" mm, +\" + String(percent) + \" %\" + (ready ? \" HAZIR\" : \"\"));\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(BUTTON, INPUT_PULLUP);\n  pinMode(22, OUTPUT);\n  digitalWrite(22, HIGH);               // ekranın ışığı\n  SPI.begin(7, -1, 6, 14);\n  screen.init(172, 320);\n  Wire.begin(1, 2);\n  if (!laser.begin()) Serial.println(\"Lazer cevap vermiyor\");\n}\n\nvoid loop() {\n  int height = dough();\n  if (digitalRead(BUTTON) == LOW) {\n    start = height;\n    shown = -1000;\n  }\n  show(height);\n  delay(100);\n}\n",
+  "en": "#include <SPI.h>\n#include <Wire.h>\n#include <Adafruit_GFX.h>\n#include <Adafruit_ST7789.h>\n#include <Adafruit_VL6180X.h>\n\nconst int JAR = 160;                    // from the sensor to the bottom of the jar, mm\nconst int BUTTON = 9;                   // the BOOT button on the board\n\nAdafruit_ST7789 screen(14, 15, 21);     // CS, DC, RST\nAdafruit_VL6180X laser;\nint start = 0;                          // height of the dough when you press, mm\nint shown = -1000;\n\nint dough() {\n  long sum = 0;\n  for (int i = 0; i < 8; i++) sum += laser.readRange();\n  return JAR - sum / 8;\n}\n\nvoid show(int height) {\n  int percent = start ? (height - start) * 100 / start : 0;\n  if (percent == shown) return;\n  shown = percent;\n  bool ready = percent >= 100;\n  uint16_t color = ready ? ST77XX_GREEN : ST77XX_YELLOW;\n\n  screen.fillScreen(ST77XX_BLACK);\n  screen.drawRect(40, 60, 92, 244, ST77XX_WHITE);                  // the jar\n  int tall = height * 240 / JAR;\n  screen.fillRect(42, 302 - tall, 88, tall, color);\n  if (start) screen.drawFastHLine(30, 302 - 2 * start * 240 / JAR, 112, ST77XX_RED);    // the target line\n  screen.setTextColor(color);\n  screen.setTextSize(3);\n  screen.setCursor(20, 16);\n  screen.print(\"+\" + String(percent) + \" %\");\n  Serial.println(String(height) + \" mm, +\" + String(percent) + \" %\" + (ready ? \" READY\" : \"\"));\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(BUTTON, INPUT_PULLUP);\n  pinMode(22, OUTPUT);\n  digitalWrite(22, HIGH);               // the light of the display\n  SPI.begin(7, -1, 6, 14);\n  screen.init(172, 320);\n  Wire.begin(1, 2);\n  if (!laser.begin()) Serial.println(\"The laser does not answer\");\n}\n\nvoid loop() {\n  int height = dough();\n  if (digitalRead(BUTTON) == LOW) {\n    start = height;\n    shown = -1000;\n  }\n  show(height);\n  delay(100);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Hamur iki katını geçti, sonra alçaldı. Ne oldu?",
+    "en": "The dough went past double and then sank. What happened?"
+   },
+   "answer": {
+    "tr": "Fazla beklemiş: içindeki gaz kabarcıkları büyüyüp patlamış ve hamur çökmüş. En büyük yüksekliği de aklında tutan bir satır eklersen bunu sana söyleyebilir.",
+    "en": "It waited too long: the gas bubbles inside grew until they burst, and the dough collapsed. Add a line that remembers the greatest height and the program can tell you so."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "laser": {
+     "sense": {
+      "centimetres": 11
+     }
+    }
+   },
+   "run": 1,
+   "said": "50 mm, +0 %",
+   "drawn": {
+    "esp": [
+     5,
+     40
+    ]
+   }
+  },
+  {
+   "hold": {
+    "esp": {
+     "pressed": [
+      "GPIO9"
+     ]
+    }
+   },
+   "run": 0.5,
+   "said": "50 mm, +0 %",
+   "changed": [
+    "esp"
+   ]
+  },
+  {
+   "hold": {
+    "esp": {},
+    "laser": {
+     "sense": {
+      "centimetres": 8
+     }
+    }
+   },
+   "run": 0.7,
+   "said": "80 mm, +60 %",
+   "unsaid": "READY",
+   "changed": [
+    "esp"
+   ]
+  },
+  {
+   "hold": {
+    "laser": {
+     "sense": {
+      "centimetres": 6
+     }
+    }
+   },
+   "run": 0.7,
+   "said": "100 mm, +100 % READY",
+   "changed": [
+    "esp"
+   ]
+  }
+ ]
+}

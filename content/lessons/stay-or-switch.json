@@ -1,0 +1,471 @@
+{
+ "id": "stay-or-switch",
+ "order": 886,
+ "minutes": 30,
+ "topic": "light",
+ "level": "middle",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Kalsam mı, değiştirsem mi?",
+  "en": "Stay or switch?"
+ },
+ "summary": {
+  "tr": "Üç kapıdan birinin arkasında ödül var; kart boş bir kapıyı açınca seçimini değiştirir misin?",
+  "en": "There is a prize behind one of three doors; when the board opens an empty one, do you change your mind?"
+ },
+ "project": {
+  "format": 1,
+  "name": "Stay or switch?",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "door1",
+    "item": "m5stack/unit-key",
+    "at": [
+     84,
+     -64.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "door2",
+    "item": "m5stack/unit-key",
+    "at": [
+     118,
+     -64.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "door3",
+    "item": "m5stack/unit-key",
+    "at": [
+     152,
+     -64.5
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "uno",
+     "5V"
+    ],
+    "to": [
+     "bb",
+     "L+3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "uno",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "L-3"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "L+12"
+    ],
+    "to": [
+     "bb",
+     "R+12"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "L-13"
+    ],
+    "to": [
+     "bb",
+     "R-13"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "door1",
+     "5V"
+    ],
+    "to": [
+     "bb",
+     "R+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "door2",
+     "5V"
+    ],
+    "to": [
+     "bb",
+     "R+14"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "door3",
+     "5V"
+    ],
+    "to": [
+     "bb",
+     "R+24"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "door1",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "R-3"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "door2",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "R-12"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "door3",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "R-23"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "uno",
+     "D5"
+    ],
+    "to": [
+     "door1",
+     "LED"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "uno",
+     "D6"
+    ],
+    "to": [
+     "door2",
+     "LED"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "uno",
+     "D7"
+    ],
+    "to": [
+     "door3",
+     "LED"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "uno",
+     "D2"
+    ],
+    "to": [
+     "door1",
+     "KEY"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "uno",
+     "D3"
+    ],
+    "to": [
+     "door2",
+     "KEY"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "uno",
+     "D4"
+    ],
+    "to": [
+     "door3",
+     "KEY"
+    ],
+    "color": "orange"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Üç kapı",
+    "en": "Three doors"
+   },
+   "text": {
+    "tr": "Her tuşun içinde bir de ışık vardır. Işıklar D5, D6 ve D7'ye, tuşlar D2, D3 ve D4'e gider. Üçü de 5 V ve GND ister.",
+    "en": "Each key has a light inside. The lights go to D5, D6 and D7, the keys to D2, D3 and D4. All three want 5 V and GND."
+   },
+   "pins": [
+    [
+     "door1",
+     "LED"
+    ],
+    [
+     "door2",
+     "LED"
+    ],
+    [
+     "door3",
+     "LED"
+    ],
+    [
+     "door1",
+     "KEY"
+    ],
+    [
+     "door2",
+     "KEY"
+    ],
+    [
+     "door3",
+     "KEY"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Bir kapı seç",
+    "en": "Choose a door"
+   },
+   "text": {
+    "tr": "Seçtiğin kapı mavi olur. Kart ödülün nerede olduğunu bilir ve öteki iki kapıdan boş olan birini söndürür.",
+    "en": "The door you choose turns blue. The board knows where the prize is, and of the other two doors it turns one dark that is empty."
+   },
+   "pins": [
+    [
+     "door1",
+     "KEY"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Son kararın",
+    "en": "Your last word"
+   },
+   "text": {
+    "tr": "Aynı kapıya basarsan kalırsın, öteki kapıya basarsan değiştirirsin. Ödülün kapısı yeşil yanar; yanıldıysan seninki kırmızı.",
+    "en": "Press the same door to stay, or the other one to switch. The door with the prize turns green; if you were wrong, yours is red."
+   }
+  },
+  {
+   "title": {
+    "tr": "30 kez oyna",
+    "en": "Play 30 times"
+   },
+   "text": {
+    "tr": "Yarısında hep kal, yarısında hep değiştir. Seri pencere ikisini ayrı sayar. Kalan yaklaşık üç oyundan birini kazanır, değiştiren üçte ikisini.",
+    "en": "Stay in half of the games and switch in the other half. The serial window counts the two apart. Those who stay win about one game in three, those who switch two in three."
+   }
+  }
+ ],
+ "code": {
+  "tr": "#include <Adafruit_NeoPixel.h>\n\nconst int KEY_PINS[3] = {2, 3, 4};\nAdafruit_NeoPixel lights[3] = {\n  Adafruit_NeoPixel(1, 5), Adafruit_NeoPixel(1, 6), Adafruit_NeoPixel(1, 7)\n};\nint games[2] = {0, 0};                 // 0: kalan, 1: değiştiren\nint wins[2] = {0, 0};\n\nvoid paint(int door, byte red, byte green, byte blue) {\n  lights[door].setPixelColor(0, red, green, blue);\n  lights[door].show();\n}\n\nint waitForDoor() {\n  while (true) {\n    for (int door = 0; door < 3; door++) {\n      if (digitalRead(KEY_PINS[door]) == HIGH) continue;\n      while (digitalRead(KEY_PINS[door]) == LOW) delay(10);\n      return door;\n    }\n  }\n}\n\nvoid printScore(int kind) {\n  Serial.print(wins[kind]);\n  Serial.print(\" / \");\n  Serial.print(games[kind]);\n}\n\nvoid setup() {\n  Serial.begin(9600);\n  for (int door = 0; door < 3; door++) {\n    pinMode(KEY_PINS[door], INPUT_PULLUP);\n    lights[door].begin();\n  }\n}\n\nvoid loop() {\n  randomSeed(micros());\n  int prize = random(3);\n  for (int door = 0; door < 3; door++) paint(door, 20, 20, 20);\n\n  int first = waitForDoor();\n  paint(first, 0, 0, 60);\n  delay(700);\n\n  int opened;\n  do opened = random(3); while (opened == first || opened == prize);\n  paint(opened, 0, 0, 0);              // bu kapı boş\n\n  int last;\n  do last = waitForDoor(); while (last == opened);\n  int kind = last == first ? 0 : 1;\n  games[kind]++;\n  if (last == prize) wins[kind]++;\n  else paint(last, 60, 0, 0);\n  paint(prize, 0, 60, 0);\n\n  Serial.print(\"Kalınca kazanma: \");\n  printScore(0);\n  Serial.print(\", değiştirince: \");\n  printScore(1);\n  Serial.println();\n  delay(2500);\n}\n",
+  "en": "#include <Adafruit_NeoPixel.h>\n\nconst int KEY_PINS[3] = {2, 3, 4};\nAdafruit_NeoPixel lights[3] = {\n  Adafruit_NeoPixel(1, 5), Adafruit_NeoPixel(1, 6), Adafruit_NeoPixel(1, 7)\n};\nint games[2] = {0, 0};                 // 0: stayed, 1: switched\nint wins[2] = {0, 0};\n\nvoid paint(int door, byte red, byte green, byte blue) {\n  lights[door].setPixelColor(0, red, green, blue);\n  lights[door].show();\n}\n\nint waitForDoor() {\n  while (true) {\n    for (int door = 0; door < 3; door++) {\n      if (digitalRead(KEY_PINS[door]) == HIGH) continue;\n      while (digitalRead(KEY_PINS[door]) == LOW) delay(10);\n      return door;\n    }\n  }\n}\n\nvoid printScore(int kind) {\n  Serial.print(wins[kind]);\n  Serial.print(\" / \");\n  Serial.print(games[kind]);\n}\n\nvoid setup() {\n  Serial.begin(9600);\n  for (int door = 0; door < 3; door++) {\n    pinMode(KEY_PINS[door], INPUT_PULLUP);\n    lights[door].begin();\n  }\n}\n\nvoid loop() {\n  randomSeed(micros());\n  int prize = random(3);\n  for (int door = 0; door < 3; door++) paint(door, 20, 20, 20);\n\n  int first = waitForDoor();\n  paint(first, 0, 0, 60);\n  delay(700);\n\n  int opened;\n  do opened = random(3); while (opened == first || opened == prize);\n  paint(opened, 0, 0, 0);              // this door is empty\n\n  int last;\n  do last = waitForDoor(); while (last == opened);\n  int kind = last == first ? 0 : 1;\n  games[kind]++;\n  if (last == prize) wins[kind]++;\n  else paint(last, 60, 0, 0);\n  paint(prize, 0, 60, 0);\n\n  Serial.print(\"Won by staying: \");\n  printScore(0);\n  Serial.print(\", by switching: \");\n  printScore(1);\n  Serial.println();\n  delay(2500);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Geriye iki kapı kalıyor. Şans neden yarı yarıya değil?",
+    "en": "Two doors are left. Why is the chance not one half?"
+   },
+   "answer": {
+    "tr": "İlk seçimin üçte bir doğrudur ve öyle kalır. Kart boş kapıyı açınca öteki üçte iki tek kapıda toplanır. 100 kapı düşün: birini seçtin, kart 98 boş kapı açtı. Kalan o tek kapıya geçmez misin?",
+    "en": "Your first choice is right in one game of three, and that does not change. When the board opens an empty door, the other two thirds all go to the last one. Think of 100 doors: you choose one and the board opens 98 empty ones. Would you not take the one that is left?"
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.3,
+   "lit": {
+    "door1.0": true,
+    "door2.0": true,
+    "door3.0": true
+   }
+  },
+  {
+   "hold": {
+    "door1": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.2
+  },
+  {
+   "hold": {
+    "door1": {}
+   },
+   "run": 1,
+   "lit": {
+    "door1.0": "#0000ff"
+   }
+  },
+  {
+   "hold": {
+    "door1": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.2
+  },
+  {
+   "hold": {
+    "door1": {}
+   },
+   "run": 0.2,
+   "said": [
+    "Won by staying: ",
+    " / 1, by switching: 0 / 0"
+   ]
+  },
+  {
+   "hold": {
+    "door1": {}
+   },
+   "run": 2.6,
+   "lit": {
+    "door1.0": true,
+    "door2.0": true,
+    "door3.0": true
+   }
+  },
+  {
+   "hold": {
+    "door2": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.2
+  },
+  {
+   "hold": {
+    "door2": {}
+   },
+   "run": 1
+  },
+  {
+   "hold": {
+    "door1": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.2
+  },
+  {
+   "hold": {
+    "door1": {}
+   },
+   "run": 0.2
+  },
+  {
+   "hold": {
+    "door3": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.2
+  },
+  {
+   "hold": {
+    "door3": {}
+   },
+   "run": 0.2,
+   "said": [
+    "Won by staying: ",
+    " / 1\n"
+   ]
+  },
+  {
+   "run": 3,
+   "lit": {
+    "door1.0": true,
+    "door2.0": true,
+    "door3.0": true
+   }
+  }
+ ]
+}

@@ -1,0 +1,555 @@
+{
+ "id": "rhythm-by-arithmetic",
+ "order": 891,
+ "minutes": 35,
+ "topic": "sound",
+ "level": "middle",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Hesapla yapılan ritim",
+  "en": "Rhythm by arithmetic"
+ },
+ "summary": {
+  "tr": "Vuruşları adımlara olabildiğince eşit dağıt: bir satırlık hesap, dünyanın dört bir yanından ritimler çıkarır.",
+  "en": "Spread the beats over the steps as evenly as you can: one line of arithmetic gives rhythms from all over the world."
+ },
+ "project": {
+  "format": 1,
+  "name": "Rhythm by arithmetic",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-830",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "pico",
+    "item": "raspberry-pi/pico",
+    "at": [
+     16.79,
+     1.15
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "oled",
+    "item": "generic/ssd1306-128x64-i2c",
+    "at": [
+     28.9,
+     78.6
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "buzzer",
+    "item": "seeed/grove-passive-buzzer",
+    "at": [
+     60.55,
+     -43.915
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "steps",
+    "item": "generic/potentiometer",
+    "at": [
+     66.69,
+     17.81
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 10000
+    }
+   },
+   {
+    "uid": "beats",
+    "item": "generic/potentiometer",
+    "at": [
+     89.55,
+     17.81
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 10000
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "j5"
+    ],
+    "to": [
+     "bb",
+     "R+3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "a3"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "R+18"
+    ],
+    "to": [
+     "bb",
+     "L+18"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "j3"
+    ],
+    "to": [
+     "bb",
+     "R-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "L-25"
+    ],
+    "to": [
+     "bb",
+     "L-26"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "L+25"
+    ],
+    "to": [
+     "bb",
+     "L+26"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "oled",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "L+12"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "oled",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "L-11"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "a6"
+    ],
+    "to": [
+     "oled",
+     "SDA"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "b7"
+    ],
+    "to": [
+     "oled",
+     "SCL"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "a28"
+    ],
+    "to": [
+     "bb",
+     "a21"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "e21"
+    ],
+    "to": [
+     "bb",
+     "f21"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "i10"
+    ],
+    "to": [
+     "bb",
+     "i21"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "b37"
+    ],
+    "to": [
+     "bb",
+     "b34"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "bb",
+     "e34"
+    ],
+    "to": [
+     "bb",
+     "f34"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "bb",
+     "j9"
+    ],
+    "to": [
+     "bb",
+     "j34"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "bb",
+     "a29"
+    ],
+    "to": [
+     "bb",
+     "L+23"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w18",
+    "from": [
+     "bb",
+     "a38"
+    ],
+    "to": [
+     "bb",
+     "L+31"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w19",
+    "from": [
+     "bb",
+     "a27"
+    ],
+    "to": [
+     "bb",
+     "L-21"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w20",
+    "from": [
+     "bb",
+     "a36"
+    ],
+    "to": [
+     "bb",
+     "L-29"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w21",
+    "from": [
+     "buzzer",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "R+21"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w22",
+    "from": [
+     "buzzer",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "R-20"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w23",
+    "from": [
+     "bb",
+     "i20"
+    ],
+    "to": [
+     "buzzer",
+     "SIG"
+    ],
+    "color": "orange"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Ekran, ses, iki düğme",
+    "en": "Display, sound and two knobs"
+   },
+   "text": {
+    "tr": "Ekran GP4 ve GP5'e, buzzer GP16'ya gider. Soldaki düğme (GP26) adım sayısını, sağdaki (GP27) vuruş sayısını seçer.",
+    "en": "The display goes to GP4 and GP5, the buzzer to GP16. The knob on the left (GP26) sets the number of steps, the one on the right (GP27) the number of beats."
+   },
+   "pins": [
+    [
+     "oled",
+     "SDA"
+    ],
+    [
+     "oled",
+     "SCL"
+    ],
+    [
+     "buzzer",
+     "SIG"
+    ],
+    [
+     "steps",
+     "2"
+    ],
+    [
+     "beats",
+     "2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "8 adımda 3 vuruş",
+    "en": "3 beats in 8 steps"
+   },
+   "text": {
+    "tr": "Ekrandaki halkada dolu yuvarlaklar çalar. 3 vuruş 8 adıma tam bölünmez; en eşit hâli x..x..x. olur. Bu ritmi Küba müziğinden pop şarkılarına kadar her yerde duyarsın.",
+    "en": "The filled dots in the ring are the ones that sound. 8 steps cannot be divided by 3, and the most even way is x..x..x. You hear this rhythm everywhere, from Cuban music to pop songs."
+   },
+   "pins": [
+    [
+     "steps",
+     "2"
+    ],
+    [
+     "beats",
+     "2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Hesap",
+    "en": "The arithmetic"
+   },
+   "text": {
+    "tr": "Adımın numarasını vuruş sayısıyla çarp, adım sayısına böl ve kalana bak. Kalan vuruş sayısından küçükse o adım çalar. Ekranlar da eğik çizgileri buna benzer bir hesapla çizer.",
+    "en": "Multiply the number of the step by the number of beats, divide by the number of steps and look at the remainder. If it is smaller than the number of beats, the step sounds. Displays draw slanted lines with a very similar sum."
+   }
+  },
+  {
+   "title": {
+    "tr": "Kendi ritmin",
+    "en": "Your own rhythm"
+   },
+   "text": {
+    "tr": "16 adımda 4 vuruş dans müziğinin düz vuruşudur, 8 adımda 5 daha oynaktır, 12 adımda 7 Batı Afrika'nın zil ritmidir. Hangisine eşlik etmek en zor?",
+    "en": "4 beats in 16 steps are the plain beat of dance music, 5 in 8 swing more, and 7 in 12 are a bell rhythm of West Africa. Which one is the hardest to clap along with?"
+   }
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "from math import cos, pi, sin\nfrom time import sleep_ms, ticks_add, ticks_diff, ticks_ms\nfrom machine import ADC, I2C, PWM, Pin\nfrom ssd1306 import SSD1306_I2C\n\nSTEP_MS = 160\n\noled = SSD1306_I2C(128, 64, I2C(0, sda=Pin(4), scl=Pin(5), freq=400000))\nbuzzer = PWM(Pin(16), freq=660, duty_u16=0)\nsteps_knob = ADC(26)\nbeats_knob = ADC(27)\nshown = \"\"\nstep = 0\nnext_step = ticks_ms()\n\n\ndef draw(pattern, step):\n    oled.fill(0)\n    for i, beat in enumerate(pattern):\n        angle = 2 * pi * i / len(pattern)\n        x = 64 + round(25 * sin(angle))\n        y = 32 - round(25 * cos(angle))\n        oled.ellipse(x, y, 4, 4, 1, beat)\n        if i == step:\n            oled.line(64, 32, 64 + round(17 * sin(angle)), 32 - round(17 * cos(angle)), 1)\n    oled.show()\n\n\nwhile True:\n    steps = 8 + steps_knob.read_u16() * 9 // 65536  # 8 ile 16 arası\n    beats = 1 + beats_knob.read_u16() * steps // 65536\n    pattern = [i * beats % steps < beats for i in range(steps)]\n\n    text = \"\".join(\"x\" if beat else \".\" for beat in pattern)\n    if text != shown:\n        shown = text\n        print(\"{} / {}  {}\".format(beats, steps, text))\n\n    step = (step + 1) % steps\n    if pattern[step]:\n        buzzer.freq(880 if step == 0 else 660)\n        buzzer.duty_u16(32768)\n    draw(pattern, step)\n    sleep_ms(40)\n    buzzer.duty_u16(0)\n\n    next_step = ticks_add(next_step, STEP_MS)  # çizim sürse de tempo bozulmaz\n    sleep_ms(max(0, ticks_diff(next_step, ticks_ms())))\n",
+  "en": "from math import cos, pi, sin\nfrom time import sleep_ms, ticks_add, ticks_diff, ticks_ms\nfrom machine import ADC, I2C, PWM, Pin\nfrom ssd1306 import SSD1306_I2C\n\nSTEP_MS = 160\n\noled = SSD1306_I2C(128, 64, I2C(0, sda=Pin(4), scl=Pin(5), freq=400000))\nbuzzer = PWM(Pin(16), freq=660, duty_u16=0)\nsteps_knob = ADC(26)\nbeats_knob = ADC(27)\nshown = \"\"\nstep = 0\nnext_step = ticks_ms()\n\n\ndef draw(pattern, step):\n    oled.fill(0)\n    for i, beat in enumerate(pattern):\n        angle = 2 * pi * i / len(pattern)\n        x = 64 + round(25 * sin(angle))\n        y = 32 - round(25 * cos(angle))\n        oled.ellipse(x, y, 4, 4, 1, beat)\n        if i == step:\n            oled.line(64, 32, 64 + round(17 * sin(angle)), 32 - round(17 * cos(angle)), 1)\n    oled.show()\n\n\nwhile True:\n    steps = 8 + steps_knob.read_u16() * 9 // 65536  # from 8 to 16\n    beats = 1 + beats_knob.read_u16() * steps // 65536\n    pattern = [i * beats % steps < beats for i in range(steps)]\n\n    text = \"\".join(\"x\" if beat else \".\" for beat in pattern)\n    if text != shown:\n        shown = text\n        print(\"{} / {}  {}\".format(beats, steps, text))\n\n    step = (step + 1) % steps\n    if pattern[step]:\n        buzzer.freq(880 if step == 0 else 660)\n        buzzer.duty_u16(32768)\n    draw(pattern, step)\n    sleep_ms(40)\n    buzzer.duty_u16(0)\n\n    next_step = ticks_add(next_step, STEP_MS)  # the drawing does not upset the beat\n    sleep_ms(max(0, ticks_diff(next_step, ticks_ms())))\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "12 adımda 7 vuruşu bir de piyanonun tuşlarında ara. Ne bulursun?",
+    "en": "Look for 7 beats in 12 steps on the keys of a piano. What do you find?"
+   },
+   "answer": {
+    "tr": "Beyaz tuşları. Bir oktavda 12 tuş vardır ve 7 beyaz tuş bunların arasına olabildiğince eşit dağılır. Kulağın ritimde de ezgide de aynı düzeni sever.",
+    "en": "The white keys. An octave has 12 keys, and the 7 white ones are spread among them as evenly as possible. Your ear likes the same order in rhythm and in melody."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "steps": {
+     "turned": 0
+    },
+    "beats": {
+     "turned": 0.3
+    }
+   },
+   "run": 0.37,
+   "said": "3 / 8  x..x..x.",
+   "sounds": {
+    "buzzer": [
+     650,
+     670
+    ]
+   }
+  },
+  {
+   "run": 0.16,
+   "sounds": {
+    "buzzer": false
+   }
+  },
+  {
+   "run": 0.16,
+   "sounds": {
+    "buzzer": false
+   }
+  },
+  {
+   "run": 0.16,
+   "sounds": {
+    "buzzer": [
+     650,
+     670
+    ]
+   }
+  },
+  {
+   "run": 0.16,
+   "sounds": {
+    "buzzer": false
+   }
+  },
+  {
+   "run": 0.16,
+   "sounds": {
+    "buzzer": [
+     870,
+     890
+    ]
+   }
+  },
+  {
+   "run": 0.5,
+   "drawn": {
+    "oled": [
+     3,
+     20
+    ]
+   }
+  },
+  {
+   "hold": {
+    "steps": {
+     "turned": 0
+    },
+    "beats": {
+     "turned": 0.55
+    }
+   },
+   "run": 1,
+   "said": "5 / 8  x.x.xx.x",
+   "changed": [
+    "oled"
+   ]
+  },
+  {
+   "hold": {
+    "steps": {
+     "turned": 0.5
+    },
+    "beats": {
+     "turned": 0.55
+    }
+   },
+   "run": 1,
+   "said": "7 / 12  x.x.x.xx.x.x"
+  },
+  {
+   "hold": {
+    "steps": {
+     "turned": 1
+    },
+    "beats": {
+     "turned": 0.22
+    }
+   },
+   "run": 1,
+   "said": "4 / 16  x...x...x...x..."
+  }
+ ]
+}

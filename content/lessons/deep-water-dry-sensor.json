@@ -1,0 +1,575 @@
+{
+ "id": "deep-water-dry-sensor",
+ "order": 759,
+ "minutes": 30,
+ "topic": "sensors",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Hortum ıslak, sensör kuru",
+  "en": "Wet hose, dry sensor"
+ },
+ "summary": {
+  "tr": "Yağmur fıçısının dibine yalnız ince bir hortum iner; hortumdaki havanın basıncı, suyun kaç santimetre derin olduğunu söyler.",
+  "en": "Only a thin hose goes down to the bottom of the rain barrel; the pressure of the air inside it tells how many centimetres deep the water is."
+ },
+ "project": {
+  "format": 1,
+  "name": "Wet hose, dry sensor",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "esp",
+    "item": "generic/yd-esp32-s3",
+    "at": [
+     112.03,
+     -66.17
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "hose",
+    "item": "generic/gy-bmp280",
+    "at": [
+     102.08,
+     20.31
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "room",
+    "item": "generic/gy-bmp280",
+    "at": [
+     137.64,
+     20.31
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "show",
+    "item": "generic/tm1637-4-digit",
+    "at": [
+     26,
+     14.65
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "esp",
+     "3V3_1"
+    ],
+    "to": [
+     "bb",
+     "R+4"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "esp",
+     "GND1"
+    ],
+    "to": [
+     "bb",
+     "R-21"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "L+25"
+    ],
+    "to": [
+     "bb",
+     "R+25"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "L-24"
+    ],
+    "to": [
+     "bb",
+     "R-24"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "esp",
+     "GPIO4"
+    ],
+    "to": [
+     "bb",
+     "j1"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "i1"
+    ],
+    "to": [
+     "show",
+     "DIO"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "esp",
+     "GPIO5"
+    ],
+    "to": [
+     "bb",
+     "j2"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "i2"
+    ],
+    "to": [
+     "show",
+     "CLK"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "R+1"
+    ],
+    "to": [
+     "show",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "R-2"
+    ],
+    "to": [
+     "show",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "esp",
+     "GPIO8"
+    ],
+    "to": [
+     "bb",
+     "j13"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "f13"
+    ],
+    "to": [
+     "bb",
+     "e13"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "a13"
+    ],
+    "to": [
+     "bb",
+     "a8"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "b13"
+    ],
+    "to": [
+     "bb",
+     "b22"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "esp",
+     "GPIO9"
+    ],
+    "to": [
+     "bb",
+     "j15"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "bb",
+     "f15"
+    ],
+    "to": [
+     "bb",
+     "e15"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "bb",
+     "a15"
+    ],
+    "to": [
+     "bb",
+     "a7"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w18",
+    "from": [
+     "bb",
+     "b15"
+    ],
+    "to": [
+     "bb",
+     "b21"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w19",
+    "from": [
+     "bb",
+     "a5"
+    ],
+    "to": [
+     "bb",
+     "L+4"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w20",
+    "from": [
+     "bb",
+     "a6"
+    ],
+    "to": [
+     "bb",
+     "L-5"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w21",
+    "from": [
+     "bb",
+     "a10"
+    ],
+    "to": [
+     "bb",
+     "L-8"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w22",
+    "from": [
+     "bb",
+     "a19"
+    ],
+    "to": [
+     "bb",
+     "L+16"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w23",
+    "from": [
+     "bb",
+     "a20"
+    ],
+    "to": [
+     "bb",
+     "L-16"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w24",
+    "from": [
+     "bb",
+     "a24"
+    ],
+    "to": [
+     "bb",
+     "L+20"
+    ],
+    "color": "red"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Su ne kadar derinse o kadar iter",
+    "en": "The deeper, the harder it pushes"
+   },
+   "text": {
+    "tr": "Hortumu dibe indir, dipten kabarcık çıkana kadar üst ucundan üfle, hortumu elinle sıkıp kapat ve o ucu sensörün kutusuna tak. Artık hortumda yalnız hava vardır ve dipteki su onu iter. Her 1 santimetre su, basıncı 0,98 hektopaskal artırır.",
+    "en": "Lower the hose to the bottom, blow into it until bubbles come out below, pinch it shut and push that end onto the box with the sensor. Now there is only air in the hose, and the water at the bottom pushes against it. Each centimetre of water adds 0.98 hectopascals."
+   },
+   "pins": [
+    [
+     "hose",
+     "SDA"
+    ],
+    [
+     "hose",
+     "SCL"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Niçin iki sensör?",
+    "en": "Why two sensors?"
+   },
+   "text": {
+    "tr": "Havanın basıncı da değişir: fırtına gelince 20 hektopaskal düşebilir, bu 20 santimetre su demektir. İkinci sensör dışarıdaki havayı ölçer, program farkı alır. Fırtına ikisini birlikte oynatır ve farkta kaybolur.",
+    "en": "The pressure of the air changes too: a storm can lower it by 20 hectopascals, which is as much as 20 centimetres of water. The second sensor measures the air outside and the program takes the difference. A storm moves both, and the difference stays."
+   },
+   "pins": [
+    [
+     "room",
+     "SDA"
+    ],
+    [
+     "room",
+     "SCL"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Aynı hat, iki adres",
+    "en": "One bus, two addresses"
+   },
+   "text": {
+    "tr": "İki BMP280 aynı iki telde konuşur. SDO ucu GND'ye bağlı olanın adresi 0x76, 3,3 volta bağlı olanınki 0x77 olur. İki sensör aynı havada bile yarım hektopaskal ayrı diyebilir; hortum boşken karttaki BOOT düğmesine bas, fark sıfır sayılır.",
+    "en": "Two BMP280 talk on the same two wires. The one with SDO on GND has the address 0x76, the one with SDO on 3.3 V has 0x77. Even in the same air two sensors may differ by half a hectopascal, so press BOOT on the board while the hose is out of the water: that difference counts as zero."
+   },
+   "pins": [
+    [
+     "hose",
+     "SDO"
+    ],
+    [
+     "room",
+     "SDO"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Derinliği değiştir",
+    "en": "Change the depth"
+   },
+   "text": {
+    "tr": "Masada soldaki, hortumlu sensörün basıncını 1013'ten 1062'ye çıkar: 50 santimetre. Sonra iki sensörü birden 20 indir: sayı değişmez. BMP280 en çok 1100 hektopaskal ölçer, bu da yaklaşık 85 santimetre su eder: fıçıya yeter, kuyuya yetmez. Elektrik suya hiç yaklaşmaz.",
+    "en": "On the desk raise the pressure of the left sensor, the one with the hose, from 1013 to 1062: 50 centimetres. Then lower both sensors by 20: the number stays. The BMP280 ends at 1100 hectopascals, about 85 centimetres of water: enough for a barrel but not for a well. No electricity gets near the water."
+   },
+   "pins": [
+    [
+     "show",
+     "CLK"
+    ],
+    [
+     "show",
+     "DIO"
+    ]
+   ]
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "from machine import I2C, Pin\nfrom bmp280 import BMP280\nfrom tm1637 import TM1637\nimport time\n\ni2c = I2C(0, sda=Pin(8), scl=Pin(9))\nhose = BMP280(i2c, addr=0x76)\nroom = BMP280(i2c, addr=0x77)\nshow = TM1637(clk=Pin(5), dio=Pin(4))\nbutton = Pin(0, Pin.IN, Pin.PULL_UP)        # karttaki BOOT düğmesi\n\nPASCAL_PER_CM = 98.07                       # 1 cm su\n\n\ndef difference():\n    total = 0\n    for _ in range(4):\n        total += hose.pressure - room.pressure\n    return total / 4\n\n\nzero = 0\nwhile True:\n    now = difference()\n    if button.value() == 0:\n        zero = now\n        print(\"Sıfırlandı\")\n    depth = round((now - zero) / PASCAL_PER_CM)\n    show.number(max(depth, 0))\n    print(depth, \"cm\")\n    time.sleep_ms(200)\n",
+  "en": "from machine import I2C, Pin\nfrom bmp280 import BMP280\nfrom tm1637 import TM1637\nimport time\n\ni2c = I2C(0, sda=Pin(8), scl=Pin(9))\nhose = BMP280(i2c, addr=0x76)\nroom = BMP280(i2c, addr=0x77)\nshow = TM1637(clk=Pin(5), dio=Pin(4))\nbutton = Pin(0, Pin.IN, Pin.PULL_UP)        # the BOOT button on the board\n\nPASCAL_PER_CM = 98.07                       # 1 cm of water\n\n\ndef difference():\n    total = 0\n    for _ in range(4):\n        total += hose.pressure - room.pressure\n    return total / 4\n\n\nzero = 0\nwhile True:\n    now = difference()\n    if button.value() == 0:\n        zero = now\n        print(\"Set to zero\")\n    depth = round((now - zero) / PASCAL_PER_CM)\n    show.number(max(depth, 0))\n    print(depth, \"cm\")\n    time.sleep_ms(200)\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Su hortumun içine biraz girerse ne olur?",
+    "en": "What if some water gets into the hose?"
+   },
+   "answer": {
+    "tr": "Basıncı artık hortumun ucu değil, içine giren suyun yüzeyi belirler; derinlik olduğundan az görünür. Arada bir yeniden üfle. Nehirleri ölçen istasyonlar bunu küçük bir pompayla kendileri yapar.",
+    "en": "Then the surface of that water sets the pressure and not the end of the hose, so the depth looks too small. Blow into it again now and then. Stations that measure rivers do this by themselves with a little pump."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "hose": {
+     "sense": {
+      "hectopascal": 1013.5
+     }
+    },
+    "room": {
+     "sense": {
+      "hectopascal": 1013
+     }
+    }
+   },
+   "run": 1,
+   "said": "1 cm"
+  },
+  {
+   "hold": {
+    "esp": {
+     "pressed": [
+      "GPIO0"
+     ]
+    }
+   },
+   "run": 0.6,
+   "said": "Set to zero"
+  },
+  {
+   "hold": {
+    "esp": {},
+    "hose": {
+     "sense": {
+      "hectopascal": 1062.5
+     }
+    }
+   },
+   "run": 1,
+   "said": "50 cm",
+   "lit": {
+    "show.0a": false,
+    "show.0b": false,
+    "show.0c": false,
+    "show.0d": false,
+    "show.0e": false,
+    "show.0f": false,
+    "show.0g": false,
+    "show.1a": false,
+    "show.1b": false,
+    "show.1c": false,
+    "show.1d": false,
+    "show.1e": false,
+    "show.1f": false,
+    "show.1g": false,
+    "show.2a": true,
+    "show.2b": false,
+    "show.2c": true,
+    "show.2d": true,
+    "show.2e": false,
+    "show.2f": true,
+    "show.2g": true,
+    "show.3a": true,
+    "show.3b": true,
+    "show.3c": true,
+    "show.3d": true,
+    "show.3e": true,
+    "show.3f": true,
+    "show.3g": false
+   }
+  },
+  {
+   "hold": {
+    "hose": {
+     "sense": {
+      "hectopascal": 1042.5
+     }
+    },
+    "room": {
+     "sense": {
+      "hectopascal": 993
+     }
+    }
+   },
+   "run": 0.6
+  },
+  {
+   "run": 0.5,
+   "said": "50 cm",
+   "lit": {
+    "show.0a": false,
+    "show.0b": false,
+    "show.0c": false,
+    "show.0d": false,
+    "show.0e": false,
+    "show.0f": false,
+    "show.0g": false,
+    "show.1a": false,
+    "show.1b": false,
+    "show.1c": false,
+    "show.1d": false,
+    "show.1e": false,
+    "show.1f": false,
+    "show.1g": false,
+    "show.2a": true,
+    "show.2b": false,
+    "show.2c": true,
+    "show.2d": true,
+    "show.2e": false,
+    "show.2f": true,
+    "show.2g": true,
+    "show.3a": true,
+    "show.3b": true,
+    "show.3c": true,
+    "show.3d": true,
+    "show.3e": true,
+    "show.3f": true,
+    "show.3g": false
+   }
+  }
+ ]
+}

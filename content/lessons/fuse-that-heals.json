@@ -1,0 +1,416 @@
+{
+ "id": "fuse-that-heals",
+ "order": 769,
+ "minutes": 20,
+ "topic": "motors",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Kendini onaran sigorta",
+  "en": "A fuse that heals itself"
+ },
+ "summary": {
+  "tr": "Oyuncak arabanın tekerleği sıkışınca motor ısınmadan akım kesilir; kapatıp açınca sigorta yine sağlamdır.",
+  "en": "If the wheel of a toy car jams, the current stops before the motor gets hot. Switch off and on, and the fuse is as good as new."
+ },
+ "project": {
+  "format": 1,
+  "name": "A fuse that heals itself",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "cells",
+    "item": "generic/battery-aa-3",
+    "at": [
+     -101.5,
+     23.845
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "switch",
+    "item": "generic/toggle-switch",
+    "at": [
+     17.6,
+     78.3
+    ],
+    "rot": 180
+   },
+   {
+    "uid": "fuse",
+    "item": "bourns/mf-r020",
+    "at": [
+     26.82,
+     14.96
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "motor",
+    "item": "generic/dc-motor-130",
+    "at": [
+     118.75,
+     12.4
+    ],
+    "rot": 90
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     17.27,
+     34.74
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 150
+    }
+   },
+   {
+    "uid": "jam",
+    "item": "generic/led-5mm",
+    "at": [
+     16.24,
+     19.26
+    ],
+    "rot": 0,
+    "props": {
+     "color": "red"
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "cells",
+     "+"
+    ],
+    "to": [
+     "switch",
+     "2"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "switch",
+     "3"
+    ],
+    "to": [
+     "bb",
+     "a10"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "b12"
+    ],
+    "to": [
+     "motor",
+     "M1"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "motor",
+     "M2"
+    ],
+    "to": [
+     "bb",
+     "L-24"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "cells",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "a7"
+    ],
+    "to": [
+     "bb",
+     "a12"
+    ],
+    "color": "orange"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Arabanın devresi",
+    "en": "The circuit of the car"
+   },
+   "text": {
+    "tr": "Akım pillerden anahtara, sigortaya ve motora gider, sonra pillere döner. Motor boşta 0,1 A kadar çeker. Küçük sürgülü anahtar 0,2 A taşır, bu yüzden burada 5 A'lik kollu anahtar var.",
+    "en": "The current goes from the cells through the switch, the fuse and the motor and back to the cells. A free motor draws about 0.1 A. A small slide switch carries 0.2 A, so this circuit has a toggle switch for 5 A."
+   },
+   "pins": [
+    [
+     "cells",
+     "+"
+    ],
+    [
+     "cells",
+     "-"
+    ],
+    [
+     "switch",
+     "2"
+    ],
+    [
+     "switch",
+     "3"
+    ],
+    [
+     "motor",
+     "M1"
+    ],
+    [
+     "motor",
+     "M2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Tekerlek sıkışırsa",
+    "en": "When the wheel jams"
+   },
+   "text": {
+    "tr": "Mili tutulan motor döndüğü zamankinden altı kat çok akım çeker. Hareket etmediği için bu gücün hepsi ısıya döner; sarımlar birkaç dakikada yanar, piller de boşa biter.",
+    "en": "A motor whose shaft is held draws six times as much as a turning one. Nothing moves, so all that power turns into heat: the windings burn within minutes and the cells are wasted."
+   },
+   "pins": [
+    [
+     "motor",
+     "M1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "İçinde plastik var",
+    "en": "Plastic inside"
+   },
+   "text": {
+    "tr": "Bu sigortada plastiğin içine kömür taneleri karışmıştır. Çok akım onu ısıtır, plastik genleşir, taneler birbirinden ayrılır ve direnç bir anda büyür. 0,2 A'i hep taşır, 0,4 A'in üstünde açılır.",
+    "en": "This fuse is plastic with grains of carbon in it. Too much current heats it, the plastic swells, the grains lose touch and the resistance jumps up. It always holds 0.2 A and opens above 0.4 A."
+   },
+   "pins": [
+    [
+     "fuse",
+     "1"
+    ],
+    [
+     "fuse",
+     "2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Haber veren ışık",
+    "en": "A light that tells you"
+   },
+   "text": {
+    "tr": "LED sigortaya paralel durur. Sigorta sağlamken iki ucu arasında yarım volttan az fark vardır, LED yanmaz. Açılınca pillerin neredeyse bütün gerilimi sigortanın uçlarında kalır ve kırmızı ışık yanar.",
+    "en": "The LED sits beside the fuse, across its two legs. While the fuse conducts there is less than half a volt between them and the LED stays dark. When it opens, nearly all the voltage of the cells stands across it, and the red light comes on."
+   },
+   "pins": [
+    [
+     "jam",
+     "A"
+    ],
+    [
+     "jam",
+     "K"
+    ],
+    [
+     "r1",
+     "1"
+    ],
+    [
+     "r1",
+     "2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Sıkıştır, sonra dinlendir",
+    "en": "Jam it, then let it rest"
+   },
+   "text": {
+    "tr": "Anahtarı aç, sonra motorun yükünü sonuna kadar çek. Birkaç saniye içinde akım düşer ve ışık yanar. Yükü kaldırsan da motor dönmez, çünkü sızan akım sigortayı sıcak tutar. Kapat, soğusun, yeniden aç.",
+    "en": "Switch on, then pull the load of the motor all the way up. Within seconds the current falls and the light comes on. Taking the load away is not enough, because the little current that leaks keeps the fuse hot. Switch off, let it cool, switch on again."
+   },
+   "pins": [
+    [
+     "switch",
+     "2"
+    ],
+    [
+     "fuse",
+     "1"
+    ]
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "ask": {
+    "tr": "Cam sigorta da motoru korurdu. Oyuncakta neden bunu seçtik?",
+    "en": "A glass fuse would protect the motor too. Why this one in a toy?"
+   },
+   "answer": {
+    "tr": "Cam sigortanın teli erir ve yenisi gerekir; oyuncak her sıkışmada tamir ister. Bu sigorta soğuyunca kendiliğinden iyileşir. Karşılığında daha yavaştır ve biraz direnci vardır.",
+    "en": "The wire in a glass fuse melts and you need a new one after each jam. This fuse heals when it cools down. In return it is slower and has some resistance of its own."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.3,
+   "rpm": {
+    "motor": [
+     0,
+     1
+    ]
+   },
+   "lit": {
+    "jam": false
+   }
+  },
+  {
+   "hold": {
+    "switch": {
+     "closed": [
+      1
+     ]
+    }
+   },
+   "run": 1,
+   "lit": {
+    "jam": false
+   },
+   "milliamps": {
+    "motor.M1": [
+     80,
+     200
+    ]
+   }
+  },
+  {
+   "hold": {
+    "switch": {
+     "closed": [
+      1
+     ]
+    },
+    "motor": {
+     "sense": {
+      "load": 100
+     }
+    }
+   },
+   "run": 0.5,
+   "rpm": {
+    "motor": [
+     0,
+     1
+    ]
+   },
+   "milliamps": {
+    "motor.M1": [
+     500,
+     800
+    ]
+   }
+  },
+  {
+   "run": 7,
+   "lit": {
+    "jam": true
+   },
+   "milliamps": {
+    "motor.M1": [
+     20,
+     150
+    ]
+   },
+   "noted": "The fuse has tripped"
+  },
+  {
+   "hold": {
+    "motor": {}
+   },
+   "run": 1,
+   "lit": {
+    "jam": true
+   },
+   "rpm": {
+    "motor": [
+     0,
+     300
+    ]
+   }
+  },
+  {
+   "hold": {
+    "switch": {
+     "closed": []
+    }
+   },
+   "run": 3,
+   "lit": {
+    "jam": false
+   }
+  },
+  {
+   "hold": {
+    "switch": {
+     "closed": [
+      1
+     ]
+    }
+   },
+   "run": 1,
+   "lit": {
+    "jam": false
+   },
+   "milliamps": {
+    "motor.M1": [
+     80,
+     200
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,169 @@
+{
+ "id": "progress-on-a-stick",
+ "order": 707,
+ "minutes": 20,
+ "topic": "displays",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Ne kadar kaldı?",
+  "en": "How long will it take?"
+ },
+ "summary": {
+  "tr": "Bilgisayara takılan çubuk, uzun süren bir işin yüzde kaçının bittiğini gösterir ve kalan süreyi kendi hesaplar.",
+  "en": "A stick in your computer shows how much of a long job is done and works out by itself how long the rest will take."
+ },
+ "project": {
+  "format": 1,
+  "name": "How long will it take?",
+  "items": [
+   {
+    "uid": "stick",
+    "item": "waveshare/esp32-s3-lcd-147",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": []
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Neden bu kart?",
+    "en": "Why this board?"
+   },
+   "text": {
+    "tr": "Kart USB bellek gibi doğrudan bilgisayara girer, ön yüzünün tamamı ekrandır. Gücü de sayıları da aynı fişten alır; Uno'da kablo, ekran ve breadboard masanda yer kaplardı.",
+    "en": "The board goes straight into the computer like a memory stick, and its whole front is a display. Power and numbers come through the same plug; with an Uno the cable, display and breadboard would fill your desk."
+   },
+   "pins": [
+    [
+     "stick",
+     "5V"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Yüzdeyi gönder",
+    "en": "Send the percent"
+   },
+   "text": {
+    "tr": "Seri pencereye 25 yaz ve Enter'a bas. Uzun iş yapan bir program da aynı porta aynı sayıyı yazabilir: yedek alan, video çeviren ya da 3B baskı yapan bir program gibi. Arduino IDE'de USB CDC On Boot ayarını Enabled yap, yoksa Serial fişe değil GPIO43 ve GPIO44'e gider.",
+    "en": "Type 25 into the serial window and press Enter. Any program with a long job can write the same number to this port: one that makes a backup, converts a video or prints in 3D. In the Arduino IDE set USB CDC On Boot to Enabled, or Serial goes to GPIO43 and GPIO44 and not to the plug."
+   },
+   "pins": [
+    [
+     "stick",
+     "GPIO43"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Kalan süre nereden çıkar?",
+    "en": "Where does the time come from?"
+   },
+   "text": {
+    "tr": "İşin yüzde 25'i 10 saniyede bittiyse kalan yüzde 75 üç katı, yani 30 saniye sürer. Formül: geçen süre x (100 - yüzde) / yüzde. İş hep aynı hızla gidiyorsa doğru çıkar.",
+    "en": "If 25 percent of the job took 10 seconds, the other 75 percent take three times as long, 30 seconds. The formula: time so far x (100 - percent) / percent. It is right as long as the job keeps its speed."
+   }
+  },
+  {
+   "title": {
+    "tr": "Uzaktan oku",
+    "en": "Read it from afar"
+   },
+   "text": {
+    "tr": "Çubuk aşağıdan yukarı dolar. 100 gelince bütün ekran yeşil olur; bunu odanın öbür ucundan, kahveni alırken de görürsün. 0 gönderince yeni iş başlar.",
+    "en": "The bar fills from the bottom up. At 100 the whole display turns green, and you see that from the other end of the room while you get your coffee. A 0 starts a new job."
+   }
+  }
+ ],
+ "code": {
+  "tr": "#include <SPI.h>\n#include <Adafruit_GFX.h>\n#include <Adafruit_ST7789.h>\n\nAdafruit_ST7789 screen(42, 41, 39);       // CS, DC, RST\nconst int LIGHT = 48;\nunsigned long start;\n\nvoid show(int percent) {\n  unsigned long gone = (millis() - start) / 1000;\n  screen.fillScreen(percent == 100 ? ST77XX_GREEN : ST77XX_BLACK);\n  if (percent == 100) {\n    Serial.print(\"Bitti, saniye: \");\n    Serial.println(gone);\n    return;\n  }\n  int filled = 320 * percent / 100;\n  screen.fillRect(0, 320 - filled, 60, filled, ST77XX_ORANGE);\n  screen.drawRect(0, 0, 60, 320, ST77XX_WHITE);\n  screen.setTextColor(ST77XX_WHITE);\n  screen.setTextSize(4);\n  screen.setCursor(70, 100);\n  screen.print(percent);\n  screen.print(\"%\");\n  if (percent == 0) return;\n\n  unsigned long left = gone * (100 - percent) / percent;\n  screen.setTextSize(2);\n  screen.setCursor(70, 160);\n  screen.print(left);\n  screen.print(\" sn\");\n  Serial.print(\"Kalan saniye: \");\n  Serial.println(left);\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(LIGHT, OUTPUT);\n  digitalWrite(LIGHT, HIGH);\n  SPI.begin(40, -1, 45, 42);\n  screen.init(172, 320);\n  start = millis();\n  show(0);\n}\n\nvoid loop() {\n  if (Serial.available() == 0) return;\n  int percent = constrain(Serial.parseInt(), 0, 100);\n  while (Serial.available()) Serial.read();\n  if (percent == 0) start = millis();\n  show(percent);\n}\n",
+  "en": "#include <SPI.h>\n#include <Adafruit_GFX.h>\n#include <Adafruit_ST7789.h>\n\nAdafruit_ST7789 screen(42, 41, 39);       // CS, DC, RST\nconst int LIGHT = 48;\nunsigned long start;\n\nvoid show(int percent) {\n  unsigned long gone = (millis() - start) / 1000;\n  screen.fillScreen(percent == 100 ? ST77XX_GREEN : ST77XX_BLACK);\n  if (percent == 100) {\n    Serial.print(\"Done, seconds: \");\n    Serial.println(gone);\n    return;\n  }\n  int filled = 320 * percent / 100;\n  screen.fillRect(0, 320 - filled, 60, filled, ST77XX_ORANGE);\n  screen.drawRect(0, 0, 60, 320, ST77XX_WHITE);\n  screen.setTextColor(ST77XX_WHITE);\n  screen.setTextSize(4);\n  screen.setCursor(70, 100);\n  screen.print(percent);\n  screen.print(\"%\");\n  if (percent == 0) return;\n\n  unsigned long left = gone * (100 - percent) / percent;\n  screen.setTextSize(2);\n  screen.setCursor(70, 160);\n  screen.print(left);\n  screen.print(\" s\");\n  Serial.print(\"Seconds left: \");\n  Serial.println(left);\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(LIGHT, OUTPUT);\n  digitalWrite(LIGHT, HIGH);\n  SPI.begin(40, -1, 45, 42);\n  screen.init(172, 320);\n  start = millis();\n  show(0);\n}\n\nvoid loop() {\n  if (Serial.available() == 0) return;\n  int percent = constrain(Serial.parseInt(), 0, 100);\n  while (Serial.available()) Serial.read();\n  if (percent == 0) start = millis();\n  show(percent);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Bilgisayarda kalan süre neden bazen artar?",
+    "en": "Why does the time left sometimes grow on a computer?"
+   },
+   "answer": {
+    "tr": "Hesap, işin hep aynı hızla gideceğini varsayar. Önce büyük dosyalar, sonra binlerce küçük dosya kopyalanırsa hız düşer ve tahmin uzar. Bu kart da aynı yanılgıya düşer.",
+    "en": "The sum assumes that the job keeps its speed. If big files are copied first and then thousands of small ones, the speed drops and the guess gets longer. This board makes the same mistake."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 1,
+   "drawn": {
+    "stick": [
+     1,
+     20
+    ]
+   },
+   "unsaid": "left"
+  },
+  {
+   "run": 9.9
+  },
+  {
+   "send": "25\n",
+   "run": 1.2,
+   "said": "Seconds left: 30",
+   "changed": [
+    "stick"
+   ],
+   "drawn": {
+    "stick": [
+     8,
+     25
+    ]
+   }
+  },
+  {
+   "run": 9
+  },
+  {
+   "send": "80\n",
+   "run": 0.8,
+   "said": "Seconds left: 5",
+   "changed": [
+    "stick"
+   ]
+  },
+  {
+   "send": "100\n",
+   "run": 1.2,
+   "said": "Done, seconds: 21",
+   "changed": [
+    "stick"
+   ],
+   "drawn": {
+    "stick": [
+     0,
+     0.1
+    ]
+   }
+  },
+  {
+   "send": "0\n",
+   "run": 1.2,
+   "unsaid": "Done",
+   "changed": [
+    "stick"
+   ],
+   "drawn": {
+    "stick": [
+     1,
+     20
+    ]
+   }
+  }
+ ]
+}

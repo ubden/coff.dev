@@ -1,0 +1,247 @@
+{
+ "id": "why-the-shiny-pot-lies",
+ "order": 757,
+ "minutes": 25,
+ "topic": "sensors",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Parlak tencerenin yalanı",
+  "en": "Why the shiny pot lies"
+ },
+ "summary": {
+  "tr": "Temassız termometre kaynar suyla dolu parlak tencereye 31 derece der. Yalanı bir parça bant ya da bir formül ortaya çıkarır.",
+  "en": "A touchless thermometer says 31 degrees to a shiny pot full of boiling water. A piece of tape or a formula uncovers the lie."
+ },
+ "project": {
+  "format": 1,
+  "name": "Why the shiny pot lies",
+  "items": [
+   {
+    "uid": "stick",
+    "item": "m5stack/stickc-plus2",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "eye",
+    "item": "m5stack/hat-ncir",
+    "at": [
+     0,
+     -40.9
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "stick",
+     "3V3"
+    ],
+    "to": [
+     "eye",
+     "3V3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "stick",
+     "GPIO0"
+    ],
+    "to": [
+     "eye",
+     "SDA"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "stick",
+     "GPIO26"
+    ],
+    "to": [
+     "eye",
+     "SCL"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "stick",
+     "GND1"
+    ],
+    "to": [
+     "eye",
+     "GND"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Işıyan ısı",
+    "en": "Heat that shines"
+   },
+   "text": {
+    "tr": "Her cisim gözle görülmeyen ısı ışınımı yayar; ne kadar sıcaksa o kadar çok. Sensör buna bakıp sıcaklığı hesaplar. Tahta, su, boya ve deri bu işi çok iyi yapar: olabilecek en çok ışınımın yüzde 95'ini yayarlar. Gerçekte başlık karta doğrudan takılır; burada dört kablo aynı işi görür.",
+    "en": "Everything gives off heat radiation that our eyes cannot see, and the hotter it is, the more. The sensor looks at it and works out the temperature. Wood, water, paint and skin do this very well: they give off about 95 percent of what is possible. In real life this hat plugs straight into the board; here four wires do the same."
+   },
+   "pins": [
+    [
+     "eye",
+     "SDA"
+    ],
+    [
+     "eye",
+     "SCL"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Parlak metal bir aynadır",
+    "en": "Shiny metal is a mirror"
+   },
+   "text": {
+    "tr": "Parlak çelik ancak yüzde 10 kadar yayar, kalanında odanın ısısını yansıtır. 97 derecelik tencereye bakan sensör çoğunlukla 20 derecelik odayı görür ve 31 der. Tencere soğuk değildir, sakın dokunma.",
+    "en": "Shiny steel gives off only about 10 percent, and for the rest it reflects the warmth of the room. Looking at a pot of 97 degrees, the sensor mostly sees the room at 20 and says 31. The pot is not cold, so do not touch it."
+   },
+   "pins": [
+    [
+     "eye",
+     "3V3"
+    ],
+    [
+     "eye",
+     "GND"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Formülle düzelt",
+    "en": "Correct it with a formula"
+   },
+   "text": {
+    "tr": "Işınım, mutlak sıcaklığın dördüncü kuvvetiyle artar. Program odanın payını çıkarır, kalanı yayma oranına (emisivite) böler ve dördüncü dereceden kök alır. A düğmesine bas: \"parlak celik\" seçilince 31 derece 99 olur.",
+    "en": "The radiation grows with the fourth power of the absolute temperature. The program takes away the share of the room, divides the rest by the share that the surface gives off (its emissivity) and takes the fourth root. Press button A for steel, and 31 degrees become 99."
+   },
+   "pins": [
+    [
+     "stick",
+     "GPIO0"
+    ],
+    [
+     "stick",
+     "GPIO26"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Bant daha dürüsttür",
+    "en": "Tape is more honest"
+   },
+   "text": {
+    "tr": "Masada hedefi 31'den 32'ye çıkar: düzeltilmiş sayı 5 derece birden oynar. Küçük hata onla çarpılmıştır. Bu yüzden ustalar parlak metale mat siyah bant yapıştırır ve banda bakar. Bandı tencere soğukken yapıştır.",
+    "en": "On the desk raise the target from 31 to 32: the corrected number jumps by 5 degrees, because every small error is made ten times bigger. That is why experts stick matt black tape on shiny metal and aim at the tape. Put it on while the pot is cold."
+   },
+   "pins": [
+    [
+     "eye",
+     "SCL"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <SPI.h>\n#include <Wire.h>\n#include <Adafruit_GFX.h>\n#include <Adafruit_ST7789.h>\n#include <Adafruit_MLX90614.h>\n\nconst int BUTTON_A = 37;\nconst int HOLD = 4;                     // kartı açık tutar\nconst int BACKLIGHT = 27;\n\nAdafruit_ST7789 screen(5, 14, 12);      // CS, DC, RST\nAdafruit_MLX90614 eye;\nbool steel = false;\nbool pressed = false;\n\ndouble corrected(double seen, double room, double share) {\n  double whole = pow(seen + 273.15, 4);\n  double around = pow(room + 273.15, 4);\n  return pow((whole - around) / share + around, 0.25) - 273.15;\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(HOLD, OUTPUT);\n  digitalWrite(HOLD, HIGH);\n  pinMode(BUTTON_A, INPUT);             // direnci kartın üstünde\n  pinMode(BACKLIGHT, OUTPUT);\n  digitalWrite(BACKLIGHT, HIGH);\n  SPI.begin(13, -1, 15, 5);\n  screen.init(135, 240);\n  screen.setRotation(1);\n  screen.fillScreen(ST77XX_BLACK);\n  Wire.begin(0, 26);\n  eye.begin();\n  delay(300);                           // sensörün ilk sayısı\n}\n\nvoid loop() {\n  bool now = digitalRead(BUTTON_A) == LOW;\n  if (now && !pressed) steel = !steel;\n  pressed = now;\n\n  double seen = eye.readObjectTempC();\n  double room = eye.readAmbientTempC();\n  double real = corrected(seen, room, steel ? 0.10 : 0.95);\n\n  screen.setTextColor(ST77XX_WHITE, ST77XX_BLACK);\n  screen.setTextSize(2);\n  screen.setCursor(10, 10);\n  screen.print(\"Gorunen \" + String(seen, 0) + \" C   \");\n  screen.setCursor(10, 105);\n  screen.print(steel ? \"parlak celik  0.10\" : \"mat yuzey     0.95\");\n  screen.setTextColor(steel ? ST77XX_YELLOW : ST77XX_GREEN, ST77XX_BLACK);\n  screen.setTextSize(6);\n  screen.setCursor(10, 42);\n  screen.print(String(real, 0) + \" C \");\n  Serial.println(\"görünen \" + String(seen, 0) + (steel ? \", çelik \" : \", mat \") + String(real, 0));\n  delay(200);\n}\n",
+  "en": "#include <SPI.h>\n#include <Wire.h>\n#include <Adafruit_GFX.h>\n#include <Adafruit_ST7789.h>\n#include <Adafruit_MLX90614.h>\n\nconst int BUTTON_A = 37;\nconst int HOLD = 4;                     // keeps the board switched on\nconst int BACKLIGHT = 27;\n\nAdafruit_ST7789 screen(5, 14, 12);      // CS, DC, RST\nAdafruit_MLX90614 eye;\nbool steel = false;\nbool pressed = false;\n\ndouble corrected(double seen, double room, double share) {\n  double whole = pow(seen + 273.15, 4);\n  double around = pow(room + 273.15, 4);\n  return pow((whole - around) / share + around, 0.25) - 273.15;\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(HOLD, OUTPUT);\n  digitalWrite(HOLD, HIGH);\n  pinMode(BUTTON_A, INPUT);             // its resistor is on the board\n  pinMode(BACKLIGHT, OUTPUT);\n  digitalWrite(BACKLIGHT, HIGH);\n  SPI.begin(13, -1, 15, 5);\n  screen.init(135, 240);\n  screen.setRotation(1);\n  screen.fillScreen(ST77XX_BLACK);\n  Wire.begin(0, 26);\n  eye.begin();\n  delay(300);                           // the first number of the sensor\n}\n\nvoid loop() {\n  bool now = digitalRead(BUTTON_A) == LOW;\n  if (now && !pressed) steel = !steel;\n  pressed = now;\n\n  double seen = eye.readObjectTempC();\n  double room = eye.readAmbientTempC();\n  double real = corrected(seen, room, steel ? 0.10 : 0.95);\n\n  screen.setTextColor(ST77XX_WHITE, ST77XX_BLACK);\n  screen.setTextSize(2);\n  screen.setCursor(10, 10);\n  screen.print(\"Seen  \" + String(seen, 0) + \" C   \");\n  screen.setCursor(10, 105);\n  screen.print(steel ? \"shiny steel  0.10\" : \"matt surface 0.95\");\n  screen.setTextColor(steel ? ST77XX_YELLOW : ST77XX_GREEN, ST77XX_BLACK);\n  screen.setTextSize(6);\n  screen.setCursor(10, 42);\n  screen.print(String(real, 0) + \" C \");\n  Serial.println(\"seen \" + String(seen, 0) + (steel ? \", steel \" : \", matt \") + String(real, 0));\n  delay(200);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Bir tarifte \"yağ 180 derece olunca\" yazıyor. Bu termometre ona uygun mu?",
+    "en": "A recipe says \"when the oil reaches 180 degrees\". Does this thermometer suit it?"
+   },
+   "answer": {
+    "tr": "Yağ mat bir yüzey gibi yayar, sayı oldukça doğrudur. Ama sensör yalnız yüzeyi görür ve bakış alanı geniştir; uzaktan bakarsan tencerenin kenarını da ölçer. Kızgın yağın başında yetişkin olsun.",
+    "en": "Oil gives off heat like a matt surface, so the number is quite right. But the sensor sees only the surface and its view is wide: from far away it measures the rim of the pan as well. Hot oil is a job for an adult."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "eye": {
+     "sense": {
+      "celsius": 20,
+      "target": 31
+     }
+    }
+   },
+   "run": 1,
+   "said": "seen 31, matt 32",
+   "drawn": {
+    "stick": [
+     4,
+     40
+    ]
+   }
+  },
+  {
+   "hold": {
+    "stick": {
+     "pressed": [
+      "GPIO37"
+     ]
+    }
+   },
+   "run": 0.4,
+   "said": "seen 31, steel 99",
+   "changed": [
+    "stick"
+   ]
+  },
+  {
+   "hold": {
+    "stick": {},
+    "eye": {
+     "sense": {
+      "celsius": 20,
+      "target": 32
+     }
+    }
+   },
+   "run": 0.5,
+   "said": "seen 32, steel 104"
+  },
+  {
+   "hold": {
+    "stick": {
+     "pressed": [
+      "GPIO37"
+     ]
+    },
+    "eye": {
+     "sense": {
+      "celsius": 20,
+      "target": 94
+     }
+    }
+   },
+   "run": 0.5,
+   "said": "seen 94, matt 97"
+  }
+ ]
+}

@@ -1,0 +1,436 @@
+{
+ "id": "never-quite-full",
+ "order": 863,
+ "minutes": 35,
+ "topic": "power",
+ "level": "middle",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Hiç tam dolmayan kondansatör",
+  "en": "Never quite full"
+ },
+ "summary": {
+  "tr": "Ekran bir kondansatörün dolma eğrisini çizer ve her saniye ne kadar eksik kaldığını söyler.",
+  "en": "The display draws how a capacitor fills and tells every second how much is still missing."
+ },
+ "project": {
+  "format": 1,
+  "name": "Never quite full",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-830",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "pico",
+    "item": "raspberry-pi/pico",
+    "at": [
+     16.79,
+     1.15
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "r",
+    "item": "generic/resistor",
+    "at": [
+     69.25,
+     37.43
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 10000
+    }
+   },
+   {
+    "uid": "c",
+    "item": "generic/capacitor-electrolytic",
+    "at": [
+     78.58,
+     19.41
+    ],
+    "rot": 0,
+    "props": {
+     "microfarads": 100
+    }
+   },
+   {
+    "uid": "button",
+    "item": "generic/push-button-6mm",
+    "at": [
+     107.35,
+     23.14
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "oled",
+    "item": "dfrobot/dfr0650",
+    "at": [
+     22.55,
+     74.6
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "j5"
+    ],
+    "to": [
+     "bb",
+     "R+3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "a3"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "R+18"
+    ],
+    "to": [
+     "bb",
+     "L+18"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "a20"
+    ],
+    "to": [
+     "bb",
+     "a27"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "j10"
+    ],
+    "to": [
+     "bb",
+     "i26"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "f26"
+    ],
+    "to": [
+     "bb",
+     "d31"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "a19"
+    ],
+    "to": [
+     "bb",
+     "c42"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "a32"
+    ],
+    "to": [
+     "bb",
+     "L-24"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "a44"
+    ],
+    "to": [
+     "bb",
+     "L-36"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "L-25"
+    ],
+    "to": [
+     "bb",
+     "L-26"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "b6"
+    ],
+    "to": [
+     "oled",
+     "SDA"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "a7"
+    ],
+    "to": [
+     "oled",
+     "SCL"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "oled",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "L+7"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "oled",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "L-11"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Direnç ve kondansatör",
+    "en": "Resistor and capacitor"
+   },
+   "text": {
+    "tr": "GP15 kondansatörü 10 kΩ üzerinden doldurur. Kondansatörün uzun bacağı artıdır; çizgili yanındaki kısa bacak GND'ye gider.",
+    "en": "GP15 fills the capacitor through 10 kΩ. The long leg of the capacitor is plus; the short one, next to the stripe, goes to GND."
+   },
+   "pins": [
+    [
+     "r",
+     "1"
+    ],
+    [
+     "r",
+     "2"
+    ],
+    [
+     "c",
+     "+"
+    ],
+    [
+     "c",
+     "-"
+    ],
+    [
+     "pico",
+     "GP15"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Gerilimi izle",
+    "en": "Watch the voltage"
+   },
+   "text": {
+    "tr": "GP26 kondansatörün üstündeki gerilimi ölçer. Ölçerken neredeyse hiç akım çekmez, dolmayı bozmaz.",
+    "en": "GP26 measures the voltage on the capacitor. It takes almost no current, so it does not disturb the filling."
+   },
+   "pins": [
+    [
+     "pico",
+     "GP26"
+    ],
+    [
+     "c",
+     "+"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Ekran ve düğme",
+    "en": "Display and button"
+   },
+   "text": {
+    "tr": "OLED'in SDA ucu GP4'e, SCL ucu GP5'e, düğme GP14'e gider. Düğmeye basınca eğri soldan sağa çizilmeye başlar.",
+    "en": "SDA of the OLED goes to GP4, SCL to GP5 and the button to GP14. Press it, and the curve starts to grow from left to right."
+   },
+   "pins": [
+    [
+     "oled",
+     "SDA"
+    ],
+    [
+     "oled",
+     "SCL"
+    ],
+    [
+     "button",
+     "1"
+    ],
+    [
+     "pico",
+     "GP4"
+    ],
+    [
+     "pico",
+     "GP5"
+    ],
+    [
+     "pico",
+     "GP14"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Eksik kalan",
+    "en": "What is missing"
+   },
+   "text": {
+    "tr": "Kondansatör doldukça geriye daha az gerilim farkı kalır ve akım azalır. 10 kΩ x 100 µF = 1 saniye: her saniyenin sonunda eksik, öncekinin 0,37 katına iner.",
+    "en": "The fuller the capacitor, the smaller the voltage that pushes, and the smaller the current. 10 kΩ x 100 µF = 1 second: after each second what is missing is 0.37 times what was missing before."
+   }
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "from time import sleep, sleep_ms, ticks_diff, ticks_ms\nfrom machine import ADC, I2C, Pin\nfrom ssd1306 import SSD1306_I2C\n\nCOLUMN = 40  # bir sütunun süresi, ms: 25 sütun = 1 saniye\n\nfill = Pin(15, Pin.OUT, value=0)\nbutton = Pin(14, Pin.IN, Pin.PULL_UP)\nlevel = ADC(26)\noled = SSD1306_I2C(128, 64, I2C(0, sda=Pin(4), scl=Pin(5), freq=400000))\n\nwhile True:\n    print(\"Düğmeye bas\")\n    while button.value():\n        sleep_ms(5)\n\n    oled.fill(0)\n    fill.on()\n    start = ticks_ms()\n    for x in range(128):\n        while ticks_diff(ticks_ms(), start) < x * COLUMN:\n            pass\n        full = level.read_u16() * 100 / 65535\n        oled.pixel(x, 63 - round(full * 0.6), 1)\n        if x % 25 == 0 and x > 0:\n            oled.vline(x, 60, 4, 1)\n            print(\"{} s: yüzde {:.0f}%, eksik {:.0f}%\".format(x // 25, full, 100 - full))\n        oled.show()\n\n    fill.off()  # aynı yoldan boşalır\n    sleep(6)\n",
+  "en": "from time import sleep, sleep_ms, ticks_diff, ticks_ms\nfrom machine import ADC, I2C, Pin\nfrom ssd1306 import SSD1306_I2C\n\nCOLUMN = 40  # time of a column in ms: 25 columns = 1 second\n\nfill = Pin(15, Pin.OUT, value=0)\nbutton = Pin(14, Pin.IN, Pin.PULL_UP)\nlevel = ADC(26)\noled = SSD1306_I2C(128, 64, I2C(0, sda=Pin(4), scl=Pin(5), freq=400000))\n\nwhile True:\n    print(\"Press the button\")\n    while button.value():\n        sleep_ms(5)\n\n    oled.fill(0)\n    fill.on()\n    start = ticks_ms()\n    for x in range(128):\n        while ticks_diff(ticks_ms(), start) < x * COLUMN:\n            pass\n        full = level.read_u16() * 100 / 65535\n        oled.pixel(x, 63 - round(full * 0.6), 1)\n        if x % 25 == 0 and x > 0:\n            oled.vline(x, 60, 4, 1)\n            print(\"{} s: full {:.0f}%, missing {:.0f}%\".format(x // 25, full, 100 - full))\n        oled.show()\n\n    fill.off()  # it empties the same way\n    sleep(6)\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Kondansatör kaç saniye sonra tamamen dolar?",
+    "en": "After how many seconds is the capacitor completely full?"
+   },
+   "answer": {
+    "tr": "Hesaba göre hiçbir zaman: her saniye, eksik kalanın yalnız bir kısmı gelir. 5 saniye sonra %1'den azı eksiktir ve buna \"dolu\" deriz.",
+    "en": "By the formula never: every second brings only a part of what is missing. After 5 seconds less than 1% is missing, and we call that full."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.5,
+   "said": "Press the button",
+   "volts": {
+    "c.+": [
+     0,
+     0.05
+    ]
+   }
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 1,
+   "said": [
+    "1 s: full 63%, missing 37%"
+   ],
+   "volts": {
+    "c.+": [
+     2.1,
+     2.3
+    ]
+   }
+  },
+  {
+   "run": 3.84,
+   "said": [
+    "2 s: full 8",
+    "3 s: full 95%, missing 5%",
+    "4 s: full 98%, missing 2%",
+    "5 s: full 99%, missing 1%"
+   ],
+   "volts": {
+    "c.+": [
+     3.25,
+     3.3
+    ]
+   },
+   "drawn": {
+    "oled": [
+     1.5,
+     3
+    ]
+   }
+  },
+  {
+   "run": 5,
+   "volts": {
+    "c.+": [
+     0,
+     0.06
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,492 @@
+{
+ "id": "big-wheel-that-stops",
+ "order": 773,
+ "minutes": 40,
+ "topic": "motors",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Her kabinde duran dönme dolap",
+  "en": "A big wheel that stops"
+ },
+ "summary": {
+  "tr": "Dönme dolap her kabinde durup yolcuları alır. Sürekli dönen servo nerede olduğunu bilmez; yerini ona bir ışık kapısı söyler.",
+  "en": "A Ferris wheel stops at every cabin and lets people in. An endless servo does not know where it is, so a light gate tells it."
+ },
+ "project": {
+  "format": 1,
+  "name": "A big wheel that stops",
+  "items": [
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "cells",
+    "item": "generic/battery-aa-4",
+    "at": [
+     -16,
+     72
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "wheel",
+    "item": "feetech/fs90r",
+    "at": [
+     112,
+     82
+    ],
+    "rot": 180
+   },
+   {
+    "uid": "gate",
+    "item": "sparkfun/photo-interrupter-breakout",
+    "at": [
+     193.46,
+     11.03
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "start",
+    "item": "generic/push-button-6mm",
+    "at": [
+     140.83,
+     22.49
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "cells",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "L+2"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "cells",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "L-3"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "uno",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "uno",
+     "5V"
+    ],
+    "to": [
+     "bb",
+     "a1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "e1"
+    ],
+    "to": [
+     "bb",
+     "R+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "L-25"
+    ],
+    "to": [
+     "bb",
+     "R-25"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "wheel",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "L+13"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "wheel",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "L-15"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "wheel",
+     "Signal"
+    ],
+    "to": [
+     "bb",
+     "a13"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "e13"
+    ],
+    "to": [
+     "bb",
+     "f13"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "uno",
+     "D9"
+    ],
+    "to": [
+     "bb",
+     "j13"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "uno",
+     "D2"
+    ],
+    "to": [
+     "bb",
+     "j20"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "a22"
+    ],
+    "to": [
+     "bb",
+     "L-18"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "R+24"
+    ],
+    "to": [
+     "gate",
+     "PWR"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "bb",
+     "R-24"
+    ],
+    "to": [
+     "gate",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "uno",
+     "D3"
+    ],
+    "to": [
+     "gate",
+     "SIG"
+    ],
+    "color": "green"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Açısı olmayan servo",
+    "en": "A servo without angles"
+   },
+   "text": {
+    "tr": "Sıradan servo 0 ile 180 derece arasında bir yere gider ve orada kalır. FS90R hiç durmadan döner: 1500 mikrosaniyelik sinyalde durur, daha uzununda bir yöne, daha kısasında öteki yöne döner. Ne kadar uzaksa o kadar hızlıdır.",
+    "en": "An ordinary servo goes to a place between 0 and 180 degrees and stays there. An FS90R turns on and on: with a pulse of 1500 microseconds it stands still, with a longer one it turns one way, with a shorter one the other way. The further from 1500, the faster."
+   },
+   "pins": [
+    [
+     "wheel",
+     "Signal"
+    ],
+    [
+     "uno",
+     "D9"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Işık kapısı",
+    "en": "The light gate"
+   },
+   "text": {
+    "tr": "Kapının bir kolunda görünmez bir ışık, öteki kolunda onu gören bir göz vardır. Her kabinin altına kâğıttan bir bayrak yapıştır. Bayrak arasından geçince ışık kesilir ve SIG 0 olur.",
+    "en": "One arm of the gate has an invisible light, the other an eye that sees it. Glue a paper flag below every cabin. When a flag passes between the arms, the light is cut off and SIG becomes 0."
+   },
+   "pins": [
+    [
+     "gate",
+     "PWR"
+    ],
+    [
+     "gate",
+     "GND"
+    ],
+    [
+     "gate",
+     "SIG"
+    ],
+    [
+     "uno",
+     "D3"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Motorun pili ayrı",
+    "en": "Cells for the motor"
+   },
+   "text": {
+    "tr": "Servo boşta 0,1 A çeker ama kalkarken ya da takılınca 0,8 A ister. USB'den beslenen bir kart bunu veremez. Dört pil servoyu besler; GND'ler birleşir, yoksa servo sinyali okuyamaz.",
+    "en": "Running free the servo takes 0.1 A, but when it starts or gets stuck it wants 0.8 A. A board on USB cannot give that. Four cells feed the servo, and the GNDs are joined, or the servo could not read the signal."
+   },
+   "pins": [
+    [
+     "cells",
+     "+"
+    ],
+    [
+     "cells",
+     "-"
+    ],
+    [
+     "wheel",
+     "VCC"
+    ],
+    [
+     "wheel",
+     "GND"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Önce bayraktan çık",
+    "en": "First leave the flag"
+   },
+   "text": {
+    "tr": "Dolap durduğunda bayrak hâlâ kapının içindedir. Program önce kapı açılana dek döner, sonra yeni bayrağı bekler. Yalnız \"bayrak var mı?\" diye sorsaydı olduğu yerde hep \"geldim\" derdi.",
+    "en": "When the wheel stands, a flag is still inside the gate. So the program turns until the gate is clear and only then waits for the next flag. If it just asked \"is there a flag?\", it would say \"here we are\" without moving."
+   },
+   "pins": [
+    [
+     "gate",
+     "SIG"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Takılırsa vazgeç",
+    "en": "Know when to give up"
+   },
+   "text": {
+    "tr": "Düğmeye bas: altı durak, her birinde iki saniye. Dört saniye boyunca bayrak değişmezse bir şey takılmıştır; program motoru durdurur. Sonsuza dek bekleyen bir makine kendini bozar.",
+    "en": "Press the button: six stops of two seconds each. If nothing changes at the gate for four seconds, something is stuck and the program stops the motor. A machine that waits for ever breaks itself."
+   },
+   "pins": [
+    [
+     "start",
+     "1"
+    ],
+    [
+     "start",
+     "2"
+    ],
+    [
+     "uno",
+     "D2"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <Servo.h>\n\nconst int BUTTON = 2;\nconst int GATE = 3;                    // bayrak varken 0\nconst int CABINS = 6;\nconst int STILL = 1500;\nconst int SLOW = 1620;                 // dakikada yaklaşık 10 tur\n\nServo wheel;\n\nbool waitFor(int level) {\n  unsigned long start = millis();\n  while (digitalRead(GATE) != level) {\n    if (millis() - start > 4000) return false;\n  }\n  return true;\n}\n\nbool toNextCabin() {\n  wheel.writeMicroseconds(SLOW);\n  bool found = waitFor(HIGH);          // bayraktan çık\n  delay(20);\n  found = found && waitFor(LOW);       // sıradaki bayrak\n  wheel.writeMicroseconds(STILL);\n  return found;\n}\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(BUTTON, INPUT_PULLUP);\n  pinMode(GATE, INPUT);\n  wheel.attach(9, 700, 2300);\n  wheel.writeMicroseconds(STILL);\n}\n\nvoid loop() {\n  if (digitalRead(BUTTON) == HIGH) return;\n  for (int i = 1; i <= CABINS; i++) {\n    if (!toNextCabin()) {\n      Serial.println(\"Takıldı, durdum\");\n      return;\n    }\n    Serial.print(\"Kabin \");\n    Serial.println(i);\n    delay(2000);                       // yolcular binsin\n  }\n}\n",
+  "en": "#include <Servo.h>\n\nconst int BUTTON = 2;\nconst int GATE = 3;                    // 0 while a flag is inside\nconst int CABINS = 6;\nconst int STILL = 1500;\nconst int SLOW = 1620;                 // about 10 turns a minute\n\nServo wheel;\n\nbool waitFor(int level) {\n  unsigned long start = millis();\n  while (digitalRead(GATE) != level) {\n    if (millis() - start > 4000) return false;\n  }\n  return true;\n}\n\nbool toNextCabin() {\n  wheel.writeMicroseconds(SLOW);\n  bool found = waitFor(HIGH);          // leave this flag\n  delay(20);\n  found = found && waitFor(LOW);       // the next flag\n  wheel.writeMicroseconds(STILL);\n  return found;\n}\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(BUTTON, INPUT_PULLUP);\n  pinMode(GATE, INPUT);\n  wheel.attach(9, 700, 2300);\n  wheel.writeMicroseconds(STILL);\n}\n\nvoid loop() {\n  if (digitalRead(BUTTON) == HIGH) return;\n  for (int i = 1; i <= CABINS; i++) {\n    if (!toNextCabin()) {\n      Serial.println(\"Stuck, I stopped\");\n      return;\n    }\n    Serial.print(\"Cabin \");\n    Serial.println(i);\n    delay(2000);                       // let people get in\n  }\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Bu işi adım motoruyla yapsaydık ışık kapısı gerekir miydi?",
+    "en": "With a stepper motor, would we still need the light gate?"
+   },
+   "answer": {
+    "tr": "Evet, ama yalnız bir kez: açılışta ilk kabini bulmak için. Ondan sonra adım motoru 60 dereceyi sayarak gider. Servo ise her durakta kapıya sormak zorundadır.",
+    "en": "Yes, but only once, to find the first cabin at the start. After that a stepper counts its 60 degrees. The endless servo has to ask the gate at every stop."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "gate": {
+     "sense": {
+      "touch": 1
+     }
+    }
+   },
+   "run": 0.4,
+   "rpm": {
+    "wheel": [
+     0,
+     0.5
+    ]
+   }
+  },
+  {
+   "hold": {
+    "start": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.3,
+   "rpm": {
+    "wheel": [
+     8.5,
+     11.5
+    ]
+   }
+  },
+  {
+   "hold": {
+    "start": {
+     "closed": []
+    },
+    "gate": {
+     "sense": {
+      "touch": 0
+     }
+    }
+   },
+   "run": 0.5,
+   "rpm": {
+    "wheel": [
+     8.5,
+     11.5
+    ]
+   }
+  },
+  {
+   "hold": {
+    "gate": {
+     "sense": {
+      "touch": 1
+     }
+    }
+   },
+   "run": 0.6,
+   "said": "Cabin 1",
+   "rpm": {
+    "wheel": [
+     0,
+     0.5
+    ]
+   }
+  },
+  {
+   "run": 1.9,
+   "rpm": {
+    "wheel": [
+     8.5,
+     11.5
+    ]
+   }
+  },
+  {
+   "run": 4.2,
+   "said": "Stuck",
+   "rpm": {
+    "wheel": [
+     0,
+     0.5
+    ]
+   }
+  }
+ ]
+}

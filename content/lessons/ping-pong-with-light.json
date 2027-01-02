@@ -1,0 +1,356 @@
+{
+ "id": "ping-pong-with-light",
+ "order": 889,
+ "minutes": 25,
+ "topic": "light",
+ "level": "middle",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Işıkla masa tenisi",
+  "en": "Ping-pong with light"
+ },
+ "summary": {
+  "tr": "Bir ışık iki oyuncu arasında gidip gelir; top senin ucundayken basarsan geri döner, ama her vuruşta hızlanır.",
+  "en": "A light flies to and fro between two players; press while it is at your end and it goes back, a little faster each time."
+ },
+ "project": {
+  "format": 1,
+  "name": "Ping-pong with light",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "stick",
+    "item": "seeed/grove-led-stick-10",
+    "at": [
+     88.08,
+     -34.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "left",
+    "item": "generic/push-button-6mm",
+    "at": [
+     105.27,
+     22.49
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "right",
+    "item": "generic/push-button-6mm",
+    "at": [
+     148.45,
+     22.49
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "uno",
+     "5V"
+    ],
+    "to": [
+     "bb",
+     "L+3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "uno",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "L-3"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "L+24"
+    ],
+    "to": [
+     "bb",
+     "R+24"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "L-25"
+    ],
+    "to": [
+     "bb",
+     "R-25"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "stick",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "R+13"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "stick",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "R-14"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "uno",
+     "D6"
+    ],
+    "to": [
+     "stick",
+     "SIG"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "uno",
+     "D2"
+    ],
+    "to": [
+     "bb",
+     "j6"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "uno",
+     "D3"
+    ],
+    "to": [
+     "bb",
+     "j23"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "a8"
+    ],
+    "to": [
+     "bb",
+     "L-7"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "a25"
+    ],
+    "to": [
+     "bb",
+     "L-21"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Çubuk ve iki düğme",
+    "en": "The stick and two buttons"
+   },
+   "text": {
+    "tr": "Işıklı çubuğun SIG ucu D6'ya gider. Soldaki düğme D2'de, sağdaki D3'tedir. Basılan düğme pinini GND'ye bağlar.",
+    "en": "SIG of the light stick goes to D6. The button on the left is on D2, the one on the right on D3. Pressing a button connects its pin to GND."
+   },
+   "pins": [
+    [
+     "stick",
+     "SIG"
+    ],
+    [
+     "left",
+     "2"
+    ],
+    [
+     "right",
+     "2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Vur",
+    "en": "Hit it"
+   },
+   "text": {
+    "tr": "Top yeşil ışıktır. En uçtaki ışığa geldiğinde düğmene bas. Erken basarsan ya da kaçırırsan puan ötekinindir.",
+    "en": "The ball is the green light. Press your button when it reaches the last light at your end. Too early or too late, and the other one gets the point."
+   },
+   "pins": [
+    [
+     "left",
+     "2"
+    ],
+    [
+     "right",
+     "2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Gittikçe hızlı",
+    "en": "Faster and faster"
+   },
+   "text": {
+    "tr": "Top her ışıkta başta 200 milisaniye durur; her vuruş bunu onda bir kısaltır. On vuruştan sonra yaklaşık 70 milisaniye kalır.",
+    "en": "At first the ball stays 200 milliseconds on each light, and every hit makes that one tenth shorter. After ten hits only about 70 milliseconds are left."
+   }
+  },
+  {
+   "title": {
+    "tr": "Gözün geç kalır",
+    "en": "Your eye is late"
+   },
+   "text": {
+    "tr": "Bir ışığı görüp basman yaklaşık 250 milisaniye sürer. Yani hızlı topa onu uçta görünce basamazsın: nereye gideceğini önceden bilmen ve daha yoldayken karar vermen gerekir. Gerçek masa tenisçileri de böyle yapar.",
+    "en": "It takes you about 250 milliseconds to see a light and press. So you cannot wait until you see a fast ball at the end: you have to know where it will be and decide while it is still on its way. Real table tennis players do the same."
+   }
+  }
+ ],
+ "code": {
+  "tr": "#include <Adafruit_NeoPixel.h>\n\nconst int LIGHTS = 10;\nconst int LEFT_PIN = 2;\nconst int RIGHT_PIN = 3;\nAdafruit_NeoPixel stick(LIGHTS, 6);\nint points[2] = {0, 0};                // sol, sağ\n\nvoid showBall(int ball) {\n  stick.clear();\n  stick.setPixelColor(ball, 0, 60, 0);\n  stick.show();\n}\n\nvoid endRally(int winner, int hits) {\n  points[winner]++;\n  stick.clear();\n  stick.fill(stick.Color(40, 0, 0), winner == 0 ? 0 : LIGHTS / 2, LIGHTS / 2);\n  stick.show();\n  Serial.print(hits);\n  Serial.print(\" vuruş. Sol \");\n  Serial.print(points[0]);\n  Serial.print(\" : \");\n  Serial.print(points[1]);\n  Serial.println(\" Sağ\");\n  delay(1500);\n}\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(LEFT_PIN, INPUT_PULLUP);\n  pinMode(RIGHT_PIN, INPUT_PULLUP);\n  stick.begin();\n}\n\nvoid loop() {\n  int server = (points[0] + points[1]) % 2;   // sırayla başlarlar\n  int ball = server == 0 ? 0 : LIGHTS - 1;\n  int way = server == 0 ? 1 : -1;\n  int pace = 200;                             // ışık başına milisaniye\n  int hits = 0;\n\n  while (true) {\n    showBall(ball);\n    int pin = way == 1 ? RIGHT_PIN : LEFT_PIN;  // topu bekleyen oyuncu\n    int other = way == 1 ? 0 : 1;\n    bool atEnd = ball == (way == 1 ? LIGHTS - 1 : 0);\n\n    bool pressed = false;\n    unsigned long start = millis();\n    while (!pressed && millis() - start < pace) pressed = digitalRead(pin) == LOW;\n\n    if (pressed != atEnd) {                   // erken ya da hiç\n      endRally(other, hits);\n      return;\n    }\n    if (atEnd) {\n      way = -way;\n      hits++;\n      pace = pace * 9 / 10;\n    }\n    ball += way;\n  }\n}\n",
+  "en": "#include <Adafruit_NeoPixel.h>\n\nconst int LIGHTS = 10;\nconst int LEFT_PIN = 2;\nconst int RIGHT_PIN = 3;\nAdafruit_NeoPixel stick(LIGHTS, 6);\nint points[2] = {0, 0};                // left, right\n\nvoid showBall(int ball) {\n  stick.clear();\n  stick.setPixelColor(ball, 0, 60, 0);\n  stick.show();\n}\n\nvoid endRally(int winner, int hits) {\n  points[winner]++;\n  stick.clear();\n  stick.fill(stick.Color(40, 0, 0), winner == 0 ? 0 : LIGHTS / 2, LIGHTS / 2);\n  stick.show();\n  Serial.print(hits);\n  Serial.print(\" hits. Left \");\n  Serial.print(points[0]);\n  Serial.print(\" : \");\n  Serial.print(points[1]);\n  Serial.println(\" Right\");\n  delay(1500);\n}\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(LEFT_PIN, INPUT_PULLUP);\n  pinMode(RIGHT_PIN, INPUT_PULLUP);\n  stick.begin();\n}\n\nvoid loop() {\n  int server = (points[0] + points[1]) % 2;   // they take turns to start\n  int ball = server == 0 ? 0 : LIGHTS - 1;\n  int way = server == 0 ? 1 : -1;\n  int pace = 200;                             // milliseconds per light\n  int hits = 0;\n\n  while (true) {\n    showBall(ball);\n    int pin = way == 1 ? RIGHT_PIN : LEFT_PIN;  // the player who waits for the ball\n    int other = way == 1 ? 0 : 1;\n    bool atEnd = ball == (way == 1 ? LIGHTS - 1 : 0);\n\n    bool pressed = false;\n    unsigned long start = millis();\n    while (!pressed && millis() - start < pace) pressed = digitalRead(pin) == LOW;\n\n    if (pressed != atEnd) {                   // too early or not at all\n      endRally(other, hits);\n      return;\n    }\n    if (atEnd) {\n      way = -way;\n      hits++;\n      pace = pace * 9 / 10;\n    }\n    ball += way;\n  }\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Gözün 250 milisaniye geç kalıyorsa, 70 milisaniyelik topa ne zaman karar vermelisin?",
+    "en": "If you are 250 milliseconds late, when must you decide for a ball with 70 milliseconds per light?"
+   },
+   "answer": {
+    "tr": "250 / 70 yaklaşık 3,6 eder: top sondan dört ışık önceyken. Yani gördüğün topa değil, kafandaki topa vurursun.",
+    "en": "250 / 70 is about 3.6, so when the ball is four lights before the end. You do not hit the ball that you see but the ball in your mind."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 1.9,
+   "lit": {
+    "stick.9": true,
+    "stick.0": false
+   },
+   "unsaid": "hits"
+  },
+  {
+   "hold": {
+    "right": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "right": {}
+   },
+   "run": 1.48,
+   "lit": {
+    "stick.0": true,
+    "stick.9": false
+   },
+   "unsaid": "hits"
+  },
+  {
+   "hold": {
+    "left": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "left": {}
+   },
+   "run": 1.2,
+   "unsaid": "hits"
+  },
+  {
+   "run": 0.5,
+   "said": "2 hits. Left 1 : 0 Right",
+   "lit": {
+    "stick.0": "#ff0000",
+    "stick.9": false
+   }
+  },
+  {
+   "run": 1.4
+  },
+  {
+   "hold": {
+    "left": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1,
+   "said": "0 hits. Left 1 : 1 Right",
+   "lit": {
+    "stick.9": "#ff0000"
+   }
+  }
+ ]
+}

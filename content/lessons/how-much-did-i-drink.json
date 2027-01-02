@@ -1,0 +1,399 @@
+{
+ "id": "how-much-did-i-drink",
+ "order": 751,
+ "minutes": 30,
+ "topic": "sensors",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Bugün ne kadar su içtim?",
+  "en": "How much did I drink today?"
+ },
+ "summary": {
+  "tr": "Bardak altlığı her yudumu tartar, toplar ve her çeyrek litrede bir ışık yakar; uzun süre içmezsen turuncu göz kırpar.",
+  "en": "The coaster weighs every sip, adds it up and turns on a light for each quarter of a litre; it winks in orange if you forget to drink."
+ },
+ "project": {
+  "format": 1,
+  "name": "How much did I drink today?",
+  "items": [
+   {
+    "uid": "pi",
+    "item": "cytron/maker-pi-rp2040",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "amp",
+    "item": "elecrow/crowtail-hx711",
+    "at": [
+     14.475,
+     90
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "cell",
+    "item": "generic/load-cell-5kg",
+    "at": [
+     78.475,
+     92.7
+    ],
+    "rot": 180
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "pi",
+     "GND_G4"
+    ],
+    "to": [
+     "amp",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "pi",
+     "3V3_G4"
+    ],
+    "to": [
+     "amp",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "pi",
+     "GP16"
+    ],
+    "to": [
+     "amp",
+     "SDA"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "pi",
+     "GP17"
+    ],
+    "to": [
+     "amp",
+     "SCL"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "amp",
+     "D"
+    ],
+    "to": [
+     "cell",
+     "E+"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "amp",
+     "C"
+    ],
+    "to": [
+     "cell",
+     "E-"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "amp",
+     "A"
+    ],
+    "to": [
+     "cell",
+     "A+"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "amp",
+     "B"
+    ],
+    "to": [
+     "cell",
+     "A-"
+    ],
+    "color": "white"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Eğilen metal",
+    "en": "Metal that bends"
+   },
+   "text": {
+    "tr": "Yük hücresi bir metal çubuktur; ağırlık onu gözle görülmeyecek kadar eğer. Üstündeki ince teller uzar ve dirençleri değişir. HX711 bu küçücük farkı 128 kat büyütür. Çubuğu bir ucundan sabitle, öteki ucuna bardak altlığını koy.",
+    "en": "A load cell is a metal bar, and a weight bends it far too little to see. Thin wires on it stretch and their resistance changes. The HX711 makes this tiny difference 128 times bigger. Fix one end of the bar and put the coaster on the other."
+   },
+   "pins": [
+    [
+     "cell",
+     "A+"
+    ],
+    [
+     "cell",
+     "A-"
+    ],
+    [
+     "amp",
+     "A"
+    ],
+    [
+     "amp",
+     "B"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Yalnız azalanı say",
+    "en": "Count only what is gone"
+   },
+   "text": {
+    "tr": "Bardak kalkınca tartı 0 gösterir; bu içtiğin anlamına gelmez. Program, bardak yeniden durunca ağırlığı bir öncekiyle karşılaştırır. Azaldıysa farkı ekler, çoğaldıysa doldurmuşsundur, eklemez. Bardağın kendi ağırlığı farkta kaybolur.",
+    "en": "When you lift the glass the scale shows 0, which does not mean you drank it all. Once the glass stands again, the program compares it with the last weight. If it is lighter, the difference is added; if it is heavier, you have refilled it. The weight of the glass itself cancels out."
+   },
+   "pins": [
+    [
+     "amp",
+     "SCL"
+    ],
+    [
+     "amp",
+     "SDA"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "1 gram, 1 mililitre",
+    "en": "1 gram is 1 millilitre"
+   },
+   "text": {
+    "tr": "Suyun bir mililitresi bir gramdır; çay, süt ve meyve suyu da buna çok yakındır. Karttaki her ışık 250 mililitre demektir, sekizi 2 litre eder. Kendi hücreni ayarla: 200 gram koy, çıkan sayıya göre COUNTS'u düzelt.",
+    "en": "One millilitre of water weighs one gram; tea, milk and juice are very close to that. Each light on the board stands for 250 millilitres, and all eight make 2 litres. Adjust it to your own cell: put 200 grams on it and correct COUNTS until it shows 200."
+   },
+   "pins": [
+    [
+     "pi",
+     "GP0"
+    ],
+    [
+     "pi",
+     "GP1"
+    ],
+    [
+     "pi",
+     "GP2"
+    ],
+    [
+     "pi",
+     "GP3"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Bir yudum al",
+    "en": "Take a sip"
+   },
+   "text": {
+    "tr": "Masada hücreye 650 gram koy, sonra 0 yap (bardağı kaldırdın), sonra 400 yap: 250 mililitre içtin, ilk ışık yanar. Beş saniye içmezsen karttaki renkli ışıklar turuncu yanıp söner; gerçekte bu süre 45 dakikadır. Bir yudum alınca sönerler.",
+    "en": "On the desk put 650 grams on the cell, then 0 (you lifted the glass), then 400: you drank 250 millilitres and the first light comes on. Without a sip for five seconds the colour lights on the board blink orange; really that is 45 minutes. Take a sip and they stop."
+   },
+   "pins": [
+    [
+     "pi",
+     "GP0"
+    ],
+    [
+     "pi",
+     "GP1"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <HX711.h>\n#include <Adafruit_NeoPixel.h>\n\nconst unsigned long REMIND = 5000;      // gerçekte 45UL * 60000\nconst float COUNTS = 429.5;             // bir gram kaç sayı eder\n\nAdafruit_NeoPixel colors(2, 18);        // karttaki iki renkli ışık\nHX711 scale;\nfloat last = 0;                         // bir önceki okuma\nfloat glass = 0;                        // bardağın son durduğu ağırlık\nint drunk = 0;\nunsigned long lastSip = 0;\n\nvoid setup() {\n  Serial.begin(115200);\n  for (int pin = 0; pin < 8; pin++) pinMode(pin, OUTPUT);\n  colors.begin();\n  scale.begin(17, 16);                  // DT, SCK\n  scale.set_scale(COUNTS);\n  scale.tare();                         // altlık boşken başlat\n}\n\nvoid loop() {\n  float now = scale.get_units(2);\n  bool steady = abs(now - last) < 2;\n  last = now;\n\n  if (steady && now > 50) {             // bardak altlıkta duruyor\n    float gone = glass - now;\n    if (glass > 0 && gone >= 5) {\n      drunk += round(gone);\n      lastSip = millis();\n      Serial.println(String(gone, 0) + \" ml içtin, bugün \" + String(drunk) + \" ml\");\n    }\n    if (abs(gone) >= 5) glass = now;\n  }\n\n  for (int i = 0; i < 8; i++) digitalWrite(i, drunk >= (i + 1) * 250);\n\n  bool thirsty = millis() - lastSip > REMIND;\n  bool on = millis() / 500 % 2;\n  colors.fill(thirsty && on ? colors.Color(80, 30, 0) : 0);\n  colors.show();\n}\n",
+  "en": "#include <HX711.h>\n#include <Adafruit_NeoPixel.h>\n\nconst unsigned long REMIND = 5000;      // really 45UL * 60000\nconst float COUNTS = 429.5;             // how many counts are one gram\n\nAdafruit_NeoPixel colors(2, 18);        // the two colour lights on the board\nHX711 scale;\nfloat last = 0;                         // the reading before\nfloat glass = 0;                        // what the glass weighed when it last stood\nint drunk = 0;\nunsigned long lastSip = 0;\n\nvoid setup() {\n  Serial.begin(115200);\n  for (int pin = 0; pin < 8; pin++) pinMode(pin, OUTPUT);\n  colors.begin();\n  scale.begin(17, 16);                  // DT, SCK\n  scale.set_scale(COUNTS);\n  scale.tare();                         // start with an empty coaster\n}\n\nvoid loop() {\n  float now = scale.get_units(2);\n  bool steady = abs(now - last) < 2;\n  last = now;\n\n  if (steady && now > 50) {             // the glass stands on the coaster\n    float gone = glass - now;\n    if (glass > 0 && gone >= 5) {\n      drunk += round(gone);\n      lastSip = millis();\n      Serial.println(String(gone, 0) + \" ml, today \" + String(drunk) + \" ml\");\n    }\n    if (abs(gone) >= 5) glass = now;\n  }\n\n  for (int i = 0; i < 8; i++) digitalWrite(i, drunk >= (i + 1) * 250);\n\n  bool thirsty = millis() - lastSip > REMIND;\n  bool on = millis() / 500 % 2;\n  colors.fill(thirsty && on ? colors.Color(80, 30, 0) : 0);\n  colors.show();\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Sıcak çay iki saat masada durdu, kimse içmedi. Sayaç ne der?",
+    "en": "Hot tea stands there for two hours and nobody drinks. What does the counter say?"
+   },
+   "answer": {
+    "tr": "Birkaç mililitre içildi der, çünkü çay buharlaşır ve hafifler. Her saatte birkaç gramlık bu kayıp günlük toplamın yanında küçüktür ama ölçüm hatasının nereden geldiğini bilmek iyidir.",
+    "en": "It says a few millilitres were drunk, because tea evaporates and gets lighter. A few grams an hour are little compared with the total of a day, but it is good to know where an error comes from."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "cell": {
+     "sense": {
+      "grams": 0
+     }
+    }
+   },
+   "run": 1.6,
+   "lit": {
+    "pi.GP0": false
+   }
+  },
+  {
+   "hold": {
+    "cell": {
+     "sense": {
+      "grams": 650
+     }
+    }
+   },
+   "run": 1.2,
+   "unsaid": "ml"
+  },
+  {
+   "hold": {
+    "cell": {
+     "sense": {
+      "grams": 0
+     }
+    }
+   },
+   "run": 0.8,
+   "unsaid": "ml"
+  },
+  {
+   "hold": {
+    "cell": {
+     "sense": {
+      "grams": 400
+     }
+    }
+   },
+   "run": 1,
+   "said": "250 ml, today 250 ml",
+   "lit": {
+    "pi.GP0": true,
+    "pi.GP1": false
+   }
+  },
+  {
+   "hold": {
+    "cell": {
+     "sense": {
+      "grams": 0
+     }
+    }
+   },
+   "run": 0.5
+  },
+  {
+   "hold": {
+    "cell": {
+     "sense": {
+      "grams": 700
+     }
+    }
+   },
+   "run": 1,
+   "unsaid": "ml",
+   "lit": {
+    "pi.GP1": false
+   }
+  },
+  {
+   "hold": {
+    "cell": {
+     "sense": {
+      "grams": 0
+     }
+    }
+   },
+   "run": 0.5
+  },
+  {
+   "hold": {
+    "cell": {
+     "sense": {
+      "grams": 440
+     }
+    }
+   },
+   "run": 1,
+   "said": "260 ml, today 510 ml",
+   "lit": {
+    "pi.GP0": true,
+    "pi.GP1": true,
+    "pi.GP2": false
+   }
+  },
+  {
+   "run": 3,
+   "lit": {
+    "pi.0": false
+   }
+  },
+  {
+   "run": 6.15,
+   "lit": {
+    "pi.0": true,
+    "pi.1": true
+   }
+  },
+  {
+   "hold": {
+    "cell": {
+     "sense": {
+      "grams": 0
+     }
+    }
+   },
+   "run": 0.5
+  },
+  {
+   "hold": {
+    "cell": {
+     "sense": {
+      "grams": 400
+     }
+    }
+   },
+   "run": 1,
+   "said": "40 ml, today 550 ml",
+   "lit": {
+    "pi.0": false
+   }
+  }
+ ]
+}

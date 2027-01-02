@@ -1,0 +1,326 @@
+{
+ "id": "off-means-off",
+ "order": 712,
+ "minutes": 20,
+ "topic": "power",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Gerçekten kapatan anahtar",
+  "en": "A switch that really switches off"
+ },
+ "summary": {
+  "tr": "Çanta ışığında minik bir anahtar EN pinini GND'ye çeker; kart uyumaz, 3,3 volt üreten çipi kapatıp tamamen susar.",
+  "en": "In a light for your bag a tiny switch pulls the EN pin to GND: the board does not sleep, its 3.3 volt supply goes off and everything stops."
+ },
+ "project": {
+  "format": 1,
+  "name": "A switch that really switches off",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "feather",
+    "item": "adafruit/feather-m0-express",
+    "at": [
+     108,
+     15.72
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "tail",
+    "item": "generic/led-5mm",
+    "at": [
+     21.32,
+     19.26
+    ],
+    "rot": 0,
+    "props": {
+     "color": "red"
+    }
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     12.19,
+     34.74
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 330
+    }
+   },
+   {
+    "uid": "power",
+    "item": "generic/slide-switch",
+    "at": [
+     45.09,
+     23.66
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "feather",
+     "D11"
+    ],
+    "to": [
+     "bb",
+     "j4"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "f4"
+    ],
+    "to": [
+     "bb",
+     "e4"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "a9"
+    ],
+    "to": [
+     "bb",
+     "L-7"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "a20"
+    ],
+    "to": [
+     "bb",
+     "L-16"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "feather",
+     "GND_1"
+    ],
+    "to": [
+     "bb",
+     "L-25"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "feather",
+     "EN"
+    ],
+    "to": [
+     "bb",
+     "b19"
+    ],
+    "color": "green"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Neden bu kart?",
+    "en": "Why this board?"
+   },
+   "text": {
+    "tr": "Feather'ın pil yuvası, pil doldurucusu ve bir de EN pini vardır. Uno'da kartı kapatmak için ya fişi çekersin ya da kalın güç kablosunu kesip araya anahtar koyarsın.",
+    "en": "A Feather has a battery socket, a charger and a pin called EN. To switch off an Uno you pull the plug, or you cut the thick power cable and put a switch in between."
+   },
+   "pins": [
+    [
+     "feather",
+     "EN"
+    ],
+    [
+     "feather",
+     "BAT"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Arka ışık",
+    "en": "The tail light"
+   },
+   "text": {
+    "tr": "LED, 330 ohm dirençle D11'e bağlı. Yanarken içinden yaklaşık 4 mA geçer; bu çipin bir pini en çok 7 mA vermelidir, Uno'nunki 20 mA.",
+    "en": "The LED hangs on D11 with 330 ohms. About 4 mA flow while it is on; a pin of this chip should give no more than 7 mA, where an Uno gives 20."
+   },
+   "pins": [
+    [
+     "tail",
+     "A"
+    ],
+    [
+     "tail",
+     "K"
+    ],
+    [
+     "r1",
+     "1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "EN pini",
+    "en": "The pin EN"
+   },
+   "text": {
+    "tr": "EN, 3,3 V'u üreten çipin aç kapa ucudur. Kartın üstündeki direnç onu yukarıda, yani açık tutar. Anahtar onu GND'ye çekince 3,3 V kesilir, çip ve ışıklar susar.",
+    "en": "EN is the on and off input of the chip that makes the 3.3 V. A resistor on the board holds it up, which means on. When the switch pulls it to GND, the 3.3 V go away, and with them the chip and the lights."
+   },
+   "pins": [
+    [
+     "feather",
+     "EN"
+    ],
+    [
+     "power",
+     "2"
+    ],
+    [
+     "power",
+     "3"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Küçük anahtar yeter",
+    "en": "A tiny switch will do"
+   },
+   "text": {
+    "tr": "Kartın akımı anahtarın içinden geçmez, anahtar yalnız bir işaret verir ve içinden mikroamperler geçer. Bu yüzden en ince tel ve en ucuz anahtar bile iş görür.",
+    "en": "The current of the board does not flow through the switch. The switch only gives a signal of some microamperes, so the thinnest wire and the cheapest switch are good enough."
+   },
+   "pins": [
+    [
+     "power",
+     "2"
+    ],
+    [
+     "feather",
+     "GND_1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Pile dikkat",
+    "en": "Mind the battery"
+   },
+   "text": {
+    "tr": "Çantada kartı korumalı bir lityum pille çalıştır ve takmadan önce artı ile eksinin yuvayla aynı olduğuna bak. Ters takılan ya da ezilen lityum pil yanabilir. Anahtar kapalıyken de USB pili doldurur.",
+    "en": "In the bag the board runs from a lithium battery with protection; check that its plus and minus match the socket before you plug it in. A lithium battery that is reversed or crushed can catch fire. USB charges it even while the switch is off."
+   },
+   "pins": [
+    [
+     "feather",
+     "BAT"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "const int TAIL = 11;\nint flashes = 0;\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(TAIL, OUTPUT);\n  pinMode(LED_BUILTIN, OUTPUT);\n  digitalWrite(LED_BUILTIN, HIGH);      // 3,3 V var demek\n}\n\nvoid loop() {\n  flashes++;\n  Serial.println(flashes);\n  digitalWrite(TAIL, HIGH);\n  delay(200);\n  digitalWrite(TAIL, LOW);\n  delay(800);\n}\n",
+  "en": "const int TAIL = 11;\nint flashes = 0;\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(TAIL, OUTPUT);\n  pinMode(LED_BUILTIN, OUTPUT);\n  digitalWrite(LED_BUILTIN, HIGH);      // tells that there are 3.3 V\n}\n\nvoid loop() {\n  flashes++;\n  Serial.println(flashes);\n  digitalWrite(TAIL, HIGH);\n  delay(200);\n  digitalWrite(TAIL, LOW);\n  delay(800);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Açınca sayaç neden yine 1'den başlıyor?",
+    "en": "Why does the count start at 1 again?"
+   },
+   "answer": {
+    "tr": "Güç kesilince bellekteki bütün değişkenler silinir ve program setup'tan başlar. Uykuda ise bellek kalabilir ama çip az da olsa akım çeker. Aylarca çantada duracak bir ışık için kapatmak daha iyidir.",
+    "en": "Without power all variables are wiped, and the program starts at setup. In sleep the memory can stay, but the chip still takes a little current. For a light that spends months in a bag, off is better."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.1,
+   "said": "1",
+   "lit": {
+    "tail": true,
+    "feather.D13": true
+   },
+   "milliamps": {
+    "tail.A": [
+     3.5,
+     4.8
+    ]
+   }
+  },
+  {
+   "run": 0.5,
+   "lit": {
+    "tail": false,
+    "feather.D13": true
+   }
+  },
+  {
+   "run": 2,
+   "said": "3"
+  },
+  {
+   "hold": {
+    "power": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 1.5,
+   "lit": {
+    "tail": false,
+    "feather.D13": false
+   },
+   "unsaid": [
+    "4",
+    "5"
+   ]
+  },
+  {
+   "hold": {
+    "power": {
+     "closed": []
+    }
+   },
+   "run": 0.1,
+   "said": "1",
+   "lit": {
+    "tail": true,
+    "feather.D13": true
+   }
+  }
+ ]
+}

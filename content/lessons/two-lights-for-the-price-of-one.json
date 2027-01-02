@@ -1,0 +1,435 @@
+{
+ "id": "two-lights-for-the-price-of-one",
+ "order": 868,
+ "minutes": 30,
+ "topic": "light",
+ "level": "middle",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Bir LED fiyatına iki LED",
+  "en": "Two lights for one price"
+ },
+ "summary": {
+  "tr": "Enerjinin ne kadarı LED'e, ne kadarı dirence gider? Kart ölçer ve ikinci LED'in neredeyse bedava olduğunu gösterir.",
+  "en": "How much of the energy reaches the LED and how much the resistor? The board measures it and shows that a second LED is almost free."
+ },
+ "project": {
+  "format": 1,
+  "name": "Two lights for one price",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     56,
+     -10
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "uno",
+    "item": "arduino/uno-mini-le",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     68.19,
+     27.28
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 330
+    }
+   },
+   {
+    "uid": "one",
+    "item": "generic/led-5mm",
+    "at": [
+     77.32,
+     9.26
+    ],
+    "rot": 0,
+    "props": {
+     "color": "red"
+    }
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     91.05,
+     27.28
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 100
+    }
+   },
+   {
+    "uid": "two",
+    "item": "generic/led-5mm",
+    "at": [
+     100.18,
+     9.26
+    ],
+    "rot": 0,
+    "props": {
+     "color": "red"
+    }
+   },
+   {
+    "uid": "three",
+    "item": "generic/led-5mm",
+    "at": [
+     112.88,
+     9.26
+    ],
+    "rot": 0,
+    "props": {
+     "color": "red"
+    }
+   },
+   {
+    "uid": "r3",
+    "item": "generic/resistor",
+    "at": [
+     78.35,
+     24.74
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 10000
+    }
+   },
+   {
+    "uid": "r4",
+    "item": "generic/resistor",
+    "at": [
+     101.21,
+     24.74
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 10000
+    }
+   },
+   {
+    "uid": "button",
+    "item": "generic/push-button-6mm",
+    "at": [
+     126.61,
+     12.99
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "uno",
+     "5V"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "uno",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "a4"
+    ],
+    "to": [
+     "bb",
+     "L+4"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "a13"
+    ],
+    "to": [
+     "bb",
+     "L+11"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a18"
+    ],
+    "to": [
+     "bb",
+     "a22"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "a9"
+    ],
+    "to": [
+     "bb",
+     "L-7"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "a23"
+    ],
+    "to": [
+     "bb",
+     "L-20"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "a29"
+    ],
+    "to": [
+     "bb",
+     "L-25"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "uno",
+     "A0"
+    ],
+    "to": [
+     "bb",
+     "d12"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "uno",
+     "A1"
+    ],
+    "to": [
+     "bb",
+     "d21"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "uno",
+     "D2"
+    ],
+    "to": [
+     "bb",
+     "j27"
+    ],
+    "color": "blue"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Tek LED'li yol",
+    "en": "The way with one LED"
+   },
+   "text": {
+    "tr": "5 V'dan 330 Ω'a, oradan kırmızı LED'e. LED yaklaşık 2 V ister, kalan 3 V dirençte kalır. İkisinden aynı akım geçer.",
+    "en": "From 5 V into 330 Ω and on into a red LED. The LED wants about 2 V, and the other 3 V stay on the resistor. The same current flows through both."
+   },
+   "pins": [
+    [
+     "r1",
+     "1"
+    ],
+    [
+     "r1",
+     "2"
+    ],
+    [
+     "one",
+     "A"
+    ],
+    [
+     "one",
+     "K"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "İki LED'li yol",
+    "en": "The way with two LEDs"
+   },
+   "text": {
+    "tr": "Burada iki LED arka arkaya durur: birinin kısa bacağı öbürünün uzun bacağına gider. İkisi birlikte 4 V alır, dirence yalnız 1 V kalır; bu yüzden 100 Ω yeter.",
+    "en": "Here two LEDs stand one behind the other: the short leg of one goes to the long leg of the next. Together they take 4 V and leave only 1 V for the resistor, so 100 Ω is enough."
+   },
+   "pins": [
+    [
+     "r2",
+     "1"
+    ],
+    [
+     "r2",
+     "2"
+    ],
+    [
+     "two",
+     "A"
+    ],
+    [
+     "two",
+     "K"
+    ],
+    [
+     "three",
+     "A"
+    ],
+    [
+     "three",
+     "K"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Ölç",
+    "en": "Measure"
+   },
+   "text": {
+    "tr": "A0 ve A1, direncin hemen ardındaki gerilimi ölçer. Aradaki 10 kΩ'lar ölçümü bozmaz; karttaki eski bir program bu pinleri açarsa LED'leri korur. Bu gerilim 5 V'un kaçta kaçıysa, enerjinin de o kadarı LED'lere gider.",
+    "en": "A0 and A1 measure the voltage right behind the resistors. The two 10 kΩ do not change the reading, but protect the LEDs in case an older program on the board switches these pins on. Whatever part of the 5 V that is, the same part of the energy goes to the LEDs."
+   },
+   "pins": [
+    [
+     "uno",
+     "A0"
+    ],
+    [
+     "uno",
+     "A1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Düğmeye bas ve karşılaştır",
+    "en": "Press and compare"
+   },
+   "text": {
+    "tr": "Tek LED'de enerjinin yarısından çoğu dirençte ısıya dönüşür. İki LED'de beşte biri. Kaynaktan neredeyse aynı akım çekilir ama ışık iki katına çıkar.",
+    "en": "With one LED more than half of the energy turns into heat in the resistor. With two it is about a fifth. The supply gives nearly the same current, but there is twice the light."
+   },
+   "pins": [
+    [
+     "button",
+     "1"
+    ],
+    [
+     "uno",
+     "D2"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "const int ONE_PIN = A0;\nconst int TWO_PIN = A1;\nconst int BUTTON_PIN = 2;\nconst float SUPPLY = 5.0;\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(BUTTON_PIN, INPUT_PULLUP);\n  Serial.println(\"Ölçmek için düğmeye bas\");\n}\n\nvoid report(const char* name, int pin, float ohms) {\n  float share = analogRead(pin) / 1023.0;                  // gerilimin LED'lere düşen payı\n  float milliamps = SUPPLY * (1 - share) / ohms * 1000;\n  float milliwatts = SUPPLY * milliamps;\n\n  Serial.print(name);\n  Serial.print(milliamps, 1);\n  Serial.print(\" mA, \");\n  Serial.print(milliwatts, 0);\n  Serial.print(\" mW: LED yüzde \");\n  Serial.print(share * 100, 0);\n  Serial.print(\", direnç yüzde \");\n  Serial.print(100 - share * 100, 0);\n  Serial.println(\"\");\n}\n\nvoid loop() {\n  if (digitalRead(BUTTON_PIN) == HIGH) return;\n  report(\"Bir LED:  \", ONE_PIN, 330);\n  report(\"İki LED:  \", TWO_PIN, 100);\n  while (digitalRead(BUTTON_PIN) == LOW) {}\n  delay(50);\n}\n",
+  "en": "const int ONE_PIN = A0;\nconst int TWO_PIN = A1;\nconst int BUTTON_PIN = 2;\nconst float SUPPLY = 5.0;\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(BUTTON_PIN, INPUT_PULLUP);\n  Serial.println(\"Press the button to measure\");\n}\n\nvoid report(const char* name, int pin, float ohms) {\n  float share = analogRead(pin) / 1023.0;                  // the part of the voltage that the LEDs get\n  float milliamps = SUPPLY * (1 - share) / ohms * 1000;\n  float milliwatts = SUPPLY * milliamps;\n\n  Serial.print(name);\n  Serial.print(milliamps, 1);\n  Serial.print(\" mA, \");\n  Serial.print(milliwatts, 0);\n  Serial.print(\" mW: LED \");\n  Serial.print(share * 100, 0);\n  Serial.print(\" %, resistor \");\n  Serial.print(100 - share * 100, 0);\n  Serial.println(\" %\");\n}\n\nvoid loop() {\n  if (digitalRead(BUTTON_PIN) == HIGH) return;\n  report(\"One LED:  \", ONE_PIN, 330);\n  report(\"Two LEDs: \", TWO_PIN, 100);\n  while (digitalRead(BUTTON_PIN) == LOW) {}\n  delay(50);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Üçüncü bir kırmızı LED'i de arkaya eklersen ne olur?",
+    "en": "What happens if you put a third red LED behind the other two?"
+   },
+   "answer": {
+    "tr": "Üç LED 3 x 2 = 6 V ister, ama elimizde 5 V var: hepsi sönük kalır. 12 V'luk bir kaynakta ise beş tanesi arka arkaya yanabilir.",
+    "en": "Three LEDs want 3 x 2 = 6 V, but there are only 5 V: all of them stay dark. On a 12 V supply five of them would work one behind the other."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.3,
+   "said": "Press the button",
+   "lit": {
+    "one": true,
+    "two": true,
+    "three": true
+   },
+   "milliamps": {
+    "one.A": [
+     8.5,
+     10
+    ],
+    "two.A": [
+     9.5,
+     12.5
+    ]
+   }
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1,
+   "said": [
+    "One LED:  9",
+    "LED 3",
+    "resistor 6",
+    "Two LEDs: 1",
+    "LED 7",
+    "resistor 2"
+   ]
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 0.1,
+   "unsaid": "LED"
+  }
+ ]
+}

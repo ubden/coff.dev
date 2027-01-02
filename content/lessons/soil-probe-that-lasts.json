@@ -1,0 +1,401 @@
+{
+ "id": "soil-probe-that-lasts",
+ "order": 734,
+ "minutes": 20,
+ "topic": "sensors",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Paslanmayan toprak çatalı",
+  "en": "A soil probe that does not rot"
+ },
+ "summary": {
+  "tr": "Toprak sensörüne yalnız ölçerken güç verir, susuzluğu da göz kırparak anlatır.",
+  "en": "It powers the soil sensor only while it measures, and the plant winks when it is thirsty."
+ },
+ "project": {
+  "format": 1,
+  "name": "A soil probe that does not rot",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "metro",
+    "item": "adafruit/metro-mini-328-v2",
+    "at": [
+     86.59,
+     16.49
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r",
+    "item": "generic/resistor",
+    "at": [
+     138.29,
+     31.7
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 220
+    }
+   },
+   {
+    "uid": "eye",
+    "item": "generic/led-5mm",
+    "at": [
+     147.42,
+     18.76
+    ],
+    "rot": 0,
+    "props": {
+     "color": "green"
+    }
+   },
+   {
+    "uid": "soil",
+    "item": "generic/soil-moisture-yl-69",
+    "at": [
+     132,
+     -78.5
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "a5"
+    ],
+    "to": [
+     "bb",
+     "L-4"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "a24"
+    ],
+    "to": [
+     "bb",
+     "L-20"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "L-24"
+    ],
+    "to": [
+     "bb",
+     "R-24"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "j5"
+    ],
+    "to": [
+     "bb",
+     "j19"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "f19"
+    ],
+    "to": [
+     "bb",
+     "e19"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "i7"
+    ],
+    "to": [
+     "soil",
+     "VCC"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "R-14"
+    ],
+    "to": [
+     "soil",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "a9"
+    ],
+    "to": [
+     "bb",
+     "a17"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "e17"
+    ],
+    "to": [
+     "bb",
+     "f17"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "j17"
+    ],
+    "to": [
+     "soil",
+     "AO"
+    ],
+    "color": "blue"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Çatalı ne kemirir?",
+    "en": "What eats the fork?"
+   },
+   "text": {
+    "tr": "Çatalın iki ucu arasında gerilim varken ıslak topraktan akım geçer. Bu akım artı uçtaki metali azar azar çözüp götürür; buna elektroliz denir. Hep açık duran ucuz bir çatal birkaç haftada incelip kopar.",
+    "en": "While there is a voltage between the two prongs, a current flows through the wet soil. It slowly dissolves the metal of the plus side; this is called electrolysis. A cheap fork that is always on gets thin and breaks within weeks."
+   },
+   "pins": [
+    [
+     "soil",
+     "VCC"
+    ],
+    [
+     "soil",
+     "GND"
+    ],
+    [
+     "soil",
+     "AO"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Gücü bir pin versin",
+    "en": "Let a pin give the power"
+   },
+   "text": {
+    "tr": "Çatal modülüyle birlikte 8 mA çeker, bunu bir pin verebilir. VCC'yi 5V'a değil D7'ye tak. Program D7'yi açar, 20 milisaniye bekler, ölçer ve kapatır. Saatte bir ölçerse çatal bütün yıl toplam 3 dakika çalışır.",
+    "en": "With its module the fork takes 8 mA, which a pin can give. Connect VCC to D7 and not to 5V. The program switches D7 on, waits 20 milliseconds, measures and switches it off. With one reading an hour the fork works for only 3 minutes in a whole year."
+   },
+   "pins": [
+    [
+     "metro",
+     "D7"
+    ],
+    [
+     "soil",
+     "VCC"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "On ölçümün ortalaması",
+    "en": "The average of ten"
+   },
+   "text": {
+    "tr": "Topraktan gelen gerilim kablonun kımıldamasıyla bile titrer. Program art arda on kez okur ve ortalamasını alır; bu bir milisaniye sürer. Su arttıkça sayı küçülür: DRY çatal havadayken, WET bir bardak sudayken okunandır. İkisini kendi çatalınla ve D7'den beslerken ölç, çünkü yük altında pinden 5 V değil 4,8 V gelir.",
+    "en": "The voltage from the soil trembles even when a wire moves. The program reads ten times in a row and takes the average, which costs only a millisecond. More water means a smaller number: DRY is what you read in air and WET in a glass of water. Measure both with your own fork and on D7, as a pin under load gives 4.8 V and not 5 V."
+   },
+   "pins": [
+    [
+     "soil",
+     "AO"
+    ],
+    [
+     "metro",
+     "A0"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Göz kırpmayı say",
+    "en": "Count the winks"
+   },
+   "text": {
+    "tr": "Masada çatala tıkla ve nemi 80'den 10'a indir; burada 5 saniye bir saat sayılır. Işık hiç yanmıyorsa bitki mutludur, iki saniyede bir kez kırpıyorsa yarın sula, üç kez kırpıyorsa hemen sula.",
+    "en": "On the desk click the fork and move the moisture from 80 down to 10; here 5 seconds count as an hour. No light: the plant is happy. One wink every two seconds: water it tomorrow. Three winks: water it now."
+   },
+   "pins": [
+    [
+     "eye",
+     "A"
+    ],
+    [
+     "r",
+     "1"
+    ],
+    [
+     "metro",
+     "D9"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "const unsigned long HOUR = 5000;     // gerçekte 3600000 milisaniye\nconst int POWER = 7;\nconst int EYE = 9;\nconst int DRY = 957;                 // havada okunan\nconst int WET = 429;                 // bir bardak suda okunan\n\nint winks = 0;\nunsigned long next = 0;\n\nint measure() {\n  digitalWrite(POWER, HIGH);\n  delay(20);\n  long sum = 0;\n  for (int i = 0; i < 10; i++) sum += analogRead(A0);\n  digitalWrite(POWER, LOW);          // akım kesildi, metal erimez\n  return constrain(map(sum / 10, DRY, WET, 0, 100), 0, 100);\n}\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(POWER, OUTPUT);\n  pinMode(EYE, OUTPUT);\n}\n\nvoid loop() {\n  if (millis() >= next) {\n    next += HOUR;\n    int percent = measure();\n    winks = percent < 20 ? 3 : percent < 40 ? 1 : 0;\n    Serial.print(\"Toprak: %\");\n    Serial.println(percent);\n  }\n  int moment = millis() % 2000;      // iki saniyede bir baştan\n  digitalWrite(EYE, moment < winks * 400 && moment % 400 < 200);\n}\n",
+  "en": "const unsigned long HOUR = 5000;     // really 3600000 milliseconds\nconst int POWER = 7;\nconst int EYE = 9;\nconst int DRY = 957;                 // what it reads in air\nconst int WET = 429;                 // what it reads in a glass of water\n\nint winks = 0;\nunsigned long next = 0;\n\nint measure() {\n  digitalWrite(POWER, HIGH);\n  delay(20);\n  long sum = 0;\n  for (int i = 0; i < 10; i++) sum += analogRead(A0);\n  digitalWrite(POWER, LOW);          // no current, so no metal is lost\n  return constrain(map(sum / 10, DRY, WET, 0, 100), 0, 100);\n}\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(POWER, OUTPUT);\n  pinMode(EYE, OUTPUT);\n}\n\nvoid loop() {\n  if (millis() >= next) {\n    next += HOUR;\n    int percent = measure();\n    winks = percent < 20 ? 3 : percent < 40 ? 1 : 0;\n    Serial.print(\"Soil: \");\n    Serial.println(percent);\n  }\n  int moment = millis() % 2000;      // starts again every two seconds\n  digitalWrite(EYE, moment < winks * 400 && moment % 400 < 200);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Çatal altın kaplı olsa yine de böyle mi yapmalısın?",
+    "en": "Should you still do this if the fork is plated with gold?"
+   },
+   "answer": {
+    "tr": "Evet. Altın erimez ama kaplama incedir; ilk çizikten sonra altındaki bakır erimeye başlar. Ayrıca kapalı sensör pili de tüketmez.",
+    "en": "Yes. Gold does not dissolve, but the layer is thin, and after the first scratch the copper below it starts to go. Besides, a sensor that is off does not drain the battery."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "soil": {
+     "sense": {
+      "moisture": 80
+     }
+    }
+   },
+   "run": 1.1,
+   "said": "Soil: 80",
+   "lit": {
+    "eye": false
+   },
+   "volts": {
+    "soil.VCC": [
+     0,
+     0.1
+    ]
+   }
+  },
+  {
+   "hold": {
+    "soil": {
+     "sense": {
+      "moisture": 30
+     }
+    }
+   },
+   "run": 4.95,
+   "said": "Soil: 30",
+   "volts": {
+    "soil.VCC": [
+     0,
+     0.1
+    ]
+   }
+  },
+  {
+   "run": 0.05,
+   "lit": {
+    "eye": true
+   },
+   "milliamps": {
+    "eye.A": [
+     7,
+     15
+    ]
+   }
+  },
+  {
+   "run": 0.4,
+   "lit": {
+    "eye": false
+   }
+  },
+  {
+   "hold": {
+    "soil": {
+     "sense": {
+      "moisture": 10
+     }
+    }
+   },
+   "run": 5.6,
+   "said": "Soil: 10",
+   "lit": {
+    "eye": true
+   }
+  },
+  {
+   "run": 0.2,
+   "lit": {
+    "eye": false
+   }
+  },
+  {
+   "run": 0.2,
+   "lit": {
+    "eye": true
+   },
+   "volts": {
+    "soil.VCC": [
+     0,
+     0.1
+    ]
+   }
+  },
+  {
+   "run": 0.4,
+   "lit": {
+    "eye": true
+   }
+  },
+  {
+   "run": 0.4,
+   "lit": {
+    "eye": false
+   }
+  }
+ ]
+}

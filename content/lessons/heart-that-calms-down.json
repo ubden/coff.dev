@@ -1,0 +1,266 @@
+{
+ "id": "heart-that-calms-down",
+ "order": 902,
+ "minutes": 30,
+ "topic": "sensors",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Kalbin ne çabuk sakinleşiyor?",
+  "en": "How fast does your heart calm down?"
+ },
+ "summary": {
+  "tr": "Koşudan sonra bir dakikada nabzının kaç atış düştüğünü ölçer; spor yaptıkça bu sayı büyür.",
+  "en": "It measures by how many beats your pulse drops in the first minute after a run; the more you train, the bigger the number."
+ },
+ "project": {
+  "format": 1,
+  "name": "How fast does your heart calm down?",
+  "items": [
+   {
+    "uid": "esp",
+    "item": "sparkfun/thing-plus-esp32-s3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "finger",
+    "item": "sparkfun/max30101-qwiic",
+    "at": [
+     56.86,
+     17.185
+    ],
+    "rot": 90
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "esp",
+     "3V3"
+    ],
+    "to": [
+     "finger",
+     "3V3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "esp",
+     "GND"
+    ],
+    "to": [
+     "finger",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "esp",
+     "GPIO14"
+    ],
+    "to": [
+     "finger",
+     "SDA"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "esp",
+     "GPIO15"
+    ],
+    "to": [
+     "finger",
+     "SCL"
+    ],
+    "color": "yellow"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Kanın gölgesi",
+    "en": "The shadow of your blood"
+   },
+   "text": {
+    "tr": "Sensör parmağına kızılötesi ışık tutar ve geri dönene bakar. Her atışta parmağa biraz daha kan gelir ve ışığın bir parçasını yutar. Parmağını hafifçe koy; bastırırsan kanı sıkıp dışarı atarsın ve nabız kaybolur.",
+    "en": "The sensor shines infrared light into your finger and looks at what comes back. With each beat a little more blood arrives and swallows some of the light. Rest your finger lightly: if you press, you squeeze the blood out and lose the pulse."
+   },
+   "pins": [
+    [
+     "finger",
+     "SDA"
+    ],
+    [
+     "finger",
+     "SCL"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Dört atışın ortalaması",
+    "en": "The mean of four beats"
+   },
+   "text": {
+    "tr": "Kalp saat gibi atmaz, iki atışın arası hep biraz değişir. Program son dört aralığın ortalamasını alır ve 60 000 milisaniyeyi ona böler. 0,3 saniyeden kısa ya da 1,5 saniyeden uzun aralıkları saymaz; onlar kıpırdayan parmaktır.",
+    "en": "A heart is not a clock: the gap between two beats is never quite the same. The program takes the mean of the last four gaps and divides 60,000 milliseconds by it. Gaps shorter than 0.3 or longer than 1.5 seconds do not count, as they come from a moving finger."
+   },
+   "pins": [
+    [
+     "finger",
+     "3V3"
+    ],
+    [
+     "finger",
+     "GND"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Bir dakika sonra",
+    "en": "One minute later"
+   },
+   "text": {
+    "tr": "Merdiven çık ya da ip atla, otur, parmağını koy. Sayı görününce BOOT düğmesine bas ve parmağını hiç kaldırmadan bekle. Yetişkinlerde ilk dakikada 12 atıştan çok düşmesi beklenir; antrenmanlı biri 30'u kolayca geçer.",
+    "en": "Climb some stairs or skip with a rope, sit down and rest your finger on the sensor. When you see a number, press BOOT and keep your finger there without moving. In adults a drop of more than 12 beats in the first minute is expected; somebody who trains easily passes 30."
+   },
+   "pins": [
+    [
+     "esp",
+     "GPIO14"
+    ],
+    [
+     "esp",
+     "GPIO15"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Masada koş",
+    "en": "Run on the desk"
+   },
+   "text": {
+    "tr": "Parmağı koy, nabzı 150 yap, düğmeye bas ve nabzı 120'ye indir. Burada bir dakika on saniyedir; gerçekte MINUTE'u 60000 yap. Bu bir spor oyunudur, tıbbi cihaz değildir; göğsün ağrırsa ya da başın dönerse dur ve bir büyüğüne söyle.",
+    "en": "Put the finger on, set the pulse to 150, press the button and lower the pulse to 120. Here a minute takes ten seconds; for real use write 60000 for MINUTE. This is a sports game and not a medical device. If your chest hurts or you feel dizzy, stop and tell an adult."
+   },
+   "pins": [
+    [
+     "esp",
+     "3V3"
+    ],
+    [
+     "esp",
+     "GND"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <Wire.h>\n#include <MAX30105.h>\n#include <heartRate.h>\n\nconst unsigned long MINUTE = 10000;      // gerçekte 60000\nconst int BUTTON = 0;                    // karttaki BOOT düğmesi\n\nMAX30105 finger;\nint gaps[4];\nint beats = 0;\nunsigned long lastBeat = 0;\nint atStart = 0;                         // düğmeye bastığında nabız\nunsigned long started = 0;\nbool pressed = false;\n\nint pulse() {                            // dakikada kaç atış\n  if (beats < 4) return 0;\n  return 60000 / ((gaps[0] + gaps[1] + gaps[2] + gaps[3]) / 4);\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(BUTTON, INPUT_PULLUP);\n  Wire.begin(14, 15);                    // SDA, SCL\n  if (!finger.begin(Wire, I2C_SPEED_FAST)) Serial.println(\"Sensör cevap vermiyor\");\n  finger.setup();\n}\n\nvoid loop() {\n  long light = finger.getIR();\n  if (light < 50000) {                   // parmak yok\n    beats = 0;\n    if (atStart) Serial.println(\"Parmak kalktı, baştan başla\");\n    atStart = 0;\n  }\n\n  if (checkForBeat(light)) {\n    int gap = millis() - lastBeat;\n    lastBeat = millis();\n    if (gap > 300 && gap < 1500) {\n      gaps[beats % 4] = gap;\n      beats++;\n      if (pulse()) Serial.println(pulse());\n    }\n  }\n\n  bool press = digitalRead(BUTTON) == LOW;\n  if (press && !pressed && pulse()) {\n    atStart = pulse();\n    started = millis();\n    Serial.println(\"Başladı, kıpırdama\");\n  }\n  pressed = press;\n\n  if (atStart && millis() - started >= MINUTE) {\n    int drop = atStart - pulse();\n    Serial.println(String(atStart) + \" -> \" + String(pulse()) + \", düşüş \" + String(drop));\n    atStart = 0;\n  }\n}\n",
+  "en": "#include <Wire.h>\n#include <MAX30105.h>\n#include <heartRate.h>\n\nconst unsigned long MINUTE = 10000;      // really 60000\nconst int BUTTON = 0;                    // the BOOT button on the board\n\nMAX30105 finger;\nint gaps[4];\nint beats = 0;\nunsigned long lastBeat = 0;\nint atStart = 0;                         // the pulse when you pressed\nunsigned long started = 0;\nbool pressed = false;\n\nint pulse() {                            // beats a minute\n  if (beats < 4) return 0;\n  return 60000 / ((gaps[0] + gaps[1] + gaps[2] + gaps[3]) / 4);\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(BUTTON, INPUT_PULLUP);\n  Wire.begin(14, 15);                    // SDA, SCL\n  if (!finger.begin(Wire, I2C_SPEED_FAST)) Serial.println(\"The sensor does not answer\");\n  finger.setup();\n}\n\nvoid loop() {\n  long light = finger.getIR();\n  if (light < 50000) {                   // no finger\n    beats = 0;\n    if (atStart) Serial.println(\"The finger is gone, start again\");\n    atStart = 0;\n  }\n\n  if (checkForBeat(light)) {\n    int gap = millis() - lastBeat;\n    lastBeat = millis();\n    if (gap > 300 && gap < 1500) {\n      gaps[beats % 4] = gap;\n      beats++;\n      if (pulse()) Serial.println(pulse());\n    }\n  }\n\n  bool press = digitalRead(BUTTON) == LOW;\n  if (press && !pressed && pulse()) {\n    atStart = pulse();\n    started = millis();\n    Serial.println(\"Started, keep still\");\n  }\n  pressed = press;\n\n  if (atStart && millis() - started >= MINUTE) {\n    int drop = atStart - pulse();\n    Serial.println(String(atStart) + \" -> \" + String(pulse()) + \", drop \" + String(drop));\n    atStart = 0;\n  }\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "İki gün arka arkaya ölçtün: 22 ve 31. Bir günde formda mı oldun?",
+    "en": "You measured on two days: 22 and 31. Did you get fit overnight?"
+   },
+   "answer": {
+    "tr": "Hayır. Uyku, kahve, sıcak hava ve ne kadar koştuğun sayıyı oynatır. Hep aynı koşuyu yap, haftada bir ölç ve tek sayıya değil haftaların gidişine bak.",
+    "en": "No. Sleep, coffee, warm weather and how hard you ran all change the number. Always do the same run, measure once a week and look at the trend over the weeks, not at a single number."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "finger": {
+     "sense": {
+      "touch": 0,
+      "pulse": 150
+     }
+    }
+   },
+   "run": 0.5,
+   "unsaid": "1"
+  },
+  {
+   "hold": {
+    "finger": {
+     "sense": {
+      "touch": 1,
+      "pulse": 150
+     }
+    }
+   },
+   "run": 5,
+   "said": "150"
+  },
+  {
+   "hold": {
+    "esp": {
+     "pressed": [
+      "GPIO0"
+     ]
+    }
+   },
+   "run": 0.3,
+   "said": "Started"
+  },
+  {
+   "hold": {
+    "esp": {},
+    "finger": {
+     "sense": {
+      "touch": 1,
+      "pulse": 120
+     }
+    }
+   },
+   "run": 9,
+   "unsaid": "drop"
+  },
+  {
+   "run": 1.2,
+   "said": "150 -> 120, drop 30"
+  },
+  {
+   "hold": {
+    "esp": {
+     "pressed": [
+      "GPIO0"
+     ]
+    }
+   },
+   "run": 0.3,
+   "said": "Started"
+  },
+  {
+   "hold": {
+    "esp": {},
+    "finger": {
+     "sense": {
+      "touch": 0,
+      "pulse": 120
+     }
+    }
+   },
+   "run": 10.2,
+   "said": "The finger is gone",
+   "unsaid": "drop"
+  }
+ ]
+}

@@ -1,0 +1,707 @@
+{
+ "id": "share-or-grab",
+ "order": 890,
+ "minutes": 30,
+ "topic": "displays",
+ "level": "middle",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Paylaş ya da kap",
+  "en": "Share or grab"
+ },
+ "summary": {
+  "tr": "İki oyuncu gizlice \"paylaş\" ya da \"kap\" der; tek turda kapmak kârlıdır, on turda ise durum değişir.",
+  "en": "Two players secretly press \"share\" or \"grab\"; in a single round it pays to grab, but over ten rounds things look different."
+ },
+ "project": {
+  "format": 1,
+  "name": "Share or grab",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-830",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "pico",
+    "item": "raspberry-pi/pico",
+    "at": [
+     16.79,
+     1.15
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "display",
+    "item": "generic/tm1637-4-digit",
+    "at": [
+     21.55,
+     -48
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "leftShare",
+    "item": "generic/push-button-6mm",
+    "at": [
+     64.17,
+     23.14
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "leftGrab",
+    "item": "generic/push-button-6mm",
+    "at": [
+     79.41,
+     23.14
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "rightShare",
+    "item": "generic/push-button-6mm",
+    "at": [
+     117.51,
+     23.14
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "rightGrab",
+    "item": "generic/push-button-6mm",
+    "at": [
+     132.75,
+     23.14
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     76.87,
+     19.65
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 470
+    }
+   },
+   {
+    "uid": "leftLamp",
+    "item": "generic/led-5mm",
+    "at": [
+     86,
+     6.71
+    ],
+    "rot": 0,
+    "props": {
+     "color": "yellow"
+    }
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     130.21,
+     19.65
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 470
+    }
+   },
+   {
+    "uid": "rightLamp",
+    "item": "generic/led-5mm",
+    "at": [
+     139.34,
+     6.71
+    ],
+    "rot": 0,
+    "props": {
+     "color": "yellow"
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "j5"
+    ],
+    "to": [
+     "bb",
+     "R+3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "a3"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "R+18"
+    ],
+    "to": [
+     "bb",
+     "L+18"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "j3"
+    ],
+    "to": [
+     "bb",
+     "R-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "L-25"
+    ],
+    "to": [
+     "bb",
+     "L-26"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "R-25"
+    ],
+    "to": [
+     "bb",
+     "R-26"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "display",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "R+20"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "display",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "R-21"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "j16"
+    ],
+    "to": [
+     "display",
+     "CLK"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "j17"
+    ],
+    "to": [
+     "display",
+     "DIO"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "a16"
+    ],
+    "to": [
+     "bb",
+     "a25"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "a17"
+    ],
+    "to": [
+     "bb",
+     "a31"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "a19"
+    ],
+    "to": [
+     "bb",
+     "c46"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "a20"
+    ],
+    "to": [
+     "bb",
+     "a52"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "bb",
+     "a27"
+    ],
+    "to": [
+     "bb",
+     "L-21"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "bb",
+     "a33"
+    ],
+    "to": [
+     "bb",
+     "L-27"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "bb",
+     "a48"
+    ],
+    "to": [
+     "bb",
+     "L-39"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w18",
+    "from": [
+     "bb",
+     "a54"
+    ],
+    "to": [
+     "bb",
+     "L-44"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w19",
+    "from": [
+     "bb",
+     "j19"
+    ],
+    "to": [
+     "bb",
+     "j30"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w20",
+    "from": [
+     "bb",
+     "i20"
+    ],
+    "to": [
+     "bb",
+     "j51"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w21",
+    "from": [
+     "bb",
+     "f35"
+    ],
+    "to": [
+     "bb",
+     "R-34"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w22",
+    "from": [
+     "bb",
+     "f56"
+    ],
+    "to": [
+     "bb",
+     "R-49"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Kişi başına iki düğme",
+    "en": "Two buttons each"
+   },
+   "text": {
+    "tr": "Soldaki oyuncunun düğmeleri GP12 (paylaş) ve GP13'e (kap), sağdakinin GP14 ve GP15'e gider. Sarı LED \"ben seçtim\" der. Elini düğmelerinin önünde tut.",
+    "en": "The buttons of the left player go to GP12 (share) and GP13 (grab), those of the right player to GP14 and GP15. The yellow LED says \"I have chosen\". Hold your hand in front of your buttons."
+   },
+   "pins": [
+    [
+     "leftShare",
+     "1"
+    ],
+    [
+     "leftGrab",
+     "1"
+    ],
+    [
+     "rightShare",
+     "1"
+    ],
+    [
+     "rightGrab",
+     "1"
+    ],
+    [
+     "leftLamp",
+     "A"
+    ],
+    [
+     "rightLamp",
+     "A"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Puanlar",
+    "en": "The points"
+   },
+   "text": {
+    "tr": "İkiniz de paylaşırsanız üçer puan alırsınız. Biri kaparsa o 5 alır, paylaşan 0. İkiniz de kaparsanız yalnız birer puan.",
+    "en": "If both share, each gets 3 points. If one grabs, that one gets 5 and the other 0. If both grab, each gets only 1."
+   }
+  },
+  {
+   "title": {
+    "tr": "Tek tur düşün",
+    "en": "Think of one round"
+   },
+   "text": {
+    "tr": "Öteki paylaşırsa kapmak 3 yerine 5 getirir. Öteki kaparsa kapmak 0 yerine 1 getirir. Yani tek turda kapmak her zaman daha iyidir; ama ikiniz de böyle düşünürseniz ikiniz de 1 alırsınız.",
+    "en": "If the other one shares, grabbing brings 5 in place of 3. If the other one grabs, it brings 1 in place of 0. So in a single round it is always better to grab; but if both think like that, both get 1."
+   }
+  },
+  {
+   "title": {
+    "tr": "On tur oyna",
+    "en": "Play ten rounds"
+   },
+   "text": {
+    "tr": "Şimdi öteki oyuncu yaptığını hatırlar. Hep paylaşan iki kişi toplam 60 puan alır, hep kapan iki kişi 20. Konuşmadan anlaşabilir misiniz?",
+    "en": "Now the other player remembers what you did. Two who always share get 60 points together, two who always grab get 20. Can you come to an agreement without talking?"
+   }
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "from time import sleep, sleep_ms\nimport tm1637\nfrom machine import Pin\n\nPOINTS = {  # (sol paylaştı mı, sağ paylaştı mı): puanlar\n    (True, True): (3, 3),\n    (True, False): (0, 5),\n    (False, True): (5, 0),\n    (False, False): (1, 1),\n}\nWORDS = {True: \"paylaştı\", False: \"kaptı\"}\n\ndisplay = tm1637.TM1637(clk=Pin(19), dio=Pin(18))\nlamps = [Pin(17, Pin.OUT), Pin(16, Pin.OUT)]\nbuttons = [\n    [Pin(12, Pin.IN, Pin.PULL_UP), Pin(13, Pin.IN, Pin.PULL_UP)],  # sol: paylaş, kap\n    [Pin(14, Pin.IN, Pin.PULL_UP), Pin(15, Pin.IN, Pin.PULL_UP)],  # sağ: paylaş, kap\n]\n\nwhile True:\n    score = [0, 0]\n    display.numbers(0, 0)\n    for turn in range(1, 11):\n        shared = [None, None]\n        while None in shared:\n            for player in (0, 1):\n                share, grab = buttons[player]\n                if shared[player] is None and not (share.value() and grab.value()):\n                    shared[player] = share.value() == 0\n                    lamps[player].on()\n            sleep_ms(10)\n\n        sleep(1)\n        points = POINTS[tuple(shared)]\n        for player in (0, 1):\n            score[player] += points[player]\n            lamps[player].off()\n        display.numbers(score[0], score[1])\n        print(\"{}. sol {}, sağ {}: {} - {}\".format(turn, WORDS[shared[0]], WORDS[shared[1]], *points))\n\n    print(\"Birlikte 60 puandan {}\".format(sum(score)))\n    sleep(5)\n",
+  "en": "from time import sleep, sleep_ms\nimport tm1637\nfrom machine import Pin\n\nPOINTS = {  # (did left share, did right share): points\n    (True, True): (3, 3),\n    (True, False): (0, 5),\n    (False, True): (5, 0),\n    (False, False): (1, 1),\n}\nWORDS = {True: \"shared\", False: \"grabbed\"}\n\ndisplay = tm1637.TM1637(clk=Pin(19), dio=Pin(18))\nlamps = [Pin(17, Pin.OUT), Pin(16, Pin.OUT)]\nbuttons = [\n    [Pin(12, Pin.IN, Pin.PULL_UP), Pin(13, Pin.IN, Pin.PULL_UP)],  # left: share, grab\n    [Pin(14, Pin.IN, Pin.PULL_UP), Pin(15, Pin.IN, Pin.PULL_UP)],  # right: share, grab\n]\n\nwhile True:\n    score = [0, 0]\n    display.numbers(0, 0)\n    for turn in range(1, 11):\n        shared = [None, None]\n        while None in shared:\n            for player in (0, 1):\n                share, grab = buttons[player]\n                if shared[player] is None and not (share.value() and grab.value()):\n                    shared[player] = share.value() == 0\n                    lamps[player].on()\n            sleep_ms(10)\n\n        sleep(1)\n        points = POINTS[tuple(shared)]\n        for player in (0, 1):\n            score[player] += points[player]\n            lamps[player].off()\n        display.numbers(score[0], score[1])\n        print(\"{}. left {}, right {}: {} - {}\".format(turn, WORDS[shared[0]], WORDS[shared[1]], *points))\n\n    print(\"Together {} of 60 points\".format(sum(score)))\n    sleep(5)\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Gerçek hayatta bu oyunu nerede oynarız?",
+    "en": "Where do we play this game in real life?"
+   },
+   "answer": {
+    "tr": "Balık tutarken, ortak mutfağı temizlerken, trafikte yol verirken. Herkes kaparsa herkes kaybeder. Aynı insanlarla yeniden karşılaşacağını bilmek paylaşmayı kolaylaştırır.",
+    "en": "When we catch fish, clean a shared kitchen or let others go first on the road. If all grab, all lose. It is easier to share when you know that you will meet the same people again."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.3,
+   "lit": {
+    "leftLamp": false,
+    "rightLamp": false,
+    "display.0a": true,
+    "display.0b": true,
+    "display.0c": true,
+    "display.0d": true,
+    "display.0e": true,
+    "display.0f": true,
+    "display.0g": false,
+    "display.1a": true,
+    "display.1b": true,
+    "display.1c": true,
+    "display.1d": true,
+    "display.1e": true,
+    "display.1f": true,
+    "display.1g": false,
+    "display.2a": true,
+    "display.2b": true,
+    "display.2c": true,
+    "display.2d": true,
+    "display.2e": true,
+    "display.2f": true,
+    "display.2g": false,
+    "display.3a": true,
+    "display.3b": true,
+    "display.3c": true,
+    "display.3d": true,
+    "display.3e": true,
+    "display.3f": true,
+    "display.3g": false
+   }
+  },
+  {
+   "hold": {
+    "leftShare": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1,
+   "lit": {
+    "leftLamp": true,
+    "rightLamp": false
+   }
+  },
+  {
+   "hold": {
+    "leftShare": {}
+   },
+   "run": 0.2,
+   "unsaid": "left"
+  },
+  {
+   "hold": {
+    "rightShare": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "rightShare": {}
+   },
+   "run": 1.3,
+   "said": "1. left shared, right shared: 3 - 3",
+   "lit": {
+    "leftLamp": false,
+    "rightLamp": false,
+    "display.0a": true,
+    "display.0b": true,
+    "display.0c": true,
+    "display.0d": true,
+    "display.0e": true,
+    "display.0f": true,
+    "display.0g": false,
+    "display.1a": true,
+    "display.1b": true,
+    "display.1c": true,
+    "display.1d": true,
+    "display.1e": false,
+    "display.1f": false,
+    "display.1g": true,
+    "display.2a": true,
+    "display.2b": true,
+    "display.2c": true,
+    "display.2d": true,
+    "display.2e": true,
+    "display.2f": true,
+    "display.2g": false,
+    "display.3a": true,
+    "display.3b": true,
+    "display.3c": true,
+    "display.3d": true,
+    "display.3e": false,
+    "display.3f": false,
+    "display.3g": true
+   }
+  },
+  {
+   "hold": {
+    "leftShare": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "leftShare": {}
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "rightGrab": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "rightGrab": {}
+   },
+   "run": 1.3,
+   "said": "2. left shared, right grabbed: 0 - 5",
+   "lit": {
+    "display.0a": true,
+    "display.0b": true,
+    "display.0c": true,
+    "display.0d": true,
+    "display.0e": true,
+    "display.0f": true,
+    "display.0g": false,
+    "display.1a": true,
+    "display.1b": true,
+    "display.1c": true,
+    "display.1d": true,
+    "display.1e": false,
+    "display.1f": false,
+    "display.1g": true,
+    "display.2a": true,
+    "display.2b": true,
+    "display.2c": true,
+    "display.2d": true,
+    "display.2e": true,
+    "display.2f": true,
+    "display.2g": false,
+    "display.3a": true,
+    "display.3b": true,
+    "display.3c": true,
+    "display.3d": true,
+    "display.3e": true,
+    "display.3f": true,
+    "display.3g": true
+   }
+  },
+  {
+   "hold": {
+    "leftGrab": {
+     "closed": [
+      0
+     ]
+    },
+    "rightGrab": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "leftGrab": {},
+    "rightGrab": {}
+   },
+   "run": 1.3,
+   "said": "3. left grabbed, right grabbed: 1 - 1",
+   "lit": {
+    "display.0a": true,
+    "display.0b": true,
+    "display.0c": true,
+    "display.0d": true,
+    "display.0e": true,
+    "display.0f": true,
+    "display.0g": false,
+    "display.1a": false,
+    "display.1b": true,
+    "display.1c": true,
+    "display.1d": false,
+    "display.1e": false,
+    "display.1f": true,
+    "display.1g": true,
+    "display.2a": true,
+    "display.2b": true,
+    "display.2c": true,
+    "display.2d": true,
+    "display.2e": true,
+    "display.2f": true,
+    "display.2g": false,
+    "display.3a": true,
+    "display.3b": true,
+    "display.3c": true,
+    "display.3d": true,
+    "display.3e": false,
+    "display.3f": true,
+    "display.3g": true
+   }
+  }
+ ]
+}

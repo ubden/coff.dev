@@ -1,0 +1,270 @@
+{
+ "id": "twice-the-room-half-the-push",
+ "order": 866,
+ "minutes": 40,
+ "topic": "sensors",
+ "level": "middle",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Yer iki kat, basınç yarım",
+  "en": "Double room, half the push"
+ },
+ "summary": {
+  "tr": "Bir şırınganın içine basınç sensörü koy, pistonu çek ve 350 yıllık bir yasayı kendin sına.",
+  "en": "Put a pressure sensor inside a syringe, pull the plunger and test a law that is 350 years old."
+ },
+ "project": {
+  "format": 1,
+  "name": "Double room, half the push",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "board",
+    "item": "adafruit/metro-mini-328-v2",
+    "at": [
+     6.21,
+     16.99
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "sensor",
+    "item": "adafruit/bmp280-breakout",
+    "at": [
+     114.19,
+     20.26
+    ],
+    "rot": 90
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "a7"
+    ],
+    "to": [
+     "bb",
+     "L+8"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "a8"
+    ],
+    "to": [
+     "bb",
+     "L-8"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "L+23"
+    ],
+    "to": [
+     "sensor",
+     "VIN"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "L-23"
+    ],
+    "to": [
+     "sensor",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "b16"
+    ],
+    "to": [
+     "sensor",
+     "SDI"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "a17"
+    ],
+    "to": [
+     "sensor",
+     "SCK"
+    ],
+    "color": "white"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Sensör şırıngaya girer",
+    "en": "The sensor goes into a syringe"
+   },
+   "text": {
+    "tr": "İnce telleri sensöre lehimle. Sensörü iğnesiz, 50 ml'lik bir şırınganın içine bırak ve telleri ağzından geçir. Pistonu 20 ml'ye getir, sonra ağzı sıcak silikonla kapat. Hava hiç kaçmamalı.",
+    "en": "Solder thin wires to the sensor. Drop it into a 50 ml syringe without a needle and lead the wires out through the tip. Set the plunger to 20 ml, then close the tip with hot glue. No air may slip through."
+   },
+   "pins": [
+    [
+     "sensor",
+     "VIN"
+    ],
+    [
+     "sensor",
+     "GND"
+    ],
+    [
+     "sensor",
+     "SDI"
+    ],
+    [
+     "sensor",
+     "SCK"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Dört tel yeter",
+    "en": "Four wires are enough"
+   },
+   "text": {
+    "tr": "SDI veriyi, SCK saati taşır: A4 ve A5. Sensör 5 V ile beslenir, kendi 3,3 V'unu kendisi yapar.",
+    "en": "SDI carries the data and SCK the clock: A4 and A5. The sensor gets 5 V and makes its own 3.3 V."
+   },
+   "pins": [
+    [
+     "board",
+     "A4"
+    ],
+    [
+     "board",
+     "A5"
+    ],
+    [
+     "board",
+     "5V"
+    ],
+    [
+     "board",
+     "GND_1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "20 ml ile başla",
+    "en": "Start at 20 ml"
+   },
+   "text": {
+    "tr": "Seri ekrana 20 yaz. Program o andaki basıncı ölçer ve basınç x hacim çarpımını aklında tutar.",
+    "en": "Type 20 into the serial monitor. The program measures the pressure and remembers pressure x volume."
+   }
+  },
+  {
+   "title": {
+    "tr": "Pistonu çek",
+    "en": "Pull the plunger"
+   },
+   "text": {
+    "tr": "Pistonu 25, 30 ve 40 ml'ye çek, her seferinde sayıyı yaz. Havanın yeri artar ama miktarı aynıdır: aynı parçacıklar duvarlara daha seyrek çarpar. Basınç x hacim hep aynı kalır. Pistonu itme: sensör 1100 hPa'dan fazlasını ölçemez.",
+    "en": "Pull it to 25, 30 and 40 ml and write the number each time. The air gets more room but there is no more of it: the same particles hit the walls less often. Pressure x volume stays the same. Do not push the plunger in: the sensor cannot measure more than 1100 hPa."
+   }
+  }
+ ],
+ "code": {
+  "tr": "#include <Adafruit_BMP280.h>\n\nAdafruit_BMP280 sensor;\nfloat product = 0;  // ilk ölçümün basınç x hacim çarpımı\n\nvoid setup() {\n  Serial.begin(9600);\n  Serial.setTimeout(200);\n  if (!sensor.begin()) Serial.println(\"Sensör bulunamadı\");\n  Serial.println(\"Şırınga kaç ml gösteriyor?\");\n}\n\nvoid loop() {\n  if (!Serial.available()) return;\n  float millilitres = Serial.parseFloat();\n  while (Serial.available()) Serial.read();\n  if (millilitres <= 0) return;\n\n  float pressure = sensor.readPressure() / 100;  // paskaldan hektopaskala\n  if (product == 0) product = pressure * millilitres;\n  float expected = product / millilitres;\n\n  Serial.print(millilitres, 0);\n  Serial.print(\" ml: ölçülen \");\n  Serial.print(pressure, 0);\n  Serial.print(\" hPa, hesaplanan \");\n  Serial.println(expected, 0);\n  if (pressure > expected * 1.03) Serial.println(\"İçeri hava sızıyor olabilir.\");\n}\n",
+  "en": "#include <Adafruit_BMP280.h>\n\nAdafruit_BMP280 sensor;\nfloat product = 0;  // pressure x volume of the first measurement\n\nvoid setup() {\n  Serial.begin(9600);\n  Serial.setTimeout(200);\n  if (!sensor.begin()) Serial.println(\"No sensor found\");\n  Serial.println(\"How many ml does the syringe show?\");\n}\n\nvoid loop() {\n  if (!Serial.available()) return;\n  float millilitres = Serial.parseFloat();\n  while (Serial.available()) Serial.read();\n  if (millilitres <= 0) return;\n\n  float pressure = sensor.readPressure() / 100;  // from pascal to hectopascal\n  if (product == 0) product = pressure * millilitres;\n  float expected = product / millilitres;\n\n  Serial.print(millilitres, 0);\n  Serial.print(\" ml: measured \");\n  Serial.print(pressure, 0);\n  Serial.print(\" hPa, calculated \");\n  Serial.println(expected, 0);\n  if (pressure > expected * 1.03) Serial.println(\"Air may be leaking in.\");\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "10 metre derinde basınç yüzeydekinin iki katıdır. Bir dalgıç orada bir balon şişirip bırakıyor. Balon yüzeye çıkınca ne olur?",
+    "en": "A diver fills a balloon 10 metres down, where the pressure is twice as high, and lets it rise. What happens to it at the surface?"
+   },
+   "answer": {
+    "tr": "Basınç yarıya iner, balon iki kat büyür (ya da patlar). Dalgıçlar bu yüzden yükselirken nefesini tutmaz.",
+    "en": "The pressure falls to a half, so the balloon grows to twice its size, or bursts. That is why divers never hold their breath on the way up."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "sensor": {
+     "sense": {
+      "celsius": 21,
+      "hectopascal": 1000
+     }
+    }
+   },
+   "run": 1,
+   "said": "How many ml"
+  },
+  {
+   "send": "20\n",
+   "run": 0.5,
+   "said": "20 ml: measured 1000 hPa, calculated 1000"
+  },
+  {
+   "hold": {
+    "sensor": {
+     "sense": {
+      "hectopascal": 800
+     }
+    }
+   },
+   "run": 0.5
+  },
+  {
+   "send": "25\n",
+   "run": 0.5,
+   "said": "25 ml: measured 800 hPa, calculated 800",
+   "unsaid": "leaking"
+  },
+  {
+   "hold": {
+    "sensor": {
+     "sense": {
+      "hectopascal": 540
+     }
+    }
+   },
+   "run": 0.5
+  },
+  {
+   "send": "40\n",
+   "run": 0.5,
+   "said": [
+    "40 ml: measured 540 hPa, calculated 500",
+    "Air may be leaking"
+   ]
+  }
+ ]
+}

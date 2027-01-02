@@ -1,0 +1,371 @@
+{
+ "id": "will-the-stream-flood",
+ "order": 749,
+ "minutes": 30,
+ "topic": "sensors",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Dere taşacak mı?",
+  "en": "Will the stream flood?"
+ },
+ "summary": {
+  "tr": "Suyun yüksekliğini değil, ne hızla yükseldiğini ölçer ve kıyıya kaç saat kaldığını söyler.",
+  "en": "It looks not at how high the water is but at how fast it rises, and says how many hours are left until it reaches the bank."
+ },
+ "project": {
+  "format": 1,
+  "name": "Will the stream flood?",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "esp",
+    "item": "heltec/wifi-lora-32-v3",
+    "at": [
+     91.25,
+     -60.75
+    ],
+    "rot": 90
+   },
+   {
+    "uid": "eye",
+    "item": "generic/jsn-sr04t",
+    "at": [
+     143.5,
+     -56.25
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     148.45,
+     16.46
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 1000
+    }
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     138.29,
+     19
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 2000
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "esp",
+     "5V"
+    ],
+    "to": [
+     "bb",
+     "R+2"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "esp",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "R-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "R+25"
+    ],
+    "to": [
+     "eye",
+     "5V"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "R-22"
+    ],
+    "to": [
+     "eye",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "esp",
+     "GPIO47"
+    ],
+    "to": [
+     "bb",
+     "j15"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "i15"
+    ],
+    "to": [
+     "eye",
+     "Trig"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "esp",
+     "GPIO48"
+    ],
+    "to": [
+     "bb",
+     "j23"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "j27"
+    ],
+    "to": [
+     "eye",
+     "Echo"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "j19"
+    ],
+    "to": [
+     "bb",
+     "R-16"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Suya yukarıdan bakar",
+    "en": "It looks down at the water"
+   },
+   "text": {
+    "tr": "Sensörü köprünün altına, yüzü suya bakacak biçimde as. Sesi yollar ve yankının süresini ölçer. Bu sensörün başı su geçirmez, ama 23 santimetreden yakını göremez. Karadan, korkuluktan çalış; yükselen suyun yanına inme.",
+    "en": "Hang the sensor under a bridge so that it looks down at the water. It sends out a sound and times the echo. The head of this sensor is waterproof, but it is blind closer than 23 centimetres. Work from the bridge, behind the railing, and never go down to rising water."
+   },
+   "pins": [
+    [
+     "eye",
+     "Trig"
+    ],
+    [
+     "eye",
+     "Echo"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "5 volt fazla gelir",
+    "en": "5 volts are too much"
+   },
+   "text": {
+    "tr": "Modül 5 voltla çalışır, Echo ucu da 5 V verir; ESP32'nin pini ise en çok 3,3 V ister. 1 ve 2 kiloohmluk iki direnç gerilimi üçe böler ve ikisini bırakır: 3,3 V.",
+    "en": "The module runs on 5 volts and so does its Echo pin, but a pin of the ESP32 wants no more than 3.3 V. Two resistors of 1 and 2 kilohms split the voltage into three parts and leave two of them: 3.3 V."
+   },
+   "pins": [
+    [
+     "eye",
+     "Echo"
+    ],
+    [
+     "esp",
+     "GPIO48"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Değişim hızı",
+    "en": "The rate of change"
+   },
+   "text": {
+    "tr": "Su kıyıya 140 cm uzaksa bu iyi midir? Günlerdir öyleyse evet; son yarım saatte 12 cm yükseldiyse saatte 24 cm demektir ve yaklaşık 6 saatin kalmıştır. Program her on dakikada ölçer ve son yarım saate bakar.",
+    "en": "The water is 140 cm below the bank. Is that good? Yes, if it has been so for days. If it rose by 12 cm in the last half hour, that is 24 cm an hour and you have about 6 hours. The program measures every ten minutes and looks at the last half hour."
+   },
+   "pins": [
+    [
+     "esp",
+     "5V"
+    ],
+    [
+     "esp",
+     "GND2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Suyu yükselt",
+    "en": "Let the water rise"
+   },
+   "text": {
+    "tr": "Masada bir saniye on dakikadır. Uzaklığı 200'den 4'er azalt ve ekrana bak. Dalga ve yaprak bir ölçümü bozabilir; bu yüzden program beş kez ölçer ve ortadakini alır. Bu bir deneydir, resmi sel uyarısının yerini tutmaz.",
+    "en": "On the desk one second is ten minutes. Lower the distance from 200 in steps of 4 and watch the display. A wave or a leaf can spoil a reading, so the program takes five and uses the middle one. This is an experiment and no substitute for an official flood warning."
+   },
+   "pins": [
+    [
+     "eye",
+     "5V"
+    ],
+    [
+     "eye",
+     "GND"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <Wire.h>\n#include <Adafruit_GFX.h>\n#include <Adafruit_SSD1306.h>\n#include <algorithm>\n\nconst unsigned long TEN_MINUTES = 1000;     // gerçekte 600000 milisaniye\nconst int BANK = 40;                        // kıyı, sensörün kaç cm altında\nconst int TRIG = 47;\nconst int ECHO = 48;\n\nAdafruit_SSD1306 screen(128, 64, &Wire, RST_OLED);\nfloat past[4];                              // son dört ölçüm, en yenisi başta\nint known = 0;\nunsigned long next = 0;\n\nfloat distance() {\n  float five[5];\n  for (float &one : five) {\n    digitalWrite(TRIG, HIGH);\n    delayMicroseconds(20);\n    digitalWrite(TRIG, LOW);\n    one = pulseIn(ECHO, HIGH, 40000) / 58.3;      // santimetre\n    delay(50);\n  }\n  std::sort(five, five + 5);\n  return five[2];                                 // ortadaki\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(TRIG, OUTPUT);\n  pinMode(ECHO, INPUT);\n  pinMode(Vext, OUTPUT);\n  digitalWrite(Vext, LOW);                        // ekranın elektriği\n  delay(50);\n  Wire.begin(SDA_OLED, SCL_OLED);\n  screen.begin(SSD1306_SWITCHCAPVCC, 0x3C);\n  screen.setTextColor(SSD1306_WHITE);\n}\n\nvoid loop() {\n  if (millis() < next) return;\n  next += TEN_MINUTES;\n\n  for (int i = 3; i > 0; i--) past[i] = past[i - 1];\n  past[0] = distance();\n  if (known < 4) known++;\n\n  float room = past[0] - BANK;                            // kıyıya kalan, cm\n  float rise = known == 4 ? (past[3] - past[0]) * 2 : 0;  // yarım saatin iki katı: cm/saat\n  String news = \"Su sakin\";\n  if (rise > 3) news = String(room / rise, 1) + \" saat kaldi\";\n\n  screen.clearDisplay();\n  screen.setCursor(0, 0);\n  screen.setTextSize(2);\n  screen.print(room, 0);\n  screen.print(\" cm\");\n  screen.setTextSize(1);\n  screen.setCursor(0, 26);\n  screen.print(rise, 0);\n  screen.print(\" cm/saat\");\n  screen.setCursor(0, 48);\n  screen.print(news);\n  screen.display();\n  Serial.println(String(room, 0) + \" cm, \" + String(rise, 0) + \" cm/saat, \" + news);\n}\n",
+  "en": "#include <Wire.h>\n#include <Adafruit_GFX.h>\n#include <Adafruit_SSD1306.h>\n#include <algorithm>\n\nconst unsigned long TEN_MINUTES = 1000;     // really 600000 milliseconds\nconst int BANK = 40;                        // how many cm the bank is below the sensor\nconst int TRIG = 47;\nconst int ECHO = 48;\n\nAdafruit_SSD1306 screen(128, 64, &Wire, RST_OLED);\nfloat past[4];                              // the last four readings, the newest first\nint known = 0;\nunsigned long next = 0;\n\nfloat distance() {\n  float five[5];\n  for (float &one : five) {\n    digitalWrite(TRIG, HIGH);\n    delayMicroseconds(20);\n    digitalWrite(TRIG, LOW);\n    one = pulseIn(ECHO, HIGH, 40000) / 58.3;      // centimetres\n    delay(50);\n  }\n  std::sort(five, five + 5);\n  return five[2];                                 // the one in the middle\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(TRIG, OUTPUT);\n  pinMode(ECHO, INPUT);\n  pinMode(Vext, OUTPUT);\n  digitalWrite(Vext, LOW);                        // power for the display\n  delay(50);\n  Wire.begin(SDA_OLED, SCL_OLED);\n  screen.begin(SSD1306_SWITCHCAPVCC, 0x3C);\n  screen.setTextColor(SSD1306_WHITE);\n}\n\nvoid loop() {\n  if (millis() < next) return;\n  next += TEN_MINUTES;\n\n  for (int i = 3; i > 0; i--) past[i] = past[i - 1];\n  past[0] = distance();\n  if (known < 4) known++;\n\n  float room = past[0] - BANK;                            // left to the bank, cm\n  float rise = known == 4 ? (past[3] - past[0]) * 2 : 0;  // twice the half hour: cm an hour\n  String news = \"The water is calm\";\n  if (rise > 3) news = String(room / rise, 1) + \" hours left\";\n\n  screen.clearDisplay();\n  screen.setCursor(0, 0);\n  screen.setTextSize(2);\n  screen.print(room, 0);\n  screen.print(\" cm\");\n  screen.setTextSize(1);\n  screen.setCursor(0, 26);\n  screen.print(rise, 0);\n  screen.print(\" cm an hour\");\n  screen.setCursor(0, 48);\n  screen.print(news);\n  screen.display();\n  Serial.println(String(room, 0) + \" cm, \" + String(rise, 0) + \" cm an hour, \" + news);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Niçin son on dakikaya değil, yarım saate bakıyoruz?",
+    "en": "Why look at the last half hour and not at the last ten minutes?"
+   },
+   "answer": {
+    "tr": "Küçük bir dalga ölçümü 2 cm oynatırsa on dakikalık hesapta saatte 12 cm hata olur, yarım saatte ise yalnız 4 cm. Aralık uzadıkça sonuç sakinleşir, ama tehlikeyi daha geç haber verir.",
+    "en": "If a small wave shifts a reading by 2 cm, the error is 12 cm an hour over ten minutes but only 4 cm an hour over thirty. A longer span makes the answer calmer, but the warning comes later."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "eye": {
+     "sense": {
+      "centimetres": 200
+     }
+    }
+   },
+   "run": 4.5,
+   "said": "160 cm, 0 cm an hour, The water is calm",
+   "drawn": {
+    "esp": [
+     2,
+     30
+    ]
+   },
+   "volts": {
+    "esp.GPIO48": [
+     0,
+     0.3
+    ]
+   }
+  },
+  {
+   "hold": {
+    "eye": {
+     "sense": {
+      "centimetres": 196
+     }
+    }
+   },
+   "run": 1
+  },
+  {
+   "hold": {
+    "eye": {
+     "sense": {
+      "centimetres": 192
+     }
+    }
+   },
+   "run": 1
+  },
+  {
+   "hold": {
+    "eye": {
+     "sense": {
+      "centimetres": 188
+     }
+    }
+   },
+   "run": 1
+  },
+  {
+   "hold": {
+    "eye": {
+     "sense": {
+      "centimetres": 184
+     }
+    }
+   },
+   "run": 1,
+   "said": "144 cm, 24 cm an hour, 6.0 hours left",
+   "changed": [
+    "esp"
+   ]
+  },
+  {
+   "hold": {
+    "eye": {
+     "sense": {
+      "centimetres": 184
+     }
+    }
+   },
+   "run": 1,
+   "said": "144 cm, 16 cm an hour, 9.0 hours left"
+  },
+  {
+   "hold": {
+    "eye": {
+     "sense": {
+      "centimetres": 184
+     }
+    }
+   },
+   "run": 3,
+   "said": "144 cm, 0 cm an hour, The water is calm"
+  }
+ ]
+}

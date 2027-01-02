@@ -1,0 +1,322 @@
+{
+ "id": "walk-the-graph",
+ "order": 870,
+ "minutes": 40,
+ "topic": "displays",
+ "level": "middle",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Grafiği yürü",
+  "en": "Walk the graph"
+ },
+ "summary": {
+  "tr": "Ekranda bir çizgi var; lazerin önünde ileri geri yürüyerek aynı çizgiyi çizmeye çalışırsın.",
+  "en": "There is a line on the display, and you try to draw the same one by walking to and fro in front of a laser."
+ },
+ "project": {
+  "format": 1,
+  "name": "Walk the graph",
+  "items": [
+   {
+    "uid": "board",
+    "item": "waveshare/esp32-c6-lcd-147",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "sensor",
+    "item": "adafruit/vl53l1x-breakout",
+    "at": [
+     60.36,
+     -16.08
+    ],
+    "rot": 90
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "board",
+     "3V3"
+    ],
+    "to": [
+     "sensor",
+     "VIN"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "board",
+     "GND"
+    ],
+    "to": [
+     "sensor",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "board",
+     "GPIO0"
+    ],
+    "to": [
+     "sensor",
+     "SDA"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "board",
+     "GPIO1"
+    ],
+    "to": [
+     "sensor",
+     "SCL"
+    ],
+    "color": "white"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Lazerli metre",
+    "en": "A measure made of laser light"
+   },
+   "text": {
+    "tr": "Sensör görünmez, zararsız bir lazerle uzaklığını ölçer. SDA GPIO0'a, SCL GPIO1'e gider. Onu göğüs hizasına koy ve önünü 2 metre boş bırak.",
+    "en": "The sensor measures how far away you are with an invisible, harmless laser. SDA goes to GPIO0 and SCL to GPIO1. Put it at the height of your chest and leave 2 metres free in front of it."
+   },
+   "pins": [
+    [
+     "sensor",
+     "SDA"
+    ],
+    [
+     "sensor",
+     "SCL"
+    ],
+    [
+     "sensor",
+     "VIN"
+    ],
+    [
+     "sensor",
+     "GND"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Çizgiyi oku",
+    "en": "Read the line"
+   },
+   "text": {
+    "tr": "Sağa doğru zaman, yukarı doğru uzaklık gider. Çizgi düzse dur. Aşağı iniyorsa sensöre yaklaş, yukarı çıkıyorsa uzaklaş. Ne kadar dikse o kadar hızlı yürü.",
+    "en": "Time goes to the right and distance goes up. Where the line is level, stand still. Where it falls, walk towards the sensor; where it climbs, walk away. The steeper it is, the faster you walk."
+   }
+  },
+  {
+   "title": {
+    "tr": "Yürü",
+    "en": "Walk"
+   },
+   "text": {
+    "tr": "Karttaki BOOT düğmesine bas ve 1 metre uzakta dur. On saniye boyunca yerin nokta nokta çizilir: çizgiye yakınsan yeşil, değilsen kırmızı. Sonunda kaç puan aldığın yazar.",
+    "en": "Press the BOOT button on the board and stand 1 metre away. For ten seconds your place is drawn dot by dot: green near the line, red off it. At the end you see your score."
+   },
+   "pins": [
+    [
+     "board",
+     "GPIO9"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Eğim hızdır",
+    "en": "Steepness is speed"
+   },
+   "text": {
+    "tr": "Çizgi 2 saniyede 100'den 40 santimetreye iner: 60 / 2 = saniyede 30 santimetre. Yol-zaman grafiğinde eğim, hızın ta kendisidir.",
+    "en": "In 2 seconds the line falls from 100 to 40 centimetres: 60 / 2 = 30 centimetres a second. In a graph of distance over time the steepness is the speed."
+   }
+  }
+ ],
+ "code": {
+  "tr": "#include <Adafruit_ST7789.h>\n#include <Adafruit_VL53L1X.h>\n#include <SPI.h>\n\nconst int BUTTON_PIN = 9;\nconst int LIGHT_PIN = 22;\nconst int SECONDS = 10;\nconst int STEPS = SECONDS * 10;                     // saniyede 10 ölçüm\nconst int LINE[SECONDS + 1] = {100, 100, 100, 70, 40, 40, 40, 60, 80, 100, 120};  // her saniyedeki uzaklık, cm\n\nAdafruit_ST7789 screen(14, 15, 21);                 // CS, DC, RST\nAdafruit_VL53L1X sensor;\n\nint toX(int step) { return 10 + step * 3; }\nint toY(int centimetres) { return 165 - constrain(centimetres, 0, 150); }\n\nint lineAt(int step) {\n  int second = step / 10;\n  if (second >= SECONDS) return LINE[SECONDS];\n  return LINE[second] + (LINE[second + 1] - LINE[second]) * (step % 10) / 10;\n}\n\nvoid drawLine() {\n  screen.fillScreen(ST77XX_BLACK);\n  for (int second = 0; second < SECONDS; second++)\n    screen.drawLine(toX(second * 10), toY(LINE[second]), toX(second * 10 + 10), toY(LINE[second + 1]), ST77XX_WHITE);\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(BUTTON_PIN, INPUT_PULLUP);\n  pinMode(LIGHT_PIN, OUTPUT);\n  digitalWrite(LIGHT_PIN, HIGH);\n  SPI.begin(7, -1, 6);                              // SCK, MISO, MOSI\n  screen.init(172, 320);\n  screen.setRotation(1);\n  screen.setTextSize(2);\n  Wire.begin(0, 1);                                 // SDA, SCL\n  if (!sensor.begin()) Serial.println(\"Sensör bulunamadı\");\n  sensor.setTimingBudget(50);                       // bir ölçüm 50 ms sürer\n  sensor.startRanging();\n  drawLine();\n  Serial.println(\"Düğmeye bas ve 1 metre uzakta dur\");\n}\n\nint readDistance() {\n  while (!sensor.dataReady()) {}\n  int centimetres = sensor.distance() / 10;         // milimetreden santimetreye\n  sensor.clearInterrupt();\n  return centimetres;\n}\n\nvoid loop() {\n  if (digitalRead(BUTTON_PIN) == HIGH) return;\n  drawLine();\n  int points = 0;\n  unsigned long start = millis();\n\n  for (int step = 0; step < STEPS; step++) {\n    while (millis() - start < step * 100) {}\n    int centimetres = readDistance();\n    bool close = abs(centimetres - lineAt(step)) <= 10;\n    if (close) points++;\n    screen.fillCircle(toX(step), toY(centimetres), 2, close ? ST77XX_GREEN : ST77XX_RED);\n  }\n\n  screen.setCursor(10, 5);\n  screen.print(\"Puan: \" + String(points));\n  Serial.printf(\"Puan: %d / %d\\n\", points, STEPS);\n}\n",
+  "en": "#include <Adafruit_ST7789.h>\n#include <Adafruit_VL53L1X.h>\n#include <SPI.h>\n\nconst int BUTTON_PIN = 9;\nconst int LIGHT_PIN = 22;\nconst int SECONDS = 10;\nconst int STEPS = SECONDS * 10;                     // 10 measurements a second\nconst int LINE[SECONDS + 1] = {100, 100, 100, 70, 40, 40, 40, 60, 80, 100, 120};  // distance at each second, cm\n\nAdafruit_ST7789 screen(14, 15, 21);                 // CS, DC, RST\nAdafruit_VL53L1X sensor;\n\nint toX(int step) { return 10 + step * 3; }\nint toY(int centimetres) { return 165 - constrain(centimetres, 0, 150); }\n\nint lineAt(int step) {\n  int second = step / 10;\n  if (second >= SECONDS) return LINE[SECONDS];\n  return LINE[second] + (LINE[second + 1] - LINE[second]) * (step % 10) / 10;\n}\n\nvoid drawLine() {\n  screen.fillScreen(ST77XX_BLACK);\n  for (int second = 0; second < SECONDS; second++)\n    screen.drawLine(toX(second * 10), toY(LINE[second]), toX(second * 10 + 10), toY(LINE[second + 1]), ST77XX_WHITE);\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(BUTTON_PIN, INPUT_PULLUP);\n  pinMode(LIGHT_PIN, OUTPUT);\n  digitalWrite(LIGHT_PIN, HIGH);\n  SPI.begin(7, -1, 6);                              // SCK, MISO, MOSI\n  screen.init(172, 320);\n  screen.setRotation(1);\n  screen.setTextSize(2);\n  Wire.begin(0, 1);                                 // SDA, SCL\n  if (!sensor.begin()) Serial.println(\"No sensor found\");\n  sensor.setTimingBudget(50);                       // one measurement takes 50 ms\n  sensor.startRanging();\n  drawLine();\n  Serial.println(\"Press the button and stand 1 metre away\");\n}\n\nint readDistance() {\n  while (!sensor.dataReady()) {}\n  int centimetres = sensor.distance() / 10;         // from millimetres to centimetres\n  sensor.clearInterrupt();\n  return centimetres;\n}\n\nvoid loop() {\n  if (digitalRead(BUTTON_PIN) == HIGH) return;\n  drawLine();\n  int points = 0;\n  unsigned long start = millis();\n\n  for (int step = 0; step < STEPS; step++) {\n    while (millis() - start < step * 100) {}\n    int centimetres = readDistance();\n    bool close = abs(centimetres - lineAt(step)) <= 10;\n    if (close) points++;\n    screen.fillCircle(toX(step), toY(centimetres), 2, close ? ST77XX_GREEN : ST77XX_RED);\n  }\n\n  screen.setCursor(10, 5);\n  screen.print(\"Score: \" + String(points));\n  Serial.printf(\"Score: %d of %d\\n\", points, STEPS);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Grafikte neden dimdik, yukarı giden bir çizgi olamaz?",
+    "en": "Why can the line never go straight up?"
+   },
+   "answer": {
+    "tr": "Dimdik bir çizgi, aynı anda birçok yerde olduğunu söylerdi. Sonsuz hızlı yürümen gerekirdi.",
+    "en": "A line straight up would say that you are in many places at the same moment. You would have to walk infinitely fast."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "sensor": {
+     "sense": {
+      "centimetres": 100
+     }
+    }
+   },
+   "run": 1,
+   "said": "Press the button",
+   "drawn": {
+    "board": [
+     0.5,
+     4
+    ]
+   }
+  },
+  {
+   "hold": {
+    "board": {
+     "pressed": [
+      "GPIO9"
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "board": {}
+   },
+   "run": 1.9
+  },
+  {
+   "hold": {
+    "sensor": {
+     "sense": {
+      "centimetres": 97
+     }
+    }
+   },
+   "run": 0.2
+  },
+  {
+   "hold": {
+    "sensor": {
+     "sense": {
+      "centimetres": 91
+     }
+    }
+   },
+   "run": 0.2
+  },
+  {
+   "hold": {
+    "sensor": {
+     "sense": {
+      "centimetres": 85
+     }
+    }
+   },
+   "run": 0.2
+  },
+  {
+   "hold": {
+    "sensor": {
+     "sense": {
+      "centimetres": 79
+     }
+    }
+   },
+   "run": 0.2
+  },
+  {
+   "hold": {
+    "sensor": {
+     "sense": {
+      "centimetres": 73
+     }
+    }
+   },
+   "run": 0.2
+  },
+  {
+   "hold": {
+    "sensor": {
+     "sense": {
+      "centimetres": 67
+     }
+    }
+   },
+   "run": 0.2
+  },
+  {
+   "hold": {
+    "sensor": {
+     "sense": {
+      "centimetres": 61
+     }
+    }
+   },
+   "run": 0.2
+  },
+  {
+   "hold": {
+    "sensor": {
+     "sense": {
+      "centimetres": 55
+     }
+    }
+   },
+   "run": 0.2
+  },
+  {
+   "hold": {
+    "sensor": {
+     "sense": {
+      "centimetres": 49
+     }
+    }
+   },
+   "run": 0.2
+  },
+  {
+   "hold": {
+    "sensor": {
+     "sense": {
+      "centimetres": 43
+     }
+    }
+   },
+   "run": 0.2
+  },
+  {
+   "hold": {
+    "sensor": {
+     "sense": {
+      "centimetres": 40
+     }
+    }
+   },
+   "run": 6.6,
+   "said": "Score: 6",
+   "unsaid": "No sensor",
+   "changed": [
+    "board"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,571 @@
+{
+ "id": "water-under-the-tree",
+ "order": 737,
+ "minutes": 25,
+ "topic": "sensors",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Ağacın suyu kaldı mı?",
+  "en": "Water for the Christmas tree"
+ },
+ "summary": {
+  "tr": "Ağaç ayağındaki suyu milimetre olarak gösterir; sensörün eğri sayısını beş noktalı bir tabloyla düzeltir.",
+  "en": "It shows the water in the tree stand in millimetres and straightens the crooked numbers of the sensor with a table of five points."
+ },
+ "project": {
+  "format": 1,
+  "name": "Water for the Christmas tree",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "nano",
+    "item": "arduino/nano",
+    "at": [
+     101.145,
+     2.875
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "r",
+    "item": "generic/resistor",
+    "at": [
+     140.83,
+     31.7
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 220
+    }
+   },
+   {
+    "uid": "light",
+    "item": "generic/led-5mm",
+    "at": [
+     149.96,
+     18.76
+    ],
+    "rot": 0,
+    "props": {
+     "color": "red"
+    }
+   },
+   {
+    "uid": "show",
+    "item": "generic/tm1637-4-digit",
+    "at": [
+     129,
+     -40.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "water",
+    "item": "generic/water-level-sensor",
+    "at": [
+     196,
+     6.4
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "a12"
+    ],
+    "to": [
+     "bb",
+     "L+10"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "a14"
+    ],
+    "to": [
+     "bb",
+     "L-12"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "L+23"
+    ],
+    "to": [
+     "bb",
+     "R+23"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "L-24"
+    ],
+    "to": [
+     "bb",
+     "R-24"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "R+15"
+    ],
+    "to": [
+     "show",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "R-15"
+    ],
+    "to": [
+     "show",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "j11"
+    ],
+    "to": [
+     "show",
+     "CLK"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "j10"
+    ],
+    "to": [
+     "show",
+     "DIO"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "j9"
+    ],
+    "to": [
+     "bb",
+     "j20"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "f20"
+    ],
+    "to": [
+     "bb",
+     "e20"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "a25"
+    ],
+    "to": [
+     "bb",
+     "L-21"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "L+25"
+    ],
+    "to": [
+     "water",
+     "+"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "L-25"
+    ],
+    "to": [
+     "water",
+     "-"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "a4"
+    ],
+    "to": [
+     "bb",
+     "b17"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "bb",
+     "a17"
+    ],
+    "to": [
+     "bb",
+     "a28"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "bb",
+     "b28"
+    ],
+    "to": [
+     "water",
+     "S"
+    ],
+    "color": "green"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Ağaç ne kadar içer?",
+    "en": "How much does a tree drink?"
+   },
+   "text": {
+    "tr": "Kesilmiş bir çam günde bir litreden çok su içebilir. Su kesik yerin altına inerse reçine orayı kapatır ve ağaç kurur; kuru ağaç çok kolay yanar. Sensörü ayağın içine, kesik yerle aynı yükseklikte dik durdur.",
+    "en": "A cut tree can drink more than a litre of water a day. If the water falls below the cut, resin closes it and the tree dries out, and a dry tree burns very easily. Put the sensor upright into the stand, its foot level with the cut."
+   },
+   "pins": [
+    [
+     "water",
+     "S"
+    ],
+    [
+     "water",
+     "+"
+    ],
+    [
+     "water",
+     "-"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Sayı doğru gitmez",
+    "en": "The number does not go straight"
+   },
+   "text": {
+    "tr": "Sensörün şeritleri suya battıkça S yükselir ama eşit adımlarla değil: ilk 10 milimetre 330, sonraki 10 yalnız 110, son 10 ancak 30 sayı getirir. \"520 tamsa 330 yarıdan çok\" dersen yanılırsın: su aslında dörtte birdedir.",
+    "en": "As the stripes go under water, S rises, but not in equal steps: the first 10 millimetres add 330, the next 10 only 110 and the last 10 just 30. If you think \"520 is full, so 330 is more than half\", you are wrong: the stand is only a quarter full."
+   },
+   "pins": [
+    [
+     "water",
+     "S"
+    ],
+    [
+     "nano",
+     "A0"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Cetvelle bir tablo yap",
+    "en": "Make a table with a ruler"
+   },
+   "text": {
+    "tr": "Bir bardağa cetvel daya, suyu 10, 20, 30 ve 40 milimetreye getir ve okunan sayıları READ satırına yaz. Program iki nokta arasını düz bir çizgi sayar. Beş nokta bu eğri için yeter; kendi sensörünün sayıları biraz başka çıkar.",
+    "en": "Hold a ruler in a glass, fill it to 10, 20, 30 and 40 millimetres and write what you read into the line READ. Between two points the program draws a straight line. Five points are enough for this curve; your own sensor will give slightly different numbers."
+   },
+   "pins": [
+    [
+     "show",
+     "CLK"
+    ],
+    [
+     "show",
+     "DIO"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Suyu oynat",
+    "en": "Move the water"
+   },
+   "text": {
+    "tr": "Sensöre tıkla ve suyu 25 yap: ekran 25 yazar. 15'in altına inince kırmızı ışık yanar. Ucuz sensörün bakır şeritleri suda birkaç haftada bozulur; bir yılbaşı için yeter, akvaryuma yetmez.",
+    "en": "Click the sensor and set the water to 25: the display says 25. Below 15 the red light comes on. The copper stripes of this cheap sensor go bad after some weeks in water. That is long enough for one Christmas but not for a fish tank."
+   },
+   "pins": [
+    [
+     "light",
+     "A"
+    ],
+    [
+     "r",
+     "1"
+    ],
+    [
+     "nano",
+     "D4"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <TM1637Display.h>\n\nconst int LIGHT = 4;\nconst int POINTS = 5;\nconst int READ[POINTS] = {0, 330, 440, 490, 520};     // cetvelle ölçülen sayılar\nconst int MM[POINTS]   = {0,  10,  20,  30,  40};\n\nTM1637Display show(2, 3);      // CLK, DIO\n\nint depth(int value) {\n  for (int i = 1; i < POINTS; i++) {\n    if (value <= READ[i]) return map(value, READ[i - 1], READ[i], MM[i - 1], MM[i]);   // iki nokta arası\n  }\n  return MM[POINTS - 1];\n}\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(LIGHT, OUTPUT);\n  show.setBrightness(5);\n}\n\nvoid loop() {\n  int value = analogRead(A0);\n  int mm = depth(value);\n  show.showNumberDec(mm);\n  digitalWrite(LIGHT, mm < 15);\n  Serial.print(\"okunan \");\n  Serial.print(value);\n  Serial.print(\", su \");\n  Serial.print(mm);\n  Serial.println(\" mm\");\n  delay(500);\n}\n",
+  "en": "#include <TM1637Display.h>\n\nconst int LIGHT = 4;\nconst int POINTS = 5;\nconst int READ[POINTS] = {0, 330, 440, 490, 520};     // what analogRead gave at the ruler\nconst int MM[POINTS]   = {0,  10,  20,  30,  40};\n\nTM1637Display show(2, 3);      // CLK, DIO\n\nint depth(int value) {\n  for (int i = 1; i < POINTS; i++) {\n    if (value <= READ[i]) return map(value, READ[i - 1], READ[i], MM[i - 1], MM[i]);   // between two points\n  }\n  return MM[POINTS - 1];\n}\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(LIGHT, OUTPUT);\n  show.setBrightness(5);\n}\n\nvoid loop() {\n  int value = analogRead(A0);\n  int mm = depth(value);\n  show.showNumberDec(mm);\n  digitalWrite(LIGHT, mm < 15);\n  Serial.print(\"read \");\n  Serial.print(value);\n  Serial.print(\", water \");\n  Serial.print(mm);\n  Serial.println(\" mm\");\n  delay(500);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Tabloda noktaları niçin altta daha sık koymak iyi olurdu?",
+    "en": "Why would it be good to have more points at the low end of the table?"
+   },
+   "answer": {
+    "tr": "Çünkü eğri en çok orada bükülür ve karar da orada verilir: su bitiyor mu? Üstte çizgi zaten düze yakındır, 30 ile 40 arasını karıştırmak da zarar vermez.",
+    "en": "Because the curve bends most there, and that is where the decision falls: is the water running out? Near the top it is almost straight, and nobody is hurt by mixing up 30 and 40."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "water": {
+     "sense": {
+      "water": 0
+     }
+    }
+   },
+   "run": 1,
+   "said": "water 0 mm",
+   "lit": {
+    "light": true,
+    "show.0a": false,
+    "show.0b": false,
+    "show.0c": false,
+    "show.0d": false,
+    "show.0e": false,
+    "show.0f": false,
+    "show.0g": false,
+    "show.1a": false,
+    "show.1b": false,
+    "show.1c": false,
+    "show.1d": false,
+    "show.1e": false,
+    "show.1f": false,
+    "show.1g": false,
+    "show.2a": false,
+    "show.2b": false,
+    "show.2c": false,
+    "show.2d": false,
+    "show.2e": false,
+    "show.2f": false,
+    "show.2g": false,
+    "show.3a": true,
+    "show.3b": true,
+    "show.3c": true,
+    "show.3d": true,
+    "show.3e": true,
+    "show.3f": true,
+    "show.3g": false
+   },
+   "milliamps": {
+    "light.A": [
+     10,
+     17
+    ]
+   }
+  },
+  {
+   "hold": {
+    "water": {
+     "sense": {
+      "water": 10
+     }
+    }
+   },
+   "run": 0.6,
+   "said": "water 10 mm",
+   "lit": {
+    "light": true,
+    "show.0a": false,
+    "show.0b": false,
+    "show.0c": false,
+    "show.0d": false,
+    "show.0e": false,
+    "show.0f": false,
+    "show.0g": false,
+    "show.1a": false,
+    "show.1b": false,
+    "show.1c": false,
+    "show.1d": false,
+    "show.1e": false,
+    "show.1f": false,
+    "show.1g": false,
+    "show.2a": false,
+    "show.2b": true,
+    "show.2c": true,
+    "show.2d": false,
+    "show.2e": false,
+    "show.2f": false,
+    "show.2g": false,
+    "show.3a": true,
+    "show.3b": true,
+    "show.3c": true,
+    "show.3d": true,
+    "show.3e": true,
+    "show.3f": true,
+    "show.3g": false
+   }
+  },
+  {
+   "hold": {
+    "water": {
+     "sense": {
+      "water": 20
+     }
+    }
+   },
+   "run": 0.6,
+   "said": "water 20 mm",
+   "lit": {
+    "light": false
+   }
+  },
+  {
+   "hold": {
+    "water": {
+     "sense": {
+      "water": 35
+     }
+    }
+   },
+   "run": 0.6,
+   "said": "water 35 mm",
+   "lit": {
+    "light": false,
+    "show.0a": false,
+    "show.0b": false,
+    "show.0c": false,
+    "show.0d": false,
+    "show.0e": false,
+    "show.0f": false,
+    "show.0g": false,
+    "show.1a": false,
+    "show.1b": false,
+    "show.1c": false,
+    "show.1d": false,
+    "show.1e": false,
+    "show.1f": false,
+    "show.1g": false,
+    "show.2a": true,
+    "show.2b": true,
+    "show.2c": true,
+    "show.2d": true,
+    "show.2e": false,
+    "show.2f": false,
+    "show.2g": true,
+    "show.3a": true,
+    "show.3b": false,
+    "show.3c": true,
+    "show.3d": true,
+    "show.3e": false,
+    "show.3f": true,
+    "show.3g": true
+   }
+  },
+  {
+   "hold": {
+    "water": {
+     "sense": {
+      "water": 5
+     }
+    }
+   },
+   "run": 0.6,
+   "said": "water 5 mm",
+   "lit": {
+    "light": true,
+    "show.0a": false,
+    "show.0b": false,
+    "show.0c": false,
+    "show.0d": false,
+    "show.0e": false,
+    "show.0f": false,
+    "show.0g": false,
+    "show.1a": false,
+    "show.1b": false,
+    "show.1c": false,
+    "show.1d": false,
+    "show.1e": false,
+    "show.1f": false,
+    "show.1g": false,
+    "show.2a": false,
+    "show.2b": false,
+    "show.2c": false,
+    "show.2d": false,
+    "show.2e": false,
+    "show.2f": false,
+    "show.2g": false,
+    "show.3a": true,
+    "show.3b": false,
+    "show.3c": true,
+    "show.3d": true,
+    "show.3e": false,
+    "show.3f": true,
+    "show.3g": true
+   }
+  }
+ ]
+}

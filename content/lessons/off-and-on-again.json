@@ -1,0 +1,351 @@
+{
+ "id": "off-and-on-again",
+ "order": 720,
+ "minutes": 25,
+ "topic": "power",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Kapat, aç, düzelir",
+  "en": "Turn it off and on again"
+ },
+ "summary": {
+  "tr": "Sensör üst üste üç kez susarsa kart onun fişini çeker, bir saniye bekler ve yeniden takar; hepsi tek bir pinle.",
+  "en": "When the sensor stays silent three times, the board pulls its plug, waits a second and puts it back in, all with one pin."
+ },
+ "project": {
+  "format": 1,
+  "name": "Turn it off and on again",
+  "items": [
+   {
+    "uid": "fire",
+    "item": "dfrobot/firebeetle-2-esp32-c5",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     49.4,
+     3.47
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "probe",
+    "item": "analog-devices/ds18b20",
+    "at": [
+     102.17,
+     13.81
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     104.77,
+     35.67
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 4700
+    }
+   },
+   {
+    "uid": "fault",
+    "item": "generic/slide-switch",
+    "at": [
+     79.25,
+     27.13
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "fire",
+     "3V3_C"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "fire",
+     "GND_2"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "fire",
+     "GPIO4"
+    ],
+    "to": [
+     "bb",
+     "a13"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "c12"
+    ],
+    "to": [
+     "bb",
+     "c21"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "e21"
+    ],
+    "to": [
+     "bb",
+     "g21"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "a25"
+    ],
+    "to": [
+     "bb",
+     "L+21"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "b25"
+    ],
+    "to": [
+     "bb",
+     "g22"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "a20"
+    ],
+    "to": [
+     "bb",
+     "L-16"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "d20"
+    ],
+    "to": [
+     "bb",
+     "g20"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Neden bu kart?",
+    "en": "Why this board?"
+   },
+   "text": {
+    "tr": "FireBeetle'ın iki 3,3 V pini vardır ve biri, 3V3_C, programdan açılıp kapanır: GPIO0 HIGH ise açık, LOW ise kapalı. Uno'nun 5V pini hep açıktır, aynı iş için ek bir transistör ister.",
+    "en": "The FireBeetle has two 3.3 V pins, and one of them, 3V3_C, is switched by the program: on while GPIO0 is HIGH, off while it is LOW. The 5V pin of an Uno is always on; there you would need an extra transistor."
+   },
+   "pins": [
+    [
+     "fire",
+     "3V3_C"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Sensörü oradan besle",
+    "en": "Feed the sensor from there"
+   },
+   "text": {
+    "tr": "DS18B20'nin VDD'si 3V3_C'ye, DQ'su GPIO4'e bağlı. 4,7 kΩ direnç DQ'yu yukarı çeker; o da 3V3_C'ye gider, yoksa sensör kapalıyken buradan akım çalar.",
+    "en": "VDD of the DS18B20 goes to 3V3_C and DQ to GPIO4. The 4.7 kΩ resistor pulls DQ up; it hangs on 3V3_C too, or the sensor would steal current through it while it is off."
+   },
+   "pins": [
+    [
+     "probe",
+     "VDD"
+    ],
+    [
+     "probe",
+     "DQ"
+    ],
+    [
+     "r1",
+     "1"
+    ],
+    [
+     "r1",
+     "2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Arızayı taklit et",
+    "en": "Play the fault"
+   },
+   "text": {
+    "tr": "Uzun kabloda gelen bir parazit sensörü dondurabilir. Bunu beklememek için veri teline bir anahtar koyduk: açınca sensör susar.",
+    "en": "A disturbance on a long cable can freeze a sensor. So that you need not wait for one, there is a switch in the data wire: open it and the sensor is silent."
+   },
+   "pins": [
+    [
+     "fault",
+     "1"
+    ],
+    [
+     "fault",
+     "2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Fişi çekip takmak",
+    "en": "Pulling the plug"
+   },
+   "text": {
+    "tr": "Üç sessizlikten sonra 3V3_C bir saniye kapanır. O sırada GPIO4 de LOW olur; HIGH kalsaydı sensör veri telinden beslenir ve hiç kapanmazdı.",
+    "en": "After three silences 3V3_C goes off for a second. GPIO4 goes LOW as well; if it stayed HIGH, the sensor would live on from the data wire and never really be off."
+   },
+   "pins": [
+    [
+     "fire",
+     "GPIO4"
+    ],
+    [
+     "probe",
+     "DQ"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <OneWire.h>\n#include <DallasTemperature.h>\n\nconst int DATA = 4;\nconst int PLUG = 0;                    // 3V3_C pinini açar ve kapatır\nOneWire wire(DATA);\nDallasTemperature probe(&wire);\nint silent = 0;\n\nvoid plugIn() {\n  digitalWrite(PLUG, HIGH);\n  pinMode(DATA, INPUT);\n  delay(50);\n  probe.begin();\n}\n\nvoid pullPlug() {\n  digitalWrite(PLUG, LOW);\n  pinMode(DATA, OUTPUT);\n  digitalWrite(DATA, LOW);\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(PLUG, OUTPUT);\n  plugIn();\n}\n\nvoid loop() {\n  probe.requestTemperatures();\n  float celsius = probe.getTempCByIndex(0);\n  if (celsius != DEVICE_DISCONNECTED_C) {\n    silent = 0;\n    Serial.println(celsius, 1);\n  } else if (++silent < 3) {\n    Serial.println(\"Yanıt yok\");\n  } else {\n    Serial.println(\"Üç kez yanıt yok: fişi çektim\");\n    pullPlug();\n    delay(1000);\n    plugIn();\n    silent = 0;\n  }\n  delay(500);\n}\n",
+  "en": "#include <OneWire.h>\n#include <DallasTemperature.h>\n\nconst int DATA = 4;\nconst int PLUG = 0;                    // switches the pin 3V3_C\nOneWire wire(DATA);\nDallasTemperature probe(&wire);\nint silent = 0;\n\nvoid plugIn() {\n  digitalWrite(PLUG, HIGH);\n  pinMode(DATA, INPUT);\n  delay(50);\n  probe.begin();\n}\n\nvoid pullPlug() {\n  digitalWrite(PLUG, LOW);\n  pinMode(DATA, OUTPUT);\n  digitalWrite(DATA, LOW);\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(PLUG, OUTPUT);\n  plugIn();\n}\n\nvoid loop() {\n  probe.requestTemperatures();\n  float celsius = probe.getTempCByIndex(0);\n  if (celsius != DEVICE_DISCONNECTED_C) {\n    silent = 0;\n    Serial.println(celsius, 1);\n  } else if (++silent < 3) {\n    Serial.println(\"No answer\");\n  } else {\n    Serial.println(\"No answer three times: plug pulled\");\n    pullPlug();\n    delay(1000);\n    plugIn();\n    silent = 0;\n  }\n  delay(500);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Kapatıp açmak neden bu kadar çok şeyi düzeltir?",
+    "en": "Why does turning things off and on fix so much?"
+   },
+   "answer": {
+    "tr": "Her çip elektrik gelince aynı, denenmiş başlangıçtan yola çıkar. Çalışırken ise binlerce durumdan geçer ve biri beklenmedik olabilir. Fişi çekmek o durumu siler, sebebini çözmez; sık oluyorsa kabloyu incele.",
+    "en": "Each time it gets power, a chip starts from the same well tested beginning. While it runs it passes through thousands of states, and one of them may be unexpected. Pulling the plug wipes that state but not its cause; if it happens often, look at the cable."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "probe": {
+     "sense": {
+      "celsius": 21
+     }
+    },
+    "fault": {
+     "closed": []
+    }
+   },
+   "run": 2,
+   "said": "21.0",
+   "volts": {
+    "probe.VDD": [
+     3.2,
+     3.4
+    ]
+   }
+  },
+  {
+   "hold": {
+    "fault": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 1.6,
+   "said": "No answer",
+   "unsaid": "plug pulled",
+   "noted": "No DS18B20 answers",
+   "volts": {
+    "probe.VDD": [
+     3.2,
+     3.4
+    ]
+   }
+  },
+  {
+   "run": 1.2,
+   "said": "plug pulled",
+   "volts": {
+    "probe.VDD": [
+     0,
+     0.3
+    ],
+    "fire.GPIO4": [
+     0,
+     0.3
+    ]
+   }
+  },
+  {
+   "hold": {
+    "fault": {
+     "closed": []
+    }
+   },
+   "run": 2.5,
+   "said": "21.0",
+   "volts": {
+    "probe.VDD": [
+     3.2,
+     3.4
+    ]
+   }
+  }
+ ]
+}

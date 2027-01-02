@@ -1,0 +1,687 @@
+{
+ "id": "ticket-of-paper",
+ "order": 745,
+ "minutes": 30,
+ "topic": "sensors",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Kâğıttan bir bilet",
+  "en": "A ticket made of paper"
+ },
+ "summary": {
+  "tr": "Kâğıda siyah ve beyaz kareler boyarsın, okuyucu onlardan bir sayı çıkarır; hızlı ya da yavaş çekmen fark etmez.",
+  "en": "You paint black and white squares on paper and the reader turns them into a number, no matter how fast you pull."
+ },
+ "project": {
+  "format": 1,
+  "name": "A ticket made of paper",
+  "items": [
+   {
+    "uid": "uno",
+    "item": "cytron/maker-uno-rp2040",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "clock",
+    "item": "generic/line-sensor-tcrt5000-3-pin",
+    "at": [
+     36.98,
+     -66
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "data",
+    "item": "generic/line-sensor-tcrt5000-3-pin",
+    "at": [
+     62.98,
+     -66
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "uno",
+     "GROVE4_3V3"
+    ],
+    "to": [
+     "clock",
+     "V+"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "uno",
+     "GROVE4_GND"
+    ],
+    "to": [
+     "clock",
+     "G"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "uno",
+     "GROVE4_GP7"
+    ],
+    "to": [
+     "clock",
+     "S"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "uno",
+     "GROVE3_3V3"
+    ],
+    "to": [
+     "data",
+     "V+"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "uno",
+     "GROVE3_GND"
+    ],
+    "to": [
+     "data",
+     "G"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "uno",
+     "GROVE3_GP6"
+    ],
+    "to": [
+     "data",
+     "S"
+    ],
+    "color": "green"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Siyah ışığı yutar",
+    "en": "Black swallows light"
+   },
+   "text": {
+    "tr": "Her sensör kâğıda görünmez ışık yollar ve geri gelene bakar. Beyaz ışığı geri verir, S 0 olur; siyah yutar, S 1 olur. İki sensörü yan yana, kâğıttan yarım santimetre yukarıda tut. Parlak bant kullanma, siyahı bile parlar.",
+    "en": "Each sensor sends invisible light to the paper and looks at what comes back. White sends it back and S is 0; black swallows it and S is 1. Hold the two sensors side by side, half a centimetre above the paper. Do not use shiny tape: even black tape reflects."
+   },
+   "pins": [
+    [
+     "clock",
+     "S"
+    ],
+    [
+     "data",
+     "S"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Niçin iki sıra?",
+    "en": "Why two rows?"
+   },
+   "text": {
+    "tr": "Bilette yalnız veri olsaydı, arka arkaya iki siyah kare tek uzun kare gibi görünürdü: kaç tane olduğu çekme hızına bağlı kalırdı. Bu yüzden ikinci sırada hep siyah ve beyaz sırayla gelir. Bu sıra saattir: her siyaha girişte \"şimdi oku\" der.",
+    "en": "With data alone, two black squares in a row would look like one long square, and how many there are would depend on your speed. So in the second row black and white always take turns. This row is the clock: each time it turns black it says \"read now\"."
+   },
+   "pins": [
+    [
+     "uno",
+     "GROVE4_GP7"
+    ],
+    [
+     "uno",
+     "GROVE3_GP6"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Dört kare, on altı sayı",
+    "en": "Four squares, sixteen numbers"
+   },
+   "text": {
+    "tr": "Siyah 1, beyaz 0 demektir. Soldan sağa 8, 4, 2 ve 1 değerindedirler: siyah, beyaz, siyah, siyah → 8 + 2 + 1 = 11. Kartın üstünde GP0, GP1, GP2 ve GP3'ün kendi ışıkları vardır; okunan kareleri onlar gösterir, tek kablo gerekmez.",
+    "en": "Black means 1 and white means 0. From left to right they are worth 8, 4, 2 and 1: black, white, black, black → 8 + 2 + 1 = 11. The board has its own lights on GP0, GP1, GP2 and GP3; they show the squares that were read, without a single wire."
+   },
+   "pins": [
+    [
+     "uno",
+     "GP0"
+    ],
+    [
+     "uno",
+     "GP1"
+    ],
+    [
+     "uno",
+     "GP2"
+    ],
+    [
+     "uno",
+     "GP3"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Bileti çek",
+    "en": "Pull the ticket"
+   },
+   "text": {
+    "tr": "Masada iki sensörün beyazlığını elinle değiştir: önce veriyi ayarla, sonra saati 90'dan 5'e indir. Yarıda durursan iki saniye sonra baştan başlar. Eski delikli kâğıt şeritler ve bugünkü SPI hattı da aynı fikirle, ayrı bir saat hattıyla çalışır.",
+    "en": "On the desk change the white of the sensors by hand: set the data first, then move the clock from 90 to 5. If you stop half-way, it starts over after two seconds. Old punched tape and the SPI bus of today use the same idea, a clock line of its own."
+   },
+   "pins": [
+    [
+     "clock",
+     "V+"
+    ],
+    [
+     "data",
+     "V+"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "const int CLOCK = 7;\nconst int DATA = 6;\n\nint number = 0;\nint squares = 0;\nbool wasBlack = false;\nunsigned long lastSquare = 0;\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(CLOCK, INPUT);\n  pinMode(DATA, INPUT);\n  for (int pin = 0; pin < 4; pin++) pinMode(pin, OUTPUT);\n}\n\nvoid loop() {\n  bool black = digitalRead(CLOCK);\n  if (black && !wasBlack) {                          // saat siyaha girdi: oku\n    number = number * 2 + digitalRead(DATA);\n    squares++;\n    lastSquare = millis();\n  }\n  wasBlack = black;\n\n  if (squares == 4) {\n    for (int pin = 0; pin < 4; pin++) digitalWrite(pin, bitRead(number, pin));\n    Serial.print(\"Bilet numarası: \");\n    Serial.println(number);\n    number = 0;\n    squares = 0;\n  }\n  if (squares > 0 && millis() - lastSquare > 2000) {\n    Serial.println(\"Yarım kaldı, baştan çek\");\n    number = 0;\n    squares = 0;\n  }\n  delay(2);                                          // kenardaki titremeyi atlar\n}\n",
+  "en": "const int CLOCK = 7;\nconst int DATA = 6;\n\nint number = 0;\nint squares = 0;\nbool wasBlack = false;\nunsigned long lastSquare = 0;\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(CLOCK, INPUT);\n  pinMode(DATA, INPUT);\n  for (int pin = 0; pin < 4; pin++) pinMode(pin, OUTPUT);\n}\n\nvoid loop() {\n  bool black = digitalRead(CLOCK);\n  if (black && !wasBlack) {                          // the clock turned black: read\n    number = number * 2 + digitalRead(DATA);\n    squares++;\n    lastSquare = millis();\n  }\n  wasBlack = black;\n\n  if (squares == 4) {\n    for (int pin = 0; pin < 4; pin++) digitalWrite(pin, bitRead(number, pin));\n    Serial.print(\"Ticket number: \");\n    Serial.println(number);\n    number = 0;\n    squares = 0;\n  }\n  if (squares > 0 && millis() - lastSquare > 2000) {\n    Serial.println(\"Only half a ticket, pull it again\");\n    number = 0;\n    squares = 0;\n  }\n  delay(2);                                          // skips the jitter at an edge\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Bileti ters yönde çekersen 11 yerine ne okunur?",
+    "en": "What do you read instead of 11 if you pull the ticket backwards?"
+   },
+   "answer": {
+    "tr": "Kareler ters sırayla gelir: siyah, siyah, beyaz, siyah → 13. Gerçek barkodların başında ve sonunda farklı işaretler vardır; okuyucu yönü onlardan anlar.",
+    "en": "The squares come in the opposite order: black, black, white, black → 13. Real barcodes have different marks at the start and the end, and the reader knows the direction from them."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "data": {
+     "sense": {
+      "white": 90
+     }
+    },
+    "clock": {
+     "sense": {
+      "white": 90
+     }
+    }
+   },
+   "run": 0.3,
+   "unsaid": "Ticket"
+  },
+  {
+   "hold": {
+    "data": {
+     "sense": {
+      "white": 5
+     }
+    },
+    "clock": {
+     "sense": {
+      "white": 90
+     }
+    }
+   },
+   "run": 0.2
+  },
+  {
+   "hold": {
+    "data": {
+     "sense": {
+      "white": 5
+     }
+    },
+    "clock": {
+     "sense": {
+      "white": 5
+     }
+    }
+   },
+   "run": 0.2
+  },
+  {
+   "hold": {
+    "data": {
+     "sense": {
+      "white": 90
+     }
+    },
+    "clock": {
+     "sense": {
+      "white": 90
+     }
+    }
+   },
+   "run": 0.2
+  },
+  {
+   "hold": {
+    "data": {
+     "sense": {
+      "white": 90
+     }
+    },
+    "clock": {
+     "sense": {
+      "white": 5
+     }
+    }
+   },
+   "run": 0.2
+  },
+  {
+   "hold": {
+    "data": {
+     "sense": {
+      "white": 5
+     }
+    },
+    "clock": {
+     "sense": {
+      "white": 90
+     }
+    }
+   },
+   "run": 0.2
+  },
+  {
+   "hold": {
+    "data": {
+     "sense": {
+      "white": 5
+     }
+    },
+    "clock": {
+     "sense": {
+      "white": 5
+     }
+    }
+   },
+   "run": 0.2
+  },
+  {
+   "hold": {
+    "data": {
+     "sense": {
+      "white": 5
+     }
+    },
+    "clock": {
+     "sense": {
+      "white": 90
+     }
+    }
+   },
+   "run": 0.2
+  },
+  {
+   "hold": {
+    "data": {
+     "sense": {
+      "white": 5
+     }
+    },
+    "clock": {
+     "sense": {
+      "white": 5
+     }
+    }
+   },
+   "run": 0.2,
+   "said": "Ticket number: 11",
+   "lit": {
+    "uno.GP3": true,
+    "uno.GP2": false,
+    "uno.GP1": true,
+    "uno.GP0": true
+   }
+  },
+  {
+   "hold": {
+    "data": {
+     "sense": {
+      "white": 5
+     }
+    },
+    "clock": {
+     "sense": {
+      "white": 90
+     }
+    }
+   },
+   "run": 0.03
+  },
+  {
+   "hold": {
+    "data": {
+     "sense": {
+      "white": 5
+     }
+    },
+    "clock": {
+     "sense": {
+      "white": 5
+     }
+    }
+   },
+   "run": 0.03
+  },
+  {
+   "hold": {
+    "data": {
+     "sense": {
+      "white": 90
+     }
+    },
+    "clock": {
+     "sense": {
+      "white": 90
+     }
+    }
+   },
+   "run": 0.15
+  },
+  {
+   "hold": {
+    "data": {
+     "sense": {
+      "white": 90
+     }
+    },
+    "clock": {
+     "sense": {
+      "white": 5
+     }
+    }
+   },
+   "run": 0.15
+  },
+  {
+   "hold": {
+    "data": {
+     "sense": {
+      "white": 5
+     }
+    },
+    "clock": {
+     "sense": {
+      "white": 90
+     }
+    }
+   },
+   "run": 0.04
+  },
+  {
+   "hold": {
+    "data": {
+     "sense": {
+      "white": 5
+     }
+    },
+    "clock": {
+     "sense": {
+      "white": 5
+     }
+    }
+   },
+   "run": 0.04
+  },
+  {
+   "hold": {
+    "data": {
+     "sense": {
+      "white": 5
+     }
+    },
+    "clock": {
+     "sense": {
+      "white": 90
+     }
+    }
+   },
+   "run": 0.3
+  },
+  {
+   "hold": {
+    "data": {
+     "sense": {
+      "white": 5
+     }
+    },
+    "clock": {
+     "sense": {
+      "white": 5
+     }
+    }
+   },
+   "run": 0.3,
+   "said": "Ticket number: 11"
+  },
+  {
+   "hold": {
+    "data": {
+     "sense": {
+      "white": 90
+     }
+    },
+    "clock": {
+     "sense": {
+      "white": 90
+     }
+    }
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "data": {
+     "sense": {
+      "white": 90
+     }
+    },
+    "clock": {
+     "sense": {
+      "white": 5
+     }
+    }
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "data": {
+     "sense": {
+      "white": 5
+     }
+    },
+    "clock": {
+     "sense": {
+      "white": 90
+     }
+    }
+   },
+   "run": 0.05
+  },
+  {
+   "hold": {
+    "data": {
+     "sense": {
+      "white": 5
+     }
+    },
+    "clock": {
+     "sense": {
+      "white": 5
+     }
+    }
+   },
+   "run": 0.05
+  },
+  {
+   "hold": {
+    "data": {
+     "sense": {
+      "white": 5
+     }
+    },
+    "clock": {
+     "sense": {
+      "white": 90
+     }
+    }
+   },
+   "run": 0.05
+  },
+  {
+   "hold": {
+    "data": {
+     "sense": {
+      "white": 5
+     }
+    },
+    "clock": {
+     "sense": {
+      "white": 5
+     }
+    }
+   },
+   "run": 0.05
+  },
+  {
+   "hold": {
+    "data": {
+     "sense": {
+      "white": 90
+     }
+    },
+    "clock": {
+     "sense": {
+      "white": 90
+     }
+    }
+   },
+   "run": 0.08
+  },
+  {
+   "hold": {
+    "data": {
+     "sense": {
+      "white": 90
+     }
+    },
+    "clock": {
+     "sense": {
+      "white": 5
+     }
+    }
+   },
+   "run": 0.08,
+   "said": "Ticket number: 6",
+   "lit": {
+    "uno.GP3": false,
+    "uno.GP2": true,
+    "uno.GP1": true,
+    "uno.GP0": false
+   }
+  },
+  {
+   "hold": {
+    "data": {
+     "sense": {
+      "white": 5
+     }
+    },
+    "clock": {
+     "sense": {
+      "white": 90
+     }
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "data": {
+     "sense": {
+      "white": 5
+     }
+    },
+    "clock": {
+     "sense": {
+      "white": 5
+     }
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "data": {
+     "sense": {
+      "white": 5
+     }
+    },
+    "clock": {
+     "sense": {
+      "white": 90
+     }
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "data": {
+     "sense": {
+      "white": 5
+     }
+    },
+    "clock": {
+     "sense": {
+      "white": 5
+     }
+    }
+   },
+   "run": 0.1,
+   "unsaid": "Ticket"
+  },
+  {
+   "run": 2.2,
+   "said": "Only half a ticket",
+   "unsaid": "Ticket number"
+  }
+ ]
+}

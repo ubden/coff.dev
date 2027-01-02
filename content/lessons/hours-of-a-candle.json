@@ -1,0 +1,597 @@
+{
+ "id": "hours-of-a-candle",
+ "order": 738,
+ "minutes": 25,
+ "topic": "sensors",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Mum kaç saat yandı?",
+  "en": "Hours of a candle"
+ },
+ "summary": {
+  "tr": "Mumun yandığı dakikaları günler boyunca toplar; titreyen alev de elektrik kesintisi de sayacı şaşırtmaz.",
+  "en": "It adds up the minutes a candle burns over many days; neither a flickering flame nor a power cut upsets the count."
+ },
+ "project": {
+  "format": 1,
+  "name": "Hours of a candle",
+  "items": [
+   {
+    "uid": "uno",
+    "item": "dfrobot/dfrduino-uno-r3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     92,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "fresh",
+    "item": "generic/push-button-6mm",
+    "at": [
+     109.27,
+     22.49
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "show",
+    "item": "generic/tm1637-4-digit",
+    "at": [
+     18.465,
+     -42
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "flame",
+    "item": "seeed/grove-flame",
+    "at": [
+     200,
+     11.45
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "uno",
+     "5V"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "uno",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "L+2"
+    ],
+    "to": [
+     "bb",
+     "R+2"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "L-3"
+    ],
+    "to": [
+     "bb",
+     "R-3"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "uno",
+     "D2"
+    ],
+    "to": [
+     "show",
+     "CLK"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "uno",
+     "D3"
+    ],
+    "to": [
+     "show",
+     "DIO"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "R+1"
+    ],
+    "to": [
+     "show",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "R-1"
+    ],
+    "to": [
+     "show",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "uno",
+     "D4"
+    ],
+    "to": [
+     "bb",
+     "a6"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "a8"
+    ],
+    "to": [
+     "bb",
+     "L-6"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "uno",
+     "D5"
+    ],
+    "to": [
+     "bb",
+     "j28"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "i28"
+    ],
+    "to": [
+     "flame",
+     "SIG"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "R+25"
+    ],
+    "to": [
+     "flame",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "R-24"
+    ],
+    "to": [
+     "flame",
+     "GND"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Alevi gören göz",
+    "en": "An eye for flames"
+   },
+   "text": {
+    "tr": "Alev gözün görmediği kızılötesi ışık da saçar. Sensör bu ışığı görünce SIG 0 olur. Onu mumdan 50 santimetre uzağa koy ve sırtını pencereye çevir, çünkü güneşte de aynı ışık vardır. Yanan mumun yanından ayrılma.",
+    "en": "A flame also gives off infrared light, which our eyes do not see. When the sensor sees it, SIG goes to 0. Put it 50 centimetres from the candle with its back to the window, because sunlight contains the same light. Stay in the room while a candle burns."
+   },
+   "pins": [
+    [
+     "flame",
+     "SIG"
+    ],
+    [
+     "uno",
+     "D5"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Titreyen alev",
+    "en": "A flame that flickers"
+   },
+   "text": {
+    "tr": "Alev rüzgârda eğilir, sensör onu bir an kaybeder. Program bu yüzden her an değil, dakika dakika karar verir: son bir dakikada alevi bir kez bile gördüyse o dakikayı yanmış sayar.",
+    "en": "The flame bends in the draught and the sensor loses it for a moment. So the program does not decide at every moment but once a minute: if it saw the flame even once in the last minute, that minute counts."
+   },
+   "pins": [
+    [
+     "flame",
+     "VCC"
+    ],
+    [
+     "flame",
+     "GND"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Elektrik gidince de hatırlar",
+    "en": "It remembers without power"
+   },
+   "text": {
+    "tr": "Uno'nun EEPROM belleği silinmez ama her gözü yaklaşık 100 000 kez yazılabilir. Dakikada bir yazsan 70 günde yorulurdu. Program on dakikada bir yazar: en çok dokuz dakika kaybolur, bellek iki yıl hiç durmadan yanan muma dayanır.",
+    "en": "The EEPROM of the Uno keeps its content, but each cell can be written only about 100,000 times. Written every minute it would be worn out in 70 days. The program writes every ten minutes: at most nine minutes get lost, and the memory lasts for two years of burning without a break."
+   },
+   "pins": [
+    [
+     "show",
+     "CLK"
+    ],
+    [
+     "show",
+     "DIO"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Hızlı dene",
+    "en": "Try it at high speed"
+   },
+   "text": {
+    "tr": "Masada saniyenin onda biri bir dakikadır. Alevi 80 yap ve saatin yürümesini izle, sonra karttaki RESET düğmesine bas: sayaç son onluktan sürer. Yeni mum takınca düğmeye bas, sayaç sıfırlanır. Gerçekte MINUTE'u 60000 yap.",
+    "en": "On the desk a tenth of a second is a minute. Set the flame to 80 and watch the time run, then press RESET on the board: the count goes on from the last full ten. When you put in a new candle, press the button and it starts at zero. For real use write 60000 for MINUTE."
+   },
+   "pins": [
+    [
+     "fresh",
+     "1"
+    ],
+    [
+     "uno",
+     "D4"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <EEPROM.h>\n#include <TM1637Display.h>\n\nconst unsigned long MINUTE = 100;     // gerçekte 60000 milisaniye\nconst int NEW_CANDLE = 4;\nconst int FLAME = 5;\n\nTM1637Display show(2, 3);             // CLK, DIO\nint minutes = 0;\nbool seen = false;\nunsigned long next = 0;\n\nvoid setup() {\n  pinMode(NEW_CANDLE, INPUT_PULLUP);\n  pinMode(FLAME, INPUT);\n  show.setBrightness(5);\n  EEPROM.get(0, minutes);\n  if (minutes < 0) minutes = 0;       // hiç yazılmamış bellek -1 verir\n}\n\nvoid loop() {\n  if (digitalRead(FLAME) == LOW) seen = true;\n\n  if (digitalRead(NEW_CANDLE) == LOW && minutes > 0) {\n    minutes = 0;\n    EEPROM.put(0, minutes);\n  }\n\n  if (millis() >= next) {             // bir dakika doldu\n    next += MINUTE;\n    if (seen) {\n      minutes++;\n      if (minutes % 10 == 0) EEPROM.put(0, minutes);\n    }\n    seen = false;\n    int clock = minutes / 60 * 100 + minutes % 60;            // 65 dakika 1:05 olur\n    show.showNumberDecEx(clock, 0b01000000, true);\n  }\n}\n",
+  "en": "#include <EEPROM.h>\n#include <TM1637Display.h>\n\nconst unsigned long MINUTE = 100;     // really 60000 milliseconds\nconst int NEW_CANDLE = 4;\nconst int FLAME = 5;\n\nTM1637Display show(2, 3);             // CLK, DIO\nint minutes = 0;\nbool seen = false;\nunsigned long next = 0;\n\nvoid setup() {\n  pinMode(NEW_CANDLE, INPUT_PULLUP);\n  pinMode(FLAME, INPUT);\n  show.setBrightness(5);\n  EEPROM.get(0, minutes);\n  if (minutes < 0) minutes = 0;       // memory that was never written gives -1\n}\n\nvoid loop() {\n  if (digitalRead(FLAME) == LOW) seen = true;\n\n  if (digitalRead(NEW_CANDLE) == LOW && minutes > 0) {\n    minutes = 0;\n    EEPROM.put(0, minutes);\n  }\n\n  if (millis() >= next) {             // a minute is over\n    next += MINUTE;\n    if (seen) {\n      minutes++;\n      if (minutes % 10 == 0) EEPROM.put(0, minutes);\n    }\n    seen = false;\n    int clock = minutes / 60 * 100 + minutes % 60;            // 65 minutes become 1:05\n    show.showNumberDecEx(clock, 0b01000000, true);\n  }\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Mumun kutusunda \"30 saat yanar\" yazıyor, ekranda 12:30 var. Bu söz nasıl sınanır?",
+    "en": "The box says \"burns for 30 hours\" and the display says 12:30. How can you test that promise?"
+   },
+   "answer": {
+    "tr": "Mumu mutfak tartısında yakmadan önce ve şimdi tart. 12 buçuk saatte 50 gram eksildiyse saatte 4 gram gider; kalan ağırlığı 4'e böl, kalan saati bulursun.",
+    "en": "Weigh the candle on a kitchen scale before the first use and now. If 50 grams are gone after 12 and a half hours, it loses 4 grams an hour. Divide what is left by 4 and you have the hours that remain."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "flame": {
+     "sense": {
+      "flame": 0
+     }
+    }
+   },
+   "run": 1.05,
+   "lit": {
+    "show.0a": true,
+    "show.0b": true,
+    "show.0c": true,
+    "show.0d": true,
+    "show.0e": true,
+    "show.0f": true,
+    "show.0g": false,
+    "show.1a": true,
+    "show.1b": true,
+    "show.1c": true,
+    "show.1d": true,
+    "show.1e": true,
+    "show.1f": true,
+    "show.1g": false,
+    "show.2a": true,
+    "show.2b": true,
+    "show.2c": true,
+    "show.2d": true,
+    "show.2e": true,
+    "show.2f": true,
+    "show.2g": false,
+    "show.3a": true,
+    "show.3b": true,
+    "show.3c": true,
+    "show.3d": true,
+    "show.3e": true,
+    "show.3f": true,
+    "show.3g": false
+   }
+  },
+  {
+   "hold": {
+    "flame": {
+     "sense": {
+      "flame": 80
+     }
+    }
+   },
+   "run": 6.5,
+   "lit": {
+    "show.0a": true,
+    "show.0b": true,
+    "show.0c": true,
+    "show.0d": true,
+    "show.0e": true,
+    "show.0f": true,
+    "show.0g": false,
+    "show.1a": false,
+    "show.1b": true,
+    "show.1c": true,
+    "show.1d": false,
+    "show.1e": false,
+    "show.1f": false,
+    "show.1g": false,
+    "show.2a": true,
+    "show.2b": true,
+    "show.2c": true,
+    "show.2d": true,
+    "show.2e": true,
+    "show.2f": true,
+    "show.2g": false,
+    "show.3a": true,
+    "show.3b": false,
+    "show.3c": true,
+    "show.3d": true,
+    "show.3e": false,
+    "show.3f": true,
+    "show.3g": true
+   }
+  },
+  {
+   "hold": {
+    "flame": {
+     "sense": {
+      "flame": 0
+     }
+    }
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "flame": {
+     "sense": {
+      "flame": 80
+     }
+    }
+   },
+   "run": 0.94,
+   "lit": {
+    "show.0a": true,
+    "show.0b": true,
+    "show.0c": true,
+    "show.0d": true,
+    "show.0e": true,
+    "show.0f": true,
+    "show.0g": false,
+    "show.1a": false,
+    "show.1b": true,
+    "show.1c": true,
+    "show.1d": false,
+    "show.1e": false,
+    "show.1f": false,
+    "show.1g": false,
+    "show.2a": false,
+    "show.2b": true,
+    "show.2c": true,
+    "show.2d": false,
+    "show.2e": false,
+    "show.2f": false,
+    "show.2g": false,
+    "show.3a": true,
+    "show.3b": false,
+    "show.3c": true,
+    "show.3d": true,
+    "show.3e": false,
+    "show.3f": true,
+    "show.3g": true
+   }
+  },
+  {
+   "hold": {
+    "flame": {
+     "sense": {
+      "flame": 0
+     }
+    }
+   },
+   "run": 1,
+   "lit": {
+    "show.0a": true,
+    "show.0b": true,
+    "show.0c": true,
+    "show.0d": true,
+    "show.0e": true,
+    "show.0f": true,
+    "show.0g": false,
+    "show.1a": false,
+    "show.1b": true,
+    "show.1c": true,
+    "show.1d": false,
+    "show.1e": false,
+    "show.1f": false,
+    "show.1g": false,
+    "show.2a": false,
+    "show.2b": true,
+    "show.2c": true,
+    "show.2d": false,
+    "show.2e": false,
+    "show.2f": false,
+    "show.2g": false,
+    "show.3a": true,
+    "show.3b": false,
+    "show.3c": true,
+    "show.3d": true,
+    "show.3e": true,
+    "show.3f": true,
+    "show.3g": true
+   }
+  },
+  {
+   "hold": {
+    "uno": {
+     "pressed": [
+      "RESET"
+     ]
+    },
+    "flame": {
+     "sense": {
+      "flame": 0
+     }
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "uno": {}
+   },
+   "run": 0.5,
+   "lit": {
+    "show.0a": true,
+    "show.0b": true,
+    "show.0c": true,
+    "show.0d": true,
+    "show.0e": true,
+    "show.0f": true,
+    "show.0g": false,
+    "show.1a": false,
+    "show.1b": true,
+    "show.1c": true,
+    "show.1d": false,
+    "show.1e": false,
+    "show.1f": false,
+    "show.1g": false,
+    "show.2a": false,
+    "show.2b": true,
+    "show.2c": true,
+    "show.2d": false,
+    "show.2e": false,
+    "show.2f": false,
+    "show.2g": false,
+    "show.3a": true,
+    "show.3b": true,
+    "show.3c": true,
+    "show.3d": true,
+    "show.3e": true,
+    "show.3f": true,
+    "show.3g": false
+   }
+  },
+  {
+   "hold": {
+    "fresh": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.2,
+   "lit": {
+    "show.0a": true,
+    "show.0b": true,
+    "show.0c": true,
+    "show.0d": true,
+    "show.0e": true,
+    "show.0f": true,
+    "show.0g": false,
+    "show.1a": true,
+    "show.1b": true,
+    "show.1c": true,
+    "show.1d": true,
+    "show.1e": true,
+    "show.1f": true,
+    "show.1g": false,
+    "show.2a": true,
+    "show.2b": true,
+    "show.2c": true,
+    "show.2d": true,
+    "show.2e": true,
+    "show.2f": true,
+    "show.2g": false,
+    "show.3a": true,
+    "show.3b": true,
+    "show.3c": true,
+    "show.3d": true,
+    "show.3e": true,
+    "show.3f": true,
+    "show.3g": false
+   }
+  }
+ ]
+}

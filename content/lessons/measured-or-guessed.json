@@ -1,0 +1,403 @@
+{
+ "id": "measured-or-guessed",
+ "order": 731,
+ "minutes": 25,
+ "topic": "sensors",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Ölçülen mi, tahmin edilen mi?",
+  "en": "Measured or only guessed?"
+ },
+ "summary": {
+  "tr": "Gerçek karbondioksit sensörünü, onu kokudan tahmin eden ucuz sensörle yan yana koyar.",
+  "en": "It puts a real carbon dioxide sensor next to a cheap one that only guesses the number from smells."
+ },
+ "project": {
+  "format": 1,
+  "name": "Measured or only guessed?",
+  "items": [
+   {
+    "uid": "esp",
+    "item": "doit/esp32-devkit-v1",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     50.33,
+     -21.175
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "guess",
+    "item": "adafruit/sgp30-breakout",
+    "at": [
+     58.04,
+     -5.455
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "real",
+    "item": "adafruit/scd41-breakout",
+    "at": [
+     85.98,
+     -10.535
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "oled",
+    "item": "generic/ssd1306-128x64-i2c",
+    "at": [
+     98.68,
+     47.125
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "esp",
+     "3V3"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "esp",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "esp",
+     "D22"
+    ],
+    "to": [
+     "bb",
+     "a8"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "esp",
+     "D21"
+    ],
+    "to": [
+     "bb",
+     "a9"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "b8"
+    ],
+    "to": [
+     "bb",
+     "b19"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "b9"
+    ],
+    "to": [
+     "bb",
+     "b20"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "a5"
+    ],
+    "to": [
+     "bb",
+     "L+4"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "a7"
+    ],
+    "to": [
+     "bb",
+     "L-6"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "a16"
+    ],
+    "to": [
+     "bb",
+     "L+13"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "a18"
+    ],
+    "to": [
+     "bb",
+     "L-15"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "L+18"
+    ],
+    "to": [
+     "oled",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "L-17"
+    ],
+    "to": [
+     "oled",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "a19"
+    ],
+    "to": [
+     "oled",
+     "SCL"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "a20"
+    ],
+    "to": [
+     "oled",
+     "SDA"
+    ],
+    "color": "blue"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Biri sayar, öteki tahmin eder",
+    "en": "One counts, the other guesses"
+   },
+   "text": {
+    "tr": "SCD41 yalnız karbondioksiti (CO2) bulur: yanıp sönen kızılötesi ışık bu gazı ısıtır, gaz şişip büzülür ve minicik bir mikrofon bunu duyar. SGP30 ise yalnız kokulu buharları fark eder. Kalabalık odada ikisi birlikte arttığı için CO2'yi onlardan tahmin eder ve buna eCO2 der.",
+    "en": "The SCD41 finds only carbon dioxide (CO2): blinking infrared light warms this gas, the gas swells and shrinks, and a tiny microphone hears it. The SGP30 only notices vapours that smell. In a crowded room both rise together, so it guesses the CO2 from them and calls it eCO2."
+   },
+   "pins": [
+    [
+     "real",
+     "SCL"
+    ],
+    [
+     "real",
+     "SDA"
+    ],
+    [
+     "guess",
+     "SCL"
+    ],
+    [
+     "guess",
+     "SDA"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Üç aygıt, iki kablo",
+    "en": "Three devices, two wires"
+   },
+   "text": {
+    "tr": "İki sensör ve ekran aynı I2C hattındadır: D22 saat, D21 veri. Her birinin adresi başkadır (0x62, 0x58 ve 0x3C), ESP32 de sorarken önce adresi söyler. Hepsi 3,3 V ile çalışır.",
+    "en": "Both sensors and the display share the I2C lines: D22 is the clock and D21 the data. Each has its own address (0x62, 0x58 and 0x3C), and the ESP32 says the address first when it asks. All of them run on 3.3 V."
+   },
+   "pins": [
+    [
+     "esp",
+     "D22"
+    ],
+    [
+     "esp",
+     "D21"
+    ],
+    [
+     "oled",
+     "SCL"
+    ],
+    [
+     "oled",
+     "SDA"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Kolonya sık",
+    "en": "Spray some cologne"
+   },
+   "text": {
+    "tr": "SGP30 açılınca 15 saniye hep 400 der, bekle. Sonra onun gazını 100 yap, yani yanında kolonya sık: tahmin 900'ü geçer, oysa odadaki CO2 hiç değişmemiştir. Şimdi SCD41'in CO2'sini 1800 yap: asıl havasız oda budur. Yeni ölçüm 5 saniyede bir gelir.",
+    "en": "For the first 15 seconds the SGP30 always says 400, so wait. Then set its gas to 100, as if you sprayed cologne beside it: the guess goes over 900 although the CO2 in the room has not changed at all. Now set the CO2 of the SCD41 to 1800: that is what a stuffy room really looks like. It has a new reading every 5 seconds."
+   },
+   "pins": [
+    [
+     "guess",
+     "VIN"
+    ],
+    [
+     "real",
+     "VIN"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Hangisini almalı?",
+    "en": "Which one should you buy?"
+   },
+   "text": {
+    "tr": "Mutfak kokusunu ya da taze boyayı fark etmek için SGP30 yeter ve ucuzdur. Sınıfın penceresini ne zaman açacağını bilmek istiyorsan gerçekten CO2 ölçen bir sensör al: kutusunda NDIR ya da fotoakustik yazar.",
+    "en": "To notice cooking smells or fresh paint the SGP30 is enough, and it is cheap. To know when to open the window of a classroom, get a sensor that really measures CO2: look for the word NDIR or photoacoustic."
+   },
+   "pins": [
+    [
+     "guess",
+     "GND"
+    ],
+    [
+     "real",
+     "GND"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <Adafruit_SGP30.h>\n#include <Adafruit_SSD1306.h>\n#include <SparkFun_SCD4x_Arduino_Library.h>\n\nSCD4x measured;\nAdafruit_SGP30 guessed;\nAdafruit_SSD1306 screen(128, 64, &Wire);\nint real = 0;\n\nvoid setup() {\n  Serial.begin(115200);\n  Wire.begin();\n  screen.begin(SSD1306_SWITCHCAPVCC, 0x3C);\n  screen.setTextColor(SSD1306_WHITE);\n  if (!measured.begin()) Serial.println(\"SCD41 yok\");\n  if (!guessed.begin()) Serial.println(\"SGP30 yok\");\n}\n\nvoid loop() {\n  guessed.IAQmeasure();                                      // saniyede bir kez istenir\n  int guess = guessed.eCO2;\n  if (measured.readMeasurement()) real = measured.getCO2();  // 5 saniyede bir yenisi gelir\n\n  const char *advice = \"Hava iyi\";\n  if (guess > real + 300) advice = \"Yalnizca koku\";\n  if (real > 1400) advice = \"Pencereyi ac\";\n  if (real == 0) advice = \"Bekle\";\n\n  screen.clearDisplay();\n  screen.setTextSize(2);\n  screen.setCursor(0, 0);\n  screen.print(\"CO2  \");\n  screen.print(real);\n  screen.setCursor(0, 22);\n  screen.print(\"eCO2 \");\n  screen.print(guess);\n  screen.setTextSize(1);\n  screen.setCursor(0, 50);\n  screen.print(advice);\n  screen.display();\n  Serial.printf(\"CO2 %d, eCO2 %d: %s\\n\", real, guess, advice);\n  delay(1000);\n}\n",
+  "en": "#include <Adafruit_SGP30.h>\n#include <Adafruit_SSD1306.h>\n#include <SparkFun_SCD4x_Arduino_Library.h>\n\nSCD4x measured;\nAdafruit_SGP30 guessed;\nAdafruit_SSD1306 screen(128, 64, &Wire);\nint real = 0;\n\nvoid setup() {\n  Serial.begin(115200);\n  Wire.begin();\n  screen.begin(SSD1306_SWITCHCAPVCC, 0x3C);\n  screen.setTextColor(SSD1306_WHITE);\n  if (!measured.begin()) Serial.println(\"No SCD41\");\n  if (!guessed.begin()) Serial.println(\"No SGP30\");\n}\n\nvoid loop() {\n  guessed.IAQmeasure();                                      // it wants to be asked once a second\n  int guess = guessed.eCO2;\n  if (measured.readMeasurement()) real = measured.getCO2();  // there is a new one every 5 seconds\n\n  const char *advice = \"The air is fine\";\n  if (guess > real + 300) advice = \"Only a smell\";\n  if (real > 1400) advice = \"Open the window\";\n  if (real == 0) advice = \"Wait\";\n\n  screen.clearDisplay();\n  screen.setTextSize(2);\n  screen.setCursor(0, 0);\n  screen.print(\"CO2  \");\n  screen.print(real);\n  screen.setCursor(0, 22);\n  screen.print(\"eCO2 \");\n  screen.print(guess);\n  screen.setTextSize(1);\n  screen.setCursor(0, 50);\n  screen.print(advice);\n  screen.display();\n  Serial.printf(\"CO2 %d, eCO2 %d: %s\\n\", real, guess, advice);\n  delay(1000);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Parkta SCD41 yaklaşık 420, SGP30 da 400 gösteriyor. Ucuz olan neredeyse doğru mu ölçtü?",
+    "en": "In the park the SCD41 shows about 420 and the SGP30 400. Did the cheap one measure it almost right?"
+   },
+   "answer": {
+    "tr": "Hayır, 400 onun başlangıç sayısıdır: dışarıdaki havada hep yaklaşık bu kadar CO2 olduğu için üreticisi böyle seçmiş. Koku yoksa SGP30 her yerde 400 der, CO2'si çok ama kokusuz bir kilerde bile.",
+    "en": "No, 400 is simply where it starts. Air outdoors always has about that much CO2, so the maker chose this number. Without smells the SGP30 says 400 everywhere, even in a cellar full of CO2."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "real": {
+     "sense": {
+      "co2": 620
+     }
+    }
+   },
+   "run": 16.5,
+   "said": "CO2 620, eCO2 400: The air is fine",
+   "unsaid": "No S",
+   "drawn": {
+    "oled": [
+     3,
+     30
+    ]
+   }
+  },
+  {
+   "hold": {
+    "guess": {
+     "sense": {
+      "gas": 100
+     }
+    }
+   },
+   "run": 2.5,
+   "said": "CO2 620, eCO2 945: Only a smell",
+   "changed": [
+    "oled"
+   ]
+  },
+  {
+   "hold": {
+    "guess": {
+     "sense": {
+      "gas": 10
+     }
+    },
+    "real": {
+     "sense": {
+      "co2": 1800
+     }
+    }
+   },
+   "run": 7,
+   "said": "CO2 1800, eCO2 400: Open the window",
+   "changed": [
+    "oled"
+   ]
+  }
+ ]
+}

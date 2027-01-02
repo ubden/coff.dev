@@ -1,0 +1,319 @@
+{
+ "id": "memory-that-only-darkens",
+ "order": 783,
+ "minutes": 35,
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Yalnız sönen ışıklar",
+  "en": "Lights that can only go out"
+ },
+ "summary": {
+  "tr": "Flash bellekteki sekiz bit ekranda sekiz ışıktır: tek tek söndürürsün ama birini geri yakmak için hepsini birden silmen gerekir.",
+  "en": "Eight bits of a flash memory are eight lights on the display. You can put them out one by one, but to light one again you must erase them all."
+ },
+ "project": {
+  "format": 1,
+  "name": "Lights that can only go out",
+  "items": [
+   {
+    "uid": "s2",
+    "item": "wemos/s2-pico",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 90
+   },
+   {
+    "uid": "flash",
+    "item": "generic/w25q64-module",
+    "at": [
+     61.375,
+     19.68
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "s2",
+     "3V3"
+    ],
+    "to": [
+     "flash",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "s2",
+     "GND"
+    ],
+    "to": [
+     "flash",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "s2",
+     "GPIO34"
+    ],
+    "to": [
+     "flash",
+     "CS"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "s2",
+     "GPIO36"
+    ],
+    "to": [
+     "flash",
+     "CLK"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "s2",
+     "GPIO35"
+    ],
+    "to": [
+     "flash",
+     "DI"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "s2",
+     "GPIO37"
+    ],
+    "to": [
+     "flash",
+     "DO"
+    ],
+    "color": "green"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Boş bellek parlar",
+    "en": "An empty memory shines"
+   },
+   "text": {
+    "tr": "Silinmiş flash 0 değil 1 doludur: 11111111, yani 255. Her hücre küçük bir kaptır. Yazmak kaba elektron hapseder ve o bit 0 olur. Elektrik kesilince de elektronlar orada kalır.",
+    "en": "Erased flash is full of ones, not of zeros: 11111111, which is 255. Each cell is a tiny pot. Writing traps electrons in it, and that bit becomes 0. They stay in there without any power too."
+   },
+   "pins": [
+    [
+     "flash",
+     "VCC"
+    ],
+    [
+     "flash",
+     "GND"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Söndür",
+    "en": "Put one out"
+   },
+   "text": {
+    "tr": "BOOT düğmesine kısa bas. Program sayıyı okur, bir bitini 0 yapıp geri yazar: 255, 127, 63, 31. Sönmüş bir ışığa 1 yazsan da yanmaz, çünkü yazmak yalnız elektron ekler, geri alamaz.",
+    "en": "Give the BOOT button a short press. The program reads the number, makes one of its bits 0 and writes it back: 255, 127, 63, 31. Writing a 1 would not light it again, because writing can only add electrons and never take them away."
+   },
+   "pins": [
+    [
+     "flash",
+     "CS"
+    ],
+    [
+     "flash",
+     "DI"
+    ],
+    [
+     "flash",
+     "CLK"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Hepsini birden yak",
+    "en": "Light them all at once"
+   },
+   "text": {
+    "tr": "Düğmeyi bir saniye basılı tut. 0x20 emri elektronları boşaltır ama tek bir bayttan değil, 4096 bayttan birden. Hücreler ortak bir zeminde durduğu için tek tek boşaltılamaz.",
+    "en": "Hold the button for a second. Order 0x20 lets the electrons out, not from one byte but from 4096 bytes together. The cells sit on common ground, so they cannot be emptied one by one."
+   },
+   "pins": [
+    [
+     "flash",
+     "DO"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Neden böyle bir bellek?",
+    "en": "Why have a memory like this?"
+   },
+   "text": {
+    "tr": "EEPROM her baytı ayrı değiştirir ama aynı paraya 32 KB verir; bu çip 8 MB verir. USB bellek ve SSD de böyledir: yeni yazıyı boş yere koyar, eskisini sonra siler. Her blok yaklaşık 100 000 silmeye dayanır.",
+    "en": "An EEPROM changes every byte on its own but gives you 32 KB for the same money; this chip gives 8 MB. USB sticks and SSDs work like it: they put new text in an empty place and erase the old one later. Each block survives about 100,000 erasings."
+   },
+   "pins": [
+    [
+     "flash",
+     "VCC"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <SPI.h>\n#include <Wire.h>\n#include <Adafruit_GFX.h>\n#include <Adafruit_SSD1306.h>\n\nconst int BUTTON = 0;                  // kartın BOOT düğmesi\nconst int CS = 34;\nAdafruit_SSD1306 oled(128, 32, &Wire, 18);\n\n// Çip emirleri bayt olarak alır. Bu programda hep 0 numaralı adres kullanılır.\nvoid order(byte what) {\n  digitalWrite(CS, LOW);\n  SPI.transfer(what);\n}\n\nvoid orderAtZero(byte what) {\n  order(what);\n  for (int i = 0; i < 3; i++) SPI.transfer(0);       // adres üç bayttır\n}\n\nvoid finish() { digitalWrite(CS, HIGH); }\n\nvoid waitUntilReady() {\n  order(0x05);                         // durumunu sor\n  while (SPI.transfer(0) & 1) {}       // en sağdaki bit 1 iken meşgul\n  finish();\n}\n\nbyte readLights() {\n  orderAtZero(0x03);\n  byte value = SPI.transfer(0);\n  finish();\n  return value;\n}\n\nvoid writeByte(byte value) {\n  order(0x06);                         // yazmaya izin ver\n  finish();\n  orderAtZero(0x02);\n  SPI.transfer(value);\n  finish();\n  waitUntilReady();\n}\n\nvoid erase() {\n  order(0x06);\n  finish();\n  orderAtZero(0x20);                   // 4096 baytı birden sil\n  finish();\n  waitUntilReady();\n}\n\nvoid show() {\n  byte lights = readLights();\n  Serial.println(lights);\n  oled.clearDisplay();\n  for (int i = 0; i < 8; i++) {\n    int x = 8 + 16 * i;\n    if (bitRead(lights, 7 - i)) oled.fillCircle(x, 8, 6, SSD1306_WHITE);\n    else oled.drawCircle(x, 8, 6, SSD1306_WHITE);\n  }\n  oled.setTextColor(SSD1306_WHITE);\n  oled.setCursor(0, 22);\n  oled.print(\"sayı: \");\n  oled.print(lights);\n  oled.display();\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(BUTTON, INPUT_PULLUP);\n  pinMode(CS, OUTPUT);\n  digitalWrite(CS, HIGH);\n  SPI.begin(36, 37, 35);               // CLK, DO, DI\n  Wire.begin(8, 9);\n  oled.begin(SSD1306_SWITCHCAPVCC, 0x3C);\n  show();\n}\n\nvoid loop() {\n  if (digitalRead(BUTTON) == HIGH) return;\n  unsigned long start = millis();\n  while (digitalRead(BUTTON) == LOW && millis() - start < 1000) delay(5);\n\n  if (millis() - start >= 1000) {\n    erase();\n  } else {\n    byte lights = readLights();\n    for (int i = 7; i >= 0; i--) {\n      if (bitRead(lights, i)) {        // soldan ilk yanan ışık\n        writeByte(lights - (1 << i));  // yalnız bu bit 0 olur\n        break;\n      }\n    }\n  }\n  show();\n  while (digitalRead(BUTTON) == LOW) delay(5);\n  delay(20);\n}\n",
+  "en": "#include <SPI.h>\n#include <Wire.h>\n#include <Adafruit_GFX.h>\n#include <Adafruit_SSD1306.h>\n\nconst int BUTTON = 0;                  // the BOOT button of the board\nconst int CS = 34;\nAdafruit_SSD1306 oled(128, 32, &Wire, 18);\n\n// The chip takes its orders as bytes. This program always uses address 0.\nvoid order(byte what) {\n  digitalWrite(CS, LOW);\n  SPI.transfer(what);\n}\n\nvoid orderAtZero(byte what) {\n  order(what);\n  for (int i = 0; i < 3; i++) SPI.transfer(0);       // the address has three bytes\n}\n\nvoid finish() { digitalWrite(CS, HIGH); }\n\nvoid waitUntilReady() {\n  order(0x05);                         // ask how it is\n  while (SPI.transfer(0) & 1) {}       // busy while the last bit is 1\n  finish();\n}\n\nbyte readLights() {\n  orderAtZero(0x03);\n  byte value = SPI.transfer(0);\n  finish();\n  return value;\n}\n\nvoid writeByte(byte value) {\n  order(0x06);                         // allow one writing\n  finish();\n  orderAtZero(0x02);\n  SPI.transfer(value);\n  finish();\n  waitUntilReady();\n}\n\nvoid erase() {\n  order(0x06);\n  finish();\n  orderAtZero(0x20);                   // erase 4096 bytes at once\n  finish();\n  waitUntilReady();\n}\n\nvoid show() {\n  byte lights = readLights();\n  Serial.println(lights);\n  oled.clearDisplay();\n  for (int i = 0; i < 8; i++) {\n    int x = 8 + 16 * i;\n    if (bitRead(lights, 7 - i)) oled.fillCircle(x, 8, 6, SSD1306_WHITE);\n    else oled.drawCircle(x, 8, 6, SSD1306_WHITE);\n  }\n  oled.setTextColor(SSD1306_WHITE);\n  oled.setCursor(0, 22);\n  oled.print(\"number: \");\n  oled.print(lights);\n  oled.display();\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(BUTTON, INPUT_PULLUP);\n  pinMode(CS, OUTPUT);\n  digitalWrite(CS, HIGH);\n  SPI.begin(36, 37, 35);               // CLK, DO, DI\n  Wire.begin(8, 9);\n  oled.begin(SSD1306_SWITCHCAPVCC, 0x3C);\n  show();\n}\n\nvoid loop() {\n  if (digitalRead(BUTTON) == HIGH) return;\n  unsigned long start = millis();\n  while (digitalRead(BUTTON) == LOW && millis() - start < 1000) delay(5);\n\n  if (millis() - start >= 1000) {\n    erase();\n  } else {\n    byte lights = readLights();\n    for (int i = 7; i >= 0; i--) {\n      if (bitRead(lights, i)) {        // the first light from the left that is on\n        writeByte(lights - (1 << i));  // only this bit becomes 0\n        break;\n      }\n    }\n  }\n  show();\n  while (digitalRead(BUTTON) == LOW) delay(5);\n  delay(20);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Bellekte 11110000 varken 10101010 yazarsan ne okursun?",
+    "en": "The memory holds 11110000 and you write 10101010. What do you read?"
+   },
+   "answer": {
+    "tr": "10100000. Bir bitin 1 kalması için hem eskisinin hem yenisinin 1 olması gerekir. Buna VE işlemi denir.",
+    "en": "10100000. A bit stays 1 only if both the old and the new one are 1. That is the operation called AND."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.5,
+   "said": "255",
+   "drawn": {
+    "s2": [
+     18,
+     32
+    ]
+   }
+  },
+  {
+   "hold": {
+    "s2": {
+     "pressed": [
+      "GPIO0"
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "s2": {
+     "pressed": []
+    }
+   },
+   "run": 0.1,
+   "said": "127",
+   "changed": [
+    "s2"
+   ]
+  },
+  {
+   "hold": {
+    "s2": {
+     "pressed": [
+      "GPIO0"
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "s2": {
+     "pressed": []
+    }
+   },
+   "run": 0.1,
+   "said": "63"
+  },
+  {
+   "hold": {
+    "s2": {
+     "pressed": [
+      "GPIO0"
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "s2": {
+     "pressed": []
+    }
+   },
+   "run": 0.1,
+   "said": "31"
+  },
+  {
+   "hold": {
+    "s2": {
+     "pressed": [
+      "RESET"
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "s2": {
+     "pressed": []
+    }
+   },
+   "run": 0.6,
+   "said": "31"
+  },
+  {
+   "hold": {
+    "s2": {
+     "pressed": [
+      "GPIO0"
+     ]
+    }
+   },
+   "run": 1.3,
+   "said": "255",
+   "changed": [
+    "s2"
+   ]
+  },
+  {
+   "hold": {
+    "s2": {
+     "pressed": []
+    }
+   },
+   "run": 0.1
+  }
+ ]
+}

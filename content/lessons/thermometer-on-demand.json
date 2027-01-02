@@ -1,0 +1,277 @@
+{
+ "id": "thermometer-on-demand",
+ "order": 701,
+ "minutes": 25,
+ "topic": "power",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Uyku yetmez",
+  "en": "Sleep is not enough"
+ },
+ "summary": {
+  "tr": "Düğmeye basınca sıcaklığı beş saniye gösterir, sonra hem uyur hem de ekranın ve sensörün gücünü keser.",
+  "en": "Press the button and it shows the temperature for five seconds; then it sleeps and also cuts the power of its display and its sensor."
+ },
+ "project": {
+  "format": 1,
+  "name": "Sleep is not enough",
+  "items": [
+   {
+    "uid": "heltec",
+    "item": "heltec/wifi-lora-32-v3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 90
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     60.25,
+     -1.65
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "sensor",
+    "item": "analog-devices/tmp36gt9z",
+    "at": [
+     77.81,
+     17.61
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "heltec",
+     "Ve1"
+    ],
+    "to": [
+     "bb",
+     "a6"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "heltec",
+     "GPIO4"
+    ],
+    "to": [
+     "bb",
+     "c7"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "heltec",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "b8"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Neden bu kart?",
+    "en": "Why this board?"
+   },
+   "text": {
+    "tr": "Pille çalışmak için yapılmış: pil yuvası ve ekranı var, ayrıca Ve adlı bir güç pini var. Ekran ve Ve pinleri aynı anahtardan beslenir, anahtarı GPIO36 açar. Uno'da 5V pini programdan kesilemez.",
+    "en": "It is made for batteries: it has a battery socket, a display and a power pin called Ve. The display and the Ve pins hang on one switch, and GPIO36 works it. On an Uno no program can cut the 5V pin."
+   },
+   "pins": [
+    [
+     "heltec",
+     "Ve1"
+    ],
+    [
+     "heltec",
+     "GPIO36"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Sensörü Ve pininden besle",
+    "en": "Feed the sensor from Ve"
+   },
+   "text": {
+    "tr": "TMP36'nın düz yüzü sana bakarken sol bacak Ve1'e, orta bacak GPIO4'e, sağ bacak GND'ye gider. 3V3'e takarsan kart uyurken de akım çekmeye devam eder.",
+    "en": "With the flat side of the TMP36 towards you, the left leg goes to Ve1, the middle one to GPIO4 and the right one to GND. On 3V3 it would go on taking current while the board sleeps."
+   },
+   "pins": [
+    [
+     "sensor",
+     "+VS"
+    ],
+    [
+     "sensor",
+     "VOUT"
+    ],
+    [
+     "sensor",
+     "GND"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Anahtar ters çalışır",
+    "en": "The switch is upside down"
+   },
+   "text": {
+    "tr": "GPIO36 LOW iken güç gelir, HIGH iken kesilir. Güç geldikten sonra 50 ms beklenir: ekran ve sensör uyanana kadar doğru çalışmaz. Gücü kesilen ekran her şeyi unutur, bu yüzden her açılışta begin yeniden gerekir.",
+    "en": "GPIO36 at LOW gives power, HIGH cuts it. The program then waits 50 ms, because the display and the sensor need a moment to wake. A display without power forgets everything, so each start needs begin again."
+   },
+   "pins": [
+    [
+     "heltec",
+     "GPIO36"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Önce kes, sonra uyu",
+    "en": "Cut first, then sleep"
+   },
+   "text": {
+    "tr": "esp_deep_sleep_start yalnız ESP32'yi uyutur. Yazı gösteren bir OLED yaklaşık 10 mA çeker; açık kalsaydı 1000 mAh'lik pili tek başına 100 saatte, yani 4 günde bitirirdi.",
+    "en": "esp_deep_sleep_start puts only the ESP32 to sleep. An OLED with text takes about 10 mA; left on it would empty a battery of 1000 mAh by itself in 100 hours, which is 4 days."
+   },
+   "pins": [
+    [
+     "heltec",
+     "Ve1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Lityum pile dikkat",
+    "en": "Mind the lithium battery"
+   },
+   "text": {
+    "tr": "Kartı pille kullanacaksan artı ve eksisi yuvadakiyle aynı olan korumalı bir pil al. Ters takılan ya da delinen lityum pil yanabilir.",
+    "en": "If you run the board from a battery, take one with protection whose plus and minus match the socket. A lithium battery that is reversed or pierced can catch fire."
+   }
+  }
+ ],
+ "code": {
+  "tr": "#include <Wire.h>\n#include <Adafruit_GFX.h>\n#include <Adafruit_SSD1306.h>\n\nconst int POWER = 36;                // ekran ve Ve pinleri: LOW açık, HIGH kapalı\nconst int SENSOR = 4;\n\nAdafruit_SSD1306 oled(128, 64, &Wire, 21);\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(POWER, OUTPUT);\n  digitalWrite(POWER, LOW);\n  delay(50);\n  Wire.begin(17, 18);\n  oled.begin(SSD1306_SWITCHCAPVCC, 0x3C);\n\n  int millivolts = analogReadMilliVolts(SENSOR);\n  float celsius = (millivolts - 500) / 10.0;\n  Serial.println(celsius, 1);\n  oled.clearDisplay();\n  oled.setTextColor(SSD1306_WHITE);\n  oled.setTextSize(4);\n  oled.setCursor(8, 18);\n  oled.print(celsius, 1);\n  oled.display();\n  delay(5000);\n\n  digitalWrite(POWER, HIGH);\n  Serial.println(\"Güç kesildi, uyuyorum\");\n  Serial.flush();\n  esp_sleep_enable_ext0_wakeup(GPIO_NUM_0, 0);        // PRG düğmesi uyandırır\n  esp_deep_sleep_start();\n}\n\nvoid loop() {}\n",
+  "en": "#include <Wire.h>\n#include <Adafruit_GFX.h>\n#include <Adafruit_SSD1306.h>\n\nconst int POWER = 36;                // display and Ve pins: LOW on, HIGH off\nconst int SENSOR = 4;\n\nAdafruit_SSD1306 oled(128, 64, &Wire, 21);\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(POWER, OUTPUT);\n  digitalWrite(POWER, LOW);\n  delay(50);\n  Wire.begin(17, 18);\n  oled.begin(SSD1306_SWITCHCAPVCC, 0x3C);\n\n  int millivolts = analogReadMilliVolts(SENSOR);\n  float celsius = (millivolts - 500) / 10.0;\n  Serial.println(celsius, 1);\n  oled.clearDisplay();\n  oled.setTextColor(SSD1306_WHITE);\n  oled.setTextSize(4);\n  oled.setCursor(8, 18);\n  oled.print(celsius, 1);\n  oled.display();\n  delay(5000);\n\n  digitalWrite(POWER, HIGH);\n  Serial.println(\"Power is off, going to sleep\");\n  Serial.flush();\n  esp_sleep_enable_ext0_wakeup(GPIO_NUM_0, 0);        // the PRG button wakes it\n  esp_deep_sleep_start();\n}\n\nvoid loop() {}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Uyanınca program nereden devam eder?",
+    "en": "Where does the program go on after sleep?"
+   },
+   "answer": {
+    "tr": "Devam etmez, setup baştan çalışır. Derin uykuda değişkenler de silinir. Bu yüzden ölçme, gösterme ve uyuma setup içinde, loop ise boştur.",
+    "en": "It does not go on, setup runs again from the top. Deep sleep also wipes the variables. That is why measuring, showing and sleeping all stand in setup, and loop is empty."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "sensor": {
+     "sense": {
+      "celsius": 23
+     }
+    }
+   },
+   "run": 1,
+   "said": "23.",
+   "volts": {
+    "heltec.Ve1": [
+     3.2,
+     3.4
+    ],
+    "heltec.GPIO4": [
+     0.7,
+     0.76
+    ]
+   },
+   "drawn": {
+    "heltec": [
+     5,
+     20
+    ]
+   }
+  },
+  {
+   "run": 5,
+   "said": "going to sleep",
+   "volts": {
+    "heltec.Ve1": [
+     0,
+     0.1
+    ]
+   }
+  },
+  {
+   "hold": {
+    "sensor": {
+     "sense": {
+      "celsius": -4
+     }
+    }
+   },
+   "run": 2,
+   "unsaid": "-",
+   "volts": {
+    "heltec.Ve1": [
+     0,
+     0.1
+    ]
+   }
+  },
+  {
+   "hold": {
+    "heltec": {
+     "pressed": [
+      "GPIO0"
+     ]
+    }
+   },
+   "run": 0.2
+  },
+  {
+   "hold": {
+    "heltec": {
+     "pressed": []
+    }
+   },
+   "run": 1,
+   "said": "-4.",
+   "volts": {
+    "heltec.Ve1": [
+     3.2,
+     3.4
+    ]
+   },
+   "drawn": {
+    "heltec": [
+     5,
+     25
+    ]
+   }
+  }
+ ]
+}

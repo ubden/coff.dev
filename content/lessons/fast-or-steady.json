@@ -1,0 +1,388 @@
+{
+ "id": "fast-or-steady",
+ "order": 869,
+ "minutes": 30,
+ "topic": "light",
+ "level": "middle",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Hızlı mı, kararlı mı?",
+  "en": "Fast or steady?"
+ },
+ "summary": {
+  "tr": "Işığa beş kez tepki ver; Raspberry Pi yalnız ortalamanı değil, sürelerinin ne kadar oynadığını da söyler.",
+  "en": "React to a light five times; the Raspberry Pi tells not only your average but also how much your times jump around."
+ },
+ "project": {
+  "format": 1,
+  "name": "Fast or steady?",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     6,
+     -84
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "pi",
+    "item": "raspberry-pi/3-model-b-plus",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r",
+    "item": "generic/resistor",
+    "at": [
+     23.27,
+     -46.72
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 470
+    }
+   },
+   {
+    "uid": "lamp",
+    "item": "generic/led-5mm",
+    "at": [
+     32.4,
+     -64.74
+    ],
+    "rot": 0,
+    "props": {
+     "color": "green"
+    }
+   },
+   {
+    "uid": "button",
+    "item": "generic/push-button-6mm",
+    "at": [
+     56.29,
+     -61.01
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "pi",
+     "GPIO17"
+    ],
+    "to": [
+     "bb",
+     "a6"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "pi",
+     "GPIO27"
+    ],
+    "to": [
+     "bb",
+     "a19"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "pi",
+     "GND3"
+    ],
+    "to": [
+     "bb",
+     "L-5"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "a11"
+    ],
+    "to": [
+     "bb",
+     "L-9"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a21"
+    ],
+    "to": [
+     "bb",
+     "L-18"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Işık ve düğme",
+    "en": "Light and button"
+   },
+   "text": {
+    "tr": "LED, 470 Ω üzerinden GPIO17'ye; düğme GPIO27 ile GND arasına gider. Kabloları Pi kapalıyken tak.",
+    "en": "The LED goes to GPIO17 through 470 Ω, the button between GPIO27 and GND. Connect the wires while the Pi is off."
+   },
+   "pins": [
+    [
+     "lamp",
+     "A"
+    ],
+    [
+     "r",
+     "1"
+    ],
+    [
+     "button",
+     "1"
+    ],
+    [
+     "pi",
+     "GPIO17"
+    ],
+    [
+     "pi",
+     "GPIO27"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Beş deneme",
+    "en": "Five tries"
+   },
+   "text": {
+    "tr": "LED bir ile iki saniye arasında yanar, ne zaman olacağını bilemezsin. Yanınca hemen bas. Program her süreyi milisaniye, yani saniyenin binde biri olarak yazar. Erken basarsan o deneme sayılmaz.",
+    "en": "The LED lights after one to two seconds, and you cannot know when. Press as soon as it does. The program writes each time in milliseconds, which are thousandths of a second. If you press too early, the try does not count."
+   },
+   "pins": [
+    [
+     "lamp",
+     "A"
+    ],
+    [
+     "button",
+     "1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Ortalama her şeyi söylemez",
+    "en": "The average hides something"
+   },
+   "text": {
+    "tr": "Süreler 150 ve 350 ise ortalama 250'dir; 245 ve 255 ise yine 250. İkinci oyuncuya daha çok güvenirsin. stdev(), sürelerin ortalamadan tipik olarak ne kadar uzak düştüğünü hesaplar; bu sayı küçükse kararlısın.",
+    "en": "If your times are 150 and 350, the average is 250; if they are 245 and 255, it is 250 as well. You would rather rely on the second player. stdev() works out how far the times typically lie from the average: a small number means you are steady."
+   }
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "from random import uniform\nfrom statistics import mean, stdev\nfrom time import monotonic, sleep\nfrom gpiozero import LED, Button\n\nTRIES = 5\n\nlamp = LED(17)\nbutton = Button(27)\n\nwhile True:\n    print(\"Işık yanınca bas\")\n    times = []\n    while len(times) < TRIES:\n        sleep(uniform(1, 2))\n        if button.is_pressed:\n            print(\"Çok erken\")\n            button.wait_for_release()\n            continue\n        print(\"Şimdi\")\n        lamp.on()\n        start = monotonic()\n        button.wait_for_press()\n        times.append((monotonic() - start) * 1000)\n        lamp.off()\n        print(f\"{times[-1]:.0f} ms\")\n        button.wait_for_release()\n\n    print(f\"Ortalama {mean(times):.0f} ms, oynama +/- {stdev(times):.0f} ms\")\n",
+  "en": "from random import uniform\nfrom statistics import mean, stdev\nfrom time import monotonic, sleep\nfrom gpiozero import LED, Button\n\nTRIES = 5\n\nlamp = LED(17)\nbutton = Button(27)\n\nwhile True:\n    print(\"Press when the light comes on\")\n    times = []\n    while len(times) < TRIES:\n        sleep(uniform(1, 2))\n        if button.is_pressed:\n            print(\"Too early\")\n            button.wait_for_release()\n            continue\n        print(\"Now\")\n        lamp.on()\n        start = monotonic()\n        button.wait_for_press()\n        times.append((monotonic() - start) * 1000)\n        lamp.off()\n        print(f\"{times[-1]:.0f} ms\")\n        button.wait_for_release()\n\n    print(f\"Average {mean(times):.0f} ms, spread +/- {stdev(times):.0f} ms\")\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Penaltı için bir kaleci seçeceksin: ortalaması 240, oynaması 80 olan mı, ortalaması 260, oynaması 10 olan mı?",
+    "en": "You need a goalkeeper for a penalty: average 240 with a spread of 80, or average 260 with a spread of 10?"
+   },
+   "answer": {
+    "tr": "Topa yetişmek için 300 ms yetiyorsa ikincisi: o hemen hep 300'ün altında kalır. Birincisi bazen çok hızlıdır ama her dört beş denemeden birinde geç kalır.",
+    "en": "If 300 ms is enough to reach the ball, take the second: almost always below 300. The first is sometimes very fast but comes too late in about one of four or five tries."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.5,
+   "said": "Press when the light",
+   "lit": {
+    "lamp": false
+   }
+  },
+  {
+   "run": 3,
+   "until": [
+    "Now"
+   ]
+  },
+  {
+   "run": 0.2,
+   "lit": {
+    "lamp": true
+   }
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1,
+   "said": " ms"
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 0.1
+  },
+  {
+   "run": 3,
+   "until": [
+    "Now"
+   ]
+  },
+  {
+   "run": 0.25,
+   "lit": {
+    "lamp": true
+   }
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1,
+   "said": " ms"
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 0.1
+  },
+  {
+   "run": 3,
+   "until": [
+    "Now"
+   ]
+  },
+  {
+   "run": 0.3,
+   "lit": {
+    "lamp": true
+   }
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1,
+   "said": " ms"
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 0.1
+  },
+  {
+   "run": 3,
+   "until": [
+    "Now"
+   ]
+  },
+  {
+   "run": 0.25,
+   "lit": {
+    "lamp": true
+   }
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1,
+   "said": " ms"
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 0.1
+  },
+  {
+   "run": 3,
+   "until": [
+    "Now"
+   ]
+  },
+  {
+   "run": 0.2,
+   "lit": {
+    "lamp": true
+   }
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1,
+   "said": " ms"
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 0.1,
+   "said": [
+    "Average 2",
+    "spread +/- 4"
+   ],
+   "lit": {
+    "lamp": false
+   }
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 2.2,
+   "said": "Too early"
+  }
+ ]
+}

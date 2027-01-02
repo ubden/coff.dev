@@ -1,0 +1,138 @@
+{
+ "id": "did-i-feed-the-cat",
+ "order": 723,
+ "minutes": 10,
+ "topic": "light",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Kediye mama verdim mi?",
+  "en": "Did I feed the cat?"
+ },
+ "summary": {
+  "tr": "Mamayı verince düğmeye bas: ışık yeşil olur, altı saat sonra sarıya, sekiz saat sonra kırmızıya döner.",
+  "en": "Press the button when you have fed the cat: the light turns green, after six hours yellow and after eight hours red."
+ },
+ "project": {
+  "format": 1,
+  "name": "Did I feed the cat?",
+  "items": [
+   {
+    "uid": "tiny",
+    "item": "pimoroni/tiny-2040",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": []
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Neden bu kart?",
+    "en": "Why this board?"
+   },
+   "text": {
+    "tr": "İş için bir düğme ve bir renkli ışık yeter, ikisi de tırnak kadar kartın üstünde hazır; kullanacağın düğme BOOT yazanıdır. Mama kabının yanındaki prize tak, bitti. Uno'ya düğme, LED, dirençler ve bir kutu gerekirdi.",
+    "en": "The job takes one button and one colour light, and both are on this board of the size of a thumbnail; the button to use is the one marked BOOT. Plug it in next to the bowl and you are done. An Uno would need a button, an LED, resistors and a box."
+   }
+  },
+  {
+   "title": {
+    "tr": "Ters çalışan ışık",
+    "en": "A light that works the other way round"
+   },
+   "text": {
+    "tr": "Kırmızı GP18'de, yeşil GP19'da, mavi GP20'dedir. Işıklar 3,3 V'a bağlıdır, pin LOW olunca akım geçer. Bu yüzden programda LOW yakar, HIGH söndürür. Kırmızı ile yeşil birlikte sarı görünür.",
+    "en": "Red is on GP18, green on GP19 and blue on GP20. The lights hang on 3.3 V, and current flows when the pin is LOW. That is why LOW switches them on here and HIGH off. Red and green together look yellow."
+   }
+  },
+  {
+   "title": {
+    "tr": "Önce hızlı dene",
+    "en": "Try it fast first"
+   },
+   "text": {
+    "tr": "HOUR 1000 iken bir saat bir saniye sürer ve sekiz saniyede sonucu görürsün. Çalıştığını görünce 3600000 yaz, o zaman bir saat gerçekten bir saattir.",
+    "en": "While HOUR is 1000, an hour lasts a second and you see the result in eight seconds. When it works, write 3600000 and an hour is a real hour."
+   }
+  },
+  {
+   "title": {
+    "tr": "Elektrik kesilirse",
+    "en": "After a power cut"
+   },
+   "text": {
+    "tr": "Kart yeniden başlayınca mamanın ne zaman verildiğini bilemez. Yeşil yakıp yanıltmaktansa kırmızıyla başlar: bilmiyorsan uyar.",
+    "en": "When the board starts again it cannot know when the cat was fed. It starts red instead of showing a wrong green: if in doubt, warn."
+   }
+  }
+ ],
+ "code": {
+  "tr": "const int BUTTON = 23;\nconst int RED = 18, GREEN = 19, BLUE = 20;\nconst int ON = LOW, OFF = HIGH;              // bu ışık ters çalışır\nconst unsigned long HOUR = 1000;             // denemek için; gerçekte 3600000\n\nunsigned long fed = 0;\nbool known = false;                          // düğmeye hiç basılmadıysa bilmiyoruz\n\nvoid show(int red, int green) {\n  digitalWrite(RED, red);\n  digitalWrite(GREEN, green);\n}\n\nvoid setup() {\n  pinMode(BUTTON, INPUT_PULLUP);\n  for (int pin : {RED, GREEN, BLUE}) pinMode(pin, OUTPUT);\n  digitalWrite(BLUE, OFF);\n}\n\nvoid loop() {\n  if (digitalRead(BUTTON) == LOW) {\n    fed = millis();\n    known = true;\n  }\n  unsigned long hours = (millis() - fed) / HOUR;\n  if (!known || hours >= 8) show(ON, OFF);\n  else if (hours >= 6) show(ON, ON);\n  else show(OFF, ON);\n  delay(20);\n}\n",
+  "en": "const int BUTTON = 23;\nconst int RED = 18, GREEN = 19, BLUE = 20;\nconst int ON = LOW, OFF = HIGH;              // this light works the other way round\nconst unsigned long HOUR = 1000;             // to try it; in real life 3600000\n\nunsigned long fed = 0;\nbool known = false;                          // unknown until the button is pressed\n\nvoid show(int red, int green) {\n  digitalWrite(RED, red);\n  digitalWrite(GREEN, green);\n}\n\nvoid setup() {\n  pinMode(BUTTON, INPUT_PULLUP);\n  for (int pin : {RED, GREEN, BLUE}) pinMode(pin, OUTPUT);\n  digitalWrite(BLUE, OFF);\n}\n\nvoid loop() {\n  if (digitalRead(BUTTON) == LOW) {\n    fed = millis();\n    known = true;\n  }\n  unsigned long hours = (millis() - fed) / HOUR;\n  if (!known || hours >= 8) show(ON, OFF);\n  else if (hours >= 6) show(ON, ON);\n  else show(OFF, ON);\n  delay(20);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "İki kişi de mama verirse?",
+    "en": "What if two people feed the cat?"
+   },
+   "answer": {
+    "tr": "Zaten bunun için: ışık yeşilse biri az önce vermiştir. Sarıysa mama saati yaklaşıyordur, kedi ne söylerse söylesin biraz bekleyebilir. Küçük kedi daha sık yer; 6 ve 8 sayılarını veterinerine sorarak değiştir.",
+    "en": "That is what it is for: if the light is green, somebody fed the cat not long ago. If it is yellow, mealtime is near, and the cat can wait a little, whatever it says. Kittens eat more often; ask your vet and change the numbers 6 and 8."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.3,
+   "lit": {
+    "tiny.GP18": true,
+    "tiny.GP19": false
+   }
+  },
+  {
+   "hold": {
+    "tiny": {
+     "pressed": [
+      "GP23"
+     ]
+    }
+   },
+   "run": 0.2,
+   "lit": {
+    "tiny.GP18": false,
+    "tiny.GP19": true
+   }
+  },
+  {
+   "hold": {
+    "tiny": {
+     "pressed": []
+    }
+   },
+   "run": 5.5,
+   "lit": {
+    "tiny.GP18": false,
+    "tiny.GP19": true
+   }
+  },
+  {
+   "run": 1.5,
+   "lit": {
+    "tiny.GP18": true,
+    "tiny.GP19": true
+   }
+  },
+  {
+   "run": 2,
+   "lit": {
+    "tiny.GP18": true,
+    "tiny.GP19": false
+   }
+  }
+ ]
+}

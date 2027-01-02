@@ -1,0 +1,404 @@
+{
+ "id": "sunflower-from-one-angle",
+ "order": 882,
+ "minutes": 30,
+ "topic": "displays",
+ "level": "middle",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Tek açıdan ayçiçeği",
+  "en": "A sunflower from one angle"
+ },
+ "summary": {
+  "tr": "Her çekirdek öncekinden aynı açı kadar döner; yarım derece bile çiçeğin sıkı mı seyrek mi olacağını belirler.",
+  "en": "Each seed turns by the same angle from the one before, and half a degree decides whether the flower is packed or full of gaps."
+ },
+ "project": {
+  "format": 1,
+  "name": "A sunflower from one angle",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-830",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "pico",
+    "item": "raspberry-pi/pico",
+    "at": [
+     16.79,
+     1.15
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "screen",
+    "item": "adafruit/gc9a01-round-tft-128",
+    "at": [
+     42.55,
+     -64.16
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "knob",
+    "item": "generic/potentiometer",
+    "at": [
+     79.39,
+     17.81
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 10000
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "j5"
+    ],
+    "to": [
+     "bb",
+     "R+3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "a3"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "R+18"
+    ],
+    "to": [
+     "bb",
+     "L+18"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "j3"
+    ],
+    "to": [
+     "bb",
+     "R-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "L-25"
+    ],
+    "to": [
+     "bb",
+     "L-26"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "L+25"
+    ],
+    "to": [
+     "bb",
+     "L+26"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "screen",
+     "VIN"
+    ],
+    "to": [
+     "bb",
+     "R+14"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "screen",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "R-16"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "j17"
+    ],
+    "to": [
+     "screen",
+     "SCK"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "j16"
+    ],
+    "to": [
+     "screen",
+     "MOSI"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "j19"
+    ],
+    "to": [
+     "screen",
+     "TFT_CS"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "j15"
+    ],
+    "to": [
+     "screen",
+     "DC"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "j14"
+    ],
+    "to": [
+     "screen",
+     "RST"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "j10"
+    ],
+    "to": [
+     "bb",
+     "j27"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "bb",
+     "f27"
+    ],
+    "to": [
+     "bb",
+     "c33"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "bb",
+     "a34"
+    ],
+    "to": [
+     "bb",
+     "L+27"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "bb",
+     "a32"
+    ],
+    "to": [
+     "bb",
+     "L-24"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Yuvarlak ekran",
+    "en": "The round display"
+   },
+   "text": {
+    "tr": "SCK GP18'e, MOSI GP19'a, CS GP17'ye, DC GP20'ye, RST GP21'e gider. Düğmenin orta bacağı GP26'dadır.",
+    "en": "SCK goes to GP18, MOSI to GP19, CS to GP17, DC to GP20 and RST to GP21. The middle leg of the knob is on GP26."
+   },
+   "pins": [
+    [
+     "screen",
+     "SCK"
+    ],
+    [
+     "screen",
+     "MOSI"
+    ],
+    [
+     "screen",
+     "TFT_CS"
+    ],
+    [
+     "screen",
+     "DC"
+    ],
+    [
+     "screen",
+     "RST"
+    ],
+    [
+     "knob",
+     "2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Tek kural",
+    "en": "One rule"
+   },
+   "text": {
+    "tr": "Program 300 çekirdeği ortadan başlayarak dizer. Her çekirdek bir öncekinden aynı açı kadar döner ve biraz dışarı kayar. Uzaklık, sıra numarasının kareköküyle büyür; böylece her çekirdeğe aynı büyüklükte yer düşer.",
+    "en": "The program lays out 300 seeds, starting in the middle. Each one turns by the same angle from the one before and moves out a little. The distance grows with the square root of its number, so that every seed gets the same amount of room."
+   }
+  },
+  {
+   "title": {
+    "tr": "135 dereceye çevir",
+    "en": "Turn to 135 degrees"
+   },
+   "text": {
+    "tr": "Sekiz düz kol ve aralarında koca boşluklar görürsün. 135 derece tam turun 3/8'idir: sekiz çekirdek sonra yine aynı yöne gelirsin. 144 derecede, yani 2/5 turda, beş kol çıkar.",
+    "en": "You see eight straight arms with big gaps between them. 135 degrees is 3/8 of a full turn: eight seeds later you look the same way again. At 144 degrees, which is 2/5 of a turn, there are five arms."
+   },
+   "pins": [
+    [
+     "knob",
+     "2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Şimdi 137,5",
+    "en": "Now 137.5"
+   },
+   "text": {
+    "tr": "Boşluklar kaybolur: altın açı budur ve gerçek ayçiçekleri de onu kullanır. Kenardaki eğri kolları say. Bir yöne 34, öteki yöne 21 ya da 55 kol çıkar; 21 + 34 = 55.",
+    "en": "The gaps are gone: this is the golden angle, and real sunflowers use it too. Count the curved arms at the rim. There are 34 one way and 21 or 55 the other way, and 21 + 34 = 55."
+   }
+  }
+ ],
+ "code": {
+  "tr": "#include <Adafruit_GC9A01A.h>\n#include <SPI.h>\n\nconst int KNOB_PIN = 26;\nconst int SEEDS = 300;\nAdafruit_GC9A01A screen(17, 20, 21);   // CS, DC, RST\nfloat shown = 0;\n\nvoid drawFlower(float angle) {\n  screen.fillScreen(GC9A01A_BLACK);\n  for (int i = 0; i < SEEDS; i++) {\n    float turn = radians(i * angle);\n    float distance = 6.4 * sqrt(i);\n    int x = 120 + distance * cos(turn);\n    int y = 120 + distance * sin(turn);\n    screen.fillCircle(x, y, 4, screen.color565(255, 230 - i / 2, 0));\n  }\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  SPI.setSCK(18);\n  SPI.setTX(19);\n  screen.begin();\n}\n\nvoid loop() {\n  // 130 ile 145 derece arası, yarım derecelik adımlarla\n  float angle = 130 + round(analogRead(KNOB_PIN) / 1023.0 * 30) * 0.5;\n  if (angle != shown) {\n    shown = angle;\n    Serial.print(angle, 1);\n    Serial.println(\" derece\");\n    drawFlower(angle);\n  }\n  delay(50);\n}\n",
+  "en": "#include <Adafruit_GC9A01A.h>\n#include <SPI.h>\n\nconst int KNOB_PIN = 26;\nconst int SEEDS = 300;\nAdafruit_GC9A01A screen(17, 20, 21);   // CS, DC, RST\nfloat shown = 0;\n\nvoid drawFlower(float angle) {\n  screen.fillScreen(GC9A01A_BLACK);\n  for (int i = 0; i < SEEDS; i++) {\n    float turn = radians(i * angle);\n    float distance = 6.4 * sqrt(i);\n    int x = 120 + distance * cos(turn);\n    int y = 120 + distance * sin(turn);\n    screen.fillCircle(x, y, 4, screen.color565(255, 230 - i / 2, 0));\n  }\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  SPI.setSCK(18);\n  SPI.setTX(19);\n  screen.begin();\n}\n\nvoid loop() {\n  // from 130 to 145 degrees in steps of half a degree\n  float angle = 130 + round(analogRead(KNOB_PIN) / 1023.0 * 30) * 0.5;\n  if (angle != shown) {\n    shown = angle;\n    Serial.print(angle, 1);\n    Serial.println(\" degrees\");\n    drawFlower(angle);\n  }\n  delay(50);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Bitki bu açıyı nereden biliyor?",
+    "en": "How does the plant know this angle?"
+   },
+   "answer": {
+    "tr": "Bilmiyor. Her yeni tomurcuk, eski tomurcukların en az sıkıştırdığı yerde büyür. Bu basit kural kendiliğinden 137,5 dereceye varır.",
+    "en": "It does not. Each new bud grows where the older ones push it least. This simple rule ends at 137.5 degrees all by itself."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "knob": {
+     "turned": 0.5
+    }
+   },
+   "run": 1.5,
+   "said": "137.5 degrees",
+   "drawn": {
+    "screen": [
+     48,
+     58
+    ]
+   }
+  },
+  {
+   "hold": {
+    "knob": {
+     "turned": 0.3333
+    }
+   },
+   "run": 1.5,
+   "said": "135.0 degrees",
+   "drawn": {
+    "screen": [
+     30,
+     38
+    ]
+   }
+  },
+  {
+   "hold": {
+    "knob": {
+     "turned": 0.9333
+    }
+   },
+   "run": 1.5,
+   "said": "144.0 degrees",
+   "drawn": {
+    "screen": [
+     26,
+     33
+    ]
+   }
+  }
+ ]
+}

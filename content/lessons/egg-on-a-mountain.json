@@ -1,0 +1,381 @@
+{
+ "id": "egg-on-a-mountain",
+ "order": 758,
+ "minutes": 25,
+ "topic": "sensors",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Dağda yumurta kaç dakika?",
+  "en": "An egg on a mountain"
+ },
+ "summary": {
+  "tr": "Yükseklerde su 100 derecede kaynamaz; hava basıncını ölçen kart, rafadan ve katı yumurtanın süresini ona göre hesaplar.",
+  "en": "High up, water does not boil at 100 degrees. The board measures the air pressure and works out the time for a soft and a hard egg."
+ },
+ "project": {
+  "format": 1,
+  "name": "An egg on a mountain",
+  "items": [
+   {
+    "uid": "metro",
+    "item": "adafruit/metro-m0-express",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     90.08,
+     -0.48
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "air",
+    "item": "generic/gy-bmp280",
+    "at": [
+     132.1,
+     20.33
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "oled",
+    "item": "generic/ssd1306-128x64-i2c",
+    "at": [
+     114.43,
+     67.82
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "metro",
+     "3V3"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "metro",
+     "GND_2"
+    ],
+    "to": [
+     "bb",
+     "L-2"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "a16"
+    ],
+    "to": [
+     "bb",
+     "L+13"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "a17"
+    ],
+    "to": [
+     "bb",
+     "L-14"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "metro",
+     "SCL"
+    ],
+    "to": [
+     "bb",
+     "j4"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "f4"
+    ],
+    "to": [
+     "bb",
+     "e4"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "a4"
+    ],
+    "to": [
+     "bb",
+     "a18"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "metro",
+     "SDA"
+    ],
+    "to": [
+     "bb",
+     "j6"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "f6"
+    ],
+    "to": [
+     "bb",
+     "e6"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "a6"
+    ],
+    "to": [
+     "bb",
+     "a19"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "b18"
+    ],
+    "to": [
+     "oled",
+     "SCL"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "b19"
+    ],
+    "to": [
+     "oled",
+     "SDA"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "L+11"
+    ],
+    "to": [
+     "oled",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "L-10"
+    ],
+    "to": [
+     "oled",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "bb",
+     "a21"
+    ],
+    "to": [
+     "bb",
+     "L-17"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Kaynama, havayla bilek güreşidir",
+    "en": "Boiling is a wrestling match"
+   },
+   "text": {
+    "tr": "Su, buharı üstündeki havayı itebilecek kadar güçlenince kaynar. Deniz kıyısında bunun için 100 derece gerekir. 3000 metrede hava daha az bastırır ve su 90 derecede kaynamaya başlar; ne kadar çok ateş verirsen ver, daha fazla ısınmaz.",
+    "en": "Water boils when its steam is strong enough to push the air away. At sea level that takes 100 degrees. At 3000 metres the air presses less and water boils at 90 degrees, and no matter how big the flame, it does not get any hotter."
+   },
+   "pins": [
+    [
+     "air",
+     "SCL"
+    ],
+    [
+     "air",
+     "SDA"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Yumurta dışarıdan içeri pişer",
+    "en": "An egg cooks from the outside in"
+   },
+   "text": {
+    "tr": "Süre iki şeye bağlıdır: su ne kadar sıcak, sarısı kaç derece olmalı? Rafadan için 65, katı için 77 derece. Su ile hedef arasındaki fark azaldıkça süre birden uzar. Formül orta boy, buzdolabından çıkmış bir yumurta içindir.",
+    "en": "Two things decide the time: how hot is the water, and how hot must the yolk get? 65 degrees for a soft egg, 77 for a hard one. The smaller the gap between water and target, the longer it takes. The formula is for a medium egg straight from the fridge."
+   },
+   "pins": [
+    [
+     "metro",
+     "SCL"
+    ],
+    [
+     "metro",
+     "SDA"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Sensör nerede dursun?",
+    "en": "Where does the sensor go?"
+   },
+   "text": {
+    "tr": "BMP280 havanın basıncını ölçer, tencerenin içini değil. Onu masada, buhardan uzakta tut. Meteoroloji sitelerindeki basınç deniz seviyesine çevrilmiştir; senin mutfağındaki gerçek basınç ondan düşüktür, bu yüzden siteye değil sensöre bak.",
+    "en": "The BMP280 measures the pressure of the air and not inside the pot. Keep it on the table, away from the steam. The pressure on weather sites is converted to sea level; the real one in your kitchen is lower, so trust the sensor and not the site."
+   },
+   "pins": [
+    [
+     "air",
+     "VCC"
+    ],
+    [
+     "air",
+     "GND"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Dağa çık",
+    "en": "Climb the mountain"
+   },
+   "text": {
+    "tr": "Masada basıncı 1013'ten 700'e indir: bu 3000 metredir. Rafadan yumurta 4:54 yerine 6:25, katı yumurta 7:43 yerine 10:47 ister. Kaynar suya yumurtayı kaşıkla bırak, yanında bir yetişkin olsun.",
+    "en": "On the desk lower the pressure from 1013 to 700, which is 3000 metres. A soft egg now takes 6:25 instead of 4:54 and a hard one 10:47 instead of 7:43. Lower the egg into the boiling water with a spoon, and have an adult with you."
+   },
+   "pins": [
+    [
+     "oled",
+     "SCL"
+    ],
+    [
+     "oled",
+     "SDA"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <Wire.h>\n#include <Adafruit_GFX.h>\n#include <Adafruit_SSD1306.h>\n#include <Adafruit_BMP280.h>\n\nAdafruit_SSD1306 screen(128, 64, &Wire, -1);\nAdafruit_BMP280 air;\n\nfloat boilsAt(float hectopascal) {                       // suyun kaynadığı derece\n  return 1730.63 / (8.07131 - log10(hectopascal * 0.750062)) - 233.426;\n}\n\nfloat seconds(float water, float yolk) {                 // 57 gramlık, 4 derecelik yumurta\n  return 401 * log(0.76 * (water - 4) / (water - yolk));\n}\n\nString clockText(float time) {\n  int whole = time;\n  int rest = whole % 60;\n  return String(whole / 60) + (rest < 10 ? \":0\" : \":\") + String(rest);\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  screen.begin(SSD1306_SWITCHCAPVCC, 0x3C);\n  screen.setTextColor(SSD1306_WHITE);\n  if (!air.begin(0x76)) Serial.println(\"Sensör cevap vermiyor\");\n}\n\nvoid loop() {\n  float pressure = air.readPressure() / 100;\n  float water = boilsAt(pressure);\n  String soft = clockText(seconds(water, 65));\n  String hard = water > 80 ? clockText(seconds(water, 77)) : \"olmaz\";\n\n  screen.clearDisplay();\n  screen.setTextSize(1);\n  screen.setCursor(0, 0);\n  screen.print(\"Su \" + String(water, 1) + \" C'de kaynar\");\n  screen.setTextSize(2);\n  screen.setCursor(0, 20);\n  screen.print(\"Rafadan\" + soft);\n  screen.setCursor(0, 44);\n  screen.print(\"Kati   \" + hard);\n  screen.display();\n  Serial.println(String(pressure, 0) + \" hPa, \" + String(water, 1) + \" C, rafadan \" + soft + \", katı \" + hard);\n  delay(1000);\n}\n",
+  "en": "#include <Wire.h>\n#include <Adafruit_GFX.h>\n#include <Adafruit_SSD1306.h>\n#include <Adafruit_BMP280.h>\n\nAdafruit_SSD1306 screen(128, 64, &Wire, -1);\nAdafruit_BMP280 air;\n\nfloat boilsAt(float hectopascal) {                       // where water boils\n  return 1730.63 / (8.07131 - log10(hectopascal * 0.750062)) - 233.426;\n}\n\nfloat seconds(float water, float yolk) {                 // an egg of 57 grams at 4 degrees\n  return 401 * log(0.76 * (water - 4) / (water - yolk));\n}\n\nString clockText(float time) {\n  int whole = time;\n  int rest = whole % 60;\n  return String(whole / 60) + (rest < 10 ? \":0\" : \":\") + String(rest);\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  screen.begin(SSD1306_SWITCHCAPVCC, 0x3C);\n  screen.setTextColor(SSD1306_WHITE);\n  if (!air.begin(0x76)) Serial.println(\"The sensor does not answer\");\n}\n\nvoid loop() {\n  float pressure = air.readPressure() / 100;\n  float water = boilsAt(pressure);\n  String soft = clockText(seconds(water, 65));\n  String hard = water > 80 ? clockText(seconds(water, 77)) : \"never\";\n\n  screen.clearDisplay();\n  screen.setTextSize(1);\n  screen.setCursor(0, 0);\n  screen.print(\"Water boils at \" + String(water, 1) + \"C\");\n  screen.setTextSize(2);\n  screen.setCursor(0, 20);\n  screen.print(\"Soft  \" + soft);\n  screen.setCursor(0, 44);\n  screen.print(\"Hard  \" + hard);\n  screen.display();\n  Serial.println(String(pressure, 0) + \" hPa, \" + String(water, 1) + \" C, soft \" + soft + \", hard \" + hard);\n  delay(1000);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Everest'in tepesinde basınç 337 hPa. Orada katı yumurta pişer mi?",
+    "en": "On top of Everest the pressure is 337 hPa. Can you hard-boil an egg there?"
+   },
+   "answer": {
+    "tr": "Hayır. Su orada 72 derecede kaynar, sarısının istediği 77 dereceye hiç ulaşamaz; bütün gün kaynatsan da katılaşmaz. Dağcılar bu yüzden düdüklü tencere kullanır: kapak basıncı artırır, su daha sıcakken kaynar.",
+    "en": "No. Water boils at 72 degrees there and never reaches the 77 degrees that the yolk needs, not even if you boil it all day. That is why climbers use pressure cookers: the lid raises the pressure, and the water gets hotter before it boils."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "air": {
+     "sense": {
+      "hectopascal": 1013
+     }
+    }
+   },
+   "run": 1.5,
+   "said": "1013 hPa, 100.0 C, soft 4:54, hard 7:43",
+   "drawn": {
+    "oled": [
+     5,
+     30
+    ]
+   }
+  },
+  {
+   "hold": {
+    "air": {
+     "sense": {
+      "hectopascal": 700
+     }
+    }
+   },
+   "run": 1.5,
+   "said": "700 hPa, 90.0 C, soft 6:25, hard 10:47",
+   "changed": [
+    "oled"
+   ]
+  },
+  {
+   "hold": {
+    "air": {
+     "sense": {
+      "hectopascal": 337
+     }
+    }
+   },
+   "run": 1.5,
+   "said": "hard never"
+  }
+ ]
+}

@@ -1,0 +1,362 @@
+{
+ "id": "count-your-breath",
+ "order": 755,
+ "minutes": 25,
+ "topic": "sensors",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Dakikada kaç nefes?",
+  "en": "How many breaths a minute?"
+ },
+ "summary": {
+  "tr": "Burnunun altındaki minik sıcaklık sensörü verdiğin her nefesi hisseder ve dakikada kaç kez soluduğunu sayar.",
+  "en": "A tiny temperature sensor under your nose feels each breath you let out and counts how often you breathe in a minute."
+ },
+ "project": {
+  "format": 1,
+  "name": "How many breaths a minute?",
+  "items": [
+   {
+    "uid": "beetle",
+    "item": "dfrobot/beetle-rp2040",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bead",
+    "item": "joy-it/ky-013",
+    "at": [
+     4.5,
+     52.9
+    ],
+    "rot": 180
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "beetle",
+     "GND_2"
+    ],
+    "to": [
+     "bead",
+     "-"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "beetle",
+     "3V3"
+    ],
+    "to": [
+     "bead",
+     "+"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "beetle",
+     "GP29"
+    ],
+    "to": [
+     "bead",
+     "S"
+    ],
+    "color": "green"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Nefes verince ısınır",
+    "en": "Breathing out warms it"
+   },
+   "text": {
+    "tr": "Ciğerinden çıkan hava yaklaşık 34 derecedir, oda 22. Modüldeki minik boncuk bir termistördür: ısınınca direnci azalır. Onu üst dudağının üstüne, burnunun altına tut; ağzına alma ve bandı kimsenin burnuna yapıştırma.",
+    "en": "The air from your lungs has about 34 degrees, the room 22. The tiny bead on the module is a thermistor: its resistance falls as it gets warm. Hold it above your upper lip, below your nose. Do not put it in your mouth and do not tape it to anybody."
+   },
+   "pins": [
+    [
+     "bead",
+     "S"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Sabit bir sınır işe yaramaz",
+    "en": "A fixed limit does not work"
+   },
+   "text": {
+    "tr": "\"32 derecenin üstü nefestir\" desek, soğuk odada hiç sayamaz, yazın hep sayardı. Program bunun yerine son birkaç saniyenin ortalamasını izler. Ortalamanın üstüne çıkınca nefes veriyorsun, altına inince alıyorsun.",
+    "en": "With \"above 32 degrees is a breath\" it would count nothing in a cold room and everything in summer. Instead the program follows the average of the last few seconds. Above the average you breathe out, below it you breathe in."
+   },
+   "pins": [
+    [
+     "beetle",
+     "GP29"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Nefeslerin arası",
+    "en": "The time between breaths"
+   },
+   "text": {
+    "tr": "Bir dakika beklemeye gerek yok. Program son beş nefesin başladığı anları tutar: dört aralık 12 saniye sürdüyse bir aralık 3 saniyedir, dakikada 20 eder. Otururken yetişkinler 12 ile 20 arası, çocuklar biraz daha sık solur.",
+    "en": "There is no need to wait a minute. The program keeps the moments when the last five breaths began: if four gaps took 12 seconds, one is 3 seconds, and that makes 20 a minute. Adults at rest take 12 to 20 breaths, children a few more."
+   },
+   "pins": [
+    [
+     "bead",
+     "+"
+    ],
+    [
+     "bead",
+     "-"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Solu ve say",
+    "en": "Breathe and count"
+   },
+   "text": {
+    "tr": "Masada sıcaklığı 1,5 saniyede bir 30 ile 33 arasında değiştir. Karttaki yeşil ışık nefes verirken yanar. Gerçek boncuk birkaç saniye geriden gelir, bu yüzden dalga küçüktür; yarım derece bile yeter. Bu bir oyundur, hasta izlemek için kullanılmaz.",
+    "en": "On the desk change the temperature between 30 and 33 every 1.5 seconds. The green light on the board is on while you breathe out. A real bead lags a few seconds behind, so the wave is small, but half a degree is enough. This is for fun and not for watching a sick person."
+   },
+   "pins": [
+    [
+     "beetle",
+     "3V3"
+    ],
+    [
+     "beetle",
+     "GND_2"
+    ]
+   ]
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "from machine import ADC, Pin\nimport math\nimport time\n\nbead = ADC(29)\nlight = Pin(13, Pin.OUT)\n\n\ndef celsius():\n    share = sum(bead.read_u16() for _ in range(16)) / 16 / 65535\n    ohms = 10000 * share / (1 - share)\n    return 1 / (1 / 298.15 + math.log(ohms / 10000) / 3950) - 273.15\n\n\naverage = celsius()\nbreathing_out = False\nstarts = []                         # son nefeslerin başladığı anlar\n\nwhile True:\n    now = celsius()\n    average += (now - average) * 0.01       # yavaş izler: yaklaşık 5 saniye\n\n    if not breathing_out and now > average + 0.1:\n        breathing_out = True\n        starts.append(time.ticks_ms())\n        starts = starts[-5:]\n        if len(starts) == 5:\n            gap = time.ticks_diff(starts[4], starts[0]) / 4000\n            print(\"Dakikada %.0f nefes\" % (60 / gap))\n    elif breathing_out and now < average - 0.1:\n        breathing_out = False\n\n    light.value(breathing_out)\n    time.sleep_ms(50)\n",
+  "en": "from machine import ADC, Pin\nimport math\nimport time\n\nbead = ADC(29)\nlight = Pin(13, Pin.OUT)\n\n\ndef celsius():\n    share = sum(bead.read_u16() for _ in range(16)) / 16 / 65535\n    ohms = 10000 * share / (1 - share)\n    return 1 / (1 / 298.15 + math.log(ohms / 10000) / 3950) - 273.15\n\n\naverage = celsius()\nbreathing_out = False\nstarts = []                         # when the last breaths began\n\nwhile True:\n    now = celsius()\n    average += (now - average) * 0.01       # follows slowly: about 5 seconds\n\n    if not breathing_out and now > average + 0.1:\n        breathing_out = True\n        starts.append(time.ticks_ms())\n        starts = starts[-5:]\n        if len(starts) == 5:\n            gap = time.ticks_diff(starts[4], starts[0]) / 4000\n            print(\"%.0f breaths a minute\" % (60 / gap))\n    elif breathing_out and now < average - 0.1:\n        breathing_out = False\n\n    light.value(breathing_out)\n    time.sleep_ms(50)\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Programda niçin 0,1 derecelik pay var?",
+    "en": "Why does the program leave a margin of 0.1 degrees?"
+   },
+   "answer": {
+    "tr": "Ölçüm hep biraz titrer. Pay olmasaydı ortalamanın tam üstünde titreyen sıcaklık bir nefesi beş nefes sayardı. Yukarı ve aşağı için ayrı sınır koymaya histerezis denir.",
+    "en": "Every reading trembles a little. Without the margin, a temperature that trembles around the average would count one breath as five. Having one limit for up and another for down is called hysteresis."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "bead": {
+     "sense": {
+      "celsius": 30
+     }
+    }
+   },
+   "run": 1,
+   "unsaid": "breaths",
+   "lit": {
+    "beetle.GP13": false
+   }
+  },
+  {
+   "hold": {
+    "bead": {
+     "sense": {
+      "celsius": 33
+     }
+    }
+   },
+   "run": 1.5,
+   "lit": {
+    "beetle.GP13": true
+   }
+  },
+  {
+   "hold": {
+    "bead": {
+     "sense": {
+      "celsius": 30
+     }
+    }
+   },
+   "run": 1.5,
+   "lit": {
+    "beetle.GP13": false
+   }
+  },
+  {
+   "hold": {
+    "bead": {
+     "sense": {
+      "celsius": 33
+     }
+    }
+   },
+   "run": 1.5
+  },
+  {
+   "hold": {
+    "bead": {
+     "sense": {
+      "celsius": 30
+     }
+    }
+   },
+   "run": 1.5
+  },
+  {
+   "hold": {
+    "bead": {
+     "sense": {
+      "celsius": 33
+     }
+    }
+   },
+   "run": 1.5
+  },
+  {
+   "hold": {
+    "bead": {
+     "sense": {
+      "celsius": 30
+     }
+    }
+   },
+   "run": 1.5
+  },
+  {
+   "hold": {
+    "bead": {
+     "sense": {
+      "celsius": 33
+     }
+    }
+   },
+   "run": 1.5
+  },
+  {
+   "hold": {
+    "bead": {
+     "sense": {
+      "celsius": 30
+     }
+    }
+   },
+   "run": 1.5
+  },
+  {
+   "hold": {
+    "bead": {
+     "sense": {
+      "celsius": 33
+     }
+    }
+   },
+   "run": 1,
+   "said": "20 breaths a minute"
+  },
+  {
+   "hold": {
+    "bead": {
+     "sense": {
+      "celsius": 30
+     }
+    }
+   },
+   "run": 1
+  },
+  {
+   "hold": {
+    "bead": {
+     "sense": {
+      "celsius": 33
+     }
+    }
+   },
+   "run": 1
+  },
+  {
+   "hold": {
+    "bead": {
+     "sense": {
+      "celsius": 30
+     }
+    }
+   },
+   "run": 1
+  },
+  {
+   "hold": {
+    "bead": {
+     "sense": {
+      "celsius": 33
+     }
+    }
+   },
+   "run": 1
+  },
+  {
+   "hold": {
+    "bead": {
+     "sense": {
+      "celsius": 30
+     }
+    }
+   },
+   "run": 1
+  },
+  {
+   "hold": {
+    "bead": {
+     "sense": {
+      "celsius": 33
+     }
+    }
+   },
+   "run": 1
+  },
+  {
+   "hold": {
+    "bead": {
+     "sense": {
+      "celsius": 30
+     }
+    }
+   },
+   "run": 1
+  },
+  {
+   "hold": {
+    "bead": {
+     "sense": {
+      "celsius": 33
+     }
+    }
+   },
+   "run": 1,
+   "said": "30 breaths a minute"
+  }
+ ]
+}

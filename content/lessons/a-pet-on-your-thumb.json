@@ -1,0 +1,231 @@
+{
+ "id": "a-pet-on-your-thumb",
+ "order": 702,
+ "minutes": 25,
+ "topic": "displays",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Başparmakta evcil hayvan",
+  "en": "A pet on your thumb"
+ },
+ "summary": {
+  "tr": "Başparmak kadar kartta yaşayan bir yüz: acıkır, mama verince sevinir, fazla mama verirsen dilini çıkarır.",
+  "en": "A face that lives on a board the size of a thumb: it gets hungry, is happy when you feed it and sticks out its tongue if you feed it too much."
+ },
+ "project": {
+  "format": 1,
+  "name": "A pet on your thumb",
+  "items": [
+   {
+    "uid": "c3",
+    "item": "generic/esp32-c3-oled-042",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     42,
+     -15.4
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "feed",
+    "item": "generic/push-button-6mm",
+    "at": [
+     59.27,
+     7.59
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "c3",
+     "GPIO1"
+    ],
+    "to": [
+     "bb",
+     "a6"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "c3",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "j8"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Neden bu kart?",
+    "en": "Why this board?"
+   },
+   "text": {
+    "tr": "Ekranı üstünde olan en küçük kartlardan biri: 18 x 23,5 mm. Aynı yüz Uno'nun yanında ayrı bir ekran ve dört kablo ister, cebe de sığmaz.",
+    "en": "It is one of the smallest boards with a display on it: 18 x 23.5 mm. Beside an Uno the same face needs a separate display and four wires, and it fits into no pocket."
+   },
+   "pins": [
+    [
+     "c3",
+     "GPIO5"
+    ],
+    [
+     "c3",
+     "GPIO6"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Mama düğmesi",
+    "en": "The food button"
+   },
+   "text": {
+    "tr": "Düğmenin sol bacakları GPIO1'e, sağ bacakları GND'ye gider. Basınca iki yan birleşir ve pin LOW olur. Kartın öbür pinlerinden GPIO5 ve GPIO6'ya bir şey takma, ekran oradan konuşur.",
+    "en": "The left legs of the button go to GPIO1, the right ones to GND. A press joins the two sides and the pin reads LOW. Keep GPIO5 and GPIO6 free: the display talks there."
+   },
+   "pins": [
+    [
+     "feed",
+     "1"
+    ],
+    [
+     "feed",
+     "3"
+    ],
+    [
+     "c3",
+     "GPIO1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Ekran 72 x 40 nokta",
+    "en": "The display has 72 x 40 dots"
+   },
+   "text": {
+    "tr": "Çip 128 x 64 noktaya kadar sürer, camda ise yalnız ortadaki 72 x 40 nokta vardır. U8g2 kütüphanesinin 72X40 adlı satırı kaymayı kendi hesaplar. Başka bir kütüphaneyle resim köşeye kaçabilir.",
+    "en": "The chip can drive 128 x 64 dots, but the glass has only the 72 x 40 in the middle. The line of the U8g2 library with 72X40 in its name takes care of the shift. With another library the picture can slip into a corner."
+   },
+   "pins": [
+    [
+     "c3",
+     "GPIO5"
+    ],
+    [
+     "c3",
+     "GPIO6"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Açlık bir sayıdır",
+    "en": "Hunger is a number"
+   },
+   "text": {
+    "tr": "hunger her saniye bir artar, mama onu 6 azaltır. 10'u geçince ağız aşağı bükülür. Deneyebilesin diye hızlıdır; gerçek bir evcil hayvan için bir saniyeyi yarım saat yap.",
+    "en": "hunger grows by one each second, and food takes 6 away. Above 10 the mouth turns down. It is fast so that you can try it; for a real pet turn one second into half an hour."
+   },
+   "pins": [
+    [
+     "c3",
+     "GPIO1"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <Wire.h>\n#include <U8g2lib.h>\n\nU8G2_SSD1306_72X40_ER_F_HW_I2C screen(U8G2_R0, U8X8_PIN_NONE, 6, 5);\n\nconst int FEED = 1;\nconst unsigned long HUNGRIER = 1000;      // kaç ms sonra açlık bir artar\nint hunger = 4;\nunsigned long lastTime;\nbool wasPressed;\nunsigned long tongueUntil;\n\nvoid drawFace() {\n  screen.clearBuffer();\n  bool blink = millis() % 3000 < 150;\n  for (int x = 20; x <= 52; x += 32) {\n    if (blink) screen.drawHLine(x - 5, 14, 11);\n    else screen.drawDisc(x, 14, 5);\n  }\n  if (millis() < tongueUntil) {\n    screen.drawHLine(26, 28, 21);\n    screen.drawBox(33, 29, 8, 9);\n  } else if (hunger > 10) {\n    screen.drawCircle(36, 38, 10, U8G2_DRAW_UPPER_LEFT | U8G2_DRAW_UPPER_RIGHT);\n  } else {\n    screen.drawCircle(36, 24, 12, U8G2_DRAW_LOWER_LEFT | U8G2_DRAW_LOWER_RIGHT);\n  }\n  screen.sendBuffer();\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(FEED, INPUT_PULLUP);\n  screen.begin();\n}\n\nvoid loop() {\n  if (millis() - lastTime >= HUNGRIER) {\n    lastTime += HUNGRIER;\n    hunger++;\n    if (hunger == 11) Serial.println(\"Acıktım\");\n  }\n\n  bool pressed = digitalRead(FEED) == LOW;\n  if (pressed && !wasPressed) {\n    if (hunger < 6) {\n      tongueUntil = millis() + 1500;\n      Serial.println(\"Doydum\");\n    } else {\n      hunger -= 6;\n      Serial.println(\"Mmm\");\n    }\n  }\n  wasPressed = pressed;\n  drawFace();\n  delay(50);\n}\n",
+  "en": "#include <Wire.h>\n#include <U8g2lib.h>\n\nU8G2_SSD1306_72X40_ER_F_HW_I2C screen(U8G2_R0, U8X8_PIN_NONE, 6, 5);\n\nconst int FEED = 1;\nconst unsigned long HUNGRIER = 1000;      // ms until hunger grows by one\nint hunger = 4;\nunsigned long lastTime;\nbool wasPressed;\nunsigned long tongueUntil;\n\nvoid drawFace() {\n  screen.clearBuffer();\n  bool blink = millis() % 3000 < 150;\n  for (int x = 20; x <= 52; x += 32) {\n    if (blink) screen.drawHLine(x - 5, 14, 11);\n    else screen.drawDisc(x, 14, 5);\n  }\n  if (millis() < tongueUntil) {\n    screen.drawHLine(26, 28, 21);\n    screen.drawBox(33, 29, 8, 9);\n  } else if (hunger > 10) {\n    screen.drawCircle(36, 38, 10, U8G2_DRAW_UPPER_LEFT | U8G2_DRAW_UPPER_RIGHT);\n  } else {\n    screen.drawCircle(36, 24, 12, U8G2_DRAW_LOWER_LEFT | U8G2_DRAW_LOWER_RIGHT);\n  }\n  screen.sendBuffer();\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(FEED, INPUT_PULLUP);\n  screen.begin();\n}\n\nvoid loop() {\n  if (millis() - lastTime >= HUNGRIER) {\n    lastTime += HUNGRIER;\n    hunger++;\n    if (hunger == 11) Serial.println(\"I am hungry\");\n  }\n\n  bool pressed = digitalRead(FEED) == LOW;\n  if (pressed && !wasPressed) {\n    if (hunger < 6) {\n      tongueUntil = millis() + 1500;\n      Serial.println(\"I am full\");\n    } else {\n      hunger -= 6;\n      Serial.println(\"Yum\");\n    }\n  }\n  wasPressed = pressed;\n  drawFace();\n  delay(50);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Kartı kapatınca hayvan ne olur?",
+    "en": "What happens to the pet without power?"
+   },
+   "answer": {
+    "tr": "Değişkenler silinir, açlık yine 4'ten başlar. Kapalıyken de acıksın istersen sayıyı Preferences kütüphanesiyle saklayabilir, aradan geçen zamanı da internetten öğrenebilirsin; kartta WiFi var.",
+    "en": "The variables are wiped and hunger starts at 4 again. To let it grow hungry while it is off, you could store the number with the Preferences library and learn the time that has passed from the internet; the board has WiFi."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 1,
+   "drawn": {
+    "c3": [
+     4,
+     15
+    ]
+   },
+   "unsaid": "hungry"
+  },
+  {
+   "hold": {
+    "feed": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.2,
+   "said": "I am full",
+   "changed": [
+    "c3"
+   ]
+  },
+  {
+   "hold": {
+    "feed": {
+     "closed": []
+    }
+   },
+   "run": 2.5,
+   "changed": [
+    "c3"
+   ]
+  },
+  {
+   "run": 4,
+   "said": "I am hungry",
+   "changed": [
+    "c3"
+   ]
+  },
+  {
+   "hold": {
+    "feed": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.2,
+   "said": "Yum",
+   "unsaid": "full",
+   "changed": [
+    "c3"
+   ]
+  }
+ ]
+}

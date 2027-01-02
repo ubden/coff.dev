@@ -1,0 +1,530 @@
+{
+ "id": "four-letter-flash-cards",
+ "order": 766,
+ "minutes": 35,
+ "topic": "displays",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Dört harflik kelime kartları",
+  "en": "Four-letter flash cards"
+ },
+ "summary": {
+  "tr": "Gösterge Türkçe bir kelime yazar, düğme İngilizcesini açar; bilemediğin kelime destenin altına döner.",
+  "en": "The display shows a Turkish word and a button turns it into English; a word you did not know goes back under the pile."
+ },
+ "project": {
+  "format": 1,
+  "name": "Four-letter flash cards",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "esp",
+    "item": "doit/esp32-devkit-v1",
+    "at": [
+     13.835,
+     -62.14
+    ],
+    "rot": 90
+   },
+   {
+    "uid": "letters",
+    "item": "adafruit/featherwing-alphanumeric-054",
+    "at": [
+     108,
+     21.72
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "turn",
+    "item": "generic/push-button-6mm",
+    "at": [
+     17.27,
+     22.99
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "known",
+    "item": "generic/push-button-6mm",
+    "at": [
+     47.75,
+     22.99
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "esp",
+     "3V3"
+    ],
+    "to": [
+     "bb",
+     "R+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "esp",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "R-2"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "L+23"
+    ],
+    "to": [
+     "bb",
+     "R+23"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "L-24"
+    ],
+    "to": [
+     "bb",
+     "R-24"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "esp",
+     "D18"
+    ],
+    "to": [
+     "bb",
+     "j6"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "esp",
+     "D19"
+    ],
+    "to": [
+     "bb",
+     "j18"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "a8"
+    ],
+    "to": [
+     "bb",
+     "L-7"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "a20"
+    ],
+    "to": [
+     "bb",
+     "L-17"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "esp",
+     "D21"
+    ],
+    "to": [
+     "letters",
+     "SDA"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "esp",
+     "D22"
+    ],
+    "to": [
+     "letters",
+     "SCL"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "L+25"
+    ],
+    "to": [
+     "letters",
+     "3V"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "L-25"
+    ],
+    "to": [
+     "letters",
+     "GND"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "14 çizgili harfler",
+    "en": "Letters out of 14 bars"
+   },
+   "text": {
+    "tr": "Saatlerdeki 7 çizgiyle K, M, V ya da W yazılamaz. Bu göstergenin her harfinde 14 çizgi vardır; eğik olanlar sayesinde bütün büyük harfler çıkar.",
+    "en": "The 7 bars of a clock cannot write K, M, V or W. Each letter of this display has 14 bars, and the slanted ones make every capital letter possible."
+   },
+   "pins": [
+    [
+     "letters",
+     "3V"
+    ],
+    [
+     "letters",
+     "GND"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "İki tel, 60 ışık",
+    "en": "Two wires, 60 lights"
+   },
+   "text": {
+    "tr": "SDA D21'e, SCL D22'ye gider. Her harfin 14 çizgisi ve bir noktası var: 4 x 15 = 60 ışık. Arkadaki HT16K33 çipi onları hızla sırayla yakar; kart yalnız hangilerinin yanacağını yazar.",
+    "en": "SDA goes to D21 and SCL to D22. Each letter has 14 bars and a dot: 4 x 15 = 60 lights. The chip HT16K33 on the back lights them in quick turns; the board only writes which ones should be on."
+   },
+   "pins": [
+    [
+     "letters",
+     "SDA"
+    ],
+    [
+     "letters",
+     "SCL"
+    ],
+    [
+     "esp",
+     "D21"
+    ],
+    [
+     "esp",
+     "D22"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "İki düğme",
+    "en": "Two buttons"
+   },
+   "text": {
+    "tr": "Soldaki kartı çevirir: önce Türkçe, sonra İngilizce. Sağdaki \"bildim\" demektir. İki düğme de D18 ve D19'u GND'ye çeker.",
+    "en": "The left one turns the card: first Turkish, then English. The right one means \"I knew it\". Both buttons pull their pins, D18 and D19, to GND."
+   },
+   "pins": [
+    [
+     "turn",
+     "1"
+    ],
+    [
+     "turn",
+     "2"
+    ],
+    [
+     "known",
+     "1"
+    ],
+    [
+     "known",
+     "2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Deste bir kuyruktur",
+    "en": "The pile is a queue"
+   },
+   "text": {
+    "tr": "Bildiğin kart desteden çıkar. Kartı açıp yeniden soldaki düğmeye basarsan bilmemişsin demektir: kart en alta gider ve sırası gelince yine sorulur. Böylece en çok zor kelimelerle çalışırsın.",
+    "en": "A card you know leaves the pile. Turn a card and press the left button once more, and it means you did not know it: the card goes to the bottom and comes again later. That way you practise the hard words most."
+   },
+   "pins": [
+    [
+     "esp",
+     "D18"
+    ],
+    [
+     "esp",
+     "D19"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <Wire.h>\n#include <Adafruit_GFX.h>\n#include <Adafruit_LEDBackpack.h>\n\nAdafruit_AlphaNum4 letters;\n\nconst int TURN = 18;\nconst int KNOWN = 19;\n\nstruct Card { const char* front; const char* back; };\nconst Card CARDS[] = {\n  {\"KAPI\", \"DOOR\"}, {\"AY\", \"MOON\"}, {\"KAR\", \"SNOW\"}, {\"ARI\", \"BEE\"},\n  {\"YOL\", \"ROAD\"}, {\"AYI\", \"BEAR\"}, {\"TOP\", \"BALL\"}, {\"KOL\", \"ARM\"},\n};\nconst int COUNT = sizeof(CARDS) / sizeof(CARDS[0]);\n\nint pile[COUNT];                       // destedeki kartlar, 0 en üstte\nint left = 0;\nbool open = false;\n\nvoid write(const char* word) {\n  letters.clear();\n  for (int i = 0; i < 4 && word[i]; i++) letters.writeDigitAscii(i, word[i]);\n  letters.writeDisplay();\n  Serial.println(word);\n}\n\nvoid newPile() {\n  for (int i = 0; i < COUNT; i++) pile[i] = i;\n  for (int i = COUNT - 1; i > 0; i--) {          // karıştır\n    int other = random(i + 1);\n    int card = pile[i];\n    pile[i] = pile[other];\n    pile[other] = card;\n  }\n  left = COUNT;\n  open = false;\n  write(CARDS[pile[0]].front);\n}\n\n// Üstteki kartı alır; bilinmediyse en alta koyar\nvoid nextCard(bool known) {\n  int card = pile[0];\n  for (int i = 1; i < left; i++) pile[i - 1] = pile[i];\n  if (known) left--;\n  else pile[left - 1] = card;\n  Serial.printf(\"kalan: %d\\n\", left);\n  open = false;\n  write(left ? CARDS[pile[0]].front : \"OLDU\");\n}\n\nbool pressed(int pin) {\n  if (digitalRead(pin) == HIGH) return false;\n  delay(20);\n  while (digitalRead(pin) == LOW) delay(5);\n  delay(20);\n  return true;\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(TURN, INPUT_PULLUP);\n  pinMode(KNOWN, INPUT_PULLUP);\n  letters.begin(0x70);\n  letters.setBrightness(6);\n  newPile();\n}\n\nvoid loop() {\n  if (pressed(TURN)) {\n    if (!left) newPile();\n    else if (open) nextCard(false);\n    else {\n      open = true;\n      write(CARDS[pile[0]].back);\n    }\n  }\n  if (left && pressed(KNOWN)) nextCard(true);\n}\n",
+  "en": "#include <Wire.h>\n#include <Adafruit_GFX.h>\n#include <Adafruit_LEDBackpack.h>\n\nAdafruit_AlphaNum4 letters;\n\nconst int TURN = 18;\nconst int KNOWN = 19;\n\nstruct Card { const char* front; const char* back; };\nconst Card CARDS[] = {\n  {\"KAPI\", \"DOOR\"}, {\"AY\", \"MOON\"}, {\"KAR\", \"SNOW\"}, {\"ARI\", \"BEE\"},\n  {\"YOL\", \"ROAD\"}, {\"AYI\", \"BEAR\"}, {\"TOP\", \"BALL\"}, {\"KOL\", \"ARM\"},\n};\nconst int COUNT = sizeof(CARDS) / sizeof(CARDS[0]);\n\nint pile[COUNT];                       // the cards of the pile, 0 on top\nint left = 0;\nbool open = false;\n\nvoid write(const char* word) {\n  letters.clear();\n  for (int i = 0; i < 4 && word[i]; i++) letters.writeDigitAscii(i, word[i]);\n  letters.writeDisplay();\n  Serial.println(word);\n}\n\nvoid newPile() {\n  for (int i = 0; i < COUNT; i++) pile[i] = i;\n  for (int i = COUNT - 1; i > 0; i--) {          // shuffle\n    int other = random(i + 1);\n    int card = pile[i];\n    pile[i] = pile[other];\n    pile[other] = card;\n  }\n  left = COUNT;\n  open = false;\n  write(CARDS[pile[0]].front);\n}\n\n// Takes the top card and puts it at the bottom if it was not known\nvoid nextCard(bool known) {\n  int card = pile[0];\n  for (int i = 1; i < left; i++) pile[i - 1] = pile[i];\n  if (known) left--;\n  else pile[left - 1] = card;\n  Serial.printf(\"left: %d\\n\", left);\n  open = false;\n  write(left ? CARDS[pile[0]].front : \"DONE\");\n}\n\nbool pressed(int pin) {\n  if (digitalRead(pin) == HIGH) return false;\n  delay(20);\n  while (digitalRead(pin) == LOW) delay(5);\n  delay(20);\n  return true;\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(TURN, INPUT_PULLUP);\n  pinMode(KNOWN, INPUT_PULLUP);\n  letters.begin(0x70);\n  letters.setBrightness(6);\n  newPile();\n}\n\nvoid loop() {\n  if (pressed(TURN)) {\n    if (!left) newPile();\n    else if (open) nextCard(false);\n    else {\n      open = true;\n      write(CARDS[pile[0]].back);\n    }\n  }\n  if (left && pressed(KNOWN)) nextCard(true);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Listede neden KUŞ ve GEMİ yok?",
+    "en": "Why are the Turkish words KUŞ and GEMİ not in the list?"
+   },
+   "answer": {
+    "tr": "14 çizgiyle Ş'nin kuyruğu ve İ'nin noktası çizilemez; KUS ve GEMI yanlış okunur. Listede yalnız bu harfleri istemeyen kelimeler var.",
+    "en": "14 bars cannot draw the tail of Ş or the dot of İ, and KUS or GEMI would be read wrongly. The list only has words that do not need these letters."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.3
+  },
+  {
+   "hold": {
+    "turn": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1,
+   "unsaid": "left"
+  },
+  {
+   "hold": {
+    "turn": {}
+   },
+   "run": 0.1,
+   "unsaid": "left"
+  },
+  {
+   "hold": {
+    "turn": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "turn": {}
+   },
+   "run": 0.1,
+   "said": "left: 8"
+  },
+  {
+   "hold": {
+    "known": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "known": {}
+   },
+   "run": 0.1,
+   "said": "left: 7"
+  },
+  {
+   "hold": {
+    "known": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "known": {}
+   },
+   "run": 0.1,
+   "said": "left: 6"
+  },
+  {
+   "hold": {
+    "known": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "known": {}
+   },
+   "run": 0.1,
+   "said": "left: 5"
+  },
+  {
+   "hold": {
+    "known": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "known": {}
+   },
+   "run": 0.1,
+   "said": "left: 4"
+  },
+  {
+   "hold": {
+    "known": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "known": {}
+   },
+   "run": 0.1,
+   "said": "left: 3"
+  },
+  {
+   "hold": {
+    "known": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "known": {}
+   },
+   "run": 0.1,
+   "said": "left: 2"
+  },
+  {
+   "hold": {
+    "known": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "known": {}
+   },
+   "run": 0.1,
+   "said": "left: 1"
+  },
+  {
+   "hold": {
+    "known": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "known": {}
+   },
+   "run": 0.1,
+   "said": [
+    "left: 0",
+    "DONE"
+   ],
+   "lit": {
+    "letters.0a": true,
+    "letters.1e": true,
+    "letters.2a": false,
+    "letters.2b": true,
+    "letters.3b": false,
+    "letters.3e": true
+   }
+  },
+  {
+   "hold": {
+    "turn": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "turn": {}
+   },
+   "run": 0.1,
+   "unsaid": "DONE"
+  }
+ ]
+}

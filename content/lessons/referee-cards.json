@@ -1,0 +1,152 @@
+{
+ "id": "referee-cards",
+ "order": 706,
+ "minutes": 20,
+ "topic": "displays",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Hakemin kartları",
+  "en": "The cards of a referee"
+ },
+ "summary": {
+  "tr": "Bileğindeki ekran bir düğmeyle sarı, öbürüyle kırmızı olur ve kartın maçın hangi dakikasında çıktığını yazar.",
+  "en": "The display on your wrist turns yellow with one button and red with the other, and notes the minute of the match in which you showed the card."
+ },
+ "project": {
+  "format": 1,
+  "name": "The cards of a referee",
+  "items": [
+   {
+    "uid": "stick",
+    "item": "m5stack/stickc-plus2",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 90
+   }
+  ],
+  "wires": []
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Neden bu kart?",
+    "en": "Why this board?"
+   },
+   "text": {
+    "tr": "Ekran, pil, üç düğme ve kutu tek parça; bileğe takmak için kayışı ayrıca satılır. Uno ile aynı şeyi yapsan sahada bir avuç kablo taşırdın.",
+    "en": "Display, battery, three buttons and a case are one piece, and a strap for the wrist is sold for it. With an Uno you would carry a handful of wires across the pitch."
+   }
+  },
+  {
+   "title": {
+    "tr": "Gücü elinde tut",
+    "en": "Hold on to your power"
+   },
+   "text": {
+    "tr": "Kart pille çalışırken açma düğmesini bırakınca söner. Programın ilk işi GPIO4'ü HIGH yapmaktır: pil o andan sonra bağlı kalır. USB takılıyken bunu unuttuğunu fark etmezsin.",
+    "en": "On its battery the board goes dark as soon as you let go of the power button. The first thing the program does is to set GPIO4 HIGH, and from then on the battery stays connected. While USB is connected you would not notice that you forgot it."
+   },
+   "pins": [
+    [
+     "stick",
+     "BAT"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Kartı göster",
+    "en": "Show a card"
+   },
+   "text": {
+    "tr": "Öndeki büyük düğme (GPIO37) sarı, yandaki (GPIO39) kırmızı gösterir. Kart 3 saniye bütün ekranı kaplar, sonra süre geri gelir.",
+    "en": "The big button on the front (GPIO37) shows yellow, the one on the side (GPIO39) red. The card fills the whole display for 3 seconds, then the time comes back."
+   }
+  },
+  {
+   "title": {
+    "tr": "Dakikayı doğru say",
+    "en": "Count the minutes right"
+   },
+   "text": {
+    "tr": "Futbolda dakika yukarı yuvarlanır: maçın 20. saniyesi 1. dakikadır. Bu yüzden saniye 60'a bölünür ve 1 eklenir. Süre kart açılınca başlar, yani onu ilk düdükle birlikte aç.",
+    "en": "In football the minute is rounded up: second 20 of the match is in minute 1. That is why the seconds are divided by 60 and 1 is added. The time starts when the board is switched on, so do that with the first whistle."
+   }
+  }
+ ],
+ "code": {
+  "tr": "#include <SPI.h>\n#include <Adafruit_GFX.h>\n#include <Adafruit_ST7789.h>\n\nAdafruit_ST7789 screen(5, 14, 12);        // CS, DC, RST\n\nconst int HOLD_POWER = 4, LIGHT = 27;\nconst int YELLOW = 37, RED = 39;\nint cards;\nunsigned long shownSecond = 999999;\n\nvoid showTime(unsigned long second) {\n  char text[8];\n  sprintf(text, \"%02lu:%02lu\", second / 60, second % 60);\n  screen.setTextSize(6);\n  screen.setTextColor(ST77XX_WHITE, ST77XX_BLACK);     // eski rakamın üstüne siyah zeminle yaz\n  screen.setCursor(30, 46);\n  screen.print(text);\n}\n\nvoid card(uint16_t color, const char* name) {\n  cards++;\n  screen.fillScreen(color);\n  screen.setTextSize(8);\n  screen.setTextColor(ST77XX_BLACK);\n  screen.setCursor(60, 36);\n  int minute = millis() / 60000 + 1;\n  screen.print(minute);\n  screen.print(\"'\");                      // 17' = 17. dakika\n  Serial.print(cards);\n  Serial.print(\": \");\n  Serial.print(minute);\n  Serial.print(\"' \");\n  Serial.println(name);\n  delay(3000);\n  screen.fillScreen(ST77XX_BLACK);\n  shownSecond = 999999;\n}\n\nvoid setup() {\n  pinMode(HOLD_POWER, OUTPUT);\n  digitalWrite(HOLD_POWER, HIGH);         // pil bağlı kalsın\n  Serial.begin(115200);\n  pinMode(YELLOW, INPUT);\n  pinMode(RED, INPUT);\n  pinMode(LIGHT, OUTPUT);\n  digitalWrite(LIGHT, HIGH);\n  SPI.begin(13, -1, 15, 5);\n  screen.init(135, 240);\n  screen.setRotation(1);\n  screen.fillScreen(ST77XX_BLACK);\n}\n\nvoid loop() {\n  if (digitalRead(YELLOW) == LOW) card(ST77XX_YELLOW, \"sarı\");\n  if (digitalRead(RED) == LOW) card(ST77XX_RED, \"kırmızı\");\n  unsigned long second = millis() / 1000;\n  if (second != shownSecond) {\n    shownSecond = second;\n    showTime(second);\n  }\n  delay(20);\n}\n",
+  "en": "#include <SPI.h>\n#include <Adafruit_GFX.h>\n#include <Adafruit_ST7789.h>\n\nAdafruit_ST7789 screen(5, 14, 12);        // CS, DC, RST\n\nconst int HOLD_POWER = 4, LIGHT = 27;\nconst int YELLOW = 37, RED = 39;\nint cards;\nunsigned long shownSecond = 999999;\n\nvoid showTime(unsigned long second) {\n  char text[8];\n  sprintf(text, \"%02lu:%02lu\", second / 60, second % 60);\n  screen.setTextSize(6);\n  screen.setTextColor(ST77XX_WHITE, ST77XX_BLACK);     // black ground wipes the old digits\n  screen.setCursor(30, 46);\n  screen.print(text);\n}\n\nvoid card(uint16_t color, const char* name) {\n  cards++;\n  screen.fillScreen(color);\n  screen.setTextSize(8);\n  screen.setTextColor(ST77XX_BLACK);\n  screen.setCursor(60, 36);\n  int minute = millis() / 60000 + 1;\n  screen.print(minute);\n  screen.print(\"'\");                      // 17' = minute 17\n  Serial.print(cards);\n  Serial.print(\": \");\n  Serial.print(minute);\n  Serial.print(\"' \");\n  Serial.println(name);\n  delay(3000);\n  screen.fillScreen(ST77XX_BLACK);\n  shownSecond = 999999;\n}\n\nvoid setup() {\n  pinMode(HOLD_POWER, OUTPUT);\n  digitalWrite(HOLD_POWER, HIGH);         // keep the battery connected\n  Serial.begin(115200);\n  pinMode(YELLOW, INPUT);\n  pinMode(RED, INPUT);\n  pinMode(LIGHT, OUTPUT);\n  digitalWrite(LIGHT, HIGH);\n  SPI.begin(13, -1, 15, 5);\n  screen.init(135, 240);\n  screen.setRotation(1);\n  screen.fillScreen(ST77XX_BLACK);\n}\n\nvoid loop() {\n  if (digitalRead(YELLOW) == LOW) card(ST77XX_YELLOW, \"yellow\");\n  if (digitalRead(RED) == LOW) card(ST77XX_RED, \"red\");\n  unsigned long second = millis() / 1000;\n  if (second != shownSecond) {\n    shownSecond = second;\n    showTime(second);\n  }\n  delay(20);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Kart çıkınca maç saati durur mu?",
+    "en": "Does the match clock stop during a card?"
+   },
+   "answer": {
+    "tr": "Hayır. millis kart gösterilirken de sayar, program yalnız yazmayı bırakır. Üç saniye sonra ekrana yine doğru süre gelir, tıpkı hakemin saatindeki gibi.",
+    "en": "No. millis goes on counting while a card is shown, the program only stops writing. After three seconds the right time is back on the display, just as on the watch of a referee."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 1.5,
+   "drawn": {
+    "stick": [
+     4,
+     25
+    ]
+   }
+  },
+  {
+   "hold": {
+    "stick": {
+     "pressed": [
+      "GPIO37"
+     ]
+    }
+   },
+   "run": 0.3,
+   "said": "1: 1' yellow",
+   "changed": [
+    "stick"
+   ]
+  },
+  {
+   "hold": {
+    "stick": {
+     "pressed": []
+    }
+   },
+   "run": 3.5,
+   "drawn": {
+    "stick": [
+     4,
+     25
+    ]
+   },
+   "unsaid": "yellow",
+   "changed": [
+    "stick"
+   ]
+  },
+  {
+   "hold": {
+    "stick": {
+     "pressed": [
+      "GPIO39"
+     ]
+    }
+   },
+   "run": 0.3,
+   "said": "2: 1' red",
+   "changed": [
+    "stick"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,508 @@
+{
+ "id": "three-lines-of-ohm",
+ "order": 862,
+ "minutes": 45,
+ "topic": "power",
+ "level": "middle",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Ohm yasasını ekrana çizdir",
+  "en": "Draw Ohm's law"
+ },
+ "summary": {
+  "tr": "Kart gerilimi yavaşça yükseltir, üç dirençten geçen akımı ölçer ve üç doğru çizer.",
+  "en": "The board raises a voltage bit by bit, measures the current through three resistors and draws three straight lines."
+ },
+ "project": {
+  "format": 1,
+  "name": "Draw Ohm's law",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-830",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "board",
+    "item": "lilygo/t-display",
+    "at": [
+     17.555,
+     0.185
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     69.25,
+     34.89
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 1000
+    }
+   },
+   {
+    "uid": "m1",
+    "item": "generic/resistor",
+    "at": [
+     79.41,
+     32.35
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 470
+    }
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     97.19,
+     34.89
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 2200
+    }
+   },
+   {
+    "uid": "m2",
+    "item": "generic/resistor",
+    "at": [
+     107.35,
+     32.35
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 470
+    }
+   },
+   {
+    "uid": "r3",
+    "item": "generic/resistor",
+    "at": [
+     125.13,
+     34.89
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 4700
+    }
+   },
+   {
+    "uid": "m3",
+    "item": "generic/resistor",
+    "at": [
+     135.29,
+     32.35
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 470
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "a4"
+    ],
+    "to": [
+     "bb",
+     "L-2"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "L-25"
+    ],
+    "to": [
+     "bb",
+     "L-26"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "a35"
+    ],
+    "to": [
+     "bb",
+     "L-28"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "a46"
+    ],
+    "to": [
+     "bb",
+     "L-37"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a57"
+    ],
+    "to": [
+     "bb",
+     "L-46"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "d27"
+    ],
+    "to": [
+     "bb",
+     "d26"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "e26"
+    ],
+    "to": [
+     "bb",
+     "f26"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "j11"
+    ],
+    "to": [
+     "bb",
+     "j26"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "e27"
+    ],
+    "to": [
+     "bb",
+     "e38"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "d38"
+    ],
+    "to": [
+     "bb",
+     "d49"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "b27"
+    ],
+    "to": [
+     "bb",
+     "b24"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "e24"
+    ],
+    "to": [
+     "bb",
+     "f24"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "j9"
+    ],
+    "to": [
+     "bb",
+     "i24"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "b31"
+    ],
+    "to": [
+     "bb",
+     "b30"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "bb",
+     "e30"
+    ],
+    "to": [
+     "bb",
+     "f30"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "bb",
+     "j5"
+    ],
+    "to": [
+     "bb",
+     "j30"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "bb",
+     "b42"
+    ],
+    "to": [
+     "bb",
+     "b39"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w18",
+    "from": [
+     "bb",
+     "e39"
+    ],
+    "to": [
+     "bb",
+     "f39"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w19",
+    "from": [
+     "bb",
+     "j6"
+    ],
+    "to": [
+     "bb",
+     "j39"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w20",
+    "from": [
+     "bb",
+     "j7"
+    ],
+    "to": [
+     "bb",
+     "e53"
+    ],
+    "color": "blue"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Gerilimi kart verir",
+    "en": "The board gives the voltage"
+   },
+   "text": {
+    "tr": "GPIO25 yalnız 0 ve 1 değil, aradaki gerilimleri de verebilen iki pinden biridir. Buradan üç direnç birden beslenir: 1 kΩ, 2,2 kΩ ve 4,7 kΩ.",
+    "en": "GPIO25 is one of two pins that can give not just 0 and 1 but any voltage in between. It feeds three resistors at once: 1 kΩ, 2.2 kΩ and 4.7 kΩ."
+   },
+   "pins": [
+    [
+     "board",
+     "GPIO25"
+    ],
+    [
+     "r1",
+     "1"
+    ],
+    [
+     "r2",
+     "1"
+    ],
+    [
+     "r3",
+     "1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Akımı nasıl ölçeriz?",
+    "en": "How do we measure current?"
+   },
+   "text": {
+    "tr": "Pinler akımı değil gerilimi ölçer. Her direncin ardına 470 Ω koyduk: aynı akım ikisinden de geçer. 470 Ω'un üstünde 0,47 V varsa akım 1 mA'dir.",
+    "en": "The pins measure voltage, not current. Behind each resistor sits one of 470 Ω, and the same current flows through both. If there are 0.47 V across the 470 Ω, the current is 1 mA."
+   },
+   "pins": [
+    [
+     "m1",
+     "1"
+    ],
+    [
+     "m2",
+     "1"
+    ],
+    [
+     "m3",
+     "1"
+    ],
+    [
+     "board",
+     "GPIO36"
+    ],
+    [
+     "board",
+     "GPIO37"
+    ],
+    [
+     "board",
+     "GPIO38"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Düğmeye bas",
+    "en": "Press the button"
+   },
+   "text": {
+    "tr": "Karttaki GPIO0 düğmesine bas. Gerilim 0'dan 2,4 V'a çıkar ve her adımda üç nokta çizilir: sağa doğru direncin gerilimi, yukarı doğru akımı.",
+    "en": "Press the GPIO0 button on the board. The voltage climbs from 0 to 2.4 V, and every step draws three dots: to the right the voltage across the resistor, upwards its current."
+   },
+   "pins": [
+    [
+     "board",
+     "GPIO25"
+    ],
+    [
+     "board",
+     "GPIO32"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Doğruların eğimi",
+    "en": "How steep the lines are"
+   },
+   "text": {
+    "tr": "Noktalar doğru çizer: gerilim iki katına çıkarsa akım da iki katına çıkar. Ohm yasası budur: gerilim / akım = direnç. Direnç küçükse doğru dik olur.",
+    "en": "The dots make straight lines: twice the voltage gives twice the current. That is Ohm's law: voltage / current = resistance. The smaller the resistance, the steeper the line."
+   }
+  }
+ ],
+ "code": {
+  "tr": "#include <Adafruit_ST7789.h>\n#include <SPI.h>\n\nconst int VOLTAGE_PIN = 25;              // gerçek bir gerilim verir\nconst int SOURCE_PIN = 32;               // verilen gerilimi ölçer\nconst int CURRENT_PINS[3] = {36, 37, 38};\nconst int BUTTON_PIN = 0;\nconst int LIGHT_PIN = 4;                 // ekranın ışığı\nconst uint16_t COLOURS[3] = {ST77XX_YELLOW, ST77XX_GREEN, ST77XX_CYAN};\nconst float OHMS = 470;                  // akımı ölçen direnç\nconst int LEFT = 22;\nconst int BOTTOM = 125;\n\nAdafruit_ST7789 screen(5, 16, 23);       // CS, DC, RST\n\nvoid say(int x, int y, String text, uint16_t colour) {\n  screen.setCursor(x, y);\n  screen.setTextColor(colour);\n  screen.print(text);\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(BUTTON_PIN, INPUT_PULLUP);\n  pinMode(LIGHT_PIN, OUTPUT);\n  digitalWrite(LIGHT_PIN, HIGH);\n  SPI.begin(18, -1, 19);                 // SCK, MISO, MOSI\n  screen.init(135, 240);\n  screen.setRotation(1);\n  screen.setTextSize(2);\n  screen.fillScreen(ST77XX_BLACK);\n  say(30, 60, \"Dugmeye bas\", ST77XX_WHITE);\n  Serial.println(\"Düğmeye bas\");\n}\n\nvoid drawAxes() {\n  screen.fillScreen(ST77XX_BLACK);\n  screen.drawFastVLine(LEFT, 5, BOTTOM - 5, ST77XX_WHITE);\n  screen.drawFastHLine(LEFT, BOTTOM, 210, ST77XX_WHITE);\n  say(28, 2, \"mA\", ST77XX_WHITE);\n  say(225, 105, \"V\", ST77XX_WHITE);\n}\n\nvoid loop() {\n  if (digitalRead(BUTTON_PIN) == HIGH) return;\n  drawAxes();\n  float volts[3];\n  float milliamps[3];\n\n  for (int step = 0; step <= 185; step += 5) {          // en çok 185 / 255 x 3,3 V = 2,4 V\n    dacWrite(VOLTAGE_PIN, step);\n    delay(20);\n    float source = analogReadMilliVolts(SOURCE_PIN) / 1000.0;\n    for (int i = 0; i < 3; i++) {\n      float behind = analogReadMilliVolts(CURRENT_PINS[i]) / 1000.0;\n      milliamps[i] = behind / OHMS * 1000;\n      volts[i] = source - behind;                       // direncin iki ucu arasında kalan\n      screen.fillCircle(LEFT + volts[i] * 75, BOTTOM - milliamps[i] * 65, 2, COLOURS[i]);\n    }\n  }\n  dacWrite(VOLTAGE_PIN, 0);\n\n  for (int i = 0; i < 3; i++) {\n    float kiloohms = volts[i] / milliamps[i];           // gerilim / akım\n    say(LEFT + volts[i] * 75 + 8, BOTTOM - milliamps[i] * 65 - 8, String(kiloohms, 1) + \"k\", COLOURS[i]);\n    Serial.printf(\"%.2f V / %.2f mA = %.2f kohm\\n\", volts[i], milliamps[i], kiloohms);\n  }\n}\n",
+  "en": "#include <Adafruit_ST7789.h>\n#include <SPI.h>\n\nconst int VOLTAGE_PIN = 25;              // gives a real voltage\nconst int SOURCE_PIN = 32;               // measures the voltage that is given\nconst int CURRENT_PINS[3] = {36, 37, 38};\nconst int BUTTON_PIN = 0;\nconst int LIGHT_PIN = 4;                 // the light of the display\nconst uint16_t COLOURS[3] = {ST77XX_YELLOW, ST77XX_GREEN, ST77XX_CYAN};\nconst float OHMS = 470;                  // the resistor that measures the current\nconst int LEFT = 22;\nconst int BOTTOM = 125;\n\nAdafruit_ST7789 screen(5, 16, 23);       // CS, DC, RST\n\nvoid say(int x, int y, String text, uint16_t colour) {\n  screen.setCursor(x, y);\n  screen.setTextColor(colour);\n  screen.print(text);\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(BUTTON_PIN, INPUT_PULLUP);\n  pinMode(LIGHT_PIN, OUTPUT);\n  digitalWrite(LIGHT_PIN, HIGH);\n  SPI.begin(18, -1, 19);                 // SCK, MISO, MOSI\n  screen.init(135, 240);\n  screen.setRotation(1);\n  screen.setTextSize(2);\n  screen.fillScreen(ST77XX_BLACK);\n  say(30, 60, \"Press the button\", ST77XX_WHITE);\n  Serial.println(\"Press the button\");\n}\n\nvoid drawAxes() {\n  screen.fillScreen(ST77XX_BLACK);\n  screen.drawFastVLine(LEFT, 5, BOTTOM - 5, ST77XX_WHITE);\n  screen.drawFastHLine(LEFT, BOTTOM, 210, ST77XX_WHITE);\n  say(28, 2, \"mA\", ST77XX_WHITE);\n  say(225, 105, \"V\", ST77XX_WHITE);\n}\n\nvoid loop() {\n  if (digitalRead(BUTTON_PIN) == HIGH) return;\n  drawAxes();\n  float volts[3];\n  float milliamps[3];\n\n  for (int step = 0; step <= 185; step += 5) {          // at most 185 / 255 x 3.3 V = 2.4 V\n    dacWrite(VOLTAGE_PIN, step);\n    delay(20);\n    float source = analogReadMilliVolts(SOURCE_PIN) / 1000.0;\n    for (int i = 0; i < 3; i++) {\n      float behind = analogReadMilliVolts(CURRENT_PINS[i]) / 1000.0;\n      milliamps[i] = behind / OHMS * 1000;\n      volts[i] = source - behind;                       // what is left across the resistor\n      screen.fillCircle(LEFT + volts[i] * 75, BOTTOM - milliamps[i] * 65, 2, COLOURS[i]);\n    }\n  }\n  dacWrite(VOLTAGE_PIN, 0);\n\n  for (int i = 0; i < 3; i++) {\n    float kiloohms = volts[i] / milliamps[i];           // voltage / current\n    say(LEFT + volts[i] * 75 + 8, BOTTOM - milliamps[i] * 65 - 8, String(kiloohms, 1) + \"k\", COLOURS[i]);\n    Serial.printf(\"%.2f V / %.2f mA = %.2f kohm\\n\", volts[i], milliamps[i], kiloohms);\n  }\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Dirençlerden birinin yerine kırmızı bir LED koysan doğru nasıl değişirdi?",
+    "en": "What would the line look like with a red LED in place of one of the resistors?"
+   },
+   "answer": {
+    "tr": "Doğru olmazdı. 1,6 V'a kadar hemen hiç akım geçmez, sonra çizgi dimdik yükselir. Bu yüzden bir LED'in yanına hep direnç koyarız.",
+    "en": "It would not be straight. Up to about 1.6 V almost nothing flows, and then it shoots up. That is why an LED always needs a resistor."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.5,
+   "said": "Press the button",
+   "volts": {
+    "board.GPIO25": [
+     0,
+     0.05
+    ]
+   }
+  },
+  {
+   "hold": {
+    "board": {
+     "pressed": [
+      "GPIO0"
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "board": {}
+   },
+   "run": 1.6,
+   "said": [
+    "= 1.00 kohm",
+    "= 2.20 kohm",
+    "= 4.70 kohm"
+   ],
+   "changed": [
+    "board"
+   ],
+   "volts": {
+    "board.GPIO25": [
+     0,
+     0.05
+    ]
+   }
+  }
+ ]
+}

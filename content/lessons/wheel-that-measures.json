@@ -1,0 +1,557 @@
+{
+ "id": "wheel-that-measures",
+ "order": 903,
+ "minutes": 25,
+ "topic": "sensors",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Yolu ölçen teker",
+  "en": "A wheel that measures"
+ },
+ "summary": {
+  "tr": "Bahçenin çevresini şerit metreyle değil bir tekerle ölçer; geri gidersen sayı da geri gider.",
+  "en": "It measures the way around the garden with a wheel and not with a tape; roll back and the number goes back too."
+ },
+ "project": {
+  "format": 1,
+  "name": "A wheel that measures",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "mkr",
+    "item": "arduino/mkr-zero",
+    "at": [
+     117.5,
+     -66.45
+    ],
+    "rot": 90
+   },
+   {
+    "uid": "show",
+    "item": "generic/tm1637-4-digit",
+    "at": [
+     26,
+     10.65
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "slots",
+    "item": "seeed/grove-optical-encoder",
+    "at": [
+     194,
+     14.735
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "mkr",
+     "3V3"
+    ],
+    "to": [
+     "bb",
+     "R+20"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "mkr",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "R-17"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "mkr",
+     "D6"
+    ],
+    "to": [
+     "bb",
+     "j1"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "g1"
+    ],
+    "to": [
+     "show",
+     "DIO"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "mkr",
+     "D7"
+    ],
+    "to": [
+     "bb",
+     "j3"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "g3"
+    ],
+    "to": [
+     "show",
+     "CLK"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "R+1"
+    ],
+    "to": [
+     "show",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "R-2"
+    ],
+    "to": [
+     "show",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "mkr",
+     "D8"
+    ],
+    "to": [
+     "bb",
+     "j7"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "f7"
+    ],
+    "to": [
+     "bb",
+     "e7"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "c7"
+    ],
+    "to": [
+     "bb",
+     "c27"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "e27"
+    ],
+    "to": [
+     "slots",
+     "SIG2"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "mkr",
+     "D9"
+    ],
+    "to": [
+     "bb",
+     "j9"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "f9"
+    ],
+    "to": [
+     "bb",
+     "e9"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "bb",
+     "a9"
+    ],
+    "to": [
+     "bb",
+     "a29"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "bb",
+     "c29"
+    ],
+    "to": [
+     "slots",
+     "SIG1"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "bb",
+     "R+25"
+    ],
+    "to": [
+     "slots",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w18",
+    "from": [
+     "bb",
+     "R-25"
+    ],
+    "to": [
+     "slots",
+     "GND"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Yarıklı disk",
+    "en": "A disc with slots"
+   },
+   "text": {
+    "tr": "Tekerin yanında, üstünde 20 yarık olan bir disk döner. Diskin bir yanında ışık, öbür yanında iki göz vardır. Tekerin çevresi 40 santimetreyse bir yarık 2 santimetre eder; her yarığın iki kenarı olduğu için program santimetre santimetre sayar.",
+    "en": "Next to the wheel turns a disc with 20 slots. On one side of it is a light, on the other side are two eyes. If the wheel measures 40 centimetres around, one slot is 2 centimetres. Each slot has two edges, so the program counts centimetre by centimetre."
+   },
+   "pins": [
+    [
+     "slots",
+     "VCC"
+    ],
+    [
+     "slots",
+     "GND"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "İleri mi, geri mi?",
+    "en": "Forward or back?"
+   },
+   "text": {
+    "tr": "İki göz yan yana durur, kenar birine ötekinden az önce gelir. Sarı tel değiştiği anda beyaza bak: farklıysalar ileri gidiyorsun, aynıysalar geri. Tek gözle yalnız ne kadar döndüğünü bilirdin, yönünü bilemezdin.",
+    "en": "The two eyes sit side by side, so an edge reaches one a little before the other. Look at the white wire the moment the yellow one changes: if they differ you go forward, if they are the same you go back. With one eye you would know how much it turned, but not which way."
+   },
+   "pins": [
+    [
+     "slots",
+     "SIG1"
+    ],
+    [
+     "slots",
+     "SIG2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Hiçbirini kaçırmayan kulak",
+    "en": "An ear that misses nothing"
+   },
+   "text": {
+    "tr": "attachInterrupt(), sarı tel her değiştiğinde programı bir an durdurur ve edge() işlevini çalıştırır. Böylece ekran yazılırken geçen yarık da sayılır. MKR Zero kartında bunu her pin yapamaz; 8 ve 9 yapabilir.",
+    "en": "attachInterrupt() stops the program for a moment whenever the yellow wire changes and runs edge(). So a slot that passes while the display is being written still counts. Not every pin of the MKR Zero can do this, but 8 and 9 can."
+   },
+   "pins": [
+    [
+     "mkr",
+     "D9"
+    ],
+    [
+     "mkr",
+     "D8"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "On metreyle ayarla",
+    "en": "Set it with ten metres"
+   },
+   "text": {
+    "tr": "Masada düğmeyi 50 yarık çevir: 100 santimetre. 30'a geri al: 60. Gerçek tekerde şerit metreyle 10 metre ölç ve yürüt. Ekran 980 derse CM sayısına 1000 / 980 = 1.02 yaz. Karttaki RESET düğmesi sayıyı sıfırlar.",
+    "en": "On the desk turn the knob by 50 slots: 100 centimetres. Go back to 30: 60. With a real wheel mark out 10 metres with a tape and roll along. If the display says 980, write 1000 / 980 = 1.02 for CM. The RESET button on the board sets the number to zero."
+   },
+   "pins": [
+    [
+     "show",
+     "CLK"
+    ],
+    [
+     "show",
+     "DIO"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <TM1637Display.h>\n\nconst int YELLOW = 9;                  // birinci göz\nconst int WHITE = 8;                   // ikinci göz\nconst float CM = 1.00;                 // bir kenar kaç cm: 1000 / (10 metrede yazan)\n\nTM1637Display show(7, 6);              // CLK, DIO\nvolatile long edges = 0;\n\nvoid edge() {\n  if (digitalRead(YELLOW) != digitalRead(WHITE)) edges++;\n  else edges--;\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(YELLOW, INPUT);\n  pinMode(WHITE, INPUT);\n  attachInterrupt(digitalPinToInterrupt(YELLOW), edge, CHANGE);\n  show.setBrightness(4);\n}\n\nvoid loop() {\n  int centimetres = round(edges * CM);\n  show.showNumberDec(centimetres);\n  Serial.println(String(centimetres) + \" cm\");\n  delay(200);\n}\n",
+  "en": "#include <TM1637Display.h>\n\nconst int YELLOW = 9;                  // the first eye\nconst int WHITE = 8;                   // the second eye\nconst float CM = 1.00;                 // cm for one edge: 1000 / (number after 10 metres)\n\nTM1637Display show(7, 6);              // CLK, DIO\nvolatile long edges = 0;\n\nvoid edge() {\n  if (digitalRead(YELLOW) != digitalRead(WHITE)) edges++;\n  else edges--;\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(YELLOW, INPUT);\n  pinMode(WHITE, INPUT);\n  attachInterrupt(digitalPinToInterrupt(YELLOW), edge, CHANGE);\n  show.setBrightness(4);\n}\n\nvoid loop() {\n  int centimetres = round(edges * CM);\n  show.showNumberDec(centimetres);\n  Serial.println(String(centimetres) + \" cm\");\n  delay(200);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Lastiğin havası biraz indi. Teker artık çok mu ölçer, az mı?",
+    "en": "The tyre has lost some air. Does the wheel now measure too much or too little?"
+   },
+   "answer": {
+    "tr": "Çok ölçer. İnmiş lastiğin çevresi küçülür, aynı yolda daha çok döner ve daha çok yarık geçer. Yumuşak çimende de tekerlek biraz gömülür; bu yüzden ayarı ölçeceğin zeminde yap.",
+    "en": "Too much. A flat tyre is smaller around, so it turns more often on the same way and more slots pass. On soft grass the wheel sinks in a little too, so set it on the kind of ground that you want to measure."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "slots": {
+     "sense": {
+      "notches": 0
+     }
+    }
+   },
+   "run": 0.5,
+   "said": "0 cm",
+   "lit": {
+    "show.0a": false,
+    "show.0b": false,
+    "show.0c": false,
+    "show.0d": false,
+    "show.0e": false,
+    "show.0f": false,
+    "show.0g": false,
+    "show.1a": false,
+    "show.1b": false,
+    "show.1c": false,
+    "show.1d": false,
+    "show.1e": false,
+    "show.1f": false,
+    "show.1g": false,
+    "show.2a": false,
+    "show.2b": false,
+    "show.2c": false,
+    "show.2d": false,
+    "show.2e": false,
+    "show.2f": false,
+    "show.2g": false,
+    "show.3a": true,
+    "show.3b": true,
+    "show.3c": true,
+    "show.3d": true,
+    "show.3e": true,
+    "show.3f": true,
+    "show.3g": false
+   }
+  },
+  {
+   "hold": {
+    "slots": {
+     "sense": {
+      "notches": 50
+     }
+    }
+   },
+   "run": 1,
+   "said": "100 cm",
+   "lit": {
+    "show.0a": false,
+    "show.0b": false,
+    "show.0c": false,
+    "show.0d": false,
+    "show.0e": false,
+    "show.0f": false,
+    "show.0g": false,
+    "show.1a": false,
+    "show.1b": true,
+    "show.1c": true,
+    "show.1d": false,
+    "show.1e": false,
+    "show.1f": false,
+    "show.1g": false,
+    "show.2a": true,
+    "show.2b": true,
+    "show.2c": true,
+    "show.2d": true,
+    "show.2e": true,
+    "show.2f": true,
+    "show.2g": false,
+    "show.3a": true,
+    "show.3b": true,
+    "show.3c": true,
+    "show.3d": true,
+    "show.3e": true,
+    "show.3f": true,
+    "show.3g": false
+   }
+  },
+  {
+   "hold": {
+    "slots": {
+     "sense": {
+      "notches": 30
+     }
+    }
+   },
+   "run": 1,
+   "said": "60 cm",
+   "lit": {
+    "show.0a": false,
+    "show.0b": false,
+    "show.0c": false,
+    "show.0d": false,
+    "show.0e": false,
+    "show.0f": false,
+    "show.0g": false,
+    "show.1a": false,
+    "show.1b": false,
+    "show.1c": false,
+    "show.1d": false,
+    "show.1e": false,
+    "show.1f": false,
+    "show.1g": false,
+    "show.2a": true,
+    "show.2b": false,
+    "show.2c": true,
+    "show.2d": true,
+    "show.2e": true,
+    "show.2f": true,
+    "show.2g": true,
+    "show.3a": true,
+    "show.3b": true,
+    "show.3c": true,
+    "show.3d": true,
+    "show.3e": true,
+    "show.3f": true,
+    "show.3g": false
+   }
+  },
+  {
+   "hold": {
+    "mkr": {
+     "pressed": [
+      "RESET"
+     ]
+    }
+   },
+   "run": 0.2
+  },
+  {
+   "hold": {
+    "mkr": {}
+   },
+   "run": 1,
+   "said": "0 cm",
+   "unsaid": "60",
+   "lit": {
+    "show.0a": false,
+    "show.0b": false,
+    "show.0c": false,
+    "show.0d": false,
+    "show.0e": false,
+    "show.0f": false,
+    "show.0g": false,
+    "show.1a": false,
+    "show.1b": false,
+    "show.1c": false,
+    "show.1d": false,
+    "show.1e": false,
+    "show.1f": false,
+    "show.1g": false,
+    "show.2a": false,
+    "show.2b": false,
+    "show.2c": false,
+    "show.2d": false,
+    "show.2e": false,
+    "show.2f": false,
+    "show.2g": false,
+    "show.3a": true,
+    "show.3b": true,
+    "show.3c": true,
+    "show.3d": true,
+    "show.3e": true,
+    "show.3f": true,
+    "show.3g": false
+   }
+  },
+  {
+   "hold": {
+    "slots": {
+     "sense": {
+      "notches": 35
+     }
+    }
+   },
+   "run": 0.6,
+   "said": "10 cm"
+  }
+ ]
+}

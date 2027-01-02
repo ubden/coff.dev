@@ -1,0 +1,338 @@
+{
+ "id": "lighthouse-in-a-paper-cup",
+ "order": 713,
+ "minutes": 20,
+ "topic": "light",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Her fenerin bir imzası var",
+  "en": "Every lighthouse has its signature"
+ },
+ "summary": {
+  "tr": "Kâğıttan bir deniz feneri: gerçek fenerler gibi kendi ritmiyle yanar, düğmeye basınca başka bir fener olur.",
+  "en": "A lighthouse made of paper: it shines in a rhythm of its own as real ones do, and each press turns it into another lighthouse."
+ },
+ "project": {
+  "format": 1,
+  "name": "Every lighthouse has its signature",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "trinket",
+    "item": "adafruit/trinket-m0",
+    "at": [
+     108,
+     13.465
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "lamp",
+    "item": "generic/led-5mm",
+    "at": [
+     36.56,
+     19.26
+    ],
+    "rot": 0,
+    "props": {
+     "color": "yellow"
+    }
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     37.59,
+     34.74
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 220
+    }
+   },
+   {
+    "uid": "next",
+    "item": "generic/push-button-6mm",
+    "at": [
+     62.99,
+     22.99
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "trinket",
+     "D4"
+    ],
+    "to": [
+     "bb",
+     "j18"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "f18"
+    ],
+    "to": [
+     "bb",
+     "e18"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "trinket",
+     "D3"
+    ],
+    "to": [
+     "bb",
+     "b24"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "trinket",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "L-25"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a15"
+    ],
+    "to": [
+     "bb",
+     "L-12"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "a26"
+    ],
+    "to": [
+     "bb",
+     "L-21"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Neden bu kart?",
+    "en": "Why this board?"
+   },
+   "text": {
+    "tr": "Trinket M0 bir başparmak kadardır ve beş pini vardır; bu iş iki pinle biter. Kâğıt bardağın altına sığar, Uno ise bardaktan büyüktür.",
+    "en": "A Trinket M0 is as big as a thumb and has five pins; this job needs two of them. It fits under a paper cup, while an Uno is bigger than the cup."
+   },
+   "pins": [
+    [
+     "trinket",
+     "D4"
+    ],
+    [
+     "trinket",
+     "D3"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Lamba ve düğme",
+    "en": "Lamp and button"
+   },
+   "text": {
+    "tr": "LED, 220 ohm dirençle D4'e bağlı; en parlak anında yaklaşık 6 mA çeker, bu çipin pinleri için sınır 7 mA'dir. Düğme D3 ile GND arasındadır. LED'i kâğıt kulenin tepesine koy.",
+    "en": "The LED hangs on D4 with 220 ohms; at its brightest it takes about 6 mA, and the limit for a pin of this chip is 7 mA. The button sits between D3 and GND. Put the LED into the top of a paper tower."
+   },
+   "pins": [
+    [
+     "lamp",
+     "A"
+    ],
+    [
+     "r1",
+     "2"
+    ],
+    [
+     "next",
+     "1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "İmzaları oku",
+    "en": "Read the signatures"
+   },
+   "text": {
+    "tr": "Denizciler gece haritaya bakar: \"Fl 5s\" her 5 saniyede bir çakar, \"Fl(2) 10s\" 10 saniyede iki kez çakar, \"Oc 6s\" hep yanar ve 6 saniyede bir kısa süre söner. Hangi fenere baktıklarını böyle bilirler.",
+    "en": "At night sailors look at the chart: \"Fl 5s\" flashes once in 5 seconds, \"Fl(2) 10s\" twice in 10 seconds, and \"Oc 6s\" is always on and goes dark for a moment every 6 seconds. That is how they know which lighthouse they see."
+   },
+   "pins": [
+    [
+     "lamp",
+     "A"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Işık yavaşça gelir",
+    "en": "The light comes slowly"
+   },
+   "text": {
+    "tr": "Gerçek fenerde ışın döner, sana yaklaşırken parlar, geçince söner. Program bunu analogWrite ile yapar: 400 ms'de 0'dan 255'e çıkar, 400 ms'de iner.",
+    "en": "In a real lighthouse a beam turns: it grows as it comes towards you and fades when it has passed. The program does this with analogWrite, up from 0 to 255 in 400 ms and down again in 400 ms."
+   },
+   "pins": [
+    [
+     "trinket",
+     "D4"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "const int LAMP = 4;\nconst int BUTTON = 3;\nconst int SWELL = 400;                   // ms, en parlak ana kadar\n\nstruct Lighthouse {\n  const char* name;\n  int period;                            // ms\n  int flashes;\n  bool dark;                             // çakmak yerine söner\n};\nconst Lighthouse LIST[3] = {{\"Fl 5s\", 5000, 1, false}, {\"Fl(2) 10s\", 10000, 2, false}, {\"Oc 6s\", 6000, 1, true}};\n\nint which = 0;\nunsigned long start;\n\nvoid show() {\n  Serial.println(LIST[which].name);\n  start = millis();\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(BUTTON, INPUT_PULLUP);\n  pinMode(LAMP, OUTPUT);\n  show();\n}\n\nvoid loop() {\n  if (digitalRead(BUTTON) == LOW) {\n    which = (which + 1) % 3;\n    show();\n    while (digitalRead(BUTTON) == LOW) delay(10);\n  }\n\n  const Lighthouse& now = LIST[which];\n  long t = (millis() - start) % now.period;\n  int level = 0;\n  for (int i = 0; i < now.flashes; i++) {\n    long away = abs(t - (1000 + i * 2000L));   // en parlak ana uzaklık\n    if (away < SWELL) level = 255 - 255 * away / SWELL;\n  }\n  analogWrite(LAMP, now.dark ? 255 - level : level);\n  delay(5);\n}\n",
+  "en": "const int LAMP = 4;\nconst int BUTTON = 3;\nconst int SWELL = 400;                   // ms until it is brightest\n\nstruct Lighthouse {\n  const char* name;\n  int period;                            // ms\n  int flashes;\n  bool dark;                             // goes dark instead of flashing\n};\nconst Lighthouse LIST[3] = {{\"Fl 5s\", 5000, 1, false}, {\"Fl(2) 10s\", 10000, 2, false}, {\"Oc 6s\", 6000, 1, true}};\n\nint which = 0;\nunsigned long start;\n\nvoid show() {\n  Serial.println(LIST[which].name);\n  start = millis();\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(BUTTON, INPUT_PULLUP);\n  pinMode(LAMP, OUTPUT);\n  show();\n}\n\nvoid loop() {\n  if (digitalRead(BUTTON) == LOW) {\n    which = (which + 1) % 3;\n    show();\n    while (digitalRead(BUTTON) == LOW) delay(10);\n  }\n\n  const Lighthouse& now = LIST[which];\n  long t = (millis() - start) % now.period;\n  int level = 0;\n  for (int i = 0; i < now.flashes; i++) {\n    long away = abs(t - (1000 + i * 2000L));   // ms from the brightest moment\n    if (away < SWELL) level = 255 - 255 * away / SWELL;\n  }\n  analogWrite(LAMP, now.dark ? 255 - level : level);\n  delay(5);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Neden bütün fenerler aynı yanmaz?",
+    "en": "Why do lighthouses not all look the same?"
+   },
+   "answer": {
+    "tr": "Gece denizde kıyı görünmez, yalnız bir ışık görünür. Hepsi aynı olsaydı kaptan hangi kayalığın önünde olduğunu bilemezdi. Yakın fenerlere bilerek farklı ritimler verilir ve bunlar deniz haritalarına yazılır.",
+    "en": "At sea you cannot see the coast at night, only a light. If they were all alike, the captain would not know which rocks are ahead. Lighthouses near each other get different rhythms on purpose, and the sea charts list them."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 1.01,
+   "said": "Fl 5s",
+   "volts": {
+    "trinket.D4": [
+     2.9,
+     3.3
+    ]
+   },
+   "lit": {
+    "lamp": true
+   }
+  },
+  {
+   "run": 2,
+   "lit": {
+    "lamp": false
+   }
+  },
+  {
+   "run": 3,
+   "volts": {
+    "trinket.D4": [
+     2.7,
+     3.3
+    ]
+   }
+  },
+  {
+   "hold": {
+    "next": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1,
+   "said": "Fl(2) 10s"
+  },
+  {
+   "hold": {
+    "next": {
+     "closed": []
+    }
+   },
+   "run": 0.9,
+   "lit": {
+    "lamp": true
+   }
+  },
+  {
+   "run": 1,
+   "lit": {
+    "lamp": false
+   }
+  },
+  {
+   "run": 1,
+   "lit": {
+    "lamp": true
+   }
+  },
+  {
+   "run": 2,
+   "lit": {
+    "lamp": false
+   }
+  },
+  {
+   "hold": {
+    "next": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1,
+   "said": "Oc 6s"
+  },
+  {
+   "hold": {
+    "next": {
+     "closed": []
+    }
+   },
+   "run": 0.9,
+   "lit": {
+    "lamp": false
+   }
+  },
+  {
+   "run": 2,
+   "lit": {
+    "lamp": true
+   }
+  }
+ ]
+}

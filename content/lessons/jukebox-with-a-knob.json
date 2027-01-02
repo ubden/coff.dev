@@ -1,0 +1,621 @@
+{
+ "id": "jukebox-with-a-knob",
+ "order": 776,
+ "minutes": 45,
+ "topic": "sound",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Düğmeyle şarkı seç",
+  "en": "A jukebox with a knob"
+ },
+ "summary": {
+  "tr": "Küçük tekerleği çevir: ekranda şarkının adı değişir, durduğunda o şarkı başlar. LM386 pinin zayıf sesini gerçek bir hoparlöre yetecek kadar büyütür.",
+  "en": "Turn the little wheel: the name on the display changes, and where you stop, that song begins. An LM386 makes the weak sound of a pin strong enough for a real speaker."
+ },
+ "project": {
+  "format": 1,
+  "name": "A jukebox with a knob",
+  "items": [
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "oled",
+    "item": "generic/ssd1306-128x32-i2c",
+    "at": [
+     46,
+     -40
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "wheel",
+    "item": "seeed/grove-mouse-encoder",
+    "at": [
+     88,
+     -66
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "volume",
+    "item": "bourns/pta4543",
+    "at": [
+     106,
+     -25.9
+    ],
+    "rot": 180
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     100.19,
+     16.46
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 330000
+    }
+   },
+   {
+    "uid": "amp",
+    "item": "texas-instruments/lm386n",
+    "at": [
+     148.65,
+     21.57
+    ],
+    "rot": 90
+   },
+   {
+    "uid": "c1",
+    "item": "generic/capacitor-electrolytic",
+    "at": [
+     145.08,
+     35.24
+    ],
+    "rot": 180,
+    "props": {
+     "microfarads": 220
+    }
+   },
+   {
+    "uid": "c2",
+    "item": "generic/capacitor-electrolytic",
+    "at": [
+     108.9,
+     42.57
+    ],
+    "rot": 270,
+    "props": {
+     "microfarads": 100
+    }
+   },
+   {
+    "uid": "speaker",
+    "item": "generic/speaker-8ohm",
+    "at": [
+     120,
+     82
+    ],
+    "rot": 180
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "uno",
+     "5V"
+    ],
+    "to": [
+     "bb",
+     "a1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "uno",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "b1"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "e1"
+    ],
+    "to": [
+     "bb",
+     "R+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "L-25"
+    ],
+    "to": [
+     "bb",
+     "R-25"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "uno",
+     "SCL"
+    ],
+    "to": [
+     "oled",
+     "SCL"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "uno",
+     "SDA"
+    ],
+    "to": [
+     "oled",
+     "SDA"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "R+2"
+    ],
+    "to": [
+     "oled",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "uno",
+     "GND1"
+    ],
+    "to": [
+     "oled",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "uno",
+     "D2"
+    ],
+    "to": [
+     "wheel",
+     "SIGA"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "uno",
+     "D3"
+    ],
+    "to": [
+     "wheel",
+     "SIGB"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "R+4"
+    ],
+    "to": [
+     "wheel",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "R-4"
+    ],
+    "to": [
+     "wheel",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "uno",
+     "D9"
+    ],
+    "to": [
+     "bb",
+     "j4"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "bb",
+     "j8"
+    ],
+    "to": [
+     "volume",
+     "3"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "volume",
+     "2"
+    ],
+    "to": [
+     "bb",
+     "j24"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "volume",
+     "1"
+    ],
+    "to": [
+     "bb",
+     "R-23"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w18",
+    "from": [
+     "bb",
+     "j23"
+    ],
+    "to": [
+     "bb",
+     "R-20"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w19",
+    "from": [
+     "bb",
+     "j25"
+    ],
+    "to": [
+     "bb",
+     "R-21"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w20",
+    "from": [
+     "bb",
+     "a24"
+    ],
+    "to": [
+     "bb",
+     "L+21"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w21",
+    "from": [
+     "bb",
+     "e22"
+    ],
+    "to": [
+     "bb",
+     "e18"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w22",
+    "from": [
+     "bb",
+     "a18"
+    ],
+    "to": [
+     "speaker",
+     "+"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w23",
+    "from": [
+     "speaker",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "L-14"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Pin neden yetmez?",
+    "en": "Why a pin is not enough"
+   },
+   "text": {
+    "tr": "Hoparlörün bobini 8 Ω'dur: 5 V ile 5 / 8 = 0,6 A isterdi. Uno'nun pini en çok 0,02 A verir. Vızıldayan küçük parçalar doğrudan bağlanır ama gerçek bir hoparlör arada bir yükselteç ister.",
+    "en": "The coil of the speaker has 8 Ω: at 5 V it would want 5 / 8 = 0.6 A. A pin of the Uno gives 0.02 A at most. A small buzzer can hang on a pin, but a real speaker needs an amplifier in between."
+   },
+   "pins": [
+    [
+     "speaker",
+     "+"
+    ],
+    [
+     "speaker",
+     "-"
+    ],
+    [
+     "uno",
+     "D9"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Önce küçült, sonra büyüt",
+    "en": "First smaller, then stronger"
+   },
+   "text": {
+    "tr": "LM386 sesi 20 kat büyütür. 5 V'luk sinyal 100 V olamaz, yalnız ezilirdi; bu yüzden 330 kΩ ile sürgü onu önce 0,15 V'un altına indirir. Sürgü aşağıdayken ses kalmaz. Sonunda kazandığımız şey gerilim değil, akımdır.",
+    "en": "An LM386 makes a sound 20 times bigger. A signal of 5 V cannot become 100 V, it would only be crushed, so 330 kΩ and the slider first bring it below 0.15 V. With the slider down nothing is left. What we gain in the end is not voltage but current."
+   },
+   "pins": [
+    [
+     "r1",
+     "1"
+    ],
+    [
+     "r1",
+     "2"
+    ],
+    [
+     "volume",
+     "1"
+    ],
+    [
+     "volume",
+     "2"
+    ],
+    [
+     "volume",
+     "3"
+    ],
+    [
+     "amp",
+     "+INPUT"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Kondansatör ne yapıyor?",
+    "en": "What the capacitor does"
+   },
+   "text": {
+    "tr": "LM386'nın çıkışı ses yokken bile 2,5 V'ta durur. Bu sabit gerilim hoparlörü boşuna ısıtırdı. 220 µF'lık kondansatör onu tutar, yalnız titreşimi geçirir.",
+    "en": "The output of an LM386 rests at 2.5 V even when it is quiet. That steady voltage would only heat the speaker. The capacitor of 220 µF holds it back and lets just the swinging part through."
+   },
+   "pins": [
+    [
+     "amp",
+     "VOUT"
+    ],
+    [
+     "c1",
+     "+"
+    ],
+    [
+     "c1",
+     "-"
+    ],
+    [
+     "speaker",
+     "+"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Tekerlek",
+    "en": "The wheel"
+   },
+   "text": {
+    "tr": "Farenin içindeki tekerlek de budur. Her tıkta iki teli sırayla GND'ye değdirir; hangisi önce değerse yönü odur. Encoder kütüphanesi D2 ve D3'ün kesmeleriyle çalışır: şarkı çalarken de tık kaçmaz.",
+    "en": "This is the wheel inside a computer mouse. With each click it joins two wires to GND one after the other, and the one that comes first tells the direction. The Encoder library uses the interrupts of D2 and D3, so no click gets lost while a song plays."
+   },
+   "pins": [
+    [
+     "wheel",
+     "SIGA"
+    ],
+    [
+     "wheel",
+     "SIGB"
+    ],
+    [
+     "uno",
+     "D2"
+    ],
+    [
+     "uno",
+     "D3"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Şarkılar harflerle",
+    "en": "Songs made of letters"
+   },
+   "text": {
+    "tr": "Her nota bir harf ve bir uzunluktur: G4, sol notasını dört birim çal demektir. Program notayı çalıp beklemez, saate bakar. Böylece tekerleği her an dinler. Kendi şarkını listeye ekle.",
+    "en": "Every note is a letter and a length: G4 means play a G for four beats. The program does not stop and wait for a note, it looks at the clock, and so it listens to the wheel all the time. Add a song of your own to the list."
+   },
+   "pins": [
+    [
+     "oled",
+     "SDA"
+    ],
+    [
+     "oled",
+     "SCL"
+    ],
+    [
+     "speaker",
+     "+"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <U8g2lib.h>\n#include <Encoder.h>\n\nconst int SPEAKER = 9;\n\nU8G2_SSD1306_128X32_UNIVISION_F_HW_I2C screen(U8G2_R0);\nEncoder wheel(3, 2);\n\nstruct Song { const char *name; int beat; const char *notes; };\nconst Song SONGS[] = {                 // harf nota, sayı uzunluk\n  {\"Neşeye Övgü\", 180, \"E2E2F2G2G2F2E2D2C2C2D2E2E3D1D4\"},\n  {\"Daha Dün Annemizin\", 200, \"C2C2G2G2A2A2G4F2F2E2E2D2D2C4\"},\n  {\"Jingle Bells\", 160, \"E2E2E4E2E2E4E2G2C3D1E8\"},\n  {\"Tembel Çocuk\", 190, \"C2D2E2C2C2D2E2C2E2F2G4E2F2G4\"},\n};\nconst int COUNT = sizeof(SONGS) / sizeof(SONGS[0]);\n\nint song = 0;\nconst char *note = nullptr;            // sıradaki nota; boşsa bekliyoruz\nunsigned long chosenAt = 0, next = 0;\n\nint pitch(char letter) {\n  const int STEP[] = {9, 11, 0, 2, 4, 5, 7};              // A B C D E F G\n  return 440 * pow(2, (STEP[letter - 'A'] - 9) / 12.0) + 0.5;\n}\n\nvoid show() {\n  screen.clearBuffer();\n  screen.setFont(u8g2_font_7x13_te);\n  screen.drawUTF8(0, 11, SONGS[song].name);\n  for (int i = 0; i < COUNT; i++) {\n    if (i == song) screen.drawBox(i * 12, 24, 8, 8);\n    else screen.drawFrame(i * 12, 24, 8, 8);\n  }\n  screen.sendBuffer();\n}\n\nvoid setup() {\n  screen.begin();\n  show();\n}\n\nvoid loop() {\n  long clicks = wheel.read() / 4;\n  int chosen = (clicks % COUNT + COUNT) % COUNT;\n  if (chosen != song) {\n    song = chosen;\n    noTone(SPEAKER);\n    note = nullptr;\n    chosenAt = millis();\n    show();\n  }\n\n  if (note == nullptr) {\n    if (millis() - chosenAt < 700) return;                // belki daha çevirecek\n    note = SONGS[song].notes;\n    next = millis();\n  }\n  if (millis() < next) return;\n\n  if (*note == 0) {                                       // bitti: biraz sus, baştan başla\n    note = SONGS[song].notes;\n    next += 1500;\n    return;\n  }\n  int time = (note[1] - '0') * SONGS[song].beat;\n  tone(SPEAKER, pitch(note[0]), time * 9 / 10);\n  next += time;\n  note += 2;\n}\n",
+  "en": "#include <U8g2lib.h>\n#include <Encoder.h>\n\nconst int SPEAKER = 9;\n\nU8G2_SSD1306_128X32_UNIVISION_F_HW_I2C screen(U8G2_R0);\nEncoder wheel(3, 2);\n\nstruct Song { const char *name; int beat; const char *notes; };\nconst Song SONGS[] = {                 // a letter is the note, a number its length\n  {\"Ode to Joy\", 180, \"E2E2F2G2G2F2E2D2C2C2D2E2E3D1D4\"},\n  {\"Twinkle, Twinkle\", 200, \"C2C2G2G2A2A2G4F2F2E2E2D2D2C4\"},\n  {\"Jingle Bells\", 160, \"E2E2E4E2E2E4E2G2C3D1E8\"},\n  {\"Frere Jacques\", 190, \"C2D2E2C2C2D2E2C2E2F2G4E2F2G4\"},\n};\nconst int COUNT = sizeof(SONGS) / sizeof(SONGS[0]);\n\nint song = 0;\nconst char *note = nullptr;            // the next note; empty while we wait\nunsigned long chosenAt = 0, next = 0;\n\nint pitch(char letter) {\n  const int STEP[] = {9, 11, 0, 2, 4, 5, 7};              // A B C D E F G\n  return 440 * pow(2, (STEP[letter - 'A'] - 9) / 12.0) + 0.5;\n}\n\nvoid show() {\n  screen.clearBuffer();\n  screen.setFont(u8g2_font_7x13_te);\n  screen.drawUTF8(0, 11, SONGS[song].name);\n  for (int i = 0; i < COUNT; i++) {\n    if (i == song) screen.drawBox(i * 12, 24, 8, 8);\n    else screen.drawFrame(i * 12, 24, 8, 8);\n  }\n  screen.sendBuffer();\n}\n\nvoid setup() {\n  screen.begin();\n  show();\n}\n\nvoid loop() {\n  long clicks = wheel.read() / 4;\n  int chosen = (clicks % COUNT + COUNT) % COUNT;\n  if (chosen != song) {\n    song = chosen;\n    noTone(SPEAKER);\n    note = nullptr;\n    chosenAt = millis();\n    show();\n  }\n\n  if (note == nullptr) {\n    if (millis() - chosenAt < 700) return;                // perhaps the wheel goes on\n    note = SONGS[song].notes;\n    next = millis();\n  }\n  if (millis() < next) return;\n\n  if (*note == 0) {                                       // the end: a pause, then again\n    note = SONGS[song].notes;\n    next += 1500;\n    return;\n  }\n  int time = (note[1] - '0') * SONGS[song].beat;\n  tone(SPEAKER, pitch(note[0]), time * 9 / 10);\n  next += time;\n  note += 2;\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Şarkı neden tekerlek durduktan 0,7 saniye sonra başlıyor?",
+    "en": "Why does the song begin 0.7 seconds after the wheel stops?"
+   },
+   "answer": {
+    "tr": "Dördüncü şarkıya giderken ikinci ile üçüncünün üstünden geçersin. Hemen başlasaydı her birinden bir ses duyardın. Kısa bekleyiş seçimini bitirdiğini anlar.",
+    "en": "On the way to the fourth song you pass the second and the third. If they began at once, you would hear a bit of each. The short wait finds out that you have finished choosing."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.5,
+   "sounds": {
+    "speaker": false
+   },
+   "drawn": {
+    "oled": [
+     4,
+     12
+    ]
+   },
+   "noted": "plain font of the same height"
+  },
+  {
+   "run": 0.45,
+   "sounds": {
+    "speaker": [
+     326,
+     334
+    ]
+   }
+  },
+  {
+   "hold": {
+    "wheel": {
+     "sense": {
+      "notches": 1
+     }
+    }
+   },
+   "run": 0.4,
+   "sounds": {
+    "speaker": false
+   },
+   "changed": [
+    "oled"
+   ]
+  },
+  {
+   "run": 0.55,
+   "sounds": {
+    "speaker": [
+     259,
+     265
+    ]
+   }
+  },
+  {
+   "hold": {
+    "wheel": {
+     "sense": {
+      "notches": 0
+     }
+    }
+   },
+   "run": 0.9,
+   "sounds": {
+    "speaker": [
+     326,
+     334
+    ]
+   }
+  }
+ ]
+}

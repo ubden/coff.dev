@@ -1,0 +1,786 @@
+{
+ "id": "where-was-the-beep",
+ "order": 777,
+ "minutes": 40,
+ "topic": "sound",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Ses nereden geldi?",
+  "en": "Where was the beep?"
+ },
+ "summary": {
+  "tr": "Gözlerini kapat: ses soldan mı, ortadan mı, sağdan mı geldi? Tek çipin içindeki iki yükselteç iki hoparlörü ayrı ayrı konuşturur, yani stereo.",
+  "en": "Close your eyes: did the beep come from the left, the middle or the right? Two amplifiers in one chip let two speakers talk on their own, and that is stereo."
+ },
+ "project": {
+  "format": 1,
+  "name": "Where was the beep?",
+  "items": [
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-830",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "kl",
+    "item": "generic/push-button-6mm",
+    "at": [
+     98.83,
+     22.64
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "km",
+    "item": "generic/push-button-6mm",
+    "at": [
+     114.07,
+     22.64
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "kr",
+    "item": "generic/push-button-6mm",
+    "at": [
+     129.31,
+     22.64
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     144.55,
+     16.61
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 330000
+    }
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     147.09,
+     14.07
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 330000
+    }
+   },
+   {
+    "uid": "r3",
+    "item": "generic/resistor",
+    "at": [
+     154.71,
+     19.15
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 1000
+    }
+   },
+   {
+    "uid": "r4",
+    "item": "generic/resistor",
+    "at": [
+     157.25,
+     21.69
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 1000
+    }
+   },
+   {
+    "uid": "amp",
+    "item": "stmicroelectronics/tda2822m",
+    "at": [
+     190.47,
+     21.72
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "c1",
+    "item": "generic/capacitor-electrolytic",
+    "at": [
+     184.36,
+     3.67
+    ],
+    "rot": 0,
+    "props": {
+     "microfarads": 100
+    }
+   },
+   {
+    "uid": "c2",
+    "item": "generic/capacitor-electrolytic",
+    "at": [
+     197.06,
+     3.67
+    ],
+    "rot": 0,
+    "props": {
+     "microfarads": 100
+    }
+   },
+   {
+    "uid": "c3",
+    "item": "generic/capacitor-electrolytic",
+    "at": [
+     186.9,
+     35.39
+    ],
+    "rot": 180,
+    "props": {
+     "microfarads": 220
+    }
+   },
+   {
+    "uid": "c4",
+    "item": "generic/capacitor-electrolytic",
+    "at": [
+     207.22,
+     23.99
+    ],
+    "rot": 0,
+    "props": {
+     "microfarads": 220
+    }
+   },
+   {
+    "uid": "c5",
+    "item": "generic/capacitor-electrolytic",
+    "at": [
+     228.19,
+     42.72
+    ],
+    "rot": 270,
+    "props": {
+     "microfarads": 100
+    }
+   },
+   {
+    "uid": "left",
+    "item": "generic/speaker-8ohm",
+    "at": [
+     162,
+     82
+    ],
+    "rot": 180
+   },
+   {
+    "uid": "right",
+    "item": "generic/speaker-8ohm",
+    "at": [
+     214,
+     82
+    ],
+    "rot": 180
+   }
+  ],
+  "wires": [
+   {
+    "id": "w40",
+    "from": [
+     "bb",
+     "g38"
+    ],
+    "to": [
+     "bb",
+     "g40"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w1",
+    "from": [
+     "uno",
+     "5V"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "uno",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "L+25"
+    ],
+    "to": [
+     "bb",
+     "L+26"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "L-25"
+    ],
+    "to": [
+     "bb",
+     "L-26"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "R-25"
+    ],
+    "to": [
+     "bb",
+     "R-26"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "L-50"
+    ],
+    "to": [
+     "bb",
+     "R-50"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "uno",
+     "D2"
+    ],
+    "to": [
+     "bb",
+     "j4"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "uno",
+     "D3"
+    ],
+    "to": [
+     "bb",
+     "j10"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "uno",
+     "D4"
+    ],
+    "to": [
+     "bb",
+     "j16"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "a6"
+    ],
+    "to": [
+     "bb",
+     "L-4"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "a12"
+    ],
+    "to": [
+     "bb",
+     "L-9"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "a18"
+    ],
+    "to": [
+     "bb",
+     "L-14"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "uno",
+     "D9"
+    ],
+    "to": [
+     "bb",
+     "j22"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "uno",
+     "D10"
+    ],
+    "to": [
+     "bb",
+     "j23"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "bb",
+     "j26"
+    ],
+    "to": [
+     "bb",
+     "h41"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "bb",
+     "j27"
+    ],
+    "to": [
+     "bb",
+     "g42"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "bb",
+     "j30"
+    ],
+    "to": [
+     "bb",
+     "R-23"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w18",
+    "from": [
+     "bb",
+     "j31"
+    ],
+    "to": [
+     "bb",
+     "R-24"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w19",
+    "from": [
+     "bb",
+     "j39"
+    ],
+    "to": [
+     "bb",
+     "R-31"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w20",
+    "from": [
+     "bb",
+     "j44"
+    ],
+    "to": [
+     "bb",
+     "R-36"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w21",
+    "from": [
+     "bb",
+     "a41"
+    ],
+    "to": [
+     "bb",
+     "L+33"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w22",
+    "from": [
+     "bb",
+     "a43"
+    ],
+    "to": [
+     "bb",
+     "L-35"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w23",
+    "from": [
+     "bb",
+     "d42"
+    ],
+    "to": [
+     "bb",
+     "d47"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w24",
+    "from": [
+     "bb",
+     "e39"
+    ],
+    "to": [
+     "bb",
+     "e35"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w25",
+    "from": [
+     "bb",
+     "a35"
+    ],
+    "to": [
+     "left",
+     "+"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w26",
+    "from": [
+     "left",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "L-27"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w27",
+    "from": [
+     "bb",
+     "a48"
+    ],
+    "to": [
+     "right",
+     "+"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w28",
+    "from": [
+     "right",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "L-39"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "İki kulağın var",
+    "en": "You have two ears"
+   },
+   "text": {
+    "tr": "Soldan gelen ses sol kulağına daha önce ve daha güçlü varır. Beynin bu iki farktan yönü hesaplar. Hoparlörleri kablolarını uzatıp bir metre arayla koy ve tam ortalarına otur.",
+    "en": "A sound from the left reaches your left ear earlier and louder. From those two differences your brain works out the direction. Give the speakers long wires, put them a metre apart and sit right between them."
+   },
+   "pins": [
+    [
+     "left",
+     "+"
+    ],
+    [
+     "left",
+     "-"
+    ],
+    [
+     "right",
+     "+"
+    ],
+    [
+     "right",
+     "-"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Tek çipte iki yükselteç",
+    "en": "Two amplifiers in one chip"
+   },
+   "text": {
+    "tr": "Stereo, birbirinden habersiz iki ses yoludur. Bir LM386 tek yol büyütür, iki tane gerekirdi. TDA2822M'nin içinde iki yol vardır ve 1,8 voltta bile çalışır. Uzun breadboard'un rayları çoğu zaman ortada kesiktir; üç kısa tel iki yarıyı birleştirir.",
+    "en": "Stereo means two paths of sound that know nothing of each other. An LM386 has one path, so you would need two of them. A TDA2822M holds both and works even at 1.8 volts. The rails of a long breadboard are often cut in the middle, so three short wires join the two halves."
+   },
+   "pins": [
+    [
+     "amp",
+     "OUT1"
+    ],
+    [
+     "amp",
+     "OUT2"
+    ],
+    [
+     "amp",
+     "VS"
+    ],
+    [
+     "amp",
+     "GND"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "89 kat çok",
+    "en": "89 times is a lot"
+   },
+   "text": {
+    "tr": "Bu çip sesi 89 kat büyütür. Pinden gelen 5 V ona çok fazladır: 330 kΩ ile 1 kΩ onu 0,015 V'a indirir. Çıkışta 0,015 x 89 = 1,3 V olur; küçük bir hoparlöre yeter.",
+    "en": "This chip makes a sound 89 times bigger. The 5 V of a pin are far too much for it, so 330 kΩ and 1 kΩ bring them down to 0.015 V. At the output that becomes 0.015 x 89 = 1.3 V, enough for a small speaker."
+   },
+   "pins": [
+    [
+     "r1",
+     "1"
+    ],
+    [
+     "r1",
+     "2"
+    ],
+    [
+     "r3",
+     "1"
+    ],
+    [
+     "r3",
+     "2"
+    ],
+    [
+     "amp",
+     "IN1+"
+    ],
+    [
+     "amp",
+     "IN2+"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Ortadan gelen ses",
+    "en": "A sound from the middle"
+   },
+   "text": {
+    "tr": "Ortada hoparlör yoktur. Program iki pini aynı anda açıp kapatır; iki kulağına aynı ses aynı anda gelince beynin onu ortaya koyar. tone() aynı anda tek pin çalabildiği için dalgayı program kendisi yapar.",
+    "en": "There is no speaker in the middle. The program switches both pins at the same moment; when both ears hear the same thing at once, your brain puts it in the middle. tone() can play only one pin at a time, so the program makes the wave itself."
+   },
+   "pins": [
+    [
+     "uno",
+     "D9"
+    ],
+    [
+     "uno",
+     "D10"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Oyna",
+    "en": "Play"
+   },
+   "text": {
+    "tr": "Bir düğmeye bas: önce sol, orta ve sağ bir kez çalar. Sonra gözlerini kapat, her sese sol, orta ya da sağ düğmeyle cevap ver. Beş sesten sonra puanın yazılır. Bir kulağını parmağınla kapatıp yeniden dene.",
+    "en": "Press any button: you hear left, middle and right once each. Then close your eyes and answer every beep with the left, the middle or the right button. After five beeps you get your score. Close one ear with a finger and try again."
+   },
+   "pins": [
+    [
+     "kl",
+     "1"
+    ],
+    [
+     "km",
+     "1"
+    ],
+    [
+     "kr",
+     "1"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "const int KEY[3] = {2, 3, 4};          // sol, orta, sağ\nconst int LEFT = 9, RIGHT = 10;\nconst int ROUNDS = 5;\nconst char *NAME[3] = {\"sol\", \"orta\", \"sağ\"};\n\nint waitForKey() {\n  while (true) {\n    for (int i = 0; i < 3; i++) {\n      if (digitalRead(KEY[i]) == LOW) {\n        delay(20);\n        while (digitalRead(KEY[i]) == LOW) {}\n        delay(20);\n        return i;\n      }\n    }\n  }\n}\n\nvoid beep(int place) {\n  for (int i = 0; i < 150; i++) {      // 600 hertz, çeyrek saniye\n    if (place != 2) digitalWrite(LEFT, HIGH);\n    if (place != 0) digitalWrite(RIGHT, HIGH);\n    delayMicroseconds(820);\n    digitalWrite(LEFT, LOW);\n    digitalWrite(RIGHT, LOW);\n    delayMicroseconds(820);\n  }\n}\n\nvoid setup() {\n  Serial.begin(9600);\n  for (int i = 0; i < 3; i++) pinMode(KEY[i], INPUT_PULLUP);\n  pinMode(LEFT, OUTPUT);\n  pinMode(RIGHT, OUTPUT);\n}\n\nvoid loop() {\n  Serial.println(\"Bir düğmeye bas, gözlerini kapat\");\n  waitForKey();\n  randomSeed(micros());                // basışın anını kimse bilemez\n  for (int place = 0; place < 3; place++) {               // önce bir kez hepsini dinle\n    beep(place);\n    delay(400);\n  }\n\n  int score = 0;\n  for (int i = 0; i < ROUNDS; i++) {\n    int place = random(3);\n    delay(700);\n    beep(place);\n    if (waitForKey() == place) score++;\n    Serial.print(i + 1);\n    Serial.print(\": \");\n    Serial.println(NAME[place]);\n  }\n  Serial.print(\"Puanın: \");\n  Serial.println(score);\n}\n",
+  "en": "const int KEY[3] = {2, 3, 4};          // left, middle, right\nconst int LEFT = 9, RIGHT = 10;\nconst int ROUNDS = 5;\nconst char *NAME[3] = {\"left\", \"middle\", \"right\"};\n\nint waitForKey() {\n  while (true) {\n    for (int i = 0; i < 3; i++) {\n      if (digitalRead(KEY[i]) == LOW) {\n        delay(20);\n        while (digitalRead(KEY[i]) == LOW) {}\n        delay(20);\n        return i;\n      }\n    }\n  }\n}\n\nvoid beep(int place) {\n  for (int i = 0; i < 150; i++) {      // 600 hertz for a quarter of a second\n    if (place != 2) digitalWrite(LEFT, HIGH);\n    if (place != 0) digitalWrite(RIGHT, HIGH);\n    delayMicroseconds(820);\n    digitalWrite(LEFT, LOW);\n    digitalWrite(RIGHT, LOW);\n    delayMicroseconds(820);\n  }\n}\n\nvoid setup() {\n  Serial.begin(9600);\n  for (int i = 0; i < 3; i++) pinMode(KEY[i], INPUT_PULLUP);\n  pinMode(LEFT, OUTPUT);\n  pinMode(RIGHT, OUTPUT);\n}\n\nvoid loop() {\n  Serial.println(\"Press a button and close your eyes\");\n  waitForKey();\n  randomSeed(micros());                // nobody knows the moment of your press\n  for (int place = 0; place < 3; place++) {               // first hear all three once\n    beep(place);\n    delay(400);\n  }\n\n  int score = 0;\n  for (int i = 0; i < ROUNDS; i++) {\n    int place = random(3);\n    delay(700);\n    beep(place);\n    if (waitForKey() == place) score++;\n    Serial.print(i + 1);\n    Serial.print(\": \");\n    Serial.println(NAME[place]);\n  }\n  Serial.print(\"Your score: \");\n  Serial.println(score);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Bir kulağın kapalıyken puanın düşer ama sıfır olmaz. Neden?",
+    "en": "With one ear closed your score drops, but not to zero. Why?"
+   },
+   "answer": {
+    "tr": "Üç yerden birini tutturma şansın her seferinde zaten üçte birdir. Ayrıca açık kulak yakın hoparlörü daha güçlü duyar ve bu da bir ipucudur.",
+    "en": "By luck alone you are right one time in three. Besides, the open ear hears the nearer speaker louder, and that is a hint too."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.2,
+   "said": "Press a button",
+   "sounds": {
+    "left": false,
+    "right": false
+   }
+  },
+  {
+   "hold": {
+    "kl": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "kl": {}
+   },
+   "run": 0.17,
+   "sounds": {
+    "left": [
+     595,
+     612
+    ],
+    "right": false
+   }
+  },
+  {
+   "run": 0.65,
+   "sounds": {
+    "left": [
+     595,
+     612
+    ],
+    "right": [
+     595,
+     612
+    ]
+   }
+  },
+  {
+   "run": 0.65,
+   "sounds": {
+    "left": false,
+    "right": [
+     595,
+     612
+    ]
+   }
+  },
+  {
+   "run": 1.6,
+   "sounds": {
+    "left": false,
+    "right": false
+   }
+  },
+  {
+   "hold": {
+    "km": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "km": {}
+   },
+   "run": 0.1,
+   "said": "1: ",
+   "unsaid": "Your score"
+  }
+ ]
+}

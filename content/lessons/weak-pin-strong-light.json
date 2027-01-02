@@ -1,0 +1,430 @@
+{
+ "id": "weak-pin-strong-light",
+ "order": 717,
+ "minutes": 20,
+ "topic": "light",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Zayıf pin, güçlü ışık",
+  "en": "Weak pin, strong light"
+ },
+ "summary": {
+  "tr": "Bu kartın bir pini yalnız 2 miliamper vermelidir; iki LED yan yana yanar ve bir transistörün ne işe yaradığını gösterir.",
+  "en": "A pin of this board should give no more than 2 milliamps: two LEDs side by side show what a transistor is good for."
+ },
+ "project": {
+  "format": 1,
+  "name": "Weak pin, strong light",
+  "items": [
+   {
+    "uid": "mkr",
+    "item": "arduino/mkr-zero",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     51,
+     4.3
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     58.11,
+     39.04
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 1000
+    }
+   },
+   {
+    "uid": "weak",
+    "item": "generic/led-5mm",
+    "at": [
+     67.24,
+     23.56
+    ],
+    "rot": 0,
+    "props": {
+     "color": "red"
+    }
+   },
+   {
+    "uid": "r3",
+    "item": "generic/resistor",
+    "at": [
+     86.05,
+     39.04
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 220
+    }
+   },
+   {
+    "uid": "strong",
+    "item": "generic/led-5mm",
+    "at": [
+     95.18,
+     23.56
+    ],
+    "rot": 0,
+    "props": {
+     "color": "red"
+    }
+   },
+   {
+    "uid": "q1",
+    "item": "onsemi/2n4401",
+    "at": [
+     109.2,
+     15.94
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     111.45,
+     39.04
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 2200
+    }
+   },
+   {
+    "uid": "button",
+    "item": "generic/push-button-6mm",
+    "at": [
+     75.89,
+     27.29
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "mkr",
+     "5V"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "mkr",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "mkr",
+     "D7"
+    ],
+    "to": [
+     "bb",
+     "a2"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "a7"
+    ],
+    "to": [
+     "bb",
+     "L-6"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a13"
+    ],
+    "to": [
+     "bb",
+     "L+11"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "d18"
+    ],
+    "to": [
+     "bb",
+     "g24"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "g22"
+    ],
+    "to": [
+     "bb",
+     "e22"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "a22"
+    ],
+    "to": [
+     "bb",
+     "L-18"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "g23"
+    ],
+    "to": [
+     "bb",
+     "e23"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "mkr",
+     "D8"
+    ],
+    "to": [
+     "bb",
+     "a27"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "mkr",
+     "D9"
+    ],
+    "to": [
+     "bb",
+     "j9"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "a11"
+    ],
+    "to": [
+     "bb",
+     "L-9"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Neden bu kart?",
+    "en": "Why this board?"
+   },
+   "text": {
+    "tr": "MKR Zero ince, 3,3 V'luk ve pilli projeler için. Pinleri zayıftır: Uno'nun pini 20 mA taşır, bununki Arduino'nun ayarıyla 2 mA. Uno için çizilmiş LED devresi onu zorlar.",
+    "en": "The MKR Zero is slim, works at 3.3 V and suits projects with a battery. Its pins are weak: a pin of an Uno carries 20 mA, one of these 2 mA in the setting Arduino uses. LED circuits drawn for an Uno ask too much of it."
+   },
+   "pins": [
+    [
+     "mkr",
+     "D7"
+    ],
+    [
+     "mkr",
+     "D8"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Zayıf LED",
+    "en": "The weak LED"
+   },
+   "text": {
+    "tr": "Soldaki LED 1000 ohm dirençle doğrudan D7'ye bağlı. İçinden yaklaşık 1,3 mA geçer: pin için güvenli, ama ışık sönük.",
+    "en": "The LED on the left hangs directly on D7 with 1000 ohms. About 1.3 mA flow through it: safe for the pin, but the light is faint."
+   },
+   "pins": [
+    [
+     "weak",
+     "A"
+    ],
+    [
+     "r1",
+     "1"
+    ],
+    [
+     "mkr",
+     "D7"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Güçlü LED",
+    "en": "The strong LED"
+   },
+   "text": {
+    "tr": "Sağdaki LED akımını 5V pininden alır, yaklaşık 13 mA. Transistör onun GND yolunu açıp kapatan bir musluktur. 5V pini yalnız USB takılıyken 5 V verir.",
+    "en": "The LED on the right gets its current from the 5V pin, about 13 mA. The transistor is a tap that opens and closes its way to GND. The 5V pin gives 5 V only while USB is connected."
+   },
+   "pins": [
+    [
+     "strong",
+     "A"
+    ],
+    [
+     "q1",
+     "C"
+    ],
+    [
+     "q1",
+     "E"
+    ],
+    [
+     "mkr",
+     "5V"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Pin yalnız işaret verir",
+    "en": "The pin only gives a sign"
+   },
+   "text": {
+    "tr": "D8, 2200 ohm üzerinden transistörün ortadaki bacağına yaklaşık 1,2 mA gönderir ve 13 mA'yi yönetir. Düğmeye bas, iki ışığı karşılaştır.",
+    "en": "Through 2200 ohms D8 sends about 1.2 mA to the middle leg of the transistor and rules over 13 mA. Press the button and compare the two lights."
+   },
+   "pins": [
+    [
+     "q1",
+     "B"
+    ],
+    [
+     "r2",
+     "2"
+    ],
+    [
+     "mkr",
+     "D8"
+    ],
+    [
+     "button",
+     "1"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "const int WEAK = 7;\nconst int STRONG = 8;\nconst int BUTTON = 9;\n\nvoid setup() {\n  pinMode(WEAK, OUTPUT);\n  pinMode(STRONG, OUTPUT);\n  pinMode(BUTTON, INPUT_PULLUP);\n}\n\nvoid loop() {\n  bool on = digitalRead(BUTTON) == LOW;\n  digitalWrite(WEAK, on);\n  digitalWrite(STRONG, on);\n}\n",
+  "en": "const int WEAK = 7;\nconst int STRONG = 8;\nconst int BUTTON = 9;\n\nvoid setup() {\n  pinMode(WEAK, OUTPUT);\n  pinMode(STRONG, OUTPUT);\n  pinMode(BUTTON, INPUT_PULLUP);\n}\n\nvoid loop() {\n  bool on = digitalRead(BUTTON) == LOW;\n  digitalWrite(WEAK, on);\n  digitalWrite(STRONG, on);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "LED'i 100 ohm ile doğrudan pine bağlasam ne olur?",
+    "en": "What if I connect the LED straight to the pin with 100 ohms?"
+   },
+   "answer": {
+    "tr": "Yanar, hatta daha parlak yanar. Ama pin 2 mA sözü verir, sen 10 mA istersin: gerilimi düşer, çip ısınır ve pin zamanla bozulabilir. Çalışıyor olması doğru olduğunu göstermez.",
+    "en": "It lights, and brighter too. But the pin promises 2 mA and you ask for 10: its voltage drops, the chip gets warm and in time the pin can fail. That it works does not show that it is right."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.2,
+   "lit": {
+    "weak": false,
+    "strong": false
+   }
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.2,
+   "lit": {
+    "weak": true,
+    "strong": true
+   },
+   "milliamps": {
+    "weak.A": [
+     1.1,
+     1.6
+    ],
+    "strong.A": [
+     11,
+     15
+    ],
+    "r2.2": [
+     0.9,
+     1.4
+    ]
+   }
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": []
+    }
+   },
+   "run": 0.2,
+   "lit": {
+    "weak": false,
+    "strong": false
+   }
+  }
+ ]
+}

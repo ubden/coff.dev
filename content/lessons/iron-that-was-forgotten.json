@@ -1,0 +1,417 @@
+{
+ "id": "iron-that-was-forgotten",
+ "order": 739,
+ "minutes": 25,
+ "topic": "sensors",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Ütüyü unuttun",
+  "en": "You forgot the iron"
+ },
+ "summary": {
+  "tr": "Ütü yatık ve kımıldamıyorsa 30 saniyede, dik duruyorsa 8 dakikada seslenir.",
+  "en": "It calls you after 30 seconds if the iron lies flat without moving, and after 8 minutes if it stands on its end."
+ },
+ "project": {
+  "format": 1,
+  "name": "You forgot the iron",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "micro",
+    "item": "sparkfun/pro-micro-5v",
+    "at": [
+     96.09,
+     7.98
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "tilt",
+    "item": "generic/sw-520d-module",
+    "at": [
+     126.81,
+     -10.94
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "shake",
+    "item": "generic/sw-420-module",
+    "at": [
+     144.59,
+     0.06
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "buzzer",
+    "item": "seeed/grove-buzzer",
+    "at": [
+     137.9,
+     67.8
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "a3"
+    ],
+    "to": [
+     "bb",
+     "L-2"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "j4"
+    ],
+    "to": [
+     "bb",
+     "R+3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "L+25"
+    ],
+    "to": [
+     "bb",
+     "R+25"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "a5"
+    ],
+    "to": [
+     "bb",
+     "a16"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a6"
+    ],
+    "to": [
+     "bb",
+     "a23"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "a17"
+    ],
+    "to": [
+     "bb",
+     "L-14"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "a18"
+    ],
+    "to": [
+     "bb",
+     "L+15"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "a24"
+    ],
+    "to": [
+     "bb",
+     "L-20"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "a25"
+    ],
+    "to": [
+     "bb",
+     "L+23"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "a8"
+    ],
+    "to": [
+     "buzzer",
+     "SIG"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "L+8"
+    ],
+    "to": [
+     "buzzer",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "L-8"
+    ],
+    "to": [
+     "buzzer",
+     "GND"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "İki soru, iki sensör",
+    "en": "Two questions, two sensors"
+   },
+   "text": {
+    "tr": "Ütü yatıyor mu? SW-520D'nin içinde iki küçük bilye vardır: dikken uçları birleştirir, 45 dereceden çok eğilince ayrılır. Ütü kımıldıyor mu? SW-420'nin içinde ince bir yay vardır, her sarsıntıda titrer.",
+    "en": "Is the iron lying flat? Two small balls inside the SW-520D join its contacts while it is upright and roll away when it tilts by more than 45 degrees. Is the iron moving? Inside the SW-420 is a thin spring that trembles with every bump."
+   },
+   "pins": [
+    [
+     "tilt",
+     "DO"
+    ],
+    [
+     "shake",
+     "DO"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Tek başına ikisi de yetmez",
+    "en": "Neither is enough alone"
+   },
+   "text": {
+    "tr": "Ütülerken ütü zaten yatıktır, yalnız eğime bakan alarm hep çalardı. Yalnız harekete bakan alarm da rafta duran ütüde çalardı. Tehlike ikisinin birleşimidir: sıcak taban kumaşta ve kimse onu oynatmıyor.",
+    "en": "While you iron, the iron lies flat anyway, so an alarm that only looks at the tilt would never stop. One that only looks for movement would go off for an iron on the shelf. The danger is both together: the hot side is on the cloth and nobody moves it."
+   },
+   "pins": [
+    [
+     "micro",
+     "D2"
+    ],
+    [
+     "micro",
+     "D3"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Nereye takılır?",
+    "en": "Where does it go?"
+   },
+   "text": {
+    "tr": "Kutuyu ütünün sapına tak; ütü yatıkken eğim sensörü dik dursun. Tabana asla takma: orası 200 dereceye çıkar, kablolar 80 derecede yumuşar. Kabloları su haznesinden uzak tut. Bu devre yalnız seslenir, ütüyü kapatmaz; ütünün içini açma.",
+    "en": "Fix the box to the handle so that the tilt sensor is upright while the iron lies flat. Never put it near the hot side: it reaches 200 degrees and wires get soft at 80. Keep the wires away from the water tank. This circuit only calls you and does not switch the iron off; never open the iron itself."
+   },
+   "pins": [
+    [
+     "micro",
+     "VCC"
+    ],
+    [
+     "micro",
+     "GND1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Ütüyü oynat",
+    "en": "Move the iron"
+   },
+   "text": {
+    "tr": "Burada saat 50 kat hızlıdır. Ütü yatık (yana yatma 0) ve sarsıntı yokken 0,6 saniyede alarm çalar; sarsıntı gelince susar. Yana yatmayı 90 yap, yani ütüyü dik koy: artık 9,6 saniye beklersin. Gerçekte SPEED'i 1 yap.",
+    "en": "Time runs 50 times faster here. With the iron flat (tilt to the side 0) and no shaking, the alarm sounds after 0.6 seconds, and a shake stops it. Set the tilt to 90, which means the iron stands on its end: now it takes 9.6 seconds. For real use write 1 for SPEED."
+   },
+   "pins": [
+    [
+     "buzzer",
+     "SIG"
+    ],
+    [
+     "micro",
+     "D5"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "const int SPEED = 50;                 // gerçekte 1\nconst int STANDING = 2;               // dik dururken 1\nconst int SHAKEN = 3;                 // sarsılınca 1\nconst int BUZZER = 5;\n\nunsigned long lastMove = 0;\nbool stoodBefore = false;\n\nvoid setup() {\n  pinMode(STANDING, INPUT);\n  pinMode(SHAKEN, INPUT);\n  pinMode(BUZZER, OUTPUT);\n}\n\nvoid loop() {\n  bool standing = digitalRead(STANDING);\n  if (digitalRead(SHAKEN) || standing != stoodBefore) lastMove = millis();\n  stoodBefore = standing;\n\n  unsigned long still = (millis() - lastMove) * SPEED / 1000;      // kaç saniyedir kımıldamıyor\n  unsigned long allowed = standing ? 8 * 60 : 30;\n  bool forgotten = still >= allowed;\n  digitalWrite(BUZZER, forgotten && (still / 15) % 2 == 0);        // kesik kesik öter\n}\n",
+  "en": "const int SPEED = 50;                 // really 1\nconst int STANDING = 2;               // 1 while it stands on its end\nconst int SHAKEN = 3;                 // 1 when it is shaken\nconst int BUZZER = 5;\n\nunsigned long lastMove = 0;\nbool stoodBefore = false;\n\nvoid setup() {\n  pinMode(STANDING, INPUT);\n  pinMode(SHAKEN, INPUT);\n  pinMode(BUZZER, OUTPUT);\n}\n\nvoid loop() {\n  bool standing = digitalRead(STANDING);\n  if (digitalRead(SHAKEN) || standing != stoodBefore) lastMove = millis();\n  stoodBefore = standing;\n\n  unsigned long still = (millis() - lastMove) * SPEED / 1000;      // seconds without a move\n  unsigned long allowed = standing ? 8 * 60 : 30;\n  bool forgotten = still >= allowed;\n  digitalWrite(BUZZER, forgotten && (still / 15) % 2 == 0);        // sounds on and off\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Dik duran ütü niçin daha uzun bekletiliyor?",
+    "en": "Why may an iron that stands on its end wait longer?"
+   },
+   "answer": {
+    "tr": "Çünkü sıcak tabanı havaya bakar, kumaşı yakmaz. Yine de sonsuza kadar açık kalmamalı: boşuna elektrik harcar ve düşebilir.",
+    "en": "Because its hot side faces the air and burns no cloth. It still should not stay on for ever: it wastes power and may fall over."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "tilt": {
+     "sense": {
+      "roll": 0
+     }
+    },
+    "shake": {
+     "sense": {
+      "shaking": 1
+     }
+    }
+   },
+   "run": 1.5,
+   "volts": {
+    "buzzer.SIG": [
+     0,
+     0.2
+    ]
+   }
+  },
+  {
+   "hold": {
+    "shake": {
+     "sense": {
+      "shaking": 0
+     }
+    }
+   },
+   "run": 0.5,
+   "volts": {
+    "buzzer.SIG": [
+     0,
+     0.2
+    ]
+   }
+  },
+  {
+   "run": 0.2,
+   "volts": {
+    "buzzer.SIG": [
+     4.3,
+     5.1
+    ]
+   }
+  },
+  {
+   "hold": {
+    "shake": {
+     "sense": {
+      "shaking": 1
+     }
+    }
+   },
+   "run": 0.1,
+   "volts": {
+    "buzzer.SIG": [
+     0,
+     0.2
+    ]
+   }
+  },
+  {
+   "hold": {
+    "tilt": {
+     "sense": {
+      "roll": 90
+     }
+    },
+    "shake": {
+     "sense": {
+      "shaking": 0
+     }
+    }
+   },
+   "run": 2,
+   "volts": {
+    "buzzer.SIG": [
+     0,
+     0.2
+    ],
+    "tilt.DO": [
+     4.3,
+     5.1
+    ]
+   }
+  },
+  {
+   "run": 7.5,
+   "volts": {
+    "buzzer.SIG": [
+     0,
+     0.2
+    ]
+   }
+  },
+  {
+   "run": 0.3,
+   "volts": {
+    "buzzer.SIG": [
+     4.3,
+     5.1
+    ]
+   }
+  }
+ ]
+}

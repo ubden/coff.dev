@@ -1,0 +1,278 @@
+{
+ "id": "same-note-two-voices",
+ "order": 715,
+ "minutes": 20,
+ "topic": "sound",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Aynı nota, iki ses",
+  "en": "Same note, two voices"
+ },
+ "summary": {
+  "tr": "Hoparlör hep la notasını çalar; düğme yalnız dalganın biçimini değiştirir ve ses yumuşaktan cırlağa döner.",
+  "en": "The speaker always plays the note A; the button changes only the shape of the wave, and the sound turns from soft to harsh."
+ },
+ "project": {
+  "format": 1,
+  "name": "Same note, two voices",
+  "items": [
+   {
+    "uid": "nano",
+    "item": "arduino/nano-r4",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     41.78,
+     -4.825
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "speaker",
+    "item": "adafruit/3885-stemma-speaker",
+    "at": [
+     -54.48,
+     -4.09
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "change",
+    "item": "generic/push-button-6mm",
+    "at": [
+     64.13,
+     18.165
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "nano",
+     "A0"
+    ],
+    "to": [
+     "speaker",
+     "SIG"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "nano",
+     "5V"
+    ],
+    "to": [
+     "speaker",
+     "V+"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "nano",
+     "GND1"
+    ],
+    "to": [
+     "speaker",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "nano",
+     "D2"
+    ],
+    "to": [
+     "bb",
+     "a8"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "nano",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "a10"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Neden bu kart?",
+    "en": "Why this board?"
+   },
+   "text": {
+    "tr": "Nano R4'ün A0 pini gerçek gerilim üretir: 0 ile 5 V arasında 4096 basamak. Eski Nano ve Uno R3 pinleri yalnız 0 ve 5 V verir, yani tek bir biçim çizebilir: köşeli dalga.",
+    "en": "Pin A0 of the Nano R4 makes real voltages, 4096 steps between 0 and 5 V. The pins of an older Nano or Uno R3 give only 0 and 5 V, so they can draw just one shape: a wave with corners."
+   },
+   "pins": [
+    [
+     "nano",
+     "A0"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Hoparlörü bağla",
+    "en": "Connect the speaker"
+   },
+   "text": {
+    "tr": "Modülün üstünde yükselteç var. SIG A0'a, V+ 5V'a, GND GND'ye gider. Çıplak hoparlörü A0'a takma: bu pin yalnız birkaç miliamper verebilir.",
+    "en": "The module has an amplifier on it. SIG goes to A0, V+ to 5V and GND to GND. Do not put a bare loudspeaker on A0: this pin can give only a few milliamps."
+   },
+   "pins": [
+    [
+     "speaker",
+     "SIG"
+    ],
+    [
+     "speaker",
+     "V+"
+    ],
+    [
+     "speaker",
+     "GND"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Düğmeyi tak",
+    "en": "Add the button"
+   },
+   "text": {
+    "tr": "Düğme D2 ile GND arasındadır. Her basışta yumuşak dalga (sinüs) ile köşeli dalga (kare) yer değiştirir.",
+    "en": "The button sits between D2 and GND. Each press swaps the smooth wave (sine) and the wave with corners (square)."
+   },
+   "pins": [
+    [
+     "change",
+     "1"
+    ],
+    [
+     "change",
+     "3"
+    ],
+    [
+     "nano",
+     "D2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Aynı olan ve farklı olan",
+    "en": "What is the same and what is not"
+   },
+   "text": {
+    "tr": "İki dalga da saniyede 440 kez tekrarlar, nota bu yüzden aynıdır. Köşeler ise 3, 5, 7 kat hızlı ek titreşimler demektir. Kulağın bunları cırlaklık olarak duyar.",
+    "en": "Both waves repeat 440 times a second, and that is why the note is the same. Corners, though, mean extra vibrations that are 3, 5 and 7 times as fast. Your ear hears them as harshness."
+   },
+   "pins": [
+    [
+     "nano",
+     "A0"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "const int SPEAKER = A0;\nconst int BUTTON = 2;\nconst int STEPS = 32;\nconst int STEP_MICROS = 71;              // 1000000 / 440 / 32\n\nint smooth[STEPS], corners[STEPS];\nint* wave = smooth;\nbool wasPressed = false;\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(BUTTON, INPUT_PULLUP);\n  analogWriteResolution(12);\n  for (int i = 0; i < STEPS; i++) {\n    smooth[i] = 2048 + 800 * sin(2 * PI * i / STEPS);\n    corners[i] = i < STEPS / 2 ? 2848 : 1248;\n  }\n  Serial.println(\"yumuşak\");\n}\n\nvoid loop() {\n  static unsigned long next = micros();\n  for (int i = 0; i < STEPS; i++) {\n    while ((long)(micros() - next) < 0) {}\n    next += STEP_MICROS;\n    analogWrite(SPEAKER, wave[i]);\n  }\n\n  bool pressed = digitalRead(BUTTON) == LOW;\n  if (pressed && !wasPressed) {\n    wave = wave == smooth ? corners : smooth;\n    Serial.println(wave == smooth ? \"yumuşak\" : \"köşeli\");\n  }\n  wasPressed = pressed;\n}\n",
+  "en": "const int SPEAKER = A0;\nconst int BUTTON = 2;\nconst int STEPS = 32;\nconst int STEP_MICROS = 71;              // 1000000 / 440 / 32\n\nint smooth[STEPS], corners[STEPS];\nint* wave = smooth;\nbool wasPressed = false;\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(BUTTON, INPUT_PULLUP);\n  analogWriteResolution(12);\n  for (int i = 0; i < STEPS; i++) {\n    smooth[i] = 2048 + 800 * sin(2 * PI * i / STEPS);\n    corners[i] = i < STEPS / 2 ? 2848 : 1248;\n  }\n  Serial.println(\"smooth\");\n}\n\nvoid loop() {\n  static unsigned long next = micros();\n  for (int i = 0; i < STEPS; i++) {\n    while ((long)(micros() - next) < 0) {}\n    next += STEP_MICROS;\n    analogWrite(SPEAKER, wave[i]);\n  }\n\n  bool pressed = digitalRead(BUTTON) == LOW;\n  if (pressed && !wasPressed) {\n    wave = wave == smooth ? corners : smooth;\n    Serial.println(wave == smooth ? \"smooth\" : \"corners\");\n  }\n  wasPressed = pressed;\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Keman ile flüt aynı notada neden farklı duyulur?",
+    "en": "Why do a violin and a flute sound different on the same note?"
+   },
+   "answer": {
+    "tr": "Aynı sebepten. Flütün dalgası sinüse yakındır, kemanınki sivri dişlidir ve çok ek titreşim taşır. Notayı tekrar sayısı, sesin rengini dalganın biçimi belirler.",
+    "en": "For the same reason. The wave of a flute is close to a sine, that of a violin has sharp teeth and carries many extra vibrations. How often it repeats makes the note, and its shape makes the colour of the sound."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.4,
+   "said": "smooth",
+   "sounds": {
+    "speaker": [
+     430,
+     450
+    ]
+   },
+   "volts": {
+    "nano.A0": [
+     2.3,
+     2.7
+    ]
+   }
+  },
+  {
+   "hold": {
+    "change": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.3,
+   "said": "corners",
+   "sounds": {
+    "speaker": [
+     430,
+     450
+    ]
+   }
+  },
+  {
+   "hold": {
+    "change": {
+     "closed": []
+    }
+   },
+   "run": 0.2,
+   "unsaid": "smooth"
+  },
+  {
+   "hold": {
+    "change": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.3,
+   "said": "smooth",
+   "sounds": {
+    "speaker": [
+     430,
+     450
+    ]
+   }
+  }
+ ]
+}

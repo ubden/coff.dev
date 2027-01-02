@@ -1,0 +1,518 @@
+{
+ "id": "two-tones-make-a-throb",
+ "order": 867,
+ "minutes": 30,
+ "topic": "sound",
+ "level": "first",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "İki sesten bir vuru",
+  "en": "Two tones make a throb"
+ },
+ "summary": {
+  "tr": "Neredeyse aynı iki ses birlikte \"vuu-vuu\" diye dalgalanır; düğmeyle dalgayı durdur, iki ses aynı olsun.",
+  "en": "Two tones that are almost the same swell and fade together; turn the knob until it stops, and they are equal."
+ },
+ "project": {
+  "format": 1,
+  "name": "Two tones make a throb",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-830",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "pico",
+    "item": "raspberry-pi/pico",
+    "at": [
+     16.79,
+     1.15
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "left",
+    "item": "seeed/grove-passive-buzzer",
+    "at": [
+     78.55,
+     -41.915
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "right",
+    "item": "seeed/grove-passive-buzzer",
+    "at": [
+     138.55,
+     -41.915
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "knob",
+    "item": "generic/potentiometer",
+    "at": [
+     76.85,
+     17.81
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 10000
+    }
+   },
+   {
+    "uid": "r",
+    "item": "generic/resistor",
+    "at": [
+     107.35,
+     37.43
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 680
+    }
+   },
+   {
+    "uid": "lamp",
+    "item": "generic/led-5mm",
+    "at": [
+     116.48,
+     19.41
+    ],
+    "rot": 0,
+    "props": {
+     "color": "yellow"
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "j5"
+    ],
+    "to": [
+     "bb",
+     "R+3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "a3"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "R+18"
+    ],
+    "to": [
+     "bb",
+     "L+18"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "j3"
+    ],
+    "to": [
+     "bb",
+     "R-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "j19"
+    ],
+    "to": [
+     "left",
+     "SIG"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "j17"
+    ],
+    "to": [
+     "right",
+     "SIG"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "b32"
+    ],
+    "to": [
+     "bb",
+     "b21"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "e21"
+    ],
+    "to": [
+     "bb",
+     "f21"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "i7"
+    ],
+    "to": [
+     "bb",
+     "j21"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "a17"
+    ],
+    "to": [
+     "bb",
+     "a42"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "R+25"
+    ],
+    "to": [
+     "bb",
+     "R+26"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "R-25"
+    ],
+    "to": [
+     "bb",
+     "R-26"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "L-25"
+    ],
+    "to": [
+     "bb",
+     "L-26"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "L+25"
+    ],
+    "to": [
+     "bb",
+     "L+26"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "left",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "R+27"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "right",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "R+47"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "bb",
+     "a33"
+    ],
+    "to": [
+     "bb",
+     "L+27"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w18",
+    "from": [
+     "left",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "R-29"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w19",
+    "from": [
+     "right",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "R-44"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w20",
+    "from": [
+     "bb",
+     "a31"
+    ],
+    "to": [
+     "bb",
+     "L-24"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w21",
+    "from": [
+     "bb",
+     "a47"
+    ],
+    "to": [
+     "bb",
+     "L-38"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "İki buzzer",
+    "en": "Two buzzers"
+   },
+   "text": {
+    "tr": "Sol buzzer GP17'den hep aynı sesi alır: saniyede 440 titreşim, yani La notası. Sağ buzzer GP18'e bağlıdır; onun sesini düğme değiştirir.",
+    "en": "The left buzzer always gets the same tone from GP17: 440 vibrations a second, the note A. The right one is on GP18, and the knob changes its tone."
+   },
+   "pins": [
+    [
+     "left",
+     "SIG"
+    ],
+    [
+     "right",
+     "SIG"
+    ],
+    [
+     "pico",
+     "GP17"
+    ],
+    [
+     "pico",
+     "GP18"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Düğme",
+    "en": "The knob"
+   },
+   "text": {
+    "tr": "Potansiyometrenin orta bacağı GP28'e gider. Düğme sağdaki sesi 430 ile 450 arasında gezdirir.",
+    "en": "The middle leg of the potentiometer goes to GP28. The knob moves the right tone between 430 and 450."
+   },
+   "pins": [
+    [
+     "knob",
+     "1"
+    ],
+    [
+     "knob",
+     "2"
+    ],
+    [
+     "knob",
+     "3"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Dinle",
+    "en": "Listen"
+   },
+   "text": {
+    "tr": "Sesler 440 ve 443 olsun. İkisi bir an birlikte iter ve ses güçlenir; biraz sonra biri iterken öbürü çeker ve ses söner. Bu saniyede üç kez olur: 443 - 440 = 3. Adı vurudur. LED hesaplanan vuruyu gösterir: o da saniyede üç kez yanıp söner.",
+    "en": "Let the tones be 440 and 443. For a moment both push together and it gets loud; a little later one pushes while the other pulls and it fades. That happens three times a second: 443 - 440 = 3. It is called a beat. The LED shows the beat as the program works it out: it blinks three times a second too."
+   },
+   "pins": [
+    [
+     "lamp",
+     "A"
+    ],
+    [
+     "lamp",
+     "K"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Akort et",
+    "en": "Tune it"
+   },
+   "text": {
+    "tr": "Düğmeyi, vuru yavaşlayıp kaybolana kadar çevir. Artık iki ses aynıdır. Gitarcılar iki teli böyle akort eder: nota bilmeleri gerekmez, dalganın durmasını beklerler.",
+    "en": "Turn the knob until the beat slows down and is gone. Now both tones are the same. Guitar players tune two strings like this: they need not know the note, they wait until the throbbing stops."
+   },
+   "pins": [
+    [
+     "knob",
+     "2"
+    ]
+   ]
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "from math import cos, pi\nfrom time import sleep_ms, ticks_ms\nfrom machine import ADC, PWM, Pin\n\nTONE = 440\n\nleft = PWM(Pin(17), freq=TONE, duty_u16=32768)\nright = PWM(Pin(18), freq=TONE, duty_u16=32768)\nknob = ADC(28)\nlamp = Pin(13, Pin.OUT)\nbefore = 0\n\nwhile True:\n    other = TONE - 10 + knob.read_u16() * 20 // 65535\n    beats = abs(other - TONE)\n    if other != before:\n        right.freq(other)\n        print(TONE, \"ve\", other, \"Hz: saniyede\", beats, \"vuru\")\n        before = other\n\n    strength = abs(cos(pi * beats * ticks_ms() / 1000))  # 1: birlikte itiyorlar, 0: biri iter, biri çeker\n    lamp.value(strength > 0.7)\n    sleep_ms(5)\n",
+  "en": "from math import cos, pi\nfrom time import sleep_ms, ticks_ms\nfrom machine import ADC, PWM, Pin\n\nTONE = 440\n\nleft = PWM(Pin(17), freq=TONE, duty_u16=32768)\nright = PWM(Pin(18), freq=TONE, duty_u16=32768)\nknob = ADC(28)\nlamp = Pin(13, Pin.OUT)\nbefore = 0\n\nwhile True:\n    other = TONE - 10 + knob.read_u16() * 20 // 65535\n    beats = abs(other - TONE)\n    if other != before:\n        right.freq(other)\n        print(TONE, \"and\", other, \"Hz:\", beats, \"beats a second\")\n        before = other\n\n    strength = abs(cos(pi * beats * ticks_ms() / 1000))  # 1: both push together, 0: one pushes, one pulls\n    lamp.value(strength > 0.7)\n    sleep_ms(5)\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Saniyede 2 vuru duyuyorsun. İkinci ses daha mı tiz, daha mı pes?",
+    "en": "You hear 2 beats a second. Is the second tone higher or lower?"
+   },
+   "answer": {
+    "tr": "Vuru bunu söylemez: 438 de 442 de 2 vuru yapar. Düğmeyi biraz çevir. Vuru yavaşlarsa doğru yöne gidiyorsun.",
+    "en": "The beat does not tell: 438 and 442 both make 2. Turn the knob a little. If the beat slows down, you are going the right way."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "knob": {
+     "turned": 0.67
+    }
+   },
+   "run": 0.5,
+   "said": "440 and 443 Hz: 3 beats",
+   "sounds": {
+    "left": [
+     439,
+     441
+    ],
+    "right": [
+     442,
+     444
+    ]
+   }
+  },
+  {
+   "run": 2,
+   "hertz": {
+    "lamp.A": [
+     2.9,
+     3.1
+    ]
+   }
+  },
+  {
+   "hold": {
+    "knob": {
+     "turned": 0.77
+    }
+   },
+   "run": 2,
+   "said": "440 and 445 Hz: 5 beats",
+   "hertz": {
+    "lamp.A": [
+     4.9,
+     5.1
+    ]
+   }
+  },
+  {
+   "hold": {
+    "knob": {
+     "turned": 0.52
+    }
+   },
+   "run": 0.6,
+   "said": "440 and 440 Hz: 0 beats",
+   "sounds": {
+    "right": [
+     439,
+     441
+    ]
+   },
+   "lit": {
+    "lamp": true
+   }
+  }
+ ]
+}

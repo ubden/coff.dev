@@ -1,0 +1,662 @@
+{
+ "id": "four-steps-by-hand",
+ "order": 770,
+ "minutes": 45,
+ "topic": "motors",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Adım motorunu elle yürüt",
+  "en": "Walk a stepper by hand"
+ },
+ "summary": {
+  "tr": "Kütüphane yok: her basışta bir bobinin yönünü sen değiştirirsin ve motor tam 1,8 derece döner; basılı tutunca yürüyüş koşuya dönüşür.",
+  "en": "No library: with every press you change the direction of one coil, and the motor turns by exactly 1.8 degrees. Hold the button and the walk becomes a run."
+ },
+ "project": {
+  "format": 1,
+  "name": "Walk a stepper by hand",
+  "items": [
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "chip",
+    "item": "texas-instruments/sn754410ne",
+    "at": [
+     120.71,
+     16.49
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "psu",
+    "item": "mean-well/gst25a12-p1j",
+    "at": [
+     -92,
+     74
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "motor",
+    "item": "adafruit/324-stepper-nema17",
+    "at": [
+     104,
+     82
+    ],
+    "rot": 180
+   },
+   {
+    "uid": "c1",
+    "item": "generic/capacitor-electrolytic",
+    "at": [
+     154.62,
+     42.57
+    ],
+    "rot": 270,
+    "props": {
+     "microfarads": 100
+    }
+   },
+   {
+    "uid": "step",
+    "item": "generic/push-button-6mm",
+    "at": [
+     150.99,
+     22.49
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "psu",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "L+2"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "psu",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "L-3"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "uno",
+     "5V"
+    ],
+    "to": [
+     "bb",
+     "a1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "uno",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "b1"
+    ],
+    "to": [
+     "bb",
+     "b10"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "e1"
+    ],
+    "to": [
+     "bb",
+     "R+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "L-25"
+    ],
+    "to": [
+     "bb",
+     "R-25"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "R+8"
+    ],
+    "to": [
+     "bb",
+     "j10"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "R+14"
+    ],
+    "to": [
+     "bb",
+     "j17"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "a17"
+    ],
+    "to": [
+     "bb",
+     "L+15"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "a13"
+    ],
+    "to": [
+     "bb",
+     "L-11"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "a14"
+    ],
+    "to": [
+     "bb",
+     "L-12"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "j13"
+    ],
+    "to": [
+     "bb",
+     "R-11"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "uno",
+     "A0"
+    ],
+    "to": [
+     "bb",
+     "a11"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "uno",
+     "A1"
+    ],
+    "to": [
+     "bb",
+     "a16"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "uno",
+     "D8"
+    ],
+    "to": [
+     "bb",
+     "j11"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "uno",
+     "D7"
+    ],
+    "to": [
+     "bb",
+     "j16"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w18",
+    "from": [
+     "bb",
+     "a12"
+    ],
+    "to": [
+     "motor",
+     "B-"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w19",
+    "from": [
+     "bb",
+     "a15"
+    ],
+    "to": [
+     "motor",
+     "B+"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w20",
+    "from": [
+     "bb",
+     "i12"
+    ],
+    "to": [
+     "bb",
+     "d22"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w21",
+    "from": [
+     "bb",
+     "i15"
+    ],
+    "to": [
+     "bb",
+     "d20"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w22",
+    "from": [
+     "bb",
+     "a20"
+    ],
+    "to": [
+     "motor",
+     "A-"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w23",
+    "from": [
+     "bb",
+     "a22"
+    ],
+    "to": [
+     "motor",
+     "A+"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w24",
+    "from": [
+     "uno",
+     "D2"
+    ],
+    "to": [
+     "bb",
+     "j24"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w25",
+    "from": [
+     "bb",
+     "a26"
+    ],
+    "to": [
+     "bb",
+     "L-20"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "İki bobin, dört çıkış",
+    "en": "Two coils, four outputs"
+   },
+   "text": {
+    "tr": "Motorun dört telinden ikişeri bir bobindir; ölçü aletiyle aynı bobinin uçları arasında 34 Ω okursun. Bir bobin 1Y ile 2Y'ye, öteki 3Y ile 4Y'ye gider.",
+    "en": "The four wires of the motor are two coils; a meter shows 34 Ω between the ends of the same coil. One coil goes to 1Y and 2Y, the other to 3Y and 4Y."
+   },
+   "pins": [
+    [
+     "motor",
+     "A+"
+    ],
+    [
+     "motor",
+     "A-"
+    ],
+    [
+     "motor",
+     "B+"
+    ],
+    [
+     "motor",
+     "B-"
+    ],
+    [
+     "chip",
+     "1Y"
+    ],
+    [
+     "chip",
+     "2Y"
+    ],
+    [
+     "chip",
+     "3Y"
+    ],
+    [
+     "chip",
+     "4Y"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Neden bu çip?",
+    "en": "Why this chip?"
+   },
+   "text": {
+    "tr": "Akım bobinde iki yöne de akmalıdır; bunu ancak H köprüsü yapar. ULN2003 yalnız tek yöne çeker. L293D'nin bacakları aynıdır ama 0,6 A taşır; SN754410 1 A taşır, çıkışlarındaki diyotlar da bobinin geri tepmesini karşılar.",
+    "en": "The current has to flow both ways through a coil, and only an H-bridge can do that. A ULN2003 pulls one way only. The L293D has the same legs but carries 0.6 A; the SN754410 carries 1 A, and diodes at its outputs take the kick of the coils."
+   },
+   "pins": [
+    [
+     "chip",
+     "EN12"
+    ],
+    [
+     "chip",
+     "EN34"
+    ],
+    [
+     "chip",
+     "VCC1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "İki ayrı artı",
+    "en": "Two kinds of plus"
+   },
+   "text": {
+    "tr": "VCC2, adaptörün 12 V'udur ve motora gider. VCC1 ile iki EN bacağı Uno'nun 5 V'unu alır. Çip kendine 2 volt kadar ayırır: bobinde 10 V kalır, 0,3 A akar.",
+    "en": "VCC2 is the 12 V of the adapter for the motor. VCC1 and the two EN legs get the 5 V of the Uno. The chip keeps about 2 volts for itself: 10 V are left for a coil, and 0.3 A flow."
+   },
+   "pins": [
+    [
+     "chip",
+     "VCC2"
+    ],
+    [
+     "chip",
+     "VCC1"
+    ],
+    [
+     "chip",
+     "EN12"
+    ],
+    [
+     "chip",
+     "EN34"
+    ],
+    [
+     "psu",
+     "+"
+    ],
+    [
+     "c1",
+     "+"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Dört satırlık tablo",
+    "en": "A table of four lines"
+   },
+   "text": {
+    "tr": "Her satır iki bobinin yönüdür. Bir satırdan ötekine yalnız tek bobin ters döner ve mil 1,8 derece ileri çekilir. Dört satır mili bir diş ilerletir. Milde 50 diş vardır: 50 x 4 = 200 adım bir tur eder.",
+    "en": "Each line holds the directions of both coils. From one line to the next only a single coil changes over, and the shaft is pulled 1.8 degrees further. Four lines move it by one tooth. The shaft has 50 teeth: 50 x 4 = 200 steps make a full turn."
+   },
+   "pins": [
+    [
+     "uno",
+     "A0"
+    ],
+    [
+     "uno",
+     "A1"
+    ],
+    [
+     "uno",
+     "D7"
+    ],
+    [
+     "uno",
+     "D8"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Bas, sonra basılı tut",
+    "en": "Press, then hold"
+   },
+   "text": {
+    "tr": "Her basış bir adımdır. Yarım saniyeden uzun tutarsan motor saniyede 20 adımla başlar ve 200'e kadar hızlanır. Birden 200 ile başlasa ağır bir mil yetişemez, motor yerinde titrerdi.",
+    "en": "Each press is a step. Hold for more than half a second, and the motor starts with 20 steps a second and speeds up to 200. If it began with 200, a heavy shaft could not follow and the motor would only tremble."
+   },
+   "pins": [
+    [
+     "step",
+     "1"
+    ],
+    [
+     "step",
+     "2"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "const int BUTTON = 2;\nconst int COIL_1[2] = {A0, A1};        // 1A, 2A\nconst int COIL_2[2] = {7, 8};          // 3A, 4A\n\n// Bobinlerin yönü: 1 ileri, 0 geri\nconst byte TABLE[4][2] = {{1, 1}, {0, 1}, {0, 0}, {1, 0}};\n\nint line = 0;\nlong steps = 0;\n\nvoid drive(const int pins[2], bool forwards) {\n  digitalWrite(pins[0], forwards);\n  digitalWrite(pins[1], !forwards);\n}\n\nvoid show() {\n  drive(COIL_1, TABLE[line][0]);\n  drive(COIL_2, TABLE[line][1]);\n}\n\nvoid stepOnce() {\n  line = (line + 1) % 4;\n  show();\n  steps++;\n}\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(BUTTON, INPUT_PULLUP);\n  for (int i = 0; i < 2; i++) {\n    pinMode(COIL_1[i], OUTPUT);\n    pinMode(COIL_2[i], OUTPUT);\n  }\n  show();\n}\n\nvoid loop() {\n  if (digitalRead(BUTTON) == HIGH) return;\n  stepOnce();\n  Serial.print(\"satır \");\n  Serial.print(line + 1);\n  Serial.print(\", adım \");\n  Serial.println(steps);\n\n  unsigned long start = millis();\n  while (digitalRead(BUTTON) == LOW && millis() - start < 500) {}\n  float speed = 20;                    // saniyede adım\n  while (digitalRead(BUTTON) == LOW) {\n    stepOnce();\n    delay(1000 / speed);\n    speed = min(speed * 1.03, 200.0);\n  }\n  delay(20);                           // düğme sekmesin\n}\n",
+  "en": "const int BUTTON = 2;\nconst int COIL_1[2] = {A0, A1};        // 1A, 2A\nconst int COIL_2[2] = {7, 8};          // 3A, 4A\n\n// Directions of the coils: 1 forwards, 0 backwards\nconst byte TABLE[4][2] = {{1, 1}, {0, 1}, {0, 0}, {1, 0}};\n\nint line = 0;\nlong steps = 0;\n\nvoid drive(const int pins[2], bool forwards) {\n  digitalWrite(pins[0], forwards);\n  digitalWrite(pins[1], !forwards);\n}\n\nvoid show() {\n  drive(COIL_1, TABLE[line][0]);\n  drive(COIL_2, TABLE[line][1]);\n}\n\nvoid stepOnce() {\n  line = (line + 1) % 4;\n  show();\n  steps++;\n}\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(BUTTON, INPUT_PULLUP);\n  for (int i = 0; i < 2; i++) {\n    pinMode(COIL_1[i], OUTPUT);\n    pinMode(COIL_2[i], OUTPUT);\n  }\n  show();\n}\n\nvoid loop() {\n  if (digitalRead(BUTTON) == HIGH) return;\n  stepOnce();\n  Serial.print(\"line \");\n  Serial.print(line + 1);\n  Serial.print(\", step \");\n  Serial.println(steps);\n\n  unsigned long start = millis();\n  while (digitalRead(BUTTON) == LOW && millis() - start < 500) {}\n  float speed = 20;                    // steps a second\n  while (digitalRead(BUTTON) == LOW) {\n    stepOnce();\n    delay(1000 / speed);\n    speed = min(speed * 1.03, 200.0);\n  }\n  delay(20);                           // let the button stop bouncing\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Tablonun satırlarını sondan başa okursan ne olur?",
+    "en": "What happens if you read the table from the last line to the first?"
+   },
+   "answer": {
+    "tr": "Motor ters yöne döner. Yön için ayrı bir tel yoktur; yönü bobinlerin sırası belirler.",
+    "en": "The motor turns the other way. There is no wire for the direction; the order of the coils decides it."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.3,
+   "degrees": {
+    "motor": [
+     -3,
+     -2.4
+    ]
+   }
+  },
+  {
+   "hold": {
+    "step": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1,
+   "said": "line 2, step 1",
+   "degrees": {
+    "motor": [
+     -4.8,
+     -4.2
+    ]
+   }
+  },
+  {
+   "hold": {
+    "step": {}
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "step": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1,
+   "said": "line 3, step 2",
+   "degrees": {
+    "motor": [
+     -6.6,
+     -6
+    ]
+   }
+  },
+  {
+   "hold": {
+    "step": {}
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "step": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1,
+   "said": "line 4, step 3",
+   "degrees": {
+    "motor": [
+     -8.4,
+     -7.8
+    ]
+   }
+  },
+  {
+   "hold": {
+    "step": {}
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "step": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 2.5,
+   "said": "line 1, step 4",
+   "degrees": {
+    "motor": [
+     -400,
+     -250
+    ]
+   }
+  },
+  {
+   "hold": {
+    "step": {}
+   },
+   "run": 0.3
+  }
+ ]
+}

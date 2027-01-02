@@ -1,0 +1,146 @@
+{
+ "id": "stop-the-light",
+ "order": 709,
+ "minutes": 15,
+ "topic": "light",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Işığı durdur",
+  "en": "Stop the light"
+ },
+ "summary": {
+  "tr": "Bir ışık halkada döner; yeşil yerin üstündeyken düğmeye basarsan bir sonraki tur daha hızlı döner.",
+  "en": "A light runs round a ring; press the button while it is on the green spot, and the next round is faster."
+ },
+ "project": {
+  "format": 1,
+  "name": "Stop the light",
+  "items": [
+   {
+    "uid": "cpx",
+    "item": "adafruit/circuit-playground-express",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": []
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Neden bu kart?",
+    "en": "Why this board?"
+   },
+   "text": {
+    "tr": "On renkli ışık zaten bir halka halinde dizilidir, iki büyük düğme de yanındadır. Uno'da önce halkayı satın alıp üç kablo bağlaman, sonra düğme eklemen gerekir.",
+    "en": "Ten colour lights already sit in a ring, with two big buttons beside them. For an Uno you would first buy a ring, connect three wires and then add a button."
+   }
+  },
+  {
+   "title": {
+    "tr": "Tuzak: düğme 1 verir",
+    "en": "The trap: the button gives 1"
+   },
+   "text": {
+    "tr": "Çoğu kartta basılı düğme 0 okunur, bunda ise 1 (HIGH). Bu yüzden INPUT_PULLUP değil INPUT_PULLDOWN yazılır.",
+    "en": "On most boards a pressed button reads 0, on this one it reads 1 (HIGH). That is why it says INPUT_PULLDOWN here and not INPUT_PULLUP."
+   }
+  },
+  {
+   "title": {
+    "tr": "Oyna",
+    "en": "Play"
+   },
+   "text": {
+    "tr": "Soldaki A düğmesine, beyaz ışık yeşil yerin üstüne geldiğinde bas. Işık önce her yerde 150 ms durur. Her isabette bu süre beşte bir azalır, ıskalarsan en başa dönersin.",
+    "en": "Press button A on the left when the white light reaches the green spot. At first the light stays 150 ms on each place. Each hit takes off a fifth of that time; a miss takes you back to the start."
+   }
+  },
+  {
+   "title": {
+    "tr": "Göz ve parmak",
+    "en": "Eye and finger"
+   },
+   "text": {
+    "tr": "Gördüğüne tepki vermek insanda yaklaşık 200 ms sürer. Işık yeşile gelince basarsan geç kalırsın; bir önceki ışıkta karar vermeyi öğrenirsin.",
+    "en": "It takes a person about 200 ms to react to something they see. If you press when the light is on green, you are late; you learn to decide one light earlier."
+   }
+  }
+ ],
+ "code": {
+  "tr": "#include <Adafruit_NeoPixel.h>\n\nconst int BUTTON = 4;\nconst int GOAL = 6;\nconst int SLOWEST = 150;                  // ms\nAdafruit_NeoPixel ring(10, 8, NEO_GRB + NEO_KHZ800);\n\nint place = 0;\nint stay = SLOWEST;\nint hits = 0;\nunsigned long arrived;\n\nvoid draw() {\n  ring.clear();\n  ring.setPixelColor(GOAL, ring.Color(0, 255, 0));\n  ring.setPixelColor(place, ring.Color(255, 255, 255));\n  ring.show();\n}\n\nvoid result(bool hit) {\n  ring.fill(hit ? ring.Color(0, 255, 0) : ring.Color(255, 0, 0));\n  ring.show();\n  hits = hit ? hits + 1 : 0;\n  stay = hit ? stay * 4 / 5 : SLOWEST;\n  Serial.print(hit ? \"İsabet \" : \"Iska, isabet \");\n  Serial.println(hits);\n  delay(500);\n  while (digitalRead(BUTTON) == HIGH) delay(5);\n  place = 0;\n  arrived = millis();\n  draw();\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(BUTTON, INPUT_PULLDOWN);        // basılınca HIGH\n  ring.begin();\n  ring.setBrightness(40);\n  arrived = millis();\n  draw();\n}\n\nvoid loop() {\n  if (digitalRead(BUTTON) == HIGH) result(place == GOAL);\n  if (millis() - arrived >= stay) {\n    arrived += stay;\n    place = (place + 1) % 10;\n    draw();\n  }\n}\n",
+  "en": "#include <Adafruit_NeoPixel.h>\n\nconst int BUTTON = 4;\nconst int GOAL = 6;\nconst int SLOWEST = 150;                  // ms\nAdafruit_NeoPixel ring(10, 8, NEO_GRB + NEO_KHZ800);\n\nint place = 0;\nint stay = SLOWEST;\nint hits = 0;\nunsigned long arrived;\n\nvoid draw() {\n  ring.clear();\n  ring.setPixelColor(GOAL, ring.Color(0, 255, 0));\n  ring.setPixelColor(place, ring.Color(255, 255, 255));\n  ring.show();\n}\n\nvoid result(bool hit) {\n  ring.fill(hit ? ring.Color(0, 255, 0) : ring.Color(255, 0, 0));\n  ring.show();\n  hits = hit ? hits + 1 : 0;\n  stay = hit ? stay * 4 / 5 : SLOWEST;\n  Serial.print(hit ? \"Hit \" : \"Miss, hits \");\n  Serial.println(hits);\n  delay(500);\n  while (digitalRead(BUTTON) == HIGH) delay(5);\n  place = 0;\n  arrived = millis();\n  draw();\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(BUTTON, INPUT_PULLDOWN);        // HIGH when pressed\n  ring.begin();\n  ring.setBrightness(40);\n  arrived = millis();\n  draw();\n}\n\nvoid loop() {\n  if (digitalRead(BUTTON) == HIGH) result(place == GOAL);\n  if (millis() - arrived >= stay) {\n    arrived += stay;\n    place = (place + 1) % 10;\n    draw();\n  }\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Parlaklık neden 40?",
+    "en": "Why a brightness of 40?"
+   },
+   "answer": {
+    "tr": "On ışığın hepsi tam parlak beyaz yanarsa 500 mA'den çok çeker, bilgisayarın USB'si bunu vermeyebilir. 40, 255'in altıda biridir: akım da aşağı yukarı altıda bire iner ve göz yine rahatça görür.",
+    "en": "All ten lights at full white take more than 500 mA, which the USB of a computer may not give. 40 is a sixth of 255: the current drops to about a sixth too, and your eyes still see it well."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.7,
+   "lit": {
+    "cpx.4": "#ffffff",
+    "cpx.6": "#00ff00",
+    "cpx.0": false
+   }
+  },
+  {
+   "run": 0.28,
+   "lit": {
+    "cpx.6": "#ffffff"
+   }
+  },
+  {
+   "hold": {
+    "cpx": {
+     "pressed": [
+      "D4"
+     ]
+    }
+   },
+   "run": 0.1,
+   "said": "Hit 1",
+   "lit": {
+    "cpx.0": "#00ff00"
+   }
+  },
+  {
+   "hold": {
+    "cpx": {
+     "pressed": []
+    }
+   },
+   "run": 1.06,
+   "lit": {
+    "cpx.5": "#ffffff",
+    "cpx.4": false,
+    "cpx.6": "#00ff00"
+   }
+  },
+  {
+   "hold": {
+    "cpx": {
+     "pressed": [
+      "D4"
+     ]
+    }
+   },
+   "run": 0.1,
+   "said": "Miss, hits 0",
+   "lit": {
+    "cpx.0": "#ff0000"
+   }
+  }
+ ]
+}

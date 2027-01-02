@@ -1,0 +1,339 @@
+{
+ "id": "cable-tester",
+ "order": 711,
+ "minutes": 25,
+ "topic": "sensors",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Kablo sağlam mı?",
+  "en": "Is the cable broken?"
+ },
+ "summary": {
+  "tr": "Dört telli bir kablonun iki ucunu takarsın; kart her teli tek tek dener, kopuğu, kısa devreyi ve karışan uçları söyler.",
+  "en": "Connect both ends of a cable with four wires: the board tries each wire and tells you which one is broken, which two touch and which are swapped."
+ },
+ "project": {
+  "format": 1,
+  "name": "Is the cable broken?",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "mini",
+    "item": "adafruit/metro-mini-328-v2",
+    "at": [
+     -1.41,
+     16.99
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "cable",
+    "item": "generic/dip-switch-4",
+    "at": [
+     53.61,
+     22.26
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "j12"
+    ],
+    "to": [
+     "bb",
+     "j21"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "j11"
+    ],
+    "to": [
+     "bb",
+     "j22"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "j10"
+    ],
+    "to": [
+     "bb",
+     "j23"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "j9"
+    ],
+    "to": [
+     "bb",
+     "j24"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a12"
+    ],
+    "to": [
+     "bb",
+     "a21"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "a11"
+    ],
+    "to": [
+     "bb",
+     "a22"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "a10"
+    ],
+    "to": [
+     "bb",
+     "a23"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "a9"
+    ],
+    "to": [
+     "bb",
+     "a24"
+    ],
+    "color": "orange"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Neden bu kart?",
+    "en": "Why this board?"
+   },
+   "text": {
+    "tr": "Bu kart breadboard'a takılan bir Uno'dur: aynı çip, aynı pin adları. Uno yanda durur ve her pine uzun bir kablo ister; burada kısa teller yeter ve alet tek parça kalır.",
+    "en": "This board is an Uno that fits into a breadboard: the same chip and the same pin names. An Uno lies beside it and needs a long wire for each pin; here short wires will do and the tool stays in one piece."
+   },
+   "pins": [
+    [
+     "mini",
+     "D13"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Gönderen ve dinleyen uçlar",
+    "en": "Ends that send and ends that listen"
+   },
+   "text": {
+    "tr": "D2 ile D5 arası kablonun bir ucuna, A3 ile A0 arası öbür ucuna gider. Burada kablonun yerinde dört küçük anahtar var: her anahtar bir teldir, açarsan o tel kopmuş olur.",
+    "en": "D2 to D5 go to one end of the cable, A3 to A0 to the other. Four small switches stand in for the cable here: each one is a wire, and if you open it, that wire is broken."
+   },
+   "pins": [
+    [
+     "mini",
+     "D2"
+    ],
+    [
+     "mini",
+     "D5"
+    ],
+    [
+     "mini",
+     "A3"
+    ],
+    [
+     "mini",
+     "A0"
+    ],
+    [
+     "cable",
+     "1A"
+    ],
+    [
+     "cable",
+     "1B"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Teller tek tek denenir",
+    "en": "One wire at a time"
+   },
+   "text": {
+    "tr": "Program bir teli LOW yapar ve karşıda hangi uçların LOW olduğuna bakar. Öbür gönderen pinler o sırada INPUT olur. Hepsi OUTPUT kalsaydı birbirine değen iki tel, iki pini kısa devre yapardı.",
+    "en": "The program pulls one wire LOW and looks which ends on the other side become LOW. Meanwhile the other sending pins are INPUT. If they all stayed OUTPUT, two wires that touch would short two pins."
+   },
+   "pins": [
+    [
+     "mini",
+     "D2"
+    ],
+    [
+     "mini",
+     "D3"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Sonucu oku",
+    "en": "Read the result"
+   },
+   "text": {
+    "tr": "\"2 -> 2\" iyidir. \"3 -> -\" kopuk, \"1 -> 1 2\" birbirine değen iki tel, \"1 -> 2\" ise yanlış uca bağlanmış tel demektir. Kartın kırmızı ışığı yalnız kablonun tamamı sağlamsa yanar.",
+    "en": "\"2 -> 2\" is good. \"3 -> -\" means broken, \"1 -> 1 2\" two wires that touch, and \"1 -> 2\" a wire that ends in the wrong place. The red light on the board is on only if the whole cable is good."
+   },
+   "pins": [
+    [
+     "mini",
+     "D13"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Gerçek kablonu dene",
+    "en": "Try a real cable"
+   },
+   "text": {
+    "tr": "Anahtarı çıkar, kablonun uçlarını aynı deliklere tak. Yalnız hiçbir yere bağlı olmayan kabloları dene, içinde gerilim olan bir kablo kartı bozar.",
+    "en": "Take out the switch and plug the ends of your cable into the same holes. Test only cables that are connected to nothing else; a cable with a voltage on it damages the board."
+   },
+   "pins": [
+    [
+     "cable",
+     "4A"
+    ],
+    [
+     "cable",
+     "4B"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "const int COUNT = 4;\nconst int FROM[COUNT] = {2, 3, 4, 5};\nconst int TO[COUNT] = {A3, A2, A1, A0};\nString before;\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(LED_BUILTIN, OUTPUT);\n  for (int i = 0; i < COUNT; i++) pinMode(TO[i], INPUT_PULLUP);\n}\n\nvoid loop() {\n  String report;\n  bool good = true;\n  for (int i = 0; i < COUNT; i++) {\n    pinMode(FROM[i], OUTPUT);\n    digitalWrite(FROM[i], LOW);\n    delay(1);\n    String ends;\n    for (int k = 0; k < COUNT; k++) {\n      bool joined = digitalRead(TO[k]) == LOW;\n      if (joined) ends += String(\" \") + (k + 1);\n      if (joined != (i == k)) good = false;\n    }\n    pinMode(FROM[i], INPUT);           // sıradaki tel denenirken karışmasın\n    if (ends == \"\") ends = \" -\";\n    report += String(i + 1) + \" ->\" + ends + \"\\n\";\n  }\n  digitalWrite(LED_BUILTIN, good);\n  if (report != before) {\n    Serial.print(report);\n    Serial.println(good ? \"Kablo sağlam\" : \"Kablo bozuk\");\n    before = report;\n  }\n  delay(100);\n}\n",
+  "en": "const int COUNT = 4;\nconst int FROM[COUNT] = {2, 3, 4, 5};\nconst int TO[COUNT] = {A3, A2, A1, A0};\nString before;\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(LED_BUILTIN, OUTPUT);\n  for (int i = 0; i < COUNT; i++) pinMode(TO[i], INPUT_PULLUP);\n}\n\nvoid loop() {\n  String report;\n  bool good = true;\n  for (int i = 0; i < COUNT; i++) {\n    pinMode(FROM[i], OUTPUT);\n    digitalWrite(FROM[i], LOW);\n    delay(1);\n    String ends;\n    for (int k = 0; k < COUNT; k++) {\n      bool joined = digitalRead(TO[k]) == LOW;\n      if (joined) ends += String(\" \") + (k + 1);\n      if (joined != (i == k)) good = false;\n    }\n    pinMode(FROM[i], INPUT);           // keeps out while the next wire is tried\n    if (ends == \"\") ends = \" -\";\n    report += String(i + 1) + \" ->\" + ends + \"\\n\";\n  }\n  digitalWrite(LED_BUILTIN, good);\n  if (report != before) {\n    Serial.print(report);\n    Serial.println(good ? \"The cable is good\" : \"The cable is bad\");\n    before = report;\n  }\n  delay(100);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Kablo bazen çalışıp bazen çalışmıyorsa?",
+    "en": "What if the cable works only now and then?"
+   },
+   "answer": {
+    "tr": "Alet takılıyken kabloyu boydan boya yavaşça bük. Kopuk yere gelince tel anlık açılır, rapor değişir ve yeniden yazılır. Kopuk yer o anda elinin altındadır.",
+    "en": "Bend the cable slowly along its length while it is connected. At the broken place the wire opens for a moment, the report changes and is printed again. The break is right under your fingers then."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "cable": {
+     "closed": [
+      0,
+      1,
+      2,
+      3
+     ]
+    }
+   },
+   "run": 0.5,
+   "said": [
+    "1 -> 1",
+    "2 -> 2",
+    "3 -> 3",
+    "4 -> 4",
+    "The cable is good"
+   ],
+   "lit": {
+    "mini.D13": true
+   }
+  },
+  {
+   "hold": {
+    "cable": {
+     "closed": [
+      0,
+      1,
+      3
+     ]
+    }
+   },
+   "run": 0.5,
+   "said": [
+    "2 -> 2",
+    "3 -> -",
+    "4 -> 4",
+    "The cable is bad"
+   ],
+   "lit": {
+    "mini.D13": false
+   }
+  },
+  {
+   "hold": {
+    "cable": {
+     "closed": [
+      0,
+      1,
+      2,
+      3
+     ]
+    }
+   },
+   "run": 0.5,
+   "said": "The cable is good",
+   "lit": {
+    "mini.D13": true
+   }
+  },
+  {
+   "run": 1,
+   "unsaid": "->"
+  }
+ ]
+}

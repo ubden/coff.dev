@@ -62,6 +62,9 @@ describe('every lesson', () => {
       const boxes = lesson.project.items.flatMap((p) => (items.get(p.item)!.category === 'breadboard' ? [] : [{ uid: p.uid, box: deskBox(p, items.get(p.item)!) }]));
       for (const [i, { uid, box: [x, y, w, h] }] of boxes.entries())
         for (const other of boxes.slice(0, i)) {
+          // Quarters of a ring: the box around an arc is nearly empty, and the four of them have to meet.
+          const arc = (id: string) => /ring-60-quarter$/.test(lesson.project.items.find((p) => p.uid === id)!.item);
+          if (arc(uid) && arc(other.uid)) continue;
           const [ox, oy, ow, oh] = other.box;
           // Parts in rows side by side touch: a resistor next to a digit lies 0.7 mm above its edge.
           const both = Math.min(x + w, ox + ow) - Math.max(x, ox) > 0.7 && Math.min(y + h, oy + oh) - Math.max(y, oy) > 0.7;

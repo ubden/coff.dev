@@ -1,0 +1,616 @@
+{
+ "id": "lift-without-a-program",
+ "order": 786,
+ "minutes": 45,
+ "topic": "motors",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Programsız asansör",
+  "en": "A lift without a program"
+ },
+ "summary": {
+  "tr": "Kart yok, kod yok: iki anahtar kabini indirip çıkarır, katlarda kendi durur. Geri dönüş yolunu iki küçük diyot açık tutar.",
+  "en": "No board, no code: two switches send the cabin up and down, and it stops by itself at both ends. Two small diodes keep the way back open."
+ },
+ "project": {
+  "format": 1,
+  "name": "A lift without a program",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "up",
+    "item": "generic/toggle-switch",
+    "at": [
+     -16,
+     -52
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "down",
+    "item": "generic/toggle-switch",
+    "at": [
+     6,
+     -52
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "top",
+    "item": "omron/ss-5gl",
+    "at": [
+     30,
+     -40
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bottom",
+    "item": "omron/ss-5gl",
+    "at": [
+     58,
+     -40
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "d1",
+    "item": "vishay/1n4007",
+    "at": [
+     37.59,
+     16.71
+    ],
+    "rot": 180
+   },
+   {
+    "uid": "d2",
+    "item": "vishay/1n4007",
+    "at": [
+     47.75,
+     19.25
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "motor",
+    "item": "adafruit/2941-servo-body-motor",
+    "at": [
+     136,
+     20
+    ],
+    "rot": 90
+   },
+   {
+    "uid": "cells",
+    "item": "generic/battery-aa-4",
+    "at": [
+     -108,
+     0
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "cells",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "cells",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "L+25"
+    ],
+    "to": [
+     "bb",
+     "R+25"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "L-24"
+    ],
+    "to": [
+     "bb",
+     "R-24"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "up",
+     "1"
+    ],
+    "to": [
+     "bb",
+     "R-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "up",
+     "3"
+    ],
+    "to": [
+     "bb",
+     "R+2"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "down",
+     "1"
+    ],
+    "to": [
+     "bb",
+     "R-5"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "down",
+     "3"
+    ],
+    "to": [
+     "bb",
+     "R+7"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "up",
+     "2"
+    ],
+    "to": [
+     "bb",
+     "i14"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "down",
+     "2"
+    ],
+    "to": [
+     "bb",
+     "j7"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "top",
+     "COM"
+    ],
+    "to": [
+     "bb",
+     "j14"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "top",
+     "NC"
+    ],
+    "to": [
+     "bb",
+     "j18"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bottom",
+     "COM"
+    ],
+    "to": [
+     "bb",
+     "i18"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bottom",
+     "NC"
+    ],
+    "to": [
+     "bb",
+     "j22"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "bb",
+     "f22"
+    ],
+    "to": [
+     "bb",
+     "e22"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "bb",
+     "a22"
+    ],
+    "to": [
+     "motor",
+     "M1"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "bb",
+     "f7"
+    ],
+    "to": [
+     "bb",
+     "e7"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w18",
+    "from": [
+     "bb",
+     "b7"
+    ],
+    "to": [
+     "bb",
+     "b26"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w19",
+    "from": [
+     "bb",
+     "a26"
+    ],
+    "to": [
+     "motor",
+     "M2"
+    ],
+    "color": "blue"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "İki anahtar, dört durum",
+    "en": "Two switches, four states"
+   },
+   "text": {
+    "tr": "Her anahtar motorun bir ucunu artıya ya da GND'ye bağlar. Yalnız biri artıdaysa motor döner, öteki artıdaysa ters döner. İkisi aynı yerdeyse motorun uçları birleşir ve motor fren yapar: dişliler de yardım eder, kabin kendi ağırlığıyla kolay kolay kaymaz.",
+    "en": "Each switch joins one end of the motor to plus or to GND. If only one is at plus the motor turns, if only the other is, it turns the other way. With both on the same side the ends of the motor are joined, and it brakes. The gears help too, so the cabin does not easily slide down by its own weight."
+   },
+   "pins": [
+    [
+     "up",
+     "1"
+    ],
+    [
+     "up",
+     "2"
+    ],
+    [
+     "up",
+     "3"
+    ],
+    [
+     "down",
+     "1"
+    ],
+    [
+     "down",
+     "2"
+    ],
+    [
+     "down",
+     "3"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Yukarıda kendi dursun",
+    "en": "Let it stop by itself"
+   },
+   "text": {
+    "tr": "Kabin en üstte bir kola basar ve COM ile NC ayrılır: akım kesilir. Neden NC? Kablosu koparsa asansör hiç kalkmaz. NO kullansaydın kopuk kabloyu, kabin tavana çarpınca fark ederdin.",
+    "en": "At the top the cabin presses a lever, and COM and NC part: the current stops. Why NC? If its wire breaks, the lift does not start at all. With NO you would notice the broken wire when the cabin hits the ceiling."
+   },
+   "pins": [
+    [
+     "top",
+     "COM"
+    ],
+    [
+     "top",
+     "NC"
+    ],
+    [
+     "bottom",
+     "COM"
+    ],
+    [
+     "bottom",
+     "NC"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Tek yönlü kapı",
+    "en": "A door for one direction"
+   },
+   "text": {
+    "tr": "Açılan anahtar aşağı giden akımı da keserdi ve kabin yukarıda kalırdı. Diyot akımı yalnız bir yöne geçirir: d1 yukarı giden akımı tutar, aşağı gideni bırakır. Çizgili ucu çıkış yönünü gösterir.",
+    "en": "The open switch would stop the current for the way down as well, and the cabin would be stuck. A diode lets current pass in one direction only: d1 holds back the current that lifts and lets the other one through. Its ring shows the way out."
+   },
+   "pins": [
+    [
+     "d1",
+     "A"
+    ],
+    [
+     "d1",
+     "K"
+    ],
+    [
+     "d2",
+     "A"
+    ],
+    [
+     "d2",
+     "K"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Motor ve güç",
+    "en": "Motor and power"
+   },
+   "text": {
+    "tr": "Bu motorun servo kutusunda dişlileri var: 6 V ile dakikada 130 tur döner ve zorlanınca 0,7 A kadar çeker. Sınır anahtarları 3 A, diyotlar 1 A taşır. Diyottan geçerken 0,8 V kaybolur; kabin ucu terk edene kadar biraz yavaştır.",
+    "en": "This motor has gears in the case of a servo: 130 turns a minute at 6 V, and about 0.7 A when it is held. The limit switches carry 3 A and the diodes 1 A. A diode costs 0.8 V, so the cabin is a little slower until it has left the end."
+   },
+   "pins": [
+    [
+     "motor",
+     "M1"
+    ],
+    [
+     "motor",
+     "M2"
+    ],
+    [
+     "cells",
+     "+"
+    ],
+    [
+     "cells",
+     "-"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Dene",
+    "en": "Try it"
+   },
+   "text": {
+    "tr": "Soldaki anahtar çıkarır, sağdaki indirir. Soldakini çevir, kabin çıkar. Soldaki kola bas: kabin en üsttedir ve anahtar hâlâ açıkken durur. Soldaki anahtarı geri al, sağdakini çevir: kol basılıyken bile kabin aşağı yola çıkar.",
+    "en": "The left switch lifts, the right one lowers. Flip the left one and the cabin rises. Press the left lever: the cabin is at the top and stops, although the switch is still on. Put the left switch back and flip the right one: the cabin sets off downwards even while the lever is pressed."
+   },
+   "pins": [
+    [
+     "up",
+     "2"
+    ],
+    [
+     "down",
+     "2"
+    ],
+    [
+     "top",
+     "COM"
+    ],
+    [
+     "bottom",
+     "COM"
+    ]
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "ask": {
+    "tr": "İki anahtarı da artıya çevirirsen ne olur?",
+    "en": "What happens when you flip both switches to plus?"
+   },
+   "answer": {
+    "tr": "Motor durur. İki ucu da 6 V'ta olunca aralarında fark kalmaz ve akım akmaz. Kısa devre de olmaz, çünkü hiçbir anahtar artıyı GND'ye bağlamaz.",
+    "en": "The motor stops. With both ends at 6 V there is no difference between them, and no current flows. There is no short circuit either, because no switch ever joins plus to GND."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.3,
+   "rpm": {
+    "motor": [
+     -1,
+     1
+    ]
+   }
+  },
+  {
+   "hold": {
+    "up": {
+     "closed": [
+      1
+     ]
+    }
+   },
+   "run": 1,
+   "rpm": {
+    "motor": [
+     120,
+     133
+    ]
+   }
+  },
+  {
+   "hold": {
+    "top": {
+     "closed": [
+      1
+     ]
+    }
+   },
+   "run": 1,
+   "rpm": {
+    "motor": [
+     -1,
+     1
+    ]
+   }
+  },
+  {
+   "hold": {
+    "up": {},
+    "down": {
+     "closed": [
+      1
+     ]
+    }
+   },
+   "run": 0.6,
+   "rpm": {
+    "motor": [
+     -122,
+     -105
+    ]
+   }
+  },
+  {
+   "hold": {
+    "top": {}
+   },
+   "run": 0.6,
+   "rpm": {
+    "motor": [
+     -133,
+     -120
+    ]
+   }
+  },
+  {
+   "hold": {
+    "bottom": {
+     "closed": [
+      1
+     ]
+    }
+   },
+   "run": 1,
+   "rpm": {
+    "motor": [
+     -1,
+     1
+    ]
+   }
+  },
+  {
+   "hold": {
+    "up": {
+     "closed": [
+      1
+     ]
+    },
+    "down": {}
+   },
+   "run": 0.6,
+   "rpm": {
+    "motor": [
+     105,
+     122
+    ]
+   }
+  },
+  {
+   "hold": {
+    "bottom": {},
+    "down": {
+     "closed": [
+      1
+     ]
+    }
+   },
+   "run": 1,
+   "rpm": {
+    "motor": [
+     -1,
+     1
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,570 @@
+{
+ "id": "rain-or-dew",
+ "order": 736,
+ "minutes": 25,
+ "topic": "sensors",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Yağmur mu, çiy mi?",
+  "en": "Rain or only dew?"
+ },
+ "summary": {
+  "tr": "Çamaşırı, plaka ıslanınca değil hızlı ıslanınca haber verir; sabah çiyine kanmaz.",
+  "en": "It calls you to the washing line not when its plate is wet but when it gets wet quickly, so the morning dew does not fool it."
+ },
+ "project": {
+  "format": 1,
+  "name": "Rain or only dew?",
+  "items": [
+   {
+    "uid": "uno",
+    "item": "sparkfun/redboard-plus",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     102.73,
+     31.7
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 220
+    }
+   },
+   {
+    "uid": "dew",
+    "item": "generic/led-5mm",
+    "at": [
+     111.86,
+     18.76
+    ],
+    "rot": 0,
+    "props": {
+     "color": "blue"
+    }
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     125.59,
+     31.7
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 220
+    }
+   },
+   {
+    "uid": "rain",
+    "item": "generic/led-5mm",
+    "at": [
+     134.72,
+     18.76
+    ],
+    "rot": 0,
+    "props": {
+     "color": "red"
+    }
+   },
+   {
+    "uid": "buzzer",
+    "item": "generic/buzzer-module-low-trigger",
+    "at": [
+     124,
+     -29.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "plate",
+    "item": "generic/rain-sensor-mh-rd",
+    "at": [
+     196,
+     -13.35
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "uno",
+     "5V"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "uno",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "L+24"
+    ],
+    "to": [
+     "bb",
+     "R+24"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "L-25"
+    ],
+    "to": [
+     "bb",
+     "R-25"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "uno",
+     "D5"
+    ],
+    "to": [
+     "bb",
+     "a5"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "uno",
+     "D6"
+    ],
+    "to": [
+     "bb",
+     "j14"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "f14"
+    ],
+    "to": [
+     "bb",
+     "e14"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "a10"
+    ],
+    "to": [
+     "bb",
+     "L-8"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "a19"
+    ],
+    "to": [
+     "bb",
+     "L-16"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "uno",
+     "D8"
+    ],
+    "to": [
+     "buzzer",
+     "IO"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "R+8"
+    ],
+    "to": [
+     "buzzer",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "R-8"
+    ],
+    "to": [
+     "buzzer",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "R+25"
+    ],
+    "to": [
+     "plate",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "R-24"
+    ],
+    "to": [
+     "plate",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "uno",
+     "A0"
+    ],
+    "to": [
+     "bb",
+     "a28"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "bb",
+     "b28"
+    ],
+    "to": [
+     "plate",
+     "AO"
+    ],
+    "color": "green"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Damla bir köprüdür",
+    "en": "A drop is a bridge"
+   },
+   "text": {
+    "tr": "Plakadaki ince yolların yarısı GND'ye, yarısı AO'ya gider ve birbirine değmez. Su damlası iki yol arasında köprü kurar; ne kadar çok damla, AO o kadar düşük. Kuruyken analogRead 1023, sırılsıklamken 200 dolayındadır.",
+    "en": "Half of the thin tracks on the plate go to GND, the other half to AO, and they do not touch. A drop of water bridges two of them; the more drops, the lower AO. Dry, analogRead gives 1023, and soaking wet about 200."
+   },
+   "pins": [
+    [
+     "plate",
+     "AO"
+    ],
+    [
+     "plate",
+     "VCC"
+    ],
+    [
+     "plate",
+     "GND"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Islaklık yetmez, hıza bak",
+    "en": "Wet is not enough: look how fast"
+   },
+   "text": {
+    "tr": "Çiy bir saatte yavaş yavaş birikir, yağmur bir dakikada bastırır. İkisinin sonu aynı sayı olabilir. Program her dakika ıslaklığı not eder ve beş dakika öncekiyle karşılaştırır: %20'den çok artmışsa yağmurdur.",
+    "en": "Dew gathers slowly over an hour, rain is there within a minute. In the end both can give the same number. The program notes the wetness every minute and compares it with five minutes ago: if it went up by more than 20 %, it is rain."
+   },
+   "pins": [
+    [
+     "uno",
+     "A0"
+    ],
+    [
+     "dew",
+     "A"
+    ],
+    [
+     "rain",
+     "A"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "İki havayı da dene",
+    "en": "Try both kinds of weather"
+   },
+   "text": {
+    "tr": "Masada yarım saniye bir dakika sayılır. Plakanın suyunu 6 saniyede yavaş yavaş 0,3'e çıkar: mavi ışık yanar, ses yok. Sıfırla, 3 saniye bekle ve bir kerede 0,4 yap: kırmızı ışık yanar, buzzer çalar.",
+    "en": "On the desk half a second counts as a minute. Raise the water on the plate slowly to 0.3, taking 6 seconds: the blue light comes on without a sound. Set it back to 0, wait 3 seconds and set it to 0.4 in one go: the red light comes on and the buzzer sounds."
+   },
+   "pins": [
+    [
+     "buzzer",
+     "IO"
+    ],
+    [
+     "uno",
+     "D8"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Plakayı eğik koy",
+    "en": "Tilt the plate"
+   },
+   "text": {
+    "tr": "Düz duran plakada su kalır ve yağmur dinse de ıslak görünür. 30 derece kadar eğ, sapını aşağı getir, modülü kapalı bir yerde tut. Plakadan hep akım geçtiği için yolları birkaç ayda kararır; yedeği ucuzdur.",
+    "en": "Water stays on a flat plate, and it seems wet long after the rain. Tilt it by about 30 degrees with the plug at the low end, and keep the module under a roof. Current flows through the plate all the time, so its tracks turn black in some months; a new plate is cheap."
+   },
+   "pins": [
+    [
+     "plate",
+     "DO"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "const unsigned long MINUTE = 500;     // gerçekte 60000 milisaniye\nconst int DEW = 5;\nconst int RAIN = 6;\nconst int BUZZER = 8;                 // 0 verince öter\n\nint notes[5];                         // son beş dakikanın ıslaklığı, %\nint place = 0;\nbool raining = false;\n\nvoid setup() {\n  Serial.begin(9600);\n  digitalWrite(BUZZER, HIGH);\n  pinMode(BUZZER, OUTPUT);\n  pinMode(DEW, OUTPUT);\n  pinMode(RAIN, OUTPUT);\n}\n\nvoid loop() {\n  int wet = 100 - analogRead(A0) * 100L / 1023;\n  int rise = wet - notes[place];      // beş dakika öncesine göre\n  notes[place] = wet;\n  place = (place + 1) % 5;\n\n  if (rise > 20) raining = true;\n  if (wet < 5) raining = false;\n  digitalWrite(RAIN, raining);\n  digitalWrite(DEW, wet >= 5 && !raining);\n  digitalWrite(BUZZER, rise > 20 ? LOW : HIGH);\n\n  Serial.print(\"Islaklık %\");\n  Serial.print(wet);\n  Serial.print(\", 5 dakikada \");\n  Serial.println(rise);\n  delay(MINUTE);\n}\n",
+  "en": "const unsigned long MINUTE = 500;     // really 60000 milliseconds\nconst int DEW = 5;\nconst int RAIN = 6;\nconst int BUZZER = 8;                 // sounds while it gets 0\n\nint notes[5];                         // wetness of the last five minutes, %\nint place = 0;\nbool raining = false;\n\nvoid setup() {\n  Serial.begin(9600);\n  digitalWrite(BUZZER, HIGH);\n  pinMode(BUZZER, OUTPUT);\n  pinMode(DEW, OUTPUT);\n  pinMode(RAIN, OUTPUT);\n}\n\nvoid loop() {\n  int wet = 100 - analogRead(A0) * 100L / 1023;\n  int rise = wet - notes[place];      // compared with five minutes ago\n  notes[place] = wet;\n  place = (place + 1) % 5;\n\n  if (rise > 20) raining = true;\n  if (wet < 5) raining = false;\n  digitalWrite(RAIN, raining);\n  digitalWrite(DEW, wet >= 5 && !raining);\n  digitalWrite(BUZZER, rise > 20 ? LOW : HIGH);\n\n  Serial.print(\"Wet \");\n  Serial.print(wet);\n  Serial.print(\" %, in 5 minutes \");\n  Serial.println(rise);\n  delay(MINUTE);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Çok ince bir çisenti yarım saatte yavaşça artarsa ne olur?",
+    "en": "What happens in a very fine drizzle that grows slowly over half an hour?"
+   },
+   "answer": {
+    "tr": "Program onu çiy sanar ve susar. Eşiği 20'den 10'a indirirsen çisentiyi yakalarsın ama sisli sabahlarda da çalar. Her eşik böyle bir seçimdir.",
+    "en": "The program takes it for dew and stays silent. With a limit of 10 instead of 20 you catch the drizzle, but it also sounds on foggy mornings. Every limit is a choice like this."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "plate": {
+     "sense": {
+      "water": 0
+     }
+    }
+   },
+   "run": 3,
+   "said": "Wet 0 %, in 5 minutes 0",
+   "lit": {
+    "dew": false,
+    "rain": false
+   },
+   "volts": {
+    "buzzer.IO": [
+     4.5,
+     5.1
+    ]
+   }
+  },
+  {
+   "hold": {
+    "plate": {
+     "sense": {
+      "water": 0.05
+     }
+    }
+   },
+   "run": 1,
+   "lit": {
+    "rain": false
+   }
+  },
+  {
+   "hold": {
+    "plate": {
+     "sense": {
+      "water": 0.1
+     }
+    }
+   },
+   "run": 1,
+   "lit": {
+    "rain": false
+   }
+  },
+  {
+   "hold": {
+    "plate": {
+     "sense": {
+      "water": 0.15
+     }
+    }
+   },
+   "run": 1,
+   "lit": {
+    "rain": false
+   }
+  },
+  {
+   "hold": {
+    "plate": {
+     "sense": {
+      "water": 0.2
+     }
+    }
+   },
+   "run": 1,
+   "lit": {
+    "rain": false
+   }
+  },
+  {
+   "hold": {
+    "plate": {
+     "sense": {
+      "water": 0.25
+     }
+    }
+   },
+   "run": 1,
+   "lit": {
+    "rain": false
+   }
+  },
+  {
+   "hold": {
+    "plate": {
+     "sense": {
+      "water": 0.3
+     }
+    }
+   },
+   "run": 1,
+   "said": "Wet 24 %",
+   "lit": {
+    "dew": true,
+    "rain": false
+   },
+   "volts": {
+    "buzzer.IO": [
+     4.5,
+     5.1
+    ]
+   },
+   "milliamps": {
+    "dew.A": [
+     5,
+     15
+    ]
+   }
+  },
+  {
+   "hold": {
+    "plate": {
+     "sense": {
+      "water": 0
+     }
+    }
+   },
+   "run": 3,
+   "said": "Wet 0 %",
+   "lit": {
+    "dew": false,
+    "rain": false
+   }
+  },
+  {
+   "hold": {
+    "plate": {
+     "sense": {
+      "water": 0.4
+     }
+    }
+   },
+   "run": 0.7,
+   "said": "Wet 32 %, in 5 minutes 32",
+   "lit": {
+    "dew": false,
+    "rain": true
+   },
+   "volts": {
+    "buzzer.IO": [
+     0,
+     0.3
+    ]
+   },
+   "milliamps": {
+    "rain.A": [
+     10,
+     17
+    ]
+   }
+  },
+  {
+   "run": 3,
+   "lit": {
+    "rain": true
+   },
+   "volts": {
+    "buzzer.IO": [
+     4.5,
+     5.1
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,547 @@
+{
+ "id": "which-lesson-is-next",
+ "order": 763,
+ "minutes": 40,
+ "topic": "displays",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Sıradaki ders ne?",
+  "en": "Which lesson is next?"
+ },
+ "summary": {
+  "tr": "Dört satırlı büyük ekran şimdiki dersi, kaç dakika kaldığını ve sonraki dersi gösterir; saati ayrı bir saat çipi tutar.",
+  "en": "A big display with four lines shows the lesson of now, the minutes that are left and the lesson after it; a clock chip keeps the time."
+ },
+ "project": {
+  "format": 1,
+  "name": "Which lesson is next?",
+  "items": [
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "lcd",
+    "item": "adafruit/lcd-20x4",
+    "at": [
+     103.49,
+     38.12
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     92.57,
+     31.7
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 10000
+    }
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     102.73,
+     34.24
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 1000
+    }
+   },
+   {
+    "uid": "clock",
+    "item": "seeed/grove-rtc-ds1307",
+    "at": [
+     38.51,
+     84.38
+    ],
+    "rot": 90
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "uno",
+     "5V"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "uno",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "L+3"
+    ],
+    "to": [
+     "bb",
+     "R+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "L-3"
+    ],
+    "to": [
+     "bb",
+     "R-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "R-7"
+    ],
+    "to": [
+     "bb",
+     "e9"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "R+8"
+    ],
+    "to": [
+     "bb",
+     "e10"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "R+2"
+    ],
+    "to": [
+     "bb",
+     "e1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "e5"
+    ],
+    "to": [
+     "bb",
+     "e11"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "uno",
+     "D2"
+    ],
+    "to": [
+     "bb",
+     "e12"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "R-11"
+    ],
+    "to": [
+     "bb",
+     "e13"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "uno",
+     "D3"
+    ],
+    "to": [
+     "bb",
+     "e14"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "uno",
+     "D4"
+    ],
+    "to": [
+     "bb",
+     "e19"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "uno",
+     "D5"
+    ],
+    "to": [
+     "bb",
+     "e20"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "uno",
+     "D6"
+    ],
+    "to": [
+     "bb",
+     "e21"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "uno",
+     "D7"
+    ],
+    "to": [
+     "bb",
+     "e22"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "bb",
+     "R+19"
+    ],
+    "to": [
+     "bb",
+     "e23"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "bb",
+     "R-20"
+    ],
+    "to": [
+     "bb",
+     "e24"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w18",
+    "from": [
+     "clock",
+     "SDA"
+    ],
+    "to": [
+     "uno",
+     "A4"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w19",
+    "from": [
+     "clock",
+     "SCL"
+    ],
+    "to": [
+     "uno",
+     "A5"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w20",
+    "from": [
+     "clock",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "L+2"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w21",
+    "from": [
+     "clock",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "L-2"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Büyük ekranı tak",
+    "en": "Plug in the big display"
+   },
+   "text": {
+    "tr": "Ekranın 16 pini vardır ama yazmak için altı tel yeter: RS D2'ye, E D3'e, D4-D7 ise Uno'nun D4-D7 pinlerine gider. RW hep GND'dedir, çünkü ekrandan hiç okumayız.",
+    "en": "The display has 16 pins, but six wires are enough to write: RS goes to D2, E to D3, and D4 to D7 go to D4 to D7 of the Uno. RW stays on GND because we never read from the display."
+   },
+   "pins": [
+    [
+     "lcd",
+     "RS"
+    ],
+    [
+     "lcd",
+     "E"
+    ],
+    [
+     "lcd",
+     "D4"
+    ],
+    [
+     "lcd",
+     "D5"
+    ],
+    [
+     "lcd",
+     "D6"
+    ],
+    [
+     "lcd",
+     "D7"
+    ],
+    [
+     "lcd",
+     "RW"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Harfleri belirginleştir",
+    "en": "Make the letters clear"
+   },
+   "text": {
+    "tr": "VO pini harflerin koyuluğunu belirler ve yaklaşık 0,5 V ister. 10 kΩ ile 1 kΩ, 5 V'u böler: 5 x 1 / 11 = 0,45 V. Gerçek ekranda yazı soluksa 1 kΩ yerine 470 Ω dene.",
+    "en": "The pin VO sets how dark the letters are and wants about 0.5 V. 10 kΩ and 1 kΩ divide the 5 V: 5 x 1 / 11 = 0.45 V. If the letters of a real display are pale, try 470 Ω in place of 1 kΩ."
+   },
+   "pins": [
+    [
+     "lcd",
+     "V0"
+    ],
+    [
+     "r1",
+     "1"
+    ],
+    [
+     "r1",
+     "2"
+    ],
+    [
+     "r2",
+     "1"
+    ],
+    [
+     "r2",
+     "2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Saat çipini bağla",
+    "en": "Connect the clock chip"
+   },
+   "text": {
+    "tr": "SDA A4'e, SCL A5'e gider. Uno'nun kendi saati her açılışta sıfırdan başlar ve günde birkaç dakika kayar. DS1307'nin kuvars kristali ve pili vardır: fiş çekilince de sayar, günde birkaç saniye şaşar.",
+    "en": "SDA goes to A4 and SCL to A5. The clock inside the Uno starts from zero at every power-up and drifts by minutes a day. The DS1307 has a quartz crystal and a battery: it goes on without power and is off by a few seconds a day."
+   },
+   "pins": [
+    [
+     "clock",
+     "SDA"
+    ],
+    [
+     "clock",
+     "SCL"
+    ],
+    [
+     "clock",
+     "VCC"
+    ],
+    [
+     "clock",
+     "GND"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Saati ayarla",
+    "en": "Set the time"
+   },
+   "text": {
+    "tr": "Seri monitöre gün, saat ve dakikayı yaz: 1 9 10, pazartesi 09.10 demektir. Bunu bir kez yapman yeter.",
+    "en": "Type the day, the hour and the minute into the serial monitor: 1 9 10 means Monday 09:10. You only have to do it once."
+   },
+   "pins": [
+    [
+     "uno",
+     "D0"
+    ],
+    [
+     "uno",
+     "D1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Kendi programını yaz",
+    "en": "Write your own timetable"
+   },
+   "text": {
+    "tr": "PLAN tablosunda her satır bir gündür. İlk zil 08.30'da çalar, ders 40, teneffüs 10 dakikadır; yani her ders bir öncekinden 50 dakika sonra başlar. Program hangi derste olduğunu bu 50'ye bölerek bulur.",
+    "en": "In the table PLAN every line is a day. The first bell rings at 08:30, a lesson takes 40 minutes and a break 10, so each lesson starts 50 minutes after the one before. The program divides by this 50 to find the lesson."
+   },
+   "pins": [
+    [
+     "lcd",
+     "VDD"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <Wire.h>\n#include <RTClib.h>\n#include <LiquidCrystal.h>\n\nLiquidCrystal lcd(2, 3, 4, 5, 6, 7);   // RS, E, D4, D5, D6, D7\nRTC_DS1307 rtc;\n\nconst int FIRST = 8 * 60 + 30;         // ilk zil, gece yarısından beri dakika\nconst int LESSON = 40;\nconst int BREAK = 10;\nconst int COUNT = 5;\n\nconst char* const DAYS[7] = {\"Pazar\", \"Pazartesi\", \"Sali\", \"Carsamba\", \"Persembe\", \"Cuma\", \"Cumartesi\"};\n\nconst char* const PLAN[5][COUNT] = {\n  {\"Turkce\", \"Matematik\", \"Muzik\", \"Fen\", \"Resim\"},\n  {\"Matematik\", \"Fen\", \"Ingilizce\", \"Turkce\", \"Spor\"},\n  {\"Resim\", \"Turkce\", \"Matematik\", \"Tarih\", \"Fen\"},\n  {\"Spor\", \"Ingilizce\", \"Turkce\", \"Matematik\", \"Muzik\"},\n  {\"Fen\", \"Tarih\", \"Matematik\", \"Resim\", \"Turkce\"},\n};\n\nint shownMinute = -1;\n\n// Satırın kalanını boşlukla doldurur, eski harfler silinir\nvoid line(int row, String text) {\n  while (text.length() < 20) text += ' ';\n  lcd.setCursor(0, row);\n  lcd.print(text);\n}\n\nvoid show(DateTime now) {\n  char clock[6];\n  sprintf(clock, \"%02d:%02d\", now.hour(), now.minute());\n  int day = now.dayOfTheWeek();        // 0 pazar\n  line(0, String(clock) + \"  \" + DAYS[day]);\n\n  long since = now.hour() * 60L + now.minute() - FIRST;\n  int number = since / (LESSON + BREAK);\n  int inside = since % (LESSON + BREAK);\n  bool school = day >= 1 && day <= 5;\n  String current, next;\n  int left;\n\n  if (school && since < 0) {\n    current = \"Gunaydin\";\n    left = -since;\n    next = PLAN[day - 1][0];\n  } else if (school && (number < COUNT - 1 || (number == COUNT - 1 && inside < LESSON))) {\n    bool lesson = inside < LESSON;\n    current = lesson ? PLAN[day - 1][number] : \"Teneffus\";\n    left = (lesson ? LESSON : LESSON + BREAK) - inside;\n    next = number + 1 < COUNT ? PLAN[day - 1][number + 1] : \"Eve\";\n  } else {\n    line(1, \"Simdi ders yok\");\n    line(2, \"\");\n    line(3, \"\");\n    Serial.println(\"Ders yok\");\n    return;\n  }\n  line(1, \"Simdi: \" + current);\n  line(2, \"       \" + String(left) + \" dakika\");\n  line(3, \"Sonra: \" + next);\n  Serial.println(current + \", \" + left + \" dakika, sonra \" + next);\n}\n\nvoid setup() {\n  Serial.begin(9600);\n  lcd.begin(20, 4);\n  rtc.begin();\n  if (!rtc.isrunning()) line(0, \"Saati ayarla\");\n  Serial.println(\"Saati ayarla: gun saat dakika, ornegin 1 9 10\");\n}\n\nvoid loop() {\n  if (Serial.available()) {\n    int day = Serial.parseInt();       // 1 pazartesi, 7 pazar\n    int hour = Serial.parseInt();\n    int minute = Serial.parseInt();\n    while (Serial.read() >= 0) {}\n    rtc.adjust(DateTime(2027, 1, 3 + day, hour, minute, 0));   // 4 Ocak 2027 pazartesidir\n    shownMinute = -1;\n  }\n  if (!rtc.isrunning()) return;        // saat hiç ayarlanmamış\n  DateTime now = rtc.now();\n  if (now.minute() != shownMinute) {\n    shownMinute = now.minute();\n    show(now);\n  }\n  delay(100);\n}\n",
+  "en": "#include <Wire.h>\n#include <RTClib.h>\n#include <LiquidCrystal.h>\n\nLiquidCrystal lcd(2, 3, 4, 5, 6, 7);   // RS, E, D4, D5, D6, D7\nRTC_DS1307 rtc;\n\nconst int FIRST = 8 * 60 + 30;         // first bell, minutes since midnight\nconst int LESSON = 40;\nconst int BREAK = 10;\nconst int COUNT = 5;\n\nconst char* const DAYS[7] = {\"Sunday\", \"Monday\", \"Tuesday\", \"Wednesday\", \"Thursday\", \"Friday\", \"Saturday\"};\n\nconst char* const PLAN[5][COUNT] = {\n  {\"English\", \"Maths\", \"Music\", \"Science\", \"Art\"},\n  {\"Maths\", \"Science\", \"French\", \"English\", \"Sport\"},\n  {\"Art\", \"English\", \"Maths\", \"History\", \"Science\"},\n  {\"Sport\", \"French\", \"English\", \"Maths\", \"Music\"},\n  {\"Science\", \"History\", \"Maths\", \"Art\", \"English\"},\n};\n\nint shownMinute = -1;\n\n// Fills the rest of the line with spaces, so old letters go\nvoid line(int row, String text) {\n  while (text.length() < 20) text += ' ';\n  lcd.setCursor(0, row);\n  lcd.print(text);\n}\n\nvoid show(DateTime now) {\n  char clock[6];\n  sprintf(clock, \"%02d:%02d\", now.hour(), now.minute());\n  int day = now.dayOfTheWeek();        // 0 is Sunday\n  line(0, String(clock) + \"  \" + DAYS[day]);\n\n  long since = now.hour() * 60L + now.minute() - FIRST;\n  int number = since / (LESSON + BREAK);\n  int inside = since % (LESSON + BREAK);\n  bool school = day >= 1 && day <= 5;\n  String current, next;\n  int left;\n\n  if (school && since < 0) {\n    current = \"Good morning\";\n    left = -since;\n    next = PLAN[day - 1][0];\n  } else if (school && (number < COUNT - 1 || (number == COUNT - 1 && inside < LESSON))) {\n    bool lesson = inside < LESSON;\n    current = lesson ? PLAN[day - 1][number] : \"Break\";\n    left = (lesson ? LESSON : LESSON + BREAK) - inside;\n    next = number + 1 < COUNT ? PLAN[day - 1][number + 1] : \"Home\";\n  } else {\n    line(1, \"No lessons now\");\n    line(2, \"\");\n    line(3, \"\");\n    Serial.println(\"No lessons\");\n    return;\n  }\n  line(1, \"Now:  \" + current);\n  line(2, \"       \" + String(left) + \" minutes\");\n  line(3, \"Next: \" + next);\n  Serial.println(current + \", \" + left + \" minutes, then \" + next);\n}\n\nvoid setup() {\n  Serial.begin(9600);\n  lcd.begin(20, 4);\n  rtc.begin();\n  if (!rtc.isrunning()) line(0, \"Set the time\");\n  Serial.println(\"Set the time: day hour minute, such as 1 9 10\");\n}\n\nvoid loop() {\n  if (Serial.available()) {\n    int day = Serial.parseInt();       // 1 is Monday, 7 is Sunday\n    int hour = Serial.parseInt();\n    int minute = Serial.parseInt();\n    while (Serial.read() >= 0) {}\n    rtc.adjust(DateTime(2027, 1, 3 + day, hour, minute, 0));   // 4 January 2027 is a Monday\n    shownMinute = -1;\n  }\n  if (!rtc.isrunning()) return;        // the clock was never set\n  DateTime now = rtc.now();\n  if (now.minute() != shownMinute) {\n    shownMinute = now.minute();\n    show(now);\n  }\n  delay(100);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Zil artık 9.00'da çalıyor ve dersler 45 dakika. Programda neyi değiştirirsin?",
+    "en": "The bell now rings at 9:00 and the lessons take 45 minutes. What do you change in the program?"
+   },
+   "answer": {
+    "tr": "Yalnız iki sayıyı: FIRST = 9 * 60 ve LESSON = 45. Ders sırası tablodadır, kalan dakikayı program kendi hesaplar.",
+    "en": "Only two numbers: FIRST = 9 * 60 and LESSON = 45. The order of the lessons is in the table, and the program works out the minutes left by itself."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 1.2,
+   "said": "Set the time",
+   "shows": {
+    "lcd": "Set the time"
+   },
+   "noted": "nobody has set it yet"
+  },
+  {
+   "send": "1 9 10",
+   "run": 1.5,
+   "said": "Break, 10 minutes, then Maths",
+   "shows": {
+    "lcd": [
+     "09:10  Monday",
+     "Now:  Break",
+     "10 minutes",
+     "Next: Maths"
+    ]
+   }
+  },
+  {
+   "send": "3 11 15",
+   "run": 1.5,
+   "said": "History, 25 minutes, then Science",
+   "shows": {
+    "lcd": [
+     "11:15  Wednesday",
+     "Now:  History",
+     "25 minutes",
+     "Next: Science"
+    ]
+   },
+   "hides": {
+    "lcd": "Break"
+   }
+  },
+  {
+   "send": "5 12 35",
+   "run": 1.5,
+   "said": "No lessons",
+   "shows": {
+    "lcd": "No lessons now"
+   },
+   "hides": {
+    "lcd": "Next"
+   }
+  },
+  {
+   "send": "2 7 50",
+   "run": 1.5,
+   "said": "Good morning, 40 minutes, then Maths",
+   "shows": {
+    "lcd": "Good morning"
+   }
+  }
+ ]
+}

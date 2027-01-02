@@ -1,0 +1,440 @@
+{
+ "id": "how-many-candles",
+ "order": 864,
+ "minutes": 35,
+ "topic": "light",
+ "level": "middle",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Lamban kaç mum eder?",
+  "en": "Your lamp, counted in candles"
+ },
+ "summary": {
+  "tr": "Lambanın ışığını ve uzaklığını ölçer, ikisinden lambanın gücünü bulur: uzaklaşsan da aynı sayı çıkar.",
+  "en": "It measures the light of a lamp and how far away it is, and works out how strong the lamp is: the number stays the same when you step back."
+ },
+ "project": {
+  "format": 1,
+  "name": "Your lamp, counted in candles",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     92,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "board",
+    "item": "sparkfun/redboard",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "meter",
+    "item": "keyestudio/ks0278",
+    "at": [
+     200,
+     2.65
+    ],
+    "rot": 180
+   },
+   {
+    "uid": "ranger",
+    "item": "generic/hc-sr04",
+    "at": [
+     115.5,
+     -40.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "lcd",
+    "item": "generic/lcd1602-i2c",
+    "at": [
+     105.5,
+     75.8
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "board",
+     "5V"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "board",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "L+25"
+    ],
+    "to": [
+     "bb",
+     "R+25"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "L-24"
+    ],
+    "to": [
+     "bb",
+     "R-24"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "board",
+     "A4"
+    ],
+    "to": [
+     "bb",
+     "a12"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "board",
+     "A5"
+    ],
+    "to": [
+     "bb",
+     "a14"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "b12"
+    ],
+    "to": [
+     "lcd",
+     "SDA"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "b14"
+    ],
+    "to": [
+     "lcd",
+     "SCL"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "e12"
+    ],
+    "to": [
+     "meter",
+     "SDA"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "e14"
+    ],
+    "to": [
+     "meter",
+     "SCL"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "board",
+     "D6"
+    ],
+    "to": [
+     "ranger",
+     "Trig"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "board",
+     "D7"
+    ],
+    "to": [
+     "ranger",
+     "Echo"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "ranger",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "R+13"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "lcd",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "L+3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "meter",
+     "V"
+    ],
+    "to": [
+     "bb",
+     "R+24"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "ranger",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "R-16"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "lcd",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "L-5"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w18",
+    "from": [
+     "meter",
+     "G"
+    ],
+    "to": [
+     "bb",
+     "R-25"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Işık ve mesafe yan yana",
+    "en": "Light and distance side by side"
+   },
+   "text": {
+    "tr": "Işık ölçer A4 ve A5'e, mesafe sensörü D6 ve D7'ye gider. İkisini aynı hizaya koy: lambanın ikisine uzaklığı eşit olmalı.",
+    "en": "The light meter goes to A4 and A5, the distance sensor to D6 and D7. Put them in one line: the lamp has to be equally far from both."
+   },
+   "pins": [
+    [
+     "meter",
+     "SDA"
+    ],
+    [
+     "meter",
+     "SCL"
+    ],
+    [
+     "ranger",
+     "Trig"
+    ],
+    [
+     "ranger",
+     "Echo"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Önce lamba kapalı",
+    "en": "First with the lamp off"
+   },
+   "text": {
+    "tr": "Odayı karart, lambayı kapalı tut ve kartı çalıştır. Program odada kalan ışığı ölçer ve sonra hep çıkarır. Yoksa pencereyi de lambaya sayardı.",
+    "en": "Make the room dark, keep the lamp off and start the board. The program measures the light that is left and subtracts it from then on. Otherwise it would count the window as part of the lamp."
+   },
+   "pins": [
+    [
+     "meter",
+     "SDA"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Lambayı uzaklaştır",
+    "en": "Move the lamp away"
+   },
+   "text": {
+    "tr": "Lambayı bir kitabın önüne koy ki sesin çarpacağı düz bir yer olsun. 25 cm'de ölç, sonra 50 cm'de. Uzaklık iki katına çıkınca ışık yarıya değil dörtte bire iner.",
+    "en": "Put the lamp in front of a book, so the sound finds something flat to bounce off. Measure at 25 cm, then at 50 cm. At twice the distance the light does not drop to a half but to a quarter."
+   },
+   "pins": [
+    [
+     "ranger",
+     "VCC"
+    ],
+    [
+     "lcd",
+     "SDA"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Neden dörtte bir?",
+    "en": "Why a quarter?"
+   },
+   "text": {
+    "tr": "Aynı ışık iki kat uzakta iki kat geniş ve iki kat yüksek bir alana yayılır: 2 x 2 = 4. Bu yüzden ışık x uzaklık x uzaklık hep aynı kalır. Bu sayının adı kandeladır ve bir mum yaklaşık 1 kandela verir.",
+    "en": "Twice as far away the same light spreads over an area twice as wide and twice as high: 2 x 2 = 4. So light x distance x distance always stays the same. That number is called candela, and a candle gives about 1."
+   }
+  }
+ ],
+ "code": {
+  "tr": "#include <BH1750.h>\n#include <LiquidCrystal_I2C.h>\n#include <Wire.h>\n\nconst int TRIG_PIN = 6;\nconst int ECHO_PIN = 7;\n\nBH1750 meter;\nLiquidCrystal_I2C lcd(0x27, 16, 2);\nfloat roomLight = 0;\n\nvoid setup() {\n  pinMode(TRIG_PIN, OUTPUT);\n  pinMode(ECHO_PIN, INPUT);\n  Wire.begin();\n  lcd.init();\n  lcd.backlight();\n  lcd.print(\"Lambayi kapat\");\n  meter.begin();\n  delay(3000);\n  roomLight = meter.readLightLevel();  // odada kalan ışık\n}\n\nfloat readMetres() {\n  digitalWrite(TRIG_PIN, HIGH);\n  delayMicroseconds(10);\n  digitalWrite(TRIG_PIN, LOW);\n  return pulseIn(ECHO_PIN, HIGH, 30000) * 343e-6 / 2;  // ses saniyede 343 metre gider, yarısı gidiş\n}\n\nvoid loop() {\n  float metres = readMetres();\n  float lux = meter.readLightLevel() - roomLight;\n  float candela = lux * metres * metres;\n\n  lcd.clear();\n  lcd.print(String(metres * 100, 0) + \" cm  \" + String(lux, 0) + \" lux\");\n  lcd.setCursor(0, 1);\n  if (lux < 2) lcd.print(\"Lambayi yak\");\n  else lcd.print(String(candela, 1) + \" kandela\");\n  delay(500);\n}\n",
+  "en": "#include <BH1750.h>\n#include <LiquidCrystal_I2C.h>\n#include <Wire.h>\n\nconst int TRIG_PIN = 6;\nconst int ECHO_PIN = 7;\n\nBH1750 meter;\nLiquidCrystal_I2C lcd(0x27, 16, 2);\nfloat roomLight = 0;\n\nvoid setup() {\n  pinMode(TRIG_PIN, OUTPUT);\n  pinMode(ECHO_PIN, INPUT);\n  Wire.begin();\n  lcd.init();\n  lcd.backlight();\n  lcd.print(\"Lamp off, please\");\n  meter.begin();\n  delay(3000);\n  roomLight = meter.readLightLevel();  // the light that is left in the room\n}\n\nfloat readMetres() {\n  digitalWrite(TRIG_PIN, HIGH);\n  delayMicroseconds(10);\n  digitalWrite(TRIG_PIN, LOW);\n  return pulseIn(ECHO_PIN, HIGH, 30000) * 343e-6 / 2;  // sound goes 343 metres in a second, half of the way is there\n}\n\nvoid loop() {\n  float metres = readMetres();\n  float lux = meter.readLightLevel() - roomLight;\n  float candela = lux * metres * metres;\n\n  lcd.clear();\n  lcd.print(String(metres * 100, 0) + \" cm  \" + String(lux, 0) + \" lux\");\n  lcd.setCursor(0, 1);\n  if (lux < 2) lcd.print(\"Lamp on, please\");\n  else lcd.print(String(candela, 1) + \" candela\");\n  delay(500);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Lamban 1 metreden 9 lüks veriyor. 3 metreden kaç lüks verir?",
+    "en": "Your lamp gives 9 lux at 1 metre. How many at 3 metres?"
+   },
+   "answer": {
+    "tr": "1 lüks. Uzaklık 3 katına çıktı, ışık 3 x 3 = 9 kat büyük bir alana yayıldı.",
+    "en": "1 lux. The distance is 3 times as big, so the light spreads over an area 3 x 3 = 9 times as large."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "meter": {
+     "sense": {
+      "lux": 5
+     }
+    },
+    "ranger": {
+     "sense": {
+      "centimetres": 25
+     }
+    }
+   },
+   "run": 1.5,
+   "shows": {
+    "lcd": "Lamp off"
+   }
+  },
+  {
+   "run": 3.3,
+   "shows": {
+    "lcd": "Lamp on"
+   }
+  },
+  {
+   "hold": {
+    "meter": {
+     "sense": {
+      "lux": 165
+     }
+    }
+   },
+   "run": 1.2,
+   "shows": {
+    "lcd": [
+     "25 cm  160 lux",
+     "10.0 candela"
+    ]
+   }
+  },
+  {
+   "hold": {
+    "meter": {
+     "sense": {
+      "lux": 45
+     }
+    },
+    "ranger": {
+     "sense": {
+      "centimetres": 50
+     }
+    }
+   },
+   "run": 1.2,
+   "shows": {
+    "lcd": [
+     "50 cm  40 lux",
+     "10.0 candela"
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,624 @@
+{
+ "id": "alarm-that-starts-as-a-whisper",
+ "order": 778,
+ "minutes": 35,
+ "topic": "sound",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Fısıltıyla başlayan alarm",
+  "en": "An alarm that starts as a whisper"
+ },
+ "summary": {
+  "tr": "Uykudan sıçratmaz: ilk bip fısıltı gibidir, sonra her biri biraz daha güçlü olur. Ses düğmesini üç telle programın kendisi çevirir.",
+  "en": "It does not make you jump: the first beep is a whisper, and each one after it is a little louder. The program itself turns the volume knob, over three wires."
+ },
+ "project": {
+  "format": 1,
+  "name": "An alarm that starts as a whisper",
+  "items": [
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "knob",
+    "item": "generic/x9c103s-module",
+    "at": [
+     108.5,
+     -36.5
+    ],
+    "rot": 180
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     110.35,
+     16.46
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 330000
+    }
+   },
+   {
+    "uid": "amp",
+    "item": "texas-instruments/lm386n",
+    "at": [
+     130.87,
+     21.57
+    ],
+    "rot": 90
+   },
+   {
+    "uid": "c1",
+    "item": "generic/capacitor-electrolytic",
+    "at": [
+     127.3,
+     35.24
+    ],
+    "rot": 180,
+    "props": {
+     "microfarads": 220
+    }
+   },
+   {
+    "uid": "c2",
+    "item": "generic/capacitor-electrolytic",
+    "at": [
+     141.92,
+     42.57
+    ],
+    "rot": 270,
+    "props": {
+     "microfarads": 100
+    }
+   },
+   {
+    "uid": "speaker",
+    "item": "generic/speaker-8ohm",
+    "at": [
+     102,
+     82
+    ],
+    "rot": 180
+   },
+   {
+    "uid": "key",
+    "item": "generic/push-button-6mm",
+    "at": [
+     156.07,
+     22.49
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "uno",
+     "5V"
+    ],
+    "to": [
+     "bb",
+     "a1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "uno",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "b1"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "e1"
+    ],
+    "to": [
+     "bb",
+     "R+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "L-25"
+    ],
+    "to": [
+     "bb",
+     "R-25"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "R+5"
+    ],
+    "to": [
+     "knob",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "R-7"
+    ],
+    "to": [
+     "knob",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "uno",
+     "D7"
+    ],
+    "to": [
+     "knob",
+     "CS"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "uno",
+     "D6"
+    ],
+    "to": [
+     "knob",
+     "INC"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "uno",
+     "D5"
+    ],
+    "to": [
+     "knob",
+     "U/D"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "uno",
+     "D9"
+    ],
+    "to": [
+     "bb",
+     "j8"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "j12"
+    ],
+    "to": [
+     "knob",
+     "VH"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "knob",
+     "VW"
+    ],
+    "to": [
+     "bb",
+     "j17"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "knob",
+     "VL"
+    ],
+    "to": [
+     "bb",
+     "R-16"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "bb",
+     "j16"
+    ],
+    "to": [
+     "bb",
+     "R-13"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "bb",
+     "j18"
+    ],
+    "to": [
+     "bb",
+     "R-15"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "bb",
+     "a17"
+    ],
+    "to": [
+     "bb",
+     "L+14"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w18",
+    "from": [
+     "bb",
+     "e15"
+    ],
+    "to": [
+     "bb",
+     "e11"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w19",
+    "from": [
+     "bb",
+     "a11"
+    ],
+    "to": [
+     "speaker",
+     "+"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w20",
+    "from": [
+     "speaker",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "L-8"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w21",
+    "from": [
+     "uno",
+     "D2"
+    ],
+    "to": [
+     "bb",
+     "j26"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w22",
+    "from": [
+     "bb",
+     "a28"
+    ],
+    "to": [
+     "bb",
+     "L-24"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "tone() hep aynı güçtedir",
+    "en": "tone() is always equally loud"
+   },
+   "text": {
+    "tr": "Pin yalnız 0 ile 5 V bilir; tone() hızı değiştirir, gücü değiştiremez. Sesi kısmak için araya bir ses düğmesi gerekir, hem de gece yarısı kimse çevirmeden dönen bir düğme.",
+    "en": "A pin knows only 0 and 5 V. tone() changes how fast it swings, never how strongly. To make a sound quieter you need a volume knob in between, and one that turns in the night with nobody there."
+   },
+   "pins": [
+    [
+     "uno",
+     "D9"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Çipin içindeki düğme",
+    "en": "A knob inside a chip"
+   },
+   "text": {
+    "tr": "X9C103S, 10 kΩ'luk bir potansiyometredir ama parmakla değil sinyalle döner: U/D yönü söyler, INC'e gelen her sinyal onu 100 basamaktan birine kaydırır. CS 1 iken hiçbirini dinlemez.",
+    "en": "An X9C103S is a potentiometer of 10 kΩ that turns by signals, not by fingers: U/D tells the direction, and every pulse on INC moves it by one of 100 steps. While CS is 1, it listens to none of them."
+   },
+   "pins": [
+    [
+     "knob",
+     "CS"
+    ],
+    [
+     "knob",
+     "INC"
+    ],
+    [
+     "knob",
+     "U/D"
+    ],
+    [
+     "knob",
+     "VCC"
+    ],
+    [
+     "knob",
+     "GND"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Ses yolu",
+    "en": "The path of the sound"
+   },
+   "text": {
+    "tr": "330 kΩ sinyali 0,15 V'a indirir. Çipteki düğme bunun bir kısmını seçer, LM386 de seçileni 20 kat büyütüp hoparlöre verir. Düğme 0'dayken hiçbir şey geçmez.",
+    "en": "The 330 kΩ bring the signal down to 0.15 V. The knob in the chip picks a part of that, and the LM386 makes the part 20 times bigger for the speaker. At 0 nothing gets through."
+   },
+   "pins": [
+    [
+     "r1",
+     "1"
+    ],
+    [
+     "r1",
+     "2"
+    ],
+    [
+     "knob",
+     "VH"
+    ],
+    [
+     "knob",
+     "VW"
+    ],
+    [
+     "knob",
+     "VL"
+    ],
+    [
+     "amp",
+     "+INPUT"
+    ],
+    [
+     "amp",
+     "VOUT"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Kulak oranla duyar",
+    "en": "Ears hear ratios"
+   },
+   "text": {
+    "tr": "Ses 2'den 4'e çıkınca fark ettiğin artış, 40'tan 80'e çıkınca fark ettiğinle aynıdır. Bu yüzden program her seferinde bir şey eklemez, 1,26 ile çarpar. İlk bipten 14 bip sonra en yüksek sese varır.",
+    "en": "Going from 2 to 4 sounds like the same jump as going from 40 to 80. So the program does not add something each time, it multiplies by 1.26. 14 beeps after the first whisper it has reached the top."
+   },
+   "pins": [
+    [
+     "knob",
+     "VW"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Kestirme zamanı",
+    "en": "Time for a nap"
+   },
+   "text": {
+    "tr": "Her basış süreye 5 dakika ekler; çalarken basarsan susar. Denerken bir dakika bir saniye sürsün diye MINUTE 1000'dir. Gerçekten kestirecekken 60000 yaz.",
+    "en": "Every press adds 5 minutes; a press while it rings makes it stop. MINUTE is 1000, so that a minute lasts a second while you try it. Write 60000 before a real nap."
+   },
+   "pins": [
+    [
+     "key",
+     "1"
+    ],
+    [
+     "key",
+     "2"
+    ],
+    [
+     "uno",
+     "D2"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <X9C10X.h>\n\nconst int BUTTON = 2;\nconst int SPEAKER = 9;\nconst unsigned long MINUTE = 1000;     // denemek için; gerçeği 60000\n\nX9C10X volume(10000);\nunsigned long ringAt = 0;              // 0: kurulu değil\n\nbool pressed() {\n  if (digitalRead(BUTTON) == HIGH) return false;\n  delay(20);\n  while (digitalRead(BUTTON) == LOW) {}\n  delay(20);\n  return true;\n}\n\nvoid ring() {\n  float level = 4;                     // 99 en yüksek\n  while (true) {\n    volume.setPosition(level);\n    Serial.print(\"Ses \");\n    Serial.println((int)level);\n    tone(SPEAKER, 440, 120);\n    unsigned long start = millis();\n    while (millis() - start < 1000) {\n      if (pressed()) {\n        noTone(SPEAKER);\n        Serial.println(\"Günaydın\");\n        return;\n      }\n    }\n    level = min(level * 1.26, 99.0);\n  }\n}\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(BUTTON, INPUT_PULLUP);\n  volume.begin(6, 5, 7);               // INC, U/D, CS\n  volume.setPosition(0, true);         // nerede olduğunu bilmiyoruz: önce en dibe\n}\n\nvoid loop() {\n  if (pressed()) {\n    if (ringAt == 0) ringAt = millis();\n    ringAt += 5 * MINUTE;\n    Serial.print(\"Kalan dakika: \");\n    Serial.println((ringAt - millis() + MINUTE / 2) / MINUTE);\n  }\n  if (ringAt != 0 && millis() >= ringAt) {\n    ringAt = 0;\n    ring();\n  }\n}\n",
+  "en": "#include <X9C10X.h>\n\nconst int BUTTON = 2;\nconst int SPEAKER = 9;\nconst unsigned long MINUTE = 1000;     // for trying it; the real one is 60000\n\nX9C10X volume(10000);\nunsigned long ringAt = 0;              // 0: not set\n\nbool pressed() {\n  if (digitalRead(BUTTON) == HIGH) return false;\n  delay(20);\n  while (digitalRead(BUTTON) == LOW) {}\n  delay(20);\n  return true;\n}\n\nvoid ring() {\n  float level = 4;                     // 99 is the loudest\n  while (true) {\n    volume.setPosition(level);\n    Serial.print(\"Volume \");\n    Serial.println((int)level);\n    tone(SPEAKER, 440, 120);\n    unsigned long start = millis();\n    while (millis() - start < 1000) {\n      if (pressed()) {\n        noTone(SPEAKER);\n        Serial.println(\"Good morning\");\n        return;\n      }\n    }\n    level = min(level * 1.26, 99.0);\n  }\n}\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(BUTTON, INPUT_PULLUP);\n  volume.begin(6, 5, 7);               // INC, U/D, CS\n  volume.setPosition(0, true);         // we do not know where it stands: go to the bottom first\n}\n\nvoid loop() {\n  if (pressed()) {\n    if (ringAt == 0) ringAt = millis();\n    ringAt += 5 * MINUTE;\n    Serial.print(\"Minutes left: \");\n    Serial.println((ringAt - millis() + MINUTE / 2) / MINUTE);\n  }\n  if (ringAt != 0 && millis() >= ringAt) {\n    ringAt = 0;\n    ring();\n  }\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Program neden açılışta düğmeyi zorla en dibe indirir?",
+    "en": "Why does the program push the knob to the very bottom at the start?"
+   },
+   "answer": {
+    "tr": "Çipe \"neredesin?\" diye sorulamaz, yalnız \"bir yukarı, bir aşağı\" denir. 99 kez aşağı deyince nerede olursa olsun dibe varır; program ondan sonra sayarak bilir.",
+    "en": "You cannot ask this chip where it stands, you can only say \"one up\" or \"one down\". After 99 times \"down\" it is at the bottom, wherever it was before, and from then on the program knows by counting."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.3,
+   "sounds": {
+    "speaker": false
+   }
+  },
+  {
+   "hold": {
+    "key": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "key": {}
+   },
+   "run": 0.1,
+   "said": "Minutes left: 5"
+  },
+  {
+   "run": 4.5,
+   "sounds": {
+    "speaker": false
+   },
+   "unsaid": "Volume"
+  },
+  {
+   "until": [
+    "Volume 4"
+   ],
+   "run": 1
+  },
+  {
+   "run": 0.05,
+   "sounds": {
+    "speaker": [
+     430,
+     450
+    ]
+   },
+   "volts": {
+    "knob.VW": [
+     0.0024,
+     0.0036
+    ]
+   }
+  },
+  {
+   "until": [
+    "Volume 8"
+   ],
+   "run": 4
+  },
+  {
+   "run": 0.05,
+   "sounds": {
+    "speaker": [
+     430,
+     450
+    ]
+   },
+   "volts": {
+    "knob.VW": [
+     0.005,
+     0.007
+    ]
+   }
+  },
+  {
+   "hold": {
+    "key": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.05
+  },
+  {
+   "hold": {
+    "key": {}
+   },
+   "run": 0.1,
+   "said": "Good morning",
+   "sounds": {
+    "speaker": false
+   }
+  },
+  {
+   "run": 1.2,
+   "sounds": {
+    "speaker": false
+   },
+   "unsaid": "Volume"
+  }
+ ]
+}

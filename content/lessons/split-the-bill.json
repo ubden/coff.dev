@@ -1,0 +1,189 @@
+{
+ "id": "split-the-bill",
+ "order": 700,
+ "minutes": 25,
+ "topic": "displays",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Hesabı bölüş",
+  "en": "Split the bill"
+ },
+ "summary": {
+  "tr": "Dokunmatik ekranda hesabı, kişi sayısını ve bahşişi seç; kart herkese düşen payı kuruşuna kadar yazar.",
+  "en": "Set the bill, the number of people and the tip on a touch screen, and the board writes what each one pays, down to the cent."
+ },
+ "project": {
+  "format": 1,
+  "name": "Split the bill",
+  "items": [
+   {
+    "uid": "cyd",
+    "item": "generic/esp32-2432s028r",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": []
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Neden bu kart?",
+    "en": "Why this board?"
+   },
+   "text": {
+    "tr": "Ekran, dokunma çipi ve ESP32 aynı kartta, tek kablo bile takmazsın. Uno'ya böyle bir ekran bağlamak en az 10 kablo ister. Ekrandaki 320 x 240 nokta iki baytlık renklerle 153.600 bayt tutar, Uno'nun belleği ise 2048 bayttır.",
+    "en": "The display, the touch chip and the ESP32 share one board, so you connect no wire at all. An Uno needs at least 10 wires for a display like this. The 320 x 240 dots with two bytes of colour each make 153,600 bytes, and an Uno has 2048."
+   }
+  },
+  {
+   "title": {
+    "tr": "İki ayrı hat",
+    "en": "Two separate lines"
+   },
+   "text": {
+    "tr": "Ekran ve dokunma çipi ayrı pinlerdedir, bu yüzden programda iki SPI hattı açılır. Pin 21 ekranın ışığıdır; HIGH yapmazsan ekran çalışır ama karanlık kalır.",
+    "en": "The display and the touch chip sit on different pins, so the program opens two SPI lines. Pin 21 is the light of the display: without HIGH the display works but stays dark."
+   },
+   "pins": [
+    [
+     "cyd",
+     "GPIO21"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Parmağın yerini noktaya çevir",
+    "en": "Turn the finger into a dot"
+   },
+   "text": {
+    "tr": "Dokunma çipi yaklaşık 200 ile 3800 arasında sayılar verir. map bunları 0 ile 320 ve 0 ile 240 arasındaki noktalara çevirir. Her kartta sınırlar biraz başkadır; düğmeler kayıksa bu dört sayıyı düzelt.",
+    "en": "The touch chip gives numbers from about 200 to 3800. map turns them into dots from 0 to 320 and from 0 to 240. The ends differ a little on each board; if the buttons are off, change these four numbers."
+   }
+  },
+  {
+   "title": {
+    "tr": "Parayı tam sayıyla hesapla",
+    "en": "Count money in whole numbers"
+   },
+   "text": {
+    "tr": "Program parayı kuruş olarak tutar. 80 liralık hesap ve yüzde 10 bahşiş 80 x 110 = 8800 kuruş eder, 4 kişiye 2200 düşer. Tam bölünmezse payı yukarı yuvarlar, yoksa garsona eksik para kalır.",
+    "en": "The program counts in cents. A bill of 80 with a tip of 10 percent is 80 x 110 = 8800 cents, which is 2200 for each of 4 people. If it does not divide evenly the share is rounded up, or the waiter would be left short."
+   }
+  }
+ ],
+ "code": {
+  "tr": "#include <SPI.h>\n#include <Adafruit_GFX.h>\n#include <Adafruit_ILI9341.h>\n#include <XPT2046_Touchscreen.h>\n\nSPIClass screenLine(HSPI);\nSPIClass touchLine(VSPI);\nAdafruit_ILI9341 screen(&screenLine, 2, 15, -1);      // DC, CS, RST\nXPT2046_Touchscreen touch(33, 36);                    // CS, IRQ\n\nconst int LIGHT = 21;\nconst char* NAMES[3] = {\"Hesap\", \"Kisi\", \"Bahsis %\"};\nconst int STEPS[3] = {5, 1, 5};\nconst int LEAST[3] = {5, 1, 0};\nint value[3] = {80, 4, 10};\n\nvoid drawRow(int row) {\n  int y = 8 + row * 56;\n  screen.fillRect(0, y, 320, 48, ILI9341_BLACK);\n  screen.setTextColor(ILI9341_WHITE);\n  screen.setCursor(8, y + 16);\n  screen.print(NAMES[row]);\n  screen.setCursor(206, y + 16);\n  screen.print(value[row]);\n  screen.fillRoundRect(140, y, 52, 48, 8, ILI9341_BLUE);\n  screen.fillRoundRect(262, y, 52, 48, 8, ILI9341_BLUE);\n  screen.setCursor(160, y + 16);\n  screen.print(\"-\");\n  screen.setCursor(282, y + 16);\n  screen.print(\"+\");\n}\n\nvoid drawShare() {\n  long cents = (long)value[0] * (100 + value[2]);\n  long share = (cents + value[1] - 1) / value[1];     // yukarı yuvarla\n  char text[30];\n  sprintf(text, \"Kisi basi %ld.%02ld\", share / 100, share % 100);\n  screen.fillRect(0, 180, 320, 60, ILI9341_DARKGREEN);\n  screen.setCursor(20, 202);\n  screen.print(text);\n  Serial.println(text);\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(LIGHT, OUTPUT);\n  digitalWrite(LIGHT, HIGH);\n  screenLine.begin(14, 12, 13, 15);                   // SCK, MISO, MOSI, CS\n  touchLine.begin(25, 39, 32, 33);\n  screen.begin();\n  screen.setRotation(1);\n  screen.setTextSize(2);\n  screen.fillScreen(ILI9341_BLACK);\n  touch.begin(touchLine);\n  touch.setRotation(1);\n  for (int row = 0; row < 3; row++) drawRow(row);\n  drawShare();\n}\n\nvoid loop() {\n  if (!touch.touched()) return;\n  TS_Point p = touch.getPoint();\n  int x = map(p.x, 200, 3700, 0, 320);\n  int y = map(p.y, 240, 3800, 0, 240);\n  int row = (y - 8) / 56;\n  int change = x > 262 ? 1 : x > 140 && x < 192 ? -1 : 0;\n  if (row > 2 || change == 0) return;\n  value[row] = max(LEAST[row], value[row] + change * STEPS[row]);\n  drawRow(row);\n  drawShare();\n  delay(300);                                         // basılı tutunca saniyede üç adım\n}\n",
+  "en": "#include <SPI.h>\n#include <Adafruit_GFX.h>\n#include <Adafruit_ILI9341.h>\n#include <XPT2046_Touchscreen.h>\n\nSPIClass screenLine(HSPI);\nSPIClass touchLine(VSPI);\nAdafruit_ILI9341 screen(&screenLine, 2, 15, -1);      // DC, CS, RST\nXPT2046_Touchscreen touch(33, 36);                    // CS, IRQ\n\nconst int LIGHT = 21;\nconst char* NAMES[3] = {\"Bill\", \"People\", \"Tip %\"};\nconst int STEPS[3] = {5, 1, 5};\nconst int LEAST[3] = {5, 1, 0};\nint value[3] = {80, 4, 10};\n\nvoid drawRow(int row) {\n  int y = 8 + row * 56;\n  screen.fillRect(0, y, 320, 48, ILI9341_BLACK);\n  screen.setTextColor(ILI9341_WHITE);\n  screen.setCursor(8, y + 16);\n  screen.print(NAMES[row]);\n  screen.setCursor(206, y + 16);\n  screen.print(value[row]);\n  screen.fillRoundRect(140, y, 52, 48, 8, ILI9341_BLUE);\n  screen.fillRoundRect(262, y, 52, 48, 8, ILI9341_BLUE);\n  screen.setCursor(160, y + 16);\n  screen.print(\"-\");\n  screen.setCursor(282, y + 16);\n  screen.print(\"+\");\n}\n\nvoid drawShare() {\n  long cents = (long)value[0] * (100 + value[2]);\n  long share = (cents + value[1] - 1) / value[1];     // round up\n  char text[30];\n  sprintf(text, \"Each pays %ld.%02ld\", share / 100, share % 100);\n  screen.fillRect(0, 180, 320, 60, ILI9341_DARKGREEN);\n  screen.setCursor(20, 202);\n  screen.print(text);\n  Serial.println(text);\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(LIGHT, OUTPUT);\n  digitalWrite(LIGHT, HIGH);\n  screenLine.begin(14, 12, 13, 15);                   // SCK, MISO, MOSI, CS\n  touchLine.begin(25, 39, 32, 33);\n  screen.begin();\n  screen.setRotation(1);\n  screen.setTextSize(2);\n  screen.fillScreen(ILI9341_BLACK);\n  touch.begin(touchLine);\n  touch.setRotation(1);\n  for (int row = 0; row < 3; row++) drawRow(row);\n  drawShare();\n}\n\nvoid loop() {\n  if (!touch.touched()) return;\n  TS_Point p = touch.getPoint();\n  int x = map(p.x, 200, 3700, 0, 320);\n  int y = map(p.y, 240, 3800, 0, 240);\n  int row = (y - 8) / 56;\n  int change = x > 262 ? 1 : x > 140 && x < 192 ? -1 : 0;\n  if (row > 2 || change == 0) return;\n  value[row] = max(LEAST[row], value[row] + change * STEPS[row]);\n  drawRow(row);\n  drawShare();\n  delay(300);                                         // three steps a second while you hold\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Neden kuruş, neden virgüllü sayı değil?",
+    "en": "Why cents and not a number with a point?"
+   },
+   "answer": {
+    "tr": "float ikilik sistemde saklar ve 0,10 orada tam yazılamaz. Çok toplama yapınca küçük hatalar birikir ve kuruş şaşar. Tam sayı hiç şaşmaz; kasalar ve bankalar da parayı böyle sayar.",
+    "en": "A float is stored in binary, and 0.10 cannot be written there exactly. After many sums the small errors grow into a wrong cent. Whole numbers never do that; tills and banks count money this way too."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.8,
+   "said": "Each pays 22.00",
+   "drawn": {
+    "cyd": [
+     20,
+     60
+    ]
+   }
+  },
+  {
+   "hold": {
+    "cyd": {
+     "finger": [
+      0.9,
+      0.37
+     ]
+    }
+   },
+   "run": 0.2,
+   "said": "Each pays 17.60",
+   "changed": [
+    "cyd"
+   ]
+  },
+  {
+   "hold": {
+    "cyd": {}
+   },
+   "run": 0.3,
+   "unsaid": "Each"
+  },
+  {
+   "hold": {
+    "cyd": {
+     "finger": [
+      0.9,
+      0.14
+     ]
+    }
+   },
+   "run": 0.2,
+   "said": "Each pays 18.70"
+  },
+  {
+   "hold": {
+    "cyd": {}
+   },
+   "run": 0.3
+  },
+  {
+   "hold": {
+    "cyd": {
+     "finger": [
+      0.52,
+      0.6
+     ]
+    }
+   },
+   "run": 0.2,
+   "said": "Each pays 17.85"
+  },
+  {
+   "hold": {
+    "cyd": {}
+   },
+   "run": 0.3
+  },
+  {
+   "hold": {
+    "cyd": {
+     "finger": [
+      0.9,
+      0.37
+     ]
+    }
+   },
+   "run": 0.2,
+   "said": "Each pays 14.88"
+  },
+  {
+   "hold": {
+    "cyd": {
+     "finger": [
+      0.2,
+      0.9
+     ]
+    }
+   },
+   "run": 0.5,
+   "unsaid": "Each"
+  }
+ ]
+}

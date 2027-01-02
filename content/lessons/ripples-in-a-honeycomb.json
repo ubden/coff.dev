@@ -1,0 +1,438 @@
+{
+ "id": "ripples-in-a-honeycomb",
+ "order": 765,
+ "minutes": 35,
+ "topic": "light",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Petekte dalgalar",
+  "en": "Ripples in a honeycomb"
+ },
+ "summary": {
+  "tr": "Düğmeye bas, 37 ışıklı altıgenin ortasından bir halka doğar ve taş atılmış su gibi dışarı yayılır.",
+  "en": "Press the button: a ring is born in the middle of 37 lights and runs outwards, like water after a stone."
+ },
+ "project": {
+  "format": 1,
+  "name": "Ripples in a honeycomb",
+  "items": [
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "button",
+    "item": "generic/push-button-6mm",
+    "at": [
+     102.73,
+     22.49
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "hex",
+    "item": "m5stack/unit-hex",
+    "at": [
+     120,
+     -57.7
+    ],
+    "rot": 180
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     120.51,
+     13.92
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 330
+    }
+   },
+   {
+    "uid": "adapter",
+    "item": "mean-well/sga12e05-p1j",
+    "at": [
+     -62,
+     84
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "adapter",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "L+2"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "adapter",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "uno",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "L-3"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "L+24"
+    ],
+    "to": [
+     "bb",
+     "R+24"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "L-25"
+    ],
+    "to": [
+     "bb",
+     "R-25"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "uno",
+     "D6"
+    ],
+    "to": [
+     "bb",
+     "j12"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "j16"
+    ],
+    "to": [
+     "hex",
+     "IN"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "R+14"
+    ],
+    "to": [
+     "hex",
+     "5V"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "R-14"
+    ],
+    "to": [
+     "hex",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "uno",
+     "D2"
+    ],
+    "to": [
+     "bb",
+     "h5"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "a7"
+    ],
+    "to": [
+     "bb",
+     "L-6"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Petek üç tel ister",
+    "en": "The honeycomb wants three wires"
+   },
+   "text": {
+    "tr": "37 ışığın her birinde küçük bir çip vardır; renkleri tek telden sırayla alırlar. 330 Ω, hızlı sinyalin telde geri yansımasını azaltır.",
+    "en": "Each of the 37 lights has a small chip, and they get their colours one after another over a single wire. The 330 Ω calm the quick signal, which would bounce in the wire."
+   },
+   "pins": [
+    [
+     "hex",
+     "IN"
+    ],
+    [
+     "hex",
+     "5V"
+    ],
+    [
+     "hex",
+     "GND"
+    ],
+    [
+     "r1",
+     "1"
+    ],
+    [
+     "r1",
+     "2"
+    ],
+    [
+     "uno",
+     "D6"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Neden 5 V'lu bir kart?",
+    "en": "Why a 5 V board?"
+   },
+   "text": {
+    "tr": "Petek sinyali ancak 3,4 V'u geçince 1 sayar. Uno 5 V verir, sorun olmaz. 3,3 V veren bir ESP32 ile araya seviye çevirici koymak gerekir.",
+    "en": "The honeycomb reads a signal as 1 only above 3.4 V. An Uno gives 5 V, so all is well. An ESP32 with its 3.3 V would need a level shifter in between."
+   },
+   "pins": [
+    [
+     "uno",
+     "D6"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Işıkların kendi adaptörü",
+    "en": "A supply for the lights"
+   },
+   "text": {
+    "tr": "Hepsi tam beyaz yansa 37 x 60 mA = 2,2 A eder. Uno'nun 5V pini USB'den en çok 0,5 A verir, 2,4 A'lik adaptör ise yeter. Sinyalin anlaşılması için adaptörün eksisi Uno'nun GND'sine de bağlıdır; 5V pinleri ise birleşmez.",
+    "en": "All of them in full white would take 37 x 60 mA = 2.2 A. The 5V pin of the Uno gives 0.5 A at most from USB; the adapter with its 2.4 A is enough. So that the signal is understood, the minus of the adapter also goes to GND of the Uno. The two 5 V sides stay apart."
+   },
+   "pins": [
+    [
+     "hex",
+     "5V"
+    ],
+    [
+     "adapter",
+     "+"
+    ],
+    [
+     "adapter",
+     "-"
+    ],
+    [
+     "uno",
+     "GND2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Hangi ışık hangi halkada?",
+    "en": "Which light is in which ring?"
+   },
+   "text": {
+    "tr": "Satırlarda 4, 5, 6, 7, 6, 5 ve 4 ışık vardır. Altıgende çapraz bir adım hem aşağı hem yarım yer yana götürür. Program bu yüzden önce satır farkını sayar, yana kalan yolu sonra ekler: 0 ortadır, 3 en dış halka.",
+    "en": "The rows hold 4, 5, 6, 7, 6, 5 and 4 lights. In a hexagon a slanted step goes down and half a place sideways at once. So the program counts the rows first and adds only the way that is left sideways: 0 is the middle, 3 the outer ring."
+   },
+   "pins": [
+    [
+     "hex",
+     "IN"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Aynı anda dört dalga",
+    "en": "Four ripples at once"
+   },
+   "text": {
+    "tr": "Her basışta yalnız başlangıç anı ve rengi saklanır. Dalganın yeri her an geçen süreden hesaplanır; beklemek yoktur, bu yüzden dalgalar üst üste geçebilir.",
+    "en": "Each press only stores its starting time and a colour. The place of a ripple is worked out from the time that has passed. Nothing waits, so ripples can run through each other."
+   },
+   "pins": [
+    [
+     "button",
+     "1"
+    ],
+    [
+     "button",
+     "2"
+    ],
+    [
+     "uno",
+     "D2"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <Adafruit_NeoPixel.h>\n\nAdafruit_NeoPixel hex(37, 6, NEO_GRB + NEO_KHZ800);\n\nconst int BUTTON = 2;\nconst int STEP = 120;                  // bir halkadan ötekine, milisaniye\nconst byte ROWS[7] = {4, 5, 6, 7, 6, 5, 4};\n\nbyte ring[37];\n\nstruct Ripple { unsigned long start; uint16_t hue; bool alive; } ripples[4];\nbyte nextRipple = 0;\nuint16_t hue = 0;\nbool wasDown = false;\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(BUTTON, INPUT_PULLUP);\n  hex.begin();\n  hex.setBrightness(40);\n  hex.show();\n\n  int light = 0;\n  int count[4] = {0, 0, 0, 0};\n  for (int row = 0; row < 7; row++) {\n    int down = abs(row - 3);\n    for (int i = 0; i < ROWS[row]; i++) {\n      int side = abs(2 * i - (ROWS[row] - 1));   // ortadan kaç yarım yer uzakta?\n      ring[light] = down + max(0, (side - down) / 2);\n      count[ring[light]]++;\n      light++;\n    }\n  }\n  for (int i = 0; i < 4; i++) {\n    Serial.print(\"halka \");\n    Serial.print(i);\n    Serial.print(\": \");\n    Serial.println(count[i]);\n  }\n}\n\nvoid loop() {\n  unsigned long now = millis();\n  bool down = digitalRead(BUTTON) == LOW;\n  if (down && !wasDown) {\n    ripples[nextRipple] = {now, hue, true};\n    nextRipple = (nextRipple + 1) % 4;\n    hue += 65536 / 5;                  // renk çemberinde beşte bir tur\n  }\n  wasDown = down;\n\n  hex.clear();\n  for (Ripple& r : ripples) {\n    if (!r.alive) continue;\n    float place = (now - r.start) / (float)STEP;\n    if (place > 4) r.alive = false;\n    for (int i = 0; i < 37; i++) {\n      float away = fabs(ring[i] - place);\n      if (away < 1) hex.setPixelColor(i, hex.ColorHSV(r.hue, 255, 255 * (1 - away)));\n    }\n  }\n  hex.show();\n  delay(15);\n}\n",
+  "en": "#include <Adafruit_NeoPixel.h>\n\nAdafruit_NeoPixel hex(37, 6, NEO_GRB + NEO_KHZ800);\n\nconst int BUTTON = 2;\nconst int STEP = 120;                  // from one ring to the next, milliseconds\nconst byte ROWS[7] = {4, 5, 6, 7, 6, 5, 4};\n\nbyte ring[37];\n\nstruct Ripple { unsigned long start; uint16_t hue; bool alive; } ripples[4];\nbyte nextRipple = 0;\nuint16_t hue = 0;\nbool wasDown = false;\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(BUTTON, INPUT_PULLUP);\n  hex.begin();\n  hex.setBrightness(40);\n  hex.show();\n\n  int light = 0;\n  int count[4] = {0, 0, 0, 0};\n  for (int row = 0; row < 7; row++) {\n    int down = abs(row - 3);\n    for (int i = 0; i < ROWS[row]; i++) {\n      int side = abs(2 * i - (ROWS[row] - 1));   // how many half places from the middle?\n      ring[light] = down + max(0, (side - down) / 2);\n      count[ring[light]]++;\n      light++;\n    }\n  }\n  for (int i = 0; i < 4; i++) {\n    Serial.print(\"ring \");\n    Serial.print(i);\n    Serial.print(\": \");\n    Serial.println(count[i]);\n  }\n}\n\nvoid loop() {\n  unsigned long now = millis();\n  bool down = digitalRead(BUTTON) == LOW;\n  if (down && !wasDown) {\n    ripples[nextRipple] = {now, hue, true};\n    nextRipple = (nextRipple + 1) % 4;\n    hue += 65536 / 5;                  // a fifth of the way round the colour wheel\n  }\n  wasDown = down;\n\n  hex.clear();\n  for (Ripple& r : ripples) {\n    if (!r.alive) continue;\n    float place = (now - r.start) / (float)STEP;\n    if (place > 4) r.alive = false;\n    for (int i = 0; i < 37; i++) {\n      float away = fabs(ring[i] - place);\n      if (away < 1) hex.setPixelColor(i, hex.ColorHSV(r.hue, 255, 255 * (1 - away)));\n    }\n  }\n  hex.show();\n  delay(15);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Dalga dışarı değil de içeri gitsin istersen hangi satırı değiştirirsin?",
+    "en": "Which line do you change if the ripple should run inwards?"
+   },
+   "answer": {
+    "tr": "place satırını: 3 eksi geçen süre bölü STEP yazarsın. Dalga en dış halkada başlar ve ortada biter; bitiş şartı da place < -1 olur.",
+    "en": "The line with place: you write 3 minus the time divided by STEP. The ripple then starts at the outer ring and ends in the middle; the test for the end becomes place < -1."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.3,
+   "said": [
+    "ring 0: 1",
+    "ring 1: 6",
+    "ring 2: 12",
+    "ring 3: 18"
+   ],
+   "lit": {
+    "hex.18": false,
+    "hex.0": false
+   }
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.04,
+   "lit": {
+    "hex.18": true,
+    "hex.0": false
+   }
+  },
+  {
+   "run": 0.32,
+   "lit": {
+    "hex.18": false,
+    "hex.0": true,
+    "hex.36": true
+   }
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 0.4,
+   "lit": {
+    "hex.18": false,
+    "hex.0": false,
+    "hex.15": false
+   }
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.15
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.05,
+   "lit": {
+    "hex.18": true,
+    "hex.0": true
+   }
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 1,
+   "lit": {
+    "hex.18": false,
+    "hex.0": false
+   }
+  }
+ ]
+}

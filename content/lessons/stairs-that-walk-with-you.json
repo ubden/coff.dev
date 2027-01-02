@@ -1,0 +1,473 @@
+{
+ "id": "stairs-that-walk-with-you",
+ "order": 747,
+ "minutes": 25,
+ "topic": "sensors",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Seninle yürüyen merdiven ışığı",
+  "en": "Stairs that walk with you"
+ },
+ "summary": {
+  "tr": "Merdivenin iki ucundaki sensörler nereden geldiğini anlar; basamaklar önünden birer birer yanar, sen gidince aynı sırayla söner.",
+  "en": "A sensor at each end knows where you come from; the steps light up ahead of you one by one and go dark in the same order."
+ },
+ "project": {
+  "format": 1,
+  "name": "Stairs that walk with you",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "micro",
+    "item": "adafruit/itsybitsy-32u4-5v",
+    "at": [
+     135.92,
+     -38.28
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "low",
+    "item": "generic/hc-sr505",
+    "at": [
+     94.79,
+     -1.94
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "high",
+    "item": "generic/hc-sr505",
+    "at": [
+     153.21,
+     -1.94
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "stairs",
+    "item": "adafruit/neopixel-stick-8",
+    "at": [
+     121.4,
+     69.8
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "micro",
+     "5V"
+    ],
+    "to": [
+     "bb",
+     "R+8"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "micro",
+     "GND_3"
+    ],
+    "to": [
+     "bb",
+     "R-9"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "R+15"
+    ],
+    "to": [
+     "bb",
+     "L+15"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "R-14"
+    ],
+    "to": [
+     "bb",
+     "L-14"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "micro",
+     "A0"
+    ],
+    "to": [
+     "bb",
+     "j11"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "f11"
+    ],
+    "to": [
+     "bb",
+     "e11"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "a11"
+    ],
+    "to": [
+     "bb",
+     "a4"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "micro",
+     "A3"
+    ],
+    "to": [
+     "bb",
+     "j15"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "f15"
+    ],
+    "to": [
+     "bb",
+     "e15"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "a15"
+    ],
+    "to": [
+     "stairs",
+     "DIN"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "micro",
+     "A5"
+    ],
+    "to": [
+     "bb",
+     "j19"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "f19"
+    ],
+    "to": [
+     "bb",
+     "e19"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "a19"
+    ],
+    "to": [
+     "bb",
+     "a27"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "a3"
+    ],
+    "to": [
+     "bb",
+     "L-2"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "bb",
+     "a5"
+    ],
+    "to": [
+     "bb",
+     "L+5"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "bb",
+     "a26"
+    ],
+    "to": [
+     "bb",
+     "L-21"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "bb",
+     "a28"
+    ],
+    "to": [
+     "bb",
+     "L+25"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w18",
+    "from": [
+     "bb",
+     "L+13"
+    ],
+    "to": [
+     "stairs",
+     "5V"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w19",
+    "from": [
+     "bb",
+     "L-12"
+    ],
+    "to": [
+     "stairs",
+     "GND"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Isının hareketini görür",
+    "en": "It sees warmth on the move"
+   },
+   "text": {
+    "tr": "HC-SR505 insanın yaydığı ısı ışınımını görür, ama yalnız bu ısı yer değiştirirse. Kıpırdamadan duranı unutur. Birini görünce OUT 1 olur ve 8 saniye öyle kalır; bu süre modülün içinde sabittir.",
+    "en": "The HC-SR505 sees the heat that people give off, but only while that heat is moving; it forgets somebody who stands still. When it sees you, OUT becomes 1 and stays so for 8 seconds. That time is fixed inside the module."
+   },
+   "pins": [
+    [
+     "low",
+     "OUT"
+    ],
+    [
+     "high",
+     "OUT"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Hangisi önce gördü?",
+    "en": "Who saw you first?"
+   },
+   "text": {
+    "tr": "Alttaki sensör önce gördüyse yukarı çıkıyorsun, üstteki önce gördüyse iniyorsun. Program yalnız ışıklar sönükken buna bakar; çünkü yolun sonunda seni öteki sensör de görecek.",
+    "en": "If the lower sensor sees you first, you are going up; if it is the upper one, you are coming down. The program only asks this while the lights are off, because at the end of the stairs the other sensor will see you too."
+   },
+   "pins": [
+    [
+     "micro",
+     "A0"
+    ],
+    [
+     "micro",
+     "A5"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Sensörün bakışını daralt",
+    "en": "Narrow its view"
+   },
+   "text": {
+    "tr": "Sensör yaklaşık 3 metre uzağı ve geniş bir açıyı görür. Yanlarını siyah bantla kapat ki koridordan geçeni değil, yalnız ilk basamağa basanı görsün. Kaloriferin üstüne ve güneşe karşı koyma.",
+    "en": "The sensor looks about 3 metres far and at a wide angle. Cover its sides with black tape, so that it sees whoever steps on the first stair and not everybody in the hallway. Keep it away from heaters and direct sunlight."
+   },
+   "pins": [
+    [
+     "low",
+     "+"
+    ],
+    [
+     "low",
+     "-"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Yukarı çık, aşağı in",
+    "en": "Go up, come down"
+   },
+   "text": {
+    "tr": "Alttaki sensörde harekete bas: ışıklar soldan sağa yanar. İkisi de 8 saniye boyunca kimseyi görmezse aynı sırayla söner. Sonra üsttekiyle başla: bu kez sağdan sola yanar.",
+    "en": "Give the lower sensor some movement: the lights come on from left to right. When both have seen nobody for 8 seconds, they go out in the same order. Then start at the top and they run from right to left."
+   },
+   "pins": [
+    [
+     "stairs",
+     "DIN"
+    ],
+    [
+     "micro",
+     "A3"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <Adafruit_NeoPixel.h>\n\nconst int LOW_END = A0;\nconst int HIGH_END = A5;\nconst int STAIRS = 8;\nconst int STEP_TIME = 250;                 // bir basamak, milisaniye\n\nAdafruit_NeoPixel lights(STAIRS, A3);\nint way = 0;                               // 1: yukarı, -1: aşağı, 0: ışıklar sönük\n\nvoid walk(uint32_t color) {\n  for (int i = 0; i < STAIRS; i++) {\n    int stair = way > 0 ? i : STAIRS - 1 - i;\n    lights.setPixelColor(stair, color);\n    lights.show();\n    delay(STEP_TIME);\n  }\n}\n\nvoid setup() {\n  pinMode(LOW_END, INPUT);\n  pinMode(HIGH_END, INPUT);\n  lights.begin();\n  lights.show();\n}\n\nvoid loop() {\n  bool low = digitalRead(LOW_END);\n  bool high = digitalRead(HIGH_END);\n\n  if (way == 0 && (low || high)) {\n    way = low ? 1 : -1;\n    walk(lights.Color(60, 35, 10));        // gözü kamaştırmayan sıcak ışık\n  }\n  if (way != 0 && !low && !high) {         // merdivende kimse kalmadı\n    walk(0);\n    way = 0;\n  }\n}\n",
+  "en": "#include <Adafruit_NeoPixel.h>\n\nconst int LOW_END = A0;\nconst int HIGH_END = A5;\nconst int STAIRS = 8;\nconst int STEP_TIME = 250;                 // one stair, milliseconds\n\nAdafruit_NeoPixel lights(STAIRS, A3);\nint way = 0;                               // 1: up, -1: down, 0: the lights are off\n\nvoid walk(uint32_t color) {\n  for (int i = 0; i < STAIRS; i++) {\n    int stair = way > 0 ? i : STAIRS - 1 - i;\n    lights.setPixelColor(stair, color);\n    lights.show();\n    delay(STEP_TIME);\n  }\n}\n\nvoid setup() {\n  pinMode(LOW_END, INPUT);\n  pinMode(HIGH_END, INPUT);\n  lights.begin();\n  lights.show();\n}\n\nvoid loop() {\n  bool low = digitalRead(LOW_END);\n  bool high = digitalRead(HIGH_END);\n\n  if (way == 0 && (low || high)) {\n    way = low ? 1 : -1;\n    walk(lights.Color(60, 35, 10));        // a warm light that does not dazzle\n  }\n  if (way != 0 && !low && !high) {         // nobody is on the stairs any more\n    walk(0);\n    way = 0;\n  }\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Biri çıkarken öteki iniyorsa ışıklar ne yapar?",
+    "en": "What do the lights do when one person goes up while another comes down?"
+   },
+   "answer": {
+    "tr": "İlk görülene göre yanar ve ikisi de gidene kadar yanık kalır. Yön bir kişi için yanlış olur ama kimse karanlıkta kalmaz; önemli olan da budur.",
+    "en": "They follow whoever was seen first and stay on until both have left. The direction is wrong for one of them, but nobody is left in the dark, and that is what counts."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "low": {
+     "sense": {
+      "motion": 0
+     }
+    },
+    "high": {
+     "sense": {
+      "motion": 0
+     }
+    }
+   },
+   "run": 0.5,
+   "lit": {
+    "stairs.0": false,
+    "stairs.7": false
+   }
+  },
+  {
+   "hold": {
+    "low": {
+     "sense": {
+      "motion": 1
+     }
+    }
+   },
+   "run": 1.1,
+   "lit": {
+    "stairs.0": true,
+    "stairs.3": true,
+    "stairs.7": false
+   }
+  },
+  {
+   "hold": {
+    "low": {
+     "sense": {
+      "motion": 0
+     }
+    }
+   },
+   "run": 1.5,
+   "lit": {
+    "stairs.0": true,
+    "stairs.7": true
+   }
+  },
+  {
+   "run": 7.4,
+   "lit": {
+    "stairs.0": false,
+    "stairs.7": true
+   }
+  },
+  {
+   "run": 2,
+   "lit": {
+    "stairs.0": false,
+    "stairs.7": false
+   }
+  },
+  {
+   "hold": {
+    "high": {
+     "sense": {
+      "motion": 1
+     }
+    }
+   },
+   "run": 1.1,
+   "lit": {
+    "stairs.0": false,
+    "stairs.4": true,
+    "stairs.7": true
+   }
+  }
+ ]
+}

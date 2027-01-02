@@ -1,0 +1,623 @@
+{
+ "id": "clock-of-sixty-lights",
+ "order": 781,
+ "minutes": 60,
+ "topic": "light",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Altmış ışıklı saat",
+  "en": "A clock of sixty lights"
+ },
+ "summary": {
+  "tr": "Akrebi, yelkovanı ve saniyesi yalnızca renkli birer ışık olan duvar saati: her saniye bir ışık ilerler.",
+  "en": "A wall clock whose three hands are nothing but coloured lights: every second the blue one moves on by one."
+ },
+ "project": {
+  "format": 1,
+  "name": "A clock of sixty lights",
+  "items": [
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r3",
+    "at": [
+     -34,
+     -4
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "mb",
+    "item": "generic/breadboard-170",
+    "at": [
+     -23,
+     -43
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "rtc",
+    "item": "sparkfun/rtc-ds1307",
+    "at": [
+     -0.15,
+     -54.41
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     -21.07,
+     -20.15
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 330
+    }
+   },
+   {
+    "uid": "c1",
+    "item": "generic/capacitor-electrolytic",
+    "at": [
+     16.2,
+     -33.09
+    ],
+    "rot": 0,
+    "props": {
+     "microfarads": 1000
+    }
+   },
+   {
+    "uid": "top",
+    "item": "adafruit/neopixel-ring-60-quarter",
+    "at": [
+     -13.83,
+     -123.75
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "right",
+    "item": "adafruit/neopixel-ring-60-quarter",
+    "at": [
+     54.17,
+     -55.75
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bottom",
+    "item": "adafruit/neopixel-ring-60-quarter",
+    "at": [
+     -13.83,
+     12.25
+    ],
+    "rot": 90
+   },
+   {
+    "uid": "left",
+    "item": "adafruit/neopixel-ring-60-quarter",
+    "at": [
+     -81.83,
+     -55.75
+    ],
+    "rot": 180
+   },
+   {
+    "uid": "psu",
+    "item": "mean-well/gst25a12-p1j",
+    "at": [
+     -290,
+     -10
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "down",
+    "item": "pololu/d24v50f5",
+    "at": [
+     -112,
+     -72
+    ],
+    "rot": 270
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "psu",
+     "+"
+    ],
+    "to": [
+     "down",
+     "VIN"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "psu",
+     "-"
+    ],
+    "to": [
+     "down",
+     "GND1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "down",
+     "OUT"
+    ],
+    "to": [
+     "top",
+     "5V"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "down",
+     "GND2"
+    ],
+    "to": [
+     "top",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "top",
+     "5V2"
+    ],
+    "to": [
+     "right",
+     "5V"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "top",
+     "GND2"
+    ],
+    "to": [
+     "right",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "top",
+     "OUT"
+    ],
+    "to": [
+     "right",
+     "IN"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "right",
+     "5V2"
+    ],
+    "to": [
+     "bottom",
+     "5V"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "right",
+     "GND2"
+    ],
+    "to": [
+     "bottom",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "right",
+     "OUT"
+    ],
+    "to": [
+     "bottom",
+     "IN"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bottom",
+     "5V2"
+    ],
+    "to": [
+     "left",
+     "5V"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bottom",
+     "GND2"
+    ],
+    "to": [
+     "left",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bottom",
+     "OUT"
+    ],
+    "to": [
+     "left",
+     "IN"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "left",
+     "5V2"
+    ],
+    "to": [
+     "mb",
+     "a12"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "left",
+     "GND2"
+    ],
+    "to": [
+     "mb",
+     "a13"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "uno",
+     "D6"
+    ],
+    "to": [
+     "mb",
+     "a5"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "mb",
+     "a1"
+    ],
+    "to": [
+     "top",
+     "IN"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w18",
+    "from": [
+     "uno",
+     "GND1"
+    ],
+    "to": [
+     "mb",
+     "b13"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w19",
+    "from": [
+     "mb",
+     "b12"
+    ],
+    "to": [
+     "mb",
+     "b16"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w20",
+    "from": [
+     "mb",
+     "c13"
+    ],
+    "to": [
+     "mb",
+     "c17"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w21",
+    "from": [
+     "mb",
+     "e13"
+    ],
+    "to": [
+     "mb",
+     "f13"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w22",
+    "from": [
+     "mb",
+     "e12"
+    ],
+    "to": [
+     "mb",
+     "f14"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w23",
+    "from": [
+     "uno",
+     "SDA"
+    ],
+    "to": [
+     "mb",
+     "f10"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w24",
+    "from": [
+     "uno",
+     "SCL"
+    ],
+    "to": [
+     "mb",
+     "f11"
+    ],
+    "color": "green"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Dört çeyrek, tek zincir",
+    "en": "Four quarters, one chain"
+   },
+   "text": {
+    "tr": "Her parçada 15 ışık vardır. Birinin OUT ucunu ötekinin IN ucuna lehimle; son parçanın OUT ucu boş kalır. Program artık 0 ile 59 arası tek bir sıra görür, tıpkı bir dakikanın saniyeleri gibi.",
+    "en": "Each piece has 15 lights. Solder OUT of one to IN of the next; OUT of the last one stays free. For the program this is a single row from 0 to 59, just like the seconds of a minute."
+   },
+   "pins": [
+    [
+     "top",
+     "OUT"
+    ],
+    [
+     "right",
+     "IN"
+    ],
+    [
+     "right",
+     "OUT"
+    ],
+    [
+     "bottom",
+     "IN"
+    ],
+    [
+     "bottom",
+     "OUT"
+    ],
+    [
+     "left",
+     "IN"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Saat 12 nerede?",
+    "en": "Where is 12 o'clock?"
+   },
+   "text": {
+    "tr": "Zincir sol üst köşeden başlar, tam tepe ise 7 numaralı ışıktır. Bu yüzden program her yere 7 ekler ve % 60 ile başa döner: 58. saniye 65'e değil 5'e düşer. Saati ters asarsan yalnız TOP sayısını değiştirirsin.",
+    "en": "The chain begins at the upper left corner, and the very top is light 7. So the program adds 7 to every place, and % 60 wraps it around: second 58 falls on 5, not on 65. Hang the clock another way up and you only change TOP."
+   },
+   "pins": [
+    [
+     "top",
+     "IN"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Neden ayrı bir saat çipi?",
+    "en": "Why a clock chip of its own?"
+   },
+   "text": {
+    "tr": "Uno'nun kendi saati günde birkaç dakika kayabilir. DS1307 bir saat kristaliyle sayar, günde yaklaşık iki saniye şaşar. Pili sayesinde fiş çekilince de saymaya devam eder.",
+    "en": "The Uno's own clock can drift by some minutes a day. A DS1307 counts with a watch crystal and is wrong by about two seconds a day. Thanks to its battery it goes on counting when the plug is out."
+   },
+   "pins": [
+    [
+     "rtc",
+     "5V"
+    ],
+    [
+     "rtc",
+     "GND"
+    ],
+    [
+     "rtc",
+     "SDA"
+    ],
+    [
+     "rtc",
+     "SCL"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Gücü en kötüye göre seç",
+    "en": "Plan the power for the worst"
+   },
+   "text": {
+    "tr": "Saat çalışırken 0,1 A yeter. Ama programda tek bir yanlış 60 ışığı birden tam beyaz yakar: 3,6 A, yani 5 x 3,6 = 18 W. 5 V 2,4 A adaptör buna yetmez. 12 V 2 A adaptör 24 W verir, dönüştürücü de bunu 5 V ve en çok 5 A yapar.",
+    "en": "While the clock runs, 0.1 A is enough. But one mistake in the program turns all 60 lights full white: 3.6 A, so 5 x 3.6 = 18 W. An adapter of 5 V 2.4 A is too weak for that. The one of 12 V 2 A gives 24 W, and the converter makes 5 V and up to 5 A of it."
+   },
+   "pins": [
+    [
+     "psu",
+     "+"
+    ],
+    [
+     "psu",
+     "-"
+    ],
+    [
+     "down",
+     "VIN"
+    ],
+    [
+     "down",
+     "OUT"
+    ],
+    [
+     "top",
+     "5V"
+    ],
+    [
+     "top",
+     "GND"
+    ],
+    [
+     "c1",
+     "+"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Saati ayarla",
+    "en": "Set the time"
+   },
+   "text": {
+    "tr": "Seri pencereye 10:08:30 gibi yaz ve Enter'a bas. Kırmızı akrep saatte beş ışık gider; 10:08'de tam 10'un üstündedir, 10:12'de bir ışık ilerler. Kırmızı ile yeşil üst üste gelince ışık sarı olur.",
+    "en": "Type a time such as 10:08:30 into the serial window and press Enter. The red hour hand moves five lights an hour: at 10:08 it stands on the 10, at 10:12 it goes one light further. Where red and green meet, the light turns yellow."
+   },
+   "pins": [
+    [
+     "uno",
+     "D6"
+    ],
+    [
+     "top",
+     "IN"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <Wire.h>\n#include <RTClib.h>\n#include <FastLED.h>\n\nconst int LIGHTS = 60;\nconst int TOP = 7;                     // saat 12'deki ışık\nCRGB light[LIGHTS];\nRTC_DS1307 rtc;\nint shown = -1;\n\nint place(int minute) { return (minute + TOP) % LIGHTS; }\n\nvoid paint(DateTime now) {\n  fill_solid(light, LIGHTS, CRGB::Black);\n  for (int i = 0; i < 60; i += 5) light[place(i)] = CRGB(4, 4, 4);       // on iki soluk çizgi\n\n  // += renkleri toplar, üst üste gelen ışıklar karışır\n  light[place(now.hour() % 12 * 5 + now.minute() / 12)] += CRGB(150, 0, 0);\n  light[place(now.minute())] += CRGB(0, 150, 0);\n  light[place(now.second())] += CRGB(0, 0, 150);\n  FastLED.show();\n}\n\nvoid setup() {\n  Serial.begin(9600);\n  FastLED.addLeds<WS2812B, 6, GRB>(light, LIGHTS);\n  delay(100);                          // kondansatör dolsun, saat çipi uyansın\n  rtc.begin();\n  if (!rtc.isrunning()) Serial.println(\"Saati yaz, örneğin 10:08:30\");\n}\n\nvoid loop() {\n  if (Serial.available()) {\n    String text = Serial.readStringUntil('\\n');\n    int h, m, s;\n    if (sscanf(text.c_str(), \"%d:%d:%d\", &h, &m, &s) == 3) {\n      rtc.adjust(DateTime(2027, 1, 1, h, m, s));\n      Serial.println(\"Ayarlandı\");\n    }\n  }\n\n  DateTime now = rtc.now();\n  if (rtc.isrunning() && now.second() != shown) {\n    shown = now.second();\n    paint(now);\n  }\n  delay(20);\n}\n",
+  "en": "#include <Wire.h>\n#include <RTClib.h>\n#include <FastLED.h>\n\nconst int LIGHTS = 60;\nconst int TOP = 7;                     // the light at 12 o'clock\nCRGB light[LIGHTS];\nRTC_DS1307 rtc;\nint shown = -1;\n\nint place(int minute) { return (minute + TOP) % LIGHTS; }\n\nvoid paint(DateTime now) {\n  fill_solid(light, LIGHTS, CRGB::Black);\n  for (int i = 0; i < 60; i += 5) light[place(i)] = CRGB(4, 4, 4);       // twelve faint marks\n\n  // += adds the colours, so hands that meet are mixed\n  light[place(now.hour() % 12 * 5 + now.minute() / 12)] += CRGB(150, 0, 0);\n  light[place(now.minute())] += CRGB(0, 150, 0);\n  light[place(now.second())] += CRGB(0, 0, 150);\n  FastLED.show();\n}\n\nvoid setup() {\n  Serial.begin(9600);\n  FastLED.addLeds<WS2812B, 6, GRB>(light, LIGHTS);\n  delay(100);                          // let the capacitor fill up and the clock chip wake\n  rtc.begin();\n  if (!rtc.isrunning()) Serial.println(\"Type the time, for example 10:08:30\");\n}\n\nvoid loop() {\n  if (Serial.available()) {\n    String text = Serial.readStringUntil('\\n');\n    int h, m, s;\n    if (sscanf(text.c_str(), \"%d:%d:%d\", &h, &m, &s) == 3) {\n      rtc.adjust(DateTime(2027, 1, 1, h, m, s));\n      Serial.println(\"Set\");\n    }\n  }\n\n  DateTime now = rtc.now();\n  if (rtc.isrunning() && now.second() != shown) {\n    shown = now.second();\n    paint(now);\n  }\n  delay(20);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Yelkovan neden her dakika birden atlar da akrep gibi yavaş kaymaz?",
+    "en": "Why does the minute hand jump, while on a wall clock it glides?"
+   },
+   "answer": {
+    "tr": "Halkada iki dakika arasında ışık yoktur. Yumuşak geçiş istersen iki komşu ışığı birlikte yakarsın: biri sönerken öteki parlar, göz arada bir yer görür.",
+    "en": "The ring has no light between two minutes. For a gliding hand you light two neighbours together: one fades out while the other grows brighter, and the eye sees a place in between."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.3,
+   "said": "Type the time",
+   "lit": {
+    "top.7": false,
+    "bottom.7": false
+   }
+  },
+  {
+   "send": "10:08:30",
+   "run": 0.6,
+   "said": "Set",
+   "lit": {
+    "left.12": "#ff0000",
+    "left.13": false,
+    "right.0": "#00ff00",
+    "bottom.7": "#0000ff",
+    "bottom.8": false
+   }
+  },
+  {
+   "run": 1,
+   "lit": {
+    "left.12": "#ff0000",
+    "right.0": "#00ff00",
+    "bottom.7": "#ffffff",
+    "bottom.8": "#0000ff",
+    "bottom.9": false
+   }
+  },
+  {
+   "send": "23:59:58",
+   "run": 0.6,
+   "lit": {
+    "top.5": "#0000ff",
+    "top.6": "#ffff00",
+    "top.8": false
+   }
+  },
+  {
+   "run": 2,
+   "lit": {
+    "top.5": false,
+    "top.6": false,
+    "top.7": "#ffffff"
+   }
+  }
+ ]
+}

@@ -1,0 +1,160 @@
+{
+ "id": "land-on-the-moon",
+ "order": 705,
+ "minutes": 25,
+ "topic": "displays",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Aya yumuşak iniş",
+  "en": "Land on the moon"
+ },
+ "summary": {
+  "tr": "Ayın çekimiyle düşen bir araç, tek bir motor düğmesi: saniyede 2 metreden hızlı inersen çarparsın.",
+  "en": "A craft that falls with the pull of the moon and one button for the engine: touch down faster than 2 metres a second and you crash."
+ },
+ "project": {
+  "format": 1,
+  "name": "Land on the moon",
+  "items": [
+   {
+    "uid": "tdisplay",
+    "item": "lilygo/t-display",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": []
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Neden bu kart?",
+    "en": "Why this board?"
+   },
+   "text": {
+    "tr": "İki düğmesi ve renkli ekranı üstünde, elde tutulacak kadar küçük ve arkasında pil yuvası var: hazır bir el oyunu. ESP32 ondalıklı sayılarla Uno'dan onlarca kat hızlı hesap yapar, hareket de bu yüzden akıcıdır. Pil takacaksan korumalı bir lityum pil al, artıyla eksiyi ters bağlama.",
+    "en": "It has two buttons and a colour display on it, fits into a hand and has a battery socket on the back: a ready-made handheld game. An ESP32 works with decimal numbers tens of times faster than an Uno, so the movement is smooth. If you add a battery, take a lithium one with protection and never swap plus and minus."
+   }
+  },
+  {
+   "title": {
+    "tr": "Motor düğmesi",
+    "en": "The engine button"
+   },
+   "text": {
+    "tr": "Soldaki düğmeyi (GPIO0) basılı tuttukça motor yanar. Sağdaki (GPIO35) yeni bir iniş başlatır. GPIO35 yalnız giriştir ve direnci kartın üstündedir, bu yüzden INPUT yazılır.",
+    "en": "The engine burns as long as you hold the left button (GPIO0). The right one (GPIO35) starts a new landing. GPIO35 is an input only and has its resistor on the board, so its mode is INPUT."
+   }
+  },
+  {
+   "title": {
+    "tr": "Ayın çekimi",
+    "en": "The pull of the moon"
+   },
+   "text": {
+    "tr": "Ayda her şey saniyede 1,62 m/s hızlanır, dünyada 9,81. Motor bunun iki katı kadar yukarı iter. Yani motor açıkken araç, kapalıyken hızlandığı kadar yavaşlar.",
+    "en": "On the moon everything gets 1.62 m/s faster each second, on earth 9.81. The engine pushes up twice as hard. So with the engine on, the craft slows down just as fast as it speeds up without it."
+   }
+  },
+  {
+   "title": {
+    "tr": "Ne zaman yakmalı?",
+    "en": "When to burn?"
+   },
+   "text": {
+    "tr": "Hiç basmazsan 30 metreyi 6,1 saniyede düşer ve 9,9 m/s ile çarparsın. Yolun yarısında, 15 metrede motoru açıp tutarsan hızın yere vardığında sıfıra iner.",
+    "en": "If you never press, you fall the 30 metres in 6.1 seconds and hit the ground at 9.9 m/s. Open the engine half-way, at 15 metres, hold it, and your speed is down to zero when you reach the ground."
+   }
+  }
+ ],
+ "code": {
+  "tr": "#include <SPI.h>\n#include <Adafruit_GFX.h>\n#include <Adafruit_ST7789.h>\n\nAdafruit_ST7789 screen(5, 16, 23);        // CS, DC, RST\nGFXcanvas16 sky(135, 200);                // önce bellekte çizilir, titremez\n\nconst int LIGHT = 4, ENGINE = 0, AGAIN = 35;\nconst float GRAVITY = 1.62, PUSH = 3.24;  // m/s2\nconst float SAFE = 2.0;                   // m/s\n\nfloat height, speed;\nunsigned long last;\nbool landed;\n\nvoid restart() {\n  height = 30;\n  speed = 0;\n  landed = false;\n  last = millis();\n}\n\nvoid draw(bool burning) {\n  int y = 176 - height * 5.2;\n  sky.fillScreen(ST77XX_BLACK);\n  sky.drawFastHLine(0, 194, 135, ST77XX_WHITE);\n  sky.fillRect(58, y, 20, 12, ST77XX_YELLOW);\n  sky.drawLine(60, y + 12, 54, y + 18, ST77XX_WHITE);\n  sky.drawLine(75, y + 12, 81, y + 18, ST77XX_WHITE);\n  if (burning) sky.fillTriangle(64, y + 12, 72, y + 12, 68, y + 24, ST77XX_ORANGE);\n  sky.setCursor(2, 2);\n  sky.print(height, 1);\n  sky.print(\" m   \");\n  sky.print(speed, 1);\n  sky.print(\" m/s\");\n  screen.drawRGBBitmap(0, 0, sky.getBuffer(), 135, 200);\n}\n\nvoid finish() {\n  landed = true;\n  bool soft = speed <= SAFE;\n  screen.fillRect(0, 200, 135, 40, soft ? ST77XX_GREEN : ST77XX_RED);\n  Serial.print(soft ? \"Yumuşak iniş: \" : \"Çarptın: \");\n  Serial.println(speed, 1);\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(LIGHT, OUTPUT);\n  digitalWrite(LIGHT, HIGH);\n  pinMode(ENGINE, INPUT_PULLUP);\n  pinMode(AGAIN, INPUT);\n  SPI.begin(18, -1, 19, 5);\n  screen.init(135, 240);\n  screen.setRotation(2);                  // USB altta dursun\n  screen.fillScreen(ST77XX_BLACK);\n  restart();\n}\n\nvoid loop() {\n  if (digitalRead(AGAIN) == LOW) {\n    screen.fillRect(0, 200, 135, 40, ST77XX_BLACK);\n    restart();\n  }\n  if (landed) return;\n\n  float seconds = (millis() - last) / 1000.0;\n  last = millis();\n  bool burning = digitalRead(ENGINE) == LOW;\n  float change = (burning ? GRAVITY - PUSH : GRAVITY) * seconds;\n  height -= (speed + change / 2) * seconds;\n  speed += change;\n  if (height <= 0) {\n    height = 0;\n    finish();\n  }\n  draw(burning);\n  delay(40);\n}\n",
+  "en": "#include <SPI.h>\n#include <Adafruit_GFX.h>\n#include <Adafruit_ST7789.h>\n\nAdafruit_ST7789 screen(5, 16, 23);        // CS, DC, RST\nGFXcanvas16 sky(135, 200);                // drawn in memory first, so nothing flickers\n\nconst int LIGHT = 4, ENGINE = 0, AGAIN = 35;\nconst float GRAVITY = 1.62, PUSH = 3.24;  // m/s2\nconst float SAFE = 2.0;                   // m/s\n\nfloat height, speed;\nunsigned long last;\nbool landed;\n\nvoid restart() {\n  height = 30;\n  speed = 0;\n  landed = false;\n  last = millis();\n}\n\nvoid draw(bool burning) {\n  int y = 176 - height * 5.2;\n  sky.fillScreen(ST77XX_BLACK);\n  sky.drawFastHLine(0, 194, 135, ST77XX_WHITE);\n  sky.fillRect(58, y, 20, 12, ST77XX_YELLOW);\n  sky.drawLine(60, y + 12, 54, y + 18, ST77XX_WHITE);\n  sky.drawLine(75, y + 12, 81, y + 18, ST77XX_WHITE);\n  if (burning) sky.fillTriangle(64, y + 12, 72, y + 12, 68, y + 24, ST77XX_ORANGE);\n  sky.setCursor(2, 2);\n  sky.print(height, 1);\n  sky.print(\" m   \");\n  sky.print(speed, 1);\n  sky.print(\" m/s\");\n  screen.drawRGBBitmap(0, 0, sky.getBuffer(), 135, 200);\n}\n\nvoid finish() {\n  landed = true;\n  bool soft = speed <= SAFE;\n  screen.fillRect(0, 200, 135, 40, soft ? ST77XX_GREEN : ST77XX_RED);\n  Serial.print(soft ? \"Soft landing: \" : \"Crash: \");\n  Serial.println(speed, 1);\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(LIGHT, OUTPUT);\n  digitalWrite(LIGHT, HIGH);\n  pinMode(ENGINE, INPUT_PULLUP);\n  pinMode(AGAIN, INPUT);\n  SPI.begin(18, -1, 19, 5);\n  screen.init(135, 240);\n  screen.setRotation(2);                  // USB at the bottom\n  screen.fillScreen(ST77XX_BLACK);\n  restart();\n}\n\nvoid loop() {\n  if (digitalRead(AGAIN) == LOW) {\n    screen.fillRect(0, 200, 135, 40, ST77XX_BLACK);\n    restart();\n  }\n  if (landed) return;\n\n  float seconds = (millis() - last) / 1000.0;\n  last = millis();\n  bool burning = digitalRead(ENGINE) == LOW;\n  float change = (burning ? GRAVITY - PUSH : GRAVITY) * seconds;\n  height -= (speed + change / 2) * seconds;\n  speed += change;\n  if (height <= 0) {\n    height = 0;\n    finish();\n  }\n  draw(burning);\n  delay(40);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Motoru çok erken açarsan ne olur?",
+    "en": "What if you burn too early?"
+   },
+   "answer": {
+    "tr": "Hız sıfıra inince araç durur ve yeniden yükselmeye başlar. O zaman düğmeyi bırakıp biraz düşmesini bekler, sonra yeniden yakarsın. Gerçek araçların yakıtı azdır, bu yüzden onlar geç ve bir kez yakmaya çalışır.",
+    "en": "When the speed reaches zero the craft stops and begins to rise. Then you let go, wait until it falls a little and burn again. Real craft carry little fuel, so they try to burn late and only once."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 1,
+   "drawn": {
+    "tdisplay": [
+     1,
+     30
+    ]
+   },
+   "unsaid": [
+    "Crash",
+    "Soft"
+   ]
+  },
+  {
+   "run": 6.5,
+   "said": "Crash: 9.",
+   "changed": [
+    "tdisplay"
+   ]
+  },
+  {
+   "hold": {
+    "tdisplay": {
+     "pressed": [
+      "GPIO35"
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "tdisplay": {
+     "pressed": []
+    }
+   },
+   "run": 4.25,
+   "unsaid": [
+    "Crash",
+    "Soft"
+   ]
+  },
+  {
+   "hold": {
+    "tdisplay": {
+     "pressed": [
+      "GPIO0"
+     ]
+    }
+   },
+   "run": 4.1,
+   "unsaid": [
+    "Crash",
+    "Soft"
+   ]
+  },
+  {
+   "hold": {
+    "tdisplay": {
+     "pressed": []
+    }
+   },
+   "run": 1.6,
+   "said": "Soft landing: ",
+   "unsaid": "Crash",
+   "changed": [
+    "tdisplay"
+   ]
+  }
+ ]
+}

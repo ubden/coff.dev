@@ -1,0 +1,289 @@
+{
+ "id": "message-that-repairs-itself",
+ "order": 877,
+ "minutes": 40,
+ "topic": "light",
+ "level": "advanced",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Kendini onaran mesaj",
+  "en": "A message that repairs itself"
+ },
+ "summary": {
+  "tr": "Yedi ışık bir sayı taşır; birini bozarsan kart hangisi olduğunu bulur ve onarır.",
+  "en": "Seven lights carry a number; break one of them, and the board finds out which one it was and repairs it."
+ },
+ "project": {
+  "format": 1,
+  "name": "A message that repairs itself",
+  "items": [
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "panel",
+    "item": "generic/tm1638-led-key",
+    "at": [
+     104.93,
+     14.67
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "uno",
+     "5V"
+    ],
+    "to": [
+     "panel",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "uno",
+     "GND2"
+    ],
+    "to": [
+     "panel",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "uno",
+     "A0"
+    ],
+    "to": [
+     "panel",
+     "STB"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "uno",
+     "A1"
+    ],
+    "to": [
+     "panel",
+     "CLK"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "uno",
+     "A2"
+    ],
+    "to": [
+     "panel",
+     "DIO"
+    ],
+    "color": "blue"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Paneli bağla",
+    "en": "Connect the panel"
+   },
+   "text": {
+    "tr": "STB A0'a, CLK A1'e, DIO A2'ye gider. Panel 5 V ile çalışır.",
+    "en": "STB goes to A0, CLK to A1 and DIO to A2. The panel runs on 5 V."
+   },
+   "pins": [
+    [
+     "panel",
+     "STB"
+    ],
+    [
+     "panel",
+     "CLK"
+    ],
+    [
+     "panel",
+     "DIO"
+    ],
+    [
+     "panel",
+     "VCC"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Dört ışık, üç bekçi",
+    "en": "Four lights, three guards"
+   },
+   "text": {
+    "tr": "3, 5, 6 ve 7 numaralı ışıklar sayıyı ikilik olarak taşır. 1, 2 ve 4 bekçidir. Bekçi 1 kendisine ve 3, 5, 7'ye bakar; bekçi 2 kendisine ve 3, 6, 7'ye; bekçi 4 kendisine ve 5, 6, 7'ye. Her bekçi, grubunda yanan ışıklar çift sayı olacak biçimde yanar ya da söner.",
+    "en": "Lights 3, 5, 6 and 7 carry the number in binary. Lights 1, 2 and 4 are guards. Guard 1 watches itself and 3, 5, 7; guard 2 itself and 3, 6, 7; guard 4 itself and 5, 6, 7. Each guard is on or off so that the number of lit lights in its group is even."
+   }
+  },
+  {
+   "title": {
+    "tr": "Bir ışığı boz",
+    "en": "Break one light"
+   },
+   "text": {
+    "tr": "S5 düğmesine bas: ışık 5 değişir. Şimdi 1 ve 4 numaralı grupların sayısı tek oldu. 1 + 4 = 5 ve bu, bozulan ışığın numarasıdır. Kart onu geri çevirir ve sayıyı doğru okur.",
+    "en": "Press S5: light 5 changes. Now the groups of guards 1 and 4 are odd. 1 + 4 = 5, and that is the number of the broken light. The board turns it back and reads the right number."
+   }
+  },
+  {
+   "title": {
+    "tr": "İki ışığı boz",
+    "en": "Break two lights"
+   },
+   "text": {
+    "tr": "Bir saniye içinde iki düğmeye bas. Kart bu kez yanlış ışığı \"onarır\" ve yanlış sayı okur: üç bekçi yalnız bir hataya yeter. S8 sıradaki sayıya geçer. Uydular ve QR kodlar daha çok bekçi kullanır.",
+    "en": "Press two buttons within a second. This time the board \"repairs\" the wrong light and reads a wrong number: three guards are enough for one mistake only. S8 takes the next number. Satellites and QR codes use more guards."
+   }
+  }
+ ],
+ "code": {
+  "tr": "#include <TM1638plus.h>\n\nTM1638plus panel(A0, A1, A2, false);     // STB, CLK, DIO\nconst int PLACES[4] = {3, 5, 6, 7};      // sayıyı taşıyan ışıklar\nint number = 5;\nbyte lights;                             // yedi ışık, yedi bit\nbyte before = 0;\nbool broken = false;\nunsigned long brokenAt = 0;\n\n// Yanan ışıkları tek sayıda olan grupların bekçilerini toplar.\nint oddGuards(byte word) {\n  int sum = 0;\n  for (int guard = 1; guard <= 4; guard *= 2) {\n    bool odd = false;\n    for (int light = 1; light <= 7; light++) {\n      if ((light & guard) && bitRead(word, light - 1)) odd = !odd;\n    }\n    if (odd) sum += guard;\n  }\n  return sum;\n}\n\nbyte pack(int value) {\n  byte word = 0;\n  for (int i = 0; i < 4; i++) bitWrite(word, PLACES[i] - 1, bitRead(value, i));\n  int odd = oddGuards(word);\n  for (int guard = 1; guard <= 4; guard *= 2) bitWrite(word, guard - 1, (odd & guard) != 0);\n  return word;\n}\n\nint unpack(byte word) {\n  int value = 0;\n  for (int i = 0; i < 4; i++) bitWrite(value, i, bitRead(word, PLACES[i] - 1));\n  return value;\n}\n\nvoid show(const char* middle) {\n  char text[9];\n  snprintf(text, sizeof(text), \"%d  %-4s%d\", number, middle, unpack(lights));\n  panel.displayText(text);\n  for (int i = 0; i < 7; i++) panel.setLED(i, bitRead(lights, i));\n}\n\nvoid repair() {\n  int light = oddGuards(lights);\n  if (light == 0) return;\n  char text[5];\n  snprintf(text, sizeof(text), \"E%d\", light);\n  show(text);\n  delay(1500);\n  bitWrite(lights, light - 1, !bitRead(lights, light - 1));\n  show(\"\");\n  Serial.print(\"Bozuk ışık: \");\n  Serial.print(light);\n  Serial.print(\", yollanan: \");\n  Serial.print(number);\n  Serial.print(\", okunan: \");\n  Serial.println(unpack(lights));\n}\n\nvoid setup() {\n  Serial.begin(9600);\n  panel.displayBegin();\n  lights = pack(number);\n  show(\"\");\n}\n\nvoid loop() {\n  byte keys = panel.readButtons();\n  byte fresh = keys & ~before;           // şimdi basılanlar\n  before = keys;\n\n  if (bitRead(fresh, 7)) {               // S8\n    number = (number + 1) % 10;\n    lights = pack(number);\n    broken = false;\n    show(\"\");\n  } else if (fresh) {\n    if (!broken) brokenAt = millis();\n    broken = true;\n    lights ^= fresh;                     // o ışıklar ters döner\n    show(\"\");\n  }\n\n  if (broken && millis() - brokenAt > 1000) {\n    broken = false;\n    repair();\n  }\n  delay(20);\n}\n",
+  "en": "#include <TM1638plus.h>\n\nTM1638plus panel(A0, A1, A2, false);     // STB, CLK, DIO\nconst int PLACES[4] = {3, 5, 6, 7};      // lights that carry the number\nint number = 5;\nbyte lights;                             // seven lights, seven bits\nbyte before = 0;\nbool broken = false;\nunsigned long brokenAt = 0;\n\n// Adds up the guards whose group has an odd number of lit lights.\nint oddGuards(byte word) {\n  int sum = 0;\n  for (int guard = 1; guard <= 4; guard *= 2) {\n    bool odd = false;\n    for (int light = 1; light <= 7; light++) {\n      if ((light & guard) && bitRead(word, light - 1)) odd = !odd;\n    }\n    if (odd) sum += guard;\n  }\n  return sum;\n}\n\nbyte pack(int value) {\n  byte word = 0;\n  for (int i = 0; i < 4; i++) bitWrite(word, PLACES[i] - 1, bitRead(value, i));\n  int odd = oddGuards(word);\n  for (int guard = 1; guard <= 4; guard *= 2) bitWrite(word, guard - 1, (odd & guard) != 0);\n  return word;\n}\n\nint unpack(byte word) {\n  int value = 0;\n  for (int i = 0; i < 4; i++) bitWrite(value, i, bitRead(word, PLACES[i] - 1));\n  return value;\n}\n\nvoid show(const char* middle) {\n  char text[9];\n  snprintf(text, sizeof(text), \"%d  %-4s%d\", number, middle, unpack(lights));\n  panel.displayText(text);\n  for (int i = 0; i < 7; i++) panel.setLED(i, bitRead(lights, i));\n}\n\nvoid repair() {\n  int light = oddGuards(lights);\n  if (light == 0) return;\n  char text[5];\n  snprintf(text, sizeof(text), \"E%d\", light);\n  show(text);\n  delay(1500);\n  bitWrite(lights, light - 1, !bitRead(lights, light - 1));\n  show(\"\");\n  Serial.print(\"Broken light: \");\n  Serial.print(light);\n  Serial.print(\", sent: \");\n  Serial.print(number);\n  Serial.print(\", read: \");\n  Serial.println(unpack(lights));\n}\n\nvoid setup() {\n  Serial.begin(9600);\n  panel.displayBegin();\n  lights = pack(number);\n  show(\"\");\n}\n\nvoid loop() {\n  byte keys = panel.readButtons();\n  byte fresh = keys & ~before;           // pressed just now\n  before = keys;\n\n  if (bitRead(fresh, 7)) {               // S8\n    number = (number + 1) % 10;\n    lights = pack(number);\n    broken = false;\n    show(\"\");\n  } else if (fresh) {\n    if (!broken) brokenAt = millis();\n    broken = true;\n    lights ^= fresh;                     // these lights flip\n    show(\"\");\n  }\n\n  if (broken && millis() - brokenAt > 1000) {\n    broken = false;\n    repair();\n  }\n  delay(20);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Ya bozulan ışık bekçilerden biriyse?",
+    "en": "What if the broken light is one of the guards?"
+   },
+   "answer": {
+    "tr": "O da bulunur. Bekçi 4 bozulursa yalnız onun grubu tek olur, toplam 4 eder ve kart ışık 4'ü geri çevirir. Sayıyı taşıyan ışıklara zaten bir şey olmamıştır.",
+    "en": "That one is found too. If guard 4 breaks, only its own group is odd, the sum is 4, and the board turns light 4 back. Nothing has happened to the lights with the number anyway."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.3,
+   "lit": {
+    "panel.led1": true,
+    "panel.led2": false,
+    "panel.led3": true,
+    "panel.led4": true,
+    "panel.led5": false,
+    "panel.led6": true,
+    "panel.led7": false
+   }
+  },
+  {
+   "hold": {
+    "panel": {
+     "sense": {
+      "keys": 5
+     }
+    }
+   },
+   "run": 0.3,
+   "lit": {
+    "panel.led5": true
+   }
+  },
+  {
+   "hold": {
+    "panel": {
+     "sense": {
+      "keys": 0
+     }
+    }
+   },
+   "run": 2.6,
+   "said": "Broken light: 5, sent: 5, read: 5",
+   "lit": {
+    "panel.led5": false
+   }
+  },
+  {
+   "hold": {
+    "panel": {
+     "sense": {
+      "keys": 1
+     }
+    }
+   },
+   "run": 0.2
+  },
+  {
+   "hold": {
+    "panel": {
+     "sense": {
+      "keys": 0
+     }
+    }
+   },
+   "run": 0.2
+  },
+  {
+   "hold": {
+    "panel": {
+     "sense": {
+      "keys": 2
+     }
+    }
+   },
+   "run": 0.2
+  },
+  {
+   "hold": {
+    "panel": {
+     "sense": {
+      "keys": 0
+     }
+    }
+   },
+   "run": 2.5,
+   "said": "Broken light: 3, sent: 5, read: 4"
+  },
+  {
+   "hold": {
+    "panel": {
+     "sense": {
+      "keys": 8
+     }
+    }
+   },
+   "run": 0.2
+  },
+  {
+   "hold": {
+    "panel": {
+     "sense": {
+      "keys": 0
+     }
+    }
+   },
+   "run": 0.2,
+   "lit": {
+    "panel.led1": true,
+    "panel.led2": true,
+    "panel.led3": false,
+    "panel.led4": false,
+    "panel.led5": true,
+    "panel.led6": true,
+    "panel.led7": false
+   }
+  }
+ ]
+}

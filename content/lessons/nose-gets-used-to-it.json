@@ -1,0 +1,242 @@
+{
+ "id": "nose-gets-used-to-it",
+ "order": 733,
+ "minutes": 20,
+ "topic": "sensors",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Kokuya alışan burun",
+  "en": "A nose that gets used to smells"
+ },
+ "summary": {
+  "tr": "Yeni bir kokuyu hemen fark eder, koku kalırsa senin burnun gibi ona alışır.",
+  "en": "It notices a new smell at once and, like your own nose, gets used to it when it stays."
+ },
+ "project": {
+  "format": 1,
+  "name": "A nose that gets used to smells",
+  "items": [
+   {
+    "uid": "esp",
+    "item": "generic/esp32-c3-oled-042",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "nose",
+    "item": "waveshare/sgp40-voc-sensor",
+    "at": [
+     -4.5,
+     53
+    ],
+    "rot": 270
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "esp",
+     "3V3"
+    ],
+    "to": [
+     "nose",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "esp",
+     "GND"
+    ],
+    "to": [
+     "nose",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "esp",
+     "GPIO6"
+    ],
+    "to": [
+     "nose",
+     "SCL"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "esp",
+     "GPIO5"
+    ],
+    "to": [
+     "nose",
+     "SDA"
+    ],
+    "color": "blue"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Birimi olmayan sayı",
+    "en": "A number without a unit"
+   },
+   "text": {
+    "tr": "SGP40 içindeki küçük sıcak tabakanın direncini yaklaşık 30000 gibi ham bir sayıyla bildirir. Havada alkol, boya ya da yemek buharı varsa sayı düşer. Hangi buhar, kaç ppm? Onu söyleyemez.",
+    "en": "The SGP40 reports the resistance of a tiny hot layer as a raw number around 30000. Vapour of alcohol, paint or food makes it fall. Which vapour and how many ppm? That it cannot tell."
+   },
+   "pins": [
+    [
+     "nose",
+     "SCL"
+    ],
+    [
+     "nose",
+     "SDA"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Farkı ölç",
+    "en": "Measure the difference"
+   },
+   "text": {
+    "tr": "Ham sayı her sensörde başkadır ve havanın nemiyle de oynar. Program bu yüzden \"alışılmış\" bir değer tutar ve onu her ölçümde yeni sayıya biraz yaklaştırır. Ekrandaki sayı ikisinin farkıdır: 0 alışılmış hava, büyük sayı yeni bir koku demektir.",
+    "en": "The raw number is different on every sensor and moves with the humidity too. So the program keeps a \"usual\" value and moves it a little towards each new reading. The number on the display is the difference: 0 is the usual air, a big number is a new smell."
+   },
+   "pins": [
+    [
+     "esp",
+     "GPIO5"
+    ],
+    [
+     "esp",
+     "GPIO6"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Portakal soy",
+    "en": "Peel an orange"
+   },
+   "text": {
+    "tr": "Masada sensöre tıkla ve gazı 100 yap: sayı birden fırlar, sonra yavaş yavaş düşer, oysa koku hâlâ oradadır. Gerçek sensörün yanında portakal soy ya da kolonya kapağını aç. Kartın USB ucuna yakın yer ısınır; sensörü bir kablo boyu uzakta tut.",
+    "en": "On the desk click the sensor and set the gas to 100: the number jumps up and then slowly falls, although the smell is still there. Next to a real one peel an orange or open a bottle of cologne. The board gets warm near its USB socket, so keep the sensor a cable away from it."
+   },
+   "pins": [
+    [
+     "nose",
+     "VCC"
+    ],
+    [
+     "nose",
+     "GND"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Alışmanın kötü yanı",
+    "en": "The bad side of getting used to it"
+   },
+   "text": {
+    "tr": "Hep kötü kokan bir odada bu cihaz bir süre sonra \"her şey yolunda\" der. Satılan hava kalitesi aletlerinin çoğu da böyle çalışır ve bir günde alışır. Zararlı gaz için asla kullanma: onda farka değil miktara bakılır.",
+    "en": "In a room that always smells bad this device soon says that all is well. Most air quality gadgets in shops work like that and get used to the air within a day. Never use it for dangerous gases: for them the amount counts, not the change."
+   },
+   "pins": [
+    [
+     "nose",
+     "SDA"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <Adafruit_SGP40.h>\n#include <U8g2lib.h>\n\nconst float HABIT = 0.04;      // her ölçümde bu kadar alışır; evde 0.0005 dene\n\nU8G2_SSD1306_72X40_ER_F_HW_I2C screen(U8G2_R0, U8X8_PIN_NONE, 6, 5);\nAdafruit_SGP40 sensor;\nfloat usual = 0;\n\nvoid setup() {\n  Serial.begin(115200);\n  screen.begin();\n  if (!sensor.begin()) Serial.println(\"Sensör yok\");\n  usual = sensor.measureRaw();\n}\n\nvoid loop() {\n  float raw = sensor.measureRaw();\n  int smell = usual - raw;             // koku ham sayıyı düşürür\n  usual += (raw - usual) * HABIT;\n\n  const char *word = \"normal\";\n  if (smell > 300) word = \"yeni koku\";\n  if (smell < -300) word = \"daha temiz\";\n\n  screen.clearBuffer();\n  screen.setFont(u8g2_font_ncenB14_tr);\n  screen.setCursor(2, 18);\n  screen.print(smell);\n  screen.setFont(u8g2_font_6x10_tr);\n  screen.drawStr(2, 34, word);\n  screen.sendBuffer();\n  Serial.print(smell);\n  Serial.print(\" \");\n  Serial.println(word);\n  delay(170);                          // ölçümle birlikte saniyede 5 kez\n}\n",
+  "en": "#include <Adafruit_SGP40.h>\n#include <U8g2lib.h>\n\nconst float HABIT = 0.04;      // gets used to this share each time; try 0.0005 at home\n\nU8G2_SSD1306_72X40_ER_F_HW_I2C screen(U8G2_R0, U8X8_PIN_NONE, 6, 5);\nAdafruit_SGP40 sensor;\nfloat usual = 0;\n\nvoid setup() {\n  Serial.begin(115200);\n  screen.begin();\n  if (!sensor.begin()) Serial.println(\"No sensor\");\n  usual = sensor.measureRaw();\n}\n\nvoid loop() {\n  float raw = sensor.measureRaw();\n  int smell = usual - raw;             // a smell makes the raw number fall\n  usual += (raw - usual) * HABIT;\n\n  const char *word = \"usual\";\n  if (smell > 300) word = \"new smell\";\n  if (smell < -300) word = \"fresher\";\n\n  screen.clearBuffer();\n  screen.setFont(u8g2_font_ncenB14_tr);\n  screen.setCursor(2, 18);\n  screen.print(smell);\n  screen.setFont(u8g2_font_6x10_tr);\n  screen.drawStr(2, 34, word);\n  screen.sendBuffer();\n  Serial.print(smell);\n  Serial.print(\" \");\n  Serial.println(word);\n  delay(170);                          // with the reading about 5 times a second\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "HABIT 0 olsaydı ne olurdu?",
+    "en": "What would happen if HABIT were 0?"
+   },
+   "answer": {
+    "tr": "Burun hiç alışmazdı: alışılmış değer açılıştaki havada kalırdı. Sabah kötü havada açılan cihaz bütün gün yanlış sayı gösterirdi.",
+    "en": "The nose would never get used to anything: the usual value would stay at the air of the first moment. Switched on in bad air in the morning, it would show a wrong number all day."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 2,
+   "said": "0 usual",
+   "unsaid": [
+    "smell",
+    "No sensor"
+   ],
+   "drawn": {
+    "esp": [
+     2,
+     40
+    ]
+   },
+   "noted": "plain font of the same height"
+  },
+  {
+   "hold": {
+    "nose": {
+     "sense": {
+      "gas": 100
+     }
+    }
+   },
+   "run": 0.5,
+   "said": "1915 new smell",
+   "changed": [
+    "esp"
+   ]
+  },
+  {
+   "run": 5,
+   "said": "new smell",
+   "unsaid": "usual"
+  },
+  {
+   "run": 7,
+   "said": "usual",
+   "changed": [
+    "esp"
+   ]
+  },
+  {
+   "run": 1,
+   "said": "usual",
+   "unsaid": "new smell"
+  },
+  {
+   "hold": {
+    "nose": {
+     "sense": {
+      "gas": 10
+     }
+    }
+   },
+   "run": 0.5,
+   "said": "fresher"
+  }
+ ]
+}
