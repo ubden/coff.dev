@@ -619,11 +619,13 @@ export function buildChip(works: Works, socket: Socket): Chip | undefined {
     case 'pull-downs': {
       const from = inputs('in');
       const common = list('common')[0];
+      // Such a transistor keeps about half a volt even without a load. A MOSFET does not, and its gate takes no current.
+      const bipolar = (works.drive?.[0]?.low?.[0]?.[0] ?? 1) > 0.4;
       const sets = list('out').map((pin, i) => {
         const into = list('in')[i]!;
         // A resistor in front of two junctions, where the input is not a light of its own.
         const front = works.ohms ?? 2700;
-        if (!works.lights?.[into]) add(new Block(uid, [into, minus], [node(into), gnd], ([a, g]) => [above(a! - g! - 1.4, 0.05) / front, -above(a! - g! - 1.4, 0.05) / front]));
+        if (!works.lights?.[into] && bipolar) add(new Block(uid, [into, minus], [node(into), gnd], ([a, g]) => [above(a! - g! - 1.4, 0.05) / front, -above(a! - g! - 1.4, 0.05) / front]));
         if (common) add(new Block(uid, [pin, common], [node(pin), node(common)], ([a, k]) => [above(a! - k! - 0.9, 0.05) / 2, -above(a! - k! - 0.9, 0.05) / 2]));
         return output(pin, undefined);
       });

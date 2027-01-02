@@ -523,7 +523,9 @@ export function checkProject(project: Project, items: Items): Finding[] {
       const volts = rail?.volts;
       // A board can live on its USB cable, so only a wrong voltage matters there.
       if (swapped.has(placed.uid) || (item.kind === 'board' && !rail)) continue;
-      const fromBoard = p.ownSupply && near.flatMap((s) => s.k.rails).find((c) => c.item.kind === 'board');
+      const powers = near.flatMap((s) => s.k.rails);
+      // An adapter on the same line feeds the board and the motors.
+      const fromBoard = p.ownSupply && powers.every((c) => c.item.kind === 'board') && powers[0];
       if (fromBoard)
         add(
           'own-supply',
@@ -782,6 +784,18 @@ export function checkProject(project: Project, items: Items): Finding[] {
     return k.grounds.length > 0 || k.real.some((c) => c.placed.uid !== uid && has(c, 'SINK'));
   }
 
+  /** A capacitor that a pin moves up and down, or a coil in front of a transistor, makes more volts than the supply has. */
+  function isLifted({ k }: Stop): boolean {
+    if (k.rails.length || k.grounds.length) return false;
+    return k.real.some((c) => {
+      if (c.item.category !== 'passive' || c.item.pins.length !== 2) return false;
+      if (c.item.limits.inductanceMicrohenries) return k.real.some((o) => has(o, 'SINK'));
+      if (!c.item.props?.['nanofarads'] && !c.item.props?.['microfarads']) return false;
+      const far = netOf(c.placed, c.item.pins.find((p) => p.id !== c.pin.id)!.id);
+      return !!far && far !== k && !far.rails.length && !far.grounds.length;
+    });
+  }
+
   /** A light needs a resistor in its way and the right direction. */
   function checkLed(placed: Placed, item: Item, me: Text, light: Led): void {
     const [A, K, called] = light;
@@ -847,6 +861,7 @@ export function checkProject(project: Project, items: Items): Finding[] {
     if (own === undefined) return;
     const drop = own + others;
     if (volts <= drop) {
+      if (up.some(isLifted)) return;
       say(
         'led-dim',
         'caution',
@@ -1234,7 +1249,8 @@ function budgetOf(circuit: Circuit): PowerBudget[] {
     }
   }
   return [...byRail].map(([k, uses]) => {
-    const rail = k.rails[0]!;
+    // An adapter on the 5V pin of a board carries everything, also the board.
+    const rail = k.rails.find((c) => c.item.kind !== 'board') ?? k.rails[0]!;
     const list = [...uses.values()];
     const max = currentLimit(rail) ?? limitOf(rail.item, 'railMilliampsMax', rail)?.value;
     const capacity = limitOf(rail.item, 'capacityMilliampHours', rail)?.value;

@@ -1,4 +1,4 @@
-import { jobOf, limitOf, propOf, shuntsOf, slidersOf, type Item, type Led, type Pin } from '@coff/catalog';
+import { driversAboard, jobOf, limitOf, propOf, shuntsOf, slidersOf, type Item, type Led, type Pin } from '@coff/catalog';
 import { buildNets, type Contact, type Net, type Nets } from './nets.ts';
 import type { Items, Placed, Project } from './project.ts';
 
@@ -79,6 +79,15 @@ export function sideOf(c: Contact): string {
     // Several lights with one way back are one circuit.
     const light = Object.entries(works.lights).find(([pin, [back]]) => pin === c.pin.id || same.includes(back));
     if (light) return `${c.placed.uid} ${light[1][0]}`;
+  }
+  // The light of an optocoupler only shines on the other side, and a current flows past a sensor of its field without touching it.
+  if (works?.as === 'thyristor' && c.item.leds) return c.item.leds.flat().includes(c.pin.id) ? `${c.placed.uid} light` : c.placed.uid;
+  if (works?.as === 'current-sensor') return [...jobOf(works, 'plus'), ...jobOf(works, 'minus')].includes(c.pin.id) ? `${c.placed.uid} wire` : c.placed.uid;
+  // The contacts of a relay that sits on a board.
+  if (c.item.kind === 'board') {
+    const relay = c.pin.kind === 'passive' ? driversAboard(c.item).find((d) => d.works.as === 'relays') : undefined;
+    const at = relay ? ['common', 'rest', 'way'].map((job) => jobOf(relay.works, job).findIndex((leg) => relay.legs[leg] === c.pin.id)).find((i) => i >= 0) : undefined;
+    return at === undefined ? c.placed.uid : `${c.placed.uid} relay ${at}`;
   }
   // A chip with switches inside has one ground for all of them. A module with a relay keeps its contact apart.
   if (works?.as === 'switches' && c.item.category !== 'chip') {

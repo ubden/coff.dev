@@ -372,7 +372,7 @@ describe('checkProject', () => {
 describe('circuits that are fine', () => {
   const UNO = 'arduino/uno-r3';
   const ADAPTER = 'mean-well/gst25a12-p1j';
-  const rules = (parts: Record<string, string>, wires: string[]) => {
+  const rules = (parts: Parameters<typeof desk>[0], wires: string[]) => {
     const { project, items } = desk(parts, wires);
     return checkProject(project, items).map((f) => f.rule);
   };
@@ -416,6 +416,31 @@ describe('circuits that are fine', () => {
     // The switches of a chip have one ground with it.
     const chip = ['u:5V s:VDD', 'u:GND1 s:VSS', 'u:D3 s:CONTROL A', 'b:+ s:SIG A IN/OUT', 's:SIG A OUT/IN r:1', 'r:2 b:-'];
     expect(rules({ u: UNO, s: 'texas-instruments/cd4066be', b: 'generic/battery-aa-4', r: 'generic/resistor' }, chip)).toContain('no-common-ground');
+    // Light switches a triac, a field tells the current, and a relay on the board itself has contacts of its own.
+    const load = { b: 'generic/battery-aa-4', m: 'generic/dc-motor-130' };
+    const apart: [Record<string, string>, string[]][] = [
+      [{ u: UNO, r: 'generic/resistor', s: 'onsemi/moc3021m', ...load }, ['u:D3 r:1', 'r:2 s:A', 's:K u:GND1', 'b:+ m:M1', 'm:M2 s:MT2', 's:MT1 b:-']],
+      [{ u: UNO, s: 'generic/acs712-module', ...load }, ['u:5V s:VCC', 'u:GND1 s:GND', 'u:A0 s:OUT', 'b:+ s:IPP', 's:IPN m:M1', 'm:M2 b:-']],
+      [{ u: 'olimex/esp32-evb', ...load }, ['b:+ u:COM1', 'u:NO1 m:M1', 'm:M2 b:-']],
+    ];
+    for (const [parts, wires] of apart) expect(rules(parts, wires), wires.join()).not.toContain('no-common-ground');
+  });
+
+  it('counts the adapter and not the board when both lie on one line', () => {
+    const five = { u: UNO, b: 'mean-well/sga12e05-p1j', s: 'towerpro/sg90', p: 'adafruit/pca9685-servo-driver' };
+    const wires = ['b:+ u:5V', 'b:- u:GND1', 'b:+ s:VCC', 'b:- s:GND', 'u:D9 s:Signal', 'b:+ p:VSERVO', 'b:- p:GNDSERVO', 'u:5V p:VCC', 'u:GND2 p:GND'];
+    expect(rules(five, wires).filter((rule) => /supply|power/.test(rule))).toEqual([]);
+    expect(rules(five, wires.filter((w) => !/^b:\+ u:|^b:. s:|^b:\+ p/.test(w)).concat('u:5V p:VSERVO'))).toContain('own-supply');
+  });
+
+  it('does not call a light dim behind a circuit that makes more volts than it gets', () => {
+    const esp = 'espressif/esp32-devkitc-v4';
+    const lamp: [string, Record<string, string>] = ['generic/led-5mm', { color: 'blue' }];
+    const pump = { u: esp, d: 'onsemi/1n5819', e: 'onsemi/1n5819', c: 'generic/capacitor-electrolytic', f: 'generic/capacitor-electrolytic', r: 'generic/resistor', l: lamp };
+    const wires = ['u:3V3 d:A', 'd:K c:+', 'c:- u:GPIO25', 'd:K e:A', 'e:K f:+', 'f:- u:GND1', 'e:K r:1', 'r:2 l:A', 'l:K u:GND2'];
+    expect(rules(pump, wires)).not.toContain('led-dim');
+    // Without the pin that moves the capacitor nothing lifts it.
+    expect(rules(pump, wires.map((w) => (w === 'c:- u:GPIO25' ? 'c:- u:GND1' : w)))).toContain('led-dim');
   });
 });
 

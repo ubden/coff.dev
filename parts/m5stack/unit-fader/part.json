@@ -48,6 +48,7 @@
   ],
   "limits": {
     "supplyVoltsMax": {"value": 5, "source": "page", "where": "Pin map: red wire 5V", "when": {"tr": "M5Stack’in verdiği gerilim.", "en": "The voltage M5Stack gives."}},
+    "outputVoltsMax": {"value": 3.3, "source": "page", "where": "Description of OUT: 0 V to 3.3 V over the way of the slider"},
     "supplyMilliamps": {"value": 90.04, "source": "page", "where": "Specification, working current 90.04mA at 50% light brightness", "when": {"tr": "Bütün ışıklar yarı parlaklıktayken.", "en": "With all lights at half brightness."}},
     "inputHighVoltsMin": {"value": 3.4, "source": "chip", "where": "Electrical parameters, signal input flip threshold VIH: 3.4 V at VDD = 5.0 V", "when": {"tr": "Yalnız ışık teli, 5 V besleme ile. 3,3 V’luk kart çoğu zaman çalışır ama kesin değildir.", "en": "Only the wire of the lights, with a 5 V supply. A 3.3 V board often works, but that is not certain."}}
   },
