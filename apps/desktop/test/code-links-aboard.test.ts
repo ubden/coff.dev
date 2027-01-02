@@ -98,6 +98,16 @@ describe('the board itself behind @', () => {
     }
   });
 
+  it('tells the lights of a board apart by their pins, as it does with the keys', () => {
+    const place = desk('cytron/motion-2350-pro', {}, []);
+    const lights = rows(place, EMPTY).filter((r) => /^@Light/.test(r));
+    expect(new Set(lights).size).toBe(lights.length);
+    expect(lights).toContain('@Light-18-on-the-board');
+    const { offers, write } = behind(place, EMPTY, '@Light-18-on-the-board');
+    expect(offers.length).toBeLessThan(10);
+    expect(write(offers[0]!)).toMatch(/LED_PIN = 18;/);
+  });
+
   it('switches the relays of the Olimex ESP32-EVB', () => {
     const place = desk('olimex/esp32-evb', {}, []);
     const row = rows(place, BEGINS).find((r) => /relays/i.test(r))!;

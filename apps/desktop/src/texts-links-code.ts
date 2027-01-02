@@ -94,6 +94,7 @@ export const LIST = {
   cannot: (can: string) => does[can],
   notWired: t('kablosu yok', 'no wire'),
   boardLight: t('Karttaki ışık', 'Light on the board'),
+  boardLightAt: (key: string): Text => t(`Karttaki ${key} ışığı`, `Light ${key} on the board`),
   boardColor: t('Karttaki renkli ışık', 'Colour light on the board'),
   boardButton: t('Karttaki düğme', 'Button on the board'),
   boardKey: (key: string): Text => t(`Karttaki ${key} düğmesi`, `Button ${key} on the board`),

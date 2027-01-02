@@ -2,7 +2,7 @@ import { chipsBeside, fold, type Item, type Text } from '@coff/catalog';
 import { fitPart, type End } from '@coff/project';
 import { LIST, MORE } from '../texts-links-code.ts';
 import { addBlock, blocksFor, isHere, partsFor, slotsOf } from './blocks.ts';
-import { chipsOn, keyName, wordsFor } from './links-aboard.ts';
+import { chipsOn, keyName, lightName, wordsFor } from './links-aboard.ts';
 import { kitFor } from './links-acts.ts';
 import { endsOf, freeFor, jobOf, onBus, pinName, plainly, shortName, type Desk, type Does, type Hang, type Spot } from './links-desk.ts';
 import { hereAt, type Here } from './links-here.ts';
@@ -48,9 +48,9 @@ function ownParts(desk: Desk): Part[] {
     if (spot.hangs.length || (!spot.light && !spot.button)) return [];
     const own = spot.light ? (spot.light.color ? 'color' : 'light') : 'button';
     const hang: Hang = { placed: board, item: { ...item, category: own === 'button' ? 'switch' : 'led' } as Item, pin: spot.pin, job: '', does: own === 'light' ? ['light'] : own === 'color' ? ['pixels'] : ['button'], low: spot.light ? spot.light.low : !spot.button!.high };
-    return [{ uid: `${board.uid} ${spot.n}`, placed: board, item, name: own === 'light' ? LIST.boardLight : own === 'color' ? LIST.boardColor : keyName(desk, spot), on: [{ spot, hang }], own }];
-    // The keys stand last, A before B and not by their pins.
-  }).sort((a, b) => Number(a.own === 'button') - Number(b.own === 'button') || (a.own === 'button' ? a.name.en.localeCompare(b.name.en, 'en', { numeric: true }) : 0))];
+    return [{ uid: `${board.uid} ${spot.n}`, placed: board, item, name: own === 'light' ? lightName(desk, spot) : own === 'color' ? LIST.boardColor : keyName(desk, spot), on: [{ spot, hang }], own }];
+    // The keys stand last, A before B and not by their pins. The lights stand by their numbers.
+  }).sort((a, b) => Number(a.own === 'button') - Number(b.own === 'button') || (a.own === b.own && a.own !== 'chip' ? a.name.en.localeCompare(b.name.en, 'en', { numeric: true }) : 0))];
 }
 
 /** What the pins of a part would do if they had a wire. */

@@ -74,6 +74,10 @@ export function keyName({ place, spots }: Desk, { n, word }: Spot): Text {
   const key = KEYS[place.item.id]?.[n]?.slice(3);
   return key === 'PWR' ? LIST.boardPower : LIST.boardKey(key ?? word);
 }
+/** The same for its plain lights: a board for makers can have one on every pin. */
+export const lightName = ({ spots }: Desk, { word }: Spot): Text =>
+  [...spots.values()].filter((s) => s.light && !s.light.color && !s.hangs.length).length < 2 ? LIST.boardLight : LIST.boardLightAt(word);
+
 /** What the boards are called in a program, by the library that it has. */
 const CALLED: Record<string, string> = { 'M5Unified.h': 'M5', 'M5Unified.hpp': 'M5', 'M5Stack.h': 'M5', 'M5StickCPlus2.h': 'StickCP2', 'M5AtomS3.h': 'AtomS3' };
 
