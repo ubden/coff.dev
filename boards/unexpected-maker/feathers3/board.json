@@ -40,7 +40,11 @@
     {"id": "SCL", "at": [21.59, 43.63], "kind": "io", "side": "right", "functions": ["GPIO9", "PWM", "I2C SCL", "ADC1_CH8", "A8", "TOUCH9"], "notes": [{"level": "info", "text": {"tr": "Kartta bu hattın direnci yok. Çoğu I2C modülünde hazır gelir; seninkinde yoksa SDA ve SCL'den 3V3.1'e birer direnç ekle.", "en": "The board has no resistor for this line. Most I2C modules bring their own; if yours does not, add a resistor from SDA and from SCL to 3V3.1."}, "source": "schematic"}]},
     {"id": "SDA", "at": [21.59, 46.17], "kind": "io", "side": "right", "functions": ["GPIO8", "PWM", "I2C SDA", "ADC1_CH7", "A7", "TOUCH8"], "notes": [{"level": "info", "text": {"tr": "Kartta bu hattın direnci yok. Çoğu I2C modülünde hazır gelir; seninkinde yoksa SDA ve SCL'den 3V3.1'e birer direnç ekle.", "en": "The board has no resistor for this line. Most I2C modules bring their own; if yours does not, add a resistor from SDA and from SCL to 3V3.1."}, "source": "schematic"}]}
   ],
-  "internal": ["GPIO13", "GPIO39", "GPIO40"],
+  "internal": ["GPIO4", "GPIO13", "GPIO39", "GPIO40"],
+  "senses": [{"id": "lux"}],
+  "aboard": [
+    {"title": {"tr": "Karttaki ışık sensörü", "en": "The light sensor on the board"}, "legs": {"OUT": "GPIO4"}, "works": {"as": "pin-sensor", "pins": {"out": "OUT"}, "gives": {"OUT": {"of": "lux", "at": [[0, 0], [100, 1.5], [307, 4.6]], "below": 0.4, "ohms": 100000}}, "source": "light", "where": "U2 ALS-PT19 with R17 100 kΩ to ground on IO4 in the schematic; light current typical 15 µA at 100 lx, saturation output voltage 0.4 V below the supply"}}
+  ],
   "drawing": [
     {"use": "mounting-hole", "at": [2.54, 4.26], "d": 2.5, "ring": 0.5},
     {"use": "mounting-hole", "at": [20.32, 4.26], "d": 2.5, "ring": 0.5},
@@ -154,7 +158,7 @@
     {"use": "block", "at": [16.75, 26.1], "w": 1.7, "h": 4.7, "tone": "#b9ad8c", "r": 0.1, "height": 4.22},
     {"use": "pads", "at": [16.75, 26.1], "cols": 1, "rows": 4, "pitch": [1, 1], "size": [0.35, 0.35], "tone": "tin"},
     {"use": "pads", "at": [17.3, 32.8], "cols": 2, "rows": 1, "pitch": [1.5, 1], "size": [0.6, 0.9], "tone": "tin"},
-    {"use": "block", "id": "light-sensor", "at": [17.3, 32.8], "w": 1.5, "h": 1, "tone": "#e9dcb4", "r": 0.1, "height": 0.8, "title": {"tr": "Işık sensörü", "en": "Light sensor"}, "info": {"tr": "Ortamın ne kadar aydınlık olduğunu ölçer. GPIO4'e bağlıdır; analogRead(4) ışık arttıkça büyür.", "en": "Measures how bright the room is. It is wired to GPIO4; analogRead(4) grows with the light."}},
+    {"use": "block", "id": "light-sensor", "at": [17.3, 32.8], "w": 1.5, "h": 1, "tone": "#e9dcb4", "r": 0.1, "height": 0.8, "title": {"tr": "Işık sensörü", "en": "Light sensor"}, "info": {"tr": "Ortamın ne kadar aydınlık olduğunu ölçer. GPIO4'e bağlıdır; analogRead(4) ışık arttıkça büyür. Aydınlık bir odada (yaklaşık 200 lüks) sona dayanır; daha parlağı ayırt edemez.", "en": "Measures how bright the room is. It is wired to GPIO4; analogRead(4) grows with the light. In a bright room (about 200 lux) it reaches its end and cannot tell more light apart."}},
     {"use": "led-chip", "id": "user-led", "at": [17.3, 37.09], "color": "blue", "size": "0402", "light": "pin:GPIO13", "title": {"tr": "Mavi ışık", "en": "Blue light"}, "info": {"tr": "GPIO13'e bağlı. Programdaki adı LED_BUILTIN; HIGH yakar, LOW söndürür.", "en": "Wired to GPIO13. Its name in the program is LED_BUILTIN; HIGH is on, LOW is off."}},
     {"use": "pads", "at": [6.23, 31.75], "cols": 3, "rows": 1, "pitch": [0.5, 1], "size": [0.27, 0.4], "tone": "tin"},
     {"use": "pads", "at": [6.23, 33.03], "cols": 2, "rows": 1, "pitch": [1, 1], "size": [0.27, 0.4], "tone": "tin"},
@@ -201,6 +205,7 @@
     {"id": "page", "title": "FeatherS3 product page, Unexpected Maker", "url": "https://esp32s3.com/feathers3.html", "accessed": "2026-12-30"},
     {"id": "pinout", "title": "FeatherS3 pin card 2024, Unexpected Maker", "url": "https://github.com/UnexpectedMaker/esp32s3/blob/main/Pinout%20Cards/FeatherS3_Pin_Reference.png", "accessed": "2026-12-30"},
     {"id": "schematic", "title": "FeatherS3 schematic P8, Unexpected Maker (CERN OHL v1.2)", "url": "https://github.com/UnexpectedMaker/esp32s3/blob/main/schematics/schematic-feathers3_p8.pdf", "accessed": "2026-12-30"},
+    {"id": "light", "title": "ALS-PT19-315C ambient light sensor data sheet, Everlight, copy at Adafruit", "url": "https://cdn-shop.adafruit.com/product-files/2748/2748+datasheet.pdf", "accessed": "2027-01-02"},
     {"id": "datasheet", "title": "ESP32-S3 Series Datasheet v2.2, Espressif", "url": "https://www.espressif.com/sites/default/files/documentation/esp32-s3_datasheet_en.pdf", "accessed": "2026-12-30"},
     {"id": "core", "title": "Arduino core for the ESP32: pins of the board \"UM FeatherS3\", Espressif", "url": "https://github.com/espressif/arduino-esp32/blob/master/variants/um_feathers3/pins_arduino.h", "accessed": "2026-12-30"},
     {"id": "serial", "title": "Arduino core for the ESP32, HardwareSerial.h (names of the serial lines), Espressif", "url": "https://github.com/espressif/arduino-esp32/blob/master/cores/esp32/HardwareSerial.h", "accessed": "2026-12-30"},

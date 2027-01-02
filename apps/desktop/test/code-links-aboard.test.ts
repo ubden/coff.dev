@@ -335,3 +335,14 @@ describe.each(['adafruit/circuit-playground-express', 'adafruit/circuit-playgrou
     expect(source).not.toContain('CircuitPlayground');
   });
 });
+
+it('reads the light sensor of a FeatherS3 by the number of its pin', () => {
+  const place = desk('unexpected-maker/feathers3', {}, []);
+  const source = of('unexpected-maker/feathers3', '@Light-sensor', 'read the light', 'void setup() {\n  Serial.begin(115200);\n}\n\nvoid loop() {\n  @\n}\n');
+  const [, name] = /int (\w+) = analogRead\(4\);/.exec(source)!;
+  const t = run(place, source.replace(/\n\}\n$/, `\n  Serial.println(${name});\n}\n`), 0.1);
+  t.rig.bench.setHands(new Map([['board', { sense: { lux: 100 } }]]));
+  t.rig.run(0.4);
+  expect(Math.abs(Number(t.text().split('\n').at(-2)) - 1861)).toBeLessThan(30);
+  expect(t.notes()).toEqual([]);
+});

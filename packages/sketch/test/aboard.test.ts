@@ -105,3 +105,18 @@ describe('the simple light on a board', () => {
 
   it('has an older name on boards with an ESP8266', () => expect(said('wemos/d1-mini', print.replace('LED_BUILTIN', 'BUILTIN_LED'))).toBe('2'));
 });
+
+it('measures the light in the room with the sensor on a FeatherS3', () => {
+  const t = new Trial({ u: 'unexpected-maker/feathers3' }, [], 'void setup() { Serial.begin(115200); pinMode(4, INPUT); }\nvoid loop() { Serial.println(analogReadMilliVolts(4)); delay(100); }');
+  const at = (lux: number): number => {
+    t.hold('u', { sense: { lux } }).run(0.3);
+    return Number(t.text.split('\n').at(-2));
+  };
+  expect(at(0)).toBeLessThan(5);
+  // 15 µA at 100 lx through 100 kΩ
+  expect(Math.abs(at(100) - 1500)).toBeLessThan(40);
+  // the end, 0.4 V below the supply
+  expect(Math.abs(at(1000) - at(5000))).toBeLessThan(5);
+  expect(at(1000)).toBeGreaterThan(2700);
+  expect(t.notes).toEqual([]);
+});

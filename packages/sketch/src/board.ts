@@ -755,6 +755,8 @@ function read(item: Item, python: boolean): Board | undefined {
   const pins = new Map<number, ChipPin>();
   const names: Record<string, number> = {};
   const volts = limitOf(item, 'logicVolts')?.value ?? 5;
+  // An inner pin with a sensor on it that only makes a voltage is one that can measure.
+  const sensed = new Set(item.aboard?.flatMap((c) => (c.works.as === 'pin-sensor' ? Object.values(c.legs) : [])));
 
   const place = (n: number, id: string, pin?: Pin): void => {
     numbers.set(id, n);
@@ -764,7 +766,7 @@ function read(item: Item, python: boolean): Board | undefined {
     const does = pin?.functions ?? [];
     pins.set(n, {
       id,
-      analog: does.some((f) => /^(ADC|AIN|A\d+$)/.test(f)) || /^(A\d+|MIC_IN)$/.test(id),
+      analog: does.some((f) => /^(ADC|AIN|A\d+$)/.test(f)) || /^(A\d+|MIC_IN)$/.test(id) || sensed.has(id),
       pwm: !pin || does.includes('PWM'),
       dac: family === 'other' && does.some((f) => f.startsWith('DAC')),
       touch: does.some((f) => /^(TOUCH\d*|T\d)$/.test(f)) || (school && id === 'LOGO'),

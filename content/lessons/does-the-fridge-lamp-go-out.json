@@ -1,0 +1,158 @@
+{
+ "id": "does-the-fridge-lamp-go-out",
+ "order": 1316,
+ "minutes": 15,
+ "topic": "sensors",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Buzdolabının lambası sönüyor mu?",
+  "en": "Does the fridge lamp go out?"
+ },
+ "summary": {
+  "tr": "Kapıyı kapatınca lambayı göremezsin. Bu kart içeride senin yerine bakar: yeşil \"söndü\", kırmızı \"hiç sönmedi\" der.",
+  "en": "You cannot see the lamp once the door is shut. This board looks for you: green means it went out, red means it never did."
+ },
+ "project": {
+  "format": 1,
+  "name": "Does the fridge lamp go out?",
+  "items": [
+   {
+    "uid": "spy",
+    "item": "unexpected-maker/feathers3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": []
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Casusu hazırla",
+    "en": "Get the spy ready"
+   },
+   "text": {
+    "tr": "Kartın üstünde hem ışık sensörü hem renkli ışık var, kablo gerekmez. Programı yükle, sonra kartı küçük bir powerbank ile çalıştır. Şimdi kırmızı yanar: daha karanlık görmedi.",
+    "en": "The board carries a light sensor and a colour light, so there is nothing to wire. Load the program, then run the board from a small power bank. It glows red now: it has not seen the dark yet."
+   }
+  },
+  {
+   "title": {
+    "tr": "Dolaba koy",
+    "en": "Into the fridge"
+   },
+   "text": {
+    "tr": "Kartı kuru bir kutuyla lambayı görecek yere koy, kapıyı kapat ve ona kadar say. Kapıyı aç: lamba söndüyse ışık yeşildir, sönmediyse hâlâ kırmızıdır. Birkaç dakikadan uzun bırakma, soğuktan çıkan kartın üstünde su damlaları oluşur.",
+    "en": "Put the board in a dry box where it can see the lamp, shut the door and count to ten. Open it: green if the lamp went out, still red if it did not. Do not leave it in for more than a few minutes; drops of water form on a cold board when it comes out."
+   }
+  },
+  {
+   "title": {
+    "tr": "Ne kadar karanlık?",
+    "en": "How dark is dark?"
+   },
+   "text": {
+    "tr": "Sensör her 100 lüks için 1,5 volt verir. Dolabın lambası yaklaşık 80 lüks ile 1,2 volt yapar, kapalı dolapta 0 kalır. Sınır 60 milivolttur, yani 4 lüks: mum ışığından az.",
+    "en": "The sensor gives 1.5 volts for every 100 lux. A fridge lamp of about 80 lux makes 1.2 volts, a shut fridge leaves 0. The limit is 60 millivolts, which is 4 lux."
+   }
+  },
+  {
+   "title": {
+    "tr": "Casus ışık yakmaz",
+    "en": "A spy carries no lamp"
+   },
+   "text": {
+    "tr": "Program karanlıkta kendi ışığını söndürür. Yoksa sensör kartın kendi ışığını görür ve dolabı aydınlık sanırdı. Elinin gölgesi de onu kandıramaz: karanlık en az 3 saniye sürmelidir.",
+    "en": "In the dark the program switches its own light off. Otherwise the sensor would see that light and think that the lamp is on. The shadow of your hand does not fool it either: the dark has to last 3 seconds."
+   }
+  }
+ ],
+ "code": {
+  "tr": "const int SENSOR = 4;                    // ışık sensörü, kartın içinde bağlı\nconst int LIGHT_POWER = 39;              // renkli ışığın gücü\nconst int DARK = 60;                     // mV\nconst unsigned long LONG_ENOUGH = 3000;  // ms\n\nbool inTheDark = false;\nbool wentOut = false;\nunsigned long darkSince;\n\nvoid show() {\n  if (inTheDark) rgbLedWrite(RGB_BUILTIN, 0, 0, 0);\n  else if (wentOut) rgbLedWrite(RGB_BUILTIN, 0, 60, 0);\n  else rgbLedWrite(RGB_BUILTIN, 60, 0, 0);\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(LIGHT_POWER, OUTPUT);\n  digitalWrite(LIGHT_POWER, HIGH);\n  show();\n}\n\nvoid loop() {\n  bool dark = analogReadMilliVolts(SENSOR) < DARK;\n  if (dark != inTheDark) {\n    inTheDark = dark;\n    if (dark) {\n      darkSince = millis();\n    } else {\n      unsigned long lasted = millis() - darkSince;\n      if (lasted >= LONG_ENOUGH) wentOut = true;\n      Serial.printf(\"Karanlık %.1f saniye sürdü\\n\", lasted / 1000.0);\n    }\n    show();\n  }\n  delay(50);\n}\n",
+  "en": "const int SENSOR = 4;                    // the light sensor, wired inside the board\nconst int LIGHT_POWER = 39;              // power of the colour light\nconst int DARK = 60;                     // mV\nconst unsigned long LONG_ENOUGH = 3000;  // ms\n\nbool inTheDark = false;\nbool wentOut = false;\nunsigned long darkSince;\n\nvoid show() {\n  if (inTheDark) rgbLedWrite(RGB_BUILTIN, 0, 0, 0);\n  else if (wentOut) rgbLedWrite(RGB_BUILTIN, 0, 60, 0);\n  else rgbLedWrite(RGB_BUILTIN, 60, 0, 0);\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(LIGHT_POWER, OUTPUT);\n  digitalWrite(LIGHT_POWER, HIGH);\n  show();\n}\n\nvoid loop() {\n  bool dark = analogReadMilliVolts(SENSOR) < DARK;\n  if (dark != inTheDark) {\n    inTheDark = dark;\n    if (dark) {\n      darkSince = millis();\n    } else {\n      unsigned long lasted = millis() - darkSince;\n      if (lasted >= LONG_ENOUGH) wentOut = true;\n      Serial.printf(\"It was dark for %.1f seconds\\n\", lasted / 1000.0);\n    }\n    show();\n  }\n  delay(50);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Lamba sönmüyorsa neden önemli?",
+    "en": "Why does it matter if the lamp stays on?"
+   },
+   "answer": {
+    "tr": "15 wattlık eski bir ampul gece gündüz yanarsa bir günde 0,36 kWh harcar ve dolabın içini ısıtır; dolap o ısıyı da dışarı atmak için ayrıca çalışır. Çoğu zaman suçlu, kapının bastığı küçük düğmedir.",
+    "en": "An old 15 watt bulb that burns day and night uses 0.36 kWh a day and warms the food, and the fridge works even harder to get that heat out. Most of the time the little switch in the door is to blame."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "spy": {
+     "sense": {
+      "lux": 80
+     }
+    }
+   },
+   "run": 0.5,
+   "lit": {
+    "spy.0": "#ff0000"
+   }
+  },
+  {
+   "hold": {
+    "spy": {
+     "sense": {
+      "lux": 0
+     }
+    }
+   },
+   "run": 1,
+   "lit": {
+    "spy.0": false
+   }
+  },
+  {
+   "hold": {
+    "spy": {
+     "sense": {
+      "lux": 80
+     }
+    }
+   },
+   "run": 0.5,
+   "said": "It was dark for 1.",
+   "lit": {
+    "spy.0": "#ff0000"
+   }
+  },
+  {
+   "hold": {
+    "spy": {
+     "sense": {
+      "lux": 0
+     }
+    }
+   },
+   "run": 5,
+   "lit": {
+    "spy.0": false
+   }
+  },
+  {
+   "hold": {
+    "spy": {
+     "sense": {
+      "lux": 80
+     }
+    }
+   },
+   "run": 0.5,
+   "said": "It was dark for 5.",
+   "lit": {
+    "spy.0": "#00ff00"
+   }
+  }
+ ]
+}
