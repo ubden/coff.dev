@@ -6,7 +6,10 @@ import { useText } from '../store.ts';
 import { pinInProgram, pinsToSet, pulseHertz, withContact, withHands, withPin, withPressed, withTouched } from '../power.ts';
 import type { Run } from '../run.ts';
 import { R } from '../texts-robot.ts';
+import { S } from '../texts-scene.ts';
+import { W } from '../texts-worlds.ts';
 import { BURNT, T } from '../texts.ts';
+import { BatteryNow } from './BatteryNow.tsx';
 import { ChipControls, ChipTroubles } from './ChipControls.tsx';
 import { Files } from './Files.tsx';
 import { FeedNow, Unpowered } from './Feed.tsx';
@@ -238,14 +241,15 @@ function Around({ hands, setHands, placed, sense, run }: Handed & { sense: Sense
   const text = useText();
   const number = useNumber();
   const { id, title, unit, min, max, start, step, wide, flips, buttons, stays = false } = senseOf(sense);
-  // On a robot it is the floor that decides.
+  // On a robot it is the floor that decides, and in a place the place. Some sliders move the place with them.
   const noticed = run?.noticed(placed.uid)?.sense?.[id];
+  const moves = !!run?.scene?.pushes(placed.uid, id);
   const value = noticed ?? hands.get(placed.uid)?.sense?.[id] ?? start;
-  const set = (v: number) => setHands(withHands(hands, placed.uid, { sense: { ...hands.get(placed.uid)?.sense, [id]: v } }));
+  const set = (v: number) => (moves ? run!.inScene((s) => s.push(placed.uid, id, v)) : setHands(withHands(hands, placed.uid, { sense: { ...hands.get(placed.uid)?.sense, [id]: v } })));
   if (buttons) return <Remote title={text(title)} buttons={buttons.map((b) => (typeof b === 'string' ? b : text(b)))} value={value} set={set} stays={stays} />;
   if (flips)
     return (
-      <button type="button" className={`press ${value ? 'down' : ''}`} aria-pressed={value > 0} onClick={() => set(value ? 0 : 1)}>
+      <button type="button" className={`press ${value ? 'down' : ''}`} aria-pressed={value > 0} disabled={noticed !== undefined && !moves} title={noticed !== undefined ? text(moves ? S.shared : run?.scene ? S.measured : run?.world ? W.measured : R.measured) : undefined} onClick={() => set(value ? 0 : 1)}>
         {text(title)}
       </button>
     );
@@ -258,8 +262,8 @@ function Around({ hands, setHands, placed, sense, run }: Handed & { sense: Sense
         {text(title)}
         <b>{unit === '%' ? text({ tr: `${value < 0 ? '-' : ''}%${number(Math.abs(value))}`, en: `${number(value)}%` }) : `${number(value)}${unit === '°' ? '' : ' '}${unit}`}</b>
       </span>
-      <input type="range" min={wide ? 0 : min} max={wide ? 1 : max} step={wide ? 0.005 : step} value={at} disabled={noticed !== undefined} onChange={(e) => set(from(e.target.valueAsNumber))} />
-      {noticed !== undefined && <em>{text(R.measured)}</em>}
+      <input type="range" min={wide ? 0 : min} max={wide ? 1 : max} step={wide ? 0.005 : step} value={at} disabled={noticed !== undefined && !moves} onChange={(e) => set(from(e.target.valueAsNumber))} />
+      {noticed !== undefined && <em>{text(moves ? S.shared : run?.scene ? S.measured : run?.world ? W.measured : R.measured)}</em>}
     </label>
   );
 }
@@ -270,6 +274,7 @@ function Turned({ hands, setHands, placed, item, run }: Handed) {
   const hand = hands.get(placed.uid);
   if (isKnob(item) || item.varies) {
     const noticed = run?.noticed(placed.uid)?.turned;
+    const moves = !!run?.scene?.pushesTurn(placed.uid);
     const at = noticed ?? hand?.turned ?? 0.5;
     const steps = item.varies?.steps;
     const ohms = steps && variedOhms(steps, at);
@@ -279,8 +284,8 @@ function Turned({ hands, setHands, placed, item, run }: Handed) {
           {text(item.varies?.what ?? T.knob)}
           {ohms !== undefined && <b>{ohms >= 1e6 ? `${round(ohms / 1e6)} MΩ` : ohms >= 1000 ? `${round(ohms / 1000)} kΩ` : `${round(ohms)} Ω`}</b>}
         </span>
-        <input type="range" min={0} max={1} step={0.005} value={at} disabled={noticed !== undefined} onChange={(e) => setHands(withHands(hands, placed.uid, { turned: e.target.valueAsNumber }))} />
-        {noticed !== undefined && <em>{text(R.measured)}</em>}
+        <input type="range" min={0} max={1} step={0.005} value={at} disabled={noticed !== undefined && !moves} onChange={(e) => (moves ? run!.inScene((s) => s.pushTurn(placed.uid, e.target.valueAsNumber)) : setHands(withHands(hands, placed.uid, { turned: e.target.valueAsNumber })))} />
+        {noticed !== undefined && <em>{text(moves ? S.shared : run?.scene ? S.measured : run?.world ? W.measured : R.measured)}</em>}
         {steps && (
           <span className="ends">
             <em>{text(steps[0]!.label)}</em>
@@ -397,6 +402,7 @@ export function ItemNow(props: Place) {
       <Overloads {...props} uid={placed.uid} />
       <Lost run={run} uid={placed.uid} />
       <Burnt run={run} uid={placed.uid} />
+      <BatteryNow run={run} uid={placed.uid} />
       {facts.length > 0 && (
         <dl>
           {facts.map(([name, value]) => (

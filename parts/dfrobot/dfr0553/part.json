@@ -99,7 +99,7 @@
     "supplyMilliamps": {"value": 3, "source": "wiki", "where": "Specification, operating current 2~3mA (not include sensor module)", "when": {"tr": "Üst uç, takılan sensörler hariç.", "en": "The upper end, without the sensors you plug in."}},
     "ioVoltsMax": {"value": 5, "ofSupply": 1, "source": "wiki", "where": "Specification, analog signal detection range 0~VCC", "when": {"tr": "A0 ile A3 için, VCC 5 V iken. VCC 3,3 V ise sınır da 3,3 V’tur.", "en": "For A0 to A3 with VCC at 5 V. With VCC at 3.3 V the limit is 3.3 V too."}}
   },
-  "i2c": {"addresses": ["0x48", "0x49"], "source": "wiki"},
+  "i2c": {"addresses": ["0x48", "0x49"], "ohms": 10000, "source": "wiki"},
   "works": {
     "as": "ads1115",
     "pins": {"in": ["A0", "A1", "A2", "A3"]},

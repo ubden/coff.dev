@@ -23,10 +23,10 @@ class Desk {
     const { project } = lesson;
     const known = withChips(new Map(project.items.filter((p) => !isOwn(p.item)).map((p) => [p.item, load(p.item)])), project);
     const board = project.items.find((p) => known.get(p.item)!.kind === 'board')!;
-    const { program, problem } = build(lesson.code![lang], load(board.item), lesson.language, { files: lesson.files?.[lang], libraries: project.libraries });
+    const { program, problem } = build(lesson.code![lang], load(board.item), lesson.language, { files: lesson.files?.[lang], libraries: project.libraries, options: board.options });
     expect(problem).toBeUndefined();
     // Boards that this one talks to have a program of their own.
-    const others = project.items.flatMap((p) => (p.code ? [[p.uid, build(p.code, load(p.item), p.language, { files: p.files, libraries: project.libraries }).program!] as const] : []));
+    const others = project.items.flatMap((p) => (p.code ? [[p.uid, build(p.code, load(p.item), p.language, { files: p.files, libraries: project.libraries, options: p.options }).program!] as const] : []));
     this.rig = new Rig(new Bench(project, known, this.hands), new Map([[board.uid, program!], ...others]));
     this.board = this.rig.controllers.find((c) => c.uid === board.uid)!;
   }

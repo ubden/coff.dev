@@ -75,6 +75,7 @@ const PARTS_OF_WORLD = {
 - "goals": bir şeyin götürüleceği kareler. {"at": [x, y], "size": 60, "look": renk}. "look" varsa yalnız o renk küp oraya aittir.
 - "hills": yuvarlak tepeler. {"at": [x, y], "radius": 400, "tall": 80}. Çukur için "tall" sıfırdan küçüktür.
 - "targets": gidip gelebilen levhalar. {"at": [x, y], "size": 90, "tall": 130, "look": renk, "to": [x, y], "seconds": 12}
+- "free": yuvarlanan ve kayan şeyler. {"kind": "ball", "at": [x, y], "size": 60, "tall": 60, "grams": 50, "look": renk}. "kind": "ball" (top), "box" (kutu) ya da "can" (teneke kutu).
 Renkler: "wall" (beyaz duvar), "wood" (ahşap), "red", "blue", "green".`,
   en: `- "walls": walls and boxes. {"at": [x, y], "size": [width, depth], "turned": degrees, "tall": height, "look": color}
 - "stripes": lines on the floor. {"points": [[x, y], [x, y], …], "width": 20, "closed": true, "look": color}. Without "look" a line is black, without "closed" its ends stay apart.
@@ -83,6 +84,7 @@ Renkler: "wall" (beyaz duvar), "wood" (ahşap), "red", "blue", "green".`,
 - "goals": squares where something belongs. {"at": [x, y], "size": 60, "look": color}. With "look" only a cube of that color belongs there.
 - "hills": round hills. {"at": [x, y], "radius": 400, "tall": 80}. For a hollow "tall" is below zero.
 - "targets": boards that can go to and fro. {"at": [x, y], "size": 90, "tall": 130, "look": color, "to": [x, y], "seconds": 12}
+- "free": things that roll and slide. {"kind": "ball", "at": [x, y], "size": 60, "tall": 60, "grams": 50, "look": color}. "kind" is "ball", "box" or "can".
 Colors: "wall" (a white wall), "wood", "red", "blue", "green".`,
 };
 
@@ -132,4 +134,4 @@ export function readWorld(answer: string): Things | undefined {
 /** Longest side of anything on the floor, in millimetres. */
 const MOST = 10_000;
 /** The sizes of each kind of thing that have to be more than nothing. */
-const KINDS: Record<keyof Things, readonly string[]> = { walls: ['size', 'tall'], stripes: ['width'], lamps: ['candela'], cubes: ['size'], goals: ['size'], hills: ['radius'], targets: ['size', 'tall'] };
+const KINDS: Record<keyof Things, readonly string[]> = { walls: ['size', 'tall'], stripes: ['width'], lamps: ['candela'], cubes: ['size'], goals: ['size'], hills: ['radius'], targets: ['size', 'tall'], free: ['size', 'tall', 'grams'], areas: [], ramps: ['size', 'tall'], finds: [] };

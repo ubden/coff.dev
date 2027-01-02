@@ -8,6 +8,7 @@ import { carFrame } from './frame-car.ts';
 import { droneFrame } from './frame-drone.ts';
 import { handFrame } from './frame-hand.ts';
 import { legFrame } from './frame-legs.ts';
+import { ownFrame } from './frame-own.ts';
 import { plotterFrame } from './frame-plotter.ts';
 import { turretFrame } from './frame-turret.ts';
 import { trackFrame, wheelFrame } from './frame-wheels.ts';
@@ -28,4 +29,5 @@ export const FRAMES: Record<Body, (fit: Fit, itemOf: ItemOf) => Frame> = {
   biped: bipedFrame,
   belt: beltFrame,
   turret: turretFrame,
+  own: ownFrame,
 };

@@ -1,0 +1,785 @@
+{
+ "id": "mill-that-brakes-in-a-storm",
+ "order": 852,
+ "minutes": 50,
+ "topic": "sensors",
+ "added": "2027-01-01",
+ "title": {
+  "tr": "Fırtınada fren yapan değirmen",
+  "en": "A windmill that brakes in a storm"
+ },
+ "summary": {
+  "tr": "Bir mıknatıs turları sayar, ekran hızı gösterir; değirmen fazla hızlanınca servo frene basar.",
+  "en": "A magnet counts the turns, the display shows the speed, and when the mill gets too fast a servo puts on the brake."
+ },
+ "project": {
+  "format": 1,
+  "name": "A windmill that brakes in a storm",
+  "items": [
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "turns",
+    "item": "joy-it/ky-003",
+    "at": [
+     95.49,
+     5.46
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     125.59,
+     36.78
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 220
+    }
+   },
+   {
+    "uid": "storm",
+    "item": "generic/led-5mm",
+    "at": [
+     134.72,
+     18.76
+    ],
+    "rot": 0,
+    "props": {
+     "color": "red"
+    }
+   },
+   {
+    "uid": "speed",
+    "item": "generic/tm1637-4-digit",
+    "at": [
+     26.465,
+     79.34
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "brake",
+    "item": "towerpro/sg90",
+    "at": [
+     66,
+     -84
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "battery",
+    "item": "generic/battery-aa-4",
+    "at": [
+     122,
+     -84
+    ],
+    "rot": 180
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "uno",
+     "5V"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "uno",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "L-25"
+    ],
+    "to": [
+     "bb",
+     "R-25"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "a4"
+    ],
+    "to": [
+     "bb",
+     "L-4"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a5"
+    ],
+    "to": [
+     "bb",
+     "L+5"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "uno",
+     "D2"
+    ],
+    "to": [
+     "bb",
+     "a6"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "uno",
+     "D5"
+    ],
+    "to": [
+     "bb",
+     "a14"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "a19"
+    ],
+    "to": [
+     "bb",
+     "L-16"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "speed",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "L+2"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "speed",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "L-2"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "speed",
+     "DIO"
+    ],
+    "to": [
+     "uno",
+     "A3"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "speed",
+     "CLK"
+    ],
+    "to": [
+     "uno",
+     "A2"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "battery",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "R+17"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "battery",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "R-16"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "brake",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "R+7"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "brake",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "R-6"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "brake",
+     "Signal"
+    ],
+    "to": [
+     "uno",
+     "D9"
+    ],
+    "color": "orange"
+   }
+  ],
+  "scene": {
+   "place": "wind",
+   "jobs": {
+    "brake": {
+     "uid": "brake"
+    }
+   },
+   "alone": true
+  }
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Turu say",
+    "en": "Count the turns"
+   },
+   "text": {
+    "tr": "KY-003'ün içinde bir Hall sensörü vardır: mıknatıs yaklaşınca S pinini 0 yapar. Milin kenarına küçük bir mıknatıs yapıştır; her turda bir kez sensörün önünden geçsin.",
+    "en": "Inside the KY-003 there is a Hall sensor: it puts its pin S at 0 when a magnet comes near. Glue a small magnet to the shaft so that it goes past the sensor once in every turn."
+   },
+   "pins": [
+    [
+     "turns",
+     "S"
+    ],
+    [
+     "uno",
+     "D2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Kaçırmadan yakala",
+    "en": "Catch every one"
+   },
+   "text": {
+    "tr": "Mıknatıs saniyede on kez ve daha sık geçer. Program o sırada ekrana yazıyor olabilir. attachInterrupt, D2 düşer düşmez işi böler ve saati not eder; sonra program kaldığı yerden sürer.",
+    "en": "The magnet goes past ten times a second and more, and the program may be busy with the display just then. attachInterrupt breaks in as soon as D2 falls and notes the time. Then the program goes on where it was."
+   },
+   "pins": [
+    [
+     "uno",
+     "D2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Süreden hıza",
+    "en": "From time to speed"
+   },
+   "text": {
+    "tr": "İki geçiş arası 100 ms ise değirmen saniyede 10, dakikada 600 tur döner. Saymak yerine süreyi ölçmek hızı her turda verir.",
+    "en": "With 100 ms between two passes the mill makes 10 turns a second or 600 a minute. Measuring the time in place of counting gives the speed with every turn."
+   },
+   "pins": [
+    [
+     "speed",
+     "CLK"
+    ],
+    [
+     "speed",
+     "DIO"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Fren",
+    "en": "The brake"
+   },
+   "text": {
+    "tr": "Servo bir keçe parçasını mile bastırır: 0 derecede boşta, 90 derecede sıkı. Gücünü pilden alır. Gerçek rüzgâr türbinleri de fırtınada durur, yoksa kanatları kopar.",
+    "en": "The servo presses a piece of felt on the shaft: free at 0 degrees, tight at 90. It runs on the batteries. Real wind turbines stop in a storm too, or their blades would break off."
+   },
+   "pins": [
+    [
+     "brake",
+     "Signal"
+    ],
+    [
+     "brake",
+     "VCC"
+    ],
+    [
+     "battery",
+     "+"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Bekle ve yeniden dene",
+    "en": "Wait and try again"
+   },
+   "text": {
+    "tr": "Fren sıkılınca hız hemen düşer. Program o an freni bıraksaydı değirmen yine hızlanırdı. Bu yüzden 8 saniye bekler, sonra rüzgâra yeniden bakar.",
+    "en": "With the brake on the speed falls at once. If the program let go then, the mill would run away again. So it waits for 8 seconds before it looks at the wind again."
+   },
+   "pins": [
+    [
+     "storm",
+     "A"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <Servo.h>\n#include <TM1637Display.h>\n\nconst int MAGNET = 2;\nconst int STORM_LAMP = 5;\nconst int FREE = 0, TIGHT = 90;              // servonun açıları\nconst int TOO_FAST = 700;                    // dakikada tur\nconst unsigned long HOLD = 8000;             // ms, gerçekte 600000\n\nTM1637Display display(A2, A3);               // CLK, DIO\nServo brake;\n\nvolatile unsigned long lastPass = 0;         // mikrosaniye\nvolatile unsigned long gap = 0;\nunsigned long brakedAt = 0;\nbool braked = false;\n\nvoid pass() {                                // D2 düşünce kendiliğinden çalışır\n  unsigned long t = micros();\n  gap = t - lastPass;\n  lastPass = t;\n}\n\nint turnsPerMinute() {\n  noInterrupts();                            // iki sayı birbirini tutsun\n  unsigned long g = gap, last = lastPass;\n  interrupts();\n  if (g == 0 || micros() - last > 2000000UL) return 0;   // iki saniyedir geçmedi: duruyor\n  return 60000000UL / g;\n}\n\nvoid setBrake(bool on) {\n  braked = on;\n  brakedAt = millis();\n  brake.write(on ? TIGHT : FREE);\n  digitalWrite(STORM_LAMP, on);\n  Serial.println(on ? \"Fırtına, fren sıkıldı\" : \"Fren bırakıldı\");\n}\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(MAGNET, INPUT_PULLUP);\n  pinMode(STORM_LAMP, OUTPUT);\n  attachInterrupt(digitalPinToInterrupt(MAGNET), pass, FALLING);\n  brake.attach(9);\n  brake.write(FREE);\n  display.setBrightness(4);\n}\n\nvoid loop() {\n  int speed = turnsPerMinute();\n  if (!braked && speed > TOO_FAST) setBrake(true);\n  if (braked && millis() - brakedAt > HOLD) setBrake(false);\n\n  display.showNumberDec(speed);\n  delay(100);\n}\n",
+  "en": "#include <Servo.h>\n#include <TM1637Display.h>\n\nconst int MAGNET = 2;\nconst int STORM_LAMP = 5;\nconst int FREE = 0, TIGHT = 90;              // angles of the servo\nconst int TOO_FAST = 700;                    // turns a minute\nconst unsigned long HOLD = 8000;             // ms, 600000 for real\n\nTM1637Display display(A2, A3);               // CLK, DIO\nServo brake;\n\nvolatile unsigned long lastPass = 0;         // microseconds\nvolatile unsigned long gap = 0;\nunsigned long brakedAt = 0;\nbool braked = false;\n\nvoid pass() {                                // runs by itself when D2 falls\n  unsigned long t = micros();\n  gap = t - lastPass;\n  lastPass = t;\n}\n\nint turnsPerMinute() {\n  noInterrupts();                            // keep the two numbers together\n  unsigned long g = gap, last = lastPass;\n  interrupts();\n  if (g == 0 || micros() - last > 2000000UL) return 0;   // nothing for two seconds: it stands still\n  return 60000000UL / g;\n}\n\nvoid setBrake(bool on) {\n  braked = on;\n  brakedAt = millis();\n  brake.write(on ? TIGHT : FREE);\n  digitalWrite(STORM_LAMP, on);\n  Serial.println(on ? \"A storm, the brake is on\" : \"The brake is off\");\n}\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(MAGNET, INPUT_PULLUP);\n  pinMode(STORM_LAMP, OUTPUT);\n  attachInterrupt(digitalPinToInterrupt(MAGNET), pass, FALLING);\n  brake.attach(9);\n  brake.write(FREE);\n  display.setBrightness(4);\n}\n\nvoid loop() {\n  int speed = turnsPerMinute();\n  if (!braked && speed > TOO_FAST) setBrake(true);\n  if (braked && millis() - brakedAt > HOLD) setBrake(false);\n\n  display.showNumberDec(speed);\n  delay(100);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Mıknatısı iki tane yapsan ne değişir?",
+    "en": "What changes with two magnets?"
+   },
+   "answer": {
+    "tr": "Her turda iki geçiş olur ve program hızı iki kat sanır. Sayıyı ikiye bölmen gerekir. Karşılığında yavaş dönerken hızı iki kat çabuk öğrenirsin ve mil dengede kalır.",
+    "en": "There are two passes in each turn, and the program takes the speed for twice what it is. You have to divide by two. In return you know the speed twice as soon when it turns slowly, and the shaft stays in balance."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "turns": {
+     "sense": {
+      "field": 0
+     }
+    }
+   },
+   "run": 0.5,
+   "degrees": {
+    "brake": [
+     -1,
+     5
+    ]
+   },
+   "lit": {
+    "storm": false,
+    "speed.0a": false,
+    "speed.0b": false,
+    "speed.0c": false,
+    "speed.0d": false,
+    "speed.0e": false,
+    "speed.0f": false,
+    "speed.0g": false,
+    "speed.1a": false,
+    "speed.1b": false,
+    "speed.1c": false,
+    "speed.1d": false,
+    "speed.1e": false,
+    "speed.1f": false,
+    "speed.1g": false,
+    "speed.2a": false,
+    "speed.2b": false,
+    "speed.2c": false,
+    "speed.2d": false,
+    "speed.2e": false,
+    "speed.2f": false,
+    "speed.2g": false,
+    "speed.3a": true,
+    "speed.3b": true,
+    "speed.3c": true,
+    "speed.3d": true,
+    "speed.3e": true,
+    "speed.3f": true,
+    "speed.3g": false
+   }
+  },
+  {
+   "hold": {
+    "turns": {
+     "sense": {
+      "field": 40
+     }
+    }
+   },
+   "run": 0.05
+  },
+  {
+   "hold": {
+    "turns": {
+     "sense": {
+      "field": 0
+     }
+    }
+   },
+   "run": 0.05
+  },
+  {
+   "hold": {
+    "turns": {
+     "sense": {
+      "field": 40
+     }
+    }
+   },
+   "run": 0.05
+  },
+  {
+   "hold": {
+    "turns": {
+     "sense": {
+      "field": 0
+     }
+    }
+   },
+   "run": 0.05
+  },
+  {
+   "hold": {
+    "turns": {
+     "sense": {
+      "field": 40
+     }
+    }
+   },
+   "run": 0.05
+  },
+  {
+   "hold": {
+    "turns": {
+     "sense": {
+      "field": 0
+     }
+    }
+   },
+   "run": 0.05
+  },
+  {
+   "hold": {
+    "turns": {
+     "sense": {
+      "field": 40
+     }
+    }
+   },
+   "run": 0.05
+  },
+  {
+   "hold": {
+    "turns": {
+     "sense": {
+      "field": 0
+     }
+    }
+   },
+   "run": 0.05
+  },
+  {
+   "hold": {
+    "turns": {
+     "sense": {
+      "field": 40
+     }
+    }
+   },
+   "run": 0.05
+  },
+  {
+   "hold": {
+    "turns": {
+     "sense": {
+      "field": 0
+     }
+    }
+   },
+   "run": 0.05
+  },
+  {
+   "hold": {
+    "turns": {
+     "sense": {
+      "field": 40
+     }
+    }
+   },
+   "run": 0.05
+  },
+  {
+   "hold": {
+    "turns": {
+     "sense": {
+      "field": 0
+     }
+    }
+   },
+   "run": 0.05,
+   "degrees": {
+    "brake": [
+     -1,
+     5
+    ]
+   },
+   "lit": {
+    "storm": false,
+    "speed.1a": true,
+    "speed.1g": true,
+    "speed.1b": false
+   }
+  },
+  {
+   "hold": {
+    "turns": {
+     "sense": {
+      "field": 40
+     }
+    }
+   },
+   "run": 0.04
+  },
+  {
+   "hold": {
+    "turns": {
+     "sense": {
+      "field": 0
+     }
+    }
+   },
+   "run": 0.04
+  },
+  {
+   "hold": {
+    "turns": {
+     "sense": {
+      "field": 40
+     }
+    }
+   },
+   "run": 0.04
+  },
+  {
+   "hold": {
+    "turns": {
+     "sense": {
+      "field": 0
+     }
+    }
+   },
+   "run": 0.04
+  },
+  {
+   "hold": {
+    "turns": {
+     "sense": {
+      "field": 40
+     }
+    }
+   },
+   "run": 0.04
+  },
+  {
+   "hold": {
+    "turns": {
+     "sense": {
+      "field": 0
+     }
+    }
+   },
+   "run": 0.04
+  },
+  {
+   "hold": {
+    "turns": {
+     "sense": {
+      "field": 40
+     }
+    }
+   },
+   "run": 0.04
+  },
+  {
+   "hold": {
+    "turns": {
+     "sense": {
+      "field": 0
+     }
+    }
+   },
+   "run": 0.04
+  },
+  {
+   "hold": {
+    "turns": {
+     "sense": {
+      "field": 40
+     }
+    }
+   },
+   "run": 0.04
+  },
+  {
+   "hold": {
+    "turns": {
+     "sense": {
+      "field": 0
+     }
+    }
+   },
+   "run": 0.04
+  },
+  {
+   "hold": {
+    "turns": {
+     "sense": {
+      "field": 40
+     }
+    }
+   },
+   "run": 0.04
+  },
+  {
+   "hold": {
+    "turns": {
+     "sense": {
+      "field": 0
+     }
+    }
+   },
+   "run": 0.04,
+   "lit": {
+    "storm": true
+   }
+  },
+  {
+   "run": 3,
+   "degrees": {
+    "brake": [
+     88,
+     93
+    ]
+   },
+   "lit": {
+    "storm": true,
+    "speed.0a": false,
+    "speed.0b": false,
+    "speed.0c": false,
+    "speed.0d": false,
+    "speed.0e": false,
+    "speed.0f": false,
+    "speed.0g": false,
+    "speed.1a": false,
+    "speed.1b": false,
+    "speed.1c": false,
+    "speed.1d": false,
+    "speed.1e": false,
+    "speed.1f": false,
+    "speed.1g": false,
+    "speed.2a": false,
+    "speed.2b": false,
+    "speed.2c": false,
+    "speed.2d": false,
+    "speed.2e": false,
+    "speed.2f": false,
+    "speed.2g": false,
+    "speed.3a": true,
+    "speed.3b": true,
+    "speed.3c": true,
+    "speed.3d": true,
+    "speed.3e": true,
+    "speed.3f": true,
+    "speed.3g": false
+   }
+  },
+  {
+   "run": 6,
+   "said": "The brake is off",
+   "degrees": {
+    "brake": [
+     -1,
+     5
+    ]
+   },
+   "lit": {
+    "storm": false
+   }
+  }
+ ]
+}

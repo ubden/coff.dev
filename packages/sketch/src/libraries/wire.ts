@@ -453,6 +453,7 @@ export const WIRE: Library = {
           Object.assign(s, { out: [], open: false });
           if (stuck(m, w, s, 5)) return 5;
           const answer = w.send(m, s.address, out);
+          if (!stop) m.world.bus.stays?.();
           // The ESP32 only knows 2 when no bytes go with the address, and calls every other refusal 4. Without a stop
           // it keeps the message until requestFrom comes and says 0 in any case (Wire.cpp, esp32-hal-i2c-ng.c).
           const said = (n: number): number => (m.world.chip.family !== 'esp32' ? n : !stop ? 0 : n === 3 || (n === 2 && out.length) ? 4 : n);

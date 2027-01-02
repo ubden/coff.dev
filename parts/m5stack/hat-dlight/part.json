@@ -39,7 +39,7 @@
     "supplyVoltsMax": {"value": 3.6, "source": "datasheet", "where": "Operating conditions, VCC voltage, max 3.6 V", "when": {"tr": "Sensörün çalışma aralığının üst ucu. StickC 3,3 V verir, 5 V bağlama.", "en": "Upper end of the working range of the sensor. The StickC gives 3.3 V; do not connect 5 V."}},
     "supplyMilliamps": {"value": 0.3, "source": "page", "where": "Specification, operating current < 3.3V@0.3mA", "when": {"tr": "En çok.", "en": "At most."}}
   },
-  "i2c": {"addresses": ["0x23"], "source": "page"},
+  "i2c": {"addresses": ["0x23"], "ohms": 4700, "source": "page"},
   "senses": [
     {"id": "lux", "min": 1, "max": 65535, "source": "page"}
   ],

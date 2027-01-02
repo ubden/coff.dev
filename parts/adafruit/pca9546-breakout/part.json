@@ -65,7 +65,7 @@
     "supplyVoltsMin": {"value": 3, "source": "pinouts", "where": "Power Pins: the multiplexer chip uses 3-5 VDC", "when": {"tr": "Adafruit'in verdiği aralığın alt ucu. Çip 2,3 V'a kadar iner.", "en": "Lower end of the range Adafruit gives. The chip goes down to 2.3 V."}},
     "supplyVoltsMax": {"value": 5.5, "source": "datasheet", "where": "Section 6.3, Recommended Operating Conditions, supply voltage VCC max 5.5 V", "when": {"tr": "Çipin çalışma aralığının üst ucu.", "en": "Upper end of the working range of the chip."}}
   },
-  "i2c": {"addresses": ["0x70", "0x71", "0x72", "0x73", "0x74", "0x75", "0x76", "0x77"], "legs": ["A0", "A1", "A2"], "source": "pinouts"},
+  "i2c": {"addresses": ["0x70", "0x71", "0x72", "0x73", "0x74", "0x75", "0x76", "0x77"], "legs": ["A0", "A1", "A2"], "ohms": 10000, "source": "pinouts"},
   "works": {
     "as": "tca9548a",
     "pins": {"data": ["SD0", "SD1", "SD2", "SD3"], "clock": ["SC0", "SC1", "SC2", "SC3"], "reset": "RST"},

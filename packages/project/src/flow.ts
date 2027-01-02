@@ -18,6 +18,8 @@ export interface Part {
   joins(v: Float64Array): [number, number][];
   /** Enters what it does to small signals of any frequency near these voltages, and the noise it makes. */
   small(s: Small, v: Float64Array): void;
+  /** It entered itself for other voltages than the present ones, because those were too far along a steep curve. */
+  eased?: boolean;
 }
 
 /** Two ends with a straight line between volts and amperes: a resistor, a supply, a contact. `volts` is what it holds without current. */
@@ -282,6 +284,9 @@ export class Block implements Part {
   noise: ((amps: readonly number[], rows: readonly (readonly number[])[]) => (readonly [into: number, from: number, square: number])[]) | undefined;
   /** For small signals it is more than the straight line of its currents, as an amplifier that gets weaker the faster it has to go. */
   finer: ((s: Small, v: Float64Array) => void) | undefined;
+  /** Takes back what a step went too far along a steep curve. True when there was something to take back. */
+  ease: ((at: number[]) => boolean) | undefined;
+  eased = false;
   amps: number[];
   readonly uid: string;
   readonly pins: readonly (string | undefined)[];
@@ -304,8 +309,7 @@ export class Block implements Part {
     this.amps = this.pass(this.here(v));
   }
   /** How much each current changes with each voltage. */
-  private slopes(v: Float64Array): { amps: number[]; rows: number[][] } {
-    const at = this.here(v);
+  private slopes(at: number[]): { amps: number[]; rows: number[][] } {
     const amps = this.pass(at);
     const rows = amps.map(() => new Array<number>(at.length));
     for (let j = 0; j < at.length; j++) {
@@ -318,26 +322,28 @@ export class Block implements Part {
     return { amps, rows };
   }
   enter(m: Equations, v: Float64Array): void {
-    const { amps, rows } = this.slopes(v);
+    const at = this.here(v);
+    if (this.ease) this.eased = this.ease(at);
+    const { amps, rows } = this.slopes(at);
     for (let i = 0; i < rows.length; i++) {
       const line = m.row(this.nodes[i]!);
       let right = -amps[i]!;
       for (let j = 0; j < this.nodes.length; j++) {
         const g = rows[i]![j]!;
         line[this.nodes[j]!]! += g;
-        right += g * v[this.nodes[j]!]!;
+        right += g * at[j]!;
       }
       line[m.size]! += right;
     }
   }
   joins(v: Float64Array): [number, number][] {
-    const { rows } = this.slopes(v);
+    const { rows } = this.slopes(this.here(v));
     return rows.flatMap((row, i) => row.flatMap((g, j): [number, number][] => (i !== j && Math.abs(g) > 1e-8 ? [[this.nodes[i]!, this.nodes[j]!]] : [])));
   }
   small(s: Small, v: Float64Array): void {
     this.enter(s.still, v);
     if (this.noise) {
-      const { amps, rows } = this.slopes(v);
+      const { amps, rows } = this.slopes(this.here(v));
       for (const [into, from, square] of this.noise(amps, rows)) s.hiss(this.uid, this.nodes[into]!, this.nodes[from]!, square);
     }
     this.finer?.(s, v);

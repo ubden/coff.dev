@@ -72,7 +72,7 @@
     "supplyMilliamps": {"value": 0.15, "source": "datasheet", "where": "Section 6.5, supply current while operating at 25 °C, typical 150 µA", "when": {"tr": "Yalnız çip. Güç ışığı bunun içinde değildir.", "en": "The chip alone. The power light is not included."}},
     "ioVoltsMax": {"value": 3.3, "ofSupply": 1, "source": "hookup", "where": "Analog inputs: anything slightly beyond GND - 0.3 V to VDD + 0.3 V will damage the chip", "when": {"tr": "Girişler için, VCC 3,3 V iken: sinyal VCC'yi geçmemeli. 0,3 V fazlası kesin sınırdır.", "en": "For the inputs with VCC at 3.3 V: the signal should not pass VCC. 0.3 V more is the absolute limit."}}
   },
-  "i2c": {"addresses": ["0x48", "0x49", "0x4a", "0x4b"], "source": "product"},
+  "i2c": {"addresses": ["0x48", "0x49", "0x4a", "0x4b"], "ohms": 4700, "source": "product"},
   "works": {
     "as": "ads1015",
     "pins": {"in": ["A0", "A1", "A2", "A3"], "alert": "ALRT"},

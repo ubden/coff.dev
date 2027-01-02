@@ -1,0 +1,35 @@
+import { t } from './texts.ts';
+
+/** Words of the file tree, of the tabs and of two files next to each other. */
+export const TREE = {
+  title: t('Dosya ağacı', 'File tree'),
+  show: t('Dosya ağacını aç', 'Show the file tree'),
+  hide: t('Dosya ağacını kapat', 'Hide the file tree'),
+  hint: t('Sürükleyerek ya da Mod+X ve Mod+V ile taşı. F2 adını değiştirir, Delete siler.', 'Move files by pulling them, or with Mod+X and Mod+V. F2 renames, Delete deletes.'),
+  newFile: t('Yeni dosya', 'New file'),
+  newFolder: t('Yeni klasör', 'New folder'),
+  folderName: t('Klasörün adı', 'Name of the folder'),
+  sampleFolder: t('src', 'src'),
+  folderHint: t('Klasör, içine bir dosya gelince projeye yazılır.', 'The folder is kept with the project as soon as a file lies in it.'),
+  emptyFolder: t('boş', 'empty'),
+  notBuilt: t('derlenmez', 'not built'),
+  notBuiltWhy: t('Arduino IDE bu dosyayı burada derlemez. .ino programın yanında, .cpp programın yanında ya da src klasöründe olmalı.', 'The Arduino IDE does not build this file here. An .ino file belongs next to the program, a .cpp file next to the program or into the folder src.'),
+  notBuiltIdf: t('ESP-IDF bu dosyayı burada derlemez. Programın yanında ya da main veya components klasöründe olmalı.', 'ESP-IDF does not build this file here. It belongs beside the program, or into the folder main or components.'),
+  folderThere: t('Bu adda bir klasör ya da dosya zaten var.', 'There is a folder or a file with this name already.'),
+  moveTo: t('Şuraya taşı', 'Move to'),
+  top: t('En üst', 'Top level'),
+  cut: t('{} taşınacak. Gideceği klasörü seç ve Mod+V bas.', '{} will be moved. Choose the folder and press Mod+V.'),
+  movedTo: t('{0} taşındı: {1}', '{0} was moved to {1}'),
+  removeFolder: t('{} klasörünü içindekilerle sil', 'Delete the folder {} with everything in it'),
+  renameThis: t('{} adını değiştir', 'Rename {}'),
+  changed: t('Açtığından ya da dosyaya kaydettiğinden beri değişti', 'Changed since you opened it or saved it as a file'),
+  broken: t('İçinde hata var', 'There is a mistake in it'),
+  closed: t('{} sekmesi kapandı. Dosya duruyor.', 'The tab {} is closed. The file is still there.'),
+  closeTab: t('{} sekmesini kapat', 'Close the tab {}'),
+  // Two files
+  split: t('İki dosyayı yan yana göster', 'Show two files next to each other'),
+  second: t('İkinci dosya', 'Second file'),
+  closeSplit: t('İkinci dosyayı kapat', 'Close the second file'),
+  border: t('İki dosya arasındaki sınır', 'Border between the two files'),
+  needsTwo: t('Bunun için programın ikinci bir dosyası olmalı.', 'The program needs a second file for this.'),
+} as const;

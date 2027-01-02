@@ -1,0 +1,19 @@
+.scene-news { z-index: 2; }
+.scene-jobs { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+.scene-jobs li { display: flex; align-items: flex-end; flex-wrap: wrap; gap: 8px; }
+.scene-jobs label { flex: 1 1 170px; min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; }
+.scene-jobs label > span, .scene-pair span { display: flex; justify-content: space-between; gap: 8px; font-size: 14px; }
+.scene-jobs b { font-weight: 500; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.scene-jobs b.feels { color: var(--pick); }
+.scene-jobs em { color: var(--soft); font-style: normal; font-size: 13.5px; }
+.scene-jobs .presses { flex: none; margin: 0; }
+.scene-free summary { min-height: 34px; display: flex; align-items: center; cursor: pointer; color: var(--soft); }
+.scene-free .scene-jobs { margin-top: 6px; }
+.scene-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.scene-pair label { display: grid; gap: 4px; min-width: 0; }
+.scene-panel .check { display: flex; align-items: center; gap: 8px; min-height: 34px; cursor: pointer; }
+.scene-panel .walks { display: flex; align-items: center; gap: 8px; }
+.scene-panel .walks .dot { width: 10px; height: 10px; border-radius: 50%; }
+.scene-panel .walks em { color: var(--soft); font-style: normal; font-size: 13px; }
+.scene-panel .walks:focus { outline: 2px solid var(--pick); outline-offset: 2px; }
+.ride .sights .button { border: 1px solid var(--edge); background: var(--panel); }

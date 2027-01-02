@@ -6,6 +6,9 @@ type Board = Pick<World, 'net' | 'uid'>;
 /** Everything of this sort, by desk and board. There is one network for each desk, so that it tells the desks apart. */
 const sorts: WeakMap<Net, Map<string, unknown>>[] = [];
 
+/** This board is as new: it has kept nothing. */
+export const wipe = (net: Net, uid: string): void => sorts.forEach((desks) => desks.get(net)?.delete(uid));
+
 /** Something that a board keeps when its program changes or the power is gone, such as its files. */
 export class Lasting<T> {
   private readonly desks = new WeakMap<Net, Map<string, T>>();

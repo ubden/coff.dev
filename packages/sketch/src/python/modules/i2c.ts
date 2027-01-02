@@ -94,11 +94,13 @@ export class I2c extends Instance {
   }
   *register(m: Runner, address: number, register: number, count: number, bits: number): Steps<number[]> {
     yield* this.put(m, address, this.place(register, bits));
+    m.world.bus.stays?.();
     return yield* this.get(m, address, count);
   }
   /** Reads registers: first the number of the register, then the bytes. */
   from(m: Runner, address: number, register: number, count: number, bits = 8): number[] {
     this.send(m, address, this.place(register, bits));
+    m.world.bus.stays?.();
     return this.ask(m, address, count);
   }
   into(m: Runner, address: number, register: number, bytes: ArrayLike<number>, bits = 8): void {

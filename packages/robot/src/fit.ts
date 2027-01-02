@@ -1,15 +1,18 @@
 import { jobOf, type Item, type Point } from '@coff/catalog';
-import type { Items, Placed, Project, Seat } from '@coff/project';
+import { batteriesIn, type Battery, type Items, type Placed, type Project, type Seat } from '@coff/project';
+import { feelersOf, type Feeler } from './feelers.ts';
+import { fitOwn, type OwnFit } from './own-fit.ts';
+import { weigh, type Weight } from './weight.ts';
 
 /** The wheels of the usual kits, in millimetres. */
 export const WHEEL = { across: 65, wide: 26 } as const;
 /** From the middle of a left wheel to the middle of a right one. */
 export const TRACK = 135;
 
-/** Rolls in several ways, balances on two wheels, reaches out from where it stands, walks, moves its fingers, carries things past itself on a belt, turns a head that aims, draws on paper or flies. */
-export type Body = 'wheels' | 'tracks' | 'mecanum' | 'car' | 'balance' | 'arm' | 'legs' | 'biped' | 'hand' | 'belt' | 'turret' | 'plotter' | 'drone';
+/** Rolls in several ways, balances on two wheels, reaches out from where it stands, walks, moves its fingers, carries things past itself on a belt, turns a head that aims, draws on paper or flies, or is one that a person brought along. */
+export type Body = 'wheels' | 'tracks' | 'mecanum' | 'car' | 'balance' | 'arm' | 'legs' | 'biped' | 'hand' | 'belt' | 'turret' | 'plotter' | 'drone' | 'own';
 /** All that roll on a floor and do not have to balance. */
-export const ROLLS: ReadonlySet<Body | undefined> = new Set<Body>(['wheels', 'tracks', 'mecanum', 'car']);
+export const ROLLS: ReadonlySet<Body | undefined> = new Set<Body>(['wheels', 'tracks', 'mecanum', 'car', 'own']);
 
 /** What can be put together from the same motors. */
 const BUILDS = { wheels: 'wheels', tracks: 'tracks', mecanum: 'mecanum', balance: 'balance', plotter: 'plotter', belt: 'belt', car: 'car', arm: 'arm', biped: 'biped', hand: 'hand', four: 'legs', six: 'legs', eight: 'legs' } as const satisfies Record<string, Body>;
@@ -40,6 +43,8 @@ export const PLATES: Record<Body, Plate> = {
   turret: { front: -75, back: -235, wide: 150, up: 9 },
   plotter: { front: 110, back: -110, wide: 150, up: 9, aside: 215 },
   drone: { front: 46, back: -46, wide: 92, up: 48 },
+  // Nothing lies on it that could be seen.
+  own: { front: 60, back: -60, wide: 120, up: 40 },
 };
 /** These stand where they are, with their plate on the table beside them. */
 export const STAYS: ReadonlySet<Body | undefined> = new Set<Body>(['arm', 'hand', 'belt', 'turret', 'plotter']);
@@ -58,6 +63,10 @@ export interface Wheel {
   fastest?: number;
   /** Newton-millimetres that stop its motor at the voltage of its maker. */
   torque?: number;
+  /** A step motor, which turns just as far as it is told. */
+  exact?: true;
+  /** How large the wheel is, when it is not one of the usual kits. */
+  across?: number;
 }
 
 export type EyeKind =
@@ -87,15 +96,17 @@ export interface Eye {
   neck?: string;
   /** Hangs over a belt or below a drone and looks down. */
   down?: true;
+  /** The link of a robot of one's own that it is mounted on. */
+  link?: number;
 }
 
 /** What a servo moves: the four joints of an arm, one of the joints of a leg, a finger, an arm across a belt, the head of a turret, the front wheels of a car, or a pen. */
-export type Role = 'base' | 'shoulder' | 'elbow' | 'claw' | 'hip' | 'thigh' | 'knee' | 'foot' | 'thumb' | 'index' | 'tall' | 'ring' | 'small' | 'gate' | 'pan' | 'tilt' | 'push' | 'steer' | 'pen';
+export type Role = 'base' | 'shoulder' | 'elbow' | 'claw' | 'hip' | 'thigh' | 'knee' | 'foot' | 'thumb' | 'index' | 'tall' | 'ring' | 'small' | 'gate' | 'pan' | 'tilt' | 'push' | 'steer' | 'pen' | 'own';
 
 export interface Joint {
   uid: string;
   role: Role;
-  /** Legs are counted in pairs from the front, the left one of each pair first. */
+  /** Legs are counted in pairs from the front, the left one of each pair first. In a robot of one's own: the number of the joint. */
   leg?: number;
   /** Mounted the other way round. */
   flipped: boolean;
@@ -117,6 +128,8 @@ export interface Fit {
   wheels: Wheel[];
   joints: Joint[];
   eyes: Eye[];
+  /** What feels warmth, gas, sound, a card, a wall and the like. */
+  feelers?: readonly Feeler[];
   /** The servo that turns the first distance sensor. */
   neck?: string;
   /** The servo that puts a pen on the floor. */
@@ -127,11 +140,16 @@ export interface Fit {
   throwers?: string[];
   /** Quick motors with something that moves the air: fans that blow ahead, or the four of a drone. */
   fans?: string[];
+  /** A robot that a person brought along, and which motor turns which of its joints. */
+  own?: OwnFit;
+  /** What one on wheels weighs with everything on it. */
+  weight?: Weight;
+  batteries?: Battery[];
 }
 
 export const isWheelMotor = (item: Item): boolean => item.works?.as === 'stepper' || item.works?.as === 'servo-endless' || (item.works?.as === 'motor' && (item.works.spins?.at(-1)?.[1] ?? Infinity) <= QUICKEST);
 
-function eyeOf(item: Item): EyeKind | undefined {
+export function eyeOf(item: Item): EyeKind | undefined {
   const has = (id: string) => item.senses?.some((s) => s.id === id);
   if (item.works?.as === 'ranger') return 'sonar';
   if (has('red')) return 'colour';
@@ -283,6 +301,14 @@ const PAD = { ahead: 118, aside: -118 } as const;
 
 /** Puts a circuit together as a robot. Undefined when it has no motors that could move something and not enough servos for an arm. */
 export function fitRobot(project: Project, items: Items): Fit | undefined {
+  const fit = project.drive?.own ? fitOwn(project, items, project.drive.own) : put(project, items);
+  if (!fit) return undefined;
+  const batteries = batteriesIn(project, items);
+  const feelers = feelersOf(project, items, fit.eyes, PLATES[fit.body]);
+  return { ...fit, ...(feelers.length && { feelers }), ...(ROLLS.has(fit.body) && { weight: fit.weight ?? weigh(project, items, fit) }), ...(batteries.length && { batteries }) };
+}
+
+function put(project: Project, items: Items): Fit | undefined {
   // What lies further to the left on the desk also comes to the left on the robot.
   const parts = project.items
     .map((placed) => ({ placed, item: items.get(placed.item) }))
@@ -339,8 +365,9 @@ export function fitRobot(project: Project, items: Items): Fit | undefined {
   }
   const rolls = ROLLS.has(body);
   for (const wheel of wheels) {
-    const torque = motors.find((p) => p.placed.uid === wheel.uid)?.item.works?.draws?.torque;
-    if (torque) wheel.torque = torque;
+    const works = motors.find((p) => p.placed.uid === wheel.uid)?.item.works;
+    if (works?.draws?.torque) wheel.torque = works.draws.torque;
+    if (works?.as === 'stepper') wheel.exact = true;
   }
   return { body, build, builds, joints, wheels, eyes, ...(first ? { neck: servo } : rolls && servo && { pen: servo }), ...(rolls && quick.length > 0 && { fans: quick.map((p) => p.placed.uid) }) };
 }

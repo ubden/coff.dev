@@ -24,6 +24,17 @@ interface Moment {
   year: number;
 }
 
+/** A clock as a project keeps it. */
+export interface ClockState {
+  /** Seconds since 2000-01-01 on the clock. */
+  seconds: number;
+  /** Number of the first day in the week, as the program counts. */
+  day: number;
+  still: boolean;
+  memory: number[];
+  flags: readonly boolean[];
+}
+
 /** A chip that counts the time. It goes on counting with the coin cell on its module while the supply is off. */
 abstract class ClockChip extends BusChip {
   /** Seconds since 2000-01-01, and the moment at which that was so. */
@@ -66,6 +77,32 @@ abstract class ClockChip extends BusChip {
     this.still = still;
   }
 
+  /** What else the coin cell holds up: some places of its memory, and a few things that are so or not so. */
+  protected abstract readonly memory: Uint8Array;
+  protected abstract flags: readonly boolean[];
+
+  /** As it stands now, for a project that keeps it. Undefined: nothing of it lasts without the supply. */
+  save(): ClockState | undefined {
+    return this.used ? { seconds: this.now, day: this.first, still: this.still, memory: [...this.memory], flags: [...this.flags] } : undefined;
+  }
+  /** Goes on from there. `away`: seconds that went by meanwhile, in which the coin cell kept it going. */
+  load(s: ClockState, away: number): void {
+    this.used = true;
+    this.still = s.still;
+    this.seconds = s.seconds + (s.still ? 0 : Math.max(0, Math.floor(away)));
+    this.at = this.site.now();
+    this.first = s.day % 7;
+    this.memory.set(s.memory.slice(0, this.memory.length));
+    this.flags = s.flags;
+  }
+
+  /** The coin cell was out. */
+  forget(): void {
+    this.used = this.still = false;
+    this.memory.fill(0);
+    this.start();
+  }
+
   /** Takes over the time of the same chip on a desk that is not there any more. */
   protected follow(before: ClockChip): void {
     this.seconds = before.now;
@@ -90,9 +127,15 @@ const UNSET: Text = {
 /** The clock DS1307 with 56 bytes of memory that also live from the coin cell. */
 export class Ds1307 extends ClockChip {
   /** The first seven places are the time, which is worked out when somebody reads it. */
-  private readonly memory = new Uint8Array(CELLS);
+  protected readonly memory = new Uint8Array(CELLS);
   private pointer = 0;
   private twelve = false;
+  protected get flags(): readonly boolean[] {
+    return [this.twelve];
+  }
+  protected set flags([twelve]: readonly boolean[]) {
+    this.twelve = !!twelve;
+  }
   /** Second at which a program first read the time of a clock that stands still. */
   private asked: number | undefined;
 
@@ -400,6 +443,19 @@ abstract class PcfClock extends ClockChip {
     this.follow(before);
     this.memory.set(before.memory);
     this.doubt = before.doubt;
+    this.watched = Math.floor(this.now / 60);
+  }
+  protected get flags(): readonly boolean[] {
+    return [this.doubt];
+  }
+  protected set flags([doubt]: readonly boolean[]) {
+    this.doubt = !!doubt;
+  }
+  override save(): ClockState | undefined {
+    return this.lives ? super.save() : undefined;
+  }
+  override load(s: ClockState, away: number): void {
+    super.load(s, away);
     this.watched = Math.floor(this.now / 60);
   }
   /** It counts on from the coin cell while the supply is off. */

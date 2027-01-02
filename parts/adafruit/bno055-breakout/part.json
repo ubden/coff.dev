@@ -70,7 +70,7 @@
     "supplyVoltsMax": {"value": 5, "source": "pinouts", "where": "Power Pins, VIN: 3.3-5.0 V power supply input"},
     "supplyMilliamps": {"value": 12.3, "source": "bosch", "where": "Table 0-1, page 13, total supply current, normal mode at 9DOF, 100 Hz, max 12.3 mA", "when": {"tr": "En çok, bütün sensörler çalışırken. Yalnız çip.", "en": "At most, with all sensors running. The chip alone."}}
   },
-  "i2c": {"addresses": ["0x28", "0x29"], "legs": ["ADR"], "source": "bosch"},
+  "i2c": {"addresses": ["0x28", "0x29"], "legs": ["ADR"], "ohms": 10000, "source": "bosch"},
   "senses": [{"id": "roll"}, {"id": "pitch"}, {"id": "heading"}, {"id": "spin"}, {"id": "celsius"}, {"id": "shaking"}],
   "works": {"as": "bno055", "pins": {"reset": "RST", "out": "INT"}, "source": "bosch", "where": "Table 4-2 Register Map Page 0, Table 3-3 Operating modes, Tables 3-11 to 3-37 data formats"},
   "guide": [

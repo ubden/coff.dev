@@ -1,0 +1,44 @@
+/* The window for models of makers: the text on the left, the part on the right */
+.model-dialog .lead { margin: 4px 0 14px; font-size: 15px; }
+.model-body { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 22px; align-items: start; }
+.model-ways { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-height: 36px; margin-bottom: 8px; }
+.model-ways label { margin-right: auto; color: var(--soft); font-size: 14px; }
+.model-text textarea { display: block; width: 100%; min-height: 150px; padding: 10px 12px; border: 1px solid var(--edge); border-radius: 10px; background: var(--deep); font: 400 13px/19px var(--mono); resize: vertical; }
+.model-text .note, .model-said { margin: 12px 0 0; }
+.model-said h3 { display: flex; align-items: center; gap: 7px; margin: 0; font-size: 15px; }
+.model-said.bad h3 .icon { color: var(--danger); }
+.model-said p { margin: 4px 0 0; color: var(--soft); font-size: 14px; }
+.model-said summary { cursor: pointer; color: var(--soft); font-size: 14px; }
+.model-said ul { display: grid; gap: 7px; max-height: 190px; margin: 9px 0 0; overflow: hidden auto; }
+.model-said li { display: grid; grid-template-columns: 74px minmax(0, 1fr); gap: 8px; align-items: baseline; font-size: 14px; line-height: 1.45; }
+.model-said li button { padding: 2px 0; color: var(--pick); font-weight: 500; text-align: left; }
+.model-said li button:hover { text-decoration: underline; }
+.model-said li span { overflow-wrap: anywhere; }
+
+.model-part { display: grid; gap: 14px; }
+.model-part .quiet { margin: 0 0 6px; font-size: 14px; }
+.model-part input { width: 100%; height: 34px; padding: 0 9px; border: 1px solid var(--edge); border-radius: 8px; background: var(--deep); }
+.model-part input[aria-invalid='true'] { border-color: var(--danger); }
+.model-list { display: grid; gap: 2px; max-height: 176px; margin-top: 6px; overflow: hidden auto; }
+.model-list button { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; width: 100%; padding: 5px 9px; border-radius: 7px; text-align: left; font-size: 14px; }
+.model-list button:hover { background: var(--raised); }
+.model-list button[aria-pressed='true'] { background: var(--edge); }
+.model-list b { min-width: 0; font-weight: 500; overflow-wrap: anywhere; }
+.model-list span { flex: none; color: var(--soft); font-size: 13px; }
+.model-part .chip-picture { padding: 8px; border: 1px solid var(--edge); border-radius: 12px; background: var(--mat); }
+.model-part .chip-picture text { fill: var(--text); }
+.model-part figcaption { color: var(--soft); font-size: 14px; }
+.model-part fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+.model-part legend { padding: 0; font-weight: 500; }
+.model-legs { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 8px; max-height: 190px; overflow: hidden auto; }
+.model-legs label { display: grid; gap: 3px; }
+.model-legs span { color: var(--soft); font-size: 13px; }
+.model-legs input { font: 400 13.5px var(--mono); }
+.model-do { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.own-make + .own-make { margin-top: -2px; }
+
+@media (max-width: 760px) {
+  .model-body { grid-template-columns: minmax(0, 1fr); }
+  .model-text textarea, .model-part input { font-size: 16px; line-height: 22px; }
+}

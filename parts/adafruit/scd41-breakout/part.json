@@ -60,7 +60,7 @@
     "ioVoltsMax": {"value": 5, "ofSupply": 1, "source": "pinouts", "where": "Jumpers: the SCD-4x can run from 3 to 5V DC, for both power and I2C data/logic", "when": {"tr": "SCL ve SDA için, VIN 5 V iken. VIN'e 3,3 V verdiysen sinyal de 3,3 V olmalı.", "en": "For SCL and SDA with VIN at 5 V. If VIN gets 3.3 V, the signals should be 3.3 V too."}},
     "supplyMilliampsPeak": {"value": 205, "source": "datasheet", "where": "Table 4, peak supply current at 3.3 V, max 205 mA", "when": {"tr": "Işık kaynağı yandığı kısa anda, 3,3 V'ta en çok. Zayıf bir besleme bu anda düşer.", "en": "For the short moment when the light source is on, at 3.3 V, at most. A weak supply drops at this moment."}}
   },
-  "i2c": {"addresses": ["0x62"], "source": "pinouts"},
+  "i2c": {"addresses": ["0x62"], "ohms": 10000, "source": "pinouts"},
   "senses": [{"id": "co2", "min": 400, "max": 5000, "source": "datasheet"}, {"id": "celsius"}, {"id": "humidity"}],
   "works": {"as": "scd4x", "source": "datasheet", "where": "Section 3: Table 9 overview of commands, sections 3.5 to 3.10, checksum in section 3.11"},
   "guide": [

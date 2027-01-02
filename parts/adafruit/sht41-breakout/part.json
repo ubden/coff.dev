@@ -56,7 +56,7 @@
     "ioVoltsMax": {"value": 5, "ofSupply": 1, "source": "pinouts", "where": "I2C Logic Pins, SCL and SDA: level shifted so you can use 3-5V logic, 10K pullup on this pin", "when": {"tr": "SCL ve SDA için, VIN 5 V iken. VIN'e 3,3 V verdiysen sinyal de 3,3 V olmalı.", "en": "For SCL and SDA with VIN at 5 V. If VIN gets 3.3 V, the signals should be 3.3 V too."}},
     "supplyMilliampsPeak": {"value": 100, "source": "datasheet", "where": "Table 4, supply current with the heater at 200 mW, max 100 mA", "when": {"tr": "En güçlü ısıtma açıkken, en çok 1 saniye.", "en": "While the strongest heating is on, for 1 second at most."}}
   },
-  "i2c": {"addresses": ["0x44"], "source": "pinouts"},
+  "i2c": {"addresses": ["0x44"], "ohms": 10000, "source": "pinouts"},
   "senses": [{"id": "celsius"}, {"id": "humidity"}],
   "works": {"as": "sht4x", "source": "datasheet", "where": "Table 8 overview of commands, section 4.4 checksum, section 4.6 conversion of the signal output"},
   "guide": [

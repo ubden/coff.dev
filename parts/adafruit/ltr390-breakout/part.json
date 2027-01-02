@@ -55,7 +55,7 @@
     "supplyVoltsMax": {"value": 5, "source": "pinouts", "where": "Power Pins, VIN: 3-5VDC", "when": {"tr": "VIN pini için, çalışma aralığının üst ucu.", "en": "For the VIN pin, upper end of the working range."}},
     "supplyMilliamps": {"value": 0.11, "source": "datasheet", "where": "4.3 Electrical Specifications, ALS active mode current, typical 110 µA", "when": {"tr": "Yalnız çip. Karttaki güç ışığı buna eklenir.", "en": "The chip alone. The power light on the board comes on top."}}
   },
-  "i2c": {"addresses": ["0x53"], "source": "datasheet"},
+  "i2c": {"addresses": ["0x53"], "ohms": 10000, "source": "datasheet"},
   "senses": [{"id": "uv"}, {"id": "lux"}],
   "works": {"as": "ltr390", "pins": {"out": "INT"}, "source": "datasheet", "where": "6. Register Set and 7. ALS/UVI Formula"},
   "guide": [

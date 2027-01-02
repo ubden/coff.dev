@@ -38,7 +38,7 @@
     "supplyMilliamps": {"value": 10.99, "source": "page", "where": "Specification, working mode DC 5.02V@10.99mA", "when": {"tr": "Ölçerken, bütün modül.", "en": "The whole unit while it measures."}},
     "supplyMilliampsPeak": {"value": 40, "source": "datasheet", "where": "Table 9, active ranging average consumption, note 4: peak current 40 mA", "when": {"tr": "Lazer yandığı kısa anda yalnız sensör.", "en": "The sensor alone for the short moment when its laser is on."}}
   },
-  "i2c": {"addresses": ["0x29"], "source": "page"},
+  "i2c": {"addresses": ["0x29"], "ohms": 4700, "source": "page"},
   "senses": [
     {"id": "centimetres", "min": 3, "max": 200, "source": "page"}
   ],

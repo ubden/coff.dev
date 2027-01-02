@@ -1,6 +1,6 @@
 import { allProps, BLEED, drawItem, toCanvas, toSvg, type Op, type Point } from '@coff/catalog';
-import { deskBox, namesOf, pinDirection, standsIn, toDesk, type End, type Items, type Project } from '@coff/project';
-import { WIRE_TONES, wirePoints } from './wire.ts';
+import { deskBox, namesOf, standsIn, wayOf, type Items, type Project } from '@coff/project';
+import { along, WIRE_TONES, wireLines } from './wire.ts';
 
 export type Ground = 'dark' | 'white' | 'none';
 
@@ -47,18 +47,13 @@ export function drawSheet(project: Project, items: Items, { lang, ground = 'dark
     ops.push({ op: 'group', at: [p.at[0] + w / 2, p.at[1] + h / 2], rot: p.rot, ops: [{ op: 'group', at: [-w / 2, -h / 2], rot: 0, ops: drawItem(item, allProps(item, p.props), still?.has(p.uid)) }] });
   }
 
-  const spot = ([uid, pinId]: End): { at: Point; out: number | undefined } | undefined => {
-    const p = project.items.find((i) => i.uid === uid);
-    const item = p && items.get(p.item);
-    const pin = item?.pins.find((x) => x.id === pinId);
-    return p && item && pin ? { at: toDesk(p, item, pin.at), out: pinDirection(p, pin) } : undefined;
-  };
   const reach: Point[] = [];
+  const lines = wireLines(project, items);
   for (const wire of project.wires) {
-    const [a, b] = [spot(wire.from), spot(wire.to)];
-    if (!a || !b) continue;
-    const points = wirePoints(a.at, b.at, a.out, b.out);
-    reach.push(...points);
+    const points = lines.get(wire.id);
+    if (!points) continue;
+    // Names keep away from long straight lines as they do from a curve with its many points.
+    reach.push(...points, ...(wayOf(project, wire) === 'square' ? along(points, 4, 4) : []));
     wires.set(wire.id, points);
     ops.push(...wireOps(points, WIRE_TONES[wire.color] ?? WIRE_TONES.green!));
   }

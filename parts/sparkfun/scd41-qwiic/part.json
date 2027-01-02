@@ -48,7 +48,7 @@
     "supplyMilliampsPeak": {"value": 205, "source": "hookup", "where": "Hardware Overview, SCD4X: max of 205mA@3.3V", "when": {"tr": "Işık kaynağı yandığı kısa anda en çok. Uno'nun 3,3 V pini bu kadarını veremez.", "en": "At most, for the short moment when the light source is on. The 3.3 V pin of an Uno cannot give that much."}},
     "ioVoltsMax": {"value": 5.5, "ofSupply": 1, "source": "datasheet", "where": "Table 4, input high level voltage, at most 1 x VDD", "when": {"tr": "SCL ve SDA için. Sinyal, 3V3 pinine verdiğin gerilimi geçmemeli.", "en": "For SCL and SDA. The signals should not go above the voltage you give to 3V3."}}
   },
-  "i2c": {"addresses": ["0x62"], "source": "hookup"},
+  "i2c": {"addresses": ["0x62"], "ohms": 2200, "source": "hookup"},
   "senses": [{"id": "co2", "min": 400, "max": 5000, "source": "datasheet"}, {"id": "celsius"}, {"id": "humidity"}],
   "works": {"as": "scd4x", "source": "datasheet", "where": "Section 3: Table 9 overview of commands, sections 3.5 to 3.10, checksum in section 3.11"},
   "guide": [

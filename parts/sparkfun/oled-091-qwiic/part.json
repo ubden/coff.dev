@@ -43,7 +43,7 @@
     "supplyVoltsMax": {"value": 3.3, "source": "product", "where": "Features & Specs, operating voltage 3.3V", "when": {"tr": "Üreticinin istediği tek değer. 5 V verme.", "en": "The only value the maker asks for. Do not give it 5 V."}},
     "supplyMilliamps": {"value": 23, "source": "display", "where": "Page 8, DC Characteristics, operating current for VBAT max 23.0 mA, typical 18.0 mA; note 8: 100% display area turned on", "when": {"tr": "Bütün noktalar yanarken en çok. Az nokta yanarsa çok daha az çeker.", "en": "At most, with all dots lit. With few dots lit it draws much less."}}
   },
-  "i2c": {"addresses": ["0x3c"], "source": "product"},
+  "i2c": {"addresses": ["0x3c"], "ohms": 4700, "source": "product"},
   "works": {
     "as": "ssd1306",
     "source": "display",

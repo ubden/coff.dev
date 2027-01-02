@@ -335,7 +335,7 @@ export function buildMover(kit: Kit): boolean {
       };
       chip.ring = settle;
       // From above the arm goes against the clock while the angle grows, and stands straight up in the middle.
-      chip.turn = () => ({ turn: degrees / 2 - place(), shows: place() });
+      chip.turn = () => ({ turn: degrees / 2 - place(), shows: place(), ...(memory[5]! >= 0 && { goal: memory[2]! }) });
       return true;
     }
     case 'fuse':

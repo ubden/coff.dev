@@ -212,7 +212,7 @@
     "supplyVoltsMax": {"value": 5.5, "source": "datasheet", "where": "Recommended operating conditions, supply voltage VCC max 5.5 V", "when": {"tr": "Çipin çalışma aralığının üst ucu. Takılan sensörlere de aynı gerilim gider, onların sınırına bak.", "en": "Upper end of the working range of the chip. The sensors get the same voltage, so check their limits."}},
     "supplyMilliamps": {"value": 0.05, "source": "datasheet", "where": "Electrical characteristics, ICC, operating mode, 400 kHz, 5.5 V, typical 50 µA", "when": {"tr": "Yalnız çip, kartınla konuşurken. Takılan sensörlerin akımı buna eklenir.", "en": "The chip alone while it talks. The current of the sensors comes on top."}}
   },
-  "i2c": {"addresses": ["0x70", "0x71", "0x72", "0x73", "0x74", "0x75", "0x76", "0x77"], "source": "datasheet"},
+  "i2c": {"addresses": ["0x70", "0x71", "0x72", "0x73", "0x74", "0x75", "0x76", "0x77"], "ohms": 4700, "source": "datasheet"},
   "works": {
     "as": "tca9548a",
     "pins": {"data": ["SD0", "SD1", "SD2", "SD3", "SD4", "SD5", "SD6", "SD7"], "clock": ["SC0", "SC1", "SC2", "SC3", "SC4", "SC5", "SC6", "SC7"], "reset": "RST"},

@@ -105,7 +105,7 @@
     "ioVoltsMax": {"value": 5.5, "source": "wiki", "where": "Precautions: the maximum voltage must not exceed 5.5V", "when": {"tr": "Yalnız VCC de 5,5 V iken. Girişler VCC’nin üstüne çıkmamalı.", "en": "Only with VCC at 5.5 V as well. The inputs must not rise above VCC."}},
     "inputHighVoltsMin": {"value": 3.5, "ofSupply": 0.7, "source": "datasheet", "where": "Page 3, digital input, VIH 0.7 VDD", "when": {"tr": "SDA ve SCL için, VCC 5 V iken.", "en": "For SDA and SCL, with VCC at 5 V."}}
   },
-  "i2c": {"addresses": ["0x48", "0x49", "0x4a", "0x4b"], "source": "sch"},
+  "i2c": {"addresses": ["0x48", "0x49", "0x4a", "0x4b"], "ohms": 4700, "source": "sch"},
   "works": {"as": "ads1115", "pins": {"in": ["A0", "A1", "A2", "A3"]}, "source": "datasheet", "where": "Register map"},
   "guide": [
     {"text": {"tr": "Kırmızı teli kartının sinyal gerilimine bağla: Uno kartında 5V, ESP32 ya da Pico kartında 3V3. Siyah tel GND pinine gider.", "en": "Connect the red wire to the signal voltage of your board: 5V on an Uno, 3V3 on an ESP32 or Pico. The black wire goes to GND."}, "pins": ["VCC", "GND"]},

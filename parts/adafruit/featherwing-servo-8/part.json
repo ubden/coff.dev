@@ -156,7 +156,7 @@
     "ioMilliampsMax": {"value": 25, "source": "datasheet", "where": "Page 37, table 13, limiting values, output current on pin LEDn, max 25 mA", "when": {"tr": "Her PWM çıkışı için kesin üst sınır. Karttaki 220 Ω direnç akımı zaten bunun altında tutar.", "en": "The absolute upper edge for each PWM output. The 220 Ω resistor on the board keeps the current below it anyway."}},
     "ioVoltsMax": {"value": 5.5, "source": "datasheet", "where": "Page 37, table 13, limiting values, voltage on an input/output pin, max 5.5 V", "when": {"tr": "SDA ve SCL için kesin üst sınır, çalışma değeri değil.", "en": "The absolute upper edge for SDA and SCL, not a working value."}}
   },
-  "i2c": {"addresses": ["0x40", "0x41", "0x42", "0x43"], "source": "pinouts"},
+  "i2c": {"addresses": ["0x40", "0x41", "0x42", "0x43"], "ohms": 10000, "source": "pinouts"},
   "works": {
     "as": "pca9685",
     "pins": {"out": ["PWM0", "PWM1", "PWM2", "PWM3", "PWM4", "PWM5", "PWM6", "PWM7"]},

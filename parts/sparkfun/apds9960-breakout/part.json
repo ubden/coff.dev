@@ -68,7 +68,7 @@
     "inputHighVoltsMin": {"value": 1.26, "source": "datasheet", "where": "Operating characteristics, SCL, SDA input high voltage VIH, min", "when": {"tr": "SDA ve SCL pinleri.", "en": "SDA and SCL."}},
     "ioVoltsMax": {"value": 3.8, "source": "datasheet", "where": "Absolute maximum ratings, input voltage range, max", "when": {"tr": "Çipin bozulmadan dayandığı en üst uç. Normalde 3,3 V sinyal ver.", "en": "The very edge the chip survives. Normally give it 3.3 V signals."}}
   },
-  "i2c": {"addresses": ["0x39"], "source": "product"},
+  "i2c": {"addresses": ["0x39"], "ohms": 10000, "source": "product"},
   "senses": [{"id": "centimetres", "max": 20, "start": 10, "source": "guide"}, {"id": "lux"}, {"id": "red"}, {"id": "green"}, {"id": "blue"}],
   "works": {"as": "apds9960", "source": "datasheet", "where": "Register set and proximity characteristics"},
   "guide": [

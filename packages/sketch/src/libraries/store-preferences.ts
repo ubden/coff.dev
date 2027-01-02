@@ -12,6 +12,12 @@ const LONGEST = 15;
 /** Places for values in the part of the flash that is meant for them: five pages of 126, each place with 32 bytes. */
 export const PLACES = 630;
 const PLACE = 32;
+/** The same with the partition table of this board. Undefined: it has no such part. */
+function placesIn({ world }: Machine): number | undefined {
+  const { table } = world.chip.set ?? {};
+  const part = table?.find((p) => p.type === 'data' && p.sub === 'nvs');
+  return table ? part && Math.floor(part.size / 4096) * 126 : PLACES;
+}
 
 /** What programs call Preferences: values with a name that stay when the power is gone. */
 class Preferences {
@@ -37,6 +43,10 @@ class Preferences {
   begin(m: Machine, name: string, readOnly: boolean): number {
     takes(m, 0, 200);
     if (this.open.has(m) || !this.fits(m, name)) return 0;
+    if (!placesIn(m)) {
+      m.world.note('no nvs', 'Belleğin paylaşımında nvs alanı yok, bu yüzden hiçbir değer saklanmıyor. partitions.csv dosyasına nvs, data, nvs, 0x9000, 0x5000, satırını ekle.', 'The partition table has no nvs area, so no value is stored. Add the line nvs, data, nvs, 0x9000, 0x5000, to partitions.csv.');
+      return 0;
+    }
     // Only a program that may write makes a new group.
     if (readOnly && !flashOf(m.world).groups.has(name)) return 0;
     this.open.set(m, { name, readOnly });
@@ -93,7 +103,7 @@ class Preferences {
   free(m: Machine): number {
     let used = 0;
     for (const group of flashOf(m.world).groups.values()) for (const kept of [undefined, ...group.values()]) used += kept ? placesOf(kept) : 1;
-    return Math.max(0, PLACES - used);
+    return Math.max(0, placesIn(m)! - used);
   }
 }
 

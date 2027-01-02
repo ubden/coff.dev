@@ -1,6 +1,7 @@
 import { takes } from '../core.ts';
 import type { LibClass, Library } from '../library.ts';
 import { FnRef, Ref, type Machine } from '../machine.ts';
+import { extraFree } from '../psram.ts';
 import { readSamples, sampleBytes, SoundIn, SoundOut, writeSamples, type SoundShape } from '../sound.ts';
 import { isNum, type Type } from '../types.ts';
 import type { SoundLines } from '../wiring.ts';
@@ -180,7 +181,7 @@ const ESP_CLASS: LibClass = {
       if (!s.into) return s.read(m, 0, () => 0);
       const { rate, bits, sides } = s.into.shape;
       const count = seconds * rate * sampleBytes(bits) * sides;
-      const room = (m.world.chip.psram ?? 0) || 180_000;
+      const room = extraFree(m) || 180_000;
       if (count + 44 > room) {
         const kb = Math.ceil(count / 1024);
         m.world.note('sound room', `Kayıt belleğe sığmıyor: ${kb} KB gerekiyor. Süreyi ya da örnek hızını düşür, ek belleği (PSRAM) olan bir kart seç ya da sesi parça parça hafıza kartına yaz.`, `The recording does not fit into the memory: it needs ${kb} KB. Record for a shorter time or with fewer samples, choose a board with extra memory (PSRAM), or write the sound on a memory card piece by piece.`);

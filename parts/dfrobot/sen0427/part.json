@@ -57,7 +57,7 @@
     "supplyMilliamps": {"value": 5, "source": "wiki", "where": "Specification, operating current <5mA", "when": {"tr": "En çok.", "en": "At most."}},
     "ioVoltsMax": {"value": 5, "ofSupply": 1, "source": "sch", "where": "4.7 kΩ resistors from SCL, SDA and INT to VCC", "when": {"tr": "SCL ve SDA için, VCC 5 V iken. VCC’ye 3,3 V verdiysen sinyal de 3,3 V olmalı.", "en": "For SCL and SDA with VCC at 5 V. If VCC gets 3.3 V, the signals should be 3.3 V too."}}
   },
-  "i2c": {"addresses": ["0x29"], "source": "wiki"},
+  "i2c": {"addresses": ["0x29"], "ohms": 4700, "source": "wiki"},
   "senses": [
     {"id": "centimetres", "min": 0.5, "max": 20, "start": 5, "source": "wiki"},
     {"id": "lux"}

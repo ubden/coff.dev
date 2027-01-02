@@ -2,15 +2,20 @@ import { senseOf, type Point, type SenseName } from '@coff/catalog';
 import type { Cube } from '@coff/project';
 import { aimsOf, faceOf, walk, type Aim } from './aims.ts';
 import { Cover } from './cover.ts';
-import { PLATES, type Eye, type Fit, type Lamp, type Wheel } from './fit.ts';
+import { PLATES, STAYS, type Eye, type Fit, type Lamp, type Wheel } from './fit.ts';
+import { Heap, type Mover } from './heap.ts';
+import { isLidar } from './noise.ts';
 import { blockAt, keep, looseOf, settle, type Loose } from './cubes.ts';
 import { fenceOf, type Place } from './places.ts';
 import { awayFrom, blockOf, degrees, radians, rayAt, type Block, type Hit } from './shapes.ts';
+import { Grounds, railsOf, rampAt, standsOf, steepOf } from './yard.ts';
 
 /** What a sensor on the robot notices: values of its senses, or the light on a light sensor from 0 to 1. */
 export interface Reading {
   sense?: Partial<Record<SenseName, number>>;
   turned?: number;
+  /** Contacts that are closed, by their place in the list. */
+  closed?: readonly number[];
 }
 
 export interface Pose {
@@ -40,6 +45,8 @@ export interface Motors {
 const ECHO = Math.cos(radians(45));
 /** Half of the angle in which a distance sensor notices something. */
 export const CONE = { sonar: 15, beam: 12.5 } as const;
+/** A lidar looks along a beam that is only 2 degrees wide. */
+export const coneOf = ({ kind, item }: Eye): number => (kind === 'beam' && isLidar(item) ? 1 : CONE[kind as 'sonar' | 'beam']);
 /** Percent of the light that the floor and the line send back. */
 const FLOOR = 90;
 const LINE = 5;
@@ -92,10 +99,14 @@ export abstract class Robot {
   way = 0;
   cubes: Loose[];
   aims: Aim[];
+  /** Balls, boxes and cans. */
+  heap: Heap | undefined;
   /** Lamps by their number that something has put out. */
   readonly dark = new Set<number>();
   /** Dust or grass, for one that rolls over it. */
   cover: Cover | undefined;
+  /** Carpet, ice and the like. */
+  readonly soil: Grounds | undefined;
   /** What stands still, and that together with what moves. */
   protected fixed: Block[];
   protected blocks: Block[];
@@ -106,9 +117,12 @@ export abstract class Robot {
     const [x, y, turned] = place.start;
     this.start = { x, y, a: radians(turned) };
     this.pose = { ...this.start };
-    this.fixed = this.blocks = [...(place.open ? [] : fenceOf(place)), ...place.walls].map(blockOf);
+    this.fixed = this.blocks = [...(place.open ? [] : fenceOf(place)), ...place.walls, ...(place.ramps ?? []).flatMap(railsOf), ...standsOf(place.finds)].map(blockOf);
     this.cubes = (place.cubes ?? []).map(looseOf);
     this.aims = aimsOf(place);
+    this.soil = place.areas?.length ? new Grounds(place.areas) : undefined;
+    if (place.free?.length) this.heap = new Heap(place.free);
+    if (this.heap && this.soil) this.heap.soil = this.soil;
     if (place.cover) this.cover = new Cover(place, this.fixed);
     this.lead();
   }
@@ -118,6 +132,9 @@ export abstract class Robot {
     const { start } = this;
     if (!earlier || earlier.fit.body !== this.fit.body || earlier.place.id !== this.place.id) return;
     if (earlier.place.cubes === this.place.cubes) this.cubes = earlier.cubes;
+    if (earlier.place.free === this.place.free) this.heap = earlier.heap;
+    if (this.heap) this.heap.soil = this.soil;
+    if (earlier.soil) this.soil?.adopt(earlier.soil);
     this.aims = this.aims.map((aim) => earlier.aims.find((a) => a.target === aim.target) ?? aim);
     if (earlier.start.x !== start.x || earlier.start.y !== start.y || earlier.start.a !== start.a) return;
     this.pose = { ...earlier.pose };
@@ -131,6 +148,11 @@ export abstract class Robot {
     this.collide();
   }
 
+  /** All that stands in the way, as far as it is no loose thing. */
+  get obstacles(): readonly Block[] {
+    return this.blocks;
+  }
+
   /** Moves the targets that move and puts all of them in the way. */
   protected lead(): void {
     if (!this.aims.length) return;
@@ -142,6 +164,9 @@ export abstract class Robot {
   reset(): void {
     this.pose = { ...this.start };
     this.cubes = (this.place.cubes ?? []).map(looseOf);
+    if (this.place.free?.length) this.heap = new Heap(this.place.free);
+    if (this.heap) this.heap.soil = this.soil;
+    this.soil?.went();
     this.trail.length = 0;
     this.marks++;
     this.way = this.pace = this.spin = this.drift = 0;
@@ -156,6 +181,7 @@ export abstract class Robot {
   run(seconds: number, motors: Motors): void {
     const before = { ...this.pose };
     this.move(seconds, motors);
+    this.stir(seconds);
     this.time += seconds;
     this.lead();
     keep(this.cubes, this.blocks, this.place.size);
@@ -170,6 +196,31 @@ export abstract class Robot {
   }
 
   protected abstract move(seconds: number, motors: Motors): void;
+
+  /** Lets what lies loose on the floor roll on. One with wheels does that itself, because the things push back. */
+  protected stir(seconds: number): void {
+    const { body } = this.fit;
+    const { front, back, wide } = PLATES[body];
+    const mover: Mover | undefined = STAYS.has(body) || body === 'drone' ? undefined : { ...this.pose, middle: (front + back) / 2, half: [(front - back) / 2, wide / 2], round: 12 };
+    this.heap?.run(seconds, this.blocks, this.cubes, this.place.size, !!this.place.open, this.steep, mover);
+  }
+
+  /** How steep the floor is here, along x and y. Undefined when all of it is flat. */
+  protected get steep(): ((x: number, y: number) => Point) | undefined {
+    const { hills = [], ramps = [] } = this.place;
+    if (!hills.length && !ramps.length) return undefined;
+    return (x, y) => {
+      let [sx, sy] = steepOf(ramps, x, y);
+      for (const { at, radius, tall } of hills) {
+        const [dx, dy] = [x - at[0], y - at[1]];
+        const away = Math.sqrt(dx * dx + dy * dy);
+        if (!away || away >= radius) continue;
+        const falls = (-tall * Math.PI * Math.sin((away / radius) * Math.PI)) / (2 * radius * away);
+        [sx, sy] = [sx + falls * dx, sy + falls * dy];
+      }
+      return [sx, sy];
+    };
+  }
 
   /** How much of what stops them holds each of its motors back just now, in percent. */
   readonly loads = new Map<string, number>();
@@ -205,6 +256,7 @@ export abstract class Robot {
   put(x: number, y: number, a = this.pose.a): void {
     this.pose = { x, y, a };
     this.collide();
+    this.soil?.went();
     this.trail.length = 0;
     this.marks++;
   }
@@ -213,6 +265,11 @@ export abstract class Robot {
   putCube(index: number, [x, y]: Point): void {
     const loose = this.cubes[index];
     if (loose && !loose.held) Object.assign(loose, { x, y, z: 0, fall: 0 });
+  }
+
+  /** Puts a ball, a box or a can somewhere else. */
+  putFree(index: number, at: Point): void {
+    this.heap?.put(index, at);
   }
 
   /** Puts a target somewhere else. */
@@ -226,18 +283,21 @@ export abstract class Robot {
   get done(): number {
     const { goals = [] } = this.place;
     const [ring] = goals.filter((g) => g.out);
-    if (ring) return this.cubes.filter((c) => Math.hypot(c.x - ring.at[0], c.y - ring.at[1]) > ring.size / 2).length;
-    return goals.filter(({ at, size, look }) => this.cubes.some((c) => !c.held && !c.fall && (!look || look === c.cube.look) && Math.max(Math.abs(c.x - at[0]), Math.abs(c.y - at[1])) <= size / 2)).length;
+    const free = this.heap?.things ?? [];
+    if (ring) return [...this.cubes, ...free].filter((c) => Math.hypot(c.x - ring.at[0], c.y - ring.at[1]) > ring.size / 2).length;
+    return goals.filter(({ at, size, look }) => this.cubes.some((c) => !c.held && !c.fall && (!look || look === c.cube.look) && Math.max(Math.abs(c.x - at[0]), Math.abs(c.y - at[1])) <= size / 2) || free.some((t) => (!look || look === t.free.look) && Math.max(Math.abs(t.x - at[0]), Math.abs(t.y - at[1])) <= size / 2)).length;
   }
   /** How many there are to do. */
   get tasks(): number {
     const { goals = [] } = this.place;
-    return goals.some((g) => g.out) ? this.cubes.length : this.cubes.length && goals.length;
+    const things = this.cubes.length + (this.place.free?.length ?? 0);
+    return goals.some((g) => g.out) ? things : things && goals.length;
   }
 
   /** How high the floor is here. */
   ground(x: number, y: number): number {
     let z = 0;
+    for (const ramp of this.place.ramps ?? []) z += rampAt(ramp, x, y)?.z ?? 0;
     for (const { at, radius, tall } of this.place.hills ?? []) {
       const away = Math.hypot(x - at[0], y - at[1]) / radius;
       if (away < 1) z += tall * Math.cos((away * Math.PI) / 2) ** 2;
@@ -277,7 +337,7 @@ export abstract class Robot {
     switch (eye.kind) {
       case 'sonar':
       case 'beam':
-        return this.sense(eye, { centimetres: this.look(from, eye.kind, this.level(eye)) / 10 }, 0.1);
+        return this.sense(eye, { centimetres: this.look(from, eye.kind, this.level(eye), coneOf(eye)) / 10 }, 0.1);
       case 'floor':
         return this.sense(eye, { white: this.white(from.x, from.y) }, 1);
       case 'gyro':
@@ -304,7 +364,7 @@ export abstract class Robot {
   private paint(x: number, y: number): readonly [red: number, green: number, blue: number] {
     if (this.beyond(x, y)) return [0, 0, 0];
     const on = this.place.stripes.filter(({ points, closed, width }) => awayFrom(points, !!closed, x, y) < width / 2).at(-1);
-    return on ? (on.look ? COLOURS[on.look] : [LINE, LINE, LINE]) : [FLOOR, FLOOR - 2, FLOOR - 6];
+    return on ? (on.look ? COLOURS[on.look] : [LINE, LINE, LINE]) : (this.soil?.at(x, y)?.colour ?? [FLOOR, FLOOR - 2, FLOOR - 6]);
   }
 
   /** Whether this place is beside a table. */
@@ -323,26 +383,27 @@ export abstract class Robot {
     const kind = eye.kind as 'sonar' | 'beam';
     const from = this.eye(eye, bearing);
     const z = this.level(eye);
-    const ends = this.fan(from, kind, rays, z).map((hit, i): Spot => {
-      const at = from.a + radians(CONE[kind]) * ((2 * i) / (rays - 1) - 1);
-      const far = Math.min(hit?.distance ?? Infinity, 4000);
+    const half = coneOf(eye);
+    const ends = this.fan(from, kind, rays, z, half).map((hit, i): Spot => {
+      const at = from.a + radians(half) * ((2 * i) / (rays - 1) - 1);
+      const far = Math.min(hit?.distance ?? Infinity, half > 1 ? 4000 : 8000);
       return [from.x + Math.cos(at) * far, from.y + Math.sin(at) * far, z];
     });
     return [[from.x, from.y, z], ...ends];
   }
 
   /** Millimetres to the nearest thing. Infinity when nothing comes back. */
-  look(from: Pose, kind: 'sonar' | 'beam', level = this.level()): number {
-    return Math.min(...this.fan(from, kind, 7, level).map((hit) => (hit && (kind === 'beam' || hit.straight >= ECHO) ? hit.distance : Infinity)));
+  look(from: Pose, kind: 'sonar' | 'beam', level = this.level(), half: number = CONE[kind]): number {
+    return Math.min(...this.fan(from, kind, 7, level, half).map((hit) => (hit && (kind === 'beam' || hit.straight >= ECHO) ? hit.distance : Infinity)));
   }
 
   /** What stands in the way of a number of rays, from the right to the left edge of what a distance sensor sees. */
-  fan({ x, y, a }: Pose, kind: 'sonar' | 'beam', rays: number, level = this.level()): (Hit | undefined)[] {
+  fan({ x, y, a }: Pose, kind: 'sonar' | 'beam', rays: number, level = this.level(), half: number = CONE[kind]): (Hit | undefined)[] {
     // What it notices gets higher and lower with the distance as well: a low box close by lies below that.
-    const rise = Math.tan(radians(CONE[kind]));
+    const rise = Math.tan(radians(half));
     const boxes = this.cubes.map((c) => ({ block: blockAt(c), low: c.z, high: c.z + c.cube.size }));
     return Array.from({ length: rays }, (_, i) => {
-      const at = a + radians(CONE[kind]) * ((2 * i) / (rays - 1) - 1);
+      const at = a + radians(half) * ((2 * i) / (rays - 1) - 1);
       const [dx, dy] = [Math.cos(at), Math.sin(at)];
       let first: Hit | undefined;
       for (const b of this.blocks) {
@@ -353,6 +414,8 @@ export abstract class Robot {
         const hit = rayAt(block, x, y, dx, dy);
         if (hit && hit.distance < (first?.distance ?? Infinity) && high > level - hit.distance * rise && low < level + hit.distance * rise) first = hit;
       }
+      const loose = this.heap?.ray(x, y, dx, dy, (low, high, far) => high > level - far * rise && low < level + far * rise, (b) => rayAt(b, x, y, dx, dy));
+      if (loose && loose.distance < (first?.distance ?? Infinity)) first = loose;
       return first;
     });
   }
@@ -366,7 +429,8 @@ export abstract class Robot {
       // What comes later in the list lies on top and hides what is below.
       black = look ? Math.min(black, 1 - covers) : Math.max(black, covers);
     }
-    return FLOOR + (LINE - FLOOR) * black;
+    const floor = this.soil?.at(x, y)?.white ?? FLOOR;
+    return floor + (LINE - floor) * black;
   }
 
   /** Lux from the lamps, or how near a flame looks from 0 to 1. */

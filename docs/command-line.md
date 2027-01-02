@@ -28,7 +28,7 @@ The examples below write `coff` for `node coff.dev/packages/cli/coff.mjs`.
 
 A circuit is a `.coff` file, the folder of a project (see [project-format.md](project-format.md)), a page saved by Coff.dev, a `diagram.json` of Wokwi with its program next to it, or `example:<name>`.
 
-`coff run` takes these options: `--for <seconds>`, `--program [board=]<file.ino, file.py, file.S, file.hex or folder>`, `--library <zip or folder>`, `--send <text>`, `--expect <text>`, `--reject <text>`, `--measure <part.pin>` and `--vcd <file>` for a recording that PulseView and GTKWave open.
+`coff run` takes these options: `--for <seconds>`, `--program [board=]<file.ino, file.py, file.S, file.hex or folder>`, `--library <zip or folder>`, `--send <text>`, `--expect <text>`, `--reject <text>`, `--measure <part.pin>` and `--vcd <file>` for a recording that PulseView and GTKWave open. The recording has every bit of I2C, SPI, serial, one-wire and NeoPixel lines, for the first 50,000 messages.
 
 A program of several files is a folder, as the Arduino IDE has it: `coff run circuit.coff --program Lamp` takes `Lamp/Lamp.ino` with its other `.ino`, `.h` and `.cpp` files. A folder with a `main.py` is a program in MicroPython, or in Python 3 for a Raspberry Pi, with its modules and the files it opens. For boards with an AVR chip `--program` also takes assembly (`.S`, `.asm`) and compiled programs (`.hex`, `.elf`, `.bin`), see [machine-code.md](machine-code.md). `--library` adds a library that does not come with Coff.dev, from the `.zip` file or the folder that the Arduino IDE would take, or from a `.py` file. It can have up to 400 files. When a header is built in as well, the built-in library is used and the command says so. It works for `coff test` too.
 
@@ -57,6 +57,8 @@ A test is a file that ends in `.check.json`:
 }
 ```
 
+A [world of one's own](worlds.md) is written in JavaScript and runs only in the app. The commands say so and go on without it; `hold` gives the sensors their values instead. It is the same with the [everyday place](project-format.md#an-everyday-place) of a circuit.
+
 `program` is not needed if the circuit holds its program. With several boards it names one file for each: `{ "uno": "a.ino", "esp": "b.py" }`. A Raspberry Pi with Linux (1 to 5 and Zero) takes only Python 3, so its file ends in `.py`. Each of them may be a folder with a program of several files; for Python it has a `main.py`. `"libraries": ["Knob.zip"]` adds libraries that do not come with Coff.dev. Paths start at the folder of the test.
 
 The steps follow each other, and the circuit goes on running between them:
@@ -64,7 +66,7 @@ The steps follow each other, and the circuit goes on running between them:
 | Field | Meaning |
 |---|---|
 | `name` | What the step is called in the report |
-| `hold` | What hands do from now on: `true` presses a button, `false` lets it go, `0` to `1` turns a knob, `{ "celsius": 30 }` changes what is around a sensor or moves the slider of a chip of your own, `{ "pressed": ["RESET"] }` holds a button of a board, `{ "touched": ["GPIO4"] }` puts a finger on a pin |
+| `hold` | What hands do from now on: `true` presses a button, `false` lets it go, `0` to `1` turns a knob, `{ "celsius": 30 }` changes what is around a sensor or moves the slider of a chip of your own, `{ "pressed": ["RESET"] }` holds a button of a board, `{ "touched": ["GPIO4"] }` puts a finger on a pin, `{ "stopped": true }`, `{ "paused": true }` and `{ "unplugged": true }` do that to one board while the others go on |
 | `clock` | The time that the internet and satellites tell, `"2026-10-25T06:59:50Z"`, in the first step |
 | `send` | Typed into the serial window |
 | `run` | Seconds that go by, 60 at most in a step |
@@ -72,6 +74,9 @@ The steps follow each other, and the circuit goes on running between them:
 | `said`, `unsaid` | Texts the program printed, or did not print, since the last step |
 | `lit` | `{ "led": true, "strip.0": "#ff0000" }` |
 | `volts`, `milliamps`, `hertz` | `{ "uno.D9": [least, most] }` |
+| `reads` | `{ "uno.A4": "START 0x27 W ACK" }`: what can be read off the edges of an I2C, SPI, serial, one-wire or NeoPixel line |
+| `climbs` | `{ "uno.A4": [least, most] }`: microseconds in which a line with a pull-up resistor climbs from 30 to 70 percent |
+| `lasts` | `{ "battery": [least, most] }`: hours that a battery lasts with the mean current so far |
 | `degrees`, `rpm`, `sounds` | `{ "motor": [least, most] }`. `sounds` is in hertz; `false` stands for silence |
 | `pulled` | `{ "relay": true }`: the coil of a relay or a solenoid pulls |
 | `shows`, `hides` | Text on a display for letters; text that must not stand there |
@@ -93,7 +98,7 @@ Parts are called by their name in the circuit file, by their name on the desk, o
 
 A scenario such as `blink.test.yaml` next to the diagram runs as a test: `coff test blink.test.yaml`, or `coff test` for all of them. The steps `delay`, `set-control`, `wait-serial`, `write-serial`, `expect-pin` and `touch` have a match here. Pictures of the screen are left out, and the report says so. What fails is told with the numbers of the steps in the file.
 
-`coff export circuit.coff lamp.zip` goes the other way and names what does not exist there. Programs of boards that Wokwi does not have are in the folder `other-boards`.
+`coff export circuit.coff lamp.zip` goes the other way and names what does not exist there. Programs of boards that Wokwi does not have are in the folder `other-boards`. Corners that somebody set at the wires of a diagram are kept in both directions.
 
 ## On GitHub
 

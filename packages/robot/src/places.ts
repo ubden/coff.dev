@@ -1,5 +1,5 @@
 import type { Point, Text } from '@coff/catalog';
-import type { Drive, Things, Wall } from '@coff/project';
+import type { Drive, Motion, Things, Wall } from '@coff/project';
 import type { Body } from './fit.ts';
 import { smooth } from './shapes.ts';
 
@@ -20,6 +20,8 @@ export interface Place extends Things {
   cover?: 'dust' | 'grass';
   /** A lamp like the sun goes over it from one side to the other. */
   sun?: true;
+  /** What the person set: a load, batteries that get empty, noise. */
+  motion?: Motion;
   /** Made for these alone. */
   only?: readonly Body[];
 }
@@ -355,10 +357,10 @@ export const placesFor = (body: Body): readonly Place[] => {
 };
 
 /** What stands on this floor, without what belongs to the room itself. */
-export const thingsOf = ({ walls, stripes, lamps, cubes, goals, hills, targets }: Place): Things => ({ walls, stripes, lamps, ...(cubes && { cubes }), ...(goals && { goals }), ...(hills && { hills }), ...(targets && { targets }) });
+export const thingsOf = ({ walls, stripes, lamps, cubes, goals, hills, targets, free, areas, ramps, finds }: Place): Things => ({ walls, stripes, lamps, ...(cubes && { cubes }), ...(goals && { goals }), ...(hills && { hills }), ...(targets && { targets }), ...(free && { free }), ...(areas && { areas }), ...(ramps && { ramps }), ...(finds && { finds }) });
 
 /** The place as the person left it. */
 export const placeFor = (drive: Drive | undefined): Place => {
   const place = placeOf(drive?.place);
-  return { ...place, ...drive?.things, ...(drive?.start && { start: drive.start }) };
+  return { ...place, ...drive?.things, ...(drive?.start && { start: drive.start }), ...(drive?.motion && { motion: drive.motion }) };
 };

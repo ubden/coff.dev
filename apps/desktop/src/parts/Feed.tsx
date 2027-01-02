@@ -119,7 +119,7 @@ function Off({ project, items, run, placed, item, locked, onPick }: { project: P
         {why}
         {!locked && (
           <span className="actions">
-            <Button icon="plug" label={text(FEED.plugIn)} onClick={() => plugIn(project, placed.uid)} />
+            <Button icon="plug" label={text(FEED.plugIn)} onClick={() => plugIn(project, placed.uid, run)} />
             <Button look="plain" icon="to" label={text(FEED.change)} onClick={() => onPick({ type: 'feed', uid: placed.uid })} />
           </span>
         )}

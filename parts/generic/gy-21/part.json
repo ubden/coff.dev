@@ -36,7 +36,7 @@
     "supplyMilliamps": {"value": 0.15, "source": "datasheet", "where": "Table 2, current consumption, RH conversion in progress, typical 150 µA", "when": {"tr": "Yalnız çip, ölçtüğü anda. Isıtıcısı açılırsa 3 ile 94 mA arasında daha çeker.", "en": "The chip alone, at the moment it measures. Its heater adds 3 to 94 mA when switched on."}},
     "ioVoltsMax": {"value": 5, "ofSupply": 1, "source": "mysensors", "where": "Wiring: contains its own voltage regulator and level conversion to make it compatible with 5V boards", "when": {"tr": "VIN 5 V iken. VIN'e 3,3 V verdiysen sinyal de 3,3 V olmalı.", "en": "With VIN at 5 V. If VIN gets 3.3 V, the signals should be 3.3 V too."}}
   },
-  "i2c": {"addresses": ["0x40"], "source": "datasheet"},
+  "i2c": {"addresses": ["0x40"], "ohms": 10000, "source": "datasheet"},
   "senses": [{"id": "celsius"}, {"id": "humidity"}],
   "works": {"as": "si7021", "source": "datasheet", "where": "Table 11 I2C command table, section 5.1 conversion formulas and checksum, section 6 control registers"},
   "guide": [

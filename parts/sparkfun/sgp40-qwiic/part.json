@@ -46,7 +46,7 @@
     "supplyVoltsMax": {"value": 3.6, "source": "hookup", "where": "Hardware Overview: accepts a supply voltage between 1.7V and 3.6V", "when": {"tr": "3V3 pini için, çalışma aralığının üst ucu. Kartta regülatör yok, 5 V verme.", "en": "For the 3V3 pin, upper end of the working range. There is no regulator, do not give it 5 V."}},
     "supplyMilliamps": {"value": 2.6, "source": "hookup", "where": "Hardware Overview: 2.6mA at 3.3V (typ.) during operation, 34 µA while idling", "when": {"tr": "Yalnız çip, saniyede bir ölçerken. Güç ışığı bunun içinde değildir.", "en": "The chip alone while it measures once a second. The power light is not included."}}
   },
-  "i2c": {"addresses": ["0x59"], "source": "hookup"},
+  "i2c": {"addresses": ["0x59"], "ohms": 4700, "source": "hookup"},
   "senses": [
     {"id": "gas", "start": 10}
   ],

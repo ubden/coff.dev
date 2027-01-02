@@ -1,4 +1,5 @@
 import type { Point } from '@coff/catalog';
+import { spotOf, waysOf, type Items, type Placed, type Project } from '@coff/project';
 
 export const WIRE_TONES: Record<string, string> = {
   red: '#e5484d',
@@ -33,6 +34,40 @@ export function wirePoints(from: Point, to: Point, outFrom?: number, outTo?: num
     const mix = (k: 0 | 1) => u * u * u * from[k] + 3 * u * u * t * c1[k] + 3 * u * t * t * c2[k] + t * t * t * to[k];
     return [mix(0), mix(1)];
   });
+}
+
+/** A corner is as round as a wire that somebody bends over a finger. */
+const BEND = 2;
+
+/** A way in straight lines with round corners. */
+export function rounded(points: readonly Point[]): Point[] {
+  const way = points.filter((p, i) => !i || Math.hypot(p[0] - points[i - 1]![0], p[1] - points[i - 1]![1]) > 0.005);
+  const out: Point[] = way.slice(0, 1);
+  for (let i = 1; i < way.length - 1; i++) {
+    const [a, b, c] = [way[i - 1]!, way[i]!, way[i + 1]!];
+    const [before, after] = [Math.hypot(b[0] - a[0], b[1] - a[1]), Math.hypot(c[0] - b[0], c[1] - b[1])];
+    const r = Math.min(BEND, before / 2, after / 2);
+    const [p, q]: [Point, Point] = [[b[0] - ((b[0] - a[0]) * r) / before, b[1] - ((b[1] - a[1]) * r) / before], [b[0] + ((c[0] - b[0]) * r) / after, b[1] + ((c[1] - b[1]) * r) / after]];
+    for (let k = 0; k <= 5; k++) {
+      const t = k / 5;
+      const mix = (n: 0 | 1) => (1 - t) ** 2 * p[n] + 2 * t * (1 - t) * b[n] + t * t * q[n];
+      out.push([mix(0), mix(1)]);
+    }
+  }
+  return way.length > 1 ? [...out, way.at(-1)!] : [...points];
+}
+
+/** The line of every wire as it is drawn, each in its own way. `ways`: of the wires with right angles, when they are known already. */
+export function wireLines(project: Project, items: Items, ways = waysOf(project, items)): Map<string, Point[]> {
+  const placed = new Map<string, Placed>(project.items.map((p) => [p.uid, p]));
+  return new Map(
+    project.wires.flatMap((w) => {
+      const way = ways.get(w.id);
+      if (way) return [[w.id, rounded(way)] as const];
+      const [a, b] = [spotOf(placed, items, w.from), spotOf(placed, items, w.to)];
+      return a && b ? [[w.id, wirePoints(a.at, b.at, a.out, b.out)] as const] : [];
+    }),
+  );
 }
 
 /** Points on a line, `gap` apart, the first one `start` after its beginning. */

@@ -54,7 +54,7 @@
     "supplyMilliamps": {"value": 0.45, "source": "datasheet", "where": "Electrical and general items, current consumption, measuring, typical 450 µA", "when": {"tr": "Yalnız çip, ölçtüğü anda.", "en": "The chip alone, at the moment it measures."}},
     "ioVoltsMax": {"value": 5, "ofSupply": 1, "source": "design", "where": "Eagle file: SCL and SDA pass through a BSS138 level shifter and are pulled up to VIN", "when": {"tr": "SCL ve SDA için, VIN 5 V iken. VIN'e 3,3 V verdiysen sinyal de 3,3 V olmalı.", "en": "For SCL and SDA with VIN at 5 V. If VIN gets 3.3 V, the signals should be 3.3 V too."}}
   },
-  "i2c": {"addresses": ["0x40"], "source": "datasheet"},
+  "i2c": {"addresses": ["0x40"], "ohms": 10000, "source": "datasheet"},
   "senses": [{"id": "celsius"}, {"id": "humidity"}],
   "works": {"as": "si7021", "source": "datasheet", "where": "Table of commands, user register, CRC checksum, conversion of signal outputs"},
   "guide": [

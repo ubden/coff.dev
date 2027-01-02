@@ -4,8 +4,8 @@ import { LEDC, LEDC_NAMES } from './esp-ledc.ts';
 import { RMT } from './esp-rmt.ts';
 import { chars } from './libraries/net-base.ts';
 import type { Functions, Library } from './library.ts';
-import type { Machine } from './machine.ts';
-import { memory as bytes } from './memory.ts';
+import type { Chip, Machine } from './machine.ts';
+import { EXTRA_MEMORY, extraFree, extraSize } from './psram.ts';
 import { wake, wokenBy } from './sleep.ts';
 import { TIMER_CLASSES, TIMERS } from './esp-timers.ts';
 
@@ -92,9 +92,33 @@ const SLEEP: Functions = {
 };
 
 /** Megahertz of the processor. */
-const SPEED: Record<string, number> = { 'esp32-c3': 160, 'esp32-c6': 160, 'esp32-h2': 96 };
+const SPEED: Record<string, number> = { 'esp32-c3': 160, 'esp32-c6': 160, 'esp32-h2': 96, imxrt1062: 600 };
+export const usualSpeed = ({ family, model }: Chip): number => (family === 'esp8266' ? 80 : family === 'rp2040' ? (model.startsWith('rp2350') ? 150 : 200) : (SPEED[model] ?? 240));
+/** What the core offers. The last three come straight from the crystal. */
+export const SPEEDS: Record<string, readonly number[]> = {
+  esp32: [240, 160, 80, 40, 20, 10],
+  'esp32-s2': [240, 160, 80, 40, 20, 10],
+  'esp32-s3': [240, 160, 80, 40, 20, 10],
+  'esp32-c3': [160, 80, 40, 20, 10],
+  'esp32-c6': [160, 120, 80, 40, 20, 10],
+};
 const speeds = new WeakMap<Machine, number>();
-const speed = (m: Machine): number => speeds.get(m) ?? (m.world.chip.family === 'esp8266' ? 80 : (SPEED[m.world.chip.model] ?? 240));
+/** Megahertz at which a program runs now. */
+export const speed = (m: Machine): number => speeds.get(m) ?? m.world.chip.set?.mhz ?? usualSpeed(m.world.chip);
+/** The program goes on at another speed, and calculates faster or slower from here on. */
+export function runAt(m: Machine, mhz: number): void {
+  speeds.set(m, mhz);
+  m.pace = mhz / usualSpeed(m.world.chip);
+}
+function setSpeed(m: Machine, mhz: number): number {
+  const all = SPEEDS[m.world.chip.model];
+  if (all && !all.includes(mhz)) {
+    m.world.note(`speed ${mhz}`, `Bu çip ${mhz} MHz ile çalışamaz, hızı değişmedi. Şunlardan birini seç: ${all.join(', ')}.`, `This chip cannot run at ${mhz} MHz, so its speed stays as it was. Choose one of these: ${all.join(', ')}.`);
+    return 0;
+  }
+  runAt(m, mhz);
+  return 1;
+}
 /** The address of the radio as numbers, the first one in front. */
 const address = (m: Machine): number[] => m.world.net.host(m.world).mac.split(':').map((x) => parseInt(x, 16));
 
@@ -103,16 +127,13 @@ const CHIP: Functions = {
   'uint32_t getFreeHeap()': (m: Machine) => (m.world.chip.family === 'esp8266' ? 50_000 : 290_000),
   'uint32_t getCpuFreqMHz()': speed,
   'uint32_t getCycleCount()': (m: Machine) => Math.floor(m.time * speed(m)) % 4294967296,
-  'uint32_t getFlashChipSize()': (m: Machine) => (m.world.chip.model === 'esp32-s3' ? 8 : 4) * 1_048_576,
+  'uint32_t getFlashChipSize()': (m: Machine) => m.world.chip.set?.flash ?? (m.world.chip.model === 'esp32-s3' ? 8 : 4) * 1_048_576,
   'void restart()': (m: Machine) => m.world.restart(),
 };
 const forEver = (m: Machine): number => {
   m.world.note('watchdog', 'Kartı gözleyen bekçi burada yok: gerçek kartta uzun süren döngüler kartı baştan başlatabilir. Uzun döngülerin içine delay(1); ya da yield(); yaz.', 'The watchdog of the chip is not here: on a real board a long loop can restart it. Write delay(1); or yield(); into long loops.');
   return 0;
 };
-
-/** Memory outside of the chip. Without any the program gets no address. */
-const extra = (m: Machine, n: number) => (n > (m.world.chip.psram ?? 0) ? 0 : bytes(n));
 
 /** What the ESP32 can do on top of the common functions. */
 export const ESP32: Library = {
@@ -154,12 +175,9 @@ export const ESP32: Library = {
     'void esp_restart()': (m: Machine) => m.world.restart(),
     ...SLEEP,
     ...TIMERS,
-    'bool setCpuFrequencyMhz(uint32_t megahertz)': (m: Machine, mhz: number) => (speeds.set(m, mhz), 1),
+    'bool setCpuFrequencyMhz(uint32_t megahertz)': setSpeed,
     'uint32_t getCpuFrequencyMhz()': speed,
-    'bool psramFound()': (m: Machine) => Number(!!m.world.chip.psram),
-    'bool psramInit()': (m: Machine) => Number(!!m.world.chip.psram),
-    'void* ps_malloc(size_t bytes)': (m: Machine, n: number) => extra(m, n),
-    'void* ps_calloc(size_t count, size_t bytes)': (m: Machine, count: number, n: number) => extra(m, count * n),
+    ...EXTRA_MEMORY,
     'bool btStop()': () => 1,
     'int ets_printf(text pattern, ...)': (m: Machine, pattern: string, ...values: unknown[]) => {
       const text = format(m, pattern, values);
@@ -183,8 +201,12 @@ export const ESP32: Library = {
         'uint32_t getHeapSize()': () => 330_000,
         'uint32_t getMinFreeHeap()': () => 285_000,
         'uint32_t getMaxAllocHeap()': () => 110_000,
-        'uint32_t getPsramSize()': (m: Machine) => m.world.chip.psram ?? 0,
-        'uint32_t getFreePsram()': (m: Machine) => Math.max(0, (m.world.chip.psram ?? 0) - 1_400),
+        'uint32_t getPsramSize()': extraSize,
+        'uint32_t getFreePsram()': extraFree,
+        'uint32_t getMinFreePsram()': extraFree,
+        'uint32_t getMaxAllocPsram()': extraFree,
+        // The room for a program that comes over the air: the one of the two places that is not in use.
+        'uint32_t getFreeSketchSpace()': (m: Machine) => m.world.chip.set?.table?.find((p) => p.sub === 'ota_1')?.size ?? 0,
         'uint32_t getFlashChipSpeed()': () => 80_000_000,
       },
     },

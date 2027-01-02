@@ -1,6 +1,7 @@
 import { place, type Point } from '@coff/catalog';
+import { quartered, shifted, wayOf } from './bends.ts';
 import { librariesFor } from './files.ts';
-import { deskBox, freshId, GRID, pluggedHoles, round, snap, toDesk, type Items, type Placed, type Project, type Turn } from './project.ts';
+import { deskBox, freshId, GRID, pluggedHoles, round, snap, toDesk, type Items, type Placed, type Project, type Turn, type Wire } from './project.ts';
 
 /** Items and everything that stands in the holes of a breadboard among them: they move and turn as one. */
 export function together(project: Project, items: Items, uids: readonly string[]): Set<string> {
@@ -16,9 +17,12 @@ export function together(project: Project, items: Items, uids: readonly string[]
   return all;
 }
 
+/** Wires with both ends at things that move together take their corners along. */
+export const wiresAlong = (wires: readonly Wire[], uids: { has(uid: string): boolean }, by: Point): Wire[] => wires.map((w) => (w.bends && uids.has(w.from[0]) && uids.has(w.to[0]) ? { ...w, bends: shifted(w.bends, by) } : w));
+
 export function moveItems(project: Project, items: Items, uids: readonly string[], [dx, dy]: Point): Project {
   const along = together(project, items, uids);
-  return { ...project, items: project.items.map((i) => (along.has(i.uid) ? { ...i, at: [round(i.at[0] + dx), round(i.at[1] + dy)] } : i)) };
+  return { ...project, items: project.items.map((i) => (along.has(i.uid) ? { ...i, at: [round(i.at[0] + dx), round(i.at[1] + dy)] } : i)), wires: wiresAlong(project.wires, along, [dx, dy]) };
 }
 
 /**
@@ -45,11 +49,12 @@ export function turnItems(project: Project, items: Items, uids: readonly string[
       const [x, y] = place([part.at[0] + w / 2 - middle[0], part.at[1] + h / 2 - middle[1]], middle, 90);
       made.set(uid, { ...part, rot: quarter(part), at: [round(x - w / 2), round(y - h / 2)] });
     }
-    if (all.length === 1) return replace(made);
+    const turnedWires = project.wires.map((w) => (w.bends && made.has(w.from[0]) && made.has(w.to[0]) ? { ...w, bends: quartered(w.bends, middle) } : w));
+    if (all.length === 1) return { ...replace(made), wires: turnedWires };
     const lead = made.get((all.find((i) => items.get(i.item)!.category === 'breadboard') ?? placed).uid)!;
     const spot = snap(lead, items.get(lead.item)!, { ...project, items: project.items.filter((i) => !made.has(i.uid)) }, items);
     const [dx, dy] = [spot[0] - lead.at[0], spot[1] - lead.at[1]];
-    return replace(new Map([...made].map(([uid, p]) => [uid, { ...p, at: [round(p.at[0] + dx), round(p.at[1] + dy)] }])));
+    return { ...replace(new Map([...made].map(([uid, p]) => [uid, { ...p, at: [round(p.at[0] + dx), round(p.at[1] + dy)] }]))), wires: wiresAlong(turnedWires, made, [dx, dy]) };
   }
 
   const turned: Placed = { ...placed, rot: quarter(placed) };
@@ -119,7 +124,11 @@ export function withCopy(project: Project, copy: Project, items: Items): { proje
   }
   for (const wire of copy.wires) {
     const [a, b] = [uids.get(wire.from[0]), uids.get(wire.to[0])];
-    if (a && b) made = { ...made, wires: [...made.wires, { ...wire, id: freshId(made, 'w'), from: [a, wire.from[1]], to: [b, wire.to[1]] }] };
+    if (!a || !b) continue;
+    // It looks the same here, whatever the wires of this desk do.
+    const { way: _, bends, ...rest } = wire;
+    const way = wayOf(copy, wire);
+    made = { ...made, wires: [...made.wires, { ...rest, id: freshId(made, 'w'), from: [a, wire.from[1]], to: [b, wire.to[1]], ...(way !== (project.way ?? 'curve') && { way }), ...(bends && { bends: shifted(bends, [dx, dy]) }) }] };
   }
   return { project: made, uids: [...uids.values()] };
 }

@@ -50,7 +50,7 @@
     "supplyVoltsMax": {"value": 3.6, "source": "product", "where": "Product Overview: runs from 1.4V to 3.6V", "when": {"tr": "Çalışma aralığının üst ucu. Kesin sınır 4 V, onun üstü çipi bozar.", "en": "Upper end of the working range. The absolute limit is 4 V, more destroys the chip."}},
     "supplyMilliamps": {"value": 0.055, "source": "datasheet", "where": "Section 6.4.1, active quiescent current during conversion 55 µA (typical)", "when": {"tr": "Yalnız çip ölçüm yaparken, tipik değer.", "en": "The chip alone while it measures, typical value."}}
   },
-  "i2c": {"addresses": ["0x48", "0x49", "0x4a", "0x4b"], "source": "datasheet"},
+  "i2c": {"addresses": ["0x48", "0x49", "0x4a", "0x4b"], "ohms": 4700, "source": "datasheet"},
   "senses": [{"id": "celsius", "min": -40, "max": 125, "source": "datasheet"}],
   "works": {"as": "tmp102", "pins": {"out": "ALERT"}, "source": "datasheet", "where": "Section 6.5 (registers) and 6.4 (modes, alert)"},
   "guide": [

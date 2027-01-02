@@ -14,7 +14,7 @@ import { Button } from '../parts/Button.tsx';
 import { SampleSource } from '../sample.ts';
 import { forget, go, newProject, openFile, openProject, say, useApp, useItem, useText } from '../store.ts';
 import { LOAD } from '../texts-load.ts';
-import { SHARE } from '../texts-share.ts';
+import { counted, SHARE } from '../texts-share.ts';
 import { T } from '../texts.ts';
 
 const SHOWN = 'espressif/esp32-devkitc-v4';
@@ -82,7 +82,7 @@ export function HomeScreen() {
                 <button type="button" onClick={() => void openProject(r.project, r.id)}>
                   <CircuitThumb project={r.project} width={92} height={60} />
                   <strong>{r.project.name || text(T.untitled)}</strong>
-                  <span>{`${when.format(r.changed)} · ${r.project.items.length} ${text(T.partsWord)}`}</span>
+                  <span>{`${when.format(r.changed)} · ${text(counted(r.project.items.length, SHARE.partsIn))}`}</span>
                 </button>
                 <Button look="plain" icon="trash" label={text(T.remove)} onClick={() => forget(r.id)} />
               </li>

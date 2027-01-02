@@ -85,6 +85,8 @@ export class Spi {
   }
   /** On the small chips the library works through the registers, and a program may go on with those. */
   private tell(m: Machine): void {
+    const s = this.of(m);
+    if (s.begun) restsAt(m, s.pins.sck, s.mode);
     const chip = started(m);
     if (chip) for (const [name, v] of Object.entries(this.registers(m))) chip.write(name, name === 'SPCR' ? v | (chip.read(name) & 128) : v);
   }
@@ -136,6 +138,15 @@ export class Spi {
     Object.assign(this.of(m), rest);
     this.tell(m);
   }
+}
+
+/** In the modes 2 and 3 the clock waits at 1 for the next byte, otherwise at 0. */
+export function restsAt(m: Machine, clock: number | undefined, mode: number): void {
+  const k = memory(m);
+  const high = mode > 1 ? 1 : 0;
+  if (clock === undefined || k.mode.get(clock) !== 'out' || (k.high.get(clock) ?? 0) === high || !m.world.bus.wired(clock)) return;
+  k.high.set(clock, high);
+  m.world.drive(clock, high ? 'high' : 'low');
 }
 
 /** Sends bytes over any pins, the way that libraries do which move the pins themselves. */

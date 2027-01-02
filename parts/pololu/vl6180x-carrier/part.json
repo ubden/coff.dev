@@ -49,7 +49,7 @@
     "supplyMilliampsPeak": {"value": 40, "source": "product", "where": "Specifications: peak current can reach 40 mA", "when": {"tr": "Kısa anlar için.", "en": "For short moments."}},
     "ioVoltsMax": {"value": 5, "ofSupply": 1, "source": "product", "where": "Connections, SDA and SCL: level-shifted, HIGH is VIN", "when": {"tr": "SCL ve SDA için, VIN 5 V iken. VIN pinine 3,3 V verdiysen sinyal de 3,3 V olmalı.", "en": "For SCL and SDA with VIN at 5 V. If VIN gets 3.3 V, the signals should be 3.3 V too."}}
   },
-  "i2c": {"addresses": ["0x29"], "source": "datasheet"},
+  "i2c": {"addresses": ["0x29"], "ohms": 10000, "source": "datasheet"},
   "senses": [
     {"id": "centimetres", "start": 5, "max": 20, "source": "product"},
     {"id": "lux"}

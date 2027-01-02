@@ -3,6 +3,10 @@ import { cardBytes } from './card.ts';
 import { languageOf, mainOf } from './files.ts';
 import { programFolders } from './folder.ts';
 import { chipFiles } from './own-files.ts';
+import { isModelChip } from './spice-item.ts';
+import { wayOf } from './bends.ts';
+import { waysOf } from './route.ts';
+import { stepsFor } from './wokwi-ways.ts';
 import { pluggedHoles, round, type End, type Items, type Placed, type Project } from './project.ts';
 import { oursFor, MM, type Attrs, type Ours } from './wokwi-parts.ts';
 import { PINS } from './wokwi-pins.ts';
@@ -111,7 +115,8 @@ export function toWokwi(project: Project, items: Items, runs: (item: Item) => bo
   const attrsOf = (p: Placed, attrs: Attrs): Attrs => ({ ...attrs, ...(p.name && { label: p.name }) });
   const left = new Set<string>();
   let lost = 0;
-  const chips = Object.entries(project.chips ?? {});
+  // The model of a maker is no program for a chip: nothing there can read it.
+  const chips = Object.entries(project.chips ?? {}).filter(([, chip]) => !isModelChip(chip));
 
   for (const p of project.items) {
     const item = items.get(p.item);
@@ -181,12 +186,15 @@ export function toWokwi(project: Project, items: Items, runs: (item: Item) => bo
     const mine = item?.pins.find((p) => p.id === pin);
     return mine && (mine.kind === 'ground' || mine.kind === 'rail') ? item!.pins.flatMap((p) => (p.kind === mine.kind && p.volts === mine.volts && known.get(`${uid} ${p.id}`)) || [])[0] : undefined;
   };
+  // Gates of a chip are parts of their own there and lie somewhere else, so the corners would be in the wrong place.
+  const same = ([uid, pin]: End): boolean => known.has(`${uid} ${pin}`) && !Object.hasOwn(GATES, project.items.find((p) => p.uid === uid)?.item ?? '');
+  const ways = waysOf(project, items);
   const cells = new Set(project.items.filter((p) => p.item === CELL).map((p) => p.uid));
   for (const w of project.wires) {
     if (cells.has(w.from[0]) || cells.has(w.to[0])) continue;
     const [a, b] = [at(w.from), at(w.to)];
     if (a === '' || b === '') continue;
-    if (a && b) connections.push([a, b, w.color, []]);
+    if (a && b) connections.push([a, b, w.color, wayOf(project, w) === 'square' && same(w.from) && same(w.to) && ways.has(w.id) ? stepsFor(ways.get(w.id)!) : []]);
     else lost++;
   }
 
@@ -226,5 +234,6 @@ export function toWokwi(project: Project, items: Items, runs: (item: Item) => bo
   for (const [name, chip] of chips) for (const [file, data] of chipFiles({ name, chip })) files.set(file, data);
   for (const p of project.items) for (const f of p.stored ?? []) if (!files.has(f.name)) files.set(`sdcard/${f.name}`, cardBytes(f));
   if (project.drive) tell('Robotun zemini orada yok.', 'The floor of the robot does not exist there.');
+  if (project.scene) tell('Devrenin çalıştığı yer orada yok.', 'The place that the circuit works in does not exist there.');
   return { files, notes: [...notes.values()] };
 }

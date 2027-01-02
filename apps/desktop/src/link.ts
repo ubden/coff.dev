@@ -349,6 +349,8 @@ export class LinkSource implements PinSource {
   private seen = -1;
   /** The outputs that `parts` was worked out from. */
   private outputs = '?';
+  /** What the board does to the circuit. The same object until something changes. */
+  private does: { hands: AllHands; circuit: Project } | undefined;
   private readonly drawings = new Set<() => void>();
   private timer: ReturnType<typeof setTimeout> | undefined;
 
@@ -443,8 +445,17 @@ export class LinkSource implements PinSource {
     // Nobody knows what another board on the desk does, or whether it has power. So nothing flows from it.
     const others = this.project.items.filter((p) => p.uid !== this.uid && this.items.get(p.item)?.kind === 'board').map((p) => p.uid);
     const circuit = others.length ? withoutItems(this.project, others) : this.project;
+    this.does = { hands: all, circuit: this.does && this.worked === this.project ? this.does.circuit : circuit };
+    this.worked = this.project;
     this.parts = powerSource(circuit, this.items, all, this.flow(circuit, all, Object.values(hands).filter(isPulse)));
   }
+
+  /** The outputs of the board as hands on the circuit, for a robot that it drives. */
+  get driven(): { hands: AllHands; circuit: Project } | undefined {
+    this.settle();
+    return this.does;
+  }
+  private worked: Project | undefined;
 
   /** What these outputs do to the circuit. With PWM the mean of two turns, so that a dimmed light is dim. */
   private flow(circuit: Project, all: AllHands, pulses: readonly Pulse[]): Solved {

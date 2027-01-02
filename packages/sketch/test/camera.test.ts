@@ -151,7 +151,11 @@ test('large pictures need the extra memory', () => {
   const t = run(program('', 'config.frame_size = FRAMESIZE_UXGA; config.fb_location = CAMERA_FB_IN_DRAM;'));
   expect(t.text).toBe('Camera init failed with error 0x101');
   expect(t.notes[0]).toContain('CAMERA_FB_IN_PSRAM');
-  expect(run(program('Serial.printf("%d %u\\n", psramFound(), ESP.getPsramSize()); uint8_t *p = (uint8_t *)ps_malloc(600000); Serial.println(p ? "room" : "none"); free(p);')).text).toBe('1 4194304\nroom');
+  expect(run(program('Serial.printf("%d %u\\n", psramFound(), ESP.getPsramSize()); uint8_t *p = (uint8_t *)ps_malloc(600000); Serial.println(p ? "room" : "none"); free(p);')).text).toBe('1 4192140\nroom');
+  // An ESP32-S3 has it switched off until somebody chooses it in the options of the board.
+  const eye = { pwdn: -1, reset: -1, xclk: 10, sccb_sda: 40, sccb_scl: 39, d7: 48, d6: 11, d5: 12, d4: 14, d3: 16, d2: 18, d1: 17, d0: 15, vsync: 38, href: 47, pclk: 13 };
+  const off = new Trial({ u: 'seeed/xiao-esp32s3-sense' }, [], program('', 'config.frame_size = FRAMESIZE_QVGA;', eye)).run(1);
+  expect(off.notes[0]).toContain('switch PSRAM on among its options');
 });
 
 test('turns a picture into other forms', () => {

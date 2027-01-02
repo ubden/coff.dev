@@ -60,6 +60,8 @@ export interface Chip {
   mark?(): string;
   /** Whether its coil has moved its rod. */
   pulled?(): boolean;
+  /** Which of its relays pull, from 0. */
+  coils?(): readonly number[];
   /** How much of its supply current it takes now, from 0 to 1. Without it that is always all of it. */
   share?(): number;
   /** How far the piece that turns has come, in degrees clockwise, and the number a person wants to read. */
@@ -73,6 +75,8 @@ export interface Turn {
   perMinute?: number;
   /** A step motor that cannot follow its coils: they turn too fast or in the wrong order. */
   lost?: boolean;
+  /** Where the last pulse sends a servo. Undefined: none has come yet. */
+  goal?: number;
 }
 
 export type Level = boolean | undefined;
@@ -688,6 +692,7 @@ export function buildChip(works: Works, socket: Socket): Chip | undefined {
           way(i, pulls(s));
         });
       chip.share = () => select.filter(pulls).length / select.length;
+      chip.coils = () => select.flatMap((s, i) => (pulls(s) ? [i] : []));
       // A spring holds them there before any power comes.
       chip.react(chip.bits, false);
       break;

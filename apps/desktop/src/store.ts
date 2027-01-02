@@ -1,6 +1,6 @@
 import type { Look } from '@coff/canvas';
 import { isOwn, OWN, type Item, type Lang, type Text } from '@coff/catalog';
-import { BrokenChip, emptyProject, fromWokwi, fromWokwiFolder, readProject, readWokwi, record, redo, startHistory, undo, wokwiFolderItems, wokwiItems, writeProject, type History, type Items, type Project, type WokwiFolder } from '@coff/project';
+import { addStep, BrokenChip, emptyProject, fromWokwi, fromWokwiFolder, goBack, goOn, quietly, readProject, readWokwi, startLanes, wokwiFolderItems, wokwiItems, writeProject, type Items, type Lanes, type Project, type StepLane, type WokwiFolder } from '@coff/project';
 import { LIBRARIES, runsSketches, speaksPython, withChips } from '@coff/sketch';
 import { useCallback, useEffect, useState, useSyncExternalStore } from 'react';
 import { entries, load } from 'virtual:catalogue';
@@ -12,6 +12,7 @@ import { bringFilm, forgetFilms } from './films.ts';
 import { packed, unpacked } from './pack.ts';
 import { parseRoute, routeHash, type Route } from './route.ts';
 import { dressWindow } from './shell.ts';
+import { markSaved } from './tabs.ts';
 import { CHIPS } from './texts-chips.ts';
 import { SHARE } from './texts-share.ts';
 import { T } from './texts.ts';
@@ -31,9 +32,9 @@ interface State {
   look: Look;
   route: Route;
   items: Items;
-  /** Project on the desk and its undo steps. */
+  /** Project on the desk and its undo steps, those of the circuit and those of the programs apart. */
   id: string;
-  history: History<Project>;
+  history: Lanes;
   recent: SavedProject[];
   /** Parts the user ticked as their own, by `needKey`. */
   owned: ReadonlySet<string>;
@@ -109,7 +110,7 @@ let state: State = {
   route: parseRoute(location.hash),
   items: new Map(),
   id: before?.id ?? newId(),
-  history: startHistory(before?.project ?? emptyProject('')),
+  history: startLanes(before?.project ?? emptyProject('')),
   recent: storedProjects(),
   owned: storedOwned(),
   sound: stored<unknown>(KEY.sound, true) !== false,
@@ -218,29 +219,24 @@ export function own(key: string, yes: boolean): void {
 
 // Projects
 
-let lastGroup = '';
 /** Something was changed since the project was opened. Only such projects are worth keeping. */
 let dirty = false;
 
-/** Changes the project. Steps with the same `group` in a row become one undo step. */
+/** Changes the project. Steps with the same `group` in a row become one undo step. What is typed in the code window has its steps there. */
 export function edit(project: Project, group = ''): void {
-  if (project === state.history.now) return;
-  const joinsLast = group !== '' && group === lastGroup;
-  lastGroup = group;
-  set({ history: joinsLast ? { ...state.history, now: project, future: [] } : record(state.history, project) });
-  saveSoon();
+  turn(addStep(state.history, project, group, group.startsWith('code.')));
 }
 
-export const undoStep = (): void => {
-  lastGroup = '';
-  set({ history: undo(state.history) });
+/** Changes the project without a step: what a board or a card saved while it ran. */
+export const keepQuietly = (project: Project): void => turn(quietly(state.history, project));
+
+const turn = (history: Lanes): void => {
+  if (history === state.history) return;
+  set({ history });
   saveSoon();
 };
-export const redoStep = (): void => {
-  lastGroup = '';
-  set({ history: redo(state.history) });
-  saveSoon();
-};
+export const undoStep = (lane: StepLane = 'circuit', times = 1): void => turn(goBack(state.history, lane, times));
+export const redoStep = (lane: StepLane = 'circuit', times = 1): void => turn(goOn(state.history, lane, times));
 
 let timer = 0;
 export function saveSoon(): void {
@@ -303,13 +299,15 @@ window.addEventListener('storage', (e) => {
 
 /** `note` is shown once the desk is there, because a change of page clears the last one. */
 export async function openProject(project: Project, id = newId(), note?: Text): Promise<void> {
+  // The last letters of an editor and the last words of a memory card still belong to the old one.
+  window.dispatchEvent(new Event('coff:leaving'));
   saveNow();
   shutWays();
-  lastGroup = '';
   const wanted = [...new Set(project.items.map((i) => i.item))];
   const found = await Promise.all(wanted.map((i) => (isOwn(i) ? withChips(loaded, project).get(i) : loadItem(i))));
   const missing = wanted.filter((_, i) => !found[i]);
-  set({ id, history: startHistory(project), notice: null });
+  set({ id, history: startLanes(project), notice: null });
+  markSaved(id, project);
   dirty = false;
   go({ screen: 'desk' });
   const chips = missing.filter(isOwn).map((i) => i.slice(OWN.length)).join(', ');
@@ -388,7 +386,7 @@ export function forget(id: string): void {
   if (id === state.id) {
     clearTimeout(timer);
     dirty = false;
-    set({ id: newId(), history: startHistory(emptyProject('')) });
+    set({ id: newId(), history: startLanes(emptyProject('')) });
   }
   set({ recent });
   if (gone)

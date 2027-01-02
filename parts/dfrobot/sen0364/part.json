@@ -56,7 +56,7 @@
     "supplyVoltsMax": {"value": 5, "source": "wiki", "where": "Specification, Power Supply 3.3V~5V", "when": {"tr": "Çalışma aralığının üst ucu.", "en": "Upper end of the working range."}},
     "supplyMilliamps": {"value": 5, "source": "wiki", "where": "Specification, Operating Current (LED Off) <5mA", "when": {"tr": "Lambalar kapalıyken en çok bu kadar. Lambalar 4 ile 42 mA arası ekler.", "en": "At most this with the lamps off. The lamps add 4 to 42 mA."}}
   },
-  "i2c": {"addresses": ["0x39"], "source": "wiki"},
+  "i2c": {"addresses": ["0x39"], "ohms": 4700, "source": "wiki"},
   "senses": [{"id": "lux"}, {"id": "red"}, {"id": "green"}, {"id": "blue"}],
   "works": {"as": "as7341", "source": "datasheet", "where": "10 Register Description, addresses 0x60 to 0xFF, and 8 Functional Description (SMUX)"},
   "guide": [

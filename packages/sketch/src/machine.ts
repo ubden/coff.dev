@@ -3,6 +3,7 @@ import type { PinHand } from '@coff/project';
 import type { Beside } from './beside.ts';
 import type { Net } from './net.ts';
 import type { Picture } from './view.ts';
+import type { Partition } from './partitions.ts';
 import type { Talk } from './talk.ts';
 import type { Bus } from './wiring.ts';
 import { readable } from './lex.ts';
@@ -158,8 +159,6 @@ export interface Chip {
   rgb?: { alias: number; pin: number; order?: 'RGB' | undefined } | undefined;
   /** A colour light on the board that gets its power from a pin: the pin with its data, and the one that has to be high. */
   light?: { data: number; feeds: number } | undefined;
-  /** Bytes of the extra memory that comes on top of the one in the chip. */
-  psram?: number | undefined;
   /** Pins of SD_MMC that need no setPins: clock, command and data lines 0 to 3. */
   sdmmc?: readonly number[];
   /** The wires to the card slot where the SD library takes them instead of SPI. `as`: only when a program names this number as CS. */
@@ -172,6 +171,29 @@ export interface Chip {
   flash?: readonly number[] | undefined;
   /** Pins that the core for this board makes high before setup, so that what hangs on them has power. */
   wakes?: readonly number[] | undefined;
+  /** What the person has set for this board before the program is uploaded, see options.ts. */
+  set?: Settings;
+}
+
+/** Settings of a board that change how a program runs. What is missing is as usual. */
+export interface Settings {
+  /** Megahertz of the processor. */
+  mhz?: number;
+  /** Bytes of flash on the board. */
+  flash?: number;
+  /** How that flash is shared out. Only on an ESP32. */
+  table?: readonly Partition[];
+  /** Bytes for the files of LittleFS. 0: there is no such area. `chosen`: the person has said how many. */
+  files?: number;
+  chosen?: boolean;
+  /** Bytes of extra memory that is switched on. 0: on, but the chip does not find any. */
+  psram?: number;
+  /** The core that setup() and loop() run on. */
+  core?: number;
+  /** The serial line that the computer listens to when it is not the first one. -1: none of them. */
+  monitor?: number;
+  /** printf leaves numbers with a point out. */
+  noFloats?: boolean;
 }
 
 /** The pin that `analogRead` measures with this number: analogRead(0) means A0 on many boards. */
@@ -384,6 +406,10 @@ export class Machine {
   private stirred = true;
   private soon = Infinity;
 
+  /** What a step costs when one core is at work, and when two are. */
+  private costs: readonly [Float64Array, Float64Array] = [COSTS.fast, SHARED];
+  private two = false;
+
   constructor(code: Code, world: World, kind: 'avr' | 'fast' = 'avr') {
     this.code = code;
     this.world = world;
@@ -463,7 +489,13 @@ export class Machine {
   }
   /** Two cores are at work. */
   set both(yes: boolean) {
-    this.cost = yes ? SHARED : COSTS.fast;
+    this.two = yes;
+    this.cost = this.costs[yes ? 1 : 0];
+  }
+  /** Runs so many times as fast as the chip usually does. */
+  set pace(times: number) {
+    this.costs = times === 1 ? [COSTS.fast, SHARED] : [COSTS.fast.map((c) => c / times), SHARED.map((c) => c / times)];
+    this.both = this.two;
   }
 
   /** Goes on after a stop. `step`: only up to the next line. */

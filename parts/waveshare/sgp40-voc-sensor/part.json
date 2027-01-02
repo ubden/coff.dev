@@ -70,7 +70,7 @@
     "supplyMilliamps": {"value": 2.6, "source": "datasheet", "where": "Table 2, supply current under operation, 3.3 V, typical 2.6 mA", "when": {"tr": "Yalnız çip, sürekli ölçerken ortalama.", "en": "The chip alone, on average while it measures all the time."}},
     "ioVoltsMax": {"value": 5, "ofSupply": 1, "source": "sch", "where": "R2 and R4 from SDA and SCL to VCC; the photo shows 1 kΩ (102)", "when": {"tr": "SDA ve SCL için, VCC 5 V iken. VCC’ye 3,3 V verdiysen sinyal de 3,3 V olmalı.", "en": "For SDA and SCL with VCC at 5 V. If VCC gets 3.3 V, the signals should be 3.3 V too."}}
   },
-  "i2c": {"addresses": ["0x59"], "source": "wiki"},
+  "i2c": {"addresses": ["0x59"], "ohms": 1000, "source": "wiki"},
   "senses": [
     {"id": "gas", "start": 10}
   ],

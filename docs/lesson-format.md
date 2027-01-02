@@ -40,9 +40,11 @@ A circuit whose motors can move something can also have a `drive`, the floor its
 | One to three servos with a distance sensor, a laser or light sensors | A radar, a turret, a panel that follows the sun |
 | Four quick motors with propellers and a gyroscope | A drone |
 
-Where the same parts are enough for several robots, `"build"` says which one: `wheels`, `tracks`, `balance` or, with step motors, `plotter` for two motors, `mecanum` for four, `belt` or `car` for one motor and a servo, `arm` or `biped` for four servos, `arm` or `hand` for five, `four`, `six` or `eight` legs for more. Without it the first of these is taken, and six legs from 18 servos on. On a robot with wheels a servo turns the first distance sensor; without one it holds a pen, which draws from 100 degrees on. A quick motor on it is a fan that blows ahead. `things` in the `drive` puts walls, lines, lamps, cubes, squares, hills and boards on the floor in place of those that belong to it.
+Where the same parts are enough for several robots, `"build"` says which one: `wheels`, `tracks`, `balance` or, with step motors, `plotter` for two motors, `mecanum` for four, `belt` or `car` for one motor and a servo, `arm` or `biped` for four servos, `arm` or `hand` for five, `four`, `six` or `eight` legs for more. Without it the first of these is taken, and six legs from 18 servos on. On a robot with wheels a servo turns the first distance sensor; without one it holds a pen, which draws from 100 degrees on. A quick motor on it is a fan that blows ahead. `things` in the `drive` puts walls, lines, lamps, cubes, squares, hills, boards, ramps, areas with another ground and things that only some sensors notice on the floor in place of those that belong to it, see [project-format.md](project-format.md#the-floor-of-a-robot). Weight, batteries that get empty, noise, balls that roll and a world of one's own stand beside them, see [project-format.md](project-format.md#a-robot-that-is-real).
 
 The motors of four wheels are read from left to right: front and back left, then front and back right. The two motors that lie further up on the desk are the front of a drone. The servos are read in the order they lie on the desk, row by row from left to right: base, shoulder, elbow and claw of an arm; hip, thigh and knee of each leg, front left, front right, back left, back right; both hips and then both feet of a robot on two legs; the fingers of a hand from the thumb on. The first two servos beside a belt turn an arm across it: 90 degrees is out of the way, 45 sends a cube aside. Its sensors hang above the belt, the one that lies furthest to the left on the desk comes first. The servos of a turret turn its head, lift it, and draw the pusher that throws a ball: back below 60 degrees, gone at 120. The lesson page then shows the robot next to the drawing.
+
+A circuit that is no robot can work in an everyday place instead: `"scene": { "place": "garage" }` beside `items` and `wires`. The places are in [packages/robot/src/scenes](../packages/robot/src/scenes): `garage`, `carpark`, `crossing`, `street`, `room`, `house`, `door`, `doorbell`, `hallway`, `kitchen`, `lift`, `greenhouse`, `tank`, `aquarium`, `shelf` and `wind`. Each has things that the circuit moves and things that it feels, and finds the parts for them by their kind. The program knows nothing about it, so the same program runs on a real model. [project-format.md](project-format.md#an-everyday-place) tells what else stands in a `scene`. The checks below run without the place. Whether the door really opened is looked at in [scene-lessons.test.ts](../apps/desktop/test/scene-lessons.test.ts), so add your lesson there.
 
 ### `check`: what the lesson promises
 
@@ -57,7 +59,7 @@ A list of moments, one after the other, without switching off in between. Each o
 
 | Field | Meaning |
 |---|---|
-| `hold` | Hands on parts: `closed` contacts of a button or switch, a knob or the light on a light sensor as `turned` from 0 to 1, what there is around a sensor as `sense`, a `finger` on a display, `pressed` buttons of a board by their pin, or `RESET`, and `touched` pins of a board that feel a finger. `{}` lets go |
+| `hold` | Hands on parts: `closed` contacts of a button or switch, a knob or the light on a light sensor as `turned` from 0 to 1, what there is around a sensor as `sense`, a `finger` on a display, `pressed` buttons of a board by their pin, or `RESET`, and `touched` pins of a board that feel a finger. A board by itself can be `stopped`, `paused` or `unplugged` (`true`) while all others go on. `{}` lets go |
 | `clock` | The time that the internet and satellites tell, `"2026-10-25T06:59:50Z"`, in the first check. Without it every check starts on 14 March 2027 at 9:30 in Greenwich. `__DATE__` and `__TIME__` of the programs are that moment too |
 | `send` | Text for the serial window, with `\n` where Enter is pressed |
 | `run` | Seconds until the look, 60 at most |
@@ -66,6 +68,9 @@ A list of moments, one after the other, without switching off in between. Each o
 | `lit` | `true`, `false` or a color such as `"#ff0000"`. An LED goes by its part, `led`; one of several by its name too, `rgb.R` or `strip.0`. A light on a module or a board that follows a pin goes by that pin: `relay.IN1`, `uno.D13`. The lights of a [micro:bit](microbit.md) go by row and column: `board.0,4` |
 | `volts`, `milliamps` | At a pin, as `[from, to]`. The mean of the last 20 ms |
 | `hertz` | How often the voltage at a pin goes up and down |
+| `reads` | What can be read off the edges at a pin of a fast line, as with an oscilloscope: `{ "uno.A4": "START 0x27 W ACK" }`, or several texts in this order. I2C and SPI at the data line, serial lines at TX, one-wire and NeoPixel lines at the pin of the board. Only the last messages are kept |
+| `climbs` | Microseconds in which an I2C or one-wire line climbs from 30 to 70 percent of its height, as `[from, to]` |
+| `lasts` | Hours that a battery lasts with the mean current so far, until it is empty or the board gives up, as `[from, to]` |
 | `degrees`, `rpm` | How a servo or step motor stands, how fast a motor turns |
 | `pulled` | `true` while the coil of a relay or a solenoid pulls, `false` after it has let go |
 | `sounds` | The tone of a buzzer or speaker in Hz as `[from, to]`, or `false` |

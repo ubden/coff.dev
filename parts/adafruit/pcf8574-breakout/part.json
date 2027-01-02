@@ -73,7 +73,7 @@
     "ioMilliampsUp": {"value": 0.03, "source": "datasheet", "where": "Electrical Characteristics, IOH, P port, 30 to 300 µA", "when": {"tr": "En az bu kadar, en çok 0,3 mA. Bir LED yakmaya yetmez.", "en": "At least this much, 0.3 mA at most. Not enough to light an LED."}},
     "ioMilliampsMax": {"value": 50, "source": "datasheet", "where": "Absolute Maximum Ratings, continuous output low current 50 mA", "when": {"tr": "Tek pin için kesin sınır, çalışma değeri değildir.", "en": "The absolute upper edge for one pin, not a working value."}}
   },
-  "i2c": {"addresses": ["0x20", "0x21"], "legs": ["A0"], "source": "pinouts"},
+  "i2c": {"addresses": ["0x20", "0x21"], "legs": ["A0"], "ohms": 10000, "source": "pinouts"},
   "works": {"as": "pcf8574", "pins": {"out": ["P0", "P1", "P2", "P3", "P4", "P5", "P6", "P7"]}, "source": "datasheet", "where": "Detailed Description: quasi-bidirectional I/Os, Interrupt Output, Write mode and Read mode"},
   "guide": [
     {"text": {"tr": "VIN pinini Arduino Uno'da 5 V'a, ESP32 ya da Pico'da 3,3 V'a bağla. GND pinini kartın GND pinine bağla.", "en": "Connect VIN to 5 V on an Arduino Uno, or to 3.3 V on an ESP32 or a Pico. Connect GND to GND of the board."}, "pins": ["VIN", "GND"]},

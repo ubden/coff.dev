@@ -1,10 +1,11 @@
 import { BrokenChip, chipName, isChipName, readChip, type ChipFiles } from './own-form.ts';
+import { isModelChip } from './spice-item.ts';
 import { PICTURE_ROOM, TOO_BIG, type Drawing } from './own-picture.ts';
 import { fullChip, plainChip } from './own-plain.ts';
 import { isZip, textOf, unzip, zip, type Loose } from './zip.ts';
 
 // A chip on its way from one person to another: as one file (.coffchip), or as the two files that other tools know,
-// counter.chip.json and counter.chip.c, together in a .zip.
+// counter.chip.json and counter.chip.c, together in a .zip. The model of a maker has its text in counter.chip.lib.
 
 export interface NamedChip {
   name: string;
@@ -22,7 +23,7 @@ const KINDS: Record<string, string> = { png: 'image/png', jpg: 'image/jpeg', jpe
 
 /** The files of a chip under the names that the documentation of the chips interface uses, and its picture. */
 export function chipFiles({ name, chip }: NamedChip): Map<string, string | Uint8Array> {
-  const files = new Map<string, string | Uint8Array>([[`${name}.chip.json`, plainChip(chip.description)], [`${name}.chip.c`, chip.program]]);
+  const files = new Map<string, string | Uint8Array>([[`${name}.chip.json`, plainChip(chip.description)], [`${name}.chip.${isModelChip(chip) ? 'lib' : 'c'}`, chip.program]]);
   const picture = /^data:([a-z/+]+)(?:;[a-z0-9=-]+)*?(;base64)?,(.*)$/is.exec(chip.picture ?? '');
   const end = ENDS[picture?.[1] ?? ''];
   if (picture && end) files.set(`${name}.${end}`, picture[2] ? Uint8Array.from(atob(picture[3]!), (c) => c.charCodeAt(0)) : decodeURIComponent(picture[3]!));
@@ -54,7 +55,7 @@ export function chipsAmong(files: readonly Loose[]): NamedChip[] {
     if (!named) continue;
     const base = f.name.slice(0, -'.json'.length);
     const same = (name: string) => files.find((o) => o.name.toLowerCase() === name.toLowerCase());
-    const program = same(`${base}.c`) ?? same(`${base}.cpp`);
+    const program = same(`${base}.c`) ?? same(`${base}.cpp`) ?? same(`${base}.lib`) ?? same(`${base.replace(/chip$/i, '')}model.lib`);
     if (!program) continue;
     // `chip.json` in a folder has the name of the folder.
     const word = named[1] ?? f.name.split('/').at(-2) ?? 'chip';
@@ -71,7 +72,7 @@ export function chipsAmong(files: readonly Loose[]): NamedChip[] {
 /** Reads the chips out of a file that may come from anywhere: one chip, or a .zip with some. Throws an Error when there is none. */
 export async function openChips(data: Uint8Array): Promise<NamedChip[]> {
   if (isZip(data)) {
-    const chips = chipsAmong(await unzip(data, (name) => /\.(json|c|cpp|png|jpe?g|svg)$/i.test(name)));
+    const chips = chipsAmong(await unzip(data, (name) => /\.(json|c|cpp|lib|png|jpe?g|svg)$/i.test(name)));
     if (!chips.length) throw new Error('structure');
     return chips;
   }

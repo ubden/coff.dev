@@ -3,6 +3,8 @@ import { useRef } from 'react';
 interface Props {
   /** x: it moves to the sides. y: up and down. */
   way: 'x' | 'y';
+  /** Which border it is, for the style. */
+  className?: string;
   label: string;
   hint?: string;
   /** Where it stands, in percent. */
@@ -16,7 +18,7 @@ interface Props {
 }
 
 /** A border between two parts of the window that can be moved with the pointer or the keyboard. */
-export function Divider({ way, label, hint, value, onDrag, onStep, onReset, onDone }: Props) {
+export function Divider({ way, className = '', label, hint, value, onDrag, onStep, onReset, onDone }: Props) {
   const drag = useRef(false);
   const end = () => {
     if (drag.current) onDone?.();
@@ -24,7 +26,7 @@ export function Divider({ way, label, hint, value, onDrag, onStep, onReset, onDo
   };
   return (
     <div
-      className={`divider ${way}`}
+      className={`divider ${way} ${className}`}
       role="separator"
       tabIndex={0}
       aria-orientation={way === 'x' ? 'vertical' : 'horizontal'}

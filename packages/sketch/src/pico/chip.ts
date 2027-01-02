@@ -1,4 +1,5 @@
 import { memory } from '../core.ts';
+import { usualSpeed } from '../esp.ts';
 import { background } from '../libraries/tools-help.ts';
 import type { FnRef, Machine } from '../machine.ts';
 import { Pio, type Pull } from '../pio/pio.ts';
@@ -69,7 +70,7 @@ export class Pico {
     this.m = m;
     this.version = m.world.chip.model.startsWith('rp2350') ? 1 : 0;
     this.irq = IRQS[this.version];
-    this.hertz = this.version ? 150e6 : 200e6;
+    this.hertz = (m.world.chip.set?.mhz ?? usualSpeed(m.world.chip)) * 1e6;
     const { mode } = memory(m);
     this.pio = new Pio(m.world, () => this.hertz, { has: (n) => mode.has(n), pull: (n) => this.leg(n).pull, free: (n) => mode.delete(n) });
     m.source = () => this.wanted();

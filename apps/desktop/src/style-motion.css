@@ -1,0 +1,73 @@
+.scene-tools { position: absolute; right: 12px; top: 12px; z-index: 3; display: flex; align-items: center; gap: 8px; }
+.scene-tools .tools-box { display: flex; padding: 2px; border: 1px solid var(--edge); border-radius: 10px; background: var(--panel); }
+.scene-tools .button[aria-pressed='true'] { color: var(--pick); }
+/* The switches of a lesson lie in the same corner. */
+.item-drawing .ride > .scene-tools { top: 62px; }
+.filming-now { padding: 4px 12px; border-radius: 16px; background: #bd2f26; color: #fff; font-size: 14px; font-variant-numeric: tabular-nums; }
+/* A ribbon and the tools share the upper edge. */
+.stage:has(.scene-tools) .ribbon:not(.low) { max-width: calc(100% - 400px); }
+/* The circuit beside the scene, or below it where there is less room. */
+.twin { position: absolute; inset: 50% 0 0 0; border-top: 1px solid var(--edge); }
+.twin .drawing { position: absolute; inset: 0; }
+.stage.besides > .drawing { position: absolute; inset: 0 0 50% 0; }
+.stage.besides > .sights, .stage.besides > .zoom { bottom: calc(50% + 12px); }
+/* Half the height is too little for everything that lies over the scene. */
+@container (max-width: 899px) {
+  .stage.besides > .sights :is(.apart, .cables) { display: none; }
+}
+@container (min-width: 900px) {
+  .twin { inset: 0 0 0 50%; border-top: 0; border-left: 1px solid var(--edge); }
+  .stage.besides > .drawing { inset: 0 50% 0 0; }
+  .stage.besides > .sights { right: calc(50% + 68px); bottom: 16px; }
+  .stage.besides > .zoom { right: calc(50% + 12px); bottom: 12px; }
+  .stage.besides > .scene-tools { right: calc(50% + 12px); }
+}
+.stage.linked > .sights { bottom: 248px; }
+.stage.linked.besides { display: block; }
+.stage.linked.besides > :is(.drawing, .twin) { bottom: 232px; }
+.stage.linked.besides > .link-pane { position: absolute; inset: auto 0 0 0; height: 232px; }
+.stage.whole, .item-drawing.whole { position: fixed; inset: 0; z-index: 60; margin: 0; border: 0; border-radius: 0; background: linear-gradient(170deg, var(--sky), var(--page, var(--deep)) 70%); }
+@container (max-width: 560px) {
+  .stage:has(.scene-tools) .ribbon:not(.low) { top: 62px; max-width: calc(100% - 24px); }
+  .stage.linked > .sights { bottom: calc(50% + 12px); }
+  .stage.besides > .zoom { display: none; }
+  .stage > .sights { left: 12px; right: 12px; }
+  .sights .switch button { padding: 4px 8px; font-size: 13.5px; white-space: nowrap; }
+  /* The ways to look fill the lower edge, so the keys for larger and smaller go up below the tools. */
+  .stage:has(> .sights) > .zoom { top: 62px; bottom: auto; }
+  .stage:has(> .sights) .ribbon:not(.low) { max-width: calc(100% - 132px); }
+}
+/* The cards would cover the scene and its buttons, so the values stand in short lines beside the tools. */
+@media (max-width: 1200px) {
+  .item-drawing .ride > .gauges { top: 62px; grid-template-columns: auto; gap: 2px; max-width: calc(100% - 172px); }
+  .item-drawing .ride > .gauges div { display: flex; justify-content: space-between; gap: 10px; padding: 1px 8px; border-radius: 6px; }
+  .item-drawing .ride > .gauges dd { font-size: 13.5px; white-space: nowrap; }
+}
+/* On a phone the knobs of a lesson would leave nothing of its scene. */
+@media (max-width: 820px) {
+  .item:has(> .item-drawing.running > .ride) { grid-template-rows: auto auto; }
+  .item > .item-drawing.running:has(> .ride) { grid-template-rows: 340px auto; }
+  .item-drawing .ride > .gauges div:nth-child(n + 4) { display: none; }
+  /* These two are on the desk. Here they would cover the robot. */
+  .item-drawing .ride > .sights :is(.apart, .cables) { display: none; }
+  .item-drawing .ride > .sights .switch button { padding: 4px 8px; font-size: 13.5px; white-space: nowrap; }
+}
+/* How close to the real thing a robot is. */
+.sliders { display: grid; gap: 4px 12px; grid-template-columns: minmax(0, 1fr); }
+.sliders label { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 2px 10px; font-size: 14.5px; }
+.sliders label b { font-weight: 500; font-variant-numeric: tabular-nums; }
+.sliders label input[type='range'] { grid-column: 1 / -1; width: 100%; }
+.sliders .check { display: flex; align-items: center; gap: 8px; min-height: 34px; cursor: pointer; }
+.sliders .quiet { font-size: 13.5px; }
+.own-joints { display: grid; container-type: inline-size; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.own-joints li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) auto; align-items: center; gap: 8px; font-size: 14.5px; }
+.own-joints li > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.own-joints li small { color: var(--soft); }
+/* A list beside two other things would cut off the number that tells two motors apart. */
+@container (max-width: 520px) {
+  .own-joints li { grid-template-columns: minmax(0, 1fr) auto; }
+  .own-joints li:not(:last-child) { padding-bottom: 6px; }
+  .own-joints li > select { grid-area: 2 / 1 / auto / -1; }
+}
+.own-notes { margin: 0; padding-left: 18px; color: var(--soft); font-size: 14px; }
+.robot-panel .own-notes { padding-left: 18px; list-style: disc; }

@@ -36,7 +36,7 @@
     "supplyVoltsMax": {"value": 5, "source": "page", "where": "Pin map: red wire 5V", "when": {"tr": "M5Stack’in verdiği gerilim.", "en": "The voltage M5Stack gives."}},
     "supplyMilliamps": {"value": 2.82, "source": "datasheet", "where": "Page 1, current consumption, operation state 2.82 mA", "when": {"tr": "Yalnız çip, el hareketi ararken.", "en": "The chip alone while it looks for a hand."}}
   },
-  "i2c": {"addresses": ["0x73"], "source": "page"},
+  "i2c": {"addresses": ["0x73"], "ohms": 4700, "source": "page"},
   "senses": [
     {"id": "gesture"}
   ],

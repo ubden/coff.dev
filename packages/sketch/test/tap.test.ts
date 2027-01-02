@@ -67,12 +67,13 @@ void loop() {}`;
     const { messages } = listen({ a: { item: mega, code: talk, to: { D18: 'z.D19', GND1: 'z.GND1' } }, z: { item: mega, code: hear } }, 0.3);
     expect(messages.map((m) => [m.from, m.to, m.pins, m.hertz, m.count])).toEqual([['a', ['z'], { TX: 'D18' }, 9600, 5], ['a', ['z'], { TX: 'D18' }, 9600, 100]]);
     expect(String.fromCharCode(...messages[0]!.sent)).toBe('Hello');
-    expect(messages[1]!.sent).toHaveLength(64);
+    expect(messages[1]!.sent).toHaveLength(100);
   });
 
   it('forgets old messages, not how many there were', () => {
     const tap = new Tap();
-    for (let i = 0; i < 1000; i++) tap.note({ at: i, bus: 'i2c', from: 'a', pins: {}, to: [], hertz: undefined }, [i & 255]);
-    expect([tap.heard, tap.messages.length, tap.messages.at(-1)!.n]).toEqual([1000, 400, 999]);
+    for (let i = 0; i < 3000; i++) tap.note({ at: i, bus: 'i2c', from: 'a', pins: {}, to: [], hertz: undefined }, new Uint8Array(300));
+    expect([tap.heard, tap.messages.length, tap.messages.at(-1)!.n]).toEqual([3000, 2000, 2999]);
+    expect([tap.messages[0]!.sent.length, tap.messages[0]!.count]).toEqual([256, 300]);
   });
 });

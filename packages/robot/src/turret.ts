@@ -2,7 +2,7 @@ import { senseOf, type Point } from '@coff/catalog';
 import { faceOf } from './aims.ts';
 import type { Eye, Fit } from './fit.ts';
 import type { Place } from './places.ts';
-import { clamp, CONE, Robot, type Motors, type Pose, type Reading, type Spot } from './robot.ts';
+import { clamp, coneOf, Robot, type Motors, type Pose, type Reading, type Spot } from './robot.ts';
 import { blockOf, radians, rayAt, type Block } from './shapes.ts';
 
 /** A head that turns and nods, in millimetres seen from the middle of its foot. */
@@ -259,8 +259,9 @@ export class Turret extends Robot {
     const from = this.eye(eye);
     const own = eye.item.senses?.find((s) => s.id === 'centimetres');
     const most = own ? senseOf(own).max * 10 : FAR;
-    const ends = this.fan(from, kind, rays).map((hit, i): Spot => {
-      const at = from.a + radians(CONE[kind]) * ((2 * i) / (rays - 1) - 1);
+    const half = coneOf(eye);
+    const ends = this.fan(from, kind, rays, this.level(), half).map((hit, i): Spot => {
+      const at = from.a + radians(half) * ((2 * i) / (rays - 1) - 1);
       const far = Math.min(hit?.distance ?? Infinity, most);
       return [from.x + Math.cos(at) * far, from.y + Math.sin(at) * far, TURRET.eyes];
     });

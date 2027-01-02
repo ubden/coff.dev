@@ -112,3 +112,28 @@ describe('a chip of one\'s own without a window', { timeout: 60_000 }, () => {
     expect(data.wires).toHaveLength(0);
   });
 });
+
+describe('the model of a maker on the command line', { timeout: 60_000 }, () => {
+  const circuit = (program: string) => {
+    const file = join(folder, 'model.coff');
+    const wires = [['uno', '5V', 'r', '1'], ['r', '2', 'd', 'A'], ['d', 'K', 'uno', 'GND1']].map(([a, b, c, e], i) => ({ id: `w${i}`, from: [a, b], to: [c, e], color: 'red' }));
+    const items = [{ uid: 'uno', item: 'arduino/uno-r3', at: [0, 0], rot: 0 }, { uid: 'r', item: 'generic/resistor', at: [90, 0], rot: 0, props: { ohms: 1000 } }, { uid: 'd', item: 'own/d', at: [120, 0], rot: 0 }];
+    writeFileSync(file, JSON.stringify({ format: 1, name: '', items, wires, chips: { d: { description: '{"name":"d","model":"DX","pins":["A","K"]}', program } } }));
+    return file;
+  };
+
+  it('is worked out', async () => {
+    const ran = await coff('run', circuit('.model DX D(IS=1e-14)\n'), '--for', '0.1', '--measure', 'd.A');
+    expect(ran.code).toBe(0);
+    // 0.02585 V * ln(4.3 mA / 1e-14 A), and the volts that the ground wire adds.
+    expect(Number(/d\.A: ([\d.]+) V/.exec(ran.said)![1])).toBeCloseTo(0.693, 1);
+  });
+
+  it('is named when it is not understood, and never lies there dead without a word', async () => {
+    const file = circuit('* one\n.model DX D(IS=1e-14 FANCY=3)\n');
+    const checked = await coff('check', file);
+    expect(checked.code).toBe(1);
+    expect(checked.said).toContain('line 2 of its model is not understood: FANCY is not known here');
+    expect(await coff('run', file, '--for', '0.1')).toMatchObject({ code: 1, said: expect.stringContaining('d cannot be worked out. Line 2 of its model: FANCY') });
+  });
+});

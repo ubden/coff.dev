@@ -1,5 +1,8 @@
 import type { Trace } from './bench.ts';
 
+/** A row of moments, the oldest first: a recording or a piece of one. */
+export type Moments = Pick<Trace, 'length' | 'time' | 'find'>;
+
 /** What a recorded voltage does. */
 export interface Wave {
   low: number;
@@ -24,7 +27,7 @@ const COUNT = 9;
  * Looks at the recording from one moment to another. `volts`: the voltage at a place of the recording,
  * so that the difference of two wires can be looked at too.
  */
-export function waveOf(trace: Trace, volts: (i: number) => number, from: number, to: number): Wave | undefined {
+export function waveOf(trace: Moments, volts: (i: number) => number, from: number, to: number): Wave | undefined {
   const [first, last] = [trace.find(from), Math.min(trace.find(to), trace.length - 1)];
   if (last < first || !trace.length) return undefined;
   const whole = spread(trace, volts, first, last);
@@ -64,7 +67,7 @@ export function waveOf(trace: Trace, volts: (i: number) => number, from: number,
   return { ...wave, ...spread(trace, volts, begin.i, end.i), hertz: (used.length - 1) / length, duty: Math.min(1, above / length) };
 }
 
-function spread(trace: Trace, volts: (i: number) => number, first: number, last: number): { low: number; high: number; mean: number; rms: number } {
+function spread(trace: Moments, volts: (i: number) => number, first: number, last: number): { low: number; high: number; mean: number; rms: number } {
   let [low, high, sum, squares] = [Infinity, -Infinity, 0, 0];
   for (let i = first; i <= last; i++) {
     const v = volts(i);
@@ -86,7 +89,7 @@ export interface Trigger {
 }
 
 /** The latest moment between two others at which that happened. */
-export function crossingOf(trace: Trace, volts: (i: number) => number, { level, falls }: Trigger, from: number, to: number): number | undefined {
+export function crossingOf(trace: Moments, volts: (i: number) => number, { level, falls }: Trigger, from: number, to: number): number | undefined {
   const [first, last] = [Math.max(0, trace.find(from) - 1), Math.min(trace.find(to), trace.length - 1)];
   const over = (v: number): boolean => (falls ? v < level : v > level);
   for (let i = last; i > first; i--) {

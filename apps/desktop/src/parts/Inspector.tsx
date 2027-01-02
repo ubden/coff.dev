@@ -1,26 +1,38 @@
 import { brandOf, titleOf, type Item } from '@coff/catalog';
-import { buildNets, checkProject, fitPart, freshId, nameOf, onlyItems, painted, pinKey, powerBudget, turnItems, WIRE_COLORS, withCopy, withoutItems, type End, type Items, type Placed, type Project, type Wire } from '@coff/project';
+import { buildNets, checkProject, fitPart, freshId, nameOf, onlyItems, painted, pinKey, powerBudget, turnItems, wayOf, WIRE_COLORS, withCopy, withoutItems, type End, type Items, type Placed, type Project, type Wire } from '@coff/project';
 import { itemsTarget, WIRE_TONES, type Target } from '@coff/canvas';
-import { useMemo, type ReactNode } from 'react';
+import { optionsOf, runsSketches } from '@coff/sketch';
+import { Children, useMemo, type ReactNode } from 'react';
 import { aboutFinding } from '../assistant/asks.ts';
 import { useChatReady } from '../assistant/chat-desk.ts';
 import { MOD } from '../files.ts';
 import { openChip } from '../own-chips.ts';
+import { openModel } from '../own-models.ts';
+import { namesOf } from '../names.ts';
 import { edit, go, useText } from '../store.ts';
 import { CHIPS } from '../texts-chips.ts';
+import { MODELS } from '../texts-models.ts';
+import { D } from '../texts-desk.ts';
 import { FEED } from '../texts-feed.ts';
 import { C } from '../texts-chat.ts';
 import { SWAP } from '../texts-swap.ts';
 import { FIT, KEYS, T, WIRE_COLOR } from '../texts.ts';
+import { BatteryLines } from './BatteryNow.tsx';
+import { BoardOptions } from './BoardOptions.tsx';
+import { BoardAlone, BoardList } from './BoardRun.tsx';
 import { Button } from './Button.tsx';
 import { ChatAsk } from './ChatAsk.tsx';
 import { FeedChoice, FeedName, FeedNow, Unpowered } from './Feed.tsx';
 import { Icon } from './Icon.tsx';
+import { KeepSwitch } from './KeepSwitch.tsx';
 import { Keys } from './Keys.tsx';
 import { Linked } from './Linked.tsx';
 import { LimitTable, PinFacts, PropFields } from './Pins.tsx';
 import { useNumber } from './numbers.ts';
+import { PinWire } from './PinWire.tsx';
 import { ItemNow, PinNow, PowerPanel, type PowerState } from './Power.tsx';
+import { Alike, UsedHere } from './UsedIn.tsx';
+import { WayChoice, WireLines } from './WireWays.tsx';
 
 interface Props {
   project: Project;
@@ -64,7 +76,8 @@ export function Inspector(props: Props) {
       ) : placed && item ? (
         <ItemCard {...props} placed={placed} item={item} />
       ) : (
-        props.children || <CircuitCard {...props} />
+        // Several children are a list, also while none of them is there.
+        Children.toArray(props.children).length ? props.children : <CircuitCard {...props} />
       )}
     </aside>
   );
@@ -105,6 +118,7 @@ function CircuitCard({ project, items, onPoint, onPick, power, linked }: Props) 
     <>
       <Head title={text(T.circuit)} />
       {power && <PowerPanel {...power} project={project} items={items} onPick={onPick} />}
+      {power && <BoardList project={project} items={items} run={power.run} onPick={onPick} />}
       {!project.wires.length && !findings.length ? (
         <p className="quiet">{text(T.circuitEmpty)}</p>
       ) : findings.length ? (
@@ -164,6 +178,7 @@ function CircuitCard({ project, items, onPoint, onPick, power, linked }: Props) 
           ))}
         </>
       )}
+      {!linked && <BatteryLines project={project} items={items} run={power?.run} />}
       {project.items.length > 0 && (
         <>
           <h3>{text(T.onDesk)}</h3>
@@ -191,6 +206,7 @@ function CircuitCard({ project, items, onPoint, onPick, power, linked }: Props) 
 function PinCard({ project, items, placed, item, pin: id, onPick, onWire, power }: Props & { placed: Placed; item: Item; pin: string }) {
   const text = useText();
   const nets = useMemo(() => buildNets(project, items), [project, items]);
+  const names = useMemo(() => namesOf(project, items, text), [project, items, text]);
   const pin = item.pins.find((p) => p.id === id);
   if (!pin) return null;
   const others = (nets.of(placed.uid, id)?.contacts ?? []).filter((c) => pinKey(c.placed.uid, c.pin.id) !== pinKey(placed.uid, id) && c.item.category !== 'breadboard');
@@ -216,6 +232,7 @@ function PinCard({ project, items, placed, item, pin: id, onPick, onWire, power 
       <div className="actions">
         <Button look="main" icon="wire" label={text(T.drawWire)} onClick={() => onWire([placed.uid, id])} />
       </div>
+      <PinWire key={id} project={project} items={items} from={[placed.uid, id]} names={names} />
     </>
   );
 }
@@ -252,12 +269,14 @@ function ItemButtons({ project, items, uids, onPick }: Props & { uids: string[] 
 function GroupCard(props: Props & { uids: string[] }) {
   const { project, items, uids, onPick } = props;
   const text = useText();
+  const between = project.wires.filter((w) => uids.includes(w.from[0]) && uids.includes(w.to[0]));
   return (
     <>
       <Head title={text(T.manyPicked).replace('{}', String(uids.length))} onClose={() => onPick(null)} />
       <div className="actions">
         <ItemButtons {...props} />
       </div>
+      {between.length > 0 && <WayChoice project={project} wires={between} />}
       <PlacedList project={project} items={items} uids={uids} onPick={onPick} />
     </>
   );
@@ -297,12 +316,13 @@ function ItemCard(props: Props & { placed: Placed; item: Item }) {
       <Head over={brandOf(item)} title={text(nameOf(placed, item))} onClose={() => onPick(null)} />
       {power && item.category !== 'breadboard' && <ItemNow {...power} placed={placed} item={item} />}
       {power && <Unpowered project={project} items={items} run={power.run} uid={placed.uid} onPick={onPick} />}
+      {power && item.kind === 'board' && runsSketches(item) && <BoardAlone project={project} items={items} run={power.run} uid={placed.uid} />}
       <p className="lead">
         <Linked words={item.summary} uid={placed.uid} />
       </p>
       <div className="actions">
         {item.kind === 'board' && <Button look="main" icon="swap" label={text(SWAP.title)} onClick={() => onSwap(placed.uid)} />}
-        {item.own && <Button look="main" icon="pen" label={text(CHIPS.edit)} onClick={() => openChip(item.own!.name)} />}
+        {item.own && <Button look="main" icon="pen" label={text(item.own.model ? MODELS.edit : CHIPS.edit)} onClick={() => (item.own!.model ? openModel : openChip)(item.own!.name)} />}
         <ItemButtons {...props} uids={[placed.uid]} />
       </div>
       {item.kind === 'part' && item.category !== 'breadboard' && <AutoWire project={project} items={items} placed={placed} item={item} />}
@@ -320,6 +340,13 @@ function ItemCard(props: Props & { placed: Placed; item: Item }) {
           <FeedChoice project={project} items={items} placed={placed} item={item} onNew={onNew} />
         </details>
       )}
+      {item.kind === 'board' && !linked && optionsOf(item, 'arduino').length > 0 && (
+        <details>
+          <summary>{text(D.options)}</summary>
+          <BoardOptions placed={placed} item={item} />
+        </details>
+      )}
+      {!linked && <KeepSwitch key={placed.uid} placed={placed} item={item} run={power?.run ?? null} />}
       <Keys
         placed={placed}
         item={item}
@@ -354,6 +381,8 @@ function ItemCard(props: Props & { placed: Placed; item: Item }) {
         </label>
         <LimitTable item={item} props={placed.props} />
       </details>
+      {!item.own && <UsedHere id={item.id} />}
+      {!item.own && <Alike item={item} />}
       {!item.own && (
         <div className="actions">
           <Button icon="book" label={text(T.open)} onClick={() => go({ screen: 'item', id: item.id })} />
@@ -473,6 +502,8 @@ function WireCard({ project, items, wire, onPick, power }: Props & { wire: Wire 
           <button key={c} type="button" aria-label={text(WIRE_COLOR[c])} title={`${text(WIRE_COLOR[c])} (${i + 1})`} aria-keyshortcuts={`${i + 1}`} aria-pressed={wire.color === c} style={{ background: WIRE_TONES[c] }} onClick={() => edit(painted(project, wire.id, c))} />
         ))}
       </div>
+      <WayChoice project={project} wires={[wire]} />
+      {wayOf(project, wire) === 'square' && <WireLines project={project} items={items} wire={wire} />}
       <div className="actions">
         <Button icon="trash" label={text(T.remove)} onClick={() => (edit({ ...project, wires: project.wires.filter((w) => w.id !== wire.id) }), onPick(null))} />
       </div>

@@ -50,7 +50,7 @@
     "supplyVoltsMax": {"value": 5.5, "source": "pinouts", "where": "Power Pins, VIN: It can be 2.7-5.5VDC", "when": {"tr": "VIN pini için, çalışma aralığının üst ucu.", "en": "For the VIN pin, upper end of the working range."}},
     "supplyMilliamps": {"value": 0.2, "source": "datasheet", "where": "Features: Operating Current 200 µA (typical)", "when": {"tr": "Yalnız çip. Karttaki güç ışığı birkaç miliamper daha çeker.", "en": "The chip alone. The power light on the board takes a few milliamps more."}}
   },
-  "i2c": {"addresses": ["0x18", "0x19"], "legs": ["A0"], "source": "pinouts"},
+  "i2c": {"addresses": ["0x18", "0x19"], "legs": ["A0"], "ohms": 10000, "source": "pinouts"},
   "senses": [{"id": "celsius", "min": -40, "max": 125, "source": "datasheet"}],
   "works": {"as": "mcp9808", "pins": {"out": "ALERT"}, "source": "datasheet", "where": "Section 5.1 (registers) and 5.2 (alert output)"},
   "guide": [

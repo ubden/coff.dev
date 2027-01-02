@@ -1,0 +1,359 @@
+{
+ "id": "two-batteries-one-light",
+ "order": 841,
+ "minutes": 20,
+ "added": "2027-01-01",
+ "title": {
+  "tr": "Hangi pil daha çok dayanır?",
+  "en": "Which battery lasts longer?"
+ },
+ "summary": {
+  "tr": "Aynı ışığı iki ayrı pil yakıyor. Biri bir buçuk günde biter, öbürü altı buçuk günde.",
+  "en": "Two batteries feed the same light. One is empty after a day and a half, the other after six and a half."
+ },
+ "project": {
+  "format": 1,
+  "name": "Which battery lasts longer?",
+  "items": [
+   {
+    "uid": "aa",
+    "item": "generic/battery-aa-4",
+    "at": [
+     0,
+     20
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     108,
+     24
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "nine",
+    "item": "generic/battery-9v",
+    "at": [
+     124,
+     -62
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     125.27,
+     46.04
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 390
+    }
+   },
+   {
+    "uid": "led1",
+    "item": "generic/led-5mm",
+    "at": [
+     134.4,
+     25.48
+    ],
+    "rot": 0,
+    "props": {
+     "color": "red"
+    }
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     140.51,
+     61.28
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 220
+    }
+   },
+   {
+    "uid": "led2",
+    "item": "generic/led-5mm",
+    "at": [
+     149.64,
+     43.26
+    ],
+    "rot": 0,
+    "props": {
+     "color": "red"
+    }
+   },
+   {
+    "uid": "switch",
+    "item": "generic/slide-switch",
+    "at": [
+     158.17,
+     47.66
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "nine",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "R+16"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "nine",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "R-14"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "aa",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "aa",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "L-25"
+    ],
+    "to": [
+     "bb",
+     "R-25"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "j6"
+    ],
+    "to": [
+     "bb",
+     "R+6"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "a12"
+    ],
+    "to": [
+     "bb",
+     "L+12"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "g11"
+    ],
+    "to": [
+     "bb",
+     "d17"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "a17"
+    ],
+    "to": [
+     "bb",
+     "a21"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "a22"
+    ],
+    "to": [
+     "bb",
+     "L-22"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "İki pil, iki LED",
+    "en": "Two batteries, two LEDs"
+   },
+   "text": {
+    "tr": "9 V pil üstteki LED'i, dört AA pil alttakini besler. Eksileri ortaktır ve sürgülü anahtardan geçer.",
+    "en": "The 9 V battery feeds the upper LED, the four AA cells feed the lower one. Their minus sides are joined and go through the slide switch."
+   },
+   "pins": [
+    [
+     "nine",
+     "+"
+    ],
+    [
+     "aa",
+     "+"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Aynı akım, aynı ışık",
+    "en": "The same current, the same light"
+   },
+   "text": {
+    "tr": "9 V pilin önünde 390 Ω, dört AA'nın önünde 220 Ω var. Böylece iki LED'den de yaklaşık 18 mA geçer.",
+    "en": "There are 390 Ω behind the 9 V battery and 220 Ω behind the four AA cells. So about 18 mA flow through each LED."
+   },
+   "pins": [
+    [
+     "led1",
+     "A"
+    ],
+    [
+     "led2",
+     "A"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Anahtarı it",
+    "en": "Push the switch"
+   },
+   "text": {
+    "tr": "Elektriği ver ve sürgülü anahtarı öbür yana it. İki LED yan yana, aynı parlaklıkta yanar.",
+    "en": "Switch the power on and push the slide switch to the other side. Both LEDs light up, equally bright."
+   },
+   "pins": [
+    [
+     "switch",
+     "2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Pillere sor",
+    "en": "Ask the batteries"
+   },
+   "text": {
+    "tr": "Önce bir pile, sonra öbürüne tıkla. Sağda ne kadar dayanacağı yazar: 9 V pil bir buçuk gün, dört AA altı buçuk gün.",
+    "en": "Click one battery, then the other. On the right it says how long each lasts: the 9 V battery a day and a half, the four AA cells six and a half days."
+   }
+  },
+  {
+   "title": {
+    "tr": "Günleri hızlandır",
+    "en": "Make the days fly"
+   },
+   "text": {
+    "tr": "Bir pile tıkla ve zamanı yalnız pil için hızlandır: her saniye 6 saat. Önce 9 V pil biter.",
+    "en": "Click a battery and let time pass faster for the battery alone: 6 hours each second. The 9 V battery is empty first."
+   }
+  }
+ ],
+ "questions": [
+  {
+   "ask": {
+    "tr": "9 V pilin gerilimi daha yüksek. Öyleyse neden daha önce biter?",
+    "en": "The 9 V battery has more volts. Why is it empty first?"
+   },
+   "answer": {
+    "tr": "Gerilim pilin ne kadar güçlü ittiğini söyler, içinde ne kadar yük olduğunu değil. 9 V pilde altı küçük hücre vardır ve yaklaşık 590 mAh verir. Bir AA hücre yaklaşık 2800 mAh verir.",
+    "en": "Volts say how hard a battery pushes, and not how much is in it. In a 9 V battery there are six small cells that give about 590 mAh. One AA cell gives about 2800 mAh."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.3,
+   "lit": {
+    "led1": false,
+    "led2": false
+   }
+  },
+  {
+   "hold": {
+    "switch": {
+     "closed": [
+      1
+     ]
+    }
+   },
+   "run": 12,
+   "lit": {
+    "led1": true,
+    "led2": true
+   },
+   "milliamps": {
+    "led1.A": [
+     17.5,
+     18.4
+    ],
+    "led2.A": [
+     17.7,
+     18.6
+    ]
+   },
+   "lasts": {
+    "nine": [
+     30.5,
+     34
+    ],
+    "aa": [
+     145,
+     160
+    ]
+   }
+  }
+ ]
+}

@@ -1,5 +1,6 @@
 import { charsText } from '../compile.ts';
 import { takes } from '../core.ts';
+import { speed } from '../esp.ts';
 import type { Functions, LibClass, Library } from '../library.ts';
 import { FnRef, Ref, type Machine } from '../machine.ts';
 import { AccessPoint, type Host, type Standing } from '../net.ts';
@@ -121,9 +122,17 @@ const statusOf = (m: Machine): number => {
 };
 
 /** Starts to join a network. That takes between one and three seconds, as at home. */
+/** The radio of an ESP32 needs a processor that runs with at least 80 MHz. */
+function tooSlow(m: Machine): boolean {
+  if (family(m) !== 'esp32' || speed(m) >= 80) return false;
+  m.world.note('slow radio', `İşlemci ${speed(m)} MHz ile çalışıyor. Kablosuz ağ en az 80 MHz ister, bu yüzden açılmadı. Kartın ayarlarından ya da setCpuFrequencyMhz(80); ile hızı yükselt.`, `The processor runs at ${speed(m)} MHz. WiFi needs at least 80 MHz, so it did not start. Raise the speed in the options of the board or with setCpuFrequencyMhz(80);.`);
+  return true;
+}
+
 export function begin(m: Machine, name: string, password: string, bssid?: string): number {
   takes(m, 2000, 1000);
   if (!hasWifi(m)) return NO_SHIELD;
+  if (tooSlow(m)) return STATUS.idle;
   const { net } = m.world;
   const [r, host, now] = [radio(m), hostOf(m), clock(m)];
   net.tend(now);
@@ -142,7 +151,7 @@ export function begin(m: Machine, name: string, password: string, bssid?: string
 
 export function openOwn(m: Machine, name: string, password: string, channel = 1, hidden = 0, most = 4): number {
   takes(m, 2000, 1000);
-  if (!hasWifi(m)) return 0;
+  if (!hasWifi(m) || tooSlow(m)) return 0;
   if (!name || name.length > 32) {
     m.world.note('ap name', 'Ağ adı 1 ile 32 harf arasında olmalı.', 'The name of a network has 1 to 32 letters.');
     return 0;

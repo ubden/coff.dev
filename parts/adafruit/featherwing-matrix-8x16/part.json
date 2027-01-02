@@ -56,7 +56,7 @@
     "supplyMilliamps": {"value": 120, "source": "pinouts", "where": "Power pins: about 120mA for most uses", "when": {"tr": "Yaklaşık değer. Ne kadar çok ışık yanarsa o kadar çok akım çeker.", "en": "A rough value. The more lights are on, the more current it takes."}},
     "inputHighVoltsMin": {"value": 2.3, "ofSupply": 0.7, "source": "chip", "where": "Page 6, D.C. Characteristics, input high voltage: 0.7 VDD", "when": {"tr": "SDA ve SCL için, 3,3 V beslemede.", "en": "For SDA and SCL, with a supply of 3.3 V."}}
   },
-  "i2c": {"addresses": ["0x70", "0x71", "0x72", "0x73", "0x74", "0x75", "0x76", "0x77"], "source": "pinouts"},
+  "i2c": {"addresses": ["0x70", "0x71", "0x72", "0x73", "0x74", "0x75", "0x76", "0x77"], "ohms": 10000, "source": "pinouts"},
   "works": {"as": "ht16k33", "source": "chip", "where": "Command summary, display memory and system oscillator, pages 9 to 15 and 30"},
   "guide": [
     {"text": {"tr": "Bacakları lehimle ve kartı Feather'ın üstüne tak: delikler tek bir yönde tam oturur. Burada kabloyla bağlayacaksan 3.3V ve GND ile başla.", "en": "Solder the pins and plug the board onto the Feather: the holes fit in one direction only. If you connect it with wires here, begin with 3.3V and GND."}, "pins": ["3V", "GND"]},

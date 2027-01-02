@@ -1,3 +1,4 @@
+import type { ClockState } from './bus-clock.ts';
 import { Device } from './device.ts';
 
 /** A number from 0 to 99 the way the chip keeps it: a hexadecimal digit for each decimal one. */
@@ -33,6 +34,32 @@ export class Ds3231 extends Device {
   private measured = 0;
   private converting: number | undefined;
   private wave = '';
+
+  /** As it stands now, for a project that keeps it. */
+  save(): ClockState | undefined {
+    return this.used ? { seconds: this.now, day: this.weekday, still: false, memory: [...this.memory], flags: [this.twelve, this.century] } : undefined;
+  }
+  /** Goes on from there. `away`: seconds that went by meanwhile, in which the coin cell kept it going. */
+  load(s: ClockState, away: number): void {
+    this.used = true;
+    this.memory.set(s.memory.slice(0, this.memory.length));
+    this.seconds = this.watched = s.seconds + Math.max(0, Math.floor(away));
+    this.at = this.site.now();
+    this.weekday = s.day % 7;
+    [this.twelve, this.century] = [!!s.flags[0], !!s.flags[1]];
+  }
+  /** The coin cell was out. */
+  forget(): void {
+    this.used = this.twelve = this.century = false;
+    this.seconds = this.weekday = this.watched = 0;
+    this.memory.fill(0);
+    this.start();
+  }
+  /** The coin cell kept it going on a desk that is not there any more. */
+  override resume(before: Device): void {
+    const state = before instanceof Ds3231 && before.save();
+    if (state) this.load(state, 0);
+  }
 
   override start(): void {
     this.place = 0;

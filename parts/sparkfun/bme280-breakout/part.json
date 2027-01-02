@@ -54,7 +54,7 @@
     "supplyMilliamps": {"value": 1, "source": "product", "where": "Product overview: takes measurements at less than 1mA and idles less than 5µA", "when": {"tr": "Ölçüm sırasında en çok. Ölçümler arasında beklerken 0,005 mA'den azdır.", "en": "At most, while it measures. Between two measurements it is less than 0.005 mA."}},
     "ioVoltsMax": {"value": 3.6, "source": "hookup", "where": "Board overview, notes for SCK, SDI and !CS: 3.6V max", "when": {"tr": "SPI kullanırken SCK, SDI ve CS için. 5 V'luk kartla SPI için araya gerilim çevirici koy.", "en": "For SCK, SDI and CS when you use SPI. With a 5 V board and SPI put a level converter in between."}}
   },
-  "i2c": {"addresses": ["0x77", "0x76"], "leg": {"pin": "SDO", "ground": "0x76", "plus": "0x77"}, "source": "hookup"},
+  "i2c": {"addresses": ["0x77", "0x76"], "leg": {"pin": "SDO", "ground": "0x76", "plus": "0x77"}, "ohms": 4700, "source": "hookup"},
   "senses": [
     {"id": "celsius"},
     {"id": "humidity"},

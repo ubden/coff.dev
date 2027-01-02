@@ -1,4 +1,5 @@
 import { limitOf, type Item, type Pin } from '@coff/catalog';
+import type { AllHands } from './bench.ts';
 import { chipAmps, type ChipState } from './chip-current.ts';
 import { givesPower } from './circuit.ts';
 import { buildNets, type Net } from './nets.ts';
@@ -101,6 +102,12 @@ function leastAt(item: Item, pin: Pin): number {
   return named === undefined || named > usual * 1.02 ? usual * 0.9 : named;
 }
 
+/** Volts on this pin below which a board without a cable goes off. */
+export function stopsAt(item: Item, pin: string): number {
+  const p = item.pins.find((x) => x.id === pin);
+  return !p ? 0 : (p.kind === 'supply' ? leastAt(item, p) : (p.volts ?? 0) * 1.06) * STOPS;
+}
+
 /** Batteries that suit an input of this board, with that input. Only inputs whose maker says what they take. */
 export function batteriesFor(item: Item, batteries: readonly { id: string; volts: number }[]): { id: string; pin: string }[] {
   for (const p of [...item.pins].sort((a, b) => Number(b.kind === 'supply') - Number(a.kind === 'supply'))) {
@@ -136,12 +143,12 @@ export class Supply {
   readonly fed = new Map<string, Fed>();
   private readonly boards: { uid: string; item: Item; feed: Feed }[] = [];
 
-  /** `before`: a board that ran on its battery goes on when only something else on the desk was changed. */
-  constructor(project: Project, items: Items, before?: Supply) {
+  /** `before`: a board that ran on its battery goes on when only something else on the desk was changed. `hands`: somebody may have pulled a plug. */
+  constructor(project: Project, items: Items, before?: Supply, hands?: AllHands) {
     for (const placed of project.items) {
       const item = items.get(placed.item);
       if (item?.kind !== 'board') continue;
-      const feed = feedOf(project, items, placed);
+      const feed = hands?.get(placed.uid)?.unplugged ? 'none' : feedOf(project, items, placed);
       this.boards.push({ uid: placed.uid, item, feed });
       if (feed === 'none') this.fed.set(placed.uid, before?.fed.get(placed.uid) ?? OFF);
     }

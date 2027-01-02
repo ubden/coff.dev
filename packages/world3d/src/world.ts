@@ -1,11 +1,12 @@
 import { hitBoxes, PCB_THICKNESS, type Point } from '@coff/catalog';
-import { cableAt, sameTarget, uidsOf, WIRE_TONES, wirePoints, type DeskEvents, type Look, type Target } from '@coff/canvas';
-import { cableId, cablesOf, deskBox, gripAt, itemGrips, pinDirection, pluggedHoles, toDesk, toItem, type Cable, type End, type Items, type PinSource, type Project } from '@coff/project';
+import { cableAt, sameTarget, uidsOf, WIRE_TONES, type DeskEvents, type Look, type Target } from '@coff/canvas';
+import { cableId, cablesOf, deskBox, gripAt, itemGrips, pinDirection, pluggedHoles, toDesk, toItem, waysOf, type Cable, type End, type Items, type PinSource, type Project } from '@coff/project';
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { itemHeight, pinTop, standing } from './body.ts';
 import { Cast, type Role } from './cast.ts';
 import { Stage } from './stage.ts';
+import { hanging, lying } from './wire-ways.ts';
 
 interface View extends Role {
   /** Height of the surface the item stands on. */
@@ -22,6 +23,7 @@ export class World extends Stage {
   private readonly views = new Map<string, View>();
   /** The cables of the boards, each with the computer or the charger at its other end. */
   private cables: Cable[] = [];
+  private pulled = '';
   private readonly wires = new THREE.Group();
   private readonly marks = new THREE.Group();
   private readonly table = new THREE.Group();
@@ -104,9 +106,10 @@ export class World extends Stage {
     super.destroy();
   }
 
-  /** `cables`: also what the boards have their power from. */
-  show(project: Project, items: Items, cables = false): void {
-    if (project === this.project && items === this.items) return;
+  /** `cables`: also what the boards have their power from. `pulled`: boards whose plug is out, with commas between them. */
+  show(project: Project, items: Items, cables = false, pulled = ''): void {
+    if (project === this.project && items === this.items && pulled === this.pulled) return;
+    this.pulled = pulled;
     const first = !this.views.size;
     this.project = project;
     this.items = items;
@@ -116,7 +119,7 @@ export class World extends Stage {
       if (item) this.views.set(placed.uid, { placed, item, base: 0, matrix: new THREE.Matrix4() });
     }
     for (const view of this.views.values()) this.seat(view);
-    this.cables = cables ? cablesOf(project, items, (placed, item) => this.views.get(placed.uid)!.base + (item.pcb ? standing(item) + PCB_THICKNESS : 0)) : [];
+    this.cables = cables ? cablesOf(project, items, (placed, item) => this.views.get(placed.uid)!.base + (item.pcb ? standing(item) + PCB_THICKNESS : 0), pulled) : [];
     const cords = this.cables.map(({ placed, item }): Role => ({ placed, item, matrix: new THREE.Matrix4().makeTranslation(placed.at[0], 0, placed.at[1]) }));
     this.cast.show([...this.views.values(), ...cords]);
     this.drawWires();
@@ -212,18 +215,15 @@ export class World extends Stage {
     this.clear(this.wires);
     const tubes = new Map<string, { geometry: THREE.BufferGeometry[]; ids: string[] }>();
     const plugs: { id: string; at: THREE.Vector3 }[] = [];
+    const ways = waysOf(this.project, this.items);
     for (const wire of this.project.wires) {
       const [a, b] = [this.spot(wire.from), this.spot(wire.to)];
       if (!a || !b) continue;
-      const flat = wirePoints([a.at.x, a.at.z], [b.at.x, b.at.z], a.out, b.out);
-      const rise = Math.min(26, 7 + a.at.distanceTo(b.at) * 0.16);
-      const points = flat.filter((_, i) => i % 3 === 0).map(([x, y], i, all) => {
-        const t = i / (all.length - 1);
-        return new THREE.Vector3(x, a.at.y + (b.at.y - a.at.y) * t + Math.sin(Math.PI * t) ** 0.7 * rise, y);
-      });
+      const way = ways.get(wire.id);
+      const points = way ? lying(way, a.at.y, b.at.y) : hanging(a, b);
       let group = tubes.get(wire.color);
       if (!group) tubes.set(wire.color, (group = { geometry: [], ids: [] }));
-      group.geometry.push(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(points), TUBE[0], 0.62, TUBE[1]));
+      group.geometry.push(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(points), way ? points.length * 3 : TUBE[0], 0.62, TUBE[1]));
       group.ids.push(wire.id);
       plugs.push({ id: wire.id, at: a.at }, { id: wire.id, at: b.at });
     }

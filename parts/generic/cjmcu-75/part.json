@@ -41,7 +41,7 @@
     "supplyVoltsMax": {"value": 5.5, "source": "datasheet", "where": "Table 17 (recommended operating conditions), supply voltage max 5.5 V", "when": {"tr": "Çalışma aralığının üst ucu.", "en": "Upper end of the working range."}},
     "supplyMilliamps": {"value": 0.1, "source": "datasheet", "where": "Table 18 (static characteristics), average supply current, normal mode, I2C-bus inactive, typical 100 µA (max 200 µA)", "when": {"tr": "Yalnız çip, tipik değer.", "en": "The chip alone, typical value."}}
   },
-  "i2c": {"addresses": ["0x48", "0x49", "0x4a", "0x4b", "0x4c", "0x4d", "0x4e", "0x4f"], "source": "datasheet"},
+  "i2c": {"addresses": ["0x48", "0x49", "0x4a", "0x4b", "0x4c", "0x4d", "0x4e", "0x4f"], "ohms": 10000, "source": "datasheet"},
   "senses": [{"id": "celsius", "min": -55, "max": 125, "source": "datasheet"}],
   "works": {"as": "lm75", "pins": {"out": "OS"}, "source": "datasheet", "where": "Section 7.4 (registers) and 7.5 to 7.7 (OS output)"},
   "guide": [

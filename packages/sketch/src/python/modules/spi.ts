@@ -1,5 +1,5 @@
 import { mode } from '../../core.ts';
-import { shift } from '../../libraries/spi.ts';
+import { restsAt, shift } from '../../libraries/spi.ts';
 import { data, int, kind, room, type Table } from '../native.ts';
 import type { Runner } from '../runner.ts';
 import { bare, Bytes, Class, hinted, Instance, raise, TYPE_ERROR, VALUE_ERROR, type Value } from '../value.ts';
@@ -26,6 +26,7 @@ export class Spi extends Instance {
   begin(m: Runner): void {
     for (const p of [this.sck, this.mosi, this.miso]) p?.lend('SPI');
     mode(core(m), this.sck.n, 'out');
+    restsAt(core(m), this.sck.n, this.polarity * 2);
     if (this.mosi) mode(core(m), this.mosi.n, 'out');
     if (this.miso) mode(core(m), this.miso.n, 'in');
   }

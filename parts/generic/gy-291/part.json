@@ -49,7 +49,7 @@
     "inputHighVoltsMin": {"value": 2.64, "source": "datasheet", "where": "Serial communications, digital input high level VIH min 0.8 x VDD I/O (Table 8, SPI); 0.75 x VDD I/O with I2C (Table 10)", "when": {"tr": "Çip 3,3 V ile çalışırken.", "en": "While the chip runs on 3.3 V."}},
     "ioVoltsMax": {"value": 3.6, "source": "datasheet", "where": "Absolute Maximum Ratings: digital pins VDD I/O + 0.3 V or 3.6 V, whichever is less", "when": {"tr": "Kesin sınır. Hatlarda seviye çevirici yoktur.", "en": "Absolute limit. The lines have no level shifter."}}
   },
-  "i2c": {"addresses": ["0x53", "0x1d"], "legs": ["SDO"], "source": "datasheet"},
+  "i2c": {"addresses": ["0x53", "0x1d"], "legs": ["SDO"], "ohms": 4700, "source": "datasheet"},
   "senses": [{"id": "roll"}, {"id": "pitch"}, {"id": "shaking"}, {"id": "falling"}],
   "works": {"as": "adxl345", "pins": {"out": ["INT1", "INT2"]}, "source": "datasheet", "where": "Table 16 Register Map and Register Definitions, Table 1 sensitivity"},
   "guide": [

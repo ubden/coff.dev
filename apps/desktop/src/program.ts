@@ -1,4 +1,4 @@
-import { byFileName, isPath, kindOf, librariesFor, withFiles, type OwnLibrary, type Placed, type ProgramFile, type Project } from '@coff/project';
+import { byFileName, isPath, kindOf, librariesFor, withFiles, type Options, type OwnLibrary, type Placed, type ProgramFile, type Project } from '@coff/project';
 import { LIBRARY_FOLDER, lineOf, outline, outlineOfPython, reach, wayFrom, type More, type Named, type Program } from '@coff/sketch';
 
 // A program of several files, as the code window works with it.
@@ -7,14 +7,15 @@ import { LIBRARY_FOLDER, lineOf, outline, outlineOfPython, reach, wayFrom, type 
 export type OpenFile = string | undefined;
 
 /** What belongs to a program besides its text. */
-export const moreOf = (project: Project, placed: Placed | undefined): More => ({ files: placed?.files, libraries: project.libraries });
+export const moreOf = (project: Project, placed: Placed | undefined): More => ({ files: placed?.files, libraries: project.libraries, options: placed?.options });
 
 const NONE: readonly never[] = [];
 const sameFiles = (a: readonly ProgramFile[] = NONE, b: readonly ProgramFile[] = NONE): boolean => a === b || (a.length === b.length && a.every((f, i) => f === b[i] || (f.name === b[i]!.name && f.text === b[i]!.text)));
+const sameOptions = (a: Options = {}, b: Options = {}): boolean => Object.keys(a).length === Object.keys(b).length && Object.keys(a).every((k) => a[k] === b[k]);
 /** Would both make the same program? A library that it does not ask for changes nothing. */
 export function sameMore(a: More, b: More, placed: Placed): boolean {
   const [x, y] = a.libraries === b.libraries ? [NONE, NONE] : [librariesFor([placed], a.libraries), librariesFor([placed], b.libraries)];
-  return sameFiles(a.files, b.files) && (x === y || (x.length === y.length && x.every((l, i) => l === y[i] || (l.name === y[i]!.name && sameFiles(l.files, y[i]!.files)))));
+  return sameOptions(a.options, b.options) && sameFiles(a.files, b.files) && (x === y || (x.length === y.length && x.every((l, i) => l === y[i] || (l.name === y[i]!.name && sameFiles(l.files, y[i]!.files)))));
 }
 
 /** The library that a file belongs to, and what the file is called in it. */
@@ -64,10 +65,10 @@ export function renamed(project: Project, uid: string, from: string, to: string)
   return changed(project, uid, (p) => withFiles({ ...p, ...(p.code !== undefined && { code: follow(p.code) }) }, (p.files ?? []).map((f) => ({ name: f.name === from ? to : f.name, text: follow(f.text, f.name) }))));
 }
 
-/** `Motor` becomes `Motor.ino`, as the Arduino IDE does it, and in MicroPython `Motor.py`. */
-export const fullName = (typed: string, python: boolean, ending = python ? '.py' : '.ino'): string => {
+/** `Motor` becomes `Motor.ino`, as the Arduino IDE does it, and in MicroPython `Motor.py`. A file that had a name before stays what it was: `was`. */
+export const fullName = (typed: string, python: boolean, was = ''): string => {
   const name = typed.trim().replaceAll('\\', '/').normalize('NFC');
-  return /\.[^./]+$/.test(name) || !name ? name : `${name}${ending}`;
+  return /\.[^./]+$/.test(name) || !name ? name : `${name}${/\.[^./]+$/.exec(was)?.[0] ?? (python ? '.py' : '.ino')}`;
 };
 
 /** What stands in a new file, so that nobody has to know its first lines by heart. */

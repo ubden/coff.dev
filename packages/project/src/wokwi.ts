@@ -1,3 +1,5 @@
+import { spotOf } from './route.ts';
+import { bendsFromSteps } from './wokwi-ways.ts';
 import { place, type Item, type Point, type Text } from '@coff/catalog';
 import type { Hands } from './bench.ts';
 import { keyName, keysOf } from './grips.ts';
@@ -213,7 +215,7 @@ export function fromWokwi(d: WokwiDiagram, known: Items, name = '', chips: Reado
 
   // Legs in a breadboard are written as connections without a colour that name the board: ["$bb"].
   const seats = new Map<string, [pin: string, board: string, hole: string][]>();
-  const wires: { a: ReturnType<typeof end>; b: ReturnType<typeof end>; color: string; seat?: string }[] = [];
+  const wires: { a: ReturnType<typeof end>; b: ReturnType<typeof end>; color: string; seat?: string; steps?: unknown }[] = [];
   let lost = 0;
   // Pins of helpers that the simulator itself is here lead nowhere, and nothing is missing.
   const silent = new Set(d.parts.flatMap((p) => (HELPERS[p.type] && Object.hasOwn(HELPERS, p.type) ? [p.id] : [])));
@@ -221,7 +223,7 @@ export function fromWokwi(d: WokwiDiagram, known: Items, name = '', chips: Reado
     // The serial monitor of theirs is no part.
     if ([from, to].some((e) => e.startsWith('$') || silent.has(e.slice(0, e.indexOf(':'))))) continue;
     const [a, b] = [end(from), end(to)];
-    const wire: (typeof wires)[number] = { a, b, color: String(color ?? '') };
+    const wire: (typeof wires)[number] = { a, b, color: String(color ?? ''), steps: path };
     if (Array.isArray(path) && path[0] === '$bb' && 'end' in a && 'end' in b) {
       const isBoard = (e: End) => items.get(project.items.find((i) => i.uid === e[0])!.item)!.category === 'breadboard';
       const [leg, into] = isBoard(b.end) ? [a.end, b.end] : [b.end, a.end];
@@ -249,16 +251,22 @@ export function fromWokwi(d: WokwiDiagram, known: Items, name = '', chips: Reado
       }
   }
   const drawn = new Set<string>();
-  const wire = (from: End, to: End, color = ''): void => {
+  const spots = new Map(project.items.map((i) => [i.uid, i]));
+  const wire = (from: End, to: End, color = '', steps?: unknown): void => {
     const both = [from.join(), to.join()].sort().join('|');
     if (from.join() === to.join() || drawn.has(both)) return;
     drawn.add(both);
-    project.wires.push({ id: `w${project.wires.length + 1}`, from, to, color: (color ? (nearest(color, WIRE_COLORS) as WireColor | undefined) : undefined) ?? usual([from, to], byUid, items) });
+    const [a, b] = [spotOf(spots, items, from), spotOf(spots, items, to)];
+    const bends = a && b && bendsFromSteps(steps, a.at, b.at);
+    // There all wires have right angles. They get them here too as soon as somebody gave one of them corners.
+    if (bends) project.way = 'square';
+    project.wires.push({ id: `w${project.wires.length + 1}`, from, to, color: (color ? (nearest(color, WIRE_COLORS) as WireColor | undefined) : undefined) ?? usual([from, to], byUid, items), ...(bends && { bends }) });
   };
   for (const w of wires) {
     if (w.seat !== undefined && seated.has(w.seat)) continue;
     const [from, to] = [w.a, w.b].map((e) => ('end' in e ? e.end : 'knot' in e ? knots.get(e.knot) : undefined));
-    if (from && to) wire(from, to, w.color);
+    // Where a knot was, the wire now goes somewhere else.
+    if (from && to) wire(from, to, w.color, 'end' in w.a && 'end' in w.b ? w.steps : undefined);
     else lost++;
   }
   for (const [from, to] of inside) wire(from, to);

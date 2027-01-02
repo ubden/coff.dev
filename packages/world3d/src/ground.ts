@@ -3,6 +3,7 @@ import type { Cube } from '@coff/project';
 import { PLATES, radians, STAYS, type Body, type Place } from '@coff/robot';
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { paintYard } from './yard.ts';
 
 export const LOOKS = { wall: '#e4e2da', wood: '#c39a63', red: '#d9534a', blue: '#3f7fd0', green: '#4fa565' } as const;
 const FLOOR = '#d6d3c9';
@@ -25,7 +26,7 @@ export function lay({ canvas, mesh }: Plane, place: Place, ground: (x: number, y
   const [w, h] = place.size;
   canvas.width = Math.round(w * scale);
   canvas.height = Math.round(h * scale);
-  const bumpy = !!place.hills?.length;
+  const bumpy = !!place.hills?.length || !!place.ramps?.length;
   const geometry = new THREE.PlaneGeometry(w, h, bumpy ? Math.ceil(w / MESH) : 1, bumpy ? Math.ceil(h / MESH) : 1).rotateX(-Math.PI / 2).translate(w / 2, 0, -h / 2);
   const spots = geometry.getAttribute('position');
   for (let i = 0; i < spots.count; i++) spots.setY(i, above + (bumpy ? ground(spots.getX(i), -spots.getZ(i)) : 0));
@@ -65,6 +66,7 @@ export function paintFloor({ canvas, mesh }: Plane, place: Place, body: Body, fi
       ctx.stroke();
     }
   }
+  paintYard(ctx, place);
   // A line every ten centimetres, so that a distance can be read.
   ctx.strokeStyle = 'rgba(40,46,50,.07)';
   ctx.lineWidth = 1.5;

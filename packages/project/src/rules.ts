@@ -4,6 +4,7 @@ import { shopOhms } from './calc.ts';
 import { buildPieces, type Contact } from './nets.ts';
 import { usedHoles, type End, type Items, type Placed, type Project } from './project.ts';
 import { signalsOf } from './signal.ts';
+import { readSpice } from './spice-read.ts';
 
 export interface Finding {
   rule: string;
@@ -898,6 +899,15 @@ export function checkProject(project: Project, items: Items): Finding[] {
     return under ? groundOf(under) : [s.placed.uid, ...nets.flatMap((k) => circuit.near(k).map((n) => n.k))];
   };
   // On the desk two ends fit into one hole of a breadboard, on the table they do not.
+  // A model that is understood only in part is not worked out at all, and a dead part says nothing by itself.
+  for (const placed of project.items) {
+    const item = items.get(placed.item);
+    const wrong = item?.own?.model && readSpice(item.own.code, item.own.model.name).mistakes.find((m) => !m.note);
+    if (!item || !wrong) continue;
+    const me = nameOf(placed, item);
+    add('model-mistake', 'caution', t('Bu model hesaplanamıyor', 'This model cannot be worked out'), t(`${me.tr} devrede hiçbir şey yapmaz, çünkü modelinin ${wrong.line}. satırı anlaşılmıyor: ${wrong.text.tr} Parçayı seç, modeli aç ve o satırı düzelt.`, `${me.en} does nothing in the circuit, because line ${wrong.line} of its model is not understood: ${wrong.text.en} Choose the part, open its model and put that line right.`), [[placed.uid, item.pins[0]!.id]]);
+  }
+
   for (const placed of project.items) {
     const item = items.get(placed.item);
     if (item?.category !== 'breadboard') continue;

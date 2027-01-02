@@ -1,4 +1,4 @@
-import type { End, Project } from '@coff/project';
+import { CHANNELS, type End, type Project } from '@coff/project';
 
 /** Leads of the meter: which pins they sit on. */
 export interface Leads {
@@ -8,7 +8,7 @@ export interface Leads {
   black: End | null;
 }
 
-export const NO_LEADS: Leads = { red: [null, null, null], black: null };
+export const NO_LEADS: Leads = { red: Array.from({ length: CHANNELS }, () => null), black: null };
 
 const same = (a: End | null, b: End): boolean => !!a && a[0] === b[0] && a[1] === b[1];
 

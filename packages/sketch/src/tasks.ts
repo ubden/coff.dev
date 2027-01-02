@@ -52,12 +52,12 @@ class Crew {
 
   constructor(m: Machine) {
     this.m = m;
-    const { family, model } = m.world.chip;
+    const { family, model, set } = m.world.chip;
     this.cores = family === 'rp2040' || ['esp32', 'esp32-s3', 'esp32-p4'].includes(model) ? 2 : 1;
     const app = appOf(m);
     this.tick = family === 'avr' ? 16_000 : 1e6 / (app?.hertz ?? 1000);
     // ESP-IDF calls app_main() on the first core, Arduino its loop() on the second one.
-    this.core = family === 'esp32' && !app ? this.cores - 1 : 0;
+    this.core = family === 'esp32' && !app ? (set?.core ?? this.cores - 1) : 0;
     this.now = new Task(family === 'avr' ? 'IDLE' : app ? 'main' : 'loopTask', app?.stack ?? 8192, family === 'avr' ? 0 : 1, this.core, blank());
     this.all.push(this.now);
     if (family !== 'avr') this.go();

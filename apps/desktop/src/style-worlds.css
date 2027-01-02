@@ -1,0 +1,19 @@
+.world-panel .world-code { display: block; grid-area: auto; position: static; height: clamp(260px, 46vh, 520px); border: 1px solid var(--edge); border-radius: 10px; overflow: hidden; }
+.world-panel .world-code .editor { height: 100%; }
+/* On a phone the program of the board and the drawing take turns. This one belongs to the drawing and comes and goes with its panel. */
+.desk .inspector .robot-panel.world-panel > .code-pane.world-code { grid-area: auto; visibility: inherit; border: 1px solid var(--edge); }
+/* "Your world" is two words, and the line of switches has room for one line. */
+.toolbar .switch button { white-space: nowrap; }
+.world-state { font-size: 14.5px; color: var(--soft); }
+.world-state.wrong { color: var(--danger); }
+.world-state button { text-align: left; }
+.world-state button:hover { text-decoration: underline; }
+.world-says { max-height: 150px; margin: 0; padding: 8px 12px; overflow: auto; border-radius: 8px; background: var(--deep); font: 400 13.5px/1.55 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; }
+.world-panel details { font-size: 14.5px; }
+.world-panel summary { padding: 6px 0; cursor: pointer; }
+.world-panel code { font: 400 13px/1.5 var(--mono); overflow-wrap: anywhere; }
+.world-words div { padding: 5px 0; border-top: 1px solid var(--edge); }
+.world-words dt, .world-words dd { margin: 0; }
+.world-words dd { color: var(--soft); }
+.world-parts { display: grid; gap: 6px; }
+.world-parts small { display: block; color: var(--soft); overflow-wrap: anywhere; }

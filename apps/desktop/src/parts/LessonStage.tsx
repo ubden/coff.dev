@@ -2,19 +2,23 @@ import type { Target } from '@coff/canvas';
 import { hasContacts, lessonProject, type AllHands, type Drive, type End, type Items, type Lesson, type Project } from '@coff/project';
 import { fitRobot, type Fit } from '@coff/robot';
 import { boardOf, speaksChip, speaksPython } from '@coff/sketch';
-import type { Floor, Taken } from '@coff/world3d';
+import type { Ground, Taken } from '@coff/world3d';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { holdWith } from '../grasp.ts';
 import { useItemsFor } from '../own-chips.ts';
 import { loadItem, useApp, useText } from '../store.ts';
 import { R } from '../texts-robot.ts';
+import { S } from '../texts-scene.ts';
+import { W } from '../texts-worlds.ts';
 import { T } from '../texts.ts';
 import { useRun } from '../use-run.ts';
 import { Monitor } from './CodePane.tsx';
 import { DeskView } from './DeskView.tsx';
 import { Icon } from './Icon.tsx';
+import { OwnWorldView, useOwnWorld } from './OwnWorld.tsx';
 import { PowerPanel } from './Power.tsx';
 import { changed, RobotView } from './RobotView.tsx';
+import { SceneView, useScene } from './SceneView.tsx';
 import { SoundSwitch } from './SoundSwitch.tsx';
 
 function withProgram({ code, files, language }: Lesson, project: Project, lang: 'tr' | 'en', items: Items): Project {
@@ -58,29 +62,43 @@ export function LessonStage({ lesson, items, ready, project, fit, setDrive, poin
   // The drawing is where the marks are.
   useEffect(() => void (flashed.length && setRiding(false)), [flashed]);
   const [taken, setTaken] = useState<Taken | null>(null);
-  const floor = useRef<Floor>(null);
+  const floor = useRef<Ground>(null);
   const [on, setOn] = useState(live);
   const [hands, setHands] = useState<AllHands>(new Map());
   const [picked, setPicked] = useState<Target | null>(null);
   const { run, rest } = useRun(lesson.id, on && ready, project, items, hands);
+  // Nothing of the place is changed here. That is for the desk.
+  const scene = useScene(project, items, run, () => undefined, ready);
+  const own = useOwnWorld(project, items, run, () => undefined, ready && riding);
+  const world = project.drive?.world;
   const board = run && project.items.find((i) => run.programs.has(i.uid))?.uid;
   const controller = board && run ? run.controller(board) : undefined;
   const hints = [...(code && run && !controller ? [text(T.powerLessonCode)] : []), ...(project.items.some((i) => items.has(i.item) && hasContacts(items.get(i.item)!)) ? [text(T.powerLesson)] : [])];
   return (
     <section className={`item-drawing ${run ? 'running' : ''}`}>
-      {ready && fit && riding && (
+      {ready && fit && !world && riding && (
         <div className="ride">
           <RobotView {...{ project, items, fit, run, taken, setTaken, floor }} facts picked={picked} inking={false} setInking={() => undefined} setDrive={(change) => setDrive(changed(project.drive, change))} onPick={setPicked} />
         </div>
       )}
-      {ready && !(fit && riding) && <DeskView cables project={project} items={items} picked={picked} pointed={pointed} flashed={flashed} live={run?.source ?? rest} onHold={holdWith(run, items, hands, setHands)} locked top={56} fitKey={`${lesson.id}${on}`} />}
+      {scene && riding && (
+        <div className="ride">
+          <SceneView {...scene} facts picked={picked} onPick={setPicked} onHold={holdWith(run, items, hands, setHands)} />
+        </div>
+      )}
+      {own && (
+        <div className="ride">
+          <OwnWorldView {...own} />
+        </div>
+      )}
+      {ready && !((fit || scene || world) && riding) && <DeskView cables project={project} items={items} picked={picked} pointed={pointed} flashed={flashed} live={run?.source ?? rest} onHold={holdWith(run, items, hands, setHands)} locked top={56} fitKey={`${lesson.id}${on}`} />}
       {ready && (
         <div className="corner">
-          {fit && (
+          {(fit || scene || world) && (
             <div className="switch" role="group">
               {[false, true].map((to) => (
                 <button key={`${to}`} type="button" aria-pressed={riding === to} onClick={() => setRiding(to)}>
-                  {text(to ? R.robot : T.flat)}
+                  {text(!to ? T.flat : world ? W.short : scene ? S.scene : R.robot)}
                 </button>
               ))}
             </div>

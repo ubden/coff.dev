@@ -72,7 +72,7 @@
     "supplyVoltsMax": {"value": 5, "source": "wiki", "where": "Specification, input voltage (VCC) 3.3V~5.0V", "when": {"tr": "Çalışma aralığının üst ucu.", "en": "Upper end of the working range."}},
     "supplyMilliamps": {"value": 0.21, "source": "datasheet", "where": "Page 2, electrical characteristics, supply current IDD, typical 210 µA", "when": {"tr": "Yalnız çip, çıkışında yük yokken.", "en": "The chip alone, without a load at the output."}}
   },
-  "i2c": {"addresses": ["0x60", "0x61"], "source": "wiki"},
+  "i2c": {"addresses": ["0x60", "0x61"], "ohms": 10000, "source": "wiki"},
   "works": {
     "as": "mcp4725",
     "pins": {"out": "VOUT"},

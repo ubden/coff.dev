@@ -8,6 +8,7 @@ import { compile, showVariable } from './compile.ts';
 import { CORE, mode, watch, write } from './core.ts';
 import type { Tape } from './devices/device.ts';
 import { isStrip } from './devices/lights.ts';
+import { stockBoard } from './devices/store-kept.ts';
 import type { Engine, Language, Program } from './engine.ts';
 import { placed } from './files.ts';
 import { fromBytes, readable, toBytes } from './lex.ts';
@@ -21,6 +22,7 @@ import { appSetting, isApp } from './idf/app.ts';
 import { IDF, WITH_ARDUINO } from './idf/index.ts';
 import { markApp } from './idf/mode.ts';
 import { placeRouters, tendRouters } from './net-desk.ts';
+import { settle, setUp } from './options.ts';
 import { readPython, speaksPython } from './python/index.ts';
 import { SketchError, type Problem } from './problem.ts';
 import type { Talk } from './talk.ts';
@@ -31,17 +33,17 @@ import type { Picture } from './view.ts';
 import { Lines, Wiring, type Bus } from './wiring.ts';
 
 /** Every header a program can use. */
-export const LIBRARIES: Record<string, Library> = { '': CORE, ...HEADERS, 'Arduino.h': {}, 'avr/pgmspace.h': {}, 'math.h': {}, 'string.h': {}, 'stdio.h': {}, 'stdlib.h': SORTING, 'stdint.h': {}, 'stdbool.h': {}, 'limits.h': {}, 'float.h': {}, 'stddef.h': {}, 'inttypes.h': {}, 'avr/interrupt.h': {}, 'avr/io.h': {}, 'ctype.h': {}, 'esp_sleep.h': {}, 'driver/rtc_io.h': {}, 'freertos/FreeRTOS.h': {}, 'freertos/task.h': {}, 'freertos/queue.h': {}, 'freertos/semphr.h': {}, 'freertos/timers.h': {}, 'freertos/event_groups.h': {}, 'esp_task_wdt.h': {}, 'Arduino_FreeRTOS.h': SMALL_TASKS, 'task.h': {}, 'queue.h': {}, 'semphr.h': {}, 'timers.h': {}, 'event_groups.h': {}, ...IDF };
+export const LIBRARIES: Record<string, Library> = { '': CORE, ...HEADERS, 'Arduino.h': {}, 'avr/pgmspace.h': {}, 'math.h': {}, 'string.h': {}, 'stdio.h': {}, 'stdlib.h': SORTING, 'stdint.h': {}, 'stdbool.h': {}, 'limits.h': {}, 'float.h': {}, 'stddef.h': {}, 'inttypes.h': {}, 'avr/interrupt.h': {}, 'avr/io.h': {}, 'ctype.h': {}, 'esp_sleep.h': {}, 'esp32-hal-psram.h': {}, 'driver/rtc_io.h': {}, 'freertos/FreeRTOS.h': {}, 'freertos/task.h': {}, 'freertos/queue.h': {}, 'freertos/semphr.h': {}, 'freertos/timers.h': {}, 'freertos/event_groups.h': {}, 'esp_task_wdt.h': {}, 'Arduino_FreeRTOS.h': SMALL_TASKS, 'task.h': {}, 'queue.h': {}, 'semphr.h': {}, 'timers.h': {}, 'event_groups.h': {}, ...IDF };
 
 export type Built = { program: Program; problem?: undefined } | { program?: undefined; problem: Problem };
 
 /** Reads a program for a board. `more`: its other files, and the libraries of the project. */
 export function build(source: string, item: Item, language: Language = 'arduino', more: More = {}): Built {
-  const board = boardOf(item, language);
-  if (!board) throw new Error(`${item.id} runs no sketches`);
+  if (!boardOf(item, language)) throw new Error(`${item.id} runs no sketches`);
   if (language === 'python' && !speaksPython(item))
     return { problem: { line: 1, col: 1, length: 1, text: { tr: `${item.name} MicroPython çalıştırmaz. Programı Arduino diliyle yaz ya da ESP32 veya Raspberry Pi Pico gibi MicroPython çalıştıran bir kart seç.`, en: `${item.name} does not run MicroPython. Write the program in the Arduino language, or take a board that runs MicroPython, such as an ESP32 or a Raspberry Pi Pico.` } } };
   try {
+    const board = setUp(item, language, more)!;
     if (language === 'python' || board.chip.family === 'linux') return { program: readPython(source, board.chip, more) };
     if (language === 'assembly') return { program: readAssembly(source, item, board, more) };
     if (language === 'compiled') return { program: readCompiled(source, item, board) };
@@ -55,9 +57,11 @@ export function build(source: string, item: Item, language: Language = 'arduino'
         warnings: [...warnings, ...strayAssembly(more)],
         lines,
         files,
+        board,
         start: (world) => {
           const machine = new Machine(code, world, board.chip.kind);
           if (app) markApp(machine, app.app);
+          settle(machine);
           wakeUp(machine);
           // Programs for the Pico can have a second part for the other core.
           const [setup, loop] = ['setup1', 'loop1'].map((name) => code.functions.findIndex((f) => f.name === name && !f.params)).map((i) => (i < 0 ? undefined : new FnRef(i)));
@@ -130,7 +134,7 @@ export class Controller implements World {
     this.rig = rig;
     this.uid = uid;
     this.item = item;
-    this.board = boardOf(item, program.language)!;
+    this.board = program.board ?? boardOf(item, program.language)!;
     // Two of them with the same program play against each other and must not throw the same dice.
     if (this.board.chip.family === 'microbit') this.seed += 7_368_787 * (rig.made++ % 290);
     this.chip = this.board.chip;
@@ -223,6 +227,26 @@ export class Controller implements World {
     this.reset();
   }
 
+  /** The person halted it in the middle of its program. Its pins stay as they are, and its clock stands still while the circuit goes on. */
+  paused = false;
+  private pause(yes: boolean): void {
+    this.paused = yes;
+    // It goes on from where it was, and not with all that it missed.
+    if (yes) this.start = Math.max(this.start, this.rig.bench.time - this.time);
+  }
+  /** What the person does with this board, and what lies on its reset pin. */
+  obey(reset: string | undefined): void {
+    const { bench } = this.rig;
+    const { stopped, paused } = bench.hand(this.uid) ?? {};
+    const volts = reset === undefined ? undefined : bench.probe(this.uid, reset, this.board.ground!);
+    this.hold(!!stopped || bench.pressed(this.uid, 'RESET') || (volts !== undefined && volts < 0.3 * this.chip.volts));
+    this.pause(!!paused && !this.held);
+  }
+  /** It takes no step now. */
+  get rests(): boolean {
+    return this.held || this.paused || !!this.problem;
+  }
+
   /** A line the person sends over the serial line. */
   send(words: string, end = '\n'): void {
     const { problem } = this;
@@ -250,7 +274,7 @@ export class Controller implements World {
   }
   /** Second at which something next to the program wants to do something. */
   get besides(): number {
-    return this.beside && !this.held ? this.start + this.beside.next / 1e6 : Infinity;
+    return this.beside && !this.held && !this.paused ? this.start + this.beside.next / 1e6 : Infinity;
   }
   /** That goes on while the program sleeps, and also after it has ended. */
   aside(until: number, turn = false): void {
@@ -439,8 +463,10 @@ export class Rig {
   readonly net = new Net();
   private off = false;
 
-  constructor(bench: Bench, programs: ReadonlyMap<string, Program> = new Map()) {
+  /** `clock`: seconds since 1970, where it is not the time of the computer. */
+  constructor(bench: Bench, programs: ReadonlyMap<string, Program> = new Map(), clock?: () => number) {
     this.bench = bench;
+    if (clock) this.net.clock = clock;
     this.wiring = new Wiring(bench, () => this.controllers, () => this.net.clock());
     this.net.opening = (name, host) => this.controllers.some((c) => c.uid !== host.uid && /softAP|AP_IF|beginAP|autoConnect/.test(c.program.source) && c.program.source.includes(name));
     placeRouters(this.net, bench);
@@ -455,6 +481,9 @@ export class Rig {
     return this.net.isOn(c) ? 'wifi' : this.net.air.of(c) ? 'bluetooth' : 'run';
   };
 
+  /** Boards that have got what the project kept for them. */
+  readonly stocked = new Set<string>();
+
   /** Puts a program on a board, which starts it. Without one the person sets the pins. */
   load(uid: string, program: Program | undefined): void {
     this.controllers.find((c) => c.uid === uid)?.leave();
@@ -462,7 +491,11 @@ export class Rig {
     this.bench.release(uid);
     const placed = this.bench.project.items.find((p) => p.uid === uid);
     const item = placed && this.bench.items.get(placed.item);
-    if (item && program) this.controllers.push(new Controller(this, uid, item, program));
+    if (item && program) {
+      if (placed.keeps && !this.stocked.has(uid)) stockBoard({ net: this.net, uid, chip: (program.board ?? boardOf(item, program.language)!).chip }, placed.kept);
+      this.stocked.add(uid);
+      this.controllers.push(new Controller(this, uid, item, program));
+    }
     this.look();
   }
 
@@ -501,7 +534,7 @@ export class Rig {
 
   /** At least one program still runs. */
   get busy(): boolean {
-    return !this.off && this.controllers.some((c) => !c.problem);
+    return !this.off && this.controllers.some((c) => !c.rests);
   }
 
   /** The board whose program stands still in front of a line. Time stands still with it. */
@@ -528,12 +561,9 @@ export class Rig {
       const left = stop - performance.now();
       if (left <= 0) break;
       let to = Math.min(end, bench.time + (controllers.length > 1 && controllers.some((c) => c.beside) ? THIN : SLICE));
-      for (const { c, pin } of this.resets) {
-        const volts = pin === undefined ? undefined : bench.probe(c.uid, pin, c.board.ground!);
-        c.hold(bench.pressed(c.uid, 'RESET') || (volts !== undefined && volts < 0.3 * c.chip.volts));
-      }
+      for (const { c, pin } of this.resets) c.obey(pin);
       for (const c of this.wiring.inTurn(controllers)) {
-        if (c.problem || c.held) continue;
+        if (c.rests) continue;
         c.run(to, left);
         to = Math.max(bench.time, Math.min(to, c.at));
       }

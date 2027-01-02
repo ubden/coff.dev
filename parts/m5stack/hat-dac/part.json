@@ -49,7 +49,7 @@
     "supplyVoltsMax": {"value": 5, "source": "page", "where": "Pin map: pin 2 is 5V", "when": {"tr": "StickC kartının verdiği gerilim.", "en": "The voltage the StickC gives."}},
     "supplyMilliamps": {"value": 0.21, "source": "datasheet", "where": "Electrical characteristics on page 2, supply current, typical 210 µA, maximum 400 µA", "when": {"tr": "Yalnız DAC çipi, çıkış boştayken. Arkasındaki yükselteç LM321 yaklaşık 0,4 mA daha çeker.", "en": "The DAC chip alone with a free output. The amplifier LM321 behind it takes about 0.4 mA more."}}
   },
-  "i2c": {"addresses": ["0x60"], "source": "page"},
+  "i2c": {"addresses": ["0x60"], "ohms": 4700, "source": "page"},
   "works": {
     "as": "mcp4725",
     "pins": {"out": "OUT"},

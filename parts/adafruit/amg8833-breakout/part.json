@@ -70,7 +70,7 @@
     "supplyVoltsMax": {"value": 5, "source": "pinouts", "where": "Power Pins, Vin: 3-5 VDC"},
     "supplyMilliamps": {"value": 4.5, "source": "panasonic", "where": "page 3, current consumption, normal mode, typical 4.5 mA", "when": {"tr": "Yalnız sensör. Regülatör ve ışık eklenmemiştir.", "en": "The sensor alone. The regulator and the light are not included."}}
   },
-  "i2c": {"addresses": ["0x69"], "source": "library"},
+  "i2c": {"addresses": ["0x69"], "ohms": 10000, "source": "library"},
   "senses": [{"id": "target"}, {"id": "celsius"}],
   "works": {"as": "amg8833", "source": "panasonic", "where": "Section 4-10, registers and data formats, section 4-11, register map", "pins": {"out": "INT"}},
   "guide": [

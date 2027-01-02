@@ -39,7 +39,7 @@
     "supplyVoltsMax": {"value": 5.5, "source": "datasheet", "where": "Recommended DC operating conditions, supply voltage VCC max 5.5 V", "when": {"tr": "5V pini için, çalışma aralığının üst ucu.", "en": "For the pin 5V, upper end of the working range."}},
     "supplyMilliamps": {"value": 1.5, "source": "datasheet", "where": "DC electrical characteristics, active supply current ICCA max 1.5 mA at 100 kHz", "when": {"tr": "En çok, veri konuşulurken.", "en": "At most, while data is sent."}}
   },
-  "i2c": {"addresses": ["0x68"], "source": "product"},
+  "i2c": {"addresses": ["0x68"], "ohms": 4700, "source": "product"},
   "works": {
     "as": "ds1307",
     "pins": {"out": "SQW"},

@@ -1,8 +1,10 @@
+import type { Text } from '@coff/catalog';
 import type { End } from '@coff/project';
 import { boardOf, planOf, wordsFor, wordsForPython, type Words } from '@coff/sketch';
 import { useEffect, useImperativeHandle, useLayoutEffect, useRef, type Ref } from 'react';
 import { leads } from '../code/blocks.ts';
 import { assemblyEditor } from '../code/cm-asm.ts';
+import { textSteps } from '../code/cm-steps.ts';
 import { openEditor, type Pen, type Wants } from '../code/cm-editor.ts';
 import type { Finding } from '../code/cm-findings.ts';
 import type { Label } from '../code/cm-labels.ts';
@@ -29,6 +31,8 @@ export interface EditorHandle {
   undo: () => void;
   redo: () => void;
   search: () => void;
+  /** The last steps in words, so many in each direction. */
+  told: (most?: number) => { past: Text[]; future: Text[] };
 }
 
 /** What was found out about a program, a moment after it was written. */
@@ -139,6 +143,7 @@ export default function Editor(props: Props) {
     undo: () => pen.current?.undo(),
     redo: () => pen.current?.redo(),
     search: () => pen.current?.search(),
+    told: (most) => (pen.current ? textSteps(pen.current.view.state, most) : { past: [], future: [] }),
   }));
 
   return <div className="editor" ref={host} />;

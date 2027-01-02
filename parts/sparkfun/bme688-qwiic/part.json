@@ -54,7 +54,7 @@
     "supplyMilliampsPeak": {"value": 18, "source": "datasheet", "where": "Table 2, peak supply current within the first ms of switching on the hotplate, max 18 mA", "when": {"tr": "Isıtıcı açılırken ilk milisaniyede.", "en": "In the first millisecond after the heater is switched on."}},
     "ioVoltsMax": {"value": 3.6, "source": "hookup", "where": "Hardware Overview, Characteristics: VDDIO 1.2 to 3.6V", "when": {"tr": "Sinyal gerilimi 3V3 pinindeki gerilimi geçmemeli.", "en": "The signals should not go above the voltage at 3V3."}}
   },
-  "i2c": {"addresses": ["0x76", "0x77"], "source": "hookup"},
+  "i2c": {"addresses": ["0x76", "0x77"], "ohms": 2200, "source": "hookup"},
   "senses": [{"id": "celsius"}, {"id": "humidity"}, {"id": "hectopascal"}, {"id": "gas", "start": 10}],
   "works": {"as": "bme680", "source": "datasheet", "where": "Section 5 global memory map and register description, sections 3.6 and 3.7 data readout and how to compute the values, section 6 digital interfaces"},
   "guide": [

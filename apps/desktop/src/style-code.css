@@ -1,7 +1,7 @@
 /* The code window: where it stands */
-.screen > .desk.coding.beside { grid-template-columns: var(--code) minmax(0, 1fr) 324px; }
-.screen > .desk.coding.under { grid-template-columns: var(--code) minmax(0, 1fr); grid-template-rows: 48px minmax(0, 1fr) clamp(170px, 32%, 300px); }
-.screen > .desk.coding.in-tabs { grid-template-columns: minmax(0, 1fr); grid-template-rows: 48px auto minmax(0, 1fr) 36%; }
+.screen > .desk.coding.beside { grid-template-columns: var(--code) minmax(0, 1fr) var(--info-w, 324px); }
+.screen > .desk.coding.under { grid-template-columns: var(--code) minmax(0, 1fr); grid-template-rows: var(--tools) minmax(0, 1fr) var(--low-h, clamp(170px, 32%, 300px)); }
+.screen > .desk.coding.in-tabs { grid-template-columns: minmax(0, 1fr); grid-template-rows: var(--tools) auto minmax(0, 1fr) var(--low-h, 36%); }
 .code-pane { position: relative; z-index: 4; grid-row: 2 / -1; grid-column: 1; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto auto var(--dock); min-height: 0; min-width: 0; background: var(--panel); border-right: 1px solid var(--edge); }
 .code-pane:has(> .monitor.folded) { grid-template-rows: auto minmax(0, 1fr) auto auto auto; }
 .desk.coding.under .stage, .desk.coding.under .inspector { grid-column: 2; }

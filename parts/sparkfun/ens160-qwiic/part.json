@@ -62,7 +62,7 @@
     "supplyMilliampsPeak": {"value": 65, "source": "datasheet", "where": "Table 3, peak supply current in STANDARD mode, 65 mA for less than 5 ms", "when": {"tr": "Isıtıcılar açılırken 5 milisaniyeden kısa süre.", "en": "For less than 5 milliseconds when the heaters start."}},
     "ioVoltsMax": {"value": 3.6, "source": "hookup", "where": "Hardware Overview, Power: VDDIO input range is 1.71-3.6V", "when": {"tr": "Sinyal gerilimi 3V3 pinindeki gerilimi geçmemeli.", "en": "The signals should not go above the voltage at 3V3."}}
   },
-  "i2c": {"addresses": ["0x53", "0x52"], "leg": {"pin": "ADR", "ground": "0x52", "plus": "0x53"}, "source": "hookup"},
+  "i2c": {"addresses": ["0x53", "0x52"], "leg": {"pin": "ADR", "ground": "0x52", "plus": "0x53"}, "ohms": 2200, "source": "hookup"},
   "senses": [{"id": "gas", "start": 10}],
   "works": {"as": "ens160", "pins": {"out": "INT"}, "source": "datasheet", "where": "Section 16.2 registers from PART_ID (0x00) to GPR_READ (0x48), Table 10 validity flag, section 14 I2C and SPI operation"},
   "guide": [

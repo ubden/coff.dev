@@ -43,7 +43,7 @@ Coff.dev looks for new versions by itself, shows what is new and installs them w
 <td width="50%"><img src="docs/images/conveyor.webp" alt="A conveyor belt sorts coloured cubes into boxes"><br><b>A conveyor that sorts by colour</b><br>A colour sensor looks at each cube, servos push it into its box.</td>
 </tr>
 <tr>
-<td width="50%"><img src="docs/images/kits.webp" alt="Kits with their parts"><br><b>Kits and examples</b><br>610 examples in 17 kits, from the first light to a robot that walks.</td>
+<td width="50%"><img src="docs/images/kits.webp" alt="Kits with their parts"><br><b>Kits and examples</b><br>626 examples in 17 kits, from the first light to a robot that walks.</td>
 <td width="50%"><img src="docs/images/parts.webp" alt="Boards of the catalogue"><br><b>Boards and parts</b><br>Each with its limits, and where the values come from.</td>
 </tr>
 </table>
@@ -80,6 +80,7 @@ Coff.dev looks for new versions by itself, shows what is new and installs them w
 **Build**
 - **213 boards and 1647 parts** of real products: Arduino, ESP32, Raspberry Pi, Pico, STM32, Teensy, micro:bit, Deneyap Kart, XIAO and others. Every pin and chip can be clicked and explains itself. Limits come with their source; what nobody confirmed says "unknown".
 - **Another board in one step.** Put an ESP32 in the place of an Arduino: wires move to pins that can do the same work, the program follows, and a 5 V signal gets two resistors where the new board needs them.
+- **Tidy wires.** Let them hang, or lay them in straight lines that find their way around the parts and lie next to each other. Pull a line or a corner where you want it.
 - **Mistakes are found while you wire:** short circuits, 5 V on a 3.3 V pin, a forgotten resistor or GND, too much current.
 
 **Run**
@@ -88,17 +89,26 @@ Coff.dev looks for new versions by itself, shows what is new and installs them w
 - **Python 3 on a Raspberry Pi,** from the Pi 1 to the Pi 5 and the Zero family: `gpiozero`, `RPi.GPIO`, I2C, SPI and serial lines, sensors and displays with the libraries of Adafruit, files, threads, asyncio and small web pages with Flask.
 - **ESP-IDF.** Programs for an ESP32 that begin with `app_main()` run as they are, with the [headers of the chip maker](docs/esp-idf.md) for pins, PWM, analog inputs, I2C, serial lines, lights and the memory that stays.
 - **Machine code.** On an Uno, Nano, Mega, Leonardo or Digispark, compiled programs (`.hex`, `.elf`) and programs in [assembly](docs/machine-code.md) run instruction by instruction, exact to the cycle. Look into the registers, the memory and the stack while they do.
-- **Real numbers.** Voltages and currents of the whole circuit are worked out. Slow the time down a thousand times and watch a capacitor fill.
+- **Real numbers.** Voltages and currents of the whole circuit are worked out, and [compared with the formulas](docs/accuracy.md). Slow the time down a thousand times and watch a capacitor fill.
+- **One board by itself.** With several boards on the desk, stop, pause or restart one of them or pull its USB plug, while the others go on.
+- **Options of the board** as in the Arduino program: clock, flash, partition table, extra memory, USB and more for the ESP32 family, the ESP8266, the Pico, the STM32 and the Teensy. What a program saves in the EEPROM, in Preferences, in files or on a card can stay with the project.
 - **Displays, sensors and motors answer** to their usual libraries. Warm a sensor up with a slider, press on the display, point the remote.
 - **Chips of your own.** Write a sensor or a chip that is not in the catalogue: its pins, its sliders and a small program in C. It is wired and checked like every other part and travels with the project. [Custom chips](docs/custom-chips.md) written for Wokwi open too.
 - **Robots** on wheels, tracks, two, four, six and eight legs, a car that is steered, one that goes sideways, an arm, a hand, a conveyor belt, turrets, a drawing machine and a drone, in rooms with walls, lines, lamps, dust and hills.
+- **Floors of your own.** Draw walls, ramps, hills, lamps and lines with the mouse or the keyboard, lay carpet, sand, ice and water, take a track from a picture, and save your floor as a file for others.
+- **Everyday places** for circuits that are no robots: a garage, a car park, a crossing, a street at night, a clever room, a small house with a thermostat, a door with a lock, a doorbell, a hallway with an alarm, a kitchen, a lift, a greenhouse, a water tank, an aquarium, a plant shelf and a windmill. The app finds out which part does what, you can change it, and the same program runs on a real model.
+- **Robots with weight.** A high load tips over in a quick curve, batteries get empty and the robot gets slower, sensors are as inexact as their data sheets say, and balls, boxes and cans roll and slide when they are hit. The same start gives the same run on every computer.
+- **Your own robot and your own world.** Open a robot as a URDF with its STL, OBJ or GLB files and join its joints to servos and motors of your circuit, or write a [small world](docs/worlds.md) in JavaScript that reads pins and feeds sensors.
 - **WiFi inside of the lab.** Put routers on the desk, walk away from one and watch the signal fade. Open the page of your board on a phone on the screen, read every packet and save them for Wireshark. Your programs reach the real internet only if you [open the way](docs/network.md), and it is shut again with the next project.
 - **Boards talk to each other** over I2C, SPI and serial lines, with Arduino, MicroPython or registers. The list of messages shows who said what to whom, and different speeds give broken letters and a hint that names both.
 - **Bluetooth Low Energy.** The same phone finds your board, reads and writes its values, and is a terminal for the Nordic UART service. Two boards find each other too.
 - **The sound itself.** A program that plays digital sound (I2S) is heard on the speakers of your computer, and microphones work too, those on boards of Arduino among them. The screen tells you about a wrong pin or a sound with gaps.
 - **Cameras and memory cards.** The camera of a board sees a drawn scene, a picture of yours or what the camera of your computer sees. You look at its photos on the phone or among the files of the memory card.
 - **PIO and RMT.** The small machines inside a Pico run programs of their own next to yours, written with `@asm_pio` or made by pioasm. The RMT of an ESP32 sends and measures pulses in the same way. Light strips, servos and dials work with them, exact to the step.
-- **Serial monitor, plotter, meter and oscilloscope,** and on the desk a signal generator and a supply with a current limit. The meter reads volts, RMS, ohms and the current in a wire and says which way a diode sits; the oscilloscope waits for a trigger, shows the spectrum and the distortion of a wave and saves recordings as CSV or VCD.
+- **Serial monitor, plotter, meter and oscilloscope,** and on the desk a signal generator and a supply with a current limit. The meter reads volts, RMS, ohms and the current in a wire and says which way a diode sits; the oscilloscope has four channels, cursors and measured values, waits for an edge or a pulse, shows the spectrum and the distortion of a wave and saves recordings as CSV or VCD.
+- **Fast lines with real edges.** Put a lead on an I2C, SPI, serial, one-wire or NeoPixel line and read the bits off the screen, with the bytes above them. The edges climb as slowly as your resistors let them. The logic analyzer shows many pins under each other, finds a byte or an address and opens `.vcd` recordings of other programs.
+- **Models that makers publish.** Open the SPICE model of a diode, a transistor or a MOSFET. It becomes a part with legs and is worked out with the rest of your circuit. A line that is [not understood](docs/spice-models.md) is named, and nothing is guessed.
+- **How long the battery lasts,** worked out from the circuit that runs, with the sleep of the board and the falling voltage. Let a day pass in a second and see when the board gives up.
 - **As on a real desk.** Press buttons with the mouse or with a key of your keyboard. Drop a wire on another wire and they are joined. An LED without a resistor burns out, and you put in a new one.
 - **Frequency and noise.** Put one lead on the input and one on the output: the meter draws how much of every frequency arrives, how far it shifts, and which part hisses the most.
 - **Real parts are never exact.** A resistor marked 1 kΩ may have 950 Ω. The meter shows how far your result can move and which part moves it the most, with the numbers of the makers.
@@ -106,7 +116,7 @@ Coff.dev looks for new versions by itself, shows what is new and installs them w
 **Your own board**
 - **Programs go onto it over USB:** MicroPython with all its files, or the file that the Arduino IDE builds, for Arduino boards with an AVR chip, the ESP32 family, the ESP8266, the Pico and the micro:bit. What is on the board now is shown first and can be [kept as a copy](docs/real-board.md).
 - **A terminal** that finds the speed of the line by itself.
-- **Live pins.** Add two lines to an Arduino program, and the pins of your board light up on the drawing. The library is in [firmware/coff-link](firmware/coff-link). The installed program also reads boards over WiFi, a Raspberry Pi, and devices with WLED, Tasmota or ESPHome, by the [address that you type](docs/network.md#devices-that-you-have-at-home).
+- **Live pins.** Add two lines to an Arduino program, and the pins of your board light up on the drawing and move the robot or the world in 3D. The library is in [firmware/coff-link](firmware/coff-link). The installed program also reads boards over WiFi, a Raspberry Pi, and devices with WLED, Tasmota or ESPHome, by the [address that you type](docs/network.md#devices-that-you-have-at-home).
 
 **Learn and share**
 - **Examples and kits** in English and Turkish, each explained step by step. Filter them by what they are about, by board and by how hard they are. Seven need no board and no program.
@@ -136,6 +146,8 @@ Coff.dev looks for new versions by itself, shows what is new and installs them w
 - The libraries are written by us after the public functions of the originals. A function that is rarely used can be missing. Libraries that you add yourself are read as they are; those with assembler, or with classes built on a class of a built-in library other than `Print` and `Stream`, do not work yet, and the program names the file and the line.
 - Bluetooth Low Energy works between boards and with a phone, but without pairing (PIN, encryption). A board cannot be a Bluetooth keyboard or mouse yet, and nRF52 boards of other makers and the micro:bit do not have it yet.
 - With digital sound (I2S) the circuit takes each moment as one single tone; only the speakers of your computer play the samples themselves. A microphone hears a tone of 500 Hz, as loud as you set it with the slider.
+- Everyday places are ready-made models: you choose the time of day, the weather and who does what, but walls and furniture stay where they are. They run in the app, not in the terminal.
+- Free things in a room roll and slide but do not fall over or lie on each other, and only robots with wheels or tracks have weight. A robot from a URDF has no pictures on its surfaces, and `.dae` meshes cannot be read. Servos stay still when a real board drives the 3D view, because the board does not tell how long their pulses are. A world of your own runs only in the app, not in the terminal.
 - Frequency analysis takes transistors as endlessly fast. In noise it counts resistors, diodes, transistors and op amps, but not other chips or the extra noise at very low frequencies.
 - The assistant was tried with a server of our own that answers in the way of Claude, OpenAI and Ollama, not with the services themselves yet.
 - The ways to the internet and to devices at home were tried with servers and devices that we play ourselves, not with real ones yet. A browser keeps back the answers of sites that do not agree (CORS), and the installed program has this limit with `https`. [What passes and what does not](docs/network.md).
@@ -163,15 +175,15 @@ Then open the address it shows. For the program in its own window see [docs/rele
 | `packages/project/` | Circuits: nets, wiring rules, power budget, examples, kits |
 | `packages/sketch/` | Arduino, MicroPython and Python 3 programs: reads them, runs them in the circuit |
 | `packages/avr/` | The [AVR chips](docs/machine-code.md) of Arduino boards, instruction by instruction, with an assembler |
-| `packages/robot/` | Robots: how they move and what their sensors notice |
+| `packages/robot/` | Robots and everyday places: how they move and what sensors notice there |
 | `packages/assistant/` | The [assistant](docs/assistant.md): talks to a model and gives it tools for the circuit |
 | `packages/board-link/` | Speaks with [real boards](docs/real-board.md): reads what is on them and writes programs |
 | `packages/cli/` | The [command line](docs/command-line.md) and the server for assistants |
-| `packages/canvas/`, `packages/world3d/` | The desk as a drawing and in 3D, the floor of the robot |
+| `packages/canvas/`, `packages/world3d/` | The desk as a drawing and in 3D, the floor of the robot, everyday places |
 | `firmware/` | What shows the pins of a real board: an Arduino library, and a Python file for the Raspberry Pi |
 | `boards/`, `parts/` | One folder per product: values, sources, drawing |
 | `content/` | Examples, ready blocks, kits, fault dictionary |
-| `docs/` | How [items](docs/item-format.md), [examples](docs/lesson-format.md) and [ready blocks](docs/block-format.md) are written, how a [chip of your own](docs/custom-chips.md) is made, how [machine code](docs/machine-code.md), programs for [ESP-IDF](docs/esp-idf.md) and the Python of the [micro:bit](docs/microbit.md) run, how the [assistant](docs/assistant.md) is set up or locked, how a program gets onto a [real board](docs/real-board.md), what the [network](docs/network.md) can do, how a [version](docs/releasing.md) is released |
+| `docs/` | How [items](docs/item-format.md), [examples](docs/lesson-format.md) and [ready blocks](docs/block-format.md) are written, how a [chip of your own](docs/custom-chips.md) is made and the [model of a maker](docs/spice-models.md) is opened, [how exact](docs/accuracy.md) the circuit is, how [machine code](docs/machine-code.md), programs for [ESP-IDF](docs/esp-idf.md) and the Python of the [micro:bit](docs/microbit.md) run, how the [assistant](docs/assistant.md) is set up or locked, how a program gets onto a [real board](docs/real-board.md), what the [network](docs/network.md) can do, how a [version](docs/releasing.md) is released |
 | `data/` | Candidate boards and parts, not yet verified |
 | `site/` | The [page of the project](https://ubden.github.io/coff.dev/), written by `npm run site` |
 | `tools/` | Checks and helper scripts |

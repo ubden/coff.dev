@@ -55,7 +55,7 @@
     "supplyMilliamps": {"value": 48.8, "source": "datasheet", "where": "Table 3, supply current in measurement mode at 25 °C and 1.8 V, typical 48.8 mA", "when": {"tr": "Yalnız çip, ölçüm sürerken. Güç ışığı bunun içinde değildir.", "en": "The chip alone while it measures. The power light is not included."}},
     "ioVoltsMax": {"value": 5, "ofSupply": 1, "source": "pinouts", "where": "Data Pins, SCL and SDA: can use 3V or 5V logic, 10K pullup to Vin", "when": {"tr": "SCL ve SDA için, VIN 5 V iken. VIN'e 3,3 V verdiysen sinyal de 3,3 V olmalı.", "en": "For SCL and SDA with VIN at 5 V. If VIN gets 3.3 V, the signals should be 3.3 V too."}}
   },
-  "i2c": {"addresses": ["0x58"], "source": "product"},
+  "i2c": {"addresses": ["0x58"], "ohms": 10000, "source": "product"},
   "senses": [{"id": "gas", "start": 10}],
   "works": {"as": "sgp30", "source": "datasheet", "where": "Section 6: measurement commands in Table 10, 15 s of 400 ppm and 0 ppb after sgp30_iaq_init, checksum; Table 1 for the raw signals"},
   "guide": [

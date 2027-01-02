@@ -40,7 +40,7 @@
     "supplyVoltsMax": {"value": 5, "source": "page", "where": "Pin map: red wire 5V", "when": {"tr": "M5Stack’in verdiği gerilim.", "en": "The voltage M5Stack gives."}},
     "supplyMilliamps": {"value": 0.14, "source": "datasheet", "where": "Table 1, supply current at an output rate of 100 Hz or more, typical 140 µA", "when": {"tr": "Yalnız sensör, saniyede 100 ölçüm ve üstünde.", "en": "The sensor alone at 100 measurements a second or more."}}
   },
-  "i2c": {"addresses": ["0x53"], "source": "page"},
+  "i2c": {"addresses": ["0x53"], "ohms": 4700, "source": "page"},
   "senses": [
     {"id": "roll"},
     {"id": "pitch"},

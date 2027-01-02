@@ -55,7 +55,7 @@
     "supplyMilliamps": {"value": 2.6, "source": "datasheet", "where": "Section 2.1, average current while the sensor measures once a second at 3.3 V, typical 2.6 mA, max 3.0 mA", "when": {"tr": "Yalnız çip, ortalama. Isıtıcı ilk açılırken kısa süre daha fazla ister. Güç ışığı bunun içinde değildir.", "en": "The chip alone, on average. For a short time after the heater starts it is more. The power light is not included."}},
     "ioVoltsMax": {"value": 5, "ofSupply": 1, "source": "pinouts", "where": "Data Pins, SCL and SDA: can use 3V or 5V logic, 10K pullup to Vin", "when": {"tr": "SCL ve SDA için, VIN 5 V iken. VIN'e 3,3 V verdiysen sinyal de 3,3 V olmalı.", "en": "For SCL and SDA with VIN at 5 V. If VIN gets 3.3 V, the signals should be 3.3 V too."}}
   },
-  "i2c": {"addresses": ["0x59"], "source": "datasheet"},
+  "i2c": {"addresses": ["0x59"], "ohms": 10000, "source": "datasheet"},
   "senses": [{"id": "gas", "start": 10}],
   "works": {"as": "sgp40", "source": "datasheet", "where": "Section 4: commands in Table 8 to Table 16, address in 4.1, checksum; Table 1 for 870 ticks less when the concentration doubles"},
   "guide": [

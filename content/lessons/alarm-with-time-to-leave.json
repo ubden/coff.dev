@@ -1,0 +1,935 @@
+{
+ "id": "alarm-with-time-to-leave",
+ "order": 851,
+ "minutes": 55,
+ "topic": "sound",
+ "added": "2027-01-01",
+ "title": {
+  "tr": "Çıkmana zaman tanıyan alarm",
+  "en": "An alarm that gives you time to leave"
+ },
+ "summary": {
+  "tr": "Şifreyi girince evden çıkman için 6 saniye sayar; kapıdan gelene şifre sorar, pencereden gelene hemen çalar.",
+  "en": "After the code you have 6 seconds to leave; it asks for the code at the door and sounds at once at the window."
+ },
+ "project": {
+  "format": 1,
+  "name": "An alarm that gives you time to leave",
+  "items": [
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "keys",
+    "item": "generic/keypad-4x4",
+    "at": [
+     8.965,
+     -135
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "window",
+    "item": "generic/reed-switch",
+    "at": [
+     95.41,
+     34.14
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "door",
+    "item": "generic/reed-switch",
+    "at": [
+     95.41,
+     16.36
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     117.97,
+     36.78
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 220
+    }
+   },
+   {
+    "uid": "off",
+    "item": "generic/led-5mm",
+    "at": [
+     127.1,
+     18.76
+    ],
+    "rot": 0,
+    "props": {
+     "color": "green"
+    }
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     135.75,
+     36.78
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 220
+    }
+   },
+   {
+    "uid": "armed",
+    "item": "generic/led-5mm",
+    "at": [
+     144.88,
+     18.76
+    ],
+    "rot": 0,
+    "props": {
+     "color": "red"
+    }
+   },
+   {
+    "uid": "r3",
+    "item": "generic/resistor",
+    "at": [
+     140.83,
+     16.46
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 150
+    }
+   },
+   {
+    "uid": "buzzer",
+    "item": "generic/buzzer-passive",
+    "at": [
+     154.33,
+     3.3
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "keys",
+     "R1"
+    ],
+    "to": [
+     "uno",
+     "D9"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "keys",
+     "R2"
+    ],
+    "to": [
+     "uno",
+     "D8"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "keys",
+     "R3"
+    ],
+    "to": [
+     "uno",
+     "D7"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "keys",
+     "R4"
+    ],
+    "to": [
+     "uno",
+     "D6"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "keys",
+     "C1"
+    ],
+    "to": [
+     "uno",
+     "D5"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "keys",
+     "C2"
+    ],
+    "to": [
+     "uno",
+     "D4"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "keys",
+     "C3"
+    ],
+    "to": [
+     "uno",
+     "D3"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "keys",
+     "C4"
+    ],
+    "to": [
+     "uno",
+     "D2"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "uno",
+     "A0"
+    ],
+    "to": [
+     "bb",
+     "a2"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "uno",
+     "A1"
+    ],
+    "to": [
+     "bb",
+     "j2"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "a10"
+    ],
+    "to": [
+     "bb",
+     "L-8"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "j10"
+    ],
+    "to": [
+     "bb",
+     "R-8"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "uno",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "L-25"
+    ],
+    "to": [
+     "bb",
+     "R-25"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "uno",
+     "A2"
+    ],
+    "to": [
+     "bb",
+     "a11"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "bb",
+     "a16"
+    ],
+    "to": [
+     "bb",
+     "L-13"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "uno",
+     "A3"
+    ],
+    "to": [
+     "bb",
+     "a18"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w18",
+    "from": [
+     "bb",
+     "a23"
+    ],
+    "to": [
+     "bb",
+     "L-19"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w19",
+    "from": [
+     "uno",
+     "D10"
+    ],
+    "to": [
+     "bb",
+     "j20"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w20",
+    "from": [
+     "bb",
+     "j24"
+    ],
+    "to": [
+     "bb",
+     "j26"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w21",
+    "from": [
+     "bb",
+     "j29"
+    ],
+    "to": [
+     "bb",
+     "R-24"
+    ],
+    "color": "black"
+   }
+  ],
+  "scene": {
+   "place": "hallway"
+  }
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Kapı ve pencere",
+    "en": "Door and window"
+   },
+   "text": {
+    "tr": "Her birinin kenarında bir mıknatıs, çerçevesinde bir reed anahtarı var. Kapalıyken anahtar da kapalıdır ve pin 0 okur. Kedi evde dolaşabilir: bu sensörler yalnız açılanı görür.",
+    "en": "Each has a magnet on its edge and a reed switch in its frame. While it is shut the switch is closed and the pin reads 0. The cat may walk around: these sensors only see what opens."
+   },
+   "pins": [
+    [
+     "window",
+     "1"
+    ],
+    [
+     "window",
+     "2"
+    ],
+    [
+     "door",
+     "1"
+    ],
+    [
+     "door",
+     "2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Kesilen kablo da alarm verir",
+    "en": "A cut wire sounds the alarm too"
+   },
+   "text": {
+    "tr": "Kablo koparsa pin 1 okur, tıpkı açık pencere gibi. Hırsız teli keserek alarmı susturamaz. Bu yüzden anahtar, her şey yolundayken kapalı olandan seçilir.",
+    "en": "With a broken wire the pin reads 1, just as with an open window. A thief cannot silence the alarm by cutting it. That is why one takes a switch that is closed while all is well."
+   },
+   "pins": [
+    [
+     "uno",
+     "A0"
+    ],
+    [
+     "uno",
+     "A1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Tuş takımı",
+    "en": "The keypad"
+   },
+   "text": {
+    "tr": "Sekiz tel dört satır ve dört sütundur. Keypad kütüphanesi (Mark Stanley ve Alexander Brevig) satırları sırayla yoklar ve hangi tuşa basıldığını söyler. Yıldız yazdıklarını siler.",
+    "en": "Eight wires make four rows and four columns. The library Keypad (by Mark Stanley and Alexander Brevig) tries one row after the other and tells which key is pressed. The star deletes what you typed."
+   },
+   "pins": [
+    [
+     "keys",
+     "R1"
+    ],
+    [
+     "keys",
+     "R4"
+    ],
+    [
+     "keys",
+     "C1"
+    ],
+    [
+     "keys",
+     "C4"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Beş durum",
+    "en": "Five states"
+   },
+   "text": {
+    "tr": "Alarm hep beş durumdan birindedir: kapalı, çıkış süresi, kurulu, giriş süresi, çalıyor. Her durumun tek işi vardır ve hangi olayın nereye götürdüğü bellidir. Yeni bir durum eklemek kolaydır.",
+    "en": "The alarm is always in one of five states: off, leaving, armed, entering or sounding. Each state has one job, and it is clear which event leads where. It is easy to add another one."
+   },
+   "pins": [
+    [
+     "off",
+     "A"
+    ],
+    [
+     "armed",
+     "A"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <Keypad.h>\n\nconst String CODE = \"3146\";              // kendininkini yaz\nconst unsigned long LEAVE = 6000;        // ms, gerçekte 30000\nconst unsigned long ENTER = 6000;\n\nchar keys[4][4] = {\n  {'1', '2', '3', 'A'},\n  {'4', '5', '6', 'B'},\n  {'7', '8', '9', 'C'},\n  {'*', '0', '#', 'D'}\n};\nbyte rows[4] = {9, 8, 7, 6};\nbyte columns[4] = {5, 4, 3, 2};\nKeypad pad = Keypad(makeKeymap(keys), rows, columns, 4, 4);\n\nconst int WINDOW = A0, DOOR = A1;        // kapalıyken 0\nconst int GREEN = A2, RED = A3, BUZZER = 10;\n\nenum State { OFF, LEAVING, ARMED, ENTERING, SOUNDING };\nState state = OFF;\nunsigned long since = 0;\nString typed = \"\";\n\nvoid become(State next, const char* words) {\n  state = next;\n  since = millis();\n  noTone(BUZZER);\n  digitalWrite(GREEN, state == OFF);\n  digitalWrite(RED, state != OFF);\n  Serial.println(words);\n}\n\nbool codeTyped() {\n  char key = pad.getKey();\n  if (!key) return false;\n  typed = key == '*' ? \"\" : typed + key;\n  if (typed.length() < CODE.length()) return false;\n  bool right = typed == CODE;\n  typed = \"\";\n  if (!right) Serial.println(\"Yanlış şifre\");\n  return right;\n}\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(WINDOW, INPUT_PULLUP);\n  pinMode(DOOR, INPUT_PULLUP);\n  pinMode(GREEN, OUTPUT);\n  pinMode(RED, OUTPUT);\n  become(OFF, \"Alarm kapalı\");\n}\n\nvoid loop() {\n  bool code = codeTyped();\n  bool window = digitalRead(WINDOW) == HIGH;\n  bool door = digitalRead(DOOR) == HIGH;\n  unsigned long passed = millis() - since;\n\n  switch (state) {\n    case OFF:\n      if (code) become(LEAVING, \"Çıkabilirsin\");\n      break;\n    case LEAVING:\n      if (passed % 1000 < 20) tone(BUZZER, 800, 60);     // saniyede bir bip\n      if (code) become(OFF, \"Alarm kapalı\");\n      else if (passed > LEAVE) become(ARMED, \"Kuruldu\");\n      break;\n    case ARMED:\n      if (window) become(SOUNDING, \"Pencereden giren var\");\n      else if (door) become(ENTERING, \"Şifre lütfen\");\n      break;\n    case ENTERING:\n      if (passed % 500 < 20) tone(BUZZER, 1200, 60);\n      if (code) become(OFF, \"Hoş geldin\");\n      else if (window || passed > ENTER) become(SOUNDING, \"Şifre gelmedi\");\n      break;\n    case SOUNDING:\n      tone(BUZZER, 800 + 600 * (passed / 400 % 2));      // iki sesli siren\n      if (code) become(OFF, \"Alarm kapalı\");\n      break;\n  }\n}\n",
+  "en": "#include <Keypad.h>\n\nconst String CODE = \"3146\";              // write your own\nconst unsigned long LEAVE = 6000;        // ms, 30000 for real\nconst unsigned long ENTER = 6000;\n\nchar keys[4][4] = {\n  {'1', '2', '3', 'A'},\n  {'4', '5', '6', 'B'},\n  {'7', '8', '9', 'C'},\n  {'*', '0', '#', 'D'}\n};\nbyte rows[4] = {9, 8, 7, 6};\nbyte columns[4] = {5, 4, 3, 2};\nKeypad pad = Keypad(makeKeymap(keys), rows, columns, 4, 4);\n\nconst int WINDOW = A0, DOOR = A1;        // 0 while it is shut\nconst int GREEN = A2, RED = A3, BUZZER = 10;\n\nenum State { OFF, LEAVING, ARMED, ENTERING, SOUNDING };\nState state = OFF;\nunsigned long since = 0;\nString typed = \"\";\n\nvoid become(State next, const char* words) {\n  state = next;\n  since = millis();\n  noTone(BUZZER);\n  digitalWrite(GREEN, state == OFF);\n  digitalWrite(RED, state != OFF);\n  Serial.println(words);\n}\n\nbool codeTyped() {\n  char key = pad.getKey();\n  if (!key) return false;\n  typed = key == '*' ? \"\" : typed + key;\n  if (typed.length() < CODE.length()) return false;\n  bool right = typed == CODE;\n  typed = \"\";\n  if (!right) Serial.println(\"Wrong code\");\n  return right;\n}\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(WINDOW, INPUT_PULLUP);\n  pinMode(DOOR, INPUT_PULLUP);\n  pinMode(GREEN, OUTPUT);\n  pinMode(RED, OUTPUT);\n  become(OFF, \"The alarm is off\");\n}\n\nvoid loop() {\n  bool code = codeTyped();\n  bool window = digitalRead(WINDOW) == HIGH;\n  bool door = digitalRead(DOOR) == HIGH;\n  unsigned long passed = millis() - since;\n\n  switch (state) {\n    case OFF:\n      if (code) become(LEAVING, \"Time to leave\");\n      break;\n    case LEAVING:\n      if (passed % 1000 < 20) tone(BUZZER, 800, 60);     // one beep a second\n      if (code) become(OFF, \"The alarm is off\");\n      else if (passed > LEAVE) become(ARMED, \"Armed\");\n      break;\n    case ARMED:\n      if (window) become(SOUNDING, \"Somebody at the window\");\n      else if (door) become(ENTERING, \"The code please\");\n      break;\n    case ENTERING:\n      if (passed % 500 < 20) tone(BUZZER, 1200, 60);\n      if (code) become(OFF, \"Welcome home\");\n      else if (window || passed > ENTER) become(SOUNDING, \"No code came\");\n      break;\n    case SOUNDING:\n      tone(BUZZER, 800 + 600 * (passed / 400 % 2));      // a siren of two tones\n      if (code) become(OFF, \"The alarm is off\");\n      break;\n  }\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Şifreyi \"#\" ile bitirmek neden gerekmiyor?",
+    "en": "Why is there no need to end the code with \"#\"?"
+   },
+   "answer": {
+    "tr": "Program dördüncü tuşta kendisi bakar. Kolay, ama şifrenin dört haneli olduğunu da ele verir. \"#\" bekleyen bir kilitte hırsız kaç hane deneyeceğini bilemez.",
+    "en": "The program looks by itself after the fourth key. That is easy, but it also tells everybody that the code has four digits. With a lock that waits for \"#\" a thief would not know how many to try."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "window": {
+     "closed": [
+      0
+     ]
+    },
+    "door": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.3,
+   "said": "The alarm is off",
+   "lit": {
+    "off": true,
+    "armed": false
+   },
+   "sounds": {
+    "buzzer": false
+   }
+  },
+  {
+   "hold": {
+    "keys": {
+     "closed": [
+      2
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "keys": {}
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "keys": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "keys": {}
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "keys": {
+     "closed": [
+      4
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "keys": {}
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "keys": {
+     "closed": [
+      6
+     ]
+    }
+   },
+   "run": 0.1,
+   "said": "Time to leave",
+   "lit": {
+    "off": false,
+    "armed": true
+   }
+  },
+  {
+   "hold": {
+    "keys": {}
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "door": {}
+   },
+   "run": 2,
+   "unsaid": "code"
+  },
+  {
+   "hold": {
+    "door": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 4.2,
+   "said": "Armed"
+  },
+  {
+   "hold": {
+    "window": {}
+   },
+   "run": 0.3,
+   "said": "Somebody at the window",
+   "sounds": {
+    "buzzer": [
+     790,
+     1410
+    ]
+   }
+  },
+  {
+   "hold": {
+    "window": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.4,
+   "sounds": {
+    "buzzer": [
+     790,
+     1410
+    ]
+   }
+  },
+  {
+   "hold": {
+    "keys": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "keys": {}
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "keys": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "keys": {}
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "keys": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "keys": {}
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "keys": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1,
+   "said": "Wrong code",
+   "lit": {
+    "off": false
+   }
+  },
+  {
+   "hold": {
+    "keys": {}
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "keys": {
+     "closed": [
+      2
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "keys": {}
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "keys": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "keys": {}
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "keys": {
+     "closed": [
+      4
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "keys": {}
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "keys": {
+     "closed": [
+      6
+     ]
+    }
+   },
+   "run": 0.1,
+   "said": "The alarm is off",
+   "lit": {
+    "off": true
+   }
+  },
+  {
+   "hold": {
+    "keys": {}
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "keys": {
+     "closed": [
+      2
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "keys": {}
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "keys": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "keys": {}
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "keys": {
+     "closed": [
+      4
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "keys": {}
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "keys": {
+     "closed": [
+      6
+     ]
+    }
+   },
+   "run": 0.1,
+   "said": "Time to leave"
+  },
+  {
+   "hold": {
+    "keys": {}
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {},
+   "run": 6,
+   "said": "Armed"
+  },
+  {
+   "hold": {
+    "door": {}
+   },
+   "run": 1,
+   "said": "The code please"
+  },
+  {
+   "hold": {
+    "keys": {
+     "closed": [
+      2
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "keys": {}
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "keys": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "keys": {}
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "keys": {
+     "closed": [
+      4
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "keys": {}
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "keys": {
+     "closed": [
+      6
+     ]
+    }
+   },
+   "run": 0.1,
+   "said": "Welcome home",
+   "lit": {
+    "off": true,
+    "armed": false
+   }
+  },
+  {
+   "hold": {
+    "keys": {}
+   },
+   "run": 0.1
+  },
+  {
+   "run": 0.5,
+   "sounds": {
+    "buzzer": false
+   }
+  }
+ ]
+}

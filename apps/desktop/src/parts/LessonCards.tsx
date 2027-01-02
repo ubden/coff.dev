@@ -19,7 +19,7 @@ interface Props<L extends Shown> {
   numbered?: boolean;
 }
 
-/** Lessons with a picture: the robot on its floor, or the parts that matter. */
+/** Lessons with a picture: the robot on its floor, the everyday place, or the parts that matter. */
 export function LessonCards<L extends Shown>({ lessons, note, also, numbered = true }: Props<L>) {
   return (
     <ol className={numbered ? 'cards' : 'cards plain'}>
@@ -66,8 +66,8 @@ function LessonPicture({ id, whole }: { id: string; whole: boolean }) {
   const items = useParts(lesson?.project);
   const look = useApp((s) => s.look);
 
-  // The scene of a robot takes much longer than a drawing, so that one is there first.
-  const moves = !!lesson?.project.drive;
+  // The scene of a robot or a place takes much longer than a drawing, so that one is there first.
+  const moves = !!(lesson?.project.drive || lesson?.project.scene);
   const [robot, setRobot] = useState(() => pictureThere(id, look));
   const looking = useRef(near);
   looking.current = near;

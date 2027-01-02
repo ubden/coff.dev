@@ -5,7 +5,8 @@ import { fileName } from '../files.ts';
 import { folderName, looseIn } from '../folder.ts';
 import { handOver } from '../save.ts';
 import { ask, installed } from '../shell.ts';
-import { openArrival, say, useText } from '../store.ts';
+import { app, openArrival, say, useText } from '../store.ts';
+import { markSaved } from '../tabs.ts';
 import { FILES } from '../texts-files.ts';
 import { SHARE } from '../texts-share.ts';
 import { T } from '../texts.ts';
@@ -16,10 +17,10 @@ export function FolderBox({ project, items, title }: { project: Project; items: 
   const text = useText();
   const name = fileName(title).replace(/^\.+/, '') || 'coff';
   const files = () => [...toFolder(project, (id) => items.get(id))];
-  const pack = () => handOver(new Blob([zip(new Map(files().map(([f, t]) => [`${name}/${f}`, t])), new Date())], { type: 'application/zip' }), `${name}.zip`);
+  const pack = () => (markSaved(app().id, project), handOver(new Blob([zip(new Map(files().map(([f, t]) => [`${name}/${f}`, t])), new Date())], { type: 'application/zip' }), `${name}.zip`));
   const save = () =>
     void ask<boolean>('save_folder', { name, project: project.name, files: files() })
-      .then((done) => done && say(FILES.folderSaved))
+      .then((done) => done && (markSaved(app().id, project), say(FILES.folderSaved)))
       .catch((e: unknown) => say(e === 'busy' ? FILES.folderBusy : T.notWritten));
   return (
     <section>

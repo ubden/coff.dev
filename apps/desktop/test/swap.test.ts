@@ -65,6 +65,7 @@ const TOLD: Record<string, { left?: number[]; fresh?: string[]; problem?: string
   'own-library': { fresh: ['led-dim'] },
   'card-light-show': { fresh: ['led-dim'] },
   'blind-that-feels-a-hand': { fresh: ['too-many-volts'] },
+  'board-that-minds-another': { fresh: ['too-many-volts'] },
   'boat-by-radio': { fresh: ['too-many-volts', 'too-many-volts'] },
   'coil-winder': { fresh: ['too-many-volts'] },
   'compass-held-crooked': { fresh: ['bus-volts'] },

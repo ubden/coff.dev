@@ -11,7 +11,7 @@ import { SerialSend } from '../src/parts/SerialSend.tsx';
 import { helpAt, suggest } from '../src/writing.ts';
 
 // The real one looks into the window as soon as it is loaded.
-vi.mock('../src/store.ts', () => ({ useApp: (select: (s: { lang: string }) => unknown) => select({ lang: 'en' }), useText: () => (t: { en: string }) => t.en }));
+vi.mock('../src/store.ts', () => ({ useApp: (select: (s: object) => unknown) => select({ lang: 'en', history: { program: { past: [], future: [] } } }), useText: () => (t: { en: string }) => t.en }));
 
 // They need the list of all parts, which only the build makes, or the store.
 vi.mock('../src/parts/ChatAsk.tsx', () => ({ ChatAsk: () => null }));
@@ -39,14 +39,14 @@ describe('the program of a Raspberry Pi in the app', () => {
   it('is said to have ended when it came to its last line', () => {
     const state = (source: string) => {
       const { board } = new Trial({ u: 'raspberry-pi/4-model-b' }, [], source).run(0.3);
-      const run = { programs: new Map([['u', { source, more: {}, language: 'python' }]]), controller: () => board, paused: false, hasPower: () => true };
+      const run = { programs: new Map([['u', { source, more: {}, language: 'python' }]]), controller: () => board, paused: false, hand: () => undefined, hasPower: () => true };
       return /code-state[^>]*>([^<]*)/.exec(shown('raspberry-pi/4-model-b', run, source))![1];
     };
     expect(state('print("hi")')).toBe('Ended');
     expect(state('while True:\n    pass')).toBe('Running');
   });
   it('says what is missing when the board is off', () => {
-    const run = { programs: new Map(), controller: () => undefined, paused: false, hasPower: () => false, solved: { short: undefined, volts: () => undefined } };
+    const run = { programs: new Map(), controller: () => undefined, paused: false, hand: () => undefined, hasPower: () => false, solved: { short: undefined, volts: () => undefined } };
     const html = shown('raspberry-pi/4-model-b', run, 'print(1)');
     expect(/code-state wrong[^>]*>([^<]*)/.exec(html)![1]).toBe('No power');
     expect(html).toContain('Plug the USB cable in');

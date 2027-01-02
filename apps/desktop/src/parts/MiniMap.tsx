@@ -1,6 +1,6 @@
 import '../style-map.css';
 import { WIRE_TONES, type Desk, type Sight } from '@coff/canvas';
-import { deskBox, toDesk, type End, type Items, type Project } from '@coff/project';
+import { deskBox, toDesk, waysOf, type End, type Items, type Project } from '@coff/project';
 import { useEffect, useMemo, useState, type PointerEvent } from 'react';
 import { overviewOf } from '../overview.ts';
 import { useText } from '../store.ts';
@@ -30,9 +30,11 @@ export function MiniMap({ desk, project, items }: { desk: Desk; project: Project
       const at = own?.item.pins.find((p) => p.id === pin)?.at;
       return own && at && toDesk(own.p, own.item, at);
     };
+    const ways = waysOf(project, items);
     const wires = project.wires.flatMap((w) => {
+      const way = ways.get(w.id);
       const [a, b] = [spot(w.from), spot(w.to)];
-      return a && b ? [{ id: w.id, color: WIRE_TONES[w.color], a, b }] : [];
+      return a && b ? [{ id: w.id, color: WIRE_TONES[w.color], points: (way ?? [a, b]).join(' ') }] : [];
     });
     return { placed, wires };
   }, [project, items]);
@@ -61,8 +63,8 @@ export function MiniMap({ desk, project, items }: { desk: Desk; project: Project
       {there.placed.map(({ p, item, box: [x, y, w, h] }) => (
         <rect key={p.uid} className={item.kind === 'board' ? 'board' : item.category === 'breadboard' ? 'bread' : 'part'} x={x} y={y} width={w} height={h} rx={1.5} />
       ))}
-      {there.wires.map(({ id, color, a, b }) => (
-        <line key={id} x1={a[0]} y1={a[1]} x2={b[0]} y2={b[1]} stroke={color} strokeWidth={1.2 / pixels} />
+      {there.wires.map(({ id, color, points }) => (
+        <polyline key={id} points={points} fill="none" stroke={color} strokeWidth={1.2 / pixels} />
       ))}
       <rect className="frame" x={view[0]} y={view[1]} width={view[2]} height={view[3]} strokeWidth={1.6 / pixels} rx={2 / pixels} />
     </svg>

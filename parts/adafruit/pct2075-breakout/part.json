@@ -49,7 +49,7 @@
     "supplyVoltsMin": {"value": 2.7, "source": "pinouts", "where": "VCC: 2.7V to 5.5V", "when": {"tr": "VCC için, çalışma aralığının alt ucu.", "en": "For VCC, lower end of the working range."}},
     "supplyVoltsMax": {"value": 5.5, "source": "pinouts", "where": "VCC: 2.7V to 5.5V", "when": {"tr": "VCC için, çalışma aralığının üst ucu.", "en": "For VCC, upper end of the working range."}}
   },
-  "i2c": {"addresses": ["0x37"], "source": "pinouts"},
+  "i2c": {"addresses": ["0x37"], "ohms": 10000, "source": "pinouts"},
   "senses": [
     {"id": "celsius"}
   ],

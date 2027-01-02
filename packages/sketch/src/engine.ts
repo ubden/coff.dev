@@ -1,4 +1,5 @@
 import type { OtherLanguage } from '@coff/project';
+import type { Board } from './board.ts';
 import type { World } from './machine.ts';
 import type { Problem } from './problem.ts';
 
@@ -41,6 +42,8 @@ export interface Program {
   readonly lines: ReadonlySet<number>;
   /** Names of the files it is made of. The first one is `source` and has none. */
   readonly files: readonly string[];
+  /** The board as it was set when the program was read. Nothing: as it is. */
+  readonly board?: Board | undefined;
   start(world: World): Engine;
   /** Its variables and what is in them now. Without an engine only their names. `halted`: the time stands still, so those of the function at work can be looked at too. */
   values(engine?: Engine, halted?: boolean): { name: string; value: string }[];

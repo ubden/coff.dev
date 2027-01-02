@@ -65,6 +65,21 @@ export class W25q extends BusChip {
     return Math.log2(this.size);
   }
 
+  /** Every piece that something was written into, by its number, and the way to put it back. */
+  get pieces(): ReadonlyMap<number, Uint8Array> {
+    return this.sectors;
+  }
+  putPiece(at: number, bytes: Uint8Array): void {
+    if (at * SECTOR >= this.size) return;
+    if (!this.sectors.has(at)) this.sectors.set(at, new Uint8Array(SECTOR).fill(255));
+    this.sectors.get(at)!.set(bytes.subarray(0, SECTOR));
+  }
+
+  /** Empty, as it comes from the shop. */
+  clear(): void {
+    this.sectors = new Map([[0, this.cells.fill(255)]]);
+  }
+
   override resume(before: Device): void {
     this.sectors = new Map((before as W25q).sectors);
     this.sectors.set(0, this.cells);
@@ -125,7 +140,7 @@ export class W25q extends BusChip {
     } else if (order === PROGRAM && message.length > 4) this.program(message.slice(4));
     else if (ERASE.has(order) && message.length >= 4) this.erase(ERASE.get(order)!);
     else if (ERASE_ALL.includes(order)) {
-      this.sectors = new Map([[0, this.cells.fill(255)]]);
+      this.clear();
       this.advice = undefined;
       this.work((TIMES.chip * this.megabits) / 64);
     } else if (order === 1 && message.length > 1) {

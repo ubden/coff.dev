@@ -1,6 +1,7 @@
 import type { Look } from '@coff/canvas';
 import type { Items, Project } from '@coff/project';
 import { drawingsDone } from './parts/CircuitThumb.tsx';
+import type { SceneStill } from '../../../packages/world3d/src/scenes/still.ts';
 import type { Still } from '../../../packages/world3d/src/still.ts';
 
 /** Size of a picture in CSS pixels. The cards are a little narrower or wider; the robot stands in the middle. */
@@ -23,11 +24,15 @@ let able: boolean | undefined;
 let failures = 0;
 const canDraw = (): boolean => (able ??= !!document.createElement('canvas').getContext('webgl2', { failIfMajorPerformanceCaveat: true }));
 
-let scene: Promise<Still> | undefined;
+let scene: Promise<Still | SceneStill> | undefined;
+/** Whether the scene draws everyday places. Only one of the two is there at a time. */
+let places = false;
 let idle = 0;
-function open(): Promise<Still> {
+function open(place: boolean): Promise<Still | SceneStill> {
   clearTimeout(idle);
-  return (scene ??= import('../../../packages/world3d/src/still.ts').then((m) => new m.Still(...SIZE)));
+  if (place !== places) close();
+  places = place;
+  return (scene ??= place ? import('../../../packages/world3d/src/scenes/still.ts').then((m) => new m.SceneStill(...SIZE)) : import('../../../packages/world3d/src/still.ts').then((m) => new m.Still(...SIZE)));
 }
 function close(): void {
   void scene?.then((s) => s.destroy(), () => undefined);
@@ -41,7 +46,7 @@ export const pictureThere = (id: string, look: Look): string | undefined => ther
 
 let line: Promise<unknown> = Promise.resolve();
 
-/** A still picture of the robot of a lesson, one after the other. Undefined when nobody waits for it any more or it cannot be drawn. */
+/** A still picture of the robot of a lesson or of its place, one after the other. Undefined when nobody waits for it any more or it cannot be drawn. */
 export function pictureOf(id: string, look: Look, project: Project, items: Items, wanted: () => boolean): Promise<string | undefined> {
   const next = line.then(async () => {
     const key = keyOf(id, look);
@@ -53,7 +58,7 @@ export function pictureOf(id: string, look: Look, project: Project, items: Items
     await calm();
     if (!wanted()) return undefined;
     try {
-      const canvas = await (await open()).picture(project, items, look);
+      const canvas = await (await open(!!project.scene)).picture(project, items, look);
       const blob = canvas && (await new Promise<Blob | null>((done) => canvas.toBlob(done, 'image/webp', 0.9)));
       if (!blob) return undefined;
       void toStore(key, blob);

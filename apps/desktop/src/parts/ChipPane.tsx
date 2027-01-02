@@ -1,7 +1,7 @@
 import '../style-code.css';
 import '../style-chips.css';
 import { OWN, readPicture, titleOf } from '@coff/catalog';
-import { changedChip, chipItem, nameOf, type Items, type Project, type Wire } from '@coff/project';
+import { changedChip, chipItem, isModelChip, nameOf, type Items, type Project, type Wire } from '@coff/project';
 import { OwnChip, ownItem, type ChipWord } from '@coff/sketch';
 import { lazy, Suspense, useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { said, type Finding } from '../code/cm-findings.ts';
@@ -153,7 +153,7 @@ export function ChipPane({ project, items, run, name, picked, onPower, onClose }
     return { name, chip: app().history.now.chips?.[name] ?? chip };
   };
   const boards = project.items.filter((i) => items.get(i.item)?.kind === 'board');
-  const names = Object.keys(project.chips!);
+  const names = Object.keys(project.chips!).filter((n) => !isModelChip(project.chips![n]!));
   const title = (n: string): string => {
     const i = items.get(OWN + n) ?? ownItem(n, project.chips![n]!).item;
     return i ? text(titleOf(i)) : n;

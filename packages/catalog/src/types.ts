@@ -285,8 +285,9 @@ export interface Item {
    * `legs`: pins that choose one of them by being on plus or on ground, the one that counts 1 first. A loose one is on ground.
    * `leg`: a pin with an address for each thing it can be joined to. While it is loose the setting `address` counts, or the first address.
    * `bare`: it brings no resistors from SDA and SCL to plus along.
+   * `ohms`: how large the ones are that it brings. They decide how fast the lines climb on an oscilloscope.
    */
-  i2c?: { addresses: string[]; legs?: string[]; leg?: { pin: string } & Partial<Record<Joined, string>>; bare?: true; source: string };
+  i2c?: { addresses: string[]; legs?: string[]; leg?: { pin: string } & Partial<Record<Joined, string>>; bare?: true; ohms?: number; source: string };
   /** How the chip works while it has power. Missing: the desk only counts the current it needs. */
   works?: Works;
   /** Chips on a board that its program talks to over lines of the board, such as the one behind its display. */

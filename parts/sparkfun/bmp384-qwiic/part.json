@@ -52,7 +52,7 @@
     "supplyVoltsMax": {"value": 3.6, "source": "datasheet", "where": "Page 6, Table 2, sensor supply voltage VDD max 3.6 V", "when": {"tr": "3V3 pini için, çalışma aralığının üst ucu. 5 V verme.", "en": "For the pin 3V3, upper end of the working range. Do not give it 5 V."}},
     "supplyMilliamps": {"value": 0.7, "source": "datasheet", "where": "Page 6, Table 2, peak current during pressure measurement, typical 700 µA", "when": {"tr": "Yalnız çip, basınç ölçtüğü anda. Güç ışığı bunun içinde değildir.", "en": "The chip alone, at the moment it measures the pressure. The power light is not included."}}
   },
-  "i2c": {"addresses": ["0x77", "0x76"], "leg": {"pin": "ADR", "ground": "0x76", "plus": "0x77"}, "source": "hookup"},
+  "i2c": {"addresses": ["0x77", "0x76"], "leg": {"pin": "ADR", "ground": "0x76", "plus": "0x77"}, "ohms": 2200, "source": "hookup"},
   "senses": [
     {"id": "celsius"},
     {"id": "hectopascal"}

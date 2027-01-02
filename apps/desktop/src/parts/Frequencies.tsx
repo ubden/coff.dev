@@ -10,7 +10,8 @@ import { T } from '../texts.ts';
 import { F } from '../texts-frequency.ts';
 import { useAnswer } from './answer.ts';
 import { Icon } from './Icon.tsx';
-import { endName, hertzText, partName, type Channel } from './Meter.tsx';
+import { hertzText } from '../scope-units.ts';
+import { endName, partName, type Channel } from './Meter.tsx';
 import { useNumber, usePercent } from './numbers.ts';
 
 /** How much arrives, how far it shifts, and what the circuit hisses by itself. */

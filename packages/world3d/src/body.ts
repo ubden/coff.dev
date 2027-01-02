@@ -39,7 +39,10 @@ const LOOK: Record<Exclude<Material, `#${string}`>, Look> = {
   'led-white': { color: '#f4f8ff', glass: true, rough: 0.2 },
 };
 
-const look = (m: Material): Look => (m.startsWith('#') ? { color: m, rough: 0.5 } : LOOK[m as keyof typeof LOOK]);
+const isNamed = (m: string): m is keyof typeof LOOK => Object.hasOwn(LOOK, m);
+export const hasLook = (m: string): boolean => m.startsWith('#') || isNamed(m);
+// A part of somebody else may name anything. Plain grey is better than a screen that does not open.
+const look = (m: Material): Look => (String(m).startsWith('#') ? { color: m, rough: 0.5 } : isNamed(m) ? LOOK[m] : { color: '#8b9298' });
 
 /** Materials of one view. A renderer stays in memory for as long as a material it has drawn is not disposed. */
 export class Materials {

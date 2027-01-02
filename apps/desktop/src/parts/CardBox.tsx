@@ -64,14 +64,19 @@ export function CardBox({ uid, disk, act }: { uid: string; disk: Disk; act: (wha
 
   return (
     <div className="stored card-box">
-      <header>
-        <strong>{text(CARD.withProject)}</strong>
-      </header>
-      <p className="quiet">{stored ? text(counted(stored.length, same(stored, now!) ? CARD.kept : CARD.changed)) : text(CARD.notKept)}</p>
-      <div className="actions">
-        {(!stored || !same(stored, now!)) && <Button icon="save" label={text(stored ? CARD.again : CARD.keep)} disabled={!count && !stored} onClick={keepNow} />}
-        {stored && <Button icon="trash" label={text(CARD.forget)} onClick={() => (keep(undefined), setTold(null))} />}
-      </div>
+      {/* With the switch on the card everything goes into the project by itself. */}
+      {!placed.keeps && (
+        <>
+          <header>
+            <strong>{text(CARD.withProject)}</strong>
+          </header>
+          <p className="quiet">{stored ? text(counted(stored.length, same(stored, now!) ? CARD.kept : CARD.changed)) : text(CARD.notKept)}</p>
+          <div className="actions">
+            {(!stored || !same(stored, now!)) && <Button icon="save" label={text(stored ? CARD.again : CARD.keep)} disabled={!count && !stored} onClick={keepNow} />}
+            {stored && <Button icon="trash" label={text(CARD.forget)} onClick={() => (keep(undefined), setTold(null))} />}
+          </div>
+        </>
+      )}
       <header>
         <strong>{text(CARD.image)}</strong>
       </header>

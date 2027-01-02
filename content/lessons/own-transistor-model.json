@@ -1,0 +1,392 @@
+{
+ "id": "own-transistor-model",
+ "order": 842,
+ "minutes": 25,
+ "level": "advanced",
+ "added": "2027-01-01",
+ "title": {
+  "tr": "Modeli yazılı transistör",
+  "en": "A transistor from its model"
+ },
+ "summary": {
+  "tr": "Bir transistörün nasıl davrandığını tek satırla anlat, sonra kazancını ölç.",
+  "en": "Tell in one line how a transistor behaves, then measure its gain."
+ },
+ "project": {
+  "format": 1,
+  "name": "A transistor from its model",
+  "items": [
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "t",
+    "item": "own/my-npn",
+    "at": [
+     120.8,
+     18.76
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     110.35,
+     36.78
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 1000
+    }
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     123.05,
+     34.24
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 470000
+    }
+   },
+   {
+    "uid": "r3",
+    "item": "generic/resistor",
+    "at": [
+     112.89,
+     31.7
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 10000
+    }
+   },
+   {
+    "uid": "r4",
+    "item": "generic/resistor",
+    "at": [
+     92.57,
+     36.78
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 10000
+    }
+   },
+   {
+    "uid": "button",
+    "item": "generic/push-button-6mm",
+    "at": [
+     145.91,
+     22.49
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "uno",
+     "5V"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "uno",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "L-2"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "a8"
+    ],
+    "to": [
+     "bb",
+     "L+8"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "a17"
+    ],
+    "to": [
+     "bb",
+     "L+17"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a14"
+    ],
+    "to": [
+     "bb",
+     "L-14"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "uno",
+     "A0"
+    ],
+    "to": [
+     "bb",
+     "a1"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "a5"
+    ],
+    "to": [
+     "bb",
+     "a12"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "uno",
+     "A1"
+    ],
+    "to": [
+     "bb",
+     "a9"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "b13"
+    ],
+    "to": [
+     "bb",
+     "b22"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "a24"
+    ],
+    "to": [
+     "bb",
+     "L-24"
+    ],
+    "color": "black"
+   }
+  ],
+  "chips": {
+   "my-npn": {
+    "description": "{\n  \"name\": \"MYNPN\",\n  \"model\": \"MYNPN\",\n  \"pins\": [\"C\", \"B\", \"E\"]\n}\n",
+    "program": ".model MYNPN NPN(IS=1.6e-14 BF=280 VAF=65)\n"
+   }
+  }
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Bir satırlık transistör",
+    "en": "A transistor in one line"
+   },
+   "text": {
+    "tr": "Üreticiler transistörlerini böyle satırlarla anlatır: \".model MYNPN NPN(...)\". BF=280, C bacağından geçen akımın B bacağındakinin 280 katı olduğunu söyler.",
+    "en": "Makers describe their transistors in lines like this: \".model MYNPN NPN(...)\". BF=280 says that 280 times the current of leg B flows into leg C."
+   },
+   "pins": [
+    [
+     "t",
+     "B"
+    ],
+    [
+     "t",
+     "C"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "B bacağına çok az akım ver",
+    "en": "Give leg B very little"
+   },
+   "text": {
+    "tr": "470 kΩ direnç B bacağına yalnız 9 µA bırakır. Transistör bundan C bacağında yaklaşık 2,6 mA yapar. Bu akım 1 kΩ dirençten geçer.",
+    "en": "The 470 kΩ resistor lets only 9 µA into leg B. The transistor makes about 2.6 mA of it at leg C, and that flows through the 1 kΩ resistor."
+   },
+   "pins": [
+    [
+     "t",
+     "B"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Kazancı ölç",
+    "en": "Measure the gain"
+   },
+   "text": {
+    "tr": "Kart iki bacağın gerilimini ölçer, dirençlerden geçen akımları hesaplar ve birini öbürüne böler. Seri ekranda 287 dolayında bir sayı görürsün. A0 ve A1'in önündeki 10 kΩ dirençler kartı ve transistörü korur.",
+    "en": "The board measures the volts at both legs, works out the currents through the resistors and divides one by the other. In the serial window you see a number near 287. The 10 kΩ in front of A0 and A1 protect the board and the transistor."
+   },
+   "pins": [
+    [
+     "uno",
+     "A0"
+    ],
+    [
+     "uno",
+     "A1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Düğmeye bas",
+    "en": "Press the button"
+   },
+   "text": {
+    "tr": "Düğme B bacağını GND'ye indirir. Transistör kapanır, C bacağı 5 V'a çıkar ve kazanç 0 olur.",
+    "en": "The button takes leg B down to GND. The transistor switches off, leg C goes up to 5 V and the gain is 0."
+   },
+   "pins": [
+    [
+     "button",
+     "1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Modeli değiştir",
+    "en": "Change the model"
+   },
+   "text": {
+    "tr": "Transistöre tıkla, \"Modeli düzenle\"ye bas ve BF'yi 100 yap. Ölçtüğün kazanç da düşer. Bir üreticinin sayfasında bulduğun modeli aynı yere yapıştırabilirsin.",
+    "en": "Click the transistor, press \"Edit the model\" and make BF 100. The gain that you measure falls too. You can paste the model from the page of a maker into the same place."
+   }
+  }
+ ],
+ "code": {
+  "tr": "const float R_COLLECTOR = 1000;\nconst float R_BASE = 470000;\n\nfloat volts(int pin) {\n  return analogRead(pin) * 5.0 / 1023;\n}\n\nvoid setup() {\n  Serial.begin(9600);\n}\n\nvoid loop() {\n  float collector = (5.0 - volts(A0)) / R_COLLECTOR;  // C bacağına giren akım\n  float base = (5.0 - volts(A1)) / R_BASE;            // B bacağına giren akım\n  Serial.println(collector / base, 0);\n  delay(500);\n}\n",
+  "en": "const float R_COLLECTOR = 1000;\nconst float R_BASE = 470000;\n\nfloat volts(int pin) {\n  return analogRead(pin) * 5.0 / 1023;\n}\n\nvoid setup() {\n  Serial.begin(9600);\n}\n\nvoid loop() {\n  float collector = (5.0 - volts(A0)) / R_COLLECTOR;  // current into leg C\n  float base = (5.0 - volts(A1)) / R_BASE;            // current into leg B\n  Serial.println(collector / base, 0);\n  delay(500);\n}\n"
+ },
+ "chips": {
+  "my-npn": ".model MYNPN NPN(IS=1.6e-14 BF=280 VAF=65)\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Modelde 280 yazıyor. Ölçülen neden ondan biraz büyük?",
+    "en": "The model says 280. Why is the measured gain a little larger?"
+   },
+   "answer": {
+    "tr": "C bacağındaki gerilim B bacağındakinden yüksek oldukça akım biraz artar. Modelde bunu VAF=65 söyler: bu sayı küçüldükçe artış büyür.",
+    "en": "The higher leg C stands above leg B, the more current flows. In the model VAF=65 says how much: the smaller that number, the larger the rise."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.3,
+   "volts": {
+    "t.C": [
+     2.32,
+     2.38
+    ],
+    "t.B": [
+     0.655,
+     0.68
+    ]
+   },
+   "milliamps": {
+    "r1.1": [
+     2.6,
+     2.7
+    ]
+   },
+   "said": "28"
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.6,
+   "volts": {
+    "t.C": [
+     4.99,
+     5.01
+    ],
+    "t.B": [
+     -0.01,
+     0.01
+    ]
+   },
+   "said": "0"
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 0.6,
+   "said": "28",
+   "volts": {
+    "t.C": [
+     2.32,
+     2.38
+    ]
+   }
+  }
+ ]
+}

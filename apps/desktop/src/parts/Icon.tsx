@@ -55,6 +55,12 @@ export const PATHS = {
   narrow: 'M10 5v5H5M14 5v5h5M10 19v-5H5M14 19v-5h5M10 10L4 4M14 10l6-6M10 14l-6 6M14 14l6 6',
   up: 'M6 15l6-6 6 6',
   down: 'M6 9l6 6 6-6',
+  menu: 'M4 7h16M4 12h16M4 17h16',
+  tick: 'M5 12.5l4.5 4.5L19 7.5',
+  steps: 'M12 4a8 8 0 1 1-7.5 5.2M4 4v5.5h5.5M12 8v4.5l3 2',
+  folder: 'M3 6h6l2 2.5h10V19H3zM3 11h18',
+  split: 'M4 5h16v14H4zM12 5v14',
+  tree: 'M5 4v14h5M5 9h5M13 6.5h7v5h-7zM13 15h7v5h-7z',
 } as const;
 
 export type IconName = keyof typeof PATHS;

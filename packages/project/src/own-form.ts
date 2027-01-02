@@ -1,6 +1,7 @@
 import { OWN, type Control, type Item, type Lang, type Pin, type PinKind, type Point, type Prop, type Shape, type Side, type Text } from '@coff/catalog';
 import { readJson, type Mistake, type Read } from './own-json.ts';
 import { PICTURE_ROOM, readDrawing, type Drawing } from './own-picture.ts';
+import { isModelText, modelItem } from './spice-item.ts';
 
 // A chip of one's own is a description (chip.json), a program (chip.c) and, if wanted, a picture. docs/custom-chips.md
 // tells how to write them. This file reads the description and makes the item out of it that the desk, the rules and the
@@ -10,7 +11,7 @@ import { PICTURE_ROOM, readDrawing, type Drawing } from './own-picture.ts';
 export interface ChipFiles {
   /** Text of chip.json. */
   description: string;
-  /** Text of chip.c. */
+  /** Text of chip.c, or of the model of a maker (model.lib) when the description names one. */
   program: string;
   /** Its picture as a data address. */
   picture?: string;
@@ -88,6 +89,7 @@ export function stampOf(chip: ChipFiles): string {
 export function chipItem(name: string, chip: ChipFiles, lang: Lang = 'en'): MadeChip {
   const read = readJson(chip.description);
   if (!('at' in read)) return { mistakes: [read] };
+  if (isModelText(read.value)) return modelItem(name, chip, read, lang);
   const mistakes: Mistake[] = [];
   const drawing = chip.picture === undefined ? undefined : readDrawing(chip.picture);
   const said = describe(read, mistakes, name, drawing);

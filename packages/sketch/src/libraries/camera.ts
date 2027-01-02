@@ -1,6 +1,7 @@
 import { jpeg } from '../jpeg.ts';
 import type { Library } from '../library.ts';
 import { Ref, type Machine } from '../machine.ts';
+import { extraFree, extraSize } from '../psram.ts';
 import { dress, fit, look, VIEWS, type Looks, type Picture } from '../view.ts';
 import { bytesOf } from './radio-bytes.ts';
 import type { Type } from '../types.ts';
@@ -107,10 +108,11 @@ function init(m: Machine, config: Ref | 0): number {
   const taken = Math.min(size, most);
   const need = roomFor(format, taken) * Math.max(1, count);
   // Of the memory in the chip WiFi and the program leave about this much in one piece.
-  const room = place === 1 ? 110_000 : m.world.chip.psram ?? 0;
+  const room = place === 1 ? 110_000 : extraFree(m);
   if (need > room) {
     const kb = Math.ceil(need / 1024);
     if (place === 1) m.world.note('camera room', `Resim belleğe sığmıyor: ${kb} KB gerekiyor. fb_location için CAMERA_FB_IN_PSRAM yaz ya da frame_size'ı küçült.`, `The picture does not fit into the memory: it needs ${kb} KB. Write CAMERA_FB_IN_PSRAM for fb_location, or make frame_size smaller.`);
+    else if (!extraSize(m)) m.world.note('camera room', `Resimler ek belleğe (PSRAM) yazılır, o ise kapalı. Kartı seç ve ayarlarından PSRAM'i aç, ya da fb_location için CAMERA_FB_IN_DRAM yaz ve frame_size'ı küçült.`, `The pictures go into the extra memory (PSRAM), and that is switched off. Pick the board and switch PSRAM on among its options, or write CAMERA_FB_IN_DRAM for fb_location and make frame_size smaller.`);
     else m.world.note('camera room', `Resimler ek belleğe sığmıyor: ${kb} KB gerekiyor. frame_size ya da fb_count değerini küçült.`, `The pictures do not fit into the extra memory: they need ${kb} KB. Make frame_size or fb_count smaller.`);
     return NO_MEMORY;
   }

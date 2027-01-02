@@ -44,7 +44,7 @@
     "supplyVoltsMax": {"value": 5, "source": "page", "where": "Pin map: red wire 5V", "when": {"tr": "M5Stack’in verdiği gerilim.", "en": "The voltage M5Stack gives."}},
     "supplyMilliamps": {"value": 0.21, "source": "datasheet", "where": "Electrical characteristics on page 2, supply current, typical 210 µA, maximum 400 µA", "when": {"tr": "Yalnız DAC çipi; arkasındaki yükselteç buna eklenir.", "en": "The DAC chip alone; the amplifier behind it comes on top."}}
   },
-  "i2c": {"addresses": ["0x60"], "source": "page"},
+  "i2c": {"addresses": ["0x60"], "ohms": 4700, "source": "page"},
   "works": {
     "as": "mcp4725",
     "pins": {"out": "OUT"},

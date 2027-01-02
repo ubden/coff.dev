@@ -59,7 +59,7 @@
     "supplyMilliamps": {"value": 26, "source": "datasheet", "where": "Figure 6, supply current during measuring at 1.8 V, 26 mA", "when": {"tr": "Yalnız çip, ısıtıcı açıkken. Güç ışığı bunun içinde değildir.", "en": "The chip alone with its heater on. The power light is not included."}},
     "ioVoltsMax": {"value": 5, "ofSupply": 1, "source": "pinouts", "where": "Logic pins, SCL and SDA: 10K pullup, level shifted so you can use 3 - 5VDC", "when": {"tr": "SCL ve SDA için, VIN 5 V iken. VIN'e 3,3 V verdiysen sinyal de 3,3 V olmalı.", "en": "For SCL and SDA with VIN at 5 V. If VIN gets 3.3 V, the signals should be 3.3 V too."}}
   },
-  "i2c": {"addresses": ["0x5a"], "source": "product"},
+  "i2c": {"addresses": ["0x5a"], "ohms": 10000, "source": "product"},
   "senses": [{"id": "gas", "start": 10}],
   "works": {"as": "ccs811", "pins": {"reset": "RST", "out": "INT"}, "source": "datasheet", "where": "Application register overview and bootloader register overview, register descriptions from STATUS (0x00) to APP_START (0xF4), limits of eCO2 and TVOC in section ALG_RESULT_DATA"},
   "guide": [

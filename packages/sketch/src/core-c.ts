@@ -4,10 +4,11 @@ import { bytesInto, bytesOf, copyBytes } from './libraries/radio-bytes.ts';
 import type { Functions } from './library.ts';
 import { Ref, type Machine } from './machine.ts';
 import { memory, resized } from './memory.ts';
+import { extra, giveBack } from './psram.ts';
 import { isNum, type Type } from './types.ts';
 
-/** The largest piece of memory that a program can ask for. Boards with extra memory take large ones from there. */
-const most = (m: Machine): number => (m.world.chip.kind === 'avr' ? 8_192 : Math.max(300_000, m.world.chip.psram ?? 0));
+/** The largest piece that fits into the memory of the chip. Boards with extra memory take larger ones from there. */
+const ROOM = (m: Machine): number => (m.world.chip.kind === 'avr' ? 8_192 : 300_000);
 
 // What the language C brings by itself: texts as lists of letters, numbers out of texts, mathematics.
 // Nothing out of core.ts may be used while this file loads, because core.ts takes its functions from here.
@@ -261,11 +262,11 @@ export const C: Functions = {
   'char* strdup(const char* text)': (m: Machine, r: unknown) => new Ref([...Array.from(charsText(m, r), (c) => c.charCodeAt(0)), 0], 0),
 
   // The bytes become letters or numbers with the type in front of it: `(char*)malloc(20)`.
-  'void* malloc(size_t bytes)': (m: Machine, n: number) => (n > most(m) ? 0 : memory(n)),
-  'void* calloc(size_t count, size_t bytes)': (m: Machine, count: number, n: number) => (count * n > most(m) ? 0 : memory(count * n)),
+  'void* malloc(size_t bytes)': (m: Machine, n: number) => (n > ROOM(m) ? extra(m, n, true) : memory(n)),
+  'void* calloc(size_t count, size_t bytes)': (m: Machine, count: number, n: number) => (count * n > ROOM(m) ? extra(m, count * n, true) : memory(count * n)),
   'void* realloc(any place, size_t bytes)': (m: Machine, place: unknown, _type: Type, n: number) => (n > (m.world.chip.kind === 'avr' ? 8_192 : 300_000) || !n ? 0 : place instanceof Ref ? resized(place, n) : memory(n)),
   // What nobody uses any more goes by itself here.
-  'void free(any place)': () => 0,
+  'void free(any place)': (m: Machine, place: unknown) => giveBack(m, place),
 
   'int memcmp(any a, any b, size_t bytes)': (m: Machine, a: unknown, aType: Type, b: unknown, bType: Type, n: number) => {
     takes(m, n * 0.5, n * 0.01);

@@ -12,6 +12,8 @@ A chip is two texts and, if you like, a picture:
 
 In the app: **Add a part**, then **Make your own chip**. Choose a template, change it, and look at the picture beside it. The circuit may go on running while you write. Four examples show finished ones: [own-logic-chip](../content/lessons/own-logic-chip.json), [own-water-sensor](../content/lessons/own-water-sensor.json), [own-dice-chip](../content/lessons/own-dice-chip.json) and [own-gauge-display](../content/lessons/own-gauge-display.json).
 
+A diode, a transistor or a MOSFET needs no program: its maker publishes a model that can be [opened as it is](spice-models.md).
+
 The program uses the [chips interface that Wokwi documents](https://docs.wokwi.com/chips-api/getting-started). A chip that was written for it, `name.chip.json` with `name.chip.c`, can be opened here as it is.
 
 ## A first chip

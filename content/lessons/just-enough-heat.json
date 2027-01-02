@@ -1,0 +1,462 @@
+{
+ "id": "just-enough-heat",
+ "order": 847,
+ "minutes": 50,
+ "topic": "sensors",
+ "added": "2027-01-01",
+ "title": {
+  "tr": "Tam gerektiği kadar ısı",
+  "en": "Just enough heat"
+ },
+ "summary": {
+  "tr": "Isıtıcıyı 6 saniyelik dilimlerle açar ve evin ne kadar ısı istediğini kendisi öğrenir.",
+  "en": "It switches the heater in slices of 6 seconds and finds out by itself how much heat the house needs."
+ },
+ "project": {
+  "format": 1,
+  "name": "Just enough heat",
+  "items": [
+   {
+    "uid": "esp",
+    "item": "espressif/esp32-devkitc-v4",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     47.9,
+     4.05
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     70.25,
+     21.01
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 4700
+    }
+   },
+   {
+    "uid": "knob",
+    "item": "generic/potentiometer",
+    "at": [
+     98.17,
+     27.09
+    ],
+    "rot": 180
+   },
+   {
+    "uid": "room",
+    "item": "adafruit/ds18b20-waterproof",
+    "at": [
+     56.9,
+     78.35
+    ],
+    "rot": 180
+   },
+   {
+    "uid": "relay",
+    "item": "seeed/grove-relay",
+    "at": [
+     94.945,
+     -45.78
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "esp",
+     "3V3"
+    ],
+    "to": [
+     "bb",
+     "R+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "esp",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "R-2"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "j8"
+    ],
+    "to": [
+     "bb",
+     "R+6"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "esp",
+     "GPIO4"
+    ],
+    "to": [
+     "bb",
+     "j12"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "g12"
+    ],
+    "to": [
+     "bb",
+     "e12"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "room",
+     "DQ"
+    ],
+    "to": [
+     "bb",
+     "a12"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "L-24"
+    ],
+    "to": [
+     "bb",
+     "R-24"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "L+25"
+    ],
+    "to": [
+     "bb",
+     "R+25"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "room",
+     "VDD"
+    ],
+    "to": [
+     "bb",
+     "L+9"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "room",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "L-10"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "j20"
+    ],
+    "to": [
+     "bb",
+     "R+16"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "j22"
+    ],
+    "to": [
+     "bb",
+     "R-18"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "esp",
+     "GPIO34"
+    ],
+    "to": [
+     "bb",
+     "j21"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "relay",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "R+17"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "relay",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "R-14"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "relay",
+     "SIG"
+    ],
+    "to": [
+     "esp",
+     "GPIO23"
+    ],
+    "color": "blue"
+   }
+  ],
+  "scene": {
+   "place": "house"
+  }
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Evin sıcaklığı",
+    "en": "The warmth of the house"
+   },
+   "text": {
+    "tr": "DS18B20 sıcaklığı tek telden sayı olarak gönderir. 4,7 kΩ bu teli boştayken 1'de tutar; o olmazsa sensör duyulmaz.",
+    "en": "A DS18B20 sends the temperature as a number over a single wire. 4.7 kΩ keep that wire at 1 while nobody talks, and without them the sensor is not heard."
+   },
+   "pins": [
+    [
+     "room",
+     "DQ"
+    ],
+    [
+     "r1",
+     "1"
+    ],
+    [
+     "r1",
+     "2"
+    ],
+    [
+     "esp",
+     "GPIO4"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Ne kadar sıcak olsun?",
+    "en": "How warm should it be?"
+   },
+   "text": {
+    "tr": "Potansiyometre 15 ile 25 derece arasında seçer. Uçları 3,3 V ve GND'ye, ortası GPIO34'e gider.",
+    "en": "The knob chooses between 15 and 25 degrees. Its ends go to 3.3 V and GND and its middle to GPIO34."
+   },
+   "pins": [
+    [
+     "knob",
+     "1"
+    ],
+    [
+     "knob",
+     "2"
+    ],
+    [
+     "knob",
+     "3"
+    ],
+    [
+     "esp",
+     "GPIO34"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Röle ısıtıcıyı açar",
+    "en": "The relay switches the heater"
+   },
+   "text": {
+    "tr": "Model ev için 12 V'luk ısıtma folyosu ve kendi adaptörü COM ile NO arasına girer. Prizdeki 230 V'u asla bu deneye bağlama: gerçek evde bu işi elektrikçi yapar.",
+    "en": "For a model of a house, a 12 V heating foil with its own adapter goes between COM and NO. Never connect the 230 V of a socket to this: in a real house that is work for an electrician."
+   },
+   "pins": [
+    [
+     "relay",
+     "SIG"
+    ],
+    [
+     "relay",
+     "COM"
+    ],
+    [
+     "relay",
+     "NO"
+    ],
+    [
+     "esp",
+     "GPIO23"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Dilim dilim ısı",
+    "en": "Heat in slices"
+   },
+   "text": {
+    "tr": "Röle yarım açılamaz, ama zaman bölünür: 6 saniyenin 3'ünde açıksa ev ısının yarısını alır. Duvarlar o kadar yavaş soğur ki aradaki boşluğu kimse hissetmez.",
+    "en": "A relay cannot be half on, but time can be cut: 3 seconds out of 6 give half the heat. The walls cool down so slowly that nobody feels the gap."
+   },
+   "pins": [
+    [
+     "relay",
+     "SIG"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Öğrenen sayı",
+    "en": "A number that learns"
+   },
+   "text": {
+    "tr": "Her dilimde ev hâlâ soğuksa learned biraz büyür, fazla sıcaksa biraz küçülür. Birkaç dakika sonra tam evin kaybettiği kadar ısı verir. Dışarısı soğuyunca da kendini yeniden bulur.",
+    "en": "With every slice learned grows a little if the house is still cold and shrinks if it is too warm. After a few minutes it gives just the heat that the house loses. When it gets colder outside it finds its way again."
+   },
+   "pins": [
+    [
+     "room",
+     "VDD"
+    ]
+   ]
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "from machine import ADC, Pin\nfrom time import sleep_ms, ticks_diff, ticks_ms\nfrom onewire import OneWire\nfrom ds18x20 import DS18X20\n\nSLICE = 6000                      # ms; gerçek evde 600000: on dakika\nQUICK = 0.25                      # bir derece eksik için hemen verilen pay\nSLOW = 0.03                       # aynı derece için öğrenilen pay\n\nknob = ADC(Pin(34), atten=ADC.ATTN_11DB)\nheater = Pin(23, Pin.OUT, value=0)\nbus = DS18X20(OneWire(Pin(4)))\nroom = bus.scan()[0]\nlearned = 0.0\n\n\ndef temperature():\n    bus.convert_temp()\n    sleep_ms(750)\n    return bus.read_temp(room)\n\n\ndef between(low, value, high):\n    return max(low, min(high, value))\n\n\nwhile True:\n    began = ticks_ms()\n    wanted = 15 + 10 * knob.read_u16() / 65535\n    now = temperature()\n    missing = wanted - now\n\n    share = between(0, learned + QUICK * missing, 1)\n    if 0 < share < 1:             # ısıtıcı zaten sonundaysa öğrenecek bir şey yok\n        learned = between(0, learned + SLOW * missing, 1)\n\n    print('ev', round(now, 1), 'istenen', round(wanted, 1), 'pay', round(100 * share), '%')\n    heater.value(share > 0.05)\n    while ticks_diff(ticks_ms(), began) < SLICE:\n        if ticks_diff(ticks_ms(), began) > SLICE * share:\n            heater.value(0)\n        sleep_ms(20)\n",
+  "en": "from machine import ADC, Pin\nfrom time import sleep_ms, ticks_diff, ticks_ms\nfrom onewire import OneWire\nfrom ds18x20 import DS18X20\n\nSLICE = 6000                      # ms; 600000 in a real house: ten minutes\nQUICK = 0.25                      # share given at once for each missing degree\nSLOW = 0.03                       # share that is learned for the same degree\n\nknob = ADC(Pin(34), atten=ADC.ATTN_11DB)\nheater = Pin(23, Pin.OUT, value=0)\nbus = DS18X20(OneWire(Pin(4)))\nroom = bus.scan()[0]\nlearned = 0.0\n\n\ndef temperature():\n    bus.convert_temp()\n    sleep_ms(750)\n    return bus.read_temp(room)\n\n\ndef between(low, value, high):\n    return max(low, min(high, value))\n\n\nwhile True:\n    began = ticks_ms()\n    wanted = 15 + 10 * knob.read_u16() / 65535\n    now = temperature()\n    missing = wanted - now\n\n    share = between(0, learned + QUICK * missing, 1)\n    if 0 < share < 1:             # nothing to learn while the heater is at its limit\n        learned = between(0, learned + SLOW * missing, 1)\n\n    print('house', round(now, 1), 'wanted', round(wanted, 1), 'share', round(100 * share), '%')\n    heater.value(share > 0.05)\n    while ticks_diff(ticks_ms(), began) < SLICE:\n        if ticks_diff(ticks_ms(), began) > SLICE * share:\n            heater.value(0)\n        sleep_ms(20)\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "learned olmasaydı ev istenen sıcaklığa varır mıydı?",
+    "en": "Would the house get as warm as you want without learned?"
+   },
+   "answer": {
+    "tr": "Hayır, hep biraz altında kalırdı. Isıtıcı yalnız eksik derece kadar çalıştığı için tam sıcaklıkta pay 0 olurdu ve ev hemen soğurdu. Öğrenilen sayı, eksik olmasa da gereken ısıyı verir.",
+    "en": "No, it would always stay a little below. The heater would only work for the degrees that are missing, so at the right temperature its share would be 0 and the house would cool down at once. The learned number gives the heat that is needed even when nothing is missing."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "room": {
+     "sense": {
+      "celsius": 12
+     }
+    },
+    "knob": {
+     "turned": 0.5
+    }
+   },
+   "run": 1.5,
+   "said": "house 12.0 wanted 20.0 share 100 %"
+  },
+  {
+   "hold": {
+    "room": {
+     "sense": {
+      "celsius": 18
+     }
+    }
+   },
+   "run": 6,
+   "said": "house 18.0 wanted 20.0 share 50 %"
+  },
+  {
+   "hold": {
+    "room": {
+     "sense": {
+      "celsius": 20
+     }
+    }
+   },
+   "run": 6,
+   "said": "house 20.0 wanted 20.0 share"
+  },
+  {
+   "hold": {
+    "room": {
+     "sense": {
+      "celsius": 23
+     }
+    },
+    "knob": {
+     "turned": 0
+    }
+   },
+   "run": 6,
+   "said": "house 23.0 wanted 15.0 share 0 %"
+  }
+ ]
+}

@@ -166,30 +166,30 @@ describe('a running circuit', () => {
 });
 
 describe('leads of the meter', () => {
-  const [a, b, c, d]: End[] = [['u', 'D9'], ['r', '1'], ['r', '2'], ['d', 'A']] as const satisfies readonly End[] as unknown as End[];
+  const [a, b, c, d, e]: End[] = [['u', 'D9'], ['r', '1'], ['r', '2'], ['d', 'A'], ['d', 'K']] as const satisfies readonly End[] as unknown as End[];
 
   it('go on and off pins, and keep their colour', () => {
-    let leads = [a!, b!, c!].reduce((l, e) => touch(l, e, false), NO_LEADS);
-    expect(leads.red).toEqual([a, b, c]);
+    let leads = [a!, b!, c!, d!].reduce((l, pin) => touch(l, pin, false), NO_LEADS);
+    expect(leads.red).toEqual([a, b, c, d]);
     leads = touch(leads, a!, false);
-    expect(leads.red).toEqual([null, b, c]);
-    leads = touch(leads, d!, false);
-    expect(leads.red).toEqual([d, b, c]);
+    expect(leads.red).toEqual([null, b, c, d]);
+    leads = touch(leads, e!, false);
+    expect(leads.red).toEqual([e, b, c, d]);
     // All are used: the last one moves.
-    expect(touch(leads, a!, false).red).toEqual([d, b, a]);
+    expect(touch(leads, a!, false).red).toEqual([e, b, c, a]);
   });
 
   it('measure against ground until the black one sits on a pin', () => {
     const leads = touch(touch(NO_LEADS, a!, false), b!, true);
-    expect(leads).toEqual({ red: [a, null, null], black: b });
+    expect(leads).toEqual({ red: [a, null, null, null], black: b });
     expect(endsOf(leads)).toEqual([a, b]);
-    expect(touch(leads, b!, false)).toEqual({ red: [a, null, null], black: null });
+    expect(touch(leads, b!, false)).toEqual({ red: [a, null, null, null], black: null });
   });
 
   it('fall off with the part they sit on', () => {
     const leads = touch(touch(NO_LEADS, a!, false), b!, true);
     expect(onDesk(leads, project)).toBe(leads);
-    expect(onDesk(leads, { ...project, items: project.items.filter((i) => i.uid !== 'r') })).toEqual({ red: [a, null, null], black: null });
+    expect(onDesk(leads, { ...project, items: project.items.filter((i) => i.uid !== 'r') })).toEqual({ red: [a, null, null, null], black: null });
   });
 });
 

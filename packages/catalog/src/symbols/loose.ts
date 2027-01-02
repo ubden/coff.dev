@@ -8,6 +8,10 @@ const wire = (pen: Pen, points: [number, number][], width = 0.55) => {
   pen.line(points.map(([x, y]) => [x - 0.06, y - 0.06] as [number, number]), '#d5d9dd', width * 0.5);
 };
 
+/** What a body with a colour of its own is made of. Plastic and rubber have the colour that is drawn. */
+type Stuff = Solid['material'] | 'plastic' | 'rubber';
+const stuff = (p: { tone: string; material?: Stuff }): Solid['material'] => (!p.material || p.material === 'plastic' || p.material === 'rubber' ? paint(p.tone) : p.material);
+
 /** Wire leg from the symbol position to a point. */
 export const leg = define<{ to: [number, number]; width?: number }>({
   size: (p) => [Math.max(0.6, Math.abs(p.to[0]) * 2), Math.max(0.6, Math.abs(p.to[1]) * 2)],
@@ -422,7 +426,7 @@ export const terminal = define<{ ways: number; pitch?: number; tone?: string }>(
 });
 
 /** Plain body with rounded corners and printed lines: relay, module, holder. With `light` all of it shines, in the colour `shines`. */
-export const block = define<{ w: number; h: number; tone: string; r?: number; text?: string[]; textColor?: string; textSize?: number; height?: number; material?: Solid['material']; light?: LightSignal; shines?: LedColor }>({
+export const block = define<{ w: number; h: number; tone: string; r?: number; text?: string[]; textColor?: string; textSize?: number; height?: number; material?: Stuff; light?: LightSignal; shines?: LedColor }>({
   size: (p) => [p.w, p.h],
   draw: (pen, p) => {
     pen.shadow(-p.w / 2, -p.h / 2, p.w, p.h, p.r ?? 0.3, p.height ?? 4);
@@ -431,7 +435,7 @@ export const block = define<{ w: number; h: number; tone: string; r?: number; te
     const size = p.textSize ?? Math.min((p.w * 1.4) / Math.max(1, ...lines.map((s) => s.length)), (p.h * 0.6) / Math.max(1, lines.length), 3);
     lines.forEach((s, i) => pen.text(0, (i - (lines.length - 1) / 2) * size * 1.25, s, { size, color: p.textColor ?? '#ffffff', weight: 600, opacity: 0.9 }));
   },
-  solids: (p) => [{ body: 'box', at: [0, 0], size: [p.w, p.h], z: [0, p.height ?? 4], material: p.material ?? paint(p.tone), radius: p.r ?? 0.3 }],
+  solids: (p) => [{ body: 'box', at: [0, 0], size: [p.w, p.h], z: [0, p.height ?? 4], material: stuff(p), radius: p.r ?? 0.3 }],
   lights: (p) => {
     if (!p.light) return [];
     // A line from end to end with round ends, as wide as the narrow side.
@@ -442,7 +446,7 @@ export const block = define<{ w: number; h: number; tone: string; r?: number; te
 });
 
 /** Round body that lies up and down the drawing: the housing of a motor, a shaft, a spring ring. `z`: height of its axis above the ground, `d / 2` when it lies there. */
-export const barrel = define<{ d: number; length: number; tone: string; z?: number; material?: Solid['material'] }>({
+export const barrel = define<{ d: number; length: number; tone: string; z?: number; material?: Stuff }>({
   size: (p) => [p.d, p.length],
   draw: (pen, p) => {
     const [r, h] = [p.d / 2, p.length / 2];
@@ -451,17 +455,17 @@ export const barrel = define<{ d: number; length: number; tone: string; z?: numb
     const stops: [number, string][] = [[0, darker(p.tone, 0.5)], [0.1, darker(p.tone, 0.24)], [0.3, lighter(p.tone, 0.08)], [0.42, lighter(p.tone, 0.3)], [0.56, lighter(p.tone, 0.04)], [0.84, darker(p.tone, 0.26)], [1, darker(p.tone, 0.54)]];
     pen.rect(-r, -h, p.d, p.length, { r: Math.min(0.2, h * 0.4), fill: { linear: [-r, 0, r, 0], stops }, stroke: darker(p.tone, 0.6), width: 0.08 });
   },
-  solids: (p) => [{ body: 'rod', from: [0, -p.length / 2, p.z ?? p.d / 2], to: [0, p.length / 2, p.z ?? p.d / 2], r: p.d / 2, material: p.material ?? paint(p.tone) }],
+  solids: (p) => [{ body: 'rod', from: [0, -p.length / 2, p.z ?? p.d / 2], to: [0, p.length / 2, p.z ?? p.d / 2], r: p.d / 2, material: stuff(p) }],
 });
 
-export const disc = define<{ d: number; tone: string; height?: number; material?: Solid['material'] }>({
+export const disc = define<{ d: number; tone: string; height?: number; material?: Stuff }>({
   size: (p) => [p.d, p.d],
   draw: (pen, p) => {
     const r = p.d / 2;
     pen.shadow(-r, -r, p.d, p.d, r, p.height ?? 2);
     pen.circle(0, 0, r, { fill: { linear: [-r, -r, r, r], stops: [[0, lighter(p.tone, 0.3)], [0.5, p.tone], [1, darker(p.tone, 0.3)]] }, stroke: darker(p.tone, 0.5), width: 0.14 });
   },
-  solids: (p) => [{ body: 'cylinder', at: [0, 0], r: p.d / 2, z: [0, p.height ?? 2], material: p.material ?? paint(p.tone) }],
+  solids: (p) => [{ body: 'cylinder', at: [0, 0], r: p.d / 2, z: [0, p.height ?? 2], material: stuff(p) }],
 });
 
 /** Light sensitive resistor from above. */

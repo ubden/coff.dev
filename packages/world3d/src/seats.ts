@@ -25,12 +25,22 @@ export interface Seating {
 }
 
 /** Everything that a robot is built from. Whoever writes on its program does not build it anew with every letter. */
-export function planOf({ items: all, wires, drive }: Project, items: Items, { body, build }: Fit): string {
-  return JSON.stringify([body, build, drive?.seats, wires, all.map(({ uid, item, at, rot, props, feed }) => [uid, item, at, rot, props, feed, items.has(item)])]);
+export function planOf({ items: all, wires, drive }: Project, items: Items, { body, build, own }: Fit): string {
+  return JSON.stringify([body, build, own && numberOf(own.robot), drive?.seats, wires, all.map(({ uid, item, at, rot, props, feed }) => [uid, item, at, rot, props, feed, items.has(item)])]);
+}
+
+/** A robot of one's own is too long to compare letter by letter. Each one gets a number instead. */
+const numbers = new WeakMap<object, number>();
+let given = 0;
+function numberOf(own: object): number {
+  const number = numbers.get(own) ?? ++given;
+  numbers.set(own, number);
+  return number;
 }
 
 /** Puts every item of a circuit onto its robot, except for motors: those belong to the frame. */
 export function seatAll(project: Project, items: Items, fit: Fit): Seating {
+  if (fit.own) return { plates: [], rows: [], on: new Map(), body: [], heads: [], tips: [] };
   const placedOf = (uid: string): Placed => project.items.find((p) => p.uid === uid)!;
   const { up, aside = 0 } = PLATES[fit.body];
   const on = new Map<string, string>();

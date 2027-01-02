@@ -70,7 +70,7 @@
     "supplyMilliamps": {"value": 3.9, "source": "datasheet", "where": "Features: 3.9mA operating current when all 6 motion sensing axes and the DMP are enabled", "when": {"tr": "Yalnız çip, bütün bölümleri açıkken.", "en": "The chip alone with all its sections on."}},
     "ioVoltsMax": {"value": 5, "ofSupply": 1, "source": "pinouts", "where": "I2C Logic Pins, SCL and SDA: level shifted so you can use 3-5V logic, and there is a 10K pullup on this pin", "when": {"tr": "SCL ve SDA için, VIN 5 V iken. VIN'e 3,3 V verdiysen sinyal de 3,3 V olmalı.", "en": "For SCL and SDA with VIN at 5 V. If VIN gets 3.3 V, the signals should be 3.3 V too."}}
   },
-  "i2c": {"addresses": ["0x68", "0x69"], "legs": ["AD0"], "source": "pinouts"},
+  "i2c": {"addresses": ["0x68", "0x69"], "legs": ["AD0"], "ohms": 10000, "source": "pinouts"},
   "senses": [{"id": "roll"}, {"id": "pitch"}, {"id": "spin"}, {"id": "celsius"}],
   "works": {"as": "mpu6050", "source": "datasheet", "where": "Sections 6.1 to 6.3: sensitivity of the gyroscope, the accelerometer and the temperature sensor"},
   "guide": [

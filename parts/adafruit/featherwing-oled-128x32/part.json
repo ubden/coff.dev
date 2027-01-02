@@ -111,7 +111,7 @@
     "inputHighVoltsMin": {"value": 2.6, "ofSupply": 0.8, "source": "datasheet", "where": "Page 48, table 12-1, VIH min 0.8 x VDD", "when": {"tr": "SDA ve SCL'de 1 sayılan en düşük gerilim, 3,3 V beslemede.", "en": "The lowest voltage that counts as 1 at SDA and SCL, with a supply of 3.3 V."}},
     "ioVoltsMax": {"value": 3.6, "source": "datasheet", "where": "Page 47, table 11-1, maximum ratings, input voltage up to VDD + 0.3 V", "when": {"tr": "SDA ve SCL için kesin üst sınır, 3,3 V beslemede.", "en": "The absolute upper edge for SDA and SCL, with a supply of 3.3 V."}}
   },
-  "i2c": {"addresses": ["0x3c"], "source": "pinouts"},
+  "i2c": {"addresses": ["0x3c"], "ohms": 2200, "source": "pinouts"},
   "works": {
     "as": "ssd1306",
     "source": "datasheet",

@@ -56,7 +56,11 @@ export function changedChip(project: Project, name: string, change: Partial<Chip
   const chip: ChipFiles = { ...old, ...change };
   if ('picture' in change && change.picture === undefined) delete chip.picture;
   const next: Project = { ...project, chips: { ...project.chips, [name]: chip } };
-  const [before, after] = [old, chip].map((c) => chipItem(name, c).item?.pins.map((p) => p.id));
+  // The legs of a model count in its own order: the collector becomes the drain, wherever the two stand in the drawing.
+  const [before, after] = [old, chip].map((c) => {
+    const item = chipItem(name, c).item;
+    return item?.own?.model?.legs ?? item?.pins.map((p) => p.id);
+  });
   if (!after) return { project: next, off: [...off] };
   const renamed = new Map((before ?? []).flatMap((id, i) => (before!.length === after.length && !after.includes(id) && !before!.includes(after[i]!) ? [[id, after[i]!] as const] : [])));
   const mine = new Set(project.items.filter((i) => i.item === OWN + name).map((i) => i.uid));

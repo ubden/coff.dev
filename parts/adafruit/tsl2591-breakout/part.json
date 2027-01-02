@@ -54,7 +54,7 @@
     "supplyVoltsMax": {"value": 5, "source": "pinouts", "where": "Power Pins, Vin: take 3-5VDC", "when": {"tr": "VIN pini için, çalışma aralığının üst ucu.", "en": "For the VIN pin, upper end of the working range."}},
     "supplyMilliamps": {"value": 0.4, "source": "product", "where": "Description: about 0.4mA when actively sensing", "when": {"tr": "Yalnız ölçüm yaparken. Karttaki güç ışığı buna eklenir.", "en": "Only while it measures. The power light on the board comes on top."}}
   },
-  "i2c": {"addresses": ["0x29"], "source": "pinouts"},
+  "i2c": {"addresses": ["0x29"], "ohms": 10000, "source": "pinouts"},
   "senses": [{"id": "lux", "min": 0, "max": 88000, "source": "product"}],
   "works": {"as": "tsl2591", "pins": {"out": "INT"}, "source": "datasheet", "where": "Register Description, addresses 0x00 to 0x17"},
   "guide": [

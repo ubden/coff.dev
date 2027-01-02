@@ -1,4 +1,5 @@
 import { after, takes } from '../core.ts';
+import { runAt } from '../esp.ts';
 import type { Functions, Library } from '../library.ts';
 import { FnRef, Ref, type Machine, type World } from '../machine.ts';
 import { only, pico, type Bell, type Pico } from './chip.ts';
@@ -202,6 +203,7 @@ function setClock(m: Machine, hertz: number, required: number): number {
   }
   m.world.sync(m.time);
   p.hertz = hertz;
+  runAt(m, hertz / 1e6);
   p.pio.paced(m.time);
   p.clocked?.();
   return 1;

@@ -1,5 +1,5 @@
-import { Bench } from '@coff/project';
-import { build, readPins, Rig } from '@coff/sketch';
+import { Bench, buildNets } from '@coff/project';
+import { boardOf, build, readPins, Rig } from '@coff/sketch';
 import { describe, expect, it } from 'vitest';
 import { fromMismatch, noted } from '../src/code/cm-findings.ts';
 import { mismatches } from '../src/code/links-check.ts';
@@ -278,12 +278,17 @@ describe('any number that is off by one', () => {
       if (!code) continue;
       const good = code.en;
       const written = new Map(readPins(good, place.item, place.language === 'python' ? 'python' : undefined)!.asks.flatMap((a) => a.pins).filter((p) => !p.loop).map((p) => [p.at, p]));
+      const nets = buildNets(place.project, place.items);
+      const pins = boardOf(place.item, place.language)!.ids;
       for (const [at, { length, pin }] of written) {
         // Only the wires on the desk tell what a pin is for.
         if (!deskOf(place)!.spots.get(pin)?.hangs.length) continue;
         const word = good.slice(at, at + length);
         // Noise for random numbers comes from any open pin, so no number is wrong there.
         if (!/^A?\d+$/.test(word) || /randomSeed\s*\(\s*analogRead\s*\($/.test(good.slice(0, at))) continue;
+        // Nor where the pin speaks with another board: what that one does with its pins stands in a program of its own.
+        const other = pins.get(pin)?.some((id) => nets.of(place.board.uid, id)?.contacts.some((c) => c.item.kind === 'board' && c.placed !== place.board && c.pin.kind === 'io'));
+        if (other) continue;
         all++;
         const source = good.slice(0, at) + word.replace(/\d+/, (n) => String(Number(n) + 1)) + good.slice(at + length);
         const fixes = mismatches(source, place).flatMap((m) => m.fixes ?? []).map((f) => apply(source, f.edit));

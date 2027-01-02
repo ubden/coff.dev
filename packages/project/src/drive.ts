@@ -1,4 +1,6 @@
 import type { Point } from '@coff/catalog';
+import { readFree, readMotion, readOwnRobot, readWorld, type Free, type Motion, type OwnRobot, type OwnWorld } from './motion.ts';
+import { readYard, type Yard } from './yard.ts';
 
 /**
  * The floor of a robot. Everything is in millimetres: x to the right, y away from the viewer.
@@ -72,7 +74,7 @@ export interface Target {
 }
 
 /** What stands on the floor. */
-export interface Things {
+export interface Things extends Yard {
   walls: readonly Wall[];
   stripes: readonly Stripe[];
   lamps: readonly Lamp[];
@@ -80,6 +82,8 @@ export interface Things {
   goals?: readonly Goal[];
   hills?: readonly Hill[];
   targets?: readonly Target[];
+  /** Balls, boxes and cans that roll and slide. */
+  free?: readonly Free[];
 }
 
 /** Where a motor or a sensor sits, seen from the middle between the wheels: forward, to the left, degrees to the left. */
@@ -101,6 +105,11 @@ export interface Drive {
   seats?: Record<string, Seat>;
   /** Which robot it is when the same motors could be several: tracks instead of wheels, two legs instead of an arm. */
   build?: string;
+  /** What makes it more like a real one: a load, batteries that get empty, noise. */
+  motion?: Motion;
+  /** A body of one's own, and a world of one's own. */
+  own?: OwnRobot;
+  world?: OwnWorld;
 }
 
 /** Reads what somebody else may have written. Throws when it is something else. */
@@ -119,7 +128,7 @@ export function readDrive(data: unknown): Drive {
     const look = WALL_LOOKS.find((l) => l === v);
     return look && { look };
   };
-  const { place, start, things, seats, build } = record(data);
+  const { place, start, things, seats, build, motion, own, world } = record(data);
   const drive: Drive = { place: typeof place === 'string' ? place : fail() };
   if (start !== undefined) {
     const l = list(start);
@@ -160,9 +169,14 @@ export function readDrive(data: unknown): Drive {
           return { at: point(at), size: number(size), tall: number(tall), look: WALL_LOOKS.find((l) => l === look) ?? 'red', ...(to !== undefined && { to: point(to) }), ...(seconds !== undefined && { seconds: Math.max(1, number(seconds)) }) };
         }),
       }),
+      ...(t.free !== undefined && { free: readFree(t.free) }),
+      ...readYard(t),
     };
   }
   if (build !== undefined) drive.build = typeof build === 'string' ? build : fail();
+  if (motion !== undefined) drive.motion = readMotion(motion);
+  if (own !== undefined) drive.own = readOwnRobot(own);
+  if (world !== undefined) drive.world = readWorld(world);
   if (seats !== undefined)
     drive.seats = Object.fromEntries(
       Object.entries(record(seats)).map(([uid, seat]) => {

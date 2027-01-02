@@ -8,7 +8,7 @@ import { differs, fromPng, toPng } from './png.ts';
 /** Percent of the dots of a picture that may differ from the one on the disk. */
 const ALIKE = 0.5;
 
-export interface Work extends Omit<Task, 'looks'> {
+export interface Work extends Omit<Task, 'looks' | 'records'> {
   /** File for a recording of the measured pins. */
   vcd?: string | undefined;
   /** Folder of the pictures that steps name, and whether to write them anew. */
@@ -20,7 +20,7 @@ export interface Work extends Omit<Task, 'looks'> {
 export function work(opened: Opened, { vcd, folder = '.', update, ...task }: Work): Done {
   const { lang, measure } = task;
   if (vcd !== undefined && !measure?.length) throw new Wrong(lang === 'tr' ? 'kayıt için en az bir pin adı gerekiyor' : 'a recording needs the name of a pin at least');
-  const done = workOut(opened, { ...task, looks: (picture, file) => compare(picture, resolve(folder, file), !!update, lang) });
+  const done = workOut(opened, { ...task, records: vcd !== undefined, looks: (picture, file) => compare(picture, resolve(folder, file), !!update, lang) });
   if (vcd !== undefined) {
     mkdirSync(dirname(resolve(vcd)), { recursive: true });
     writeFileSync(vcd, done.vcd());

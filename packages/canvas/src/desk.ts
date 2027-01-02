@@ -1,23 +1,39 @@
 import { BLEED, hitBoxes, itemLights, itemScreens, itemTurning, type Item, type Lang, type Light, type Point, type Turning } from '@coff/catalog';
 import {
+  addCorner,
+  bendsOf,
+  bent,
   buildNets,
   cablesOf,
   deskBox,
-  freeHole,
-  freshId,
+  endsOf,
   GRID,
   gripAt,
   isHeard,
   itemGrips,
   lampState,
+  linesOf,
   pinDirection,
+  pullCorner,
+  pullLine,
+  removeCorner,
   snap,
   together,
   toDesk,
   toItem,
-  WIRE_COLORS,
+  untouched,
+  wayOf,
+  waysOf,
+  waysWhile,
+  wayTo,
+  wireColor,
+  wiresAlong,
+  withBends,
+  withWire,
+  type Bends,
   type Cable,
   type End,
+  type Ends,
   type Grip,
   type Items,
   type Nets,
@@ -25,11 +41,10 @@ import {
   type Placed,
   type Project,
   type Wire,
-  type WireColor,
 } from '@coff/project';
 import { Application, CanvasSource, Container, getMaxFragmentPrecision, Graphics, Sprite, Text, Texture } from 'pixi.js';
 import { Pictures, ScreenPicture } from './raster.ts';
-import { along, distanceTo, nearestOn, WIRE_TONES, wirePoints } from './wire.ts';
+import { along, distanceTo, nearestOn, rounded, WIRE_TONES, wirePoints } from './wire.ts';
 
 /** Units of the scene per millimetre. Pixi rounds curves too coarsely when a circle is only one unit wide. */
 const U = 10;
@@ -143,6 +158,8 @@ interface Cord extends View {
 interface WireView {
   wire: Wire;
   points: Point[];
+  /** The corners of a wire in straight lines. */
+  way: readonly Point[] | undefined;
   graphics: Graphics;
 }
 
@@ -151,10 +168,27 @@ type Gesture =
   | { kind: 'pan'; x: number; y: number; moved: boolean; target: Target | null | undefined }
   | { kind: 'item'; uid: string; start: Point; moved: boolean; origin: Map<string, Point>; target: Target }
   | { kind: 'wire'; from: End; at: Point; moved: boolean; sticky: boolean }
+  /** A line of a wire, or the corner behind it, is pulled. */
+  | { kind: 'bend'; part: BendPart; start: Point; moved: boolean; bends?: Bends }
   | { kind: 'hand'; uid: string; held: Held }
   /** A frame drawn with Shift; items whose middle lies in it are added to `before`. */
   | { kind: 'frame'; start: Point; before: string[] }
   | { kind: 'pinch'; distance: number; middle: Point };
+
+/** A piece of a wire in straight lines that somebody can pull. */
+interface BendPart {
+  wire: Wire;
+  line: number;
+  /** The corner behind this line, not the line itself. */
+  corner: boolean;
+  /** The wire as it was when somebody took hold of it. */
+  bends: Bends;
+  points: readonly Point[];
+  ends: Ends;
+}
+
+/** Lines that somebody pulls stop at the same lines as the wires that find their way themselves. */
+const NOTCH = GRID / 2;
 
 /** The desk: shows a project, lets the user move and wire things and says what was picked. */
 export class Desk {
@@ -167,6 +201,8 @@ export class Desk {
   private readonly wireLayer = new Container();
   private readonly labelLayer = new Container();
   private readonly marks = new Graphics();
+  /** What of the picked wire can be pulled. */
+  private readonly handles = new Graphics();
   private readonly draft = new Graphics();
   private readonly flow = new Graphics();
   private readonly pictures = new Pictures();
@@ -174,6 +210,7 @@ export class Desk {
   private readonly wires = new Map<string, WireView>();
   private readonly cords = new Map<string, Cord>();
   private withCables = false;
+  private unplugged = '';
   private readonly pointers = new Map<number, Point>();
   /** What a hand could do under the pointer. */
   private gripped: string | undefined;
@@ -235,7 +272,7 @@ export class Desk {
   private begin(): void {
     const { app, world } = this;
     app.stage.addChild(world);
-    world.addChild(this.itemLayer, this.marks, this.wireLayer, this.flow, this.glowLayer, this.dotLayer, this.draft, this.labelLayer);
+    world.addChild(this.itemLayer, this.marks, this.wireLayer, this.handles, this.flow, this.glowLayer, this.dotLayer, this.draft, this.labelLayer);
     app.stage.eventMode = 'none';
     this.glowTexture = glowPicture();
     this.host.append(app.canvas);
@@ -249,6 +286,7 @@ export class Desk {
     c.addEventListener('pointerup', (e) => this.up(e), { signal });
     c.addEventListener('pointercancel', (e) => this.up(e), { signal });
     c.addEventListener('pointerleave', () => this.setHover(null, 0, 0), { signal });
+    c.addEventListener('dblclick', (e) => this.twice(e), { signal });
     c.addEventListener('contextmenu', (e) => e.preventDefault(), { signal });
     c.addEventListener('wheel', (e) => this.wheel(e), { signal, passive: false });
     c.addEventListener('webglcontextlost', () => this.events.lost?.(), { signal });
@@ -280,12 +318,13 @@ export class Desk {
     return buildNets(this.project, this.items);
   }
 
-  /** `cables`: also what the boards have their power from. */
-  show(project: Project, items: Items, cables = false): void {
-    if (project === this.project && items === this.items && cables === this.withCables) return;
+  /** `cables`: also what the boards have their power from. `pulled`: boards whose plug is out, with commas between them. */
+  show(project: Project, items: Items, cables = false, pulled = ''): void {
+    if (project === this.project && items === this.items && cables === this.withCables && pulled === this.unplugged) return;
     this.project = project;
     this.items = items;
     this.withCables = cables;
+    this.unplugged = pulled;
     this.sync();
   }
 
@@ -385,6 +424,13 @@ export class Desk {
       this.gesture = null;
       this.draft.clear();
       this.invalidate();
+      return true;
+    }
+    // A line that is being pulled goes back to where it was.
+    if (this.gesture?.kind === 'bend') {
+      this.gesture = null;
+      this.host.style.cursor = '';
+      this.sync();
       return true;
     }
     if (this.gesture?.kind !== 'wire') return false;
@@ -593,7 +639,7 @@ export class Desk {
   /** Lays the cables of the boards. While a board is dragged its cable comes along; it finds a new place afterwards. */
   private syncCords(): void {
     if (this.gesture?.kind === 'item' && this.gesture.moved) return;
-    const cables = this.withCables ? cablesOf(this.project, this.items) : [];
+    const cables = this.withCables ? cablesOf(this.project, this.items, undefined, this.unplugged) : [];
     for (const [board, cord] of this.cords) {
       if (cables.some((c) => c.board === board)) continue;
       dropView(cord);
@@ -691,27 +737,29 @@ export class Desk {
     return view && p && pinDirection(view.placed, p);
   }
 
-  /** `moved`: only wires at these items have to be drawn again. */
-  private syncWires(moved: ReadonlySet<string>): void {
+  /** `moved`: only wires at these items have to be drawn again. `by`: they are on their way, and so far from where the project has them. */
+  private syncWires(moved: ReadonlySet<string>, by?: Point): void {
     const present = new Set<string>();
+    const now: Project = by ? { ...this.project, items: this.project.items.map((p) => this.views.get(p.uid)?.placed ?? p), wires: wiresAlong(this.project.wires, moved, by) } : this.project;
+    const ways = by ? waysWhile(this.project, now, this.items, moved) : waysOf(this.project, this.items);
     for (const wire of this.project.wires) {
       const known = this.wires.get(wire.id);
-      if (known?.wire === wire && !moved.has(wire.from[0]) && !moved.has(wire.to[0]) && this.views.has(wire.from[0]) && this.views.has(wire.to[0])) {
+      const way = ways.get(wire.id);
+      if (known?.wire === wire && known.way === way && (way || (!moved.has(wire.from[0]) && !moved.has(wire.to[0]) && this.views.has(wire.from[0]) && this.views.has(wire.to[0])))) {
         present.add(wire.id);
         continue;
       }
       const [a, b] = [this.spot(wire.from), this.spot(wire.to)];
       if (!a || !b) continue;
       present.add(wire.id);
-      const points = wirePoints(a, b, this.direction(wire.from), this.direction(wire.to));
+      const points = way ? rounded(way) : wirePoints(a, b, this.direction(wire.from), this.direction(wire.to));
       let view = known;
       if (!view) {
-        view = { wire, points, graphics: new Graphics() };
+        view = { wire, points, way, graphics: new Graphics() };
         this.wires.set(wire.id, view);
         this.wireLayer.addChild(view.graphics);
       }
-      view.wire = wire;
-      view.points = points;
+      Object.assign(view, { wire, points, way });
       drawWire(view.graphics, points, WIRE_TONES[wire.color] ?? WIRE_TONES.green!);
     }
     for (const [id, view] of this.wires) {
@@ -1057,11 +1105,13 @@ export class Desk {
         }
       } else {
         const view = this.wires.get(t.id);
-        if (view) line(g, view.points, 2, strong ? this.tone.picked : this.tone.hover, strong ? 0.7 : 0.3);
+        if (!view) return;
+        line(g, view.points, 2, strong ? this.tone.picked : this.tone.hover, strong ? 0.7 : 0.3);
       }
     };
     mark(this.hovered, false);
     mark(this.picked, true);
+    this.drawHandles();
     for (const e of this.pointed) {
       ring(e, 0xffc531, 1.5);
       ring(e, 0xffc531, 2.2, 0.35);
@@ -1094,7 +1144,76 @@ export class Desk {
     this.invalidate();
   }
 
+  /** On the wire that is picked: a dot on each corner and a short bar on each line, for the hand to pull. They lie above the wires. */
+  private drawHandles(): void {
+    const g = this.handles.clear();
+    const view = this.picked?.type === 'wire' && !this.onlyShow ? this.wires.get(this.picked.id) : undefined;
+    if (!view?.way) return;
+    const thick = Math.min(1.1, Math.max(0.5, 4 / this.zoom));
+    const paint = () => g.fill(this.tone.back).stroke({ width: 0.34 * thick * U, color: this.tone.picked });
+    for (const { a, b, long } of linesOf(view.way)) {
+      if (long < 6 * thick) continue;
+      const [x, y] = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+      const [w, h] = Math.abs(a[1] - b[1]) < 0.01 ? [2.4 * thick, thick] : [thick, 2.4 * thick];
+      g.roundRect((x - w / 2) * U, (y - h / 2) * U, w * U, h * U, 0.5 * thick * U);
+      paint();
+    }
+    const ends = { from: view.way[0]!, to: view.way.at(-1)! };
+    for (const p of view.way.slice(1, -1)) {
+      if (atPin(p, ends)) continue;
+      const [x, y] = p;
+      g.circle(x * U, y * U, 0.72 * thick * U);
+      paint();
+    }
+  }
+
   // Finding what is under the pointer
+
+  /** The line or the corner of a wire under this place. */
+  private bendAt(at: Point, id: string): BendPart | undefined {
+    const view = this.wires.get(id);
+    const ends = view?.way && !this.onlyShow ? endsOf(this.project, this.items, view.wire) : undefined;
+    if (!view?.way || !ends) return undefined;
+    const bends = view.wire.bends ?? untouched(view.way);
+    const points = bent(ends.from, bends, ends.to);
+    const reach = Math.max(1, 6 / this.zoom);
+    let corner = -1;
+    points.slice(1, -1).forEach((p, i) => {
+      if (Math.hypot(p[0] - at[0], p[1] - at[1]) <= reach && !atPin(p, ends)) corner = i;
+    });
+    const part = { wire: view.wire, bends, points, ends };
+    if (corner >= 0) return { ...part, line: corner, corner: true };
+    const [near] = linesOf(points).sort((a, b) => distanceTo([a.a, a.b], at) - distanceTo([b.a, b.b], at));
+    return near && { ...part, line: near.line, corner: false };
+  }
+
+  /** The place where a pulled line comes to rest: in line with the other end, or a whole number of half holes from the first one. */
+  private notch(v: number, axis: 0 | 1, ends: Ends): number {
+    if (Math.abs(v - ends.to[axis]) < NOTCH / 2) return ends.to[axis];
+    return ends.from[axis] + Math.round((v - ends.from[axis]) / NOTCH) * NOTCH;
+  }
+
+  /** The corners of a wire while one of its pieces is pulled by so much. */
+  private pulled({ bends, line, points, ends, corner }: BendPart, [dx, dy]: Point, free: boolean): Bends {
+    const axis = (n: number): 0 | 1 => ((n + (bends[0] === 'h' ? 1 : 0)) % 2) as 0 | 1;
+    const by = (n: number): number => {
+      const level = points[n]![axis(n)];
+      const want = level + (axis(n) ? dy : dx);
+      return (free ? want : this.notch(want, axis(n), ends)) - level;
+    };
+    if (!corner) return pullLine(bends, line, by(line), ends);
+    return pullCorner(bends, line, axis(line) ? [by(line + 1), by(line)] : [by(line), by(line + 1)], ends);
+  }
+
+  /** Two clicks: a new corner on a line, or one less. */
+  private twice(e: MouseEvent): void {
+    const at = this.toWorld(e.clientX, e.clientY);
+    const target = this.targetAt(at);
+    const part = target?.type === 'wire' ? this.bendAt(at, target.id) : undefined;
+    if (!part) return;
+    const { wire, bends, points, line, corner, ends } = part;
+    this.events.edit(withBends(this.project, wire.id, corner ? removeCorner(bends, line, ends) : addCorner(bends, line, nearestOn(points, at), ends)));
+  }
 
   private pinAt(at: Point, reach: number): End | undefined {
     let best: End | undefined;
@@ -1197,6 +1316,11 @@ export class Desk {
       return;
     }
     const target = this.targetAt(at);
+    const part = target?.type === 'wire' && !e.shiftKey ? this.bendAt(at, target.id) : undefined;
+    if (part) {
+      this.gesture = { kind: 'bend', part, start: at, moved: false };
+      return;
+    }
     if (e.shiftKey && !this.onlyShow) {
       const before = uidsOf(this.picked);
       // Shift and a click adds an item or takes it out again; small parts are nearly all pins.
@@ -1223,7 +1347,10 @@ export class Desk {
     if (!g) {
       if (e.pointerType === 'touch') return;
       const hand = this.gripAt(at);
-      this.setHover(hand ? { type: 'item', uid: hand.view.placed.uid } : this.targetAt(at), e.clientX, e.clientY, hand?.grip);
+      const target = hand ? undefined : this.targetAt(at);
+      this.setHover(hand ? { type: 'item', uid: hand.view.placed.uid } : (target ?? null), e.clientX, e.clientY, hand?.grip);
+      const part = target?.type === 'wire' ? this.bendAt(at, target.id) : undefined;
+      if (part) this.host.style.cursor = bendCursor(part);
       return;
     }
     if (g.kind === 'hand') {
@@ -1272,7 +1399,21 @@ export class Desk {
         this.seat(cord);
       }
       this.arrangeLabels();
-      this.syncWires(new Set(g.origin.keys()));
+      this.syncWires(new Set(g.origin.keys()), [spot[0] - start[0], spot[1] - start[1]]);
+      this.drawMarks();
+    } else if (g.kind === 'bend') {
+      const by: Point = [at[0] - g.start[0], at[1] - g.start[1]];
+      if (!g.moved && Math.hypot(...by) * this.zoom < 4) return;
+      const { wire, ends } = g.part;
+      const view = this.wires.get(wire.id);
+      if (!view) return;
+      if (!g.moved) this.setHover(null, 0, 0);
+      g.moved = true;
+      g.bends = this.pulled(g.part, by, e.altKey);
+      view.way = bent(ends.from, g.bends, ends.to);
+      view.points = rounded(view.way);
+      drawWire(view.graphics, view.points, WIRE_TONES[wire.color] ?? WIRE_TONES.green!);
+      this.host.style.cursor = bendCursor(g.part);
       this.drawMarks();
     } else if (g.kind === 'frame') {
       const [x, y, w, h] = boxOf(g.start, at);
@@ -1287,8 +1428,9 @@ export class Desk {
       const onto = valid ? undefined : this.wireUnder(at, g.from);
       this.setHover(valid ? { type: 'pin', uid: over[0], pin: over[1] } : onto ? { type: 'wire', id: onto.id } : null, e.clientX, e.clientY);
       const to = valid ? this.spot(over)! : (onto?.at ?? at);
-      const color = this.wireColor(g.from, valid ? over : undefined);
-      drawWire(this.draft.clear(), wirePoints(g.at, to, this.direction(g.from), valid ? this.direction(over) : undefined), WIRE_TONES[color]!);
+      const color = wireColor(this.project, this.items, this.nets, g.from, valid ? over : undefined);
+      const way = wayOf(this.project, {}) === 'square' ? wayTo(this.project, this.items, g.from, valid ? over : to) : [];
+      drawWire(this.draft.clear(), way.length ? rounded(way) : wirePoints(g.at, to, this.direction(g.from), valid ? this.direction(over) : undefined), WIRE_TONES[color]!);
       this.draft.alpha = valid || onto ? 1 : 0.75;
       this.invalidate();
     }
@@ -1314,8 +1456,19 @@ export class Desk {
       if (!g.moved) return this.events.pick(g.target);
       const moved = new Map([...g.origin.keys()].map((uid) => [uid, this.views.get(uid)!.placed.at]));
       if ([...moved].every(([uid, at]) => at[0] === g.origin.get(uid)![0] && at[1] === g.origin.get(uid)![1])) return this.sync();
-      this.events.edit({ ...this.project, items: this.project.items.map((i) => (moved.has(i.uid) ? { ...i, at: moved.get(i.uid)! } : i)) });
+      const [now, was] = [moved.get(g.uid)!, g.origin.get(g.uid)!];
+      this.events.edit({ ...this.project, items: this.project.items.map((i) => (moved.has(i.uid) ? { ...i, at: moved.get(i.uid)! } : i)), wires: wiresAlong(this.project.wires, moved, [now[0] - was[0], now[1] - was[1]]) });
       return;
+    }
+    if (g.kind === 'bend') {
+      this.gesture = null;
+      const { wire, ends, points } = g.part;
+      // Lines that came to lie in one row are one line again.
+      const next = g.moved && g.bends && bendsOf(bent(ends.from, g.bends, ends.to));
+      // Somebody who pulls a line along itself, or puts it back, has changed nothing.
+      if (next && next.join() !== bendsOf(points).join()) this.events.edit(withBends(this.project, wire.id, next));
+      else if (next) this.sync();
+      return this.events.pick({ type: 'wire', id: wire.id });
     }
     const at = this.toWorld(e.clientX, e.clientY);
     if (g.kind === 'frame') {
@@ -1366,27 +1519,8 @@ export class Desk {
   }
 
   private connect(one: End, other: End): void {
-    if (one[0] === other[0] && one[1] === other[1]) return;
-    // A hole that is taken has free neighbours in the same row.
-    const [from, to] = [freeHole(this.project, this.items, one), freeHole(this.project, this.items, other)];
-    const same = (a: End, b: End) => a[0] === b[0] && a[1] === b[1];
-    if (this.project.wires.some((w) => (same(w.from, from) && same(w.to, to)) || (same(w.from, to) && same(w.to, from)))) return;
-    const wire: Wire = { id: freshId(this.project, 'w'), from, to, color: this.wireColor(from, to) };
-    this.events.edit({ ...this.project, wires: [...this.project.wires, wire] });
-  }
-
-  /** Red for power, black for ground, otherwise the colour used least so far. */
-  private wireColor(from: End, to: End | undefined): WireColor {
-    const kinds = [from, to].flatMap((e) => {
-      const contacts = e && this.nets.of(...e)?.contacts;
-      const own = e && this.views.get(e[0])?.item.pins.find((p) => p.id === e[1]);
-      return [...(contacts?.map((c) => c.pin.kind) ?? []), ...(own ? [own.kind] : [])];
-    });
-    if (kinds.includes('ground')) return 'black';
-    if (kinds.includes('rail') || kinds.includes('supply')) return 'red';
-    const free = WIRE_COLORS.filter((c) => c !== 'red' && c !== 'black');
-    const count = (c: WireColor) => this.project.wires.filter((w) => w.color === c).length;
-    return [...free].sort((a, b) => count(a) - count(b))[0]!;
+    const next = withWire(this.project, this.items, one, other, this.nets);
+    if (next !== this.project) this.events.edit(next);
   }
 
   private wheel(e: WheelEvent): void {
@@ -1412,6 +1546,11 @@ export class Desk {
     this.changedView();
   }
 }
+
+const bendCursor = ({ corner, line, bends }: BendPart): string => (corner ? 'move' : (line % 2 === 0) === (bends[0] === 'h') ? 'ns-resize' : 'ew-resize');
+
+/** A corner that lies on a pin belongs to a line without length. Nobody can see or pull it. */
+const atPin = (p: Point, { from, to }: Pick<Ends, 'from' | 'to'>): boolean => [from, to].some((e) => Math.hypot(e[0] - p[0], e[1] - p[1]) < 0.01);
 
 /** Whether a cable, its plug or its other end lies under this place. */
 export const cableAt = ({ source: [x, y, w, h], plug, points }: Cable, at: Point, reach = 1): boolean =>

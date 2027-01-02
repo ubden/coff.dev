@@ -44,6 +44,9 @@ export const isPath = (name: unknown): name is string =>
 export type FileKind = 'sketch' | 'source' | 'header' | 'python' | 'assembly' | 'other';
 export const kindOf = (name: string): FileKind => (/\.(ino|pde)$/i.test(name) ? 'sketch' : /\.(cpp|c)$/i.test(name) ? 'source' : /\.(h|hh|hpp|tpp|ipp)$/i.test(name) ? 'header' : /\.py$/i.test(name) ? 'python' : /\.(s|asm|inc)$/i.test(name) ? 'assembly' : 'other');
 
+/** Whether the Arduino IDE builds a file of a sketch. An .ino file has to lie beside the program, a .cpp file there or in `src`. Headers are read by the files that include them. `idf`: a project of ESP-IDF has them in `main` and `components` too. */
+export const isBuilt = (name: string, idf = false): boolean => (kindOf(name) === 'sketch' ? !name.includes('/') : kindOf(name) !== 'source' || !name.includes('/') || name.startsWith('src/') || (idf && /^(main|components)\//.test(name)));
+
 /** In the order in which the Arduino IDE shows and joins the files of a sketch. */
 export const byFileName = (a: { name: string }, b: { name: string }): number => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0);
 
@@ -51,6 +54,9 @@ export const byFileName = (a: { name: string }, b: { name: string }): number => 
 export function wrongName(name: string, language: string | undefined, others: readonly string[]): Text | undefined {
   if (!name) return { tr: 'Dosyanın bir adı olmalı.', en: 'The file needs a name.' };
   if (name.split('/').some((p) => TAKEN.test(p))) return { tr: 'Windows bu adı kendine ayırır. Başka bir ad seç.', en: 'Windows keeps this name for itself. Choose another one.' };
+  const parts = name.split('/');
+  if (parts.length > FILE_ROOM.depth) return { tr: `En çok ${FILE_ROOM.depth - 1} klasör iç içe olabilir.`, en: `Folders can be at most ${FILE_ROOM.depth - 1} deep.` };
+  if (parts.some((p) => p.length > FILE_ROOM.letters)) return { tr: `Bu ad çok uzun. En çok ${FILE_ROOM.letters} harf olabilir.`, en: `This name is too long. It can have up to ${FILE_ROOM.letters} letters.` };
   if (!isPath(name)) return { tr: 'Bu ad olmaz. Harf, rakam, nokta, alt çizgi ve kısa çizgi kullan. Ad harf, rakam ya da alt çizgiyle başlar.', en: 'This name does not work. Use letters, digits, points, underscores and dashes. It starts with a letter, a digit or an underscore.' };
   const low = name.toLowerCase();
   // Such a file would lie beside the program and nothing would ever read it.

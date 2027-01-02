@@ -143,7 +143,7 @@
     "supplyVoltsMax": {"value": 5, "source": "wiki", "where": "Specification, operating voltage 3.3~5.0V", "when": {"tr": "Çalışma aralığının üst ucu.", "en": "Upper end of the working range."}},
     "supplyMilliamps": {"value": 0.05, "source": "datasheet", "where": "Page 5, ICC, operating mode, 400 kHz, 5.5 V, typical 50 µA", "when": {"tr": "Yalnız çip, kartınla konuşurken. Takılan modüllerin akımı buna eklenir.", "en": "The chip alone while it talks. The current of the modules comes on top."}}
   },
-  "i2c": {"addresses": ["0x70", "0x71", "0x72", "0x73", "0x74", "0x75", "0x76", "0x77"], "source": "wiki"},
+  "i2c": {"addresses": ["0x70", "0x71", "0x72", "0x73", "0x74", "0x75", "0x76", "0x77"], "ohms": 10000, "source": "wiki"},
   "works": {
     "as": "tca9548a",
     "pins": {"data": ["SD0", "SD1", "SD2", "SD3", "SD4", "SD5", "SD6", "SD7"], "clock": ["SC0", "SC1", "SC2", "SC3", "SC4", "SC5", "SC6", "SC7"], "reset": "RST"},

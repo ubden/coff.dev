@@ -11,11 +11,15 @@ import { blinkAssembly, STARTER_ASSEMBLY } from '../code/start-asm.ts';
 import { keepIn } from '../code/written.ts';
 import { MOD } from '../files.ts';
 import { hex, indexAt, linesFor, seek, written } from '../machine.ts';
+import { boardsOf } from '../boards-alone.ts';
+import { useOffers } from '../menu.ts';
 import { handOver } from '../save.ts';
 import { say, useApp, useText } from '../store.ts';
 import { CODE } from '../texts-code.ts';
+import { B } from '../texts-boards.ts';
 import { FEED } from '../texts-feed.ts';
 import { MACHINE } from '../texts-machine.ts';
+import { M } from '../texts-menu.ts';
 import { STARTER, STARTER_PYTHON, T } from '../texts.ts';
 import { SWAP } from '../texts-swap.ts';
 import { Button } from './Button.tsx';
@@ -69,13 +73,16 @@ export function Machine({ project, items, placed, item, run, only, onOnly, handl
   const loaded = run?.programs.get(uid);
   const controller = run?.controller(uid);
   const fresh = loaded?.source === saved && loaded.language === 'compiled';
-  const same = !!controller && !controller.problem && fresh;
-  const halted = same && run!.paused;
+  const same = !!controller && !controller.problem && fresh && !run?.hand(uid)?.stopped;
+  const hand = run?.hand(uid);
+  /** Another board goes on when this one is stopped or paused. */
+  const several = boardsOf(project, items).length > 1;
+  const halted = same && (run!.paused || !!hand?.paused);
   const crashed = fresh && !!controller?.problem;
   const dark = useWhyOff(project, items, run, placed);
   const { problem } = made;
   const at = same ? 2 * wordOf(controller.machine.line) : undefined;
-  const here = at !== undefined && run && (run.paused || run.pace < 0.2) && lines.length ? indexAt(lines, at) : undefined;
+  const here = at !== undefined && run && (halted || run.pace < 0.2) && lines.length ? indexAt(lines, at) : undefined;
   useEffect(() => {
     if (fresh && controller) run!.stopAt(uid, new Set(stops.map((s) => lineAt(s >> 1))));
   }, [controller, stops, fresh]);
@@ -104,6 +111,16 @@ export function Machine({ project, items, placed, item, run, only, onOnly, handl
     if (run) run.start(uid, saved, 'compiled');
     else onPower(true);
   };
+  const stop = () => (several ? run!.alone([uid], { stopped: true, paused: false }) : onPower(false));
+  const pause = () => (several && !run!.paused ? run!.alone([uid], { paused: !halted }) : run!.setPaused(!run!.paused));
+  const notRunning = !same && M.notNow;
+  useOffers('code', {
+    'program.run': { run: () => (same ? run!.reset(uid) : start()), ...(same && { label: T.programAgain }) },
+    'program.stop': { run: stop, not: run ? !!hand?.stopped && M.notNow : M.notNow, ...(several && { label: B.stop }) },
+    'program.pause': { run: pause, not: notRunning, on: halted },
+    'program.step': { run: () => run!.step(uid), not: notRunning },
+    'program.search': { run: () => search.current?.select() },
+  });
   const starter = (l: Language): string => (l === 'python' ? STARTER_PYTHON[lang] : l === 'assembly' ? (blinkAssembly(item) ?? STARTER_ASSEMBLY)[lang] : STARTER[lang]);
 
   const room8 = read ? 2 * read.plan.words : 0;
@@ -206,7 +223,7 @@ export function Machine({ project, items, placed, item, run, only, onOnly, handl
       <div className="code-help machine-help">
         {dark ? (
           <>
-            <button type="button" className="cm-fix" onClick={() => plugIn(project, uid)}>
+            <button type="button" className="cm-fix" onClick={() => plugIn(project, uid, run)}>
               {text(FEED.plugIn)}
             </button>
             <p>{dark}</p>
@@ -234,13 +251,13 @@ export function Machine({ project, items, placed, item, run, only, onOnly, handl
         <Button look={same ? 'soft' : 'main'} icon={same ? 'turn' : 'play'} label={text(same ? T.programAgain : T.programRun)} title={`${MOD}Enter`} onClick={() => (same ? run!.reset(uid) : start())} />
         {run && (
           <>
-            <Button look="plain" icon="stop" label={text(T.programStop)} onClick={() => onPower(false)} />
-            {same && <Button look="plain" icon={halted ? 'play' : 'pause'} label={text(halted ? T.timeGo : T.timeStop)} onClick={() => run.setPaused(!run.paused)} />}
+            <Button look="plain" icon="stop" label={text(several ? B.stop : T.programStop)} disabled={several && !!hand?.stopped} onClick={stop} />
+            {same && <Button look="plain" icon={halted ? 'play' : 'pause'} label={text(several ? (halted ? B.goOn : B.pause) : halted ? T.timeGo : T.timeStop)} onClick={pause} />}
             {same && <Button look="plain" icon="step" label={text(MACHINE.stepHint)} onClick={() => run.step(uid)} />}
           </>
         )}
         <span className={`code-state ${problem || crashed || dark ? 'wrong' : same ? 'on' : ''}`} role="status">
-          {problem || crashed ? text(MACHINE.wrong) : dark ? text(CODE.noPower) : halted ? fill(text(MACHINE.stoppedAt), read?.listing.label(at!) ?? hex(at!)) : text(same ? T.programOn : T.programReady)}
+          {problem || crashed ? text(MACHINE.wrong) : dark ? text(hand?.unplugged ? B.states.unplugged : CODE.noPower) : hand?.stopped ? text(B.states.stopped) : halted ? fill(text(MACHINE.stoppedAt), read?.listing.label(at!) ?? hex(at!)) : text(same ? T.programOn : T.programReady)}
         </span>
       </div>
       <Monitor

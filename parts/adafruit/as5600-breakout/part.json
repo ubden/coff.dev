@@ -56,7 +56,7 @@
     "supplyMilliamps": {"value": 6.5, "source": "chip", "where": "Figure 6 Operating conditions, IDD, PM = 00, always on, max", "when": {"tr": "Yalnız çip, sürekli ölçerken en çok. Yeşil ışık ayrıca biraz akım çeker.", "en": "The chip only, at most, while it measures all the time. The green light takes a little more."}},
     "ioVoltsMax": {"value": 5, "ofSupply": 1, "source": "pinouts", "where": "I2C Logic Pins: this pin can use 3-5V logic", "when": {"tr": "SCL ve SDA için, VIN 5 V iken.", "en": "For SCL and SDA with VIN at 5 V."}}
   },
-  "i2c": {"addresses": ["0x36"], "source": "chip"},
+  "i2c": {"addresses": ["0x36"], "ohms": 10000, "source": "chip"},
   "senses": [{"id": "magnet"}],
   "works": {"as": "as5600", "pins": {"out": "OUT"}, "source": "chip", "where": "Register map and output stage"},
   "guide": [

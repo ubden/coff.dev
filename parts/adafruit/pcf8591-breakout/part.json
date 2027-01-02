@@ -61,7 +61,7 @@
     "supplyVoltsMin": {"value": 3.3, "source": "product", "where": "VCC with 3.3V or 5V power and logic", "when": {"tr": "VCC için.", "en": "For VCC."}},
     "supplyVoltsMax": {"value": 5, "source": "pinouts", "where": "VCC: for a 5V microcontroller like Arduino, use 5V", "when": {"tr": "VCC için.", "en": "For VCC."}}
   },
-  "i2c": {"addresses": ["0x48", "0x49", "0x4a", "0x4b", "0x4c", "0x4d", "0x4e", "0x4f"], "source": "pinouts"},
+  "i2c": {"addresses": ["0x48", "0x49", "0x4a", "0x4b", "0x4c", "0x4d", "0x4e", "0x4f"], "ohms": 10000, "source": "pinouts"},
   "works": {
     "as": "pcf8591",
     "pins": {"in": ["A0", "A1", "A2", "A3"], "out": "OUT"},

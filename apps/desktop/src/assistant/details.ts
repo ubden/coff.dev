@@ -115,6 +115,9 @@ function stepText(step: unknown, lang: Lang): string {
       if (word === 'hold') return `${who}: ${x === true ? t('basılı', 'pressed') : x === false ? t('bırakılmış', 'let go') : value(x)}`;
       if (word === 'lit') return `${who}: ${x === true ? t('yanmalı', 'should be on') : x === false ? t('sönük olmalı', 'should be off') : value(x)}`;
       if (word === 'pulled') return `${who}: ${x === true ? t('çekmeli', 'should pull') : t('bırakmış olmalı', 'should have let go')}`;
+      if (word === 'reads') return `${who}: ${t(`kenarlarından ${quoted(x)} okunmalı`, `its edges should read ${quoted(x)}`)}`;
+      if (word === 'climbs') return `${who}: ${t(`${value(x)} µs içinde yükselmeli`, `should climb within ${value(x)} µs`)}`;
+      if (word === 'lasts') return `${who}: ${t(`${value(x)} saat dayanmalı`, `should last ${value(x)} hours`)}`;
       if (word === 'shows') return `${who}: ${t(`${quoted(x)} göstermeli`, `should show ${quoted(x)}`)}`;
       return UNITS[word] ? `${who}: ${value(x)} ${UNITS[word]}` : `${word}: ${who} ${value(x)}`;
     });

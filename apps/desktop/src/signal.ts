@@ -29,10 +29,12 @@ class Wire {
   }
 }
 
-/** The rules of the three lines, as their books draw them. */
+/** The rules of these lines, as their books draw them. */
 export function signalOf(m: Message): Signal {
   if (m.bus === 'i2c') return i2c(m);
   if (m.bus === 'spi') return spi(m);
+  if (m.bus === 'onewire') return oneWire(m);
+  if (m.bus === 'lights') return lights(m);
   return uart(m);
 }
 
@@ -71,8 +73,10 @@ function i2c({ address = 0, asks, answer, sent, back, count }: Message): Signal 
   return { lines: [{ name: 'SDA', steps: data.steps }, { name: 'SCL', steps: clock.steps }], marks, wide: x + 1, more: answer === 2 ? 0 : count - bytes.length };
 }
 
-function spi({ pins, sent, back, count }: Message): Signal {
-  const [select, clock, out, into] = [new Wire(1), new Wire(0), new Wire(0), new Wire(1)];
+function spi({ pins, sent, back, count, mode = 0 }: Message): Signal {
+  // Modes 2 and 3: the clock rests at 1. Modes 1 and 3: a bit is put there with the first edge and read with the second one.
+  const [rest, late] = [(mode >> 1) as 0 | 1, mode % 2 === 1];
+  const [select, clock, out, into] = [new Wire(1), new Wire(rest), new Wire(0), new Wire(1)];
   const marks: Signal['marks'] = [];
   select.to(0.5, 0);
   let x = 1;
@@ -83,8 +87,8 @@ function spi({ pins, sent, back, count }: Message): Signal {
     for (const [k, b] of bitsOf(byte).entries()) {
       out.to(x, b);
       into.to(x, answers[k]!);
-      clock.to(x + UP, 1);
-      clock.to(x + DOWN, 0);
+      clock.to(late ? x : x + UP, (1 - rest) as 0 | 1);
+      clock.to(late ? x + 0.5 : x + DOWN, rest);
       x++;
     }
   }
@@ -108,6 +112,59 @@ function uart({ sent, count, format = PLAIN }: Message): Signal {
     x += format.bits;
   }
   return { lines: [{ name: 'TX', steps: line.steps }], marks, wide: x + 1, more: count - bytes.length };
+}
+
+/** Each bit begins when the board pulls the line to 0. How long it stays there says what it is. */
+function oneWire({ slots = [], count }: Message): Signal {
+  const line = new Wire(1);
+  const marks: Signal['marks'] = [];
+  let [x, byte, bits, first, drawn] = [0.5, 0, 0, 0, 0];
+  for (const [what] of slots) {
+    if (drawn === DRAWN) break;
+    if (what === 'reset' || what === 'alone') {
+      bits = byte = 0;
+      const heard = what === 'reset';
+      marks.push({ from: x, to: x + 4, kind: 'edge', label: 'RESET' }, { from: x + 4, to: x + 7, kind: 'answer', label: heard ? 'ACK' : 'NACK', good: heard });
+      line.to(x, 0);
+      line.to(x + 4, 1);
+      if (heard) {
+        line.to(x + 4.5, 0);
+        line.to(x + 6, 1);
+      }
+      x += 7;
+      continue;
+    }
+    const level = what.endsWith('1') ? 1 : 0;
+    if (!bits) first = x;
+    line.to(x, 0);
+    line.to(x + (level ? 0.15 : what.startsWith('read') ? 0.45 : 0.85), 1);
+    byte |= level << bits++;
+    x++;
+    if (bits < 8) continue;
+    marks.push({ from: first, to: x, kind: 'data', label: hex(byte) });
+    bits = byte = 0;
+    drawn++;
+  }
+  // Two or three bits alone: that is how a board asks which parts are there.
+  if (bits) marks.push({ from: first, to: x, kind: 'data', label: String(bits) });
+  return { lines: [{ name: 'DATA', steps: line.steps }], marks, wide: x + 1, more: Math.max(0, count - drawn) };
+}
+
+/** Each bit begins with a 1. A long one is a 1, a short one is a 0. */
+function lights({ sent, count }: Message): Signal {
+  const line = new Wire(0);
+  const marks: Signal['marks'] = [];
+  let x = 1;
+  const bytes = sent.slice(0, DRAWN + 1);
+  for (const byte of bytes) {
+    marks.push({ from: x, to: x + 8, kind: 'data', label: hex(byte) });
+    for (const b of bitsOf(byte)) {
+      line.to(x, 1);
+      line.to(x + (b ? 0.64 : 0.32), 0);
+      x++;
+    }
+  }
+  return { lines: [{ name: 'DIN', steps: line.steps }], marks, wide: x + 1, more: count - bytes.length };
 }
 
 const letterOf = (byte: number): string | undefined => (byte > 32 && byte < 127 ? `'${String.fromCharCode(byte)}'` : undefined);

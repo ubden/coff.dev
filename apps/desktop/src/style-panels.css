@@ -1,0 +1,27 @@
+/* Panels of the desk that can be closed and made wider, and the big view for a projector. How wide they are comes from panels.ts. */
+.screen > .desk.no-info { --info-w: 0px !important; --low-h: 0px !important; }
+.desk.no-info > .inspector { display: none; }
+.divider.for-shelf { grid-row: 2; }
+.desk.chatting .divider.for-shelf { grid-row: 2 / -1; }
+.divider.x.for-info { grid-row: 2; grid-column: 3; justify-self: start; margin: 0 0 0 -6px; }
+.divider.y.for-info { position: relative; top: auto; grid-row: 3; grid-column: 2; align-self: start; margin-top: -6px; }
+.desk.coding.in-tabs > .divider.y.for-info { grid-row: 4; grid-column: 1; }
+.desk.coding.only > .divider.for-info, .desk.coding.in-tabs.front-code > .divider.for-info { display: none; }
+.toolbar .info-toggle { margin-left: auto; }
+.toolbar .info-toggle .icon { scale: -1 1; }
+.toolbar .switch { margin-left: auto; }
+.toolbar .switch ~ .info-toggle { margin-left: 4px; }
+@media (max-width: 560px) { .toolbar :is(.info-toggle, .steps-button .button) { display: none; } }
+@media (max-width: 820px) {
+  .divider.for-shelf { display: none; }
+  .divider.y.for-info { grid-column: 1; }
+}
+
+/* Everything that is read is larger. What follows the pointer itself (drawing, curves, the part that hangs at it) gets larger letters and no zoom, which would put it beside the pointer. */
+[data-size='big'] { --bar: 62px; --tools: 60px; }
+[data-size='big'] :is(.bar, .toolbar, .inspector, .code-tabs) { zoom: 1.25; }
+[data-size='big'] .desk :is(.code-help, .code-run, .code-files, .ribbon, .code-pane > header, .code-side > header, .file-tree) { zoom: 1.2; }
+[data-size='big'] .desk .tip { font-size: 18px; }
+[data-size='big'] .shelf-item { font-size: 16px; }
+[data-size='big'] .monitor :is(pre, input, pre em) { font-size: 19px; }
+[data-size='big'] .monitor :is(.values, header > button:not(.button), .problems) { font-size: 18px; }

@@ -68,7 +68,7 @@
     "supplyMilliampsPeak": {"value": 79, "source": "datasheet", "where": "Page 7, peak supply current in STANDARD mode, 79 mA for less than 5 ms", "when": {"tr": "Yalnız çip, ölçüme başladığı ilk 5 milisaniyede.", "en": "The chip alone, in the first 5 milliseconds of measuring."}},
     "ioVoltsMax": {"value": 5, "ofSupply": 1, "source": "sch", "where": "10 kΩ resistors from SDA and SCL to VCC", "when": {"tr": "SDA ve SCL için, VCC 5 V iken. VCC’ye 3,3 V verdiysen sinyal de 3,3 V olmalı.", "en": "For SDA and SCL with VCC at 5 V. If VCC gets 3.3 V, the signals should be 3.3 V too."}}
   },
-  "i2c": {"addresses": ["0x53", "0x52"], "source": "wiki"},
+  "i2c": {"addresses": ["0x53", "0x52"], "ohms": 10000, "source": "wiki"},
   "senses": [
     {"id": "gas", "start": 10}
   ],

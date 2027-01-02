@@ -79,7 +79,7 @@
     "supplyMilliamps": {"value": 0.8, "source": "datasheet", "where": "Table 3, supply current while measuring, typical 800 µA", "when": {"tr": "Ölçtüğü anda.", "en": "At the moment it measures."}},
     "ioVoltsMax": {"value": 5, "ofSupply": 1, "source": "product", "where": "Technical details: 2.2Kohm pullups, one each from SDA and SCL to VCC, VCC (3-5VDC)", "when": {"tr": "SCL ve SDA için, 5 V ile beslenirken. Hatlar beslemeye çekilir, bu yüzden 3,3 V'luk karta 5 V ile bağlama.", "en": "For SCL and SDA with a 5 V supply. The lines are pulled up to the supply, so do not supply it with 5 V next to a 3.3 V board."}}
   },
-  "i2c": {"addresses": ["0x44"], "source": "product"},
+  "i2c": {"addresses": ["0x44"], "ohms": 2200, "source": "product"},
   "senses": [
     {"id": "celsius"},
     {"id": "humidity"}

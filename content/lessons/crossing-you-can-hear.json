@@ -1,0 +1,531 @@
+{
+ "id": "crossing-you-can-hear",
+ "order": 845,
+ "minutes": 45,
+ "topic": "light",
+ "added": "2027-01-01",
+ "title": {
+  "tr": "Sesi olan yaya geçidi",
+  "en": "A crossing you can hear"
+ },
+ "summary": {
+  "tr": "Düğmeye basana yol verir; yavaş tık \"bekle\", hızlı tık \"geç\" demektir, görmeyen biri de anlar.",
+  "en": "It lets you cross when you press the button; slow ticks say wait and quick ones say walk, so a blind person knows too."
+ },
+ "project": {
+  "format": 1,
+  "name": "A crossing you can hear",
+  "items": [
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "lamps",
+    "item": "generic/traffic-light-module",
+    "at": [
+     47.87,
+     -76
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "button",
+    "item": "generic/push-button-6mm",
+    "at": [
+     95.11,
+     22.49
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     115.43,
+     36.78
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 220
+    }
+   },
+   {
+    "uid": "stop",
+    "item": "generic/led-5mm",
+    "at": [
+     124.56,
+     18.76
+    ],
+    "rot": 0,
+    "props": {
+     "color": "red"
+    }
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     135.75,
+     36.78
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 220
+    }
+   },
+   {
+    "uid": "walk",
+    "item": "generic/led-5mm",
+    "at": [
+     144.88,
+     18.76
+    ],
+    "rot": 0,
+    "props": {
+     "color": "green"
+    }
+   },
+   {
+    "uid": "r3",
+    "item": "generic/resistor",
+    "at": [
+     140.83,
+     16.46
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 150
+    }
+   },
+   {
+    "uid": "buzzer",
+    "item": "generic/buzzer-passive",
+    "at": [
+     154.33,
+     3.3
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "uno",
+     "D10"
+    ],
+    "to": [
+     "lamps",
+     "R"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "uno",
+     "D9"
+    ],
+    "to": [
+     "lamps",
+     "Y"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "uno",
+     "D8"
+    ],
+    "to": [
+     "lamps",
+     "G"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "uno",
+     "GND1"
+    ],
+    "to": [
+     "lamps",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "uno",
+     "D2"
+    ],
+    "to": [
+     "bb",
+     "j2"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "a4"
+    ],
+    "to": [
+     "bb",
+     "L-3"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "uno",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "uno",
+     "D4"
+    ],
+    "to": [
+     "bb",
+     "a10"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "a15"
+    ],
+    "to": [
+     "bb",
+     "L-12"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "uno",
+     "D5"
+    ],
+    "to": [
+     "bb",
+     "a18"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "a23"
+    ],
+    "to": [
+     "bb",
+     "L-19"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "uno",
+     "D6"
+    ],
+    "to": [
+     "bb",
+     "j20"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "j24"
+    ],
+    "to": [
+     "bb",
+     "j26"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "j29"
+    ],
+    "to": [
+     "bb",
+     "R-24"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "bb",
+     "L-25"
+    ],
+    "to": [
+     "bb",
+     "R-25"
+    ],
+    "color": "black"
+   }
+  ],
+  "scene": {
+   "place": "crossing",
+   "alone": true
+  }
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Arabaların lambası",
+    "en": "Lamps for the cars"
+   },
+   "text": {
+    "tr": "Modülün içinde dirençler hazırdır, pinler doğrudan D8, D9 ve D10'a gider. Her lamba 14 mA kadar çeker.",
+    "en": "The resistors are already on the module, so its pins go straight to D8, D9 and D10. Each lamp takes about 14 mA."
+   },
+   "pins": [
+    [
+     "lamps",
+     "R"
+    ],
+    [
+     "lamps",
+     "Y"
+    ],
+    [
+     "lamps",
+     "G"
+    ],
+    [
+     "lamps",
+     "GND"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Yayaların tarafı",
+    "en": "The side of the people"
+   },
+   "text": {
+    "tr": "İki LED'in her birinin önünde 220 Ω direnç var. Buzzer'ın önündeki 150 Ω akımını 20 mA'in altında tutar. Düğme D2 ile GND arasındadır.",
+    "en": "Each of the two LEDs has a 220 Ω resistor in front of it. The 150 Ω before the buzzer keep its current below 20 mA. The button sits between D2 and GND."
+   },
+   "pins": [
+    [
+     "r1",
+     "1"
+    ],
+    [
+     "r2",
+     "1"
+    ],
+    [
+     "r3",
+     "1"
+    ],
+    [
+     "button",
+     "1"
+    ],
+    [
+     "buzzer",
+     "+"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Lambalar bir tablo",
+    "en": "The lamps are a table"
+   },
+   "text": {
+    "tr": "Her satır bir andır: arabaların ışığı, yayaların ışığı ve süresi. Sıra hep aynıdır. Süreyi ya da sırayı değiştirmek için programa değil tabloya dokunursun.",
+    "en": "Each row is one moment: the light of the cars, the light of the people and how long it lasts. The order is always the same. To change a time you touch the table and not the program."
+   },
+   "pins": [
+    [
+     "uno",
+     "D8"
+    ],
+    [
+     "uno",
+     "D9"
+    ],
+    [
+     "uno",
+     "D10"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Herkesin kırmızı olduğu saniye",
+    "en": "The second when all is red"
+   },
+   "text": {
+    "tr": "Arabalar durduktan sonra 1 saniye, yayalar bittikten sonra 1 saniye herkese kırmızı yanar. Geç kalan böylece yoldan çıkar. Bu iki satırı silme.",
+    "en": "After the cars have stopped, and again after the people are done, everybody has red for 1 second. Whoever is late gets off the road in that time. Never take these two rows out."
+   },
+   "pins": [
+    [
+     "stop",
+     "A"
+    ],
+    [
+     "walk",
+     "A"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Tıkların dili",
+    "en": "What the ticks say"
+   },
+   "text": {
+    "tr": "Kırmızıda saniyede bir tık direğin yerini belli eder. Yeşilde saniyede beş tık \"geç\" der. Yeşil yanıp sönerken tıklar daha da hızlanır: yola yeni çıkma.",
+    "en": "At red one tick a second tells where the post is. At green five ticks a second say walk. While the green light blinks they get quicker still: do not step on the road any more."
+   },
+   "pins": [
+    [
+     "buzzer",
+     "+"
+    ],
+    [
+     "uno",
+     "D6"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "const int RED = 10, YELLOW = 9, GREEN = 8;   // arabalar\nconst int STOP = 4, WALK = 5;                // yayalar\nconst int LAMPS[] = {RED, YELLOW, GREEN, STOP, WALK};\nconst int BUTTON = 2, BUZZER = 6;\n\nenum People { WAIT, GO, HURRY };             // bekle, geç, bitiyor\n\nstruct Moment {\n  bool red, yellow, green;\n  People people;\n  unsigned long ms;\n};\n\nconst Moment PLAN[] = {\n  {false, false, true, WAIT, 4000},   // arabalar geçer, en az bu kadar\n  {false, true, false, WAIT, 2000},\n  {true, false, false, WAIT, 1000},      // herkese kırmızı\n  {true, false, false, GO, 5000},\n  {true, false, false, HURRY, 3000},\n  {true, false, false, WAIT, 1000},      // herkese kırmızı\n  {true, true, false, WAIT, 1000},       // hazır ol\n};\nconst int MOMENTS = sizeof(PLAN) / sizeof(PLAN[0]);\n\nint now = 0;\nunsigned long since = 0;\nunsigned long ticked = 0;\nbool wanted = false;\n\nvoid show() {\n  const Moment& m = PLAN[now];\n  digitalWrite(RED, m.red);\n  digitalWrite(YELLOW, m.yellow);\n  digitalWrite(GREEN, m.green);\n  digitalWrite(STOP, m.people == WAIT);\n  digitalWrite(WALK, m.people != WAIT);\n}\n\nvoid tick() {\n  People people = PLAN[now].people;\n  unsigned long pause = people == WAIT ? 1000 : people == GO ? 200 : 100;\n  if (millis() - ticked < pause) return;\n  ticked = millis();\n  tone(BUZZER, 1000, 20);\n  if (people == HURRY) digitalWrite(WALK, ticked / 300 % 2);   // yanıp söner\n}\n\nvoid setup() {\n  for (int pin : LAMPS) pinMode(pin, OUTPUT);\n  pinMode(BUTTON, INPUT_PULLUP);\n  Serial.begin(9600);\n  show();\n}\n\nvoid loop() {\n  if (digitalRead(BUTTON) == LOW && !wanted) {\n    wanted = true;                       // unutma\n    Serial.println(\"Biri bekliyor\");\n  }\n\n  bool over = millis() - since >= PLAN[now].ms;\n  if (over && (now > 0 || wanted)) {     // arabaların yeşili biri basana dek sürer\n    now = (now + 1) % MOMENTS;\n    since = millis();\n    if (PLAN[now].people == GO) {\n      wanted = false;\n      Serial.println(\"Geçebilirsin\");\n    }\n    show();\n  }\n  tick();\n}\n",
+  "en": "const int RED = 10, YELLOW = 9, GREEN = 8;   // cars\nconst int STOP = 4, WALK = 5;                // people\nconst int LAMPS[] = {RED, YELLOW, GREEN, STOP, WALK};\nconst int BUTTON = 2, BUZZER = 6;\n\nenum People { WAIT, GO, HURRY };             // wait, walk, nearly over\n\nstruct Moment {\n  bool red, yellow, green;\n  People people;\n  unsigned long ms;\n};\n\nconst Moment PLAN[] = {\n  {false, false, true, WAIT, 4000},   // cars go, at least this long\n  {false, true, false, WAIT, 2000},\n  {true, false, false, WAIT, 1000},      // all red\n  {true, false, false, GO, 5000},\n  {true, false, false, HURRY, 3000},\n  {true, false, false, WAIT, 1000},      // all red\n  {true, true, false, WAIT, 1000},       // get ready\n};\nconst int MOMENTS = sizeof(PLAN) / sizeof(PLAN[0]);\n\nint now = 0;\nunsigned long since = 0;\nunsigned long ticked = 0;\nbool wanted = false;\n\nvoid show() {\n  const Moment& m = PLAN[now];\n  digitalWrite(RED, m.red);\n  digitalWrite(YELLOW, m.yellow);\n  digitalWrite(GREEN, m.green);\n  digitalWrite(STOP, m.people == WAIT);\n  digitalWrite(WALK, m.people != WAIT);\n}\n\nvoid tick() {\n  People people = PLAN[now].people;\n  unsigned long pause = people == WAIT ? 1000 : people == GO ? 200 : 100;\n  if (millis() - ticked < pause) return;\n  ticked = millis();\n  tone(BUZZER, 1000, 20);\n  if (people == HURRY) digitalWrite(WALK, ticked / 300 % 2);   // blinks\n}\n\nvoid setup() {\n  for (int pin : LAMPS) pinMode(pin, OUTPUT);\n  pinMode(BUTTON, INPUT_PULLUP);\n  Serial.begin(9600);\n  show();\n}\n\nvoid loop() {\n  if (digitalRead(BUTTON) == LOW && !wanted) {\n    wanted = true;                       // do not forget it\n    Serial.println(\"Somebody waits\");\n  }\n\n  bool over = millis() - since >= PLAN[now].ms;\n  if (over && (now > 0 || wanted)) {     // cars keep their green until somebody presses\n    now = (now + 1) % MOMENTS;\n    since = millis();\n    if (PLAN[now].people == GO) {\n      wanted = false;\n      Serial.println(\"You can cross\");\n    }\n    show();\n  }\n  tick();\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Düğmeye basar basmaz neden yeşil yanmaz?",
+    "en": "Why does green not come as soon as you press?"
+   },
+   "answer": {
+    "tr": "Üst üste basan biri arabaları hiç geçirmeyebilirdi. Bu yüzden arabaların yeşili en az 4 saniye sürer. Gerçek geçitlerde bu süre 20 saniye ve daha çoktur; PLAN tablosunda onu da yazabilirsin.",
+    "en": "Somebody who keeps pressing could stop the cars for ever. That is why their green lasts at least 4 seconds. At real crossings it is 20 seconds and more, and you can write that into the PLAN table."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.5,
+   "lit": {
+    "lamps.G": true,
+    "lamps.R": false,
+    "stop": true,
+    "walk": false
+   }
+  },
+  {
+   "run": 5,
+   "lit": {
+    "lamps.G": true,
+    "lamps.R": false
+   }
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1,
+   "said": "Somebody waits"
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 1,
+   "lit": {
+    "lamps.Y": true,
+    "lamps.G": false,
+    "stop": true
+   }
+  },
+  {
+   "run": 1.7,
+   "lit": {
+    "lamps.R": true,
+    "lamps.Y": false,
+    "stop": true,
+    "walk": false
+   }
+  },
+  {
+   "run": 1.5,
+   "said": "You can cross",
+   "lit": {
+    "lamps.R": true,
+    "lamps.G": false,
+    "stop": false,
+    "walk": true
+   }
+  },
+  {
+   "run": 7.2,
+   "lit": {
+    "lamps.R": true,
+    "lamps.G": false,
+    "stop": true,
+    "walk": false
+   }
+  },
+  {
+   "run": 2,
+   "lit": {
+    "lamps.G": true,
+    "lamps.R": false,
+    "lamps.Y": false,
+    "stop": true
+   }
+  }
+ ]
+}

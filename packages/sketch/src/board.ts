@@ -666,7 +666,7 @@ export const runsSketches = (item: Pick<Item, 'kind' | 'chip'>): boolean => item
 export { languageOf, runsLinux } from '@coff/project';
 
 /** Serial1, Serial2 and so on where the chip has them. `zero`: the line that a program reaches as Serial0. */
-const serials = (uarts: Chip['uarts'], zero: number): Library => ({ objects: Object.fromEntries(uarts.flatMap((_, i) => (i ? [[`Serial${i === zero ? 0 : i}`, ['HardwareSerial', () => new SerialLine(i)]]] : []))) });
+export const serials = (uarts: Chip['uarts'], zero: number): Library => ({ objects: Object.fromEntries(uarts.flatMap((_, i) => (i ? [[`Serial${i === zero ? 0 : i}`, ['HardwareSerial', () => new SerialLine(i)]]] : []))) });
 
 /** The number of A0 where it is not the usual one. The boards of ST start again at 192. */
 const TOP: Record<string, number> = { 'arduino/mega-2560-rev3': 54, 'dfrobot/dfrduino-mega2560': 54, 'arduino/mkr-wifi-1010': 15, 'arduino/mkr-zero': 15, 'arduino/nano-esp32': 17 };
@@ -717,14 +717,13 @@ const CARD_LINES: Record<string, NonNullable<Chip['slot']>> = {
   'pjrc/teensy-4-1': { sck: 44, mosi: 45, miso: 43, ss: 46, as: 254 },
 };
 
-/** What belongs to the board and not to its chip: extra memory, a camera and the pins of SD_MMC that its core knows. */
-function outside(item: Item, numbers: ReadonlyMap<string, number>): Pick<Chip, 'psram' | 'camera' | 'sdmmc' | 'slot' | 'mic'> {
+/** What belongs to the board and not to its chip: a camera and the pins of SD_MMC that its core knows. */
+function outside(item: Item, numbers: ReadonlyMap<string, number>): Pick<Chip, 'camera' | 'sdmmc' | 'slot' | 'mic'> {
   const ear = item.aboard?.find((c) => c.works.as === 'i2s-mic');
   const [clock, line] = ['clock', 'data'].map((job) => numbers.get(ear?.legs[ear.works.pins?.[job] as string] ?? ''));
   const sdmmc = SLOTS[item.id] ?? (item.chip && modelOf(item.chip) === 'esp32' ? CLASSIC : undefined);
-  const psram = limitOf(item, 'psramKilobytes')?.value;
   const { sensor, pins, lamp, socket } = item.camera ?? {};
-  return { ...(clock !== undefined && line !== undefined && { mic: { clock, in: line } }), ...(psram && { psram: psram * 1024 }), ...(sdmmc && { sdmmc }), ...(CARD_LINES[item.id] && { slot: CARD_LINES[item.id]! }), ...(sensor && pins && { camera: { sensor, pins, lamp: lamp === undefined ? undefined : numbers.get(lamp), ...(socket && { socket }) } }) };
+  return { ...(clock !== undefined && line !== undefined && { mic: { clock, in: line } }), ...(sdmmc && { sdmmc }), ...(CARD_LINES[item.id] && { slot: CARD_LINES[item.id]! }), ...(sensor && pins && { camera: { sensor, pins, lamp: lamp === undefined ? undefined : numbers.get(lamp), ...(socket && { socket }) } }) };
 }
 
 /** The board as its programs see it. Undefined when it does not run sketches. `language`: the pins have other numbers in MicroPython on a few boards. */

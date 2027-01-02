@@ -37,7 +37,7 @@ describe('what a lesson promises', () => {
     expect(light).toContain('"off" was not printed');
     expect(words).toContain('led is on');
     expect(volts).toMatch(/uno\.D8 is 4\.\d+ V, not from 0 to 1 V/);
-    expect(tone).toContain('led is nothing Hz');
+    expect(tone).toContain('led cannot be measured, it should be from 400 to 500 Hz');
     expect(letters).toContain('led shows no letters');
     expect(rest).toEqual([]);
   });

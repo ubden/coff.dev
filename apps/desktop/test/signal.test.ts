@@ -48,6 +48,33 @@ describe('messages as they look on the wires', () => {
     expect(s.marks.map((m) => m.label)).toEqual(['0', "'C'", 'P', '1']);
   });
 
+  it('SPI: in modes 2 and 3 the clock rests at 1, in modes 1 and 3 the second edge reads', () => {
+    const reading = (mode: number): string => {
+      const s = signalOf(message({ bus: 'spi', sent: [0xa6], back: [255], mode }));
+      const clock = s.lines.find((l) => l.name === 'SCK')!.steps;
+      expect(clock[0]![1], `mode ${mode}`).toBe(mode > 1 ? 1 : 0);
+      // The first edge leaves the rest, the second one goes back to it.
+      return clock.slice(1).filter((_, i) => i % 2 === mode % 2).map(([x]) => at(s, 'MOSI', x)).join('');
+    };
+    for (const mode of [0, 1, 2, 3]) expect(reading(mode)).toBe('10100110');
+  });
+
+  it('one wire: who was there, and bits that are long or short at 0', () => {
+    const slots = (bytes: number[], way: 'write' | 'read') => bytes.flatMap((b) => Array.from({ length: 8 }, (_, i) => [`${way} ${(b >> i) & 1}`, 0] as NonNullable<Message['slots']>[number]));
+    const s = signalOf(message({ bus: 'onewire', sent: [0xcc], back: [0x50], count: 2, slots: [['reset', 0], ...slots([0xcc], 'write'), ...slots([0x50], 'read')] }));
+    expect(s.marks.map((m) => m.label)).toEqual(['RESET', 'ACK', 'CC', '50']);
+    // A chip looks at the line 15 µs after a bit of 60 µs began.
+    const [data] = s.marks.filter((m) => m.kind === 'data');
+    expect(Array.from({ length: 16 }, (_, i) => at(s, 'DATA', data!.from + i + 0.25)).join('')).toBe('0011001100001010');
+    expect(signalOf(message({ bus: 'onewire', count: 0, slots: [['alone', 0]] })).marks.at(-1)).toMatchObject({ label: 'NACK', good: false });
+  });
+
+  it('lights: a long 1 is a 1, a short one is a 0', () => {
+    const s = signalOf(message({ bus: 'lights', sent: [0x80, 0x01, 0xff] }));
+    expect(Array.from({ length: 16 }, (_, i) => at(s, 'DIN', 1.5 + i)).join('')).toBe('1000000000000001');
+    expect(s.marks.map((m) => m.label)).toEqual(['80', '01', 'FF']);
+  });
+
   it('finds words in the bytes', () => {
     const bytes = (s: string) => [...new TextEncoder().encode(s)];
     expect(wordsOf(bytes('Sıcaklık 21°\r\n'))).toBe('Sıcaklık 21°\r\n');

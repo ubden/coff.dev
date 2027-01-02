@@ -173,7 +173,7 @@ export const T = {
   powerSkipped: t('Bu parçaların çıkışı hesaplanmaz, yalnız çektikleri akım sayılır:', 'The outputs of these parts are not worked out, only the current they need counts:'),
   powerNoBoard: t('Masada kart ya da pil yok, elektriğin geleceği bir yer yok.', 'There is no board or battery on the desk, so nothing gives power.'),
   programAssumed: t('Programı buradaki yorumlayıcı çalıştırır: sonuçlar karttakiyle aynıdır, komutların süresi yaklaşıktır.', 'The program is run by an interpreter: the results are those of a real board, the time commands take is about right.'),
-  powerAssumed: t('Transistörün 100 kat yükselttiği ve kart pinlerinin gerilimi düşürmediği varsayılır; gerçek devrede sayılar biraz farklı çıkar.', 'A transistor is taken to amplify 100 times and pins of the board to hold their voltage; in a real circuit the numbers differ a little.'),
+  powerAssumed: t('Üretici modeli olmayan bir transistörün 100 kat yükselttiği ve kart pinlerinin gerilimi düşürmediği varsayılır; gerçek devrede sayılar biraz farklı çıkar.', 'A transistor without a model of its maker is taken to amplify 100 times, and pins of the board to hold their voltage; in a real circuit the numbers differ a little.'),
   pinShare: t('Açık kaldığı süre', 'Time it is on'),
   pinSpeed: t('Hız', 'Speed'),
   pinWrite: t('programda {}', 'in a program {}'),

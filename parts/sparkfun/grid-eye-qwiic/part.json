@@ -51,7 +51,7 @@
     "supplyVoltsMax": {"value": 3.6, "source": "datasheet", "where": "Rating table, applied voltage 3.3 V ±0.3 V", "when": {"tr": "3V3 pini için, çalışma aralığının üst ucu. Kartta regülatör yok, 5 V verme.", "en": "For the 3V3 pin, upper end of the working range. There is no regulator, do not give it 5 V."}},
     "supplyMilliamps": {"value": 4.5, "source": "datasheet", "where": "Performance table, current consumption in normal mode, typical 4.5 mA", "when": {"tr": "Sensör ölçüm yaparken, tipik değer.", "en": "While the sensor measures, typical value."}}
   },
-  "i2c": {"addresses": ["0x69", "0x68"], "source": "product"},
+  "i2c": {"addresses": ["0x69", "0x68"], "ohms": 4700, "source": "product"},
   "senses": [
     {"id": "target"},
     {"id": "celsius"}

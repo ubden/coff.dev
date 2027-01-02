@@ -1,7 +1,7 @@
 import '../style-messages.css';
 import type { Items, Project } from '@coff/project';
 import type { Message } from '@coff/sketch';
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { namesOf } from '../names.ts';
 import type { Run } from '../run.ts';
 import { hex, signalOf, wordsOf, type Signal } from '../signal.ts';
@@ -14,7 +14,8 @@ import { useNumber } from './numbers.ts';
 const ROWS = 150;
 const SHORT = 12;
 
-const LEGEND = { i2c: M.legendI2c, spi: M.legendSpi, uart: M.legendUart } as const;
+const LEGEND = { i2c: M.legendI2c, spi: M.legendSpi, uart: M.legendUart, onewire: M.legendOnewire, lights: M.legendLights } as const;
+const legendOf = ({ bus, mode = 0 }: Message) => (bus === 'spi' && (mode === 1 || mode === 2) ? M.legendSpiDown : LEGEND[bus]);
 
 /** Everything the boards and parts tell each other, and one message bit by bit. */
 export function Messages({ run, project, items }: { run: Run; project: Project; items: Items }) {
@@ -24,11 +25,6 @@ export function Messages({ run, project, items }: { run: Run; project: Project; 
   /** The list stands still while somebody looks at one message. */
   const [held, setHeld] = useState<{ list: Message[]; n: number } | null>(null);
   const list = useRef<HTMLOListElement>(null);
-  useEffect(() => {
-    run.listenTo(true);
-    return () => run.listenTo(false);
-  }, [run]);
-
   // What goes on being written must not change under a click.
   const all = held?.list ?? [...run.messages];
   const kinds = [...new Set(all.map((m) => m.bus))].sort();
@@ -48,14 +44,15 @@ export function Messages({ run, project, items }: { run: Run; project: Project; 
     const other = [...m.to.map(name), ...(cable ? [text(M.computer)] : [])].join(', ') || (m.address === undefined ? text(M.noEar) : `0x${hex(m.address)}`);
     return `${whole ? `${name(m.from)} ` : ''}${m.asks ? '←' : '→'} ${other}`;
   };
-  const label = (b: Message['bus']) => (b === 'uart' ? text(M.uart) : b.toUpperCase());
+  const label = (b: Message['bus']) => (b === 'i2c' || b === 'spi' ? b.toUpperCase() : text(M[b]));
   const amount = (n: number) => (n === 1 ? text(M.oneByte) : text(M.bytes).replace('{}', number(n)));
 
   /** What was said, as short as possible. */
   const gist = (m: Message) => {
     if (m.bus === 'i2c' && m.answer !== 0) return <em className="bad">{text(m.answer === 2 ? M.nobody : M.refused)}</em>;
-    const bytes = m.asks ? m.back : m.sent;
-    if (!m.count) return <em>{text(M.probe)}</em>;
+    // Over one wire the board writes first, and then it may read.
+    const bytes = m.bus === 'onewire' ? [...m.sent, ...m.back] : m.asks ? m.back : m.sent;
+    if (!m.count) return <em>{text(m.bus === 'onewire' ? (m.slots?.some(([what]) => what === 'alone') ? M.nobody : M.search) : M.probe)}</em>;
     if (!bytes.length) return <em>{amount(m.count)}</em>;
     const words = m.bus === 'uart' ? wordsOf(bytes) : undefined;
     if (words) return <q>{words.trim()}</q>;
@@ -127,11 +124,11 @@ export function Messages({ run, project, items }: { run: Run; project: Project; 
                   .join(', '),
               ].join(' · ')}
             </p>
-            {picked.sent.length || picked.back.length || picked.bus === 'i2c' ? (
+            {picked.sent.length || picked.back.length || picked.bus === 'i2c' || picked.slots?.length ? (
               <>
                 <Bits signal={signalOf(picked)} more={text(M.more)} number={number} />
                 <p className="quiet">
-                  {text(LEGEND[picked.bus])} {text(M.drawn)}
+                  {text(legendOf(picked))} {text(M.drawn)}
                 </p>
               </>
             ) : (

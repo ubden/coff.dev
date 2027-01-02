@@ -10,6 +10,7 @@ export function shine(m: Machine, pin: number, bytes: readonly number[]): boolea
   const asked: Asked<Ws2812> = [pin, (d) => d.data];
   const parts = partsAt(m, Ws2812, asked);
   for (const d of parts) d.receive(bytes);
+  m.world.bus.shines?.(pin, bytes);
   const own = pulsesTo(m.world.bus.at(pin), bytes);
   if (!parts.length && !own && !darkLight(m, pin)) explain(m, Ws2812, 'NeoPixel', ['DIN'], asked);
   return parts.length > 0 || own;

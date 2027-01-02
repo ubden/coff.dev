@@ -48,6 +48,9 @@ export function fitCard(files: readonly { name: string; data: Uint8Array }[]): {
   return { files: out, over: files.length - out.length };
 }
 
+/** Whether two lists hold the same files. */
+export const sameCard = (a: readonly CardFile[] = [], b: readonly CardFile[] = []): boolean => a.length === b.length && a.every((f) => b.some((g) => g.name === f.name && g.text === f.text && g.data === f.data));
+
 /** Reads the files of a card out of a project that may come from anywhere. Throws an Error when it is no such list. */
 export function readCard(data: unknown): CardFile[] {
   if (!Array.isArray(data) || data.length > CARD_ROOM.files) throw new Error('structure');

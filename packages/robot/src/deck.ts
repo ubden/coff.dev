@@ -37,6 +37,8 @@ export const BANK = {
 
 /** Lays everything that is no wheel and no eye on plates, the heavy batteries on the lowest one. */
 export function loadRobot(project: Project, items: Items, fit: Fit): Load[][] {
+  // One that a person brought along has its parts inside.
+  if (fit.own) return [];
   const whole = PLATES[fit.body];
   /** Room on it, to the front and across. */
   const most = [whole.front - whole.back - 2 * GAP, whole.wide - 2 * GAP] as const;

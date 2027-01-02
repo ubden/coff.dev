@@ -58,7 +58,7 @@
     "supplyMilliamps": {"value": 0.6, "source": "datasheet", "where": "Table 3, supply current while measuring, typical 600 µA", "when": {"tr": "Ölçtüğü anda.", "en": "At the moment it measures."}},
     "ioVoltsMax": {"value": 5.5, "ofSupply": 1, "source": "datasheet", "where": "Table 21, high level input voltage, max 1xVDD", "when": {"tr": "SCL ve SDA için, 5,5 V ile beslenirken. Sinyal, besleme gerilimini geçmemeli.", "en": "For SCL and SDA with a supply of 5.5 V. The signal must not be higher than the supply."}}
   },
-  "i2c": {"addresses": ["0x44"], "source": "product"},
+  "i2c": {"addresses": ["0x44"], "ohms": 10000, "source": "product"},
   "senses": [
     {"id": "celsius"},
     {"id": "humidity"}

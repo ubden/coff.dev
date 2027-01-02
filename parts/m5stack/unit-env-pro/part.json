@@ -74,7 +74,7 @@
     "supplyMilliamps": {"value": 12, "source": "datasheet", "where": "Table 2, supply current with the heater at 320 °C in constant operation, typical 12 mA, max 13 mA", "when": {"tr": "Yalnız sensör, gaz için ısınırken.", "en": "The sensor alone while it heats for the gas value."}},
     "supplyMilliampsPeak": {"value": 18, "source": "datasheet", "where": "Table 2, peak supply current, max 18 mA", "when": {"tr": "Isıtıcı açılırken, en çok.", "en": "When the heater switches on, at most."}}
   },
-  "i2c": {"addresses": ["0x77"], "source": "page"},
+  "i2c": {"addresses": ["0x77"], "ohms": 4700, "source": "page"},
   "senses": [
     {"id": "celsius"},
     {"id": "humidity"},

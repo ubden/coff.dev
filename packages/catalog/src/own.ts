@@ -23,6 +23,8 @@ export interface OwnChip {
   display?: [width: number, height: number];
   /** Ohms behind its outputs and of the resistors that hold an input. */
   ohms: { out: number; pull: number };
+  /** It has no program: `code` is the SPICE text of a maker, and this is the model in it. `legs`: its pins in the order of the model. */
+  model?: { name: string; legs: string[] };
 }
 
 /** The items of chips begin with this word. No maker has it. */

@@ -96,6 +96,9 @@ export class Disk {
     return card ?? this;
   }
 
+  /** Whether this file came from the project, with the program. */
+  isGiven = (path: string): boolean => this.put.has(path);
+
   /** Names of everything on it, with the bytes of each file. */
   list(): { name: string; size: number }[] {
     return [...this.files].map(([name, f]) => ({ name, size: f.data.length })).sort((a, b) => (a.name < b.name ? -1 : 1));
@@ -211,4 +214,4 @@ const disks = new Lasting<Disk>();
 export const diskAt = (net: Net, uid: string): Disk | undefined => disks.find(net, uid);
 
 /** The files of the board that a program runs on. */
-export const diskOf = (board: World): Disk => disks.of(board, () => new Disk(ROOM[board.chip.family] ?? ROOM['rp2040']!, board.chip.family === 'linux' ? 'home/pi/' : ''));
+export const diskOf = (board: Pick<World, 'net' | 'uid' | 'chip'>): Disk => disks.of(board, () => new Disk(ROOM[board.chip.family] ?? ROOM['rp2040']!, board.chip.family === 'linux' ? 'home/pi/' : ''));

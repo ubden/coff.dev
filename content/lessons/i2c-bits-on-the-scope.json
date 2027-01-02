@@ -1,0 +1,426 @@
+{
+ "id": "i2c-bits-on-the-scope",
+ "order": 840,
+ "minutes": 25,
+ "added": "2027-01-01",
+ "title": {
+  "tr": "Bir mesajın bitleri",
+  "en": "The bits of a message"
+ },
+ "summary": {
+  "tr": "Karttan çipe giden bir harfi osiloskopta bit bit oku.",
+  "en": "Read a letter on its way from the board to a chip, bit by bit, on the oscilloscope."
+ },
+ "project": {
+  "format": 1,
+  "name": "The bits of a message",
+  "items": [
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "chip",
+    "item": "texas-instruments/pcf8574n",
+    "at": [
+     120.71,
+     16.49
+    ],
+    "rot": 90
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     130.67,
+     31.7
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 4700
+    }
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     128.13,
+     36.78
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 4700
+    }
+   },
+   {
+    "uid": "r3",
+    "item": "generic/resistor",
+    "at": [
+     143.37,
+     16.46
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 470
+    }
+   },
+   {
+    "uid": "led",
+    "item": "generic/led-5mm",
+    "at": [
+     152.5,
+     22.54
+    ],
+    "rot": 180,
+    "props": {
+     "color": "red"
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "uno",
+     "5V"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "uno",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "L-2"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "uno",
+     "A4"
+    ],
+    "to": [
+     "bb",
+     "a16"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "uno",
+     "A5"
+    ],
+    "to": [
+     "bb",
+     "a15"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a17"
+    ],
+    "to": [
+     "bb",
+     "L+17"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "a19"
+    ],
+    "to": [
+     "bb",
+     "L+19"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "a20"
+    ],
+    "to": [
+     "bb",
+     "L+20"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "L+3"
+    ],
+    "to": [
+     "bb",
+     "R+3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "L-4"
+    ],
+    "to": [
+     "bb",
+     "R-4"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "j10"
+    ],
+    "to": [
+     "bb",
+     "R-10"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "j15"
+    ],
+    "to": [
+     "bb",
+     "R-15"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "j16"
+    ],
+    "to": [
+     "bb",
+     "R-16"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "j17"
+    ],
+    "to": [
+     "bb",
+     "R-17"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "j14"
+    ],
+    "to": [
+     "bb",
+     "j21"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "bb",
+     "j26"
+    ],
+    "to": [
+     "bb",
+     "R+25"
+    ],
+    "color": "red"
+   }
+  ],
+  "scope": {
+   "leads": [
+    [
+     "uno",
+     "A4"
+    ],
+    [
+     "uno",
+     "A5"
+    ]
+   ],
+   "span": 0.00025,
+   "trigger": {
+    "place": 0,
+    "level": 2.5,
+    "edge": "down",
+    "mode": "normal",
+    "hold": 0.005
+   }
+  }
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Çipi tak",
+    "en": "Put the chip in"
+   },
+   "text": {
+    "tr": "PCF8574, I2C ile gelen sekiz biti sekiz bacağına dağıtır. A0, A1 ve A2 GND'ye bağlıyken adresi 0x20 olur.",
+    "en": "The PCF8574 takes eight bits over I2C and puts each on a leg of its own. With A0, A1 and A2 on GND its address is 0x20."
+   },
+   "pins": [
+    [
+     "chip",
+     "A0"
+    ],
+    [
+     "chip",
+     "A1"
+    ],
+    [
+     "chip",
+     "A2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "İki hattı yukarı çek",
+    "en": "Pull both lines up"
+   },
+   "text": {
+    "tr": "I2C'de kart da çip de hattı yalnız aşağı çekebilir. Onu yeniden 5 V'a çıkaran, iki 4,7 kΩ dirençtir. SDA veriyi, SCL saati taşır.",
+    "en": "On I2C the board and the chip can only pull a line down. The two 4.7 kΩ resistors bring it back up to 5 V. SDA carries the data, SCL the clock."
+   },
+   "pins": [
+    [
+     "uno",
+     "A4"
+    ],
+    [
+     "uno",
+     "A5"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "LED son biti göstersin",
+    "en": "The LED shows the last bit"
+   },
+   "text": {
+    "tr": "P0, baytın en sondaki bitidir. O bit 0 olunca P0 GND'ye iner ve LED yanar. 1 olunca söner.",
+    "en": "P0 is the last bit of the byte. When that bit is 0, P0 goes down to GND and the LED lights up. With a 1 it goes off."
+   },
+   "pins": [
+    [
+     "chip",
+     "P0"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Bitleri oku",
+    "en": "Read the bits"
+   },
+   "text": {
+    "tr": "Ölçü aletini aç. A ucu SDA'da, B ucu SCL'de hazır durur. SCL her yükseldiğinde SDA'ya bak: yukarıdaysa 1, aşağıdaysa 0. Önce adres gelir, sonra A harfi: 01000001. Çizginin üstündeki sayılarla karşılaştır.",
+    "en": "Open the meter. Lead A already sits on SDA, lead B on SCL. Each time SCL goes up, look at SDA: high is a 1, low is a 0. First comes the address, then the letter A: 01000001. Compare with the numbers above the line."
+   }
+  },
+  {
+   "title": {
+    "tr": "Başka bir harf gönder",
+    "en": "Send another letter"
+   },
+   "text": {
+    "tr": "Seri ekrana B yaz ve gönder. B, 01000010 demektir: son bit 0 olduğu için LED yanar. Sonra kendi adının ilk harfini gönder ve bitlerini bul.",
+    "en": "Type B into the serial window and send it. B is 01000010: the last bit is 0, so the LED lights up. Then send the first letter of your name and find its bits."
+   }
+  }
+ ],
+ "code": {
+  "tr": "#include <Wire.h>\n\nconst int CHIP = 0x20;\nchar letter = 'A';\n\nvoid setup() {\n  Serial.begin(9600);\n  Wire.begin();\n}\n\nvoid loop() {\n  if (Serial.available()) {\n    char typed = Serial.read();\n    if (typed > ' ') letter = typed;  // Enter tuşu harf sayılmaz\n  }\n  Wire.beginTransmission(CHIP);\n  Wire.write(letter);\n  Wire.endTransmission();\n  delay(50);\n}\n",
+  "en": "#include <Wire.h>\n\nconst int CHIP = 0x20;\nchar letter = 'A';\n\nvoid setup() {\n  Serial.begin(9600);\n  Wire.begin();\n}\n\nvoid loop() {\n  if (Serial.available()) {\n    char typed = Serial.read();\n    if (typed > ' ') letter = typed;  // the Enter key is no letter\n  }\n  Wire.beginTransmission(CHIP);\n  Wire.write(letter);\n  Wire.endTransmission();\n  delay(50);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Çipin adresi 0x20. Ekrandaki ilk sekiz bit neden 01000000, yani 0x40?",
+    "en": "The address of the chip is 0x20. Why are the first eight bits on the screen 01000000, which is 0x40?"
+   },
+   "answer": {
+    "tr": "Adres yedi bittir: 0100000. Arkasından bir bit daha gelir: 0 \"yazacağım\", 1 \"okuyacağım\" demektir. İkisi yan yana 01000000 eder.",
+    "en": "The address has seven bits: 0100000. One more bit follows: 0 means \"I will write\", 1 means \"I will read\". Side by side they make 01000000."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 1,
+   "lit": {
+    "led": false
+   },
+   "reads": {
+    "uno.A4": "START 0x20 W ACK 41 ACK STOP"
+   },
+   "climbs": {
+    "uno.A4": [
+     0.08,
+     0.16
+    ],
+    "uno.A5": [
+     0.08,
+     0.16
+    ]
+   }
+  },
+  {
+   "send": "B",
+   "run": 1,
+   "lit": {
+    "led": true
+   },
+   "reads": {
+    "uno.A4": "START 0x20 W ACK 42 ACK STOP"
+   }
+  }
+ ]
+}

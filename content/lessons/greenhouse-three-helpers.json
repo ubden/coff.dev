@@ -1,0 +1,581 @@
+{
+ "id": "greenhouse-three-helpers",
+ "order": 848,
+ "minutes": 50,
+ "topic": "sensors",
+ "added": "2027-01-01",
+ "title": {
+  "tr": "Seranın üç yardımcısı",
+  "en": "Three helpers in a greenhouse"
+ },
+ "summary": {
+  "tr": "Biri sular, biri pencereyi açar, biri rapor verir; üçü aynı anda çalışır ve birbirini bekletmez.",
+  "en": "One waters, one opens the window and one writes a report; all three work at once and none waits for another."
+ },
+ "project": {
+  "format": 1,
+  "name": "Three helpers in a greenhouse",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "pico",
+    "item": "raspberry-pi/pico",
+    "at": [
+     18.15,
+     1
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "air",
+    "item": "aosong/dht22",
+    "at": [
+     57.31,
+     -2.24
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     62.99,
+     37.28
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 10000
+    }
+   },
+   {
+    "uid": "soil",
+    "item": "dfrobot/sen0193",
+    "at": [
+     54.5,
+     78.3
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "sw",
+    "item": "adafruit/mosfet-driver",
+    "at": [
+     -52,
+     -34
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "pump",
+    "item": "generic/mini-water-pump",
+    "at": [
+     -90,
+     -122
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "battery",
+    "item": "generic/battery-aa-4",
+    "at": [
+     -46,
+     -122
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "window",
+    "item": "towerpro/sg90",
+    "at": [
+     44,
+     -78
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "j5"
+    ],
+    "to": [
+     "bb",
+     "R+4"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "j3"
+    ],
+    "to": [
+     "bb",
+     "R-2"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "L-24"
+    ],
+    "to": [
+     "bb",
+     "R-24"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "L+25"
+    ],
+    "to": [
+     "bb",
+     "R+25"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a23"
+    ],
+    "to": [
+     "bb",
+     "L+19"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "a26"
+    ],
+    "to": [
+     "bb",
+     "L-22"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "a19"
+    ],
+    "to": [
+     "bb",
+     "a24"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "a28"
+    ],
+    "to": [
+     "bb",
+     "L+24"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "soil",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "L+12"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "soil",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "L-11"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "soil",
+     "A"
+    ],
+    "to": [
+     "bb",
+     "j10"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "window",
+     "VCC"
+    ],
+    "to": [
+     "sw",
+     "V+"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "window",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "R-5"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "window",
+     "Signal"
+    ],
+    "to": [
+     "bb",
+     "a20"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "sw",
+     "In"
+    ],
+    "to": [
+     "bb",
+     "a17"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "sw",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "L-2"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "battery",
+     "+"
+    ],
+    "to": [
+     "sw",
+     "V+"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w18",
+    "from": [
+     "battery",
+     "-"
+    ],
+    "to": [
+     "sw",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w19",
+    "from": [
+     "pump",
+     "+"
+    ],
+    "to": [
+     "sw",
+     "OUT+"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w20",
+    "from": [
+     "pump",
+     "-"
+    ],
+    "to": [
+     "sw",
+     "OUT-"
+    ],
+    "color": "white"
+   }
+  ],
+  "scene": {
+   "place": "greenhouse",
+   "set": {
+    "warm": 24,
+    "hour": 12
+   }
+  }
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Toprak ve hava",
+    "en": "Soil and air"
+   },
+   "text": {
+    "tr": "SEN0193 toprağa çizgisine kadar girer: kuru toprakta gerilimi yükselir. DHT22 seranın sıcaklığını ve nemini ölçer. İkisi de Pico'nun 3,3 voltuyla çalışır.",
+    "en": "The SEN0193 goes into the soil up to its line, and its voltage rises when the soil is dry. The DHT22 measures how warm and damp the greenhouse is. Both run on the 3.3 volts of the Pico."
+   },
+   "pins": [
+    [
+     "soil",
+     "A"
+    ],
+    [
+     "soil",
+     "VCC"
+    ],
+    [
+     "air",
+     "DATA"
+    ],
+    [
+     "air",
+     "VDD"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Su ve pencere",
+    "en": "Water and window"
+   },
+   "text": {
+    "tr": "Pompa 220 mA ister, bu yüzden onu pilden besleyen MOSFET kartı açar. Servo da kalkarken çok akım çeker, gücünü aynı pilden alır. Pilin eksisi Pico'nun GND'siyle birleşir.",
+    "en": "The pump wants 220 mA, so the MOSFET board switches it on batteries. A servo draws a lot when it starts, so it runs on the same batteries. Minus of the batteries joins GND of the Pico."
+   },
+   "pins": [
+    [
+     "pump",
+     "+"
+    ],
+    [
+     "pump",
+     "-"
+    ],
+    [
+     "sw",
+     "In"
+    ],
+    [
+     "window",
+     "VCC"
+    ],
+    [
+     "window",
+     "Signal"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Üç küçük program",
+    "en": "Three small programs"
+   },
+   "text": {
+    "tr": "water, airing ve report üç ayrı yardımcıdır. Her biri kendi işini yazar ve await ile dinlenir. Biri dinlenirken sıra ötekine geçer; sulama beklerken pencere yine açılır.",
+    "en": "water, airing and report are three helpers. Each has its own job and rests with await. While one rests the next one has its turn, so the window still opens while the watering waits."
+   },
+   "pins": [
+    [
+     "sw",
+     "In"
+    ],
+    [
+     "window",
+     "Signal"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Yudum yudum su",
+    "en": "Water in sips"
+   },
+   "text": {
+    "tr": "Su toprağa hemen yayılmaz. Yardımcı 1,5 saniye sular, 4 saniye bekler, yeniden ölçer. Kuruysa bir yudum daha verir.",
+    "en": "Water does not spread in soil at once. The helper waters for 1.5 seconds, waits for 4 seconds and measures again. If the soil is still dry it gives another sip."
+   },
+   "pins": [
+    [
+     "pump",
+     "+"
+    ],
+    [
+     "soil",
+     "A"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Pencere ısıya göre",
+    "en": "The window goes by the warmth"
+   },
+   "text": {
+    "tr": "24 derecede kapalı, 32 derecede tam açıktır; arada sıcaklıkla birlikte aralanır. Serada hava birden soğumaz.",
+    "en": "It is shut at 24 degrees and fully open at 32, and in between it opens as far as the warmth asks. So the air does not get cold all of a sudden."
+   },
+   "pins": [
+    [
+     "window",
+     "Signal"
+    ]
+   ]
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "import asyncio\nfrom dht import DHT22\nfrom machine import ADC, PWM, Pin\n\nDRY, WET = 50400, 25200           # sensörün havada ve suda verdiği sayı\nTHIRSTY = 40                      # yüzde\n\nsoil = ADC(Pin(26))\nair = DHT22(Pin(14))\npump = Pin(13, Pin.OUT, value=0)\nservo = PWM(Pin(15), freq=50)\nstate = {'soil': 0, 'warm': 0, 'window': 0}\n\n\ndef turn(degrees):\n    servo.duty_ns(500_000 + degrees * 1_900_000 // 180)\n\n\nasync def water():\n    while True:\n        state['soil'] = round(100 * (DRY - soil.read_u16()) / (DRY - WET))\n        if state['soil'] < THIRSTY:\n            print('Bir yudum su')\n            pump.on()\n            await asyncio.sleep(1.5)\n            pump.off()\n        await asyncio.sleep(4)\n\n\nasync def airing():\n    while True:\n        await asyncio.sleep(2)    # DHT22 iki saniyede bir ölçer\n        try:\n            air.measure()\n        except OSError:           # cevap bozuk geldi, sonraki turda yeniden\n            continue\n        state['warm'] = air.temperature()\n        state['window'] = round(max(0, min(1, (state['warm'] - 24) / 8)) * 90)\n        turn(state['window'])\n\n\nasync def report():\n    while True:\n        await asyncio.sleep(5)\n        print('toprak', state['soil'], '%  hava', state['warm'], 'C  pencere', state['window'])\n\n\nasync def main():\n    turn(0)\n    await asyncio.gather(water(), airing(), report())\n\n\nasyncio.run(main())\n",
+  "en": "import asyncio\nfrom dht import DHT22\nfrom machine import ADC, PWM, Pin\n\nDRY, WET = 50400, 25200           # what the sensor gives in air and in water\nTHIRSTY = 40                      # percent\n\nsoil = ADC(Pin(26))\nair = DHT22(Pin(14))\npump = Pin(13, Pin.OUT, value=0)\nservo = PWM(Pin(15), freq=50)\nstate = {'soil': 0, 'warm': 0, 'window': 0}\n\n\ndef turn(degrees):\n    servo.duty_ns(500_000 + degrees * 1_900_000 // 180)\n\n\nasync def water():\n    while True:\n        state['soil'] = round(100 * (DRY - soil.read_u16()) / (DRY - WET))\n        if state['soil'] < THIRSTY:\n            print('A sip of water')\n            pump.on()\n            await asyncio.sleep(1.5)\n            pump.off()\n        await asyncio.sleep(4)\n\n\nasync def airing():\n    while True:\n        await asyncio.sleep(2)    # a DHT22 measures every two seconds\n        try:\n            air.measure()\n        except OSError:           # a garbled answer, try again next time\n            continue\n        state['warm'] = air.temperature()\n        state['window'] = round(max(0, min(1, (state['warm'] - 24) / 8)) * 90)\n        turn(state['window'])\n\n\nasync def report():\n    while True:\n        await asyncio.sleep(5)\n        print('soil', state['soil'], '%  air', state['warm'], 'C  window', state['window'])\n\n\nasync def main():\n    turn(0)\n    await asyncio.gather(water(), airing(), report())\n\n\nasyncio.run(main())\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "await asyncio.sleep(4) yerine time.sleep(4) yazsan ne olur?",
+    "en": "What if you write time.sleep(4) instead of await asyncio.sleep(4)?"
+   },
+   "answer": {
+    "tr": "time.sleep sırayı kimseye vermez: 4 saniye boyunca pencere de rapor da durur. await ise \"ben dinleniyorum, sıra başkasında\" demektir.",
+    "en": "time.sleep does not let anybody else have a turn: for 4 seconds the window and the report stand still as well. await means \"I am resting, the next one please\"."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "soil": {
+     "sense": {
+      "moisture": 20
+     }
+    },
+    "air": {
+     "sense": {
+      "celsius": 20,
+      "humidity": 50
+     }
+    }
+   },
+   "run": 1,
+   "said": "A sip of water",
+   "milliamps": {
+    "pump.+": [
+     180,
+     240
+    ]
+   }
+  },
+  {
+   "run": 2,
+   "milliamps": {
+    "pump.+": [
+     -1,
+     1
+    ]
+   },
+   "degrees": {
+    "window": [
+     0,
+     2
+    ]
+   }
+  },
+  {
+   "hold": {
+    "soil": {
+     "sense": {
+      "moisture": 70
+     }
+    },
+    "air": {
+     "sense": {
+      "celsius": 28,
+      "humidity": 50
+     }
+    }
+   },
+   "run": 4,
+   "unsaid": "A sip",
+   "degrees": {
+    "window": [
+     43,
+     47
+    ]
+   },
+   "milliamps": {
+    "pump.+": [
+     -1,
+     1
+    ]
+   }
+  },
+  {
+   "hold": {
+    "soil": {
+     "sense": {
+      "moisture": 70
+     }
+    },
+    "air": {
+     "sense": {
+      "celsius": 34,
+      "humidity": 50
+     }
+    }
+   },
+   "run": 4,
+   "said": "soil 70 %",
+   "degrees": {
+    "window": [
+     88,
+     92
+    ]
+   }
+  }
+ ]
+}

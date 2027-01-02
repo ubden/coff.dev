@@ -4,7 +4,7 @@ import { dirname, join } from 'node:path';
 import { afterAll, describe, expect, it } from 'vitest';
 import { change, handsOf } from '@coff/assistant';
 import { main } from '../src/main.ts';
-import type { Hands } from '@coff/project';
+import { readI2c, readSerial, readSpi, readVcd, type Hands, type Lane } from '@coff/project';
 import { differs, fromPng, toPng } from '../src/png.ts';
 import { Shelf } from '../src/shelf.ts';
 
@@ -77,6 +77,39 @@ describe('the command line', { timeout: 60_000 }, () => {
     expect(readFileSync(vcd, 'utf8')).toContain('$timescale');
   });
 
+  it('records the bits of the fast lines, as a logic analyzer at the real pins would', async () => {
+    const program = `#include <SPI.h>
+#include <Wire.h>
+void setup() { Serial.begin(9600); pinMode(10, OUTPUT); digitalWrite(10, HIGH); SPI.begin(); Wire.begin(); }
+void loop() {
+  SPI.beginTransaction(SPISettings(1000000, MSBFIRST, SPI_MODE3));
+  digitalWrite(10, LOW); SPI.transfer(0xB1); digitalWrite(10, HIGH);
+  SPI.endTransaction();
+  Wire.beginTransmission(0x3A); Wire.endTransmission();
+  Serial.print("Az");
+  delay(20);
+}`;
+    const pins = ['D13', 'D11', 'A4', 'A5', 'D1'];
+    const vcd = file('lines.vcd');
+    await coff('run', file('lines.coff', lamp(220, program)), '--for', '0.01', ...pins.flatMap((p) => ['--measure', `uno.${p}`]), '--vcd', vcd);
+    const read = readVcd(readFileSync(vcd, 'utf8'));
+    if ('problem' in read) throw new Error(read.problem.en);
+    const lane = (pin: string): Lane => read.lanes.find((l) => l.name === `uno_${pin}`)!.lane;
+    const words = (found: { label: string }[]) => found.map((f) => f.label).join(' ');
+    expect(words(readSpi({ clock: lane('D13'), out: lane('D11') }, { mode: 3 }))).toBe('B1');
+    expect(words(readI2c(lane('A4'), lane('A5')))).toBe('START 0x3A W NACK STOP');
+    expect(words(readSerial(lane('D1'), { baud: 9600 }))).toBe("'A' 'z'");
+  });
+
+  it('measures pins of a board on which no wire is', async () => {
+    const program = 'void setup() { Serial.begin(9600); pinMode(7, OUTPUT); digitalWrite(7, HIGH); Serial.print("U"); }\nvoid loop() {}';
+    const run = await coff('run', file('bare.coff', lamp(220, program)), '--for', '0.1', '--measure', 'uno.D7', '--measure', 'uno.D1', '--measure', 'uno.A3', '--lang', 'en');
+    expect(run.out).toMatch(/uno\.D7: 5 V/);
+    // A serial line rests at 1.
+    expect(run.out).toMatch(/uno\.D1: 5 V/);
+    expect(run.out).toMatch(/uno\.A3: hangs in the air/);
+  });
+
   it('stops when it takes too long', async () => {
     const run = await coff('run', file('lamp.coff', lamp()), '--for', '100000', '--limit', '0.2');
     expect(run).toMatchObject({ code: 3, out: expect.stringContaining('took too long') });
@@ -90,6 +123,15 @@ describe('the command line', { timeout: 60_000 }, () => {
     expect(await coff('test', file('lamp.check.json', { circuit: 'lamp.coff', program: { uno: 'lamp.ino' }, check: steps(false) }))).toMatchObject({ code: 1, out: expect.stringContaining('pressed: led is on') });
     // The folder has only this one test.
     expect((await coff('test', folder)).code).toBe(1);
+  });
+
+  it('stops one of two boards while the other one goes on', async () => {
+    const talk = (word: string) => `void setup() { Serial.begin(9600); }\nvoid loop() { Serial.println("${word}"); delay(100); }\n`;
+    file('two.coff', change({ ...EMPTY, items: [], wires: [] }, { parts: { one: { part: 'arduino/uno-r3', program: talk('first') }, two: { part: 'arduino/uno-r3', program: talk('second') } } }, shelf, 'en'));
+    const check = (hold: object) => file('two.check.json', { circuit: 'two.coff', check: [{ run: 0.3, said: 'first' }, { hold, run: 0.1 }, { run: 0.3, said: 'second', unsaid: 'first' }] });
+    expect(await coff('test', check({ one: { stopped: true } }))).toMatchObject({ code: 0 });
+    expect(await coff('test', check({}))).toMatchObject({ code: 1, out: expect.stringContaining('"first" was printed') });
+    expect((await coff('test', check({ one: { stopped: 3 } }))).err).toContain('has to be true or false');
   });
 
   it('tells every mistake in a test at once, with what there is instead', async () => {

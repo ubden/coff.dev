@@ -39,7 +39,7 @@
     "supplyMilliamps": {"value": 24, "source": "wiki", "where": "Specification, full-screen lighting power approx. 24 mA, off approx. 2 mA, both over I2C", "when": {"tr": "Bütün noktalar yanarken. Ekran kapalıyken yaklaşık 2 mA.", "en": "With all dots lit. About 2 mA while the screen is off."}},
     "ioVoltsMax": {"value": 5, "ofSupply": 1, "source": "sch", "where": "10 kΩ resistors R10 and R12 from D0 (SCL) and D1 (SDA) to VCC", "when": {"tr": "SDA ve SCL için, VCC 5 V iken. VCC'ye 3,3 V verdiysen sinyal de 3,3 V olmalı.", "en": "For SDA and SCL with VCC at 5 V. If VCC gets 3.3 V, the signals should be 3.3 V too."}}
   },
-  "i2c": {"addresses": ["0x3c"], "source": "wiki"},
+  "i2c": {"addresses": ["0x3c"], "ohms": 10000, "source": "wiki"},
   "works": {
     "as": "ssd1306",
     "source": "datasheet",

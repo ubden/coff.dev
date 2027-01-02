@@ -1,0 +1,19 @@
+/* Boards that are stopped, paused or unplugged by themselves */
+.boards { margin: 14px 0; }
+.boards header { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.boards h3 { margin: 0; }
+.boards ul { margin: 6px 0; }
+.boards li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 12px; padding: 4px 0; border-top: 1px solid var(--edge); }
+.boards li:first-child { border-top: 0; }
+.boards li > button { flex: 1 1 auto; min-height: 34px; text-align: left; font-weight: 500; }
+.boards li > .board-run { margin-left: auto; }
+.boards li > button:hover { color: var(--pick); }
+.board-run { display: flex; align-items: center; gap: 2px; }
+.boards > .board-run { margin-top: 4px; }
+.board-state { display: flex; align-items: center; gap: 8px; margin-right: 8px; color: var(--soft); font-size: 14px; }
+.boards > .board-run .board-state { flex: 1; }
+.board-state::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--edge-strong); }
+.board-state.on::before { background: var(--live); }
+.board-state.paused::before { background: var(--caution); }
+.board-state.wrong::before { background: var(--danger); }
+.board-run .button { width: 34px; min-height: 34px; padding: 0; justify-content: center; }

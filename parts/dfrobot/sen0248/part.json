@@ -74,7 +74,7 @@
     "supplyMilliamps": {"value": 25, "source": "wiki", "where": "Specification, operating current 5 mA (25 mA in VOC)", "when": {"tr": "Bütün modül, gaz ölçerken. Isıtıcı kapalıyken 5 mA.", "en": "The whole module while it measures gas. It is 5 mA with the heater off."}},
     "ioVoltsMax": {"value": 5, "ofSupply": 1, "source": "sch", "where": "10 kΩ resistors from SCK_5V and SDI_5V to VCC", "when": {"tr": "SDA ve SCL için, VCC 5 V iken. VCC'ye 3,3 V verdiysen sinyal de 3,3 V olmalı.", "en": "For SDA and SCL with VCC at 5 V. If VCC gets 3.3 V, the signals should be 3.3 V too."}}
   },
-  "i2c": {"addresses": ["0x77"], "source": "sch"},
+  "i2c": {"addresses": ["0x77"], "ohms": 10000, "source": "sch"},
   "senses": [
     {"id": "celsius"},
     {"id": "humidity"},

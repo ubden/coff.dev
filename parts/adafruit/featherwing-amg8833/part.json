@@ -114,7 +114,7 @@
     "inputHighVoltsMin": {"value": 2.3, "ofSupply": 0.7, "source": "panasonic", "where": "Page 3, section 4-6, SDA and SCL, high level input voltage VIH: 0.7 x VDD", "when": {"tr": "SDA ve SCL için, 3,3 V beslemede.", "en": "For SDA and SCL, with a supply of 3.3 V."}},
     "ioVoltsMax": {"value": 3.6, "source": "panasonic", "where": "Page 2, section 4-3, absolute maximum ratings, SCL and SDA: VDD + 0.3 V", "when": {"tr": "SDA ve SCL için kesin üst sınır, 3,3 V beslemede.", "en": "The absolute upper edge for SDA and SCL, with a supply of 3.3 V."}}
   },
-  "i2c": {"addresses": ["0x69", "0x68"], "source": "design"},
+  "i2c": {"addresses": ["0x69", "0x68"], "ohms": 10000, "source": "design"},
   "senses": [
     {"id": "target"},
     {"id": "celsius"}

@@ -1,5 +1,6 @@
 import { Arm, Balancer, Belt, Biped, degrees, Drone, Hand, Plotter, Rover, Turret, Walker, type Robot, type Tally } from '@coff/robot';
 import { useText } from '../store.ts';
+import { M } from '../texts-motion.ts';
 import { R } from '../texts-robot.ts';
 import { useNumber, usePercent } from './numbers.ts';
 
@@ -41,6 +42,8 @@ export function RobotFacts({ robot }: { robot: Robot }) {
     if (robot.fit.joints.length > 2) facts.push([text(R.ballsLeft), number(robot.left)], [text(R.knocked), number(robot.downs)]);
   } else {
     const { fit, place, cover, drift, dark } = robot;
+    const rolls = robot instanceof Rover ? robot : undefined;
+    const { load } = place.motion ?? {};
     facts.push([text(R.speed), robot instanceof Rover && robot.falls ? text(R.offTable) : `${round(Math.abs(robot.pace) / 10, 0)} cm/s`], way);
     if (fit.body === 'mecanum') facts.push([text(R.sideways), `${round(Math.abs(drift) / 10, 0)} cm/s`]);
     if (robot instanceof Rover && fit.body === 'car') facts.push([text(R.steer), `${round(robot.steered, 0)}°`]);
@@ -48,6 +51,11 @@ export function RobotFacts({ robot }: { robot: Robot }) {
     if (cover) facts.push([text(place.cover === 'grass' ? R.mown : R.cleaned), percent(cover.share)]);
     const candles = place.lamps.filter((l) => l.flame).length;
     if (candles && fit.fans) facts.push([text(R.putOut), `${number(dark.size)} / ${number(candles)}`]);
+    // How close it is to falling over matters with a load, on a slope, or when it just happens.
+    if (rolls && (load || place.hills?.length || rolls.tilt.angle || rolls.tilt.lies)) facts.push([text(M.stands), rolls.tilt.lies ? text(M.lies) : rolls.tilt.angle ? text(M.lifts) : percent(rolls.tilt.margin)]);
+    if (rolls && (load || place.free?.length)) facts.push([text(M.weight), `${round(rolls.weight.grams / 1000, 2)} kg`]);
+    if (rolls && load) facts.push([text(M.centre), text(M.high).replace('{}', cm(rolls.weight.high))]);
+    if (rolls?.slips) facts.push([text(R.wheelsNow), text(M.slips)]);
     if (robot.place.hills?.length) facts.push([text(R.slope), `${round(degrees(Math.acos(Math.min(1, robot.up[2]))), 0)}°`], [text(R.level), `${round(robot.z, 0)} mm`]);
   }
   if (robot.tasks) facts.push([text(robot.place.goals?.some((g) => g.out) ? R.pushedOut : R.done), `${number(robot.done)} / ${number(robot.tasks)}`]);

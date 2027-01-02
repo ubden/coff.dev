@@ -12,6 +12,8 @@ declare module 'virtual:catalogue' {
     aliases?: string[];
     features?: FeatureName[];
     size: [number, number];
+    /** What it does, where the title does not say it. */
+    job?: string;
     state: 'draft' | 'checked';
   }
   export const entries: Entry[];

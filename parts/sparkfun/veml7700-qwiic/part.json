@@ -51,7 +51,7 @@
     "supplyVoltsMax": {"value": 3.6, "source": "product", "where": "Features & Specs, Supply voltage: 3.6V (MAX)", "when": {"tr": "Çalışma aralığının üst ucu.", "en": "Upper end of the working range."}},
     "supplyMilliamps": {"value": 0.045, "source": "datasheet", "where": "Basic characteristics, supply current, power saving mode disabled, typical 45 µA", "when": {"tr": "Yalnız çip. Karttaki güç ışığı buna eklenir.", "en": "The chip alone. The power light on the board comes on top."}}
   },
-  "i2c": {"addresses": ["0x10"], "source": "datasheet"},
+  "i2c": {"addresses": ["0x10"], "ohms": 2200, "source": "datasheet"},
   "senses": [{"id": "lux", "min": 0, "max": 140000, "source": "datasheet"}],
   "works": {"as": "veml7700", "source": "datasheet", "where": "Slave address and function description, command codes 0 to 7"},
   "guide": [

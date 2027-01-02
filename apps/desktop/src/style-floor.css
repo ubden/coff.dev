@@ -1,0 +1,97 @@
+/* The editor for the floor of a robot. It lies over the scene, the scene stays behind it. */
+.floor-editor { position: absolute; inset: 0; z-index: 6; display: grid; grid-template-rows: auto minmax(0, 1fr); background: var(--deep); }
+.stage:is(.filming, .linked) > .floor-editor { bottom: 232px; }
+.stage.besides > .floor-editor { bottom: 50%; }
+.floor-tools { display: grid; gap: 6px; padding: 8px 12px; border-bottom: 1px solid var(--edge); background: var(--panel); }
+.floor-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+.floor-row .switch { margin: 0; }
+.floor-row .switch button { padding: 4px 9px; white-space: nowrap; }
+.floor-row select { width: auto; height: 36px; }
+.floor-row select.chosen { border-color: var(--pick); color: var(--pick); }
+.floor-row.settings { min-height: 36px; font-size: 14px; }
+.floor-row.settings p { margin: 0 auto 0 0; }
+.tick { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; }
+.floor-range { display: inline-flex; align-items: center; gap: 8px; }
+.floor-range input { width: 110px; }
+.floor-range b { min-width: 58px; font-weight: 500; font-variant-numeric: tabular-nums; }
+.floor-board { position: relative; min-height: 0; overflow: hidden; touch-action: none; outline-offset: -3px; }
+.floor-board.draws { cursor: crosshair; }
+.floor-board > svg { display: block; position: absolute; inset: 0; }
+
+/* The floor is light in both looks, as it is in the scene. */
+:is(.floor-board, .floor-found) :is(path, rect, circle) { vector-effect: none; }
+.floor-board .paper, .floor-found .paper { fill: #efe9db; }
+.floor-board .on-carpet, .floor-dot.carpet { fill: #a5616a; }
+.floor-board .on-grass { fill: #93bd6d; }
+.floor-board .on-sand { fill: #e2cf9f; stroke: #c4ab74; stroke-width: 2; }
+.floor-board .on-ice { fill: #dbeff7; stroke: #a9cbd9; stroke-width: 2; }
+.floor-board .on-water { fill: #7cb9d8; }
+.floor-board .hill { fill: #b98a52; }
+.floor-board .hollow { fill: #5f7d93; }
+.floor-board :is(.hill, .hollow) { fill-opacity: .34; }
+.floor-board .ramp rect { fill: #cda673; }
+.floor-board .ramp path { fill: none; stroke: #6f4a22; stroke-width: 4; }
+.floor-board .line, .floor-found .line { fill: none; stroke: #1d2124; stroke-linecap: round; stroke-linejoin: round; }
+.floor-board .line.wood { stroke: #a9773f; }
+.floor-board .line.red { stroke: #c8433a; }
+.floor-board .line.blue { stroke: #2f6fb5; }
+.floor-board .line.green { stroke: #3c9455; }
+.floor-board .goal { fill: none; stroke: #3c9455; stroke-width: 6; }
+.floor-board .goal.red { stroke: #c8433a; }
+.floor-board .goal.blue { stroke: #2f6fb5; }
+.floor-board .goal.wood { stroke: #a9773f; }
+.floor-board .solid { stroke: rgb(20 30 36 / .55); stroke-width: 3; }
+.floor-board .solid.wall { fill: #fbfaf6; }
+.floor-board .solid.wood, .floor-dot.wood { fill: #c08f56; background: #c08f56; }
+.floor-board .solid.red, .floor-dot.red { fill: #d4574c; background: #d4574c; }
+.floor-board .solid.blue, .floor-dot.blue { fill: #4a86c8; background: #4a86c8; }
+.floor-board .solid.green, .floor-dot.green { fill: #58ab6e; background: #58ab6e; }
+.floor-board .way { fill: none; stroke: rgb(20 30 36 / .5); stroke-width: 4; stroke-dasharray: 16 12; }
+.floor-board .find { stroke: rgb(20 30 36 / .7); stroke-width: 3; }
+.floor-board .find.gas { fill: #e58a2f; }
+.floor-board .find.heater { fill: #f4f1ea; stroke: #c8433a; stroke-width: 6; }
+.floor-board .find.speaker { fill: #3a4247; }
+.floor-board .find.card { fill: #7aa9dc; }
+.floor-board .find.magnet { fill: #c8433a; }
+.floor-board .light circle { fill: #ffd766; fill-opacity: .5; }
+.floor-board .light circle + circle { fill: #e8a712; fill-opacity: 1; }
+.floor-board .flame circle { fill: #ffb27a; }
+.floor-board .flame circle + circle { fill: #e2571e; }
+.floor-board .robot-start circle { fill: #1f8fa8; fill-opacity: .85; stroke: #0d5668; stroke-width: 3; }
+.floor-board .robot-start path { fill: #fff; }
+.floor-board .chosen { fill: none; stroke: #0a6ea8; }
+.floor-board .chosen .grip { fill: #fff; cursor: nwse-resize; }
+.floor-board .chosen .grip.turn { cursor: grab; }
+.floor-board .chosen .band, .floor-board .chosen .brush { fill: #0a6ea8; fill-opacity: .12; }
+.floor-board .chosen .way { stroke: #1d2124; stroke-width: 12; stroke-dasharray: none; stroke-opacity: .6; stroke-linecap: round; stroke-linejoin: round; }
+.floor-board .chosen .mark { stroke: #c0267e; }
+.floor-board .zoom { bottom: 12px; }
+
+.floor-panel { position: relative; }
+.floor-fields { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 8px 10px; }
+.floor-fields .field { margin: 0; }
+.floor-dot { display: inline-block; width: 12px; height: 12px; margin-right: 6px; border-radius: 4px; box-shadow: inset 0 0 0 1px #0005; vertical-align: -1px; }
+.floor-dot.wall { background: #fbfaf6; }
+.floor-dot.black { background: #1d2124; }
+.floor-align { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
+.floor-panel .floor-list { display: flex; flex-wrap: wrap; gap: 6px; max-height: 190px; overflow: auto; }
+.floor-list button { padding: 4px 10px; border-radius: 8px; border: 1px solid var(--edge); background: var(--raised); font-size: 14px; }
+.floor-list button[aria-pressed='true'] { border-color: var(--pick); color: var(--pick); }
+.floor-list small { color: var(--soft); font-variant-numeric: tabular-nums; }
+.floor-shelf { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+.floor-keep { display: flex; gap: 8px; }
+.floor-keep input { flex: 1; min-width: 0; height: 36px; padding: 0 10px; border-radius: 8px; border: 1px solid var(--edge); background: var(--deep); }
+.floor-keep .button { height: 36px; }
+
+.sheet.floor-picture { width: min(620px, 100% - 32px); }
+.floor-picture .sheet-body { display: grid; gap: 12px; }
+.floor-picture p { margin: 0; }
+.floor-found { display: block; width: 100%; max-height: 40vh; border-radius: 10px; }
+.floor-settings { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 14px; }
+.floor-bad { color: var(--danger); }
+@media (max-width: 700px) {
+  .floor-tools { padding: 6px 8px; }
+  .floor-row:first-child { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .floor-row:first-child > * { flex: none; }
+  .floor-row.settings p { display: none; }
+}

@@ -66,7 +66,7 @@
     "supplyVoltsMax": {"value": 5, "source": "wiki", "where": "Specification, operating voltage", "when": {"tr": "Çalışma aralığının üst ucu.", "en": "The top end of the working range."}},
     "supplyMilliamps": {"value": 1.2, "source": "wiki", "where": "Specification, operating current"}
   },
-  "i2c": {"addresses": ["0x5a"], "source": "melexis"},
+  "i2c": {"addresses": ["0x5a"], "ohms": 4700, "source": "melexis"},
   "senses": [{"id": "target"}, {"id": "celsius"}],
   "works": {"as": "mlx90614", "source": "melexis", "where": "Tables 8, 14 and 15, memory addresses and commands; section 4.1.4, SMBus words with the check byte"},
   "guide": [

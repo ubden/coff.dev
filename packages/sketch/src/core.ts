@@ -74,6 +74,10 @@ export function format(m: Machine, pattern: string, values: unknown[]): string {
         m.world.note('%f', `Uno gibi küçük kartlarda "%${kind}" yerine yalnız ? çıkar: yer kazanmak için ondalıklı sayılar bırakılmıştır. Önce dtostrf(sayı, 4, 1, metin); ile metne çevir, sonra %s yaz.`, `On small boards such as the Uno "%${kind}" only gives a ?: numbers with a decimal point are left out to save room. Make a text of it with dtostrf(number, 4, 1, text); first and write %s.`);
         return '?';
       }
+      if (m.world.chip.set?.noFloats) {
+        m.world.note('%f', `Bu kartın küçük C kütüphanesi "%${kind}" yerine hiçbir şey yazmaz. Kartın ayarlarında C kütüphanesi için "Newlib Nano + Float Printf" seç ya da sayıyı Serial.print ile yazdır.`, `The small C library of this board writes nothing in place of "%${kind}". Choose "Newlib Nano + Float Printf" as the C library in the options of the board, or print the number with Serial.print.`);
+        return '';
+      }
       if (v < 0) sign = '-';
       const a = Math.abs(v);
       out = 'fF'.includes(kind) ? evenly(a, digits ?? 6) : 'eE'.includes(kind) ? a.toExponential(digits ?? 6).replace(/e([+-])(\d)$/, 'e$10$2') : String(Number(a.toPrecision(digits || 6)));
@@ -118,6 +122,12 @@ const real = (text: string): number => {
   const m = /^\s*([+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?)/.exec(text);
   return m ? Number(m[1]) : 0;
 };
+
+/** What the program sends with Serial does not reach the computer, because of the options of the board. */
+function away(m: Machine): void {
+  if (m.world.chip.set!.monitor! < 0) m.world.note('monitor', 'Serial yazıları TX ve RX pinlerine gidiyor, USB kablosundan bir şey gelmiyor. Kartın ayarlarında "Açılışta USB seri hattı" kapalı: aç ya da o pinlere bir USB çeviricisi bağla.', 'The text of Serial goes to the pins TX and RX, and nothing comes out of the USB cable. "USB CDC on boot" is off in the options of the board: switch it on, or wire a USB adapter to those pins.');
+  else m.world.note('monitor', 'Serial artık çipin kendi USB hattına gidiyor, ama bu kartın USB girişi başka bir çipe bağlı. Ekranda görmek için Serial0 yaz ya da kartın ayarlarında "Açılışta USB seri hattı" seçeneğini kapat.', 'Serial goes to the USB port of the chip now, but the USB socket of this board leads to another chip. Write Serial0 to see it here, or switch "USB CDC on boot" off in the options of the board.');
+}
 
 /** A serial line: to the computer, over two pins of the board, or both. */
 export class SerialLine {
@@ -211,7 +221,9 @@ export class SerialLine {
     if (this.pins) m.world.bus.say(this.pins.tx, bytes, this.baud, (from - m.time) / 1e6, this.format);
     this.done = from + bytes.length * each;
     m.time = Math.max(m.time, this.done - this.ahead(m) * each);
-    if (!this.number) m.world.print(bytes, this.pins && this.baud);
+    const { set } = m.world.chip;
+    if (this.number === (set?.monitor ?? 0)) m.world.print(bytes, this.pins && this.baud);
+    else if (!this.number) away(m);
     return bytes.length;
   }
 
@@ -224,7 +236,8 @@ export class SerialLine {
   inbox(m: Machine): number[] {
     const { world } = m;
     const { ear } = this;
-    if (!ear) return this.number ? [] : world.inbox;
+    const typed = this.number === (world.chip.set?.monitor ?? 0);
+    if (!ear) return typed ? world.inbox : [];
     const bytes = ear.bytes();
     if (ear.odd !== undefined) {
       const [mine, other] = [this.baud, ear.odd];
@@ -233,7 +246,7 @@ export class SerialLine {
       const [mine, other] = [this.format.name, ear.strange.name];
       world.note(`format ${this.name}`, `Karşı taraf baytları ${other} biçiminde yolluyor, ${this.name} ise ${mine} bekliyor: harfler bozuk gelir ya da kaybolur. ${this.name}.begin(…) içindeki biçim iki tarafta aynı olmalı.`, `The other side sends its bytes as ${other}, but ${this.name} expects ${mine}: letters come out wrong or get lost. Both need the same format in ${this.name}.begin(…).`);
     }
-    if (this.number) return bytes;
+    if (!typed) return bytes;
     world.inbox.push(...bytes.splice(0));
     return world.inbox;
   }
@@ -383,6 +396,7 @@ export function sendColor(m: Machine, n: number, r: number, g: number, b: number
   takes(m, 60, 32);
   const lights = m.world.bus.at(n).flatMap(({ device, pin }) => (device instanceof Ws2812 && device.data === pin ? [device] : []));
   for (const light of new Set(lights)) light.receive(m.world.chip.rgb?.order === 'RGB' ? [r, g, b] : [g, r, b]);
+  m.world.bus.shines?.(n, m.world.chip.rgb?.order === 'RGB' ? [r, g, b] : [g, r, b]);
   return pulsesTo(m.world.bus.at(n), [g, r, b]) || lights.length > 0;
 }
 

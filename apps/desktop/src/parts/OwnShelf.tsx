@@ -4,8 +4,10 @@ import { ownItem } from '@coff/sketch';
 import type { PointerEvent } from 'react';
 import { pinWords } from '../chip-items.ts';
 import { askChip, chipKey, useChips } from '../own-chips.ts';
+import { openModel } from '../own-models.ts';
 import { useApp, useText } from '../store.ts';
 import { CHIPS } from '../texts-chips.ts';
+import { MODELS } from '../texts-models.ts';
 import { ChipThumb } from './ChipPicture.tsx';
 import { Icon } from './Icon.tsx';
 import type { Chosen } from './Shelf.tsx';
@@ -25,13 +27,20 @@ export function OwnShelf({ query, shown, drag, onPick }: { query: string; /** Th
     });
   // Somebody who looks for a chip that is not there may want to write it.
   const make = shown && (!words.length || words.every((w) => fold(`${CHIPS.make.tr} ${CHIPS.make.en} çip chip`).includes(w)));
-  if (!make && !(shown && all.length)) return null;
+  const model = shown && (!words.length || words.every((w) => fold(`${MODELS.make.tr} ${MODELS.make.en} spice .model .subckt transistör`).includes(w)));
+  if (!make && !model && !(shown && all.length)) return null;
   return (
     <div className="own-shelf">
       {make && (
         <button type="button" className="own-make" title={text(CHIPS.makeText)} onClick={() => askChip(true)}>
           <Icon name="chip" />
           {text(CHIPS.make)}
+        </button>
+      )}
+      {model && (
+        <button type="button" className="own-make" title={text(MODELS.makeText)} onClick={() => openModel()}>
+          <Icon name="open" />
+          {text(MODELS.make)}
         </button>
       )}
       {shown && all.length > 0 && (

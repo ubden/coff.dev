@@ -61,7 +61,7 @@
     "supplyVoltsMax": {"value": 5, "source": "pinouts", "where": "Power Pins, VIN: 3-5VDC", "when": {"tr": "VIN pini için, çalışma aralığının üst ucu.", "en": "For the VIN pin, upper end of the working range."}},
     "supplyMilliamps": {"value": 0.21, "source": "datasheet", "where": "Figure 6 (Electrical Characteristics), supply current, active mode, typical 210 µA", "when": {"tr": "Yalnız çip. Karttaki güç ışığı ve beyaz lamba buna eklenir.", "en": "The chip alone. The power light and the white lamp on the board come on top."}}
   },
-  "i2c": {"addresses": ["0x39"], "source": "datasheet"},
+  "i2c": {"addresses": ["0x39"], "ohms": 10000, "source": "datasheet"},
   "senses": [{"id": "lux"}, {"id": "red"}, {"id": "green"}, {"id": "blue"}],
   "works": {"as": "as7341", "pins": {"out": "INT"}, "source": "datasheet", "where": "10 Register Description, addresses 0x60 to 0xFF, and 8 Functional Description (SMUX)"},
   "guide": [

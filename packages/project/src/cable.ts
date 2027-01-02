@@ -87,12 +87,15 @@ interface End {
 const AHEAD = [16, 26, 40, 60, 90, 130];
 const ASIDE = [0, 14, -14, 30, -30, 50, -50, 75, -75, 110, -110];
 
-let last: { items: Items; list: readonly Placed[]; wires: Project['wires']; cables: Cable[] } | undefined;
+/** Millimetres that a plug lies before its socket after somebody pulled it out. */
+const PULLED = 11;
 
-/** `lift`: millimetres from the table to the upper side of a board, for the drawing in space. */
-export function cablesOf(project: Project, items: Items, lift?: (placed: Placed, item: Item) => number): Cable[] {
+let last: { items: Items; list: readonly Placed[]; wires: Project['wires']; pulled: string; cables: Cable[] } | undefined;
+
+/** `lift`: millimetres from the table to the upper side of a board, for the drawing in space. `pulled`: boards whose plug is out, with commas between them. */
+export function cablesOf(project: Project, items: Items, lift?: (placed: Placed, item: Item) => number, pulled = ''): Cable[] {
   // The flat desk asks again with every change of the project, also while somebody only types a program.
-  if (!lift && last?.items === items && last.wires === project.wires && sameplaces(last.list, project.items)) return last.cables;
+  if (!lift && last?.items === items && last.wires === project.wires && last.pulled === pulled && sameplaces(last.list, project.items)) return last.cables;
   const taken: Box[] = project.items.flatMap((p) => {
     const item = items.get(p.item);
     return item ? [deskBox(p, item)] : [];
@@ -109,6 +112,7 @@ export function cablesOf(project: Project, items: Items, lift?: (placed: Placed,
     return a && b ? Array.from({ length: 9 }, (_, i) => go(a, [b[0] - a[0], b[1] - a[1]], (i + 0.5) / 9)) : [];
   });
   const cables: Cable[] = [];
+  const loose = new Set(pulled.split(','));
   for (const placed of project.items) {
     const item = items.get(placed.item);
     if (item?.kind !== 'board') continue;
@@ -119,7 +123,6 @@ export function cablesOf(project: Project, items: Items, lift?: (placed: Placed,
     const out = turn([0, 1], rot);
     const side: Point = [-out[1], out[0]];
     const start = go(toDesk(placed, item, mouth.at), out, PLUG_LENGTH - 1.8);
-    const plug = go(start, out, -PLUG_LENGTH / 2);
     // Where the cable goes into the source, seen from its middle, and the way out there.
     const ends: End[] =
       feed === 'charger'
@@ -128,7 +131,7 @@ export function cablesOf(project: Project, items: Items, lift?: (placed: Placed,
           ? ([-1, 1] as const).map((s) => ({ port: [(s * LAPTOP_SIZE[0]) / 2, LAPTOP_PORT], into: [s, 0], size: LAPTOP_SIZE, rot: 0 }))
           : [0, 90, 180, 270].map((rot) => ({ port: turn([0, -BANK_SIZE[1] / 2], rot), into: turn([0, -1], rot), size: rot % 180 ? [BANK_SIZE[1], BANK_SIZE[0]] : BANK_SIZE, rot }));
     const all = taken.reduce(both);
-    let best: { cost: number; box: Box; points: Point[]; rot: number } | undefined;
+    let best: { cost: number; box: Box; points: Point[]; rot: number; end: Point; into: Point } | undefined;
     for (const { port, into, size: [w, h], rot } of ends)
       for (const ahead of AHEAD)
         for (const aside of ASIDE) {
@@ -143,12 +146,17 @@ export function cablesOf(project: Project, items: Items, lift?: (placed: Placed,
           // It goes in from the front and does not run under its own computer or under other parts.
           cost += points.slice(2, -2).filter((p) => inside(p, box)).length * 40;
           cost += points.filter((p) => taken.some((t) => inside(p, t))).length * 12;
-          if (!best || cost < best.cost) best = { cost, box, points, rot };
+          if (!best || cost < best.cost) best = { cost, box, points, rot, end, into };
         }
-    const { box, points } = best!;
+    const { box, end, into } = best!;
+    // The computer stays where it is when the plug comes out.
+    const slack = loose.has(placed.uid) ? PULLED : 0;
+    const from = go(start, out, slack);
+    const plug = go(from, out, -PLUG_LENGTH / 2);
+    const points = slack ? bow(from, out, end, into) : best!.points;
     const middleOf: Point = [box[0] + box[2] / 2, box[1] + box[3] / 2];
     taken.push(box, around(points, 1));
-    const frame = both(both(box, around(points, 2.4)), around([plug, start, toDesk(placed, item, mouth.at)], 8));
+    const frame = both(both(box, around(points, 2.4)), around([plug, from, toDesk(placed, item, mouth.at)], 8));
     const here = ([x, y]: Point): [number, number] => [round(x - frame[0]), round(y - frame[1])];
     const middle: [number, number] = [round(frame[2] / 2), round(frame[3] / 2)];
     const height = lift && lift(placed, item) + USB[mouth.type][2] / 2;
@@ -172,9 +180,9 @@ export function cablesOf(project: Project, items: Items, lift?: (placed: Placed,
       limits: {},
       sources: [],
     } as unknown as Item;
-    cables.push({ board: placed.uid, feed, item: drawn, placed: { uid: cableId(placed.uid), item: drawn.id, at: [frame[0], frame[1]], rot: 0 }, points: [...points].reverse(), source: box, plug: [toDesk(placed, item, mouth.at), start] });
+    cables.push({ board: placed.uid, feed, item: drawn, placed: { uid: cableId(placed.uid), item: drawn.id, at: [frame[0], frame[1]], rot: 0 }, points: [...points].reverse(), source: box, plug: [go(from, out, 1.8 - PLUG_LENGTH), from] });
   }
-  if (!lift) last = { items, list: project.items, wires: project.wires, cables };
+  if (!lift) last = { items, list: project.items, wires: project.wires, pulled, cables };
   return cables;
 }
 

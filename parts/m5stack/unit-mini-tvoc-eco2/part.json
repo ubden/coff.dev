@@ -40,7 +40,7 @@
     "supplyVoltsMax": {"value": 5, "source": "page", "where": "Pin map: red wire 5V", "when": {"tr": "M5Stack’in verdiği gerilim.", "en": "The voltage M5Stack gives."}},
     "supplyMilliamps": {"value": 48.2, "source": "datasheet", "where": "Electrical specifications, supply current in measurement mode, typical 48.2 mA at 25 °C and 1.8 V", "when": {"tr": "Yalnız sensör, ölçerken. Isıtıcısı sürekli çalışır.", "en": "The sensor alone while it measures. Its heater runs all the time."}}
   },
-  "i2c": {"addresses": ["0x58"], "source": "page"},
+  "i2c": {"addresses": ["0x58"], "ohms": 4700, "source": "page"},
   "senses": [
     {"id": "gas", "start": 10}
   ],

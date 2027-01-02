@@ -168,5 +168,6 @@ export const R = {
   free: t('Serbest', 'Free'),
   follow: t('Robotu izle', 'Follow'),
   top: t('Üstten', 'From above'),
+  wheelsNow: t('Tekerlekler', 'Wheels'),
   measured: t('Robot ölçüyor', 'Measured by the robot'),
 } as const;

@@ -2,20 +2,26 @@ import '../style-robot.css';
 import type { Target } from '@coff/canvas';
 import type { Point } from '@coff/catalog';
 import { boardOfCable, cableId, type Drive, type Items, type Project } from '@coff/project';
-import { degrees, Life, placeFor, thingsOf, type Fit, type Pose } from '@coff/robot';
-import type { Eyesight, Floor, Taken } from '@coff/world3d';
+import { degrees, Life, placeFor, STAYS, thingsOf, type Fit, type Pose } from '@coff/robot';
+import type { Eyesight, FloorEvents, Ground, Taken } from '@coff/world3d';
 import { useEffect, useMemo, useRef, useState, type RefObject } from 'react';
-import type { Run } from '../run.ts';
+import type { Driver } from '../driver.ts';
+import { useSaving } from '../saving.ts';
 import { useApp, useText } from '../store.ts';
 import { T } from '../texts.ts';
+import { M } from '../texts-motion.ts';
 import { R } from '../texts-robot.ts';
+import { usePen } from '../floor/pen.ts';
+import { FloorEditor } from './FloorEditor.tsx';
 import { RobotFacts } from './RobotFacts.tsx';
+import { SceneTools } from './SceneTools.tsx';
 
 export interface RobotState {
   project: Project;
   items: Items;
   fit: Fit;
-  run: Run | null;
+  /** What moves it: the simulated circuit, or a real board. */
+  run: Driver | null;
   /** What is picked on the floor. */
   taken: Taken | null;
   setTaken: (t: Taken | null) => void;
@@ -44,13 +50,16 @@ export function carry({ run, setDrive }: Pick<RobotState, 'run' | 'setDrive'>, f
   setDrive({ start: [tidy(x), tidy(y), tidy(degrees(a))] }, 'robot.start');
 }
 
-export function RobotView(props: RobotState & { floor: RefObject<Floor | null>; /** The item or pin whose cables stand out. */ picked: Target | null; onPick: (target: Target | null) => void; /** Shows its numbers in the scene. */ facts?: boolean }) {
+export function RobotView(props: RobotState & { floor: RefObject<Ground | null>; /** The item or pin whose cables stand out. */ picked: Target | null; onPick: (target: Target | null) => void; /** Shows its numbers in the scene. */ facts?: boolean; beside?: boolean; onBeside?: (on: boolean) => void }) {
   const { project, items, fit, run, taken, inking, picked } = props;
   const text = useText();
   const look = useApp((s) => s.look);
+  const editing = usePen().on;
   const host = useRef<HTMLDivElement>(null);
-  const [scene, setScene] = useState<Floor | null>(null);
+  const [scene, setScene] = useState<Ground | null>(null);
   const [failed, setFailed] = useState(false);
+  /** This computer has no 3D graphics, so the floor is a flat drawing. */
+  const [flat, setFlat] = useState(false);
   const [sight, setSight] = useState<Eyesight>('free');
   const [apart, setApart] = useState(0);
   const [cables, setCables] = useState(true);
@@ -63,11 +72,11 @@ export function RobotView(props: RobotState & { floor: RefObject<Floor | null>; 
 
   useEffect(() => {
     let gone = false;
-    let made: Floor | null = null;
+    let made: Ground | null = null;
     import('@coff/world3d')
-      .then(({ Floor }) => {
+      .then(({ Floor, FlatFloor }) => {
         if (gone) return;
-        made = new Floor(host.current!, {
+        const events: FloorEvents = {
           pick(what) {
             const { setTaken, onPick } = latest.current;
             setTaken(!what || what.what === 'item' ? null : what);
@@ -88,10 +97,12 @@ export function RobotView(props: RobotState & { floor: RefObject<Floor | null>; 
             }
             if (what.what === 'cube' && run?.life) return run.putCube(what.index, at);
             if (what.what === 'target' && run?.life) return run.putTarget(what.index, at);
+            if (what.what === 'free' && run?.life) return run.putFree(what.index, at);
             if (!done) return;
             const moved = <P extends { at: Point }>(list: readonly P[]) => list.map((o, i): P => (i === what.index ? { ...o, at: [tidy(at[0]), tidy(at[1])] } : o));
             const things = thingsOf(place);
             if (what.what === 'cube') setDrive({ things: { ...things, cubes: moved(things.cubes ?? []) } });
+            else if (what.what === 'free') setDrive({ things: { ...things, free: moved(things.free ?? []) } });
             else if (what.what === 'target')
               setDrive({
                 things: {
@@ -114,7 +125,15 @@ export function RobotView(props: RobotState & { floor: RefObject<Floor | null>; 
             setDrive({ things: { ...things, stripes: [...things.stripes, { points: points.map(([x, y]): Point => [tidy(x), tidy(y)]), width: 20, ...(closed && { closed: true as const }) }] } });
             setInking(false);
           },
-        });
+        };
+        try {
+          made = new Floor(host.current!, events);
+        } catch {
+          // React put the word "loading" there and takes it away itself.
+          for (const left of host.current!.querySelectorAll('canvas')) left.remove();
+          made = new FlatFloor(host.current!, events);
+          setFlat(true);
+        }
         latest.current.floor.current = made;
         setScene(made);
       })
@@ -141,10 +160,13 @@ export function RobotView(props: RobotState & { floor: RefObject<Floor | null>; 
     else scene?.light();
   }, [scene, picked]);
 
-  const sights: [Eyesight, string][] = [
+  useSaving(flat ? null : scene, !!run);
+
+  const sights: [Eyesight, string][] = flat ? [['top', text(R.top)], ['follow', text(R.follow)]] : [
     ['free', text(R.free)],
     ['follow', text(R.follow)],
     ['top', text(R.top)],
+    ...(STAYS.has(fit.body) && fit.body !== 'turret' ? [] : [['eyes', text(M.eyes)] satisfies [Eyesight, string]]),
   ];
   return (
     <>
@@ -154,22 +176,25 @@ export function RobotView(props: RobotState & { floor: RefObject<Floor | null>; 
       <div className="sights">
         <div className="switch" role="group">
           {sights.map(([id, label]) => (
-            <button key={id} type="button" aria-pressed={sight === id} onClick={() => setSight(id)}>
+            <button key={id} type="button" aria-pressed={sight === id || (flat && id === 'top' && sight === 'free')} onClick={() => setSight(id)}>
               {label}
             </button>
           ))}
         </div>
-        <label className="apart">
+        {!flat && <label className="apart">
           {text(R.apart)}
           <input type="range" min={0} max={1} step={0.01} value={apart} onChange={(e) => setApart(+e.target.value)} />
-        </label>
-        <label className="cables">
+        </label>}
+        {!flat && !fit.own && <label className="cables">
           <input type="checkbox" checked={cables} onChange={(e) => setCables(e.target.checked)} />
           {text(R.cables)}
-        </label>
+        </label>}
       </div>
+      {scene && <SceneTools scene={scene} name={project.name} beside={props.beside} onBeside={props.onBeside} />}
+      {flat && !inking && <p className="ribbon">{text(M.flatOnly)}</p>}
       {props.facts && run?.life && <RobotFacts robot={run.life.robot} />}
       {inking && <p className="ribbon">{text(R.lineHint)}</p>}
+      {editing && <FloorEditor {...props} />}
     </>
   );
 }

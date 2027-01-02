@@ -42,7 +42,7 @@
     "supplyMilliamps": {"value": 19, "source": "datasheet", "where": "Table 9 on page 23, active ranging average consumption, typical 19 mA", "when": {"tr": "Yalnız sensör, durmadan ölçerken ortalama.", "en": "The sensor alone, on average while it measures without a break."}},
     "supplyMilliampsPeak": {"value": 40, "source": "datasheet", "where": "Page 23, note 4: peak current including the light source can reach 40 mA", "when": {"tr": "Lazer yandığı kısa anlarda, en çok.", "en": "For the short moments when the laser is on, at most."}}
   },
-  "i2c": {"addresses": ["0x29"], "source": "page"},
+  "i2c": {"addresses": ["0x29"], "ohms": 2000, "source": "page"},
   "senses": [
     {"id": "centimetres", "max": 200, "source": "page"}
   ],

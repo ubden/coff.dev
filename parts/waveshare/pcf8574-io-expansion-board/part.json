@@ -78,7 +78,7 @@
     "ioMilliampsMax": {"value": 25, "source": "datasheet", "where": "Limiting values, DC output current IO max ±25 mA", "when": {"tr": "Tek pin için kesin sınır, çalışma değeri değildir.", "en": "The absolute upper edge for one pin, not a working value."}},
     "ioMilliampsTotal": {"value": 100, "source": "datasheet", "where": "Limiting values, supply current IDD and ISS max ±100 mA", "when": {"tr": "Sekiz pinin toplamı için kesin sınır.", "en": "The absolute upper edge for all eight pins together."}}
   },
-  "i2c": {"addresses": ["0x20"], "legs": [], "source": "datasheet"},
+  "i2c": {"addresses": ["0x20"], "legs": [], "ohms": 1000, "source": "datasheet"},
   "works": {
     "as": "pcf8574",
     "pins": {"out": ["P0", "P1", "P2", "P3", "P4", "P5", "P6", "P7"]},

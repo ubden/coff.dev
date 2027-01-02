@@ -13,11 +13,15 @@
 - BBC micro:bit V2 kendi MicroPython’uyla çalışır: `from microbit import *`, 25 ışık, düğmeler, hareket, pusula, mikrofon, hoparlör ve kartlar arası radyo.
 - ESP-IDF programları: ESP32’de `app_main()` ile başlayan C programları çalışır. Pin, PWM, analog giriş, I2C, seri hat, ışık şeridi ve kalıcı bellek çip yapımcısının kendi başlıklarıyla.
 - Motorlar gerçeğe yakın davranır: kalkarken çok akım çeker, yük altında yavaşlar, iki ucu birbirine değince frenler. Robotların tekerlekleri yokuşta ve duvarda zorlanır.
+- Robotların ağırlığı var: yüksek yükle sert dönen devrilir, pili biten yavaşlar, toplar ve kutular yuvarlanıp kayar. Kendi robotunu URDF dosyasından aç, kendi küçük 3D dünyanı JavaScript ile yaz.
+- Robot olmayan devreler için 16 gündelik yer: garaj, kavşak, sera, asansör, akvaryum, kapı zili. Zemini de kendin çizersin.
+- Dört kanallı osiloskop I2C, SPI, seri, tek kablo ve NeoPixel hatlarının gerçek kenarlarını gösterir; lojik çözümleyici baytları okur ve kaydeder. Üreticinin SPICE modelini aç, devreyle birlikte hesaplansın. Pilin kaç saat gideceğini çalışan devreden öğren.
+- Kablolar düz çizgilerle parçaların arasından yolunu bulur. Üstte menüler, Ctrl+K ile komut arama, devre ve program için ayrı geri alma, dosya ağacı, yan yana iki dosya ve tek kartı durdurma var. Kartın saat hızı, flash paylaşımı ve ek belleği seçilir.
 - Kod penceresi hatayı yerinde gösterir ve düzeltmeyi önerir. @ yazınca masadaki parçalar, # yazınca pinler gelir; 135 hazır blok tek tıkla programa eklenir.
 - Bir program birkaç dosyadan oluşabilir; hazır gelmeyen kütüphaneyi `.zip` ya da klasör olarak eklersin. Katalogda olmayan çipi C ile kendin yazarsın.
 - Wokwi projeleri dosyaları, kütüphaneleri ve denemeleriyle açılır, seninki de öyle kaydedilir. Projeyi git için düz dosyalar olarak da saklayabilirsin.
 - Çalışan devreyi kaydet, oynat, paylaştığın sayfanın içine koy. Hafıza kartındaki dosyalar projeyle birlikte gider.
-- 610 örnek ve 17 kit: ekranlar, robotlar, taret, konveyör, WiFi.
+- 626 örnek ve 17 kit: ekranlar, robotlar, taret, konveyör, WiFi.
 - Masaya modem koy, kendi WiFi ağını kur. Ağ penceresinde her paketi oku ve Wireshark için kaydet. Yolu açarsan programın gerçek internete çıkar; kurulan program kartının sayfasını kendi tarayıcında gösterir, evindeki WLED, Tasmota ve ESPHome cihazlarını da okur. Gerçek cihazlarla henüz denenmedi.
 - Devreleri terminalde ya da GitHub’da çalıştırıp sına. Claude Code ya da Codex de Coff.dev ile devre kurup çalıştırabilir.
 - İstersen masanın yanında bir yapay zekâ: devre kurar, hatayı bulur, alıştırma verir. Kendi anahtarınla ya da bilgisayarındaki bir modelle çalışır; sen açana kadar kapalıdır. Henüz gerçek hizmetlerle denenmedi.
@@ -39,11 +43,15 @@
 - The BBC micro:bit V2 runs its own MicroPython: `from microbit import *`, the 25 lights, buttons, motion, compass, microphone, speaker and radio between boards.
 - ESP-IDF: programs in C that begin with `app_main()` run on an ESP32, with the headers of the chip maker for pins, PWM, analog inputs, I2C, serial lines, lights and the memory that stays.
 - Motors behave close to real ones: they take much current when they start, slow down under a load and brake when their two wires touch. The wheels of a robot struggle uphill and at a wall.
+- Robots have weight: a high load tips over in a quick curve, an empty battery makes them slow, and balls and boxes roll and slide. Open a robot of your own from a URDF file, and write a small 3D world of your own in JavaScript.
+- 16 everyday places for circuits that are no robots: a garage, a crossing, a greenhouse, a lift, an aquarium, a doorbell. You can draw the floor yourself too.
+- An oscilloscope with four channels shows the real edges of I2C, SPI, serial, one-wire and NeoPixel lines, and a logic analyzer reads and saves the bytes. Open the SPICE model of a maker and it is worked out with your circuit. The running circuit tells how many hours the battery lasts.
+- Wires run in straight lines and find their way between the parts. There are menus, a search for commands with Ctrl+K, an undo of its own for the circuit and for the program, a file tree, two files side by side, and one board can be stopped alone. Clock, flash partitions and extra memory of a board can be chosen.
 - The code window shows a mistake where it stands and offers to repair it. @ lists the parts on the desk and # the pins; 135 ready blocks go into the program with one click.
 - A program can have several files, and a library that is not built in is added as a `.zip` or a folder. A chip that is not in the catalogue can be written in C.
 - Projects of Wokwi open with their files, libraries and tests, and yours can be saved as one. For git a project is saved as plain files.
 - Record the running circuit, play it back and put it into the page that you hand on. The files of a memory card travel with the project.
-- 610 examples and 17 kits: displays, robots, a turret, a conveyor belt, WiFi.
+- 626 examples and 17 kits: displays, robots, a turret, a conveyor belt, WiFi.
 - Put a router on the desk and build a WiFi network of your own. Read every packet in the Network window and save them for Wireshark. If you open the way, your program reaches the real internet; the installed program also shows the page of a board in your own browser and reads devices with WLED, Tasmota and ESPHome at home. This has not been tried with real devices yet.
 - Run and test circuits in a terminal or on GitHub. Claude Code or Codex can build and run circuits with Coff.dev too.
 - An assistant beside the desk if you want one: it builds circuits, finds faults and gives exercises. It works with your own key or with a model on your computer, and it is off until you switch it on. It has not been tried with the real services yet.

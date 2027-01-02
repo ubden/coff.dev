@@ -1,14 +1,17 @@
 import { limitOf, type Item } from '@coff/catalog';
-import { Bench, Called, isFlat, isPulse, ledsOf, legsOf, lessonProject, overloadText, Supply, waveOf, type Bluetooth, type Check, type Hands, type Items, type Lesson, type Picture, type Range, type Solved, type Visit, type Wave } from '@coff/project';
+import { Batteries, Bench, Called, giveUps, isFlat, isPulse, lasts, ledsOf, legsOf, lessonProject, overloadText, pinKey, readSpice, Supply, waveOf, type Bluetooth, type Check, type End, type Hands, type Items, type Lesson, type Picture, type Range, type Solved, type Visit, type Wave } from '@coff/project';
 import type { Char } from './ble.ts';
 import { bytesOf, Handset, numberOf, textOf } from './ble-phone.ts';
 import type { Program } from './engine.ts';
 import { fromBytes, toBytes } from './lex.ts';
+import { FastLines } from './fast-lines.ts';
 import { lampsOn } from './lamps.ts';
 import type { Exchange } from './net-ask.ts';
 import { Watch } from './net-watch.ts';
 import { withChips } from './own/item.ts';
+import { readOff } from './read-off.ts';
 import { build, Rig } from './rig.ts';
+import { Tap } from './tap.ts';
 
 /** The mean of this many seconds is what somebody sees and what a meter shows. */
 const BLINK_OF_AN_EYE = 0.02;
@@ -32,6 +35,8 @@ export interface TrialOptions {
   hands?: Readonly<Record<string, Hands>> | undefined;
   /** The time in the world when the power comes, "2026-10-25T06:59:50Z". The programs are built at that moment. */
   clock?: string | undefined;
+  /** Pins that somebody measures. Without a wire on them they would take no part in the circuit. */
+  measured?: readonly End[];
 }
 
 /** Notes that only say how things are done here, by their name. The program is right. */
@@ -53,6 +58,8 @@ export class Trial {
   private readonly items: Items;
   private hands = new Map<string, Hands>();
   private supply: Supply;
+  private readonly touched: ReadonlySet<string>;
+  private readonly batteries: Batteries;
   /** The programs of the boards, and those whose board has power. */
   private readonly programs = new Map<string, Program>();
   private readonly awake = new Set<string>();
@@ -69,7 +76,8 @@ export class Trial {
   /** The last packet that a check has looked at. */
   private packet = 0;
 
-  constructor(lesson: Pick<Lesson, 'project' | 'code' | 'files' | 'language' | 'chips' | 'others' | 'check'>, items: Items, lang: 'tr' | 'en' = 'en', { patience = Infinity, hands = {}, clock }: TrialOptions = {}) {
+  constructor(lesson: Pick<Lesson, 'project' | 'code' | 'files' | 'language' | 'chips' | 'others' | 'check'>, items: Items, lang: 'tr' | 'en' = 'en', { patience = Infinity, hands = {}, clock, measured = [] }: TrialOptions = {}) {
+    this.touched = new Set(measured.map((end) => pinKey(...end)));
     this.lesson = lesson;
     this.hands = new Map(Object.entries(hands));
     if (clock !== undefined) this.starts = Date.parse(clock) / 1000;
@@ -79,16 +87,19 @@ export class Trial {
     this.items = items = withChips(items, project);
     this.called = new Called(project, items, lang);
     const t = this.say;
-    this.supply = new Supply(project, items);
-    this.rig = new Rig(new Bench(project, items, this.hands, undefined, { fed: this.supply.fed }));
-    this.rig.net.clock = () => this.starts + this.rig.bench.time;
+    this.supply = new Supply(project, items, undefined, this.hands);
+    this.batteries = new Batteries(project, items);
+    const bench = new Bench(project, items, this.hands, undefined, { fed: this.supply.fed, touched: this.touched });
+    this.rig = new Rig(bench, undefined, () => this.starts + (this.rig?.bench ?? bench).time);
     if (lesson.check?.some((c) => c.packets !== undefined)) this.rig.net.watch = new Watch(this.rig.net.clock);
     for (const placed of project.items) {
       const item = items.get(placed.item);
+      const wrong = item?.own?.model && readSpice(item.own.code, item.own.model.name).mistakes.find((m) => !m.note);
+      if (wrong) this.problems.push(t(`${this.called.name(placed.uid)} hesaplanamıyor. Modelinin ${wrong.line}. satırı: ${wrong.text.tr}`, `${this.called.name(placed.uid)} cannot be worked out. Line ${wrong.line} of its model: ${wrong.text.en}`));
       const code = placed.code ?? lesson.code?.[lang];
       if (item?.kind !== 'board' || !code) continue;
       const files = placed.code === undefined ? lesson.files?.[lang] : placed.files;
-      const { program, problem } = build(code, item, placed.code === undefined ? lesson.language : placed.language, { files, libraries: project.libraries, now: this.starts });
+      const { program, problem } = build(code, item, placed.code === undefined ? lesson.language : placed.language, { files, libraries: project.libraries, now: this.starts, options: placed.options });
       const name = this.called.name(placed.uid);
       if (problem) this.problems.push(t(`${name} programı kabul etmiyor. ${problem.file ? `${problem.file}, satır` : 'Satır'} ${problem.line}: ${problem.text.tr}`, `${name} does not take its program. ${problem.file ? `${problem.file}, line` : 'Line'} ${problem.line}: ${problem.text.en}`));
       else this.programs.set(placed.uid, program);
@@ -114,8 +125,14 @@ export class Trial {
   }
 
   hold(hands: Record<string, Hands>): void {
+    const plugs = (all: ReadonlyMap<string, Hands>) => [...all].flatMap(([uid, h]) => (h.unplugged ? [uid] : [])).join();
+    const before = plugs(this.hands);
     this.hands = new Map([...this.hands, ...Object.entries(hands)]);
-    this.rig.bench.setHands(this.hands);
+    if (plugs(this.hands) !== before) {
+      this.supply = new Supply(this.lesson.project, this.items, this.supply, this.hands);
+      this.rig.move(new Bench(this.lesson.project, this.items, this.hands, this.rig.bench, { fed: this.supply.fed, touched: this.touched }));
+    } else this.rig.bench.setHands(this.hands);
+    this.batteries.changed(this.rig.bench.time);
     this.feed();
   }
 
@@ -130,7 +147,7 @@ export class Trial {
 
   private follow(seen: Solved): void {
     for (let i = 0; i < 4 && this.supply.look(seen, (uid, amps) => this.rig.bench.load(uid, amps), this.rig.doing); i++) {
-      this.rig.move(new Bench(this.lesson.project, this.items, this.hands, this.rig.bench, { fed: this.supply.fed }));
+      this.rig.move(new Bench(this.lesson.project, this.items, this.hands, this.rig.bench, { fed: this.supply.fed, touched: this.touched }));
       seen = this.rig.bench.look();
     }
     for (const [uid, program] of this.programs) {
@@ -192,12 +209,18 @@ export class Trial {
   }
 
   private pass(seconds: number): void {
-    if (this.until === Infinity) return void this.rig.run(seconds);
+    if (this.until === Infinity) return this.drain(this.rig.run(seconds));
     const left = this.until - performance.now();
     const passed = left > 0 ? this.rig.run(seconds, left) : 0;
+    this.drain(passed);
     if (passed > seconds - 1e-9 || performance.now() < this.until || this.late) return;
     this.late = true;
     this.problems.push(this.say(`Bu devrenin hesabı çok uzun sürdü ve ${this.rig.bench.time.toFixed(2).replace('.', ',')}. saniyede durduruldu`, `Working out this circuit took too long and was stopped at second ${this.rig.bench.time.toFixed(2)}`));
+  }
+
+  /** Counts what the batteries gave. */
+  private drain(passed: number): void {
+    if (this.batteries.all.length) this.batteries.follow(this.rig.bench, passed);
   }
 
   private complain(seen: Solved): void {
@@ -213,7 +236,7 @@ export class Trial {
     else if (!seen.settled) once('devre durulmuyor, bu yüzden hesaplanamıyor', 'the circuit does not come to rest');
     // Capacitors that fill ask a line for a lot, but only for a moment.
     for (const o of seen.overloads) if (o.kind !== 'rail' || Math.abs(seen.amps(o.uid, o.pin!)) * 1000 > o.max) once(`${name(o.uid)}: ${overloadText(o, 'tr')}`, `${name(o.uid)}: ${overloadText(o, 'en')}`, `${o.uid} ${o.kind} ${o.pin}`);
-    for (const uid of this.programs.keys()) if (!this.awake.has(uid)) once(`${name(uid)} güç almıyor`, `${name(uid)} gets no power`);
+    for (const uid of this.programs.keys()) if (!this.awake.has(uid) && !this.hands.get(uid)?.unplugged) once(`${name(uid)} güç almıyor`, `${name(uid)} gets no power`);
     for (const c of this.rig.controllers) {
       if (c.problem) once(`${name(c.uid)} durdu. ${c.problem.file ? `${c.problem.file}, satır` : 'Satır'} ${c.problem.line}: ${c.problem.text.tr}`, `${name(c.uid)} stopped. ${c.problem.file ? `${c.problem.file}, line` : 'Line'} ${c.problem.line}: ${c.problem.text.en}`);
       for (const [key, n] of c.notes) once(`${name(c.uid)}, ${n.file ? `${n.file} ` : ''}satır ${n.line}: ${n.text.tr}`, `${name(c.uid)}, ${n.file ? `${n.file} ` : ''}line ${n.line}: ${n.text.en}`, undefined, FACTS.has(key) ? this.facts : this.problems);
@@ -339,6 +362,8 @@ export class Trial {
     this.begin();
     if (check.send !== undefined) for (const c of this.rig.controllers) c.send(check.send);
     const { bench, wiring } = this.rig;
+    // Nobody listens to the fast lines unless somebody wants to see them.
+    if (check.reads || check.climbs) wiring.tap ??= new Tap();
     const watched = Object.keys(check.hertz ?? {});
     const trace = watched.length ? bench.record(watched.map(partOf)) : undefined;
     const from = bench.time;
@@ -383,13 +408,24 @@ export class Trial {
         const tr = (n: number) => `${n}`.replace('.', ',');
         // A number that stands for a part says nothing to a person.
         what = what.replace(/^i\d+(?=\.|$)/, (uid) => this.called.name(uid));
-        bad(t(`${what} ${is === undefined ? 'ölçülemiyor' : `${tr(is)}${unit}`}, ${tr(least)} ile ${tr(most)}${unit} arasında olmalı`, `${what} is ${is ?? 'nothing'}${unit}, not from ${least} to ${most}${unit}`));
+        bad(t(`${what} ${is === undefined ? 'ölçülemiyor' : `${tr(is)}${unit}`}, ${tr(least)} ile ${tr(most)}${unit} arasında olmalı`, `${what} ${is === undefined ? 'cannot be measured, it should be' : `is ${is}${unit}, not`} from ${least} to ${most}${unit}`));
       }
     };
     for (const [name, want] of Object.entries(check.lit ?? {})) this.light(name, want, seen, bad);
     for (const [name, range] of Object.entries(check.volts ?? {})) within(name, seen.volts(...partOf(name)) ?? this.alone(...partOf(name)), range, ' V');
     for (const [name, range] of Object.entries(check.milliamps ?? {})) within(name, seen.amps(...partOf(name)) * 1000, range, ' mA');
     watched.forEach((name, i) => within(name, hertzOf(waveOf(trace!, (k) => trace!.volts(i, k), from, bench.time)), check.hertz![name]!, ' Hz'));
+    for (const [name, want] of Object.entries(check.reads ?? {})) this.edges(partOf(name), name, list(want), from, bad);
+    for (const [name, range] of Object.entries(check.climbs ?? {})) {
+      const { climbs } = this.look(partOf(name), from) ?? {};
+      within(name, climbs === undefined ? undefined : climbs * 1e6, range, ' µs');
+    }
+    for (const [name, range] of Object.entries(check.lasts ?? {})) {
+      const uid = uidOf(name);
+      const battery = this.batteries.all.find((b) => b.uid === uid);
+      if (!battery) bad(t(`${name} ne kadar dayanacağı bilinen bir pil değil`, `${name} is no battery of which it is known how long it lasts`));
+      else within(name, lasts(battery.kind, 0, this.batteries.amps(uid), giveUps(this.lesson.project, this.items, uid, seen)).seconds / 3600, range, t(' saat', ' hours'));
+    }
     for (const [uid, range] of Object.entries(check.degrees ?? {})) within(uid, bench.turn(uidOf(uid))?.shows, range, '°');
     for (const [uid, range] of Object.entries(check.rpm ?? {})) within(uid, bench.turn(uidOf(uid))?.perMinute, range, t(' devir/dakika', ' turns a minute'));
     for (const [uid, want] of Object.entries(check.pulled ?? {})) {
@@ -420,6 +456,24 @@ export class Trial {
       const name = changed.get(uid);
       if (name !== undefined && (print === undefined || print === this.pictures.get(uid))) bad(print === undefined ? t(`${name} bir şey göstermiyor`, `${name} shows nothing`) : t(`${name} öncekiyle aynı şeyi gösteriyor`, `${name} shows the same as before`));
       if (print !== undefined) this.pictures.set(uid, print);
+    }
+  }
+
+  /** What a lead at this pin sees of the fast lines. */
+  private look(end: readonly [string, string], from: number): ReturnType<typeof readOff> {
+    const { bench, controllers, wiring } = this.rig;
+    const lines = new FastLines(() => ({ bench, high: (uid) => controllers.find((c) => c.uid === uid)?.board.chip.volts }));
+    return readOff(lines, wiring.tap?.messages ?? [], [end[0], end[1]], from, bench.time);
+  }
+  private edges(end: readonly [string, string], name: string, want: string[], from: number, bad: (what: string) => void): void {
+    const t = this.say;
+    const words = this.look(end, from)?.words;
+    if (!words) return bad(t(`${name} hattında okunacak bir ileti yok`, `there is no message to read at ${name}`));
+    let at = 0;
+    for (const w of want) {
+      const found = words.indexOf(w, at);
+      if (found < 0) return bad(t(`${name} hattından "${w}" okunmuyor. Okunan: ${words.slice(0, 300)}`, `"${w}" cannot be read at ${name}. It reads: ${words.slice(0, 300)}`));
+      at = found + w.length;
     }
   }
 

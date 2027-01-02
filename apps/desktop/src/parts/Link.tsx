@@ -1,5 +1,5 @@
 import type { Text } from '@coff/catalog';
-import { zip, type Items, type PinSource, type Project } from '@coff/project';
+import { zip, type Items, type Project } from '@coff/project';
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { entries, type Entry } from 'virtual:catalogue';
 import { boardsNamed, browserSerial, libraryFiles, link, LinkSource, matches, SPEEDS, sureMatch, UsbTransport, type Match } from '../link.ts';
@@ -18,7 +18,7 @@ export interface Linked {
   /** A line is open. The simulation rests as long as it is. */
   open: boolean;
   /** Feeds the drawing. Null until it is clear which board on the desk is meant. */
-  source: PinSource | null;
+  source: LinkSource | null;
   boards: Match[];
   match: Match | undefined;
 }

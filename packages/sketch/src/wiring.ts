@@ -6,9 +6,10 @@ import { kindOf } from './devices/index.ts';
 import { OwnChip, sameInside, without } from './devices/own.ts';
 import { SdCard } from './devices/store-card.ts';
 import { stock } from './devices/store-files.ts';
+import { stockPart } from './devices/store-kept.ts';
 import type { Engine, Program } from './engine.ts';
 import { mixed, type I2cPeer, type Open, type Seat, type SpiPeer, type SpiSeat } from './peers.ts';
-import { Tap, type Message } from './tap.ts';
+import { Tap, type Head, type Message, type Slot } from './tap.ts';
 import { Ear, PLAIN, through, type Format } from './uart.ts';
 
 /** Pins that carry SPI. `select`: given when the library selects the part itself for this one exchange. */
@@ -45,6 +46,12 @@ export interface Bus {
   swap(lines: SpiLines, bytes: ArrayLike<number>, hertz?: number): number[];
   /** SPI: bytes of a picture that went to these parts directly. */
   pass?(lines: SpiLines, to: readonly Device[], count: number, hertz: number): void;
+  /** For people who listen. I2C: the program keeps the lines after this message, so no STOP comes. */
+  stays?(): void;
+  /** One-wire: a signal that began so many microseconds ago. */
+  slot?(pin: number, what: Slot, lasts: number): void;
+  /** Lights with a chip in each of them: the bytes go as long and short pulses, 800 000 in a second. */
+  shines?(pin: number, bytes: ArrayLike<number>): void;
   /** I2C: another board can call this program from now on. Undefined: not any more. */
   answer?(data: number, clock: number, peer: I2cPeer | undefined): void;
   /** Microseconds for which a called board kept the clock line down in the last exchange, because its program was not ready. */
@@ -102,6 +109,7 @@ interface Speaker {
   at: number;
   machine: Engine;
   held: boolean;
+  paused: boolean;
   program: Program;
   /** What works next to its program comes up to this second. */
   aside(until: number): void;
@@ -357,7 +365,7 @@ export class Wiring {
   }
 
   /** Gives a place the chip that belongs there: the one that was there before, or a new one. */
-  private put(place: Place, { stored }: Placed, old: ReadonlyMap<string, { place: Place; device: Device }>): void {
+  private put(place: Place, { stored, keeps, kept }: Placed, old: ReadonlyMap<string, { place: Place; device: Device }>): void {
     const { uid, item } = place;
     const Kind = kindOf(item);
     if (!Kind) return;
@@ -370,7 +378,10 @@ export class Wiring {
       return;
     }
     const device = new Kind(place);
-    if (!(place instanceof Aboard) || device instanceof SdCard) stock(device, stored);
+    if (!(place instanceof Aboard) || device instanceof SdCard) {
+      stock(device, stored);
+      if (keeps && kept) stockPart(device, kept, this.clock());
+    }
     this.places.set(uid, { place, device });
   }
 
@@ -526,6 +537,7 @@ export class Wiring {
   deafen(uid: string): void {
     for (const device of this.singers.get(uid) ?? []) device.sing?.(new Float32Array(1), new Float32Array(1), 48_000, this.bench.time);
     this.singers.delete(uid);
+    for (const key of this.mouths.keys()) if (key.startsWith(`${uid} `)) this.bench.drive(uid, key.slice(uid.length + 1), undefined);
     for (const list of [this.ears, this.called, this.clocked, this.sent, this.mouths, this.watched]) for (const key of list.keys()) if (key.startsWith(`${uid} `)) list.delete(key);
     for (const key of this.aboard.get(uid) ?? []) this.places.get(key)!.device.alone?.();
   }
@@ -562,7 +574,7 @@ export class Wiring {
 
   /** The programs of the boards at these ends go on up to this second, so that they know what happened until then. */
   follow(ends: readonly End[], at: number): void {
-    for (const c of this.speakers()) if (c.at < at && !c.held && !this.calling.has(c.uid) && ends.some(([uid]) => uid === c.uid)) c.machine.run(c.machine.time + (at - c.at) * 1e6);
+    for (const c of this.speakers()) if (c.at < at && !c.held && !c.paused && !this.calling.has(c.uid) && ends.some(([uid]) => uid === c.uid)) c.machine.run(c.machine.time + (at - c.at) * 1e6);
   }
   /** The program of a board goes on until it is ready, for a while at most. Gives the seconds that it took. */
   settle(uid: string, ready: () => boolean): number {
@@ -718,7 +730,11 @@ export class Lines implements Bus {
 
   crossed(receive: number, send: number): void {
     // From now on it holds this wire at 1, even while it says nothing.
-    for (const id of this.board.ids.get(send) ?? []) this.wiring.mouths.set(`${this.uid} ${id}`, true);
+    for (const id of this.board.ids.get(send) ?? []) {
+      this.wiring.mouths.set(`${this.uid} ${id}`, true);
+      // Without a wire only the circuit has to know it, for a lead that somebody holds to the pin.
+      if (!this.wired(send)) this.wiring.bench.drive(this.uid, id, 'high');
+    }
     const [here, there] = [receive, send].map((n) => this.board.ids.get(n)?.[0] ?? String(n));
     for (const { device, pin } of this.reach(send)) {
       const { item, uid } = device.site;
@@ -887,9 +903,10 @@ export class Lines implements Bus {
   }
 
   /** The part that `there` has found. Its message goes on until `send`. */
-  private begun: { device: Device; address: number; took: boolean } | undefined;
+  private begun: { device: Device; address: number; took: boolean; at: number; later: number[] } | undefined;
   put(byte: number): boolean {
     const { begun } = this;
+    if (this.wiring.tap) begun?.later.push(this.now());
     if (!begun?.device.byteIn || !this.wiring.device(begun.device.site.uid)) return true;
     this.wiring.now = this.now();
     return (begun.took = begun.took && begun.device.byteIn(byte));
@@ -928,8 +945,15 @@ export class Lines implements Bus {
     if (!device && bytes.length) this.explain(data, clock, address);
     const answer = !device ? 2 : taken() ? 0 : 3;
     if (device) this.advise(device);
-    this.wiring.tap?.note({ ...this.head('i2c', { SDA: data, SCL: clock }, device ? [device.site.uid] : [], hertz), address, asks: false, answer }, bytes);
+    this.wiring.tap?.note({ ...this.slow(this.head('i2c', { SDA: data, SCL: clock }, device ? [device.site.uid] : [], hertz), begun?.address === address ? begun : undefined, bytes.length), address, asks: false, answer }, bytes);
     return answer;
+  }
+
+  /** A program that works the wires byte by byte tells of its message at the end. It began ten bits before the address was over, and each byte nine bits before its end. */
+  private slow(head: Head, begun: { address: number; at: number; later: number[] } | undefined, count: number): Head {
+    const bit = 1 / (head.hertz ?? 1e5);
+    if (!begun) return head;
+    return { ...head, at: begun.at - 10 * bit, ...(begun.later.length === count && count && { later: begun.later.map((at, i) => [i, at - 9 * bit]) }) };
   }
 
   /** Address 0 is for everybody: it is answered when one of them knows what the bytes mean. */
@@ -937,6 +961,19 @@ export class Lines implements Bus {
     const known = this.i2c(data, clock).filter((d) => this.wiring.device(d.site.uid) && d.general(bytes));
     if (known.length) this.wiring.tap?.note({ ...this.head('i2c', { SDA: data, SCL: clock }, known.map((d) => d.site.uid), undefined), address: 0, asks: false, answer: 0 }, bytes);
     return known.length > 0;
+  }
+
+  stays(): void {
+    this.wiring.tap?.stay();
+  }
+  slot(pin: number, what: Slot, lasts: number): void {
+    const { tap } = this.wiring;
+    if (!tap) return;
+    const head = this.head('onewire', { DQ: pin }, [...new Set(this.reach(pin).filter((c) => c.pin === pinWith(c.device.site.item, '1-Wire')?.id).map((c) => c.device.site.uid))], undefined);
+    tap.slot({ ...head, at: head.at - lasts / 1e6 }, what, lasts / 1e6);
+  }
+  shines(pin: number, bytes: ArrayLike<number>): void {
+    this.wiring.tap?.note(this.head('lights', { DIN: pin }, [...new Set(this.reach(pin).map((c) => c.device.site.uid))], 8e5), bytes);
   }
 
   /** What a listener writes at the top of a message of this board. */
@@ -959,7 +996,7 @@ export class Lines implements Bus {
   there(data: number, clock: number, address: number): boolean {
     this.together(data);
     const device = this.find(data, clock, address);
-    this.begun = device && { device, address, took: true };
+    this.begun = device && { device, address, took: true, at: this.now(), later: [] };
     return !!device || this.boards(data, clock).some((s) => s.peer.address === address);
   }
 
@@ -969,7 +1006,13 @@ export class Lines implements Bus {
     const { reading } = this;
     this.reading = undefined;
     if (!reading) return;
-    this.wiring.tap?.note(reading.head, [], reading.back.slice(0, count));
+    if (this.wiring.tap) {
+      // The address was over when the reading began, and the bytes came as slowly as the program took them.
+      const bit = 1 / (reading.head.hertz ?? 1e5);
+      const each = Math.max(9 * bit, (this.now() - reading.head.at) / Math.max(1, count));
+      const from = reading.head.at;
+      this.wiring.tap.note({ ...reading.head, at: from - 10 * bit, later: Array.from({ length: count }, (_, i) => [i, from + i * each]) }, [], reading.back.slice(0, count));
+    }
     for (const peer of reading.peers) peer.took?.(count);
     reading.device?.ended?.();
   }
@@ -1023,7 +1066,7 @@ export class Lines implements Bus {
   private listenTo(lines: SpiLines, to: readonly string[], sent: ArrayLike<number>, back: ArrayLike<number>, count: number, hertz = 4e6): void {
     const { tap } = this.wiring;
     if (!tap) return;
-    const head = this.head('spi', { SCK: lines.clock, MOSI: lines.out, MISO: lines.in, CS: lines.select }, to, hertz);
+    const head: Head = { ...this.head('spi', { SCK: lines.clock, MOSI: lines.out, MISO: lines.in, CS: lines.select }, to, hertz), ...(lines.mode && { mode: lines.mode }) };
     // Programs need a while between two bytes.
     tap.add(head, sent, back, 1e-4, head.at + (8 * count) / hertz, count);
   }

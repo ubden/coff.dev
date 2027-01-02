@@ -1,6 +1,7 @@
 import type { Item } from '@coff/catalog';
 import { byFileName, FILE_ROOM, isPath, kindOf, languageOf, mainOf, withFiles, type OwnLibrary, type ProgramFile } from './files.ts';
 import { BrokenChip, isChipName, type ChipFiles } from './own-form.ts';
+import { isModelChip } from './spice-item.ts';
 import { readProject, writeProject, type Placed, type Project } from './project.ts';
 import { textOf, withoutFolder, type Loose } from './zip.ts';
 
@@ -11,6 +12,7 @@ import { textOf, withoutFolder, type Loose } from './zip.ts';
 //   pico/main.py            the same in MicroPython
 //   libraries/Knob/...      libraries of the project
 //   chips/counter/chip.c    chips of one's own, next to their chip.json
+//   chips/bc337/model.lib   the same for the model of a maker
 
 export const CIRCUIT_FILE = 'circuit.coff';
 const [LIBRARIES, CHIPS] = ['libraries', 'chips'];
@@ -62,7 +64,7 @@ export function toFolder(project: Project, itemOf: (id: string) => Item | undefi
   for (const l of libraries) for (const f of l.files) files.set(`${LIBRARIES}/${l.name}/${f.name}`, f.text);
   for (const [name, { description, program }] of Object.entries(chips ?? {})) {
     files.set(`${CHIPS}/${name}/chip.json`, description);
-    files.set(`${CHIPS}/${name}/chip.c`, program);
+    files.set(`${CHIPS}/${name}/${isModelChip({ description }) ? 'model.lib' : 'chip.c'}`, program);
   }
   const saved = [...files.keys()].slice(1).sort();
   files.set(CIRCUIT_FILE, writeProject({ ...rest, items, ...(chips && { chips: pictures as unknown as Record<string, ChipFiles> }), ...(saved.length && { saved }) } as Project));
@@ -124,14 +126,16 @@ export function fromFolder(loose: readonly Loose[]): Project {
     return { name, ...(!own.some((f) => ['header', 'source'].includes(kindOf(f.name))) && own.some((f) => kindOf(f.name) === 'python') && { language: 'python' as const }), files: own.sort(byFileName) };
   });
   // A chip that somebody put into the folder by hand is one too.
-  const chipNames = new Set([...Object.keys(data.chips ?? {}), ...files.flatMap((f) => (f.name.startsWith(`${CHIPS}/`) && f.name.split('/').length === 3 && /\/chip\.(json|c)$/.test(f.name) ? [f.name.split('/')[1]!] : []))]);
+  const chipNames = new Set([...Object.keys(data.chips ?? {}), ...files.flatMap((f) => (f.name.startsWith(`${CHIPS}/`) && f.name.split('/').length === 3 && /\/(chip\.(json|c)|model\.lib)$/.test(f.name) ? [f.name.split('/')[1]!] : []))]);
   const chips = Object.fromEntries(
     [...chipNames].map((name) => {
       const chip = data.chips?.[name];
-      const [description, program] = [texts.get(`${CHIPS}/${name}/chip.json`) ?? chip?.description, texts.get(`${CHIPS}/${name}/chip.c`) ?? chip?.program];
+      const description = texts.get(`${CHIPS}/${name}/chip.json`) ?? chip?.description;
+      const words = description !== undefined && isModelChip({ description }) ? 'model.lib' : 'chip.c';
+      const program = texts.get(`${CHIPS}/${name}/${words}`) ?? chip?.program;
       const broken = (tr: string, en: string) => new BrokenChip(name, { line: 0, col: 1, length: 1, text: { tr, en } });
       if (!isChipName(name)) throw broken('Klasörün adında yalnız küçük harf (a-z), rakam ve - olabilir.', 'The name of its folder can only have small letters, digits and -.');
-      for (const [file, text] of [['chip.json', description], ['chip.c', program]] as const) if (text === undefined) throw broken(`${CHIPS}/${name}/${file} dosyası eksik.`, `The file ${CHIPS}/${name}/${file} is missing.`);
+      for (const [file, text] of [['chip.json', description], [words, program]] as const) if (text === undefined) throw broken(`${CHIPS}/${name}/${file} dosyası eksik.`, `The file ${CHIPS}/${name}/${file} is missing.`);
       return [name, { ...chip, description, program }];
     }),
   );

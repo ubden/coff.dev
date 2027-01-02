@@ -1,0 +1,607 @@
+{
+ "id": "gas-valve-that-stays-shut",
+ "order": 853,
+ "minutes": 50,
+ "topic": "sensors",
+ "added": "2027-01-01",
+ "title": {
+  "tr": "Kapanınca kapalı kalan gaz vanası",
+  "en": "A gas valve that stays shut"
+ },
+ "summary": {
+  "tr": "Gaz kokusu alınca vanayı kapatır, davlumbazı açar; hava temizlense de sen gelip düğmeye basana kadar açmaz.",
+  "en": "When it smells gas it shuts the valve and starts the hood, and it opens again only when you come and press the button."
+ },
+ "project": {
+  "format": 1,
+  "name": "A gas valve that stays shut",
+  "items": [
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "nose",
+    "item": "generic/mq-2-module",
+    "at": [
+     26,
+     82
+    ],
+    "rot": 90
+   },
+   {
+    "uid": "relays",
+    "item": "generic/relay-module-5v-2",
+    "at": [
+     124.75,
+     -71
+    ],
+    "rot": 90
+   },
+   {
+    "uid": "button",
+    "item": "generic/push-button-6mm",
+    "at": [
+     95.11,
+     22.49
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     110.35,
+     36.78
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 220
+    }
+   },
+   {
+    "uid": "ok",
+    "item": "generic/led-5mm",
+    "at": [
+     119.48,
+     18.76
+    ],
+    "rot": 0,
+    "props": {
+     "color": "green"
+    }
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     130.67,
+     36.78
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 220
+    }
+   },
+   {
+    "uid": "gas",
+    "item": "generic/led-5mm",
+    "at": [
+     139.8,
+     18.76
+    ],
+    "rot": 0,
+    "props": {
+     "color": "red"
+    }
+   },
+   {
+    "uid": "r3",
+    "item": "generic/resistor",
+    "at": [
+     140.83,
+     16.46
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 150
+    }
+   },
+   {
+    "uid": "buzzer",
+    "item": "generic/buzzer-passive",
+    "at": [
+     154.33,
+     3.3
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "uno",
+     "5V"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "uno",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "L+25"
+    ],
+    "to": [
+     "bb",
+     "R+25"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "L-25"
+    ],
+    "to": [
+     "bb",
+     "R-25"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "nose",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "L+4"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "nose",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "L-4"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "nose",
+     "AO"
+    ],
+    "to": [
+     "uno",
+     "A0"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "uno",
+     "D2"
+    ],
+    "to": [
+     "bb",
+     "j2"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "a4"
+    ],
+    "to": [
+     "bb",
+     "L-3"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "uno",
+     "D4"
+    ],
+    "to": [
+     "bb",
+     "a8"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "a13"
+    ],
+    "to": [
+     "bb",
+     "L-11"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "uno",
+     "D5"
+    ],
+    "to": [
+     "bb",
+     "a16"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "a21"
+    ],
+    "to": [
+     "bb",
+     "L-17"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "uno",
+     "D6"
+    ],
+    "to": [
+     "bb",
+     "j20"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "bb",
+     "j24"
+    ],
+    "to": [
+     "bb",
+     "j26"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "bb",
+     "j29"
+    ],
+    "to": [
+     "bb",
+     "R-24"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "relays",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "R+12"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w18",
+    "from": [
+     "relays",
+     "GND1"
+    ],
+    "to": [
+     "bb",
+     "R-13"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w19",
+    "from": [
+     "relays",
+     "IN1"
+    ],
+    "to": [
+     "uno",
+     "D8"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w20",
+    "from": [
+     "relays",
+     "IN2"
+    ],
+    "to": [
+     "uno",
+     "D9"
+    ],
+    "color": "green"
+   }
+  ],
+  "scene": {
+   "place": "kitchen"
+  }
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Gaz burnu",
+    "en": "A nose for gas"
+   },
+   "text": {
+    "tr": "MQ-2'nin içinde küçük bir ısıtıcı vardır ve 150 mA çeker; dokunma, ısınır. Gaz arttıkça A0'daki sayı büyür: temiz havada 60, biraz gazda 450. İlk açılışta ısınmasını bekle, yeni sensör bir gün çalışınca doğru ölçer.",
+    "en": "There is a small heater inside the MQ-2 that takes 150 mA. Do not touch it, it gets hot. The more gas there is, the bigger the number at A0: 60 in clean air, 450 in a little gas. Let it warm up first; a new one measures well after a day."
+   },
+   "pins": [
+    [
+     "nose",
+     "VCC"
+    ],
+    [
+     "nose",
+     "AO"
+    ],
+    [
+     "uno",
+     "A0"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Vana ve davlumbaz",
+    "en": "Valve and hood"
+   },
+   "text": {
+    "tr": "Birinci röle vanayı, ikinci röle davlumbazı açar. Modelde 12 V'luk bir vana ve fan, kendi adaptörleriyle COM ile NO arasına girer. Bu bir modeldir: evin gaz borusuna dokunma, orada onaylı bir gaz alarmı gerekir.",
+    "en": "The first relay opens the valve and the second one starts the hood. In the model a 12 V valve and fan with their own adapter go between COM and NO. This is a model: never touch the gas pipe of your home, that needs an alarm with a certificate."
+   },
+   "pins": [
+    [
+     "relays",
+     "IN1"
+    ],
+    [
+     "relays",
+     "IN2"
+    ],
+    [
+     "relays",
+     "COM1"
+    ],
+    [
+     "relays",
+     "NO1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Elektrik kesilirse",
+    "en": "If the power goes"
+   },
+   "text": {
+    "tr": "Vana yalnız röle çekiliyken açıktır. Elektrik kesilince, program takılınca ya da kablo çıkınca röle bırakır ve vana kapanır. Böyle bir düzene \"arızada güvenli\" denir.",
+    "en": "The valve is only open while its relay pulls. When the power goes, the program hangs or a wire comes off, the relay lets go and the valve shuts. Such a thing is called fail-safe."
+   },
+   "pins": [
+    [
+     "relays",
+     "VCC"
+    ],
+    [
+     "relays",
+     "IN1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Kendi kendine açılmaz",
+    "en": "It never opens by itself"
+   },
+   "text": {
+    "tr": "Gaz dağılınca sayı düşer, ama kaçak hâlâ orada olabilir. Program alarmı EEPROM'a yazar: fişi çekip takmak bile açmaz. Yalnız hava temizken basılan düğme açar.",
+    "en": "When the gas is gone the number falls, but the leak may still be there. The program writes the alarm into the EEPROM, so not even pulling the plug opens the valve. Only the button does, and only in clean air."
+   },
+   "pins": [
+    [
+     "button",
+     "1"
+    ],
+    [
+     "uno",
+     "D2"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <EEPROM.h>\n\nconst int NOSE = A0, BUTTON = 2;\nconst int GREEN = 4, RED = 5, BUZZER = 6;\nconst int VALVE = 8, HOOD = 9;            // röleler 0 ile çeker\n\nconst int GAS = 450;                      // bunun üstü gaz var demek\nconst int CLEAN = 250;                    // bunun altı temiz hava\nconst unsigned long WARM_UP = 3000;       // ms, gerçekte 60000\n\nbool alarm = true;\n\nvoid relay(int pin, bool pulls) {\n  digitalWrite(pin, pulls ? LOW : HIGH);\n}\n\nvoid setAlarm(bool on, const char* words) {\n  alarm = on;\n  EEPROM.update(0, on ? 1 : 0);           // update yalnız değişince yazar, bellek eskimez\n  Serial.println(words);\n}\n\nvoid setup() {\n  Serial.begin(9600);\n  relay(VALVE, false);                    // pin çıkış olmadan önce: vana bir an bile açılmasın\n  relay(HOOD, false);\n  pinMode(VALVE, OUTPUT);\n  pinMode(HOOD, OUTPUT);\n  pinMode(BUTTON, INPUT_PULLUP);\n  pinMode(GREEN, OUTPUT);\n  pinMode(RED, OUTPUT);\n  Serial.println(\"Sensör ısınıyor\");\n  delay(WARM_UP);\n  alarm = EEPROM.read(0) == 1;\n  Serial.println(alarm ? \"Alarm sürüyor\" : \"Her şey yolunda\");\n}\n\nvoid loop() {\n  int smell = analogRead(NOSE);\n  if (!alarm && smell > GAS) setAlarm(true, \"GAZ: vana kapandı\");\n\n  if (alarm && digitalRead(BUTTON) == LOW) {\n    if (smell < CLEAN) setAlarm(false, \"Vana açıldı\");\n    else Serial.println(\"Hava henüz temiz değil\");\n    delay(300);\n  }\n\n  relay(VALVE, !alarm);\n  relay(HOOD, smell > CLEAN);             // hava temizlenene dek çeker\n  digitalWrite(GREEN, !alarm);\n  digitalWrite(RED, alarm);\n  if (alarm && smell > CLEAN) tone(BUZZER, 2000, 100);\n  delay(200);\n}\n",
+  "en": "#include <EEPROM.h>\n\nconst int NOSE = A0, BUTTON = 2;\nconst int GREEN = 4, RED = 5, BUZZER = 6;\nconst int VALVE = 8, HOOD = 9;            // the relays pull at 0\n\nconst int GAS = 450;                      // above this there is gas\nconst int CLEAN = 250;                    // below this the air is clean\nconst unsigned long WARM_UP = 3000;       // ms, 60000 for real\n\nbool alarm = true;\n\nvoid relay(int pin, bool pulls) {\n  digitalWrite(pin, pulls ? LOW : HIGH);\n}\n\nvoid setAlarm(bool on, const char* words) {\n  alarm = on;\n  EEPROM.update(0, on ? 1 : 0);           // update only writes changes, so the memory lasts\n  Serial.println(words);\n}\n\nvoid setup() {\n  Serial.begin(9600);\n  relay(VALVE, false);                    // before the pin is an output: the valve must not open even for a moment\n  relay(HOOD, false);\n  pinMode(VALVE, OUTPUT);\n  pinMode(HOOD, OUTPUT);\n  pinMode(BUTTON, INPUT_PULLUP);\n  pinMode(GREEN, OUTPUT);\n  pinMode(RED, OUTPUT);\n  Serial.println(\"The sensor warms up\");\n  delay(WARM_UP);\n  alarm = EEPROM.read(0) == 1;\n  Serial.println(alarm ? \"The alarm still holds\" : \"All is well\");\n}\n\nvoid loop() {\n  int smell = analogRead(NOSE);\n  if (!alarm && smell > GAS) setAlarm(true, \"GAS: the valve is shut\");\n\n  if (alarm && digitalRead(BUTTON) == LOW) {\n    if (smell < CLEAN) setAlarm(false, \"The valve is open\");\n    else Serial.println(\"The air is not clean yet\");\n    delay(300);\n  }\n\n  relay(VALVE, !alarm);\n  relay(HOOD, smell > CLEAN);             // runs until the air is clean\n  digitalWrite(GREEN, !alarm);\n  digitalWrite(RED, alarm);\n  if (alarm && smell > CLEAN) tone(BUZZER, 2000, 100);\n  delay(200);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Alarm neden bu kadar az gazda çalar?",
+    "en": "Why does the alarm sound with so little gas?"
+   },
+   "answer": {
+    "tr": "Ocak tüpündeki gaz havada yüzde 1,8 olunca patlayabilir: milyonda 18 000. Program milyonda 400 dolayında, yani bunun kırkta birinde vanayı kapatır. Sensör şaşsa bile çok pay kalır.",
+    "en": "The gas of a cooker bottle can explode when it makes up 1.8 percent of the air: 18,000 parts in a million. The program shuts the valve at around 400, a fortieth of that. Even if the sensor is wrong there is plenty of room."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "nose": {
+     "sense": {
+      "gas": 20
+     }
+    }
+   },
+   "run": 2.5,
+   "said": "The sensor warms up",
+   "lit": {
+    "ok": false,
+    "relays.IN1": false,
+    "relays.IN2": false
+   }
+  },
+  {
+   "run": 1,
+   "said": "All is well",
+   "lit": {
+    "ok": true,
+    "gas": false,
+    "relays.IN1": true,
+    "relays.IN2": false
+   }
+  },
+  {
+   "hold": {
+    "nose": {
+     "sense": {
+      "gas": 900
+     }
+    }
+   },
+   "run": 0.5,
+   "said": "GAS: the valve is shut",
+   "lit": {
+    "ok": false,
+    "gas": true,
+    "relays.IN1": false,
+    "relays.IN2": true
+   }
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.5,
+   "said": "The air is not clean yet",
+   "lit": {
+    "relays.IN1": false
+   }
+  },
+  {
+   "hold": {
+    "nose": {
+     "sense": {
+      "gas": 30
+     }
+    },
+    "button": {}
+   },
+   "run": 2,
+   "unsaid": "open",
+   "lit": {
+    "ok": false,
+    "gas": true,
+    "relays.IN1": false,
+    "relays.IN2": false
+   },
+   "sounds": {
+    "buzzer": false
+   }
+  },
+  {
+   "hold": {
+    "uno": {
+     "pressed": [
+      "RESET"
+     ]
+    }
+   },
+   "run": 0.2
+  },
+  {
+   "hold": {
+    "uno": {}
+   },
+   "run": 5.5,
+   "said": "The alarm still holds",
+   "lit": {
+    "gas": true,
+    "relays.IN1": false
+   }
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.6,
+   "said": "The valve is open",
+   "lit": {
+    "ok": true,
+    "gas": false,
+    "relays.IN1": true
+   }
+  }
+ ]
+}

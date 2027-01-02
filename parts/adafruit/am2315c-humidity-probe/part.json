@@ -49,7 +49,7 @@
     "inputHighVoltsMin": {"value": 3.5, "ofSupply": 0.7, "source": "datasheet", "where": "Table 7, high voltage VIH: min 70 % VDD", "when": {"tr": "5 V ile beslenirken. 3,3 V ile beslersen 2,31 V yeter.", "en": "With a supply of 5 V. With a 3.3 V supply 2.31 V is enough."}},
     "ioVoltsMax": {"value": 5.5, "ofSupply": 1, "source": "datasheet", "where": "Table 7, high voltage VIH: max VDD", "when": {"tr": "SCL ve SDA için, 5,5 V ile beslenirken. Sinyal, besleme gerilimini geçmemeli.", "en": "For SCL and SDA with a supply of 5.5 V. The signal must not be higher than the supply."}}
   },
-  "i2c": {"addresses": ["0x38"], "source": "product"},
+  "i2c": {"addresses": ["0x38"], "ohms": 4700, "source": "product"},
   "senses": [
     {"id": "celsius", "min": -40, "max": 80, "source": "product"},
     {"id": "humidity"}

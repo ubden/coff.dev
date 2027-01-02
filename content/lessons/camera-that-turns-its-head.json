@@ -23,7 +23,10 @@
      0,
      0
     ],
-    "rot": 0
+    "rot": 0,
+    "options": {
+     "psram": "opi"
+    }
    },
    {
     "uid": "neck",
@@ -102,8 +105,8 @@
     "en": "The camera sits on the neck"
    },
    "text": {
-    "tr": "Servo dört AA pilden beslenir, işareti D0'dan alır; pilin eksisi kartın GND'siyle birleşir. Servo kalkarken çok akım çeker, USB'den beslense kart yeniden başlayabilirdi. Kartı servonun koluna yapıştır, USB kablosunu gevşek bırak.",
-    "en": "The servo runs on four AA batteries and takes its signal from D0; the minus of the batteries meets the GND of the board. A servo takes much current when it starts, and on USB power the board could restart. Stick the board onto the arm of the servo and leave some slack in the USB cable."
+    "tr": "Servo dört AA pilden beslenir, işareti D0'dan alır; pilin eksisi kartın GND'siyle birleşir. Servo kalkarken çok akım çeker, USB'den beslense kart yeniden başlayabilirdi. Kartı servonun koluna yapıştır, USB kablosunu gevşek bırak. Kareler kartın ek belleğinde (PSRAM) bekler. Burada o açık; gerçek kartta Arduino IDE içinde Tools, PSRAM, OPI PSRAM seç.",
+    "en": "The servo runs on four AA batteries and takes its signal from D0; the minus of the batteries meets the GND of the board. A servo takes much current when it starts, and on USB power the board could restart. Stick the board onto the arm of the servo and leave some slack in the USB cable. The pictures wait in the extra memory of the board (PSRAM). Here it is switched on; for a real board choose Tools, PSRAM, OPI PSRAM in the Arduino IDE."
    },
    "pins": [
     [

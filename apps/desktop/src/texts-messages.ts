@@ -4,7 +4,7 @@ import { t } from './texts.ts';
 export const M = {
   volts: t('Gerilim', 'Voltage'),
   messages: t('Mesajlar', 'Messages'),
-  hint: t('Kart ile parçalar birbirine ne diyor? I2C, SPI ve seri hattaki her mesaj', 'What do the board and the parts tell each other? Every message over I2C, SPI and serial lines'),
+  hint: t('Kart ile parçalar birbirine ne diyor? I2C, SPI, seri, tek kablo ve ışık hatlarındaki her mesaj', 'What do the board and the parts tell each other? Every message over I2C, SPI, serial, one-wire and light lines'),
   empty: t('Henüz mesaj yok. Program bir ekranla, sensörle ya da seri hatla konuşunca burada görünür.', 'No message yet. They show up here once the program talks to a display, a sensor or over a serial line.'),
   noProgram: t('Kartta çalışan program yok, bu yüzden kimse konuşmuyor.', 'No program runs on a board, so nobody talks.'),
   all: t('Hepsi', 'All'),
@@ -27,6 +27,12 @@ export const M = {
   legendI2c: t('Önce adres, sonra baytlar. W: arayan kart yazıyor, R: arayan kart okuyor. ACK: karşı taraf "aldım" dedi. NACK: cevap yok ya da "bu kadar yeter".', 'First the address, then the bytes. W: the board that calls writes, R: it reads. ACK: the other side says "got it". NACK: no answer, or "that is enough".'),
   legendSpi: t('CS 0 iken karşı taraf seçilidir. SCK her 1 olduğunda bir bit okunur; MOSI saati veren karttan gider, MISO ona gelir.', 'While CS is 0 the other side is selected. One bit is read each time SCK becomes 1; MOSI leaves the board that gives the clock, MISO comes back to it.'),
   legendUart: t('Hat boşken 1\'dir. 0 baytın başladığını söyler, sonra en küçük bitten başlayarak baytın bitleri gelir, 1 ile biter. P: 1\'lerin sayısını tek ya da çift yapan denetim biti.', 'The line rests at 1. A 0 says that a byte begins, then come the bits of the byte with the smallest one first, and a 1 ends it. P: a check bit that makes the number of ones odd or even.'),
+  legendSpiDown: t('CS 0 iken karşı taraf seçilidir. Bu ayarda bir bit, SCK her 0 olduğunda okunur; MOSI saati veren karttan gider, MISO ona gelir.', 'While CS is 0 the other side is selected. In this mode one bit is read each time SCK becomes 0; MOSI leaves the board that gives the clock, MISO comes back to it.'),
+  legendOnewire: t('Her biti kart, hattı 0 yaparak başlatır. Hat kısa süre 0 kalırsa bit 1, uzun kalırsa 0 olur. En küçük bit önce gelir. RESET uzun bir 0\'dır, oradaki parça arkasından kısa bir 0 ile "buradayım" der.', 'The board begins each bit by pulling the line to 0. A short 0 means 1, a long one means 0. The smallest bit comes first. RESET is a long 0, and a part that is there answers with a short 0: "here I am".'),
+  legendLights: t('Her bit 1 ile başlar: uzun 1 biti 1, kısa 1 biti 0 yapar. Üç bayt bir ışığın rengidir, sıra çoğu şeritte yeşil, kırmızı, mavi. Her ışık ilk rengi kendine alır, kalanını sonrakine verir.', 'Each bit begins with a 1: a long one is a 1, a short one is a 0. Three bytes are the colour of one light, on most strips green, red, blue. Each light keeps the first colour and hands the rest on.'),
+  onewire: t('Tek kablo', 'One-wire'),
+  lights: t('Işık', 'Lights'),
+  search: t('kim var?', 'who is there?'),
   here: t('{} pininde mesaj var', 'There are messages on {}'),
   letters: t('Yazı olarak', 'As text'),
 } as const;

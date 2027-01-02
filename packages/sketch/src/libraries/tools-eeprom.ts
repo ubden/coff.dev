@@ -13,10 +13,10 @@ const last = new WeakMap<World, number[]>();
 const SIZES: [RegExp, number][] = [[/2560|1284/, 4096], [/4809/, 256], [/tiny85|168/, 512], [/ra4m1/, 8192]];
 
 /** On these boards the library works on a copy in the fast memory, and `commit` saves it. */
-const copies = (m: Pick<Machine, 'world'>): boolean => ['esp32', 'esp8266', 'rp2040'].includes(m.world.chip.family);
+const copies = (m: { world: Pick<World, 'chip'> }): boolean => ['esp32', 'esp8266', 'rp2040'].includes(m.world.chip.family);
 
 /** The bytes that this board has kept. Whoever gets them writes into them. */
-export function eepromOf(world: World): number[] {
+export function eepromOf(world: Pick<World, 'net' | 'uid' | 'chip'>): number[] {
   const { model } = world.chip;
   const chips = memories.of(world, () => new Map());
   let bytes = chips.get(model);

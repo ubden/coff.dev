@@ -57,6 +57,7 @@ export class OneWire {
       return 0;
     }
     m.time += RESET;
+    world.bus.slot?.(this.pin, there.length ? 'reset' : 'alone', RESET);
     for (const d of there) d.reset();
     return there.length ? 1 : 0;
   }
@@ -75,11 +76,14 @@ export class OneWire {
   writeBit(m: Machine, bit: number, there = this.sensors(m)): void {
     for (const d of there) d.write(bit ? 1 : 0);
     m.time += BIT;
+    m.world.bus.slot?.(this.pin, bit ? 'write 1' : 'write 0', BIT);
   }
   /** A 0 of anybody wins. */
   readBit(m: Machine, there = this.sensors(m)): number {
     m.time += BIT;
-    return there.reduce((all, d) => all & d.read(), this.of(m).held ? 1 : 0);
+    const bit = there.reduce((all, d) => all & d.read(), this.of(m).held ? 1 : 0);
+    m.world.bus.slot?.(this.pin, bit ? 'read 1' : 'read 0', BIT);
+    return bit;
   }
   write(m: Machine, ...bytes: number[]): void {
     for (const byte of bytes) {

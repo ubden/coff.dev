@@ -3,7 +3,7 @@
 /* The chat stands at the right edge, and the desk moves together. That way it fits to every arrangement of the desk. */
 .screen > .desk.chatting { --chat: 380px; position: relative; padding-right: var(--chat); }
 .desk.chatting > .toolbar { margin-right: calc(var(--chat) * -1); }
-.chat { position: absolute; z-index: 5; top: 48px; right: 0; bottom: 0; width: var(--chat); display: grid; grid-template-rows: 44px minmax(0, 1fr) auto; grid-template-columns: minmax(0, 1fr); background: var(--panel); border-left: 1px solid var(--edge); }
+.chat { position: absolute; z-index: 5; top: var(--tools); right: 0; bottom: 0; width: var(--chat); display: grid; grid-template-rows: 44px minmax(0, 1fr) auto; grid-template-columns: minmax(0, 1fr); background: var(--panel); border-left: 1px solid var(--edge); }
 
 .chat-head { display: flex; align-items: center; gap: 2px; padding: 0 6px 0 8px; border-bottom: 1px solid var(--edge); }
 .chat-head select { flex: none; field-sizing: content; height: 32px; max-width: 168px; padding: 0 6px; border: 1px solid transparent; border-radius: 7px; background: none; font-weight: 600; text-overflow: ellipsis; }
@@ -162,13 +162,13 @@ p.chat-did, .chat-did > summary { display: flex; align-items: flex-start; gap: 8
 
 /* Too little room for four columns: what the circuit says goes below the drawing. A code window that arranges itself (beside, under, in-tabs) does so in the room the chat leaves. */
 @media (max-width: 1500px) {
-  .screen > .desk.chatting:not(.coding) { grid-template-columns: 252px minmax(0, 1fr); grid-template-rows: 48px minmax(0, 1fr) clamp(170px, 32%, 300px); }
+  .screen > .desk.chatting:not(.coding) { grid-template-columns: var(--shelf-w, 252px) minmax(0, 1fr); grid-template-rows: var(--tools) minmax(0, 1fr) var(--low-h, clamp(170px, 32%, 300px)); }
   .screen > .desk.chatting.no-shelf { grid-template-columns: 0 minmax(0, 1fr); }
   .desk.chatting > .shelf { grid-row: 2 / -1; }
   .desk.chatting:not(.coding) > .inspector { grid-row: 3; grid-column: 2; border-left: 0; border-top: 1px solid var(--edge); }
 }
 @media (max-width: 1720px) {
-  .screen > .desk.chatting.coding:not(.beside, .under, .in-tabs) { grid-template-columns: 440px minmax(0, 1fr); grid-template-rows: 48px minmax(0, 1fr) clamp(170px, 32%, 300px); }
+  .screen > .desk.chatting.coding:not(.beside, .under, .in-tabs) { grid-template-columns: 440px minmax(0, 1fr); grid-template-rows: var(--tools) minmax(0, 1fr) var(--low-h, clamp(170px, 32%, 300px)); }
   .desk.chatting.coding:not(.beside, .under, .in-tabs) > .code-pane { grid-row: 2 / -1; }
   .desk.chatting.coding:not(.beside, .under, .in-tabs) > .inspector { grid-row: 3; grid-column: 2; border-left: 0; border-top: 1px solid var(--edge); }
 }
@@ -178,13 +178,13 @@ p.chat-did, .chat-did > summary { display: flex; align-items: flex-start; gap: 8
 }
 /* With a program open, the chat lies below the drawing. */
 @media (max-width: 1160px) {
-  .screen > .desk.chatting.coding:not(.beside, .under, .in-tabs) { padding-right: 0; grid-template-rows: 48px minmax(0, 1fr) 56%; }
+  .screen > .desk.chatting.coding:not(.beside, .under, .in-tabs) { padding-right: 0; grid-template-rows: var(--tools) minmax(0, 1fr) 56%; }
   .desk.chatting.coding:not(.beside, .under, .in-tabs) > .toolbar { margin-right: 0; }
   .desk.chatting.coding:not(.beside, .under, .in-tabs) > .inspector { display: none; }
   .desk.chatting.coding:not(.beside, .under, .in-tabs) > .chat { position: relative; top: 0; grid-row: 3; grid-column: 2; width: auto; border-left: 0; border-top: 1px solid var(--edge); }
 }
 @media (max-width: 1080px) {
-  .screen > .desk.chatting:not(.coding, .no-shelf) { grid-template-columns: 208px minmax(0, 1fr); }
+  .screen > .desk.chatting:not(.coding, .no-shelf) { grid-template-columns: var(--shelf-w, 208px) minmax(0, 1fr); }
   .toggle.chat-toggle { font-size: 0; gap: 0; }
 }
 /* One button more in the head of the desk. Words go first, then the name of the project, and no button gets smaller than a finger. */
@@ -202,7 +202,7 @@ p.chat-did, .chat-did > summary { display: flex; align-items: flex-start; gap: 8
 @media (max-width: 560px) { .toggle.chat-toggle { right: -6px; border-radius: 9px 0 0 9px; } }
 /* On a small screen it is a sheet, and the drawing stays above it. */
 @media (max-width: 899px) {
-  .screen > .desk.chatting:not(.in-tabs), .screen > .desk.chatting.coding:not(.in-tabs, .beside) { padding: 0; grid-template-columns: minmax(0, 1fr); grid-template-rows: 48px minmax(0, 1fr) 58%; }
+  .screen > .desk.chatting:not(.in-tabs), .screen > .desk.chatting.coding:not(.in-tabs, .beside) { padding: 0; grid-template-columns: minmax(0, 1fr); grid-template-rows: var(--tools) minmax(0, 1fr) 58%; }
   .screen > .desk.chatting.in-tabs { padding: 0; }
   .desk.chatting > .toolbar { margin-right: 0; }
   .desk.chatting > .shelf, .desk.chatting > .code-pane, .desk.chatting > .inspector { display: none; }

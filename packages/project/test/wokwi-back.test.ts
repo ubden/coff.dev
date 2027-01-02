@@ -3,7 +3,7 @@ import { runsSketches } from '@coff/sketch';
 import { readdirSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { fromWokwi, fromWokwiFolder, knowsBack, readWokwi, readWokwiFolder, toWokwi, type Project } from '../src/index.ts';
+import { chipItem, fromWokwi, fromWokwiFolder, knowsBack, modelChip, readWokwi, readWokwiFolder, spiceFile, toWokwi, type Project } from '../src/index.ts';
 import { PINS } from '../src/wokwi-pins.ts';
 
 const root = resolve(import.meta.dirname, '../../..');
@@ -111,5 +111,16 @@ describe('the way back to Wokwi', () => {
     const seats = back.connections.filter((c) => (c[3] as string[])[0] === '$bb').map((c) => [c[0], c[1]]);
     expect(seats).toEqual(expect.arrayContaining([['led1:A', 'breadboardhalf1:10t.d'], ['led1:C', 'breadboardhalf1:9t.d']]));
     expect(back.connections).toContainEqual(['breadboardhalf1:10t.a', 'breadboardhalf1:tp.3', 'red', []]);
+  });
+
+  it('leaves the model of a maker behind, and says so', () => {
+    const chip = modelChip('.model QX NPN(BF=200)', spiceFile('.model QX NPN(BF=200)').found[0]!);
+    const { item } = chipItem('qx', chip);
+    const project: Project = { ...alone('arduino/uno-r3'), chips: { qx: chip } };
+    project.items.push({ uid: 'q', item: 'own/qx', at: [200, 0], rot: 0 });
+    const { files, notes } = toWokwi(project, new Map([...items, ['own/qx', item!]]), runsSketches);
+    expect([...files.keys()].filter((f) => f.startsWith('qx'))).toEqual([]);
+    expect(readWokwi(files.get('diagram.json') as string)!.parts).toHaveLength(1);
+    expect(notes.map((n) => n.en).join(' ')).toContain('stayed behind: QX');
   });
 });

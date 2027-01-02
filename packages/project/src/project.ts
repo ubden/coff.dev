@@ -1,9 +1,13 @@
 import { place, type Item, type Pin, type Point, type PropValues } from '@coff/catalog';
+import { readBends, WAYS, type Bends, type Way } from './bends.ts';
 import { readDrive, type Drive } from './drive.ts';
 import { FEEDS, type Feed } from './feed.ts';
 import { readChips, type ChipFiles } from './own-form.ts';
 import { readCard, type CardFile } from './card.ts';
 import { OTHER_LANGUAGES, readFiles, readLibraries, type OtherLanguage, type OwnLibrary, type ProgramFile } from './files.ts';
+import { readOptions, type Options } from './options.ts';
+import { readScene, type Scene } from './scene.ts';
+import { readScope, type Scope } from './scope.ts';
 
 export type Turn = 0 | 90 | 180 | 270;
 
@@ -24,6 +28,12 @@ export interface Placed {
   files?: ProgramFile[];
   /** Files that lie on this memory card when the power comes on. */
   stored?: CardFile[];
+  /** What its program saves is still there after the power was off and the project was closed. On a card, `stored` holds it. */
+  keeps?: true;
+  /** What the program of this board saved, or the time of this clock. Only together with `keeps`. */
+  kept?: CardFile[];
+  /** How the board is set before a program goes onto it: clock, memory, how the flash is shared. Only what differs from the usual. */
+  options?: Options;
   /** Language of the program. Without it, it is an Arduino sketch. */
   language?: OtherLanguage;
   /** What the USB socket of a board is plugged into. Without it the circuit decides: a board with a battery on its input has no cable. */
@@ -39,6 +49,10 @@ export interface Wire {
   from: End;
   to: End;
   color: WireColor;
+  /** How it lies. Without it, like the other wires of the desk. */
+  way?: Way;
+  /** Corners that somebody set by hand. Without them a wire in straight lines finds its way by itself. */
+  bends?: Bends;
 }
 
 export const WIRE_COLORS = ['red', 'black', 'yellow', 'green', 'blue', 'orange', 'purple', 'white'] as const;
@@ -50,12 +64,18 @@ export interface Project {
   name: string;
   items: Placed[];
   wires: Wire[];
+  /** How wires lie that say nothing themselves. Without it they hang in a curve. */
+  way?: Way;
   /** The circuit is a robot, and this is where it drives. */
   drive?: Drive;
+  /** The circuit works in an everyday place, and this is which one. */
+  scene?: Scene;
   /** Chips of one's own, by the name that stands behind `own/` in the items. */
   chips?: Record<string, ChipFiles>;
   /** Libraries that are not built in. The programs of all boards can use them. */
   libraries?: OwnLibrary[];
+  /** How the oscilloscope is set. */
+  scope?: Scope;
 }
 
 /** Items by catalogue id. */
@@ -232,10 +252,31 @@ export function joinWires(project: Project, joint: Item, from: End, onto: string
   if (!wire || !pin) return project;
   const uid = freshId(project, 'i');
   const placed: Placed = { uid, item: joint.id, at: [round(at[0] - pin.at[0]), round(at[1] - pin.at[1])], rot: 0 };
-  let next: Project = { ...project, items: [...project.items, placed], wires: project.wires.map((w) => (w === wire ? { ...w, to: [uid, pin.id] } : w)) };
-  for (const end of [wire.to, from]) next = { ...next, wires: [...next.wires, { id: freshId(next, 'w'), from: [uid, pin.id], to: end, color: wire.color }] };
+  let next: Project = { ...project, items: [...project.items, placed], wires: project.wires.map((w) => (w === wire ? { ...withoutBends(w), to: [uid, pin.id] } : w)) };
+  for (const end of [wire.to, from]) next = { ...next, wires: [...next.wires, { id: freshId(next, 'w'), from: [uid, pin.id], to: end, color: wire.color, ...(wire.way && { way: wire.way }) }] };
   return next;
 }
+
+/** The same wire looking for its own way again. */
+export function withoutBends(wire: Wire): Wire {
+  const { bends: _, ...rest } = wire;
+  return rest;
+}
+
+/** The same circuit with these wires, or all of them, in this way. What was pulled by hand is kept as long as the lines are straight. */
+export function laid(project: Project, way: Way, ids?: ReadonlySet<string>): Project {
+  const { way: _, ...rest } = project;
+  const common = ids ? (project.way ?? 'curve') : way;
+  const wires = project.wires.map((w) => {
+    if (ids && !ids.has(w.id)) return w;
+    const { way: _own, bends, ...bare } = w;
+    return { ...bare, ...(way !== common && { way }), ...(bends && way === 'square' && { bends }) };
+  });
+  return { ...rest, wires, ...(common !== 'curve' && { way: common }) };
+}
+
+/** All wires in straight lines, each one finding its way anew around what lies there now. */
+export const tidied = (project: Project): Project => laid({ ...project, wires: project.wires.map(withoutBends) }, 'square');
 
 /** Short id that is not used in the project yet. */
 export function freshId(project: Project, prefix: string): string {
@@ -270,6 +311,9 @@ export function readProject(text: string): Project {
     if (i.language !== undefined && !OTHER_LANGUAGES.includes(i.language)) throw new Error('structure');
     if (i.files !== undefined) i.files = readFiles(i.files);
     if (i.stored !== undefined) i.stored = readCard(i.stored);
+    if (i.keeps !== true) delete i.keeps;
+    if (i.kept !== undefined) i.kept = readCard(i.kept);
+    if (i.options !== undefined) i.options = readOptions(i.options);
     if (i.feed !== undefined && !FEEDS.includes(i.feed)) throw new Error('structure');
     if (i.props !== undefined && (typeof i.props !== 'object' || i.props === null || Array.isArray(i.props))) throw new Error('structure');
     if (i.keys !== undefined && (typeof i.keys !== 'object' || i.keys === null || Object.values(i.keys).some((k) => typeof k !== 'string'))) throw new Error('structure');
@@ -279,7 +323,7 @@ export function readProject(text: string): Project {
     if (![w?.from, w?.to].every((end) => Array.isArray(end) && typeof end[1] === 'string')) throw new Error('structure');
     return uids.has(w.from[0]) && uids.has(w.to[0]);
   });
-  const project: Project = { format: 1, name: data.name, items: data.items, wires: [], ...(data.drive !== undefined && { drive: readDrive(data.drive) }), ...(data.chips !== undefined && { chips: readChips(data.chips) }), ...(data.libraries !== undefined && { libraries: readLibraries(data.libraries) }) };
+  const project: Project = { format: 1, name: data.name, items: data.items, wires: [], ...(data.way !== undefined && WAYS.includes(data.way) && { way: data.way }), ...(data.drive !== undefined && { drive: readDrive(data.drive) }), ...(data.scene !== undefined && { scene: readScene(data.scene) }), ...(data.chips !== undefined && { chips: readChips(data.chips) }), ...(data.libraries !== undefined && { libraries: readLibraries(data.libraries) }), ...(data.scope !== undefined && { scope: readScope(data.scope) }) };
   const ids = new Set(uids);
   const given = new Set<unknown>(wires.map((w) => w.id));
   let n = 0;
@@ -292,7 +336,7 @@ export function readProject(text: string): Project {
     const own = typeof w.id === 'string' && !ids.has(w.id);
     const id = own ? w.id : fresh();
     ids.add(id);
-    project.wires.push({ id, from: w.from, to: w.to, color: WIRE_COLORS.includes(w.color) ? w.color : 'green' });
+    project.wires.push({ id, from: w.from, to: w.to, color: WIRE_COLORS.includes(w.color) ? w.color : 'green', ...(WAYS.includes(w.way!) && { way: w.way! }), ...(w.bends !== undefined && { bends: readBends(w.bends, ROOM.away) }) });
   }
   return project;
 }

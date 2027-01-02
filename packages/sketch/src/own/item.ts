@@ -1,5 +1,5 @@
 import { controlValue, isOwn, type Control, type Item, type Lang, type Pin, type PinKind } from '@coff/catalog';
-import { chipItem, stampOf, startsAt, type ChipFiles, type Mistake, type Project } from '@coff/project';
+import { chipItem, isModelChip, readSpice, stampOf, startsAt, type ChipFiles, type Mistake, type Project } from '@coff/project';
 import type { Problem } from '../problem.ts';
 import { readProgram } from './chip.ts';
 import { MODE, Runner } from './run.ts';
@@ -31,6 +31,12 @@ export function ownItem(name: string, chip: ChipFiles, lang: Lang = 'en'): OwnIt
 
 function make(name: string, chip: ChipFiles, lang: Lang): OwnItem {
   const { item, mistakes } = chipItem(name, chip, lang);
+  // The model of a maker has no program. What cannot be worked out in it is told like a mistake of one.
+  if (isModelChip(chip)) {
+    const said = item?.own?.model ? readSpice(chip.program, item.own.model.name).mistakes : [];
+    const problem = said.find((m) => !m.note);
+    return { mistakes, warnings: said.filter((m) => m !== problem), ...(problem && { problem }), ...(item && { item }) };
+  }
   const { code, problem, warnings } = readProgram(chip.program);
   if (!item) return { mistakes, warnings, ...(problem && { problem }) };
   if (!code) return { item, mistakes, warnings, problem };

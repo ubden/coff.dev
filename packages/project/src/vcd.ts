@@ -1,4 +1,4 @@
-import type { Trace } from './bench.ts';
+import type { Moments } from './wave.ts';
 
 /** A wire of a recording: what it is called, and its volts at each place of it. */
 export interface Recorded {
@@ -24,7 +24,7 @@ const plain = (name: string): string =>
  * The recording as a VCD file, which programs for logic analysers open. Every wire is there twice: with its volts, and
  * as 0 and 1.
  */
-export function toVcd(trace: Trace, wires: readonly Recorded[], from: number, to: number): string {
+export function toVcd(trace: Moments, wires: readonly Recorded[], from: number, to: number): string {
   const first = Math.max(0, trace.find(from) - 1);
   const last = Math.min(trace.length - 1, trace.find(to));
   const zero = trace.length ? Math.max(from, trace.time(first)) : 0;

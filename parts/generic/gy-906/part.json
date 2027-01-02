@@ -36,7 +36,7 @@
     "supplyVoltsMax": {"value": 5, "source": "proto", "where": "Text on the regulator: up to 6 V max on the VIN pin though 5 V is typical", "when": {"tr": "Kullanılacak gerilim. Regülatörün kesin üst sınırı 6 V.", "en": "The voltage to use. The absolute limit of the regulator is 6 V."}},
     "supplyMilliamps": {"value": 1.3, "source": "melexis", "where": "Table 6, page 9, electrical operating conditions of the 3 V version, supply current, typical 1.3 mA, max 2.5 mA", "when": {"tr": "Yalnız sensör. Regülatörün payı eklenmemiştir.", "en": "The sensor alone. The share of the regulator is not included."}}
   },
-  "i2c": {"addresses": ["0x5a"], "source": "melexis"},
+  "i2c": {"addresses": ["0x5a"], "ohms": 4700, "source": "melexis"},
   "senses": [{"id": "target"}, {"id": "celsius"}],
   "works": {"as": "mlx90614", "source": "melexis", "where": "Tables 8, 14 and 15, memory addresses and commands; section 4.1.4, SMBus words with the check byte"},
   "guide": [

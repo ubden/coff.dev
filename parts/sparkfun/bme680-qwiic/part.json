@@ -65,7 +65,7 @@
     "supplyVoltsMax": {"value": 3.6, "source": "hookup", "where": "Hardware Overview: VDD 1.71V to 3.6V", "when": {"tr": "3V3 pini için, çalışma aralığının üst ucu. Kartta regülatör yok, 5 V verme.", "en": "For the 3V3 pin, upper end of the working range. There is no regulator, do not give it 5 V."}},
     "supplyMilliamps": {"value": 12, "source": "datasheet", "where": "Table 2, supply current of the gas sensor with the heater at 320 °C in constant operation, typical 12 mA, max 13 mA", "when": {"tr": "Yalnız çip, gaz için ısınırken. Güç ışığı bunun içinde değildir.", "en": "The chip alone while it heats for the gas value. The power light is not included."}}
   },
-  "i2c": {"addresses": ["0x77", "0x76"], "leg": {"pin": "MISO", "ground": "0x76", "plus": "0x77"}, "source": "hookup"},
+  "i2c": {"addresses": ["0x77", "0x76"], "leg": {"pin": "MISO", "ground": "0x76", "plus": "0x77"}, "ohms": 4700, "source": "hookup"},
   "senses": [
     {"id": "celsius"},
     {"id": "humidity"},

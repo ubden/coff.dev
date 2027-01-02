@@ -55,7 +55,7 @@
     "inputHighVoltsMin": {"value": 3.5, "ofSupply": 0.7, "source": "datasheet", "where": "Recommended operating conditions, logic 1 input SDA, SCL: min 0.7 x VCC", "when": {"tr": "VIN 5 V iken. VIN 3,3 V iken yaklaşık 2,3 V yeter.", "en": "With VIN at 5 V. With VIN at 3.3 V about 2.3 V is enough."}},
     "ioVoltsMax": {"value": 5, "ofSupply": 1, "source": "datasheet", "where": "Recommended operating conditions, logic 1 input SDA, SCL: max VCC + 0.3 V", "when": {"tr": "SCL ve SDA için, VIN 5 V iken. Sinyal VIN'den yüksek olmasın.", "en": "For SCL and SDA with VIN at 5 V. The signal should not be higher than VIN."}}
   },
-  "i2c": {"addresses": ["0x68"], "source": "datasheet"},
+  "i2c": {"addresses": ["0x68"], "ohms": 10000, "source": "datasheet"},
   "senses": [{"id": "celsius"}],
   "works": {"as": "ds3231", "pins": {"out": "SQW"}, "source": "datasheet", "where": "Figure 1, Timekeeping Registers; Control Register and Status Register; Temperature Registers"},
   "guide": [

@@ -1,0 +1,25 @@
+/* Additions to the cards on the right side of the desk */
+.more-like a, .more-like .links a { display: block; padding: 6px 8px; margin: 0 -8px; border-radius: 7px; color: var(--text); text-decoration: none; }
+.more-like a:hover { background: var(--raised); color: var(--pick); }
+.more-like .quiet a { display: inline-block; color: var(--pick); }
+.pin-wire .button { justify-self: start; }
+.pin-wire [role='status'] { min-height: 20px; margin: 0; }
+.switch.wire-ways { width: max-content; margin: 0; }
+.wire-ways + .quiet { margin-top: 8px; }
+.wire-lines ol { margin: 0 0 10px; padding: 0; list-style: none; }
+.wire-lines li { display: flex; align-items: center; gap: 4px; }
+.wire-lines li > button:first-child { flex: 1; min-height: 34px; padding: 4px 8px; border-radius: 7px; text-align: start; font-variant-numeric: tabular-nums; }
+.wire-lines li > button:first-child:is(:hover, :focus-visible) { background: var(--raised); }
+.wire-lines .wire-corner > button:first-child { padding-left: 26px; color: var(--soft); }
+.keeps { margin: 16px 0; padding-top: 14px; border-top: 1px solid var(--edge); }
+.keeps label { display: flex; align-items: center; gap: 12px; font-weight: 500; cursor: pointer; }
+.keeps label input { flex: none; appearance: none; position: relative; width: 38px; height: 22px; margin: 0; border: 1px solid var(--edge-strong); border-radius: 11px; background: var(--deep); cursor: pointer; transition: background 0.15s; }
+.keeps label input::after { content: ''; position: absolute; top: 3px; left: 3px; width: 14px; height: 14px; border-radius: 50%; background: var(--soft); transition: left 0.15s; }
+.keeps label input:checked { background: var(--live); border-color: var(--live); }
+.keeps label input:checked::after { left: 19px; background: var(--panel); }
+.keeps p { margin: 8px 0; }
+.keeps ul { margin: 0 0 10px; padding: 0 0 0 18px; color: var(--soft); font-size: 14px; overflow-wrap: anywhere; }
+.board-options .fields { gap: 16px; }
+.board-options small { color: var(--hint); font-size: 13px; line-height: 1.4; }
+.board-options > .button { margin-top: 12px; }
+@media (prefers-reduced-motion: reduce) { .keeps label input, .keeps label input::after { transition: none; } }

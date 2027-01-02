@@ -370,6 +370,8 @@ const PIO: Class = kind(
 const PIECE = 4096;
 /** What programs have written into the flash, by the number of the piece. It stays when the power is gone. */
 const FLASHES = new Lasting<Map<number, Uint8Array>>();
+/** What a program wrote past the files of this board, piece by piece. */
+export const piecesOf = (board: Pick<Runner['world'], 'net' | 'uid'>): Map<number, Uint8Array> => FLASHES.of(board, () => new Map());
 class Flash extends Instance {
   constructor() {
     super(FLASH);

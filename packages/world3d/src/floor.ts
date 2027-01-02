@@ -1,7 +1,7 @@
 import type { Item, Point } from '@coff/catalog';
 import type { Look } from '@coff/canvas';
 import type { Items, PinSource, Project } from '@coff/project';
-import { fenceOf, PLATES, degrees, radians, STAYS, Turret, TURRET, Walker, Life, type Body, type Eye, type Fit, type Loose, type Place, type Plate, type Pose } from '@coff/robot';
+import { fenceOf, PLATES, degrees, radians, restOf, STAYS, Turret, TURRET, Walker, Life, type Body, type Eye, type Fit, type Loose, type Place, type Plate, type Pose } from '@coff/robot';
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { Cables } from './cables.ts';
@@ -10,14 +10,16 @@ import { FRAMES } from './frames.ts';
 import { block, bulb, candle, canvasPlane, cubeOf, finenessOf, INK, lay, LOOKS, paintFloor, tableTop } from './ground.ts';
 import { Lawn } from './lawn.ts';
 import { Range } from './range.ts';
+import { cargo, Rolling } from './rolling.ts';
 import { planOf, seatAll } from './seats.ts';
 import { Stage } from './stage.ts';
 import { Stance } from './stance.ts';
 import { strandsOf } from './strands.ts';
 import { BRASS, METAL, type Frame } from './workshop.ts';
+import { yardOf } from './yard.ts';
 
 /** Something on the floor that a hand can take. */
-export type Taken = { what: 'robot' } | { what: 'wall' | 'lamp' | 'cube' | 'target'; index: number };
+export type Taken = { what: 'robot' } | { what: 'wall' | 'lamp' | 'cube' | 'target' | 'free'; index: number };
 
 export interface FloorEvents {
   /** An item of the circuit, something on the floor, or nothing. */
@@ -28,10 +30,12 @@ export interface FloorEvents {
   draw(points: Point[]): void;
 }
 
-export type Eyesight = 'free' | 'follow' | 'top';
+export type Eyesight = 'free' | 'follow' | 'top' | 'eyes';
 
 const ACCENT = '#35b8ee';
 const INKS = { pen: '#d9382c', plotter: '#1c3f94' } as const;
+/** Dots of the small picture with which something new gets into a large one. Handing over all of it in every moment is slow. */
+const PATCH = 128;
 /** The fence is lower than it feels, or nobody could look over it. */
 const FENCE = 55;
 /** A room this bright, in lux, is lit as the desk is. */
@@ -55,6 +59,7 @@ const PLATES_OF: Record<Body, THREE.MeshStandardMaterialParameters> = {
   legs: { color: '#eceef0', roughness: 0.5 },
   belt: { color: '#d8b27d', roughness: 0.75 },
   turret: { color: '#d8b27d', roughness: 0.75 },
+  own: {},
 };
 /** How high above the floor a camera that follows looks, and how much it takes in. */
 const GAZE: Partial<Record<Body, readonly [up: number, radius: number]>> = { arm: [90, 260], turret: [90, 260], belt: [40, 380], balance: [90, 260], hand: [140, 260], plotter: [20, 200] };
@@ -82,6 +87,8 @@ export class Floor extends Stage {
   /** What nods with the head of a turret. */
   private readonly crown = new THREE.Group();
   private readonly loose = new THREE.Group();
+  /** A load on the robot. */
+  private readonly freight = new THREE.Group();
   private readonly deck = new Cast(this.materials);
   private readonly eyes = new Cast(this.materials);
   private readonly tips = new Cast(this.materials);
@@ -92,6 +99,7 @@ export class Floor extends Stage {
   private readonly path = canvasPlane();
   private readonly stance = new Stance();
   private readonly range = new Range();
+  private readonly rolling = new Rolling();
   private readonly lawn = new Lawn();
   private readonly ball = new THREE.Mesh(new THREE.SphereGeometry(30, 32, 20), new THREE.MeshBasicMaterial({ color: '#ffe08a', toneMapped: false }));
   /** How many millimetres of the trail one dot shows. */
@@ -109,8 +117,12 @@ export class Floor extends Stage {
   private source: PinSource | null = null;
   private stop: (() => void) | null = null;
   private seen = { marks: -1, count: 0 };
+  private readonly patch = Object.assign(document.createElement('canvas'), { width: PATCH, height: PATCH });
+  private readonly news = new THREE.CanvasTexture(this.patch);
   private sight: Eyesight = 'free';
   private last = new THREE.Vector3();
+  /** What has the frame around it. */
+  private picked: Taken | null = null;
   private hold: { pointer: number; taken: Taken; off: Point; moved: boolean } | undefined;
   private stroke: Point[] | undefined;
   /** The next stroke of the pointer draws a line. */
@@ -128,10 +140,10 @@ export class Floor extends Stage {
     this.crown.add(this.tips.group);
     this.crown.position.y = TURRET.up - TURRET.eyes;
     this.head.add(this.eyes.group, this.crown);
-    this.lean.add(this.chassis, this.deck.group, this.head);
+    this.lean.add(this.chassis, this.deck.group, this.head, this.freight);
     this.robot.add(this.lean);
     this.ball.visible = false;
-    this.scene.add(this.ball, this.lawn.plane.mesh, this.paint.mesh, this.path.mesh, this.things, this.loose, this.robot, this.stance.node, this.range.node, this.fans, this.marks);
+    this.scene.add(this.ball, this.lawn.plane.mesh, this.paint.mesh, this.path.mesh, this.things, this.loose, this.rolling.node, this.robot, this.stance.node, this.range.node, this.fans, this.marks);
     this.listen();
     this.open();
   }
@@ -148,12 +160,14 @@ export class Floor extends Stage {
     this.tips.dispose();
     this.cables.dispose();
     this.lawn.dispose();
+    this.news.dispose();
     this.ball.geometry.dispose();
     this.ball.material.dispose();
     this.mechanics?.shop.dispose();
     this.stance.dispose();
     this.range.dispose();
-    for (const group of [this.things, this.loose, this.fans, this.marks, this.chassis]) this.empty(group);
+    this.rolling.clear();
+    for (const group of [this.things, this.loose, this.fans, this.marks, this.chassis, this.freight]) this.empty(group);
     for (const p of [this.paint, this.path]) {
       p.mesh.geometry.dispose();
       p.mesh.material.map!.dispose();
@@ -171,6 +185,7 @@ export class Floor extends Stage {
       if (plan !== this.plan) this.assemble(project, items, fit, place);
       [this.plan, this.wires] = [plan, project.wires];
     }
+    if (place.motion?.load !== this.place?.motion?.load || fit !== this.built) this.pack(fit, place);
     [this.built, this.place] = [fit, place];
     this.mark(picked);
     if (other) this.fit();
@@ -218,7 +233,13 @@ export class Floor extends Stage {
 
   setSight(sight: Eyesight): void {
     this.sight = sight;
+    // Who looks with the eyes of the robot looks where it looks.
+    this.controls.enabled = sight !== 'eyes';
     this.controls.enableRotate = sight !== 'top';
+    this.camera.fov = sight === 'eyes' ? 68 : 32;
+    this.camera.near = sight === 'eyes' ? 4 : 20;
+    this.fans.visible = sight !== 'eyes';
+    this.camera.updateProjectionMatrix();
     this.fit();
   }
 
@@ -228,6 +249,7 @@ export class Floor extends Stage {
     const [w, h] = this.place.size;
     const middle = new THREE.Vector3(w / 2, 0, -h / 2);
     const radius = Math.hypot(w, h) / 2;
+    if (this.sight === 'eyes') return this.lookAhead();
     if (this.sight === 'follow') {
       const { a } = this.life?.robot.pose ?? { a: 0 };
       // From behind and above, as somebody who walks after it. A hand shows its palm.
@@ -240,6 +262,25 @@ export class Floor extends Stage {
     // Over the shoulder of a turret, or nobody would see the faces of its targets.
     else if (this.built?.body === 'turret') this.frameBall(middle, radius * 0.86, new THREE.Vector3(-0.62, 0.7, 0.62));
     else this.frameBall(middle, radius * 0.98, new THREE.Vector3(0, 0.95, 0.75));
+  }
+
+  /** The camera sits over the front of the robot, or on its head when that turns. */
+  private lookAhead(): void {
+    const { built } = this;
+    if (!built) return;
+    this.robot.updateWorldMatrix(true, true);
+    const { front, up: high } = PLATES[built.body];
+    const turns = built.neck !== undefined || built.body === 'turret';
+    const own = built.own && restOf(built.own.robot);
+    const seat = turns ? this.head : this.lean;
+    const eye = turns ? new THREE.Vector3(18, 34, 0) : new THREE.Vector3((own?.front ?? front) + 4, own ? own.top * 0.8 : built.body === 'drone' ? -10 : Math.max(50, high + 24), 0);
+    const ahead = eye.clone().add(new THREE.Vector3(200, built.body === 'drone' ? -170 : -34, 0));
+    this.camera.position.copy(seat.localToWorld(eye));
+    this.controls.target.copy(seat.localToWorld(ahead));
+    this.camera.up.copy(up.clone().applyQuaternion(this.lean.quaternion).applyQuaternion(this.robot.quaternion));
+    this.camera.lookAt(this.controls.target);
+    this.camera.up.copy(up);
+    this.invalidate();
   }
 
   // The floor
@@ -272,6 +313,7 @@ export class Floor extends Stage {
     if (place.open) add(tableTop(place.size));
     else for (const wall of fenceOf(place)) add(block(wall.at, [wall.size[0], FENCE, wall.size[1]], 0, LOOKS.wall, 3));
     place.walls.forEach((wall, index) => add(block(wall.at, [wall.size[0], wall.tall, wall.size[1]], wall.turned ?? 0, LOOKS[wall.look], wall.look === 'wall' ? 2 : 6), { what: 'wall', index }));
+    for (const thing of yardOf(place)) add(thing);
     place.lamps.forEach((lamp, index) => {
       const node = lamp.flame ? candle() : bulb();
       node.position.set(lamp.at[0], 0, -lamp.at[1]);
@@ -300,14 +342,29 @@ export class Floor extends Stage {
     ctx.lineJoin = 'round';
     ctx.lineCap = draws ? 'round' : 'butt';
     ctx.beginPath();
+    const [xs, ys]: [number[], number[]] = [[], []];
     for (let i = first; i < trail.length; i++) {
       const [x, y] = [trail[i]![0] / this.dot, this.path.canvas.height - trail[i]![1] / this.dot];
+      if (more) (xs.push(x), ys.push(y));
       if (i === first || trail[i]![2]) ctx.moveTo(x, y);
       else ctx.lineTo(x, y);
     }
     ctx.stroke();
-    this.path.mesh.material.map!.needsUpdate = true;
+    if (!more || !this.mend(Math.min(...xs) - ctx.lineWidth, Math.min(...ys) - ctx.lineWidth, Math.max(...xs) + ctx.lineWidth, Math.max(...ys) + ctx.lineWidth)) this.path.mesh.material.map!.needsUpdate = true;
     this.seen = { marks: robot.marks, count: trail.length };
+  }
+
+  /** Hands only this piece of the way to the graphics card. False when it is too large for that. */
+  private mend(left: number, top: number, right: number, bottom: number): boolean {
+    const { canvas, mesh } = this.path;
+    if (right - left > PATCH - 2 || bottom - top > PATCH - 2 || canvas.width < PATCH || canvas.height < PATCH) return false;
+    const x = Math.max(0, Math.min(canvas.width - PATCH, Math.floor(left)));
+    const y = Math.max(0, Math.min(canvas.height - PATCH, Math.floor(top)));
+    const ctx = this.patch.getContext('2d')!;
+    ctx.clearRect(0, 0, PATCH, PATCH);
+    ctx.drawImage(canvas, x, y, PATCH, PATCH, 0, 0, PATCH, PATCH);
+    this.renderer.copyTextureToTexture(this.news, mesh.material.map!, null, new THREE.Vector2(x, canvas.height - y - PATCH));
+    return true;
   }
 
   // The robot
@@ -347,7 +404,7 @@ export class Floor extends Stage {
     const { shop } = this.mechanics;
     this.mechanics.show(new Life(fit, place).robot);
     shop.apart(0);
-    this.cables.show(strandsOf(project, items, { root: this.lean, deck: this.deck.group, head: this.head, crown: this.crown, shop, seating, fit, ...(place.open && { leave: edgeOf(place, new Life(fit, place).robot.pose) }) }));
+    this.cables.show(fit.own ? [] : strandsOf(project, items, { root: this.lean, deck: this.deck.group, head: this.head, crown: this.crown, shop, seating, fit, ...(place.open && { leave: edgeOf(place, new Life(fit, place).robot.pose) }) }));
     this.spreadOut();
     this.renderer.shadowMap.needsUpdate = true;
 
@@ -362,6 +419,14 @@ export class Floor extends Stage {
       fan.userData.eye = eye;
       this.fans.add(fan);
     }
+  }
+
+  /** Puts the load of the person onto the robot. */
+  private pack(fit: Fit, place: Place): void {
+    this.empty(this.freight);
+    const { load } = place.motion ?? {};
+    if (load && fit.weight) this.freight.add(...cargo(load, fit.own ? restOf(fit.own.robot).top : PLATES[fit.body].up));
+    this.renderer.shadowMap.needsUpdate = true;
   }
 
   private spreadOut(): void {
@@ -389,6 +454,8 @@ export class Floor extends Stage {
       if (this.apart || STAYS.has(this.built.body)) this.mechanics.shop.apart(this.apart);
     }
     if (this.moveCubes(life.robot.cubes)) moved = true;
+    if (this.rolling.show(life.robot.heap, this.hold?.moved && this.hold.taken.what === 'free' ? this.hold.taken.index : undefined)) moved = true;
+    this.frameIt();
     this.stance.node.visible = !!legs;
     if (legs) this.stance.show(legs);
     const turret = life.robot instanceof Turret ? life.robot : undefined;
@@ -417,6 +484,7 @@ export class Floor extends Stage {
       this.controls.target.add(step);
     }
     this.last.copy(at);
+    if (this.sight === 'eyes') this.lookAhead();
     this.invalidate();
   }
 
@@ -483,22 +551,37 @@ export class Floor extends Stage {
   /** A frame around what is picked on the floor. */
   private mark(picked: Taken | null): void {
     this.empty(this.marks);
+    this.picked = picked;
     if (!picked || picked.what === 'robot' || !this.place) return;
     const color = new THREE.MeshBasicMaterial({ color: ACCENT });
     const wall = picked.what === 'wall' ? this.place.walls[picked.index] : undefined;
     const lamp = picked.what === 'lamp' ? this.place.lamps[picked.index] : undefined;
     const cube = picked.what === 'cube' ? this.life?.robot.cubes[picked.index] : undefined;
-    const [at, size, turned] = wall ? [wall.at, wall.size, wall.turned ?? 0] : lamp ? [lamp.at, [70, 70] as Point, 0] : cube ? [[cube.x, cube.y] as Point, [cube.cube.size, cube.cube.size] as Point, degrees(cube.a)] : [undefined];
+    const free = picked.what === 'free' ? this.life?.robot.heap?.things[picked.index] : undefined;
+    const [at, size, turned] = free ? [[free.x, free.y] as Point, [free.free.size, free.free.size] as Point, degrees(free.a)] : wall ? [wall.at, wall.size, wall.turned ?? 0] : lamp ? [lamp.at, [70, 70] as Point, 0] : cube ? [[cube.x, cube.y] as Point, [cube.cube.size, cube.cube.size] as Point, degrees(cube.a)] : [undefined];
     if (!at || !size) return;
     const node = new THREE.Group();
     node.position.set(at[0], 2, -at[1]);
     node.rotation.y = radians(turned ?? 0);
-    const [w, d] = cube ? [size[0] + 12, size[1] + 12] : [size[0] + 24, size[1] + 24];
+    const [w, d] = cube || free ? [size[0] + 12, size[1] + 12] : [size[0] + 24, size[1] + 24];
     for (const s of [-1, 1]) {
       node.add(new THREE.Mesh(new THREE.BoxGeometry(w, 3, 5), color).translateZ((s * d) / 2));
       node.add(new THREE.Mesh(new THREE.BoxGeometry(5, 3, d), color).translateX((s * w) / 2));
     }
     this.marks.add(node);
+  }
+
+  /** The frame goes along with a thing that rolls away or is pushed. */
+  private frameIt(): void {
+    const [node] = this.marks.children;
+    const { picked } = this;
+    if (!node || !picked || picked.what === 'robot') return;
+    const { heap, cubes } = this.life!.robot;
+    const thing = picked.what === 'free' ? heap?.things[picked.index] : undefined;
+    const at = thing ?? (picked.what === 'cube' ? cubes[picked.index] : undefined);
+    if (!at) return;
+    node.visible = thing?.fell === undefined;
+    [node.position.x, node.position.z, node.rotation.y] = [at.x, -at.y, at.a];
   }
 
   // The hand
@@ -544,7 +627,7 @@ export class Floor extends Stage {
         const to: Point = [at[0] + hold.off[0], at[1] + hold.off[1]];
         if (hold.taken.what !== 'robot') {
           const { what, index } = hold.taken;
-          const node = what === 'target' ? this.range.board(index) : (what === 'cube' ? this.loose : this.things).children.find((c) => c.userData.taken?.what === what && c.userData.taken?.index === index);
+          const node = what === 'target' ? this.range.board(index) : (what === 'cube' ? this.loose : what === 'free' ? this.rolling.node : this.things).children.find((c) => c.userData.taken?.what === what && c.userData.taken?.index === index);
           node?.position.set(to[0], node.position.y, -to[1]);
           this.empty(this.marks);
           this.renderer.shadowMap.needsUpdate = true;
@@ -587,6 +670,10 @@ export class Floor extends Stage {
       const { x, y } = this.life!.robot.cubes[taken.index]!;
       return [x, y];
     }
+    if (taken.what === 'free') {
+      const { x, y } = this.life!.robot.heap!.things[taken.index]!;
+      return [x, y];
+    }
     if (taken.what === 'target') {
       const { x, y } = this.life!.robot.aims[taken.index]!;
       return [x, y];
@@ -600,7 +687,7 @@ export class Floor extends Stage {
   }
 
   private takenAt(e: PointerEvent): Taken | undefined {
-    const [hit] = this.rayAt(e.clientX, e.clientY).intersectObjects([this.things, this.loose, this.range.node, this.robot], true);
+    const [hit] = this.rayAt(e.clientX, e.clientY).intersectObjects([this.things, this.loose, this.rolling.node, this.range.node, this.robot], true);
     for (let o: THREE.Object3D | null = hit?.object ?? null; o; o = o.parent) {
       if (o === this.robot) return { what: 'robot' };
       if (o.userData.taken) return o.userData.taken as Taken;
@@ -610,7 +697,7 @@ export class Floor extends Stage {
 
   /** The item of the circuit that a hand points at. Motors belong to the frame. */
   private itemAt(e: PointerEvent): string | undefined {
-    const [hit] = this.rayAt(e.clientX, e.clientY).intersectObjects([this.things, this.loose, this.range.node, this.robot], true);
+    const [hit] = this.rayAt(e.clientX, e.clientY).intersectObjects([this.things, this.loose, this.rolling.node, this.range.node, this.robot], true);
     for (let o: THREE.Object3D | null = hit?.object ?? null; o; o = o.parent) if (typeof o.userData.uid === 'string') return o.userData.uid;
     return hit && (this.deck.roleAt(hit) ?? this.eyes.roleAt(hit) ?? this.tips.roleAt(hit))?.placed.uid;
   }

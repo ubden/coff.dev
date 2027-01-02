@@ -42,6 +42,12 @@ export interface Check {
   milliamps?: Record<string, Range>;
   /** How often in a second the voltage goes up and down, over the whole time since the last check. */
   hertz?: Record<string, Range>;
+  /** What can be read off the edges at a pin with an oscilloscope: `START 0x27 W ACK 41 ACK STOP`, a part of it, or several parts in this order. */
+  reads?: Record<string, string | string[]>;
+  /** Microseconds in which an I2C or one-wire line climbs from 30 to 70 percent of its height. */
+  climbs?: Record<string, Range>;
+  /** Hours that a battery lasts when everything goes on as it did. */
+  lasts?: Record<string, Range>;
   /** How a servo or step motor stands. */
   degrees?: Record<string, Range>;
   /** Turns of a motor in a minute. Less than nothing is the other way round. */
@@ -188,7 +194,7 @@ export function validateLesson(lesson: Lesson, items: Items): string[] {
   const uids = new Set(lesson.project.items.map((i) => i.uid));
   lesson.check?.forEach((c, i) => {
     if (!(c.run > 0 && c.run <= 60)) bad(`check ${i + 1} has to run for some seconds, 60 at most`);
-    const named = [c.hold, c.lit, c.volts, c.milliamps, c.hertz, c.degrees, c.rpm, c.pulled, c.sounds, c.shows, c.hides, c.drawn].flatMap((o) => Object.keys(o ?? {})).concat(c.changed ?? []);
+    const named = [c.hold, c.lit, c.volts, c.milliamps, c.hertz, c.reads, c.climbs, c.lasts, c.degrees, c.rpm, c.pulled, c.sounds, c.shows, c.hides, c.drawn].flatMap((o) => Object.keys(o ?? {})).concat(c.changed ?? []);
     if (c.clock !== undefined && !isMoment(c.clock)) bad(`check ${i + 1} has the clock "${c.clock}", which is no time such as "2027-03-14T09:30:00Z"`);
     // A phone that only joins a network looks at no page.
     const joins = c.visit?.network !== undefined && c.visit.address === undefined && c.page === undefined;

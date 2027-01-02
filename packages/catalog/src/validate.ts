@@ -259,6 +259,8 @@ function check(data: unknown, folder: string | undefined, problems: string[]): v
         if (!item.i2c.addresses?.includes(address)) bad('i2c', `"${address}" is not in the list of addresses`);
       }
     }
+    const { ohms, bare } = item.i2c;
+    if (ohms !== undefined && (bare || !(ohms >= 300 && ohms <= 200_000))) bad('i2c', '"ohms" is one resistor between 300 and 200000, and a bare part has none');
     cites('i2c', item.i2c.source);
     for (const f of ['I2C SDA', 'I2C SCL']) if (!item.pins.some((p) => p.functions?.includes(f))) bad('i2c', `no pin has the function "${f}"`);
   }

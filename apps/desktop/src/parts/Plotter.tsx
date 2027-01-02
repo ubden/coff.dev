@@ -8,7 +8,7 @@ import { LEADS } from './Meter.tsx';
 import { useNumber } from './numbers.ts';
 
 /** The colours of the meter and three more, in an order in which neighbours can be told apart by everybody. */
-const COLORS = [...LEADS, { dark: '#d28e05', light: '#f2a600' }, { dark: '#e24d8b', light: '#ee7fac' }, { dark: '#0aac23', light: '#008a17' }].slice(0, CURVES);
+const COLORS = [...LEADS.slice(0, 3), { dark: '#d28e05', light: '#f2a600' }, { dark: '#e24d8b', light: '#ee7fac' }, { dark: '#0aac23', light: '#008a17' }].slice(0, CURVES);
 /** Pixels from one printed line to the next. */
 const STEP = 4;
 

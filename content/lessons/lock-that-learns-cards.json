@@ -1,0 +1,693 @@
+{
+ "id": "lock-that-learns-cards",
+ "order": 850,
+ "minutes": 55,
+ "topic": "wireless",
+ "added": "2027-01-01",
+ "title": {
+  "tr": "Kart öğrenen kilit",
+  "en": "A lock that learns cards"
+ },
+ "summary": {
+  "tr": "İçerideki düğmeyi basılı tutup yeni bir kart gösterirsin; kilit onu elektrik kesilse de unutmaz.",
+  "en": "Hold the button inside and show a new card: the lock remembers it, even after a power cut."
+ },
+ "project": {
+  "format": 1,
+  "name": "A lock that learns cards",
+  "items": [
+   {
+    "uid": "esp",
+    "item": "espressif/esp32-devkitc-v4",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     47.9,
+     4.05
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "button",
+    "item": "generic/push-button-6mm",
+    "at": [
+     60.09,
+     27.04
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     75.33,
+     41.33
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 150
+    }
+   },
+   {
+    "uid": "no",
+    "item": "generic/led-5mm",
+    "at": [
+     84.46,
+     23.31
+    ],
+    "rot": 0,
+    "props": {
+     "color": "red"
+    }
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     95.65,
+     41.33
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 150
+    }
+   },
+   {
+    "uid": "yes",
+    "item": "generic/led-5mm",
+    "at": [
+     104.78,
+     23.31
+    ],
+    "rot": 0,
+    "props": {
+     "color": "green"
+    }
+   },
+   {
+    "uid": "reader",
+    "item": "generic/rfid-rc522",
+    "at": [
+     -2.05,
+     -78
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "bolt",
+    "item": "towerpro/sg90",
+    "at": [
+     80.9,
+     -81.95
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "battery",
+    "item": "generic/battery-aa-4",
+    "at": [
+     155.9,
+     0.34
+    ],
+    "rot": 180
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "esp",
+     "3V3"
+    ],
+    "to": [
+     "reader",
+     "3.3V"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "esp",
+     "GND2"
+    ],
+    "to": [
+     "reader",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "reader",
+     "SDA"
+    ],
+    "to": [
+     "esp",
+     "GPIO5"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "reader",
+     "SCK"
+    ],
+    "to": [
+     "esp",
+     "GPIO18"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "reader",
+     "MISO"
+    ],
+    "to": [
+     "esp",
+     "GPIO19"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "reader",
+     "MOSI"
+    ],
+    "to": [
+     "esp",
+     "GPIO23"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "reader",
+     "RST"
+    ],
+    "to": [
+     "esp",
+     "GPIO22"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "esp",
+     "GND3"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "esp",
+     "GPIO16"
+    ],
+    "to": [
+     "bb",
+     "a4"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "a6"
+    ],
+    "to": [
+     "bb",
+     "L-5"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "esp",
+     "GPIO17"
+    ],
+    "to": [
+     "bb",
+     "a10"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "a15"
+    ],
+    "to": [
+     "bb",
+     "L-12"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "esp",
+     "GPIO21"
+    ],
+    "to": [
+     "bb",
+     "a18"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "a23"
+    ],
+    "to": [
+     "bb",
+     "L-19"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "bb",
+     "L-25"
+    ],
+    "to": [
+     "bb",
+     "R-25"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "battery",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "R+24"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "battery",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "R-23"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w18",
+    "from": [
+     "bolt",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "R+17"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w19",
+    "from": [
+     "bolt",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "R-16"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w20",
+    "from": [
+     "bolt",
+     "Signal"
+    ],
+    "to": [
+     "esp",
+     "GPIO4"
+    ],
+    "color": "yellow"
+   }
+  ],
+  "scene": {
+   "place": "door"
+  }
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Kart okuyucu",
+    "en": "The card reader"
+   },
+   "text": {
+    "tr": "RC522 3,3 voltla çalışır, ESP32 de öyle: telleri doğrudan bağlanır. Kartın pili yoktur, gücünü okuyucunun yaydığı manyetik alandan alır. Bu yüzden birkaç santimetreye kadar okunur.",
+    "en": "The RC522 runs on 3.3 volts and so does the ESP32, so their wires join directly. A card has no battery: it takes its power from the magnetic field of the reader. That is why it only works a few centimetres away."
+   },
+   "pins": [
+    [
+     "reader",
+     "3.3V"
+    ],
+    [
+     "reader",
+     "SDA"
+    ],
+    [
+     "reader",
+     "SCK"
+    ],
+    [
+     "reader",
+     "MOSI"
+    ],
+    [
+     "reader",
+     "MISO"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Sürgü ve pili",
+    "en": "The bolt and its batteries"
+   },
+   "text": {
+    "tr": "Servonun kolu sürgüyü iter: 0 derecede kilitli, 90 derecede açık. Gücünü dört AA pilden alır ve eksisi ESP32'nin GND'siyle birleşir.",
+    "en": "The arm of the servo moves the bolt: locked at 0 degrees, open at 90. It runs on four AA batteries, and their minus joins GND of the ESP32."
+   },
+   "pins": [
+    [
+     "bolt",
+     "VCC"
+    ],
+    [
+     "bolt",
+     "Signal"
+    ],
+    [
+     "bolt",
+     "GND"
+    ],
+    [
+     "battery",
+     "+"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Düğmenin iki işi",
+    "en": "Two jobs for one button"
+   },
+   "text": {
+    "tr": "Kısa basış içeridekine kapıyı açar. 3 saniye basılı tutmak öğretme zamanını başlatır: iki lamba birden yanar ve bir sonraki kart kaydedilir. Kayıtlı kartı öğretirsen silinir. Düğme içeride olduğu için dışarıdaki bunu yapamaz.",
+    "en": "A short press opens the door for somebody inside. Holding it for 3 seconds starts the time to teach: both lamps are on and the next card is saved. Teach a card that is known and it is deleted. The button is inside, so nobody outside can do that."
+   },
+   "pins": [
+    [
+     "button",
+     "1"
+    ],
+    [
+     "button",
+     "3"
+    ],
+    [
+     "yes",
+     "A"
+    ],
+    [
+     "no",
+     "A"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Elektrik kesilince de hatırlar",
+    "en": "It remembers without power"
+   },
+   "text": {
+    "tr": "Preferences, kartın numarasını ESP32'nin belleğinde bir adla saklar. Kilidi fişten çekip takınca program baştan başlar, ama kartlar yerindedir.",
+    "en": "Preferences keeps the number of the card under a name in the memory of the ESP32. Pull the plug and put it back: the program starts anew, but the cards are still there."
+   },
+   "pins": [
+    [
+     "esp",
+     "GPIO5"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <SPI.h>\n#include <MFRC522.h>\n#include <Preferences.h>\n#include <ESP32Servo.h>\n\nconst int BUTTON = 16, NO = 17, YES = 21, BOLT = 4;\nconst int LOCKED = 0, OPEN = 90;                 // servonun açıları\nconst unsigned long STAYS_OPEN = 4000;           // ms\nconst unsigned long HOLD = 3000, TEACH = 10000;  // ms\n\nMFRC522 reader(5, 22);                           // SDA, RST\nPreferences cards;\nServo bolt;\n\nunsigned long pressed = 0;                       // 0: düğme boşta\nunsigned long openUntil = 0, teachUntil = 0;\n\nvoid openDoor(const char* words) {\n  openUntil = millis() + STAYS_OPEN;\n  Serial.println(words);\n}\n\nvoid show(const String& card) {\n  bool known = cards.isKey(card.c_str());\n  if (millis() < teachUntil) {\n    teachUntil = 0;\n    if (known) cards.remove(card.c_str());\n    else cards.putBool(card.c_str(), true);\n    Serial.println(known ? \"Kart silindi\" : \"Yeni kart kaydedildi\");\n  } else if (known) {\n    openDoor(\"Hoş geldin\");\n  } else {\n    Serial.println(\"Bu kartı tanımıyorum\");\n  }\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(BUTTON, INPUT_PULLUP);\n  pinMode(NO, OUTPUT);\n  pinMode(YES, OUTPUT);\n  cards.begin(\"cards\");\n  bolt.attach(BOLT, 500, 2400);\n  bolt.write(LOCKED);\n  SPI.begin();\n  reader.PCD_Init();\n}\n\nvoid loop() {\n  if (digitalRead(BUTTON) == LOW) {\n    if (!pressed) pressed = millis();\n    if (millis() - pressed > HOLD && millis() > teachUntil) {\n      teachUntil = millis() + TEACH;\n      Serial.println(\"Yeni kartı göster\");\n    }\n  } else {\n    if (pressed && millis() - pressed < HOLD) openDoor(\"Güle güle\");\n    pressed = 0;\n  }\n\n  if (reader.PICC_IsNewCardPresent() && reader.PICC_ReadCardSerial()) {\n    String card = \"\";\n    for (int i = 0; i < reader.uid.size; i++) card += String(reader.uid.uidByte[i], HEX);\n    show(card);\n    reader.PICC_HaltA();                         // aynı kartı bir kez say\n  }\n\n  bool isOpen = millis() < openUntil;\n  bool teaches = millis() < teachUntil;\n  bolt.write(isOpen ? OPEN : LOCKED);\n  digitalWrite(YES, isOpen || teaches);\n  digitalWrite(NO, !isOpen || teaches);\n  delay(30);\n}\n",
+  "en": "#include <SPI.h>\n#include <MFRC522.h>\n#include <Preferences.h>\n#include <ESP32Servo.h>\n\nconst int BUTTON = 16, NO = 17, YES = 21, BOLT = 4;\nconst int LOCKED = 0, OPEN = 90;                 // angles of the servo\nconst unsigned long STAYS_OPEN = 4000;           // ms\nconst unsigned long HOLD = 3000, TEACH = 10000;  // ms\n\nMFRC522 reader(5, 22);                           // SDA, RST\nPreferences cards;\nServo bolt;\n\nunsigned long pressed = 0;                       // 0: nobody presses\nunsigned long openUntil = 0, teachUntil = 0;\n\nvoid openDoor(const char* words) {\n  openUntil = millis() + STAYS_OPEN;\n  Serial.println(words);\n}\n\nvoid show(const String& card) {\n  bool known = cards.isKey(card.c_str());\n  if (millis() < teachUntil) {\n    teachUntil = 0;\n    if (known) cards.remove(card.c_str());\n    else cards.putBool(card.c_str(), true);\n    Serial.println(known ? \"Card deleted\" : \"New card saved\");\n  } else if (known) {\n    openDoor(\"Welcome\");\n  } else {\n    Serial.println(\"I do not know this card\");\n  }\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(BUTTON, INPUT_PULLUP);\n  pinMode(NO, OUTPUT);\n  pinMode(YES, OUTPUT);\n  cards.begin(\"cards\");\n  bolt.attach(BOLT, 500, 2400);\n  bolt.write(LOCKED);\n  SPI.begin();\n  reader.PCD_Init();\n}\n\nvoid loop() {\n  if (digitalRead(BUTTON) == LOW) {\n    if (!pressed) pressed = millis();\n    if (millis() - pressed > HOLD && millis() > teachUntil) {\n      teachUntil = millis() + TEACH;\n      Serial.println(\"Show the new card\");\n    }\n  } else {\n    if (pressed && millis() - pressed < HOLD) openDoor(\"Goodbye\");\n    pressed = 0;\n  }\n\n  if (reader.PICC_IsNewCardPresent() && reader.PICC_ReadCardSerial()) {\n    String card = \"\";\n    for (int i = 0; i < reader.uid.size; i++) card += String(reader.uid.uidByte[i], HEX);\n    show(card);\n    reader.PICC_HaltA();                         // count the same card only once\n  }\n\n  bool isOpen = millis() < openUntil;\n  bool teaches = millis() < teachUntil;\n  bolt.write(isOpen ? OPEN : LOCKED);\n  digitalWrite(YES, isOpen || teaches);\n  digitalWrite(NO, !isOpen || teaches);\n  delay(30);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Bu kilidi evinin kapısına takar mısın?",
+    "en": "Would you put this lock on the door of your home?"
+   },
+   "answer": {
+    "tr": "Hayır. Program kartın yalnız numarasına bakar ve numara ucuz bir aletle başka bir karta kopyalanabilir. Gerçek kilitler kartla şifreli konuşur. Çekmecen ya da kulüp dolabın için yeter.",
+    "en": "No. The program only looks at the number of the card, and a cheap tool can copy that onto another card. Real locks talk to the card in secret code. It is good enough for a drawer or the cupboard of your club."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "reader": {
+     "sense": {
+      "card": 0
+     }
+    }
+   },
+   "run": 0.6,
+   "degrees": {
+    "bolt": [
+     -1,
+     2
+    ]
+   },
+   "lit": {
+    "no": true,
+    "yes": false
+   }
+  },
+  {
+   "hold": {
+    "reader": {
+     "sense": {
+      "card": 1
+     }
+    }
+   },
+   "run": 0.6,
+   "said": "I do not know this card",
+   "degrees": {
+    "bolt": [
+     -1,
+     2
+    ]
+   }
+  },
+  {
+   "hold": {
+    "reader": {
+     "sense": {
+      "card": 0
+     }
+    },
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 3.3,
+   "said": "Show the new card",
+   "lit": {
+    "no": true,
+    "yes": true
+   }
+  },
+  {
+   "hold": {
+    "reader": {
+     "sense": {
+      "card": 1
+     }
+    },
+    "button": {}
+   },
+   "run": 0.6,
+   "said": "New card saved",
+   "unsaid": "Goodbye",
+   "lit": {
+    "yes": false
+   }
+  },
+  {
+   "hold": {
+    "reader": {
+     "sense": {
+      "card": 0
+     }
+    }
+   },
+   "run": 0.3
+  },
+  {
+   "hold": {
+    "reader": {
+     "sense": {
+      "card": 1
+     }
+    }
+   },
+   "run": 0.8,
+   "said": "Welcome",
+   "degrees": {
+    "bolt": [
+     88,
+     92
+    ]
+   },
+   "lit": {
+    "yes": true,
+    "no": false
+   }
+  },
+  {
+   "hold": {
+    "reader": {
+     "sense": {
+      "card": 0
+     }
+    }
+   },
+   "run": 4.2,
+   "degrees": {
+    "bolt": [
+     -1,
+     2
+    ]
+   },
+   "lit": {
+    "yes": false,
+    "no": true
+   }
+  },
+  {
+   "hold": {
+    "esp": {
+     "pressed": [
+      "RESET"
+     ]
+    }
+   },
+   "run": 0.2
+  },
+  {
+   "hold": {
+    "esp": {},
+    "reader": {
+     "sense": {
+      "card": 0
+     }
+    }
+   },
+   "run": 1
+  },
+  {
+   "hold": {
+    "reader": {
+     "sense": {
+      "card": 1
+     }
+    }
+   },
+   "run": 0.8,
+   "said": "Welcome",
+   "degrees": {
+    "bolt": [
+     88,
+     92
+    ]
+   }
+  },
+  {
+   "hold": {
+    "reader": {
+     "sense": {
+      "card": 0
+     }
+    }
+   },
+   "run": 4.2,
+   "degrees": {
+    "bolt": [
+     -1,
+     2
+    ]
+   }
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.3
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 0.5,
+   "said": "Goodbye",
+   "degrees": {
+    "bolt": [
+     88,
+     92
+    ]
+   }
+  }
+ ]
+}

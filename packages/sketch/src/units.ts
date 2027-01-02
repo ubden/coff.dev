@@ -1,4 +1,4 @@
-import { byFileName, kindOf, layoutOf, type OwnLibrary, type ProgramFile } from '@coff/project';
+import { byFileName, isBuilt, kindOf, layoutOf, type Options, type OwnLibrary, type ProgramFile } from '@coff/project';
 import { fileOf, MOST_FILES, reach, wayFrom } from './files.ts';
 import { lex, type Lexed, type Shelf, type Token } from './lex.ts';
 import { closest, fail, type Spot } from './problem.ts';
@@ -9,6 +9,8 @@ export interface More {
   files?: readonly ProgramFile[] | undefined;
   /** Libraries of the person. Those for the other language are passed over. */
   libraries?: readonly OwnLibrary[] | undefined;
+  /** What is set for the board, see options.ts. */
+  options?: Options | undefined;
   /** Reads the functions of libraries as well that nobody calls, to find out what in them does not work here. */
   whole?: boolean;
   /** When the program is built, in seconds since 1970, for a run that has to go the same way every day. Its day and hour are those of Greenwich. */
@@ -115,7 +117,7 @@ export function join(code: string, more: More, macros: Record<string, string>, b
     },
   };
 
-  const compiled = (name: string): boolean => kindOf(name) === 'source' && (!name.includes('/') || (folders ? /^(src|main|components)\//.test(name) : name.startsWith('src/')));
+  const compiled = (name: string): boolean => kindOf(name) === 'source' && isBuilt(name, folders);
   const units: Unit[] = [];
   const tokens: Token[] = [];
   const known = new Set<string>();
@@ -144,7 +146,7 @@ export function join(code: string, more: More, macros: Record<string, string>, b
     for (const f of lexed.files) files.add(f);
   };
 
-  add([0, ...own.flatMap((f, i) => (kindOf(f.name) === 'sketch' && !f.name.includes('/') ? [i + 1] : []))]);
+  add([0, ...own.flatMap((f, i) => (kindOf(f.name) === 'sketch' && isBuilt(f.name) ? [i + 1] : []))]);
   for (const [i, f] of own.entries()) if (compiled(f.name)) add([i + 1]);
   // A library may bring further ones along.
   for (const [library, { sources }] of used) for (const s of sources) if (place.has(`${LIBRARY_FOLDER}${library.name}/${s}`)) add([place.get(`${LIBRARY_FOLDER}${library.name}/${s}`)!]);

@@ -1,8 +1,13 @@
 import type { Format } from './uart.ts';
 
-/** Messages that are kept, and bytes of each. */
-const KEEP = 400;
-const ROOM = 64;
+/** Messages that are kept, and bytes of each: the screen of an oscilloscope draws them all. */
+const KEEP = 2000;
+const ROOM = 256;
+/** Signals of a one-wire line that are kept of one message: a reset and the bits of its bytes. */
+const SLOTS = 8 * ROOM + 1;
+
+/** One-wire: the long signal at the beginning with or without an answer, and the bits that the board writes and reads. */
+export type Slot = 'reset' | 'alone' | 'write 0' | 'write 1' | 'read 0' | 'read 1';
 
 /** What went over the wires at once, between a board and whoever answered. */
 export interface Message {
@@ -10,7 +15,7 @@ export interface Message {
   n: number;
   /** Second at which it began. */
   at: number;
-  bus: 'i2c' | 'spi' | 'uart';
+  bus: 'i2c' | 'spi' | 'uart' | 'onewire' | 'lights';
   /** Who speaks: the board, or the part that sends over a serial line. */
   from: string;
   /** Pins of the speaker by what they carry, for example SDA: A4. */
@@ -32,9 +37,17 @@ export interface Message {
   back: number[];
   /** All bytes, also those that are not kept. */
   count: number;
+  /** When bytes did not follow each other at once: the second at which the byte of this number began. The first one begins with the message. */
+  later?: [byte: number, at: number][];
+  /** I2C: the board keeps the lines for its next message. There is no STOP between the two. */
+  stays?: true;
+  /** SPI: how the clock runs, 0 to 3. */
+  mode?: number;
+  /** One-wire: every signal with the second at which it began. */
+  slots?: [what: Slot, at: number][];
 }
 
-type Head = Omit<Message, 'n' | 'sent' | 'back' | 'count'>;
+export type Head = Omit<Message, 'n' | 'sent' | 'back' | 'count'>;
 
 /** Listens to every message on the desk. */
 export class Tap {
@@ -44,6 +57,10 @@ export class Tap {
   /** Bytes that still belong to the last message arrive before this second. */
   private until = -1;
   private open = '';
+  private readonly keep: number;
+  constructor(keep = KEEP) {
+    this.keep = keep;
+  }
 
   /** One message of its own. */
   note(head: Head, sent: ArrayLike<number>, back: ArrayLike<number> = []): void {
@@ -61,10 +78,45 @@ export class Tap {
     if (last && key === this.open && head.at <= this.until) {
       for (let i = 0; i < sent.length && last.sent.length < ROOM; i++) last.sent.push(sent[i]!);
       for (let i = 0; i < back.length && last.back.length < ROOM; i++) last.back.push(back[i]!);
+      // A break shows on the line.
+      if (head.at > this.until - gap + 1e-9 && (last.later?.length ?? 0) < ROOM) (last.later ??= []).push([last.count, head.at]);
       last.count += count;
     } else this.begin(head, sent, back, count);
     this.open = key;
     this.until = end + gap;
+  }
+
+  /** One-wire: a signal that lasts so many seconds. A reset begins a new message. */
+  slot(head: Head, what: Slot, lasts: number): void {
+    const key = `onewire ${head.from} ${Object.values(head.pins).join()}`;
+    let last = this.messages.at(-1);
+    const first = what === 'reset' || what === 'alone';
+    // Nobody takes longer between two bits of one exchange.
+    if (first || !last?.slots || key !== this.open || head.at > this.until) {
+      this.begin(head, [], [], 0);
+      last = this.messages.at(-1)!;
+      last.slots = [];
+      this.open = key;
+      this.bits = [];
+    }
+    this.until = head.at + lasts + 0.01;
+    if (last.slots!.length < SLOTS) last.slots!.push([what, head.at]);
+    if (first) return;
+    this.bits.push(what);
+    if (this.bits.length < 8) return;
+    // The smallest bit comes first. A byte of which the board reads at least a part came from the other side.
+    const byte = this.bits.reduce((sum, b, i) => sum | (Number(b.endsWith('1')) << i), 0);
+    const list = this.bits.some((b) => b.startsWith('read')) ? last.back : last.sent;
+    if (list.length < ROOM) list.push(byte);
+    last.count++;
+    this.bits = [];
+  }
+  private bits: Slot[] = [];
+
+  /** The last message goes on without a STOP. */
+  stay(): void {
+    const last = this.messages.at(-1);
+    if (last?.bus === 'i2c') last.stays = true;
   }
 
   /** A pin like chip select moved: what comes now is something new. */
@@ -80,6 +132,6 @@ export class Tap {
   private begin(head: Head, sent: ArrayLike<number>, back: ArrayLike<number>, count: number): void {
     const some = (list: ArrayLike<number>) => Array.from({ length: Math.min(ROOM, list.length) }, (_, i) => list[i]!);
     this.messages.push({ ...head, n: this.heard++, sent: some(sent), back: some(back), count });
-    if (this.messages.length > KEEP) this.messages.splice(0, this.messages.length - KEEP);
+    if (this.messages.length > this.keep) this.messages.splice(0, this.messages.length - this.keep);
   }
 }

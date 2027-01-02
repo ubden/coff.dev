@@ -52,7 +52,7 @@
     "supplyVoltsMax": {"value": 5.5, "source": "datasheet", "where": "Recommended Operating Conditions, V+ supply voltage max 5.5 V", "when": {"tr": "VIN pini için, çalışma aralığının üst ucu.", "en": "For the VIN pin, upper end of the working range."}},
     "supplyMilliamps": {"value": 0.135, "source": "datasheet", "where": "Electrical Characteristics, quiescent current during active conversion, typical 135 µA (max 220 µA)", "when": {"tr": "Yalnız çip ölçüm yaparken. Karttaki güç ışığı birkaç miliamper daha çeker.", "en": "The chip alone while it measures. The power light on the board takes a few milliamps more."}}
   },
-  "i2c": {"addresses": ["0x48", "0x49", "0x4a", "0x4b"], "leg": {"pin": "ADDR", "ground": "0x48", "plus": "0x49", "sda": "0x4a", "scl": "0x4b"}, "source": "datasheet"},
+  "i2c": {"addresses": ["0x48", "0x49", "0x4a", "0x4b"], "leg": {"pin": "ADDR", "ground": "0x48", "plus": "0x49", "sda": "0x4a", "scl": "0x4b"}, "ohms": 10000, "source": "datasheet"},
   "senses": [{"id": "celsius", "min": -55, "max": 150, "source": "datasheet"}],
   "works": {"as": "tmp117", "pins": {"out": "INT"}, "source": "datasheet", "where": "Section 7.6 (register map) and 7.3 to 7.4 (modes, alert)"},
   "guide": [

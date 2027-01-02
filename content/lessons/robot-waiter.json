@@ -1,0 +1,531 @@
+{
+ "id": "robot-waiter",
+ "order": 854,
+ "minutes": 60,
+ "level": "advanced",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Garson robot",
+  "en": "Robot waiter"
+ },
+ "summary": {
+  "tr": "Yüksek bir tepsiyi devirmeden taşır; pilleri yorulsa da hızı değişmez.",
+  "en": "Carries a high tray without tipping over, and keeps its speed when the batteries get tired."
+ },
+ "project": {
+  "format": 1,
+  "name": "Robot waiter",
+  "items": [
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     25
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "driver",
+    "item": "generic/l298n-module",
+    "at": [
+     14,
+     -62
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "left",
+    "item": "dfrobot/fit0016-gearmotor",
+    "at": [
+     -64,
+     -92
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "right",
+    "item": "dfrobot/fit0016-gearmotor",
+    "at": [
+     86,
+     -92
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "cells",
+    "item": "generic/battery-holder-18650-2s",
+    "at": [
+     -128,
+     -14
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "block",
+    "item": "generic/battery-9v",
+    "at": [
+     -80,
+     62
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     4,
+     100
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     16.19,
+     116.96
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 10000
+    }
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     26.35,
+     119.5
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 10000
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "left",
+     "M1"
+    ],
+    "to": [
+     "driver",
+     "OUT1"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "left",
+     "M2"
+    ],
+    "to": [
+     "driver",
+     "OUT2"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "right",
+     "M1"
+    ],
+    "to": [
+     "driver",
+     "OUT3"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "right",
+     "M2"
+    ],
+    "to": [
+     "driver",
+     "OUT4"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "cells",
+     "+"
+    ],
+    "to": [
+     "driver",
+     "12V"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "cells",
+     "-"
+    ],
+    "to": [
+     "driver",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "driver",
+     "GND"
+    ],
+    "to": [
+     "uno",
+     "GND1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "block",
+     "+"
+    ],
+    "to": [
+     "uno",
+     "VIN"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "block",
+     "-"
+    ],
+    "to": [
+     "uno",
+     "GND3"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "driver",
+     "IN1"
+    ],
+    "to": [
+     "uno",
+     "D9"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "driver",
+     "IN2"
+    ],
+    "to": [
+     "uno",
+     "D10"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "driver",
+     "IN3"
+    ],
+    "to": [
+     "uno",
+     "D6"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "driver",
+     "IN4"
+    ],
+    "to": [
+     "uno",
+     "D5"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "cells",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "j4"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "bb",
+     "j8"
+    ],
+    "to": [
+     "uno",
+     "A0"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "bb",
+     "j12"
+    ],
+    "to": [
+     "uno",
+     "GND2"
+    ],
+    "color": "black"
+   }
+  ],
+  "drive": {
+   "place": "room",
+   "start": [
+    420,
+    750,
+    0
+   ],
+   "motion": {
+    "load": {
+     "grams": 800,
+     "high": 450
+    },
+    "cells": {
+     "left": 100,
+     "faster": 300
+    }
+   }
+  }
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Pili ölç",
+    "en": "Measure the batteries"
+   },
+   "text": {
+    "tr": "Motorlar ve sürücü ilk robot arabadaki gibi bağlı, ama gücü iki 18650 lityum pil verir; artısını eksisine hiç değdirme. Pillerin artısı iki 10 kΩ dirençten de geçer: ortadaki noktada yarısı, en çok 4,2 V olur. A0 bunu güvenle ölçer.",
+    "en": "The motors and the driver are wired as in the first robot car, but two lithium cells of the size 18650 give the power; never let their plus touch the minus. The plus also goes through two resistors of 10 kΩ. The point between them has half of the voltage, 4.2 V at most, which A0 can measure safely."
+   },
+   "pins": [
+    [
+     "cells",
+     "+"
+    ],
+    [
+     "r1",
+     "1"
+    ],
+    [
+     "r1",
+     "2"
+    ],
+    [
+     "r2",
+     "1"
+    ],
+    [
+     "r2",
+     "2"
+    ],
+    [
+     "uno",
+     "A0"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Motora hep aynı gerilim",
+    "en": "The same volts for the motors"
+   },
+   "text": {
+    "tr": "Dolu piller 8,4 V verir, yorulunca 7 V'un altına iner; sürücüde 1,9 V kadarı kaybolur. Program motorlara hep 4,5 V düşsün diye analogWrite sayısını pile göre seçer. ENA ve ENB üstündeki iki küçük köprü bu devrede takılı kalır.",
+    "en": "Full cells give 8.4 V and sink below 7 V when they get tired, and about 1.9 V get lost in the driver. The program picks the numbers for analogWrite so that 4.5 V are always left for the motors. The two small bridges on ENA and ENB stay on in this circuit."
+   },
+   "pins": [
+    [
+     "uno",
+     "D9"
+    ],
+    [
+     "uno",
+     "D10"
+    ],
+    [
+     "uno",
+     "D6"
+    ],
+    [
+     "uno",
+     "D5"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Yavaş kalk, yavaş dön",
+    "en": "Start and turn back gently"
+   },
+   "text": {
+    "tr": "800 gramlık tepsi 45 cm yukarıda durur, bu yüzden robotun ağırlık merkezi yüksektir. Hızlı giderken birden geri dönerse tepsi ilerlemek ister ve robot devrilir. go işlevi hızı her 20 ms'de yalnız biraz değiştirir.",
+    "en": "The tray with its 800 grams stands 45 cm up, so the centre of the weight is high. When the robot suddenly goes back, the tray wants to go on and the robot falls over. The function go changes the speed by only a little every 20 ms."
+   }
+  },
+  {
+   "title": {
+    "tr": "Dene",
+    "en": "Try it"
+   },
+   "text": {
+    "tr": "\"Robot\" düğmesine bas ve elektrik ver. Panelde Denge satırını ve pillerin doluluğunu izle: piller burada 300 kat hızlı biter. Sonra programdaki iki 0.03 yerine 2 yaz: tepsi devrilir.",
+    "en": "Press \"Robot\" and turn the power on. Watch the row Balance and the charge of the batteries in the panel: here the batteries get empty 300 times as fast. Then write 2 in place of both 0.03 in the program: the tray falls."
+   }
+  }
+ ],
+ "code": {
+  "tr": "const float WANTED = 4.5;  // motorlara düşen volt, hep aynı\nconst float LOST = 1.9;    // sürücüde kalan volt\n\nfloat speed = 0;           // şimdiki hız: -1 geri, 1 ileri\n\nfloat battery() {\n  long sum = 0;\n  for (int i = 0; i < 20; i++) sum += analogRead(A0);\n  return sum / 20.0 * 10 / 1023;  // dirençler yarıya böler: 5 V yerine 10 V\n}\n\n// Bir motor: -1 tam geri, 1 tam ileri. İki pin de 0 iken motor fren yapar.\nvoid motor(int ahead, int back, float share) {\n  analogWrite(ahead, share > 0 ? share * 255 : 0);\n  analogWrite(back, share < 0 ? -share * 255 : 0);\n}\n\nvoid drive(float share) {\n  motor(9, 10, share);\n  motor(6, 5, share);\n}\n\nvoid go(float target, int time) {\n  for (int t = 0; t < time; t += 20) {\n    speed += constrain(target - speed, -0.03, 0.03);  // 20 ms'de en çok bu kadar\n    float share = WANTED / (battery() - LOST);\n    if (share > 1) {\n      drive(0);\n      digitalWrite(13, HIGH);\n      Serial.println(\"Piller zayıf\");\n      while (true) {}\n    }\n    drive(speed * share);\n    delay(18);\n  }\n}\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(13, OUTPUT);\n  drive(0);\n}\n\nvoid loop() {\n  Serial.print(\"Pil (V): \");\n  Serial.println(battery());\n  go(1, 2500);   // ileri\n  go(-1, 2500);  // geri\n}\n",
+  "en": "const float WANTED = 4.5;  // volts for the motors, always the same\nconst float LOST = 1.9;    // volts that stay in the driver\n\nfloat speed = 0;           // speed right now: -1 back, 1 ahead\n\nfloat battery() {\n  long sum = 0;\n  for (int i = 0; i < 20; i++) sum += analogRead(A0);\n  return sum / 20.0 * 10 / 1023;  // the resistors halve it: 10 V in place of 5 V\n}\n\n// One motor: -1 is full back, 1 full ahead. With both pins at 0 it brakes.\nvoid motor(int ahead, int back, float share) {\n  analogWrite(ahead, share > 0 ? share * 255 : 0);\n  analogWrite(back, share < 0 ? -share * 255 : 0);\n}\n\nvoid drive(float share) {\n  motor(9, 10, share);\n  motor(6, 5, share);\n}\n\nvoid go(float target, int time) {\n  for (int t = 0; t < time; t += 20) {\n    speed += constrain(target - speed, -0.03, 0.03);  // no more than this in 20 ms\n    float share = WANTED / (battery() - LOST);\n    if (share > 1) {\n      drive(0);\n      digitalWrite(13, HIGH);\n      Serial.println(\"The batteries are too weak\");\n      while (true) {}\n    }\n    drive(speed * share);\n    delay(18);\n  }\n}\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(13, OUTPUT);\n  drive(0);\n}\n\nvoid loop() {\n  Serial.print(\"Battery (V): \");\n  Serial.println(battery());\n  go(1, 2500);   // ahead\n  go(-1, 2500);  // back\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Tepsiyi alçaltırsan ne değişir?",
+    "en": "What changes when the tray is lower?"
+   },
+   "answer": {
+    "tr": "Ağırlık merkezi alçalır ve robot daha zor devrilir. Yarış arabaları bu yüzden yere yakındır. Panelde yüksekliği azaltıp 0.03 yerine 2 ile yeniden dene.",
+    "en": "The centre of the weight comes down, and the robot tips over less easily. That is why racing cars are low. Make the height smaller in the panel and try again with 2 in place of 0.03."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 1.5,
+   "said": "Battery (V): 7.4",
+   "volts": {
+    "uno.A0": [
+     3.5,
+     3.75
+    ],
+    "uno.D9": [
+     3.8,
+     4.5
+    ],
+    "uno.D10": [
+     0,
+     0.1
+    ]
+   },
+   "rpm": {
+    "left": [
+     120,
+     165
+    ],
+    "right": [
+     120,
+     165
+    ]
+   }
+  },
+  {
+   "hold": {
+    "cells": {
+     "cell": {
+      "volts": 8.3,
+      "ohms": 0.2
+     }
+    }
+   },
+   "run": 0.9,
+   "volts": {
+    "uno.A0": [
+     3.9,
+     4.2
+    ],
+    "uno.D9": [
+     3.2,
+     3.8
+    ]
+   },
+   "rpm": {
+    "left": [
+     120,
+     165
+    ],
+    "right": [
+     120,
+     165
+    ]
+   }
+  },
+  {
+   "hold": {
+    "cells": {
+     "cell": {
+      "volts": 7,
+      "ohms": 0.25
+     }
+    }
+   },
+   "run": 2,
+   "volts": {
+    "uno.D9": [
+     0,
+     0.1
+    ],
+    "uno.D10": [
+     4.1,
+     4.9
+    ]
+   },
+   "rpm": {
+    "left": [
+     -165,
+     -120
+    ]
+   }
+  },
+  {
+   "hold": {
+    "cells": {
+     "cell": {
+      "volts": 5.9,
+      "ohms": 0.3
+     }
+    }
+   },
+   "run": 1,
+   "said": "The batteries are too weak",
+   "lit": {
+    "uno.D13": true
+   },
+   "rpm": {
+    "left": [
+     -1,
+     1
+    ]
+   }
+  }
+ ]
+}

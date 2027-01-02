@@ -5,6 +5,7 @@ import { background, forget } from '../libraries/tools-help.ts';
 import type { Functions, Library } from '../library.ts';
 import { FnRef, Ref, type Machine } from '../machine.ts';
 import { memory as bytes } from '../memory.ts';
+import { extra, extraFree, extraSize, giveBack } from '../psram.ts';
 import type { Type } from '../types.ts';
 import { appOf, ERRORS, VERSION } from './mode.ts';
 
@@ -201,9 +202,12 @@ function address(m: Machine, kind: number): number[] {
 }
 const INTERNAL = 2048;
 const SPIRAM = 1024;
+/** Free bytes of the memory in the chip. */
+const INSIDE = 290_000;
 /** Free bytes of the memory that has these marks. */
-const room = (m: Machine, marks: number): number => (marks & SPIRAM ? m.world.chip.psram ?? 0 : 290_000 + (marks & INTERNAL ? 0 : (m.world.chip.psram ?? 0)));
-const fetch = (m: Machine, size: number, marks: number): unknown => (size > room(m, marks) ? 0 : bytes(size));
+const room = (m: Machine, marks: number): number => (marks & SPIRAM ? extraFree(m) : INSIDE + (marks & INTERNAL ? 0 : extraFree(m)));
+/** Large pieces come from the extra memory when nobody says where. */
+const fetch = (m: Machine, size: number, marks: number): unknown => (marks & SPIRAM ? extra(m, size) : size <= INSIDE ? bytes(size) : marks & INTERNAL ? 0 : extra(m, size, true));
 
 /** esp_idf_version.h */
 export const VERSIONS: Library = {
@@ -276,10 +280,10 @@ export const HEAP: Library = {
     'void* heap_caps_calloc(size_t count, size_t size, uint32_t marks)': (m: Machine, count: number, size: number, marks: number) => fetch(m, count * size, marks),
     'void* heap_caps_aligned_alloc(size_t step, size_t size, uint32_t marks)': (m: Machine, _step: number, size: number, marks: number) => fetch(m, size, marks),
     'void* heap_caps_malloc_prefer(size_t size, size_t ways, uint32_t first, uint32_t second)': (m: Machine, size: number, _ways: number, first: number, second: number) => fetch(m, size, first) || fetch(m, size, second),
-    'void heap_caps_free(void* place)': () => 0,
+    'void heap_caps_free(any place)': (m: Machine, place: unknown) => giveBack(m, place),
     'size_t heap_caps_get_free_size(uint32_t marks)': room,
     'size_t heap_caps_get_minimum_free_size(uint32_t marks)': (m: Machine, marks: number) => Math.max(0, room(m, marks) - 5_000),
-    'size_t heap_caps_get_total_size(uint32_t marks)': (m: Machine, marks: number) => (marks & SPIRAM ? room(m, marks) : room(m, marks) + 40_000),
+    'size_t heap_caps_get_total_size(uint32_t marks)': (m: Machine, marks: number) => (marks & SPIRAM ? extraSize(m) : room(m, marks) + 40_000),
     'size_t heap_caps_get_largest_free_block(uint32_t marks)': (m: Machine, marks: number) => (marks & SPIRAM ? room(m, marks) : Math.min(110_000, room(m, marks))),
     'bool heap_caps_check_integrity_all(bool print)': () => 1,
   },
@@ -288,9 +292,9 @@ export const HEAP: Library = {
 /** esp_psram.h */
 export const PSRAM: Library = {
   functions: {
-    'bool esp_psram_is_initialized()': (m: Machine) => Number(!!m.world.chip.psram),
-    'size_t esp_psram_get_size()': (m: Machine) => m.world.chip.psram ?? 0,
-    'esp_err_t esp_psram_init()': (m: Machine) => (m.world.chip.psram ? OK : ERRORS.ESP_ERR_NOT_FOUND),
+    'bool esp_psram_is_initialized()': (m: Machine) => Number(extraSize(m) > 0),
+    'size_t esp_psram_get_size()': (m: Machine) => m.world.chip.set?.psram ?? 0,
+    'esp_err_t esp_psram_init()': (m: Machine) => (extraSize(m) > 0 ? OK : ERRORS.ESP_ERR_NOT_FOUND),
   },
   needs: ['esp_err.h'],
 };

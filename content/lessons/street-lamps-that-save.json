@@ -1,0 +1,582 @@
+{
+ "id": "street-lamps-that-save",
+ "order": 846,
+ "minutes": 45,
+ "topic": "light",
+ "added": "2027-01-01",
+ "title": {
+  "tr": "Gereken kadar yanan sokak lambası",
+  "en": "Street lamps that save"
+ },
+ "summary": {
+  "tr": "Gece yol boşsa lambalar az yanar; biri geçince parlar, o gidince yavaşça kısılır.",
+  "en": "At night the lamps burn low while the road is empty, grow bright for whoever walks by and fade again."
+ },
+ "project": {
+  "format": 1,
+  "name": "Street lamps that save",
+  "items": [
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     95.11,
+     36.78
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 150
+    }
+   },
+   {
+    "uid": "lamp1",
+    "item": "generic/led-5mm",
+    "at": [
+     104.24,
+     18.76
+    ],
+    "rot": 0,
+    "props": {
+     "color": "white"
+    }
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     115.43,
+     36.78
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 150
+    }
+   },
+   {
+    "uid": "lamp2",
+    "item": "generic/led-5mm",
+    "at": [
+     124.56,
+     18.76
+    ],
+    "rot": 0,
+    "props": {
+     "color": "white"
+    }
+   },
+   {
+    "uid": "r3",
+    "item": "generic/resistor",
+    "at": [
+     135.75,
+     36.78
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 150
+    }
+   },
+   {
+    "uid": "lamp3",
+    "item": "generic/led-5mm",
+    "at": [
+     144.88,
+     18.76
+    ],
+    "rot": 0,
+    "props": {
+     "color": "white"
+    }
+   },
+   {
+    "uid": "eye",
+    "item": "generic/ldr-5mm",
+    "at": [
+     160.47,
+     9.6
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r4",
+    "item": "generic/resistor",
+    "at": [
+     150.99,
+     21.54
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 10000
+    }
+   },
+   {
+    "uid": "pir",
+    "item": "generic/hc-sr501",
+    "at": [
+     22,
+     76
+    ],
+    "rot": 180
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "uno",
+     "D9"
+    ],
+    "to": [
+     "bb",
+     "a2"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "uno",
+     "D10"
+    ],
+    "to": [
+     "bb",
+     "a10"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "uno",
+     "D11"
+    ],
+    "to": [
+     "bb",
+     "a18"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "a7"
+    ],
+    "to": [
+     "bb",
+     "L-6"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a15"
+    ],
+    "to": [
+     "bb",
+     "L-12"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "a23"
+    ],
+    "to": [
+     "bb",
+     "L-19"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "uno",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "L-25"
+    ],
+    "to": [
+     "bb",
+     "R-25"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "uno",
+     "5V"
+    ],
+    "to": [
+     "bb",
+     "R+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "j29"
+    ],
+    "to": [
+     "bb",
+     "R+24"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "j24"
+    ],
+    "to": [
+     "bb",
+     "R-20"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "uno",
+     "A0"
+    ],
+    "to": [
+     "bb",
+     "h28"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "pir",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "L+2"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "L+25"
+    ],
+    "to": [
+     "bb",
+     "R+25"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "pir",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "L-4"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "pir",
+     "OUT"
+    ],
+    "to": [
+     "uno",
+     "A1"
+    ],
+    "color": "green"
+   }
+  ],
+  "scene": {
+   "place": "street",
+   "day": 240,
+   "set": {
+    "hour": 17
+   },
+   "alone": true
+  }
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Üç lamba",
+    "en": "Three lamps"
+   },
+   "text": {
+    "tr": "Her beyaz LED'in önünde 150 Ω var ve parlakken yaklaşık 10 mA çeker. D9, D10 ve D11 kısılabilen pinlerdir: Uno'da yanlarında ~ işareti durur.",
+    "en": "Each white LED has 150 Ω in front of it and takes about 10 mA when it is bright. D9, D10 and D11 are pins that can be dimmed: on the Uno they have a ~ next to them."
+   },
+   "pins": [
+    [
+     "r1",
+     "1"
+    ],
+    [
+     "r2",
+     "1"
+    ],
+    [
+     "r3",
+     "1"
+    ],
+    [
+     "uno",
+     "D9"
+    ],
+    [
+     "uno",
+     "D10"
+    ],
+    [
+     "uno",
+     "D11"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Hava karardı mı?",
+    "en": "Is it dark yet?"
+   },
+   "text": {
+    "tr": "Işığa duyarlı direnç ile 10 kΩ bir bölücü yapar: karanlıkta A0'daki gerilim düşer. Sensörü lambaların ışığını görmeyeceği bir yere koy; yoksa lamba kendi ışığını gündüz sanıp söner.",
+    "en": "The light sensor and 10 kΩ make a divider: in the dark the voltage at A0 falls. Put the sensor where it cannot see the lamps, or a lamp will take its own light for the day and go out."
+   },
+   "pins": [
+    [
+     "eye",
+     "1"
+    ],
+    [
+     "eye",
+     "2"
+    ],
+    [
+     "uno",
+     "A0"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Biri geçiyor",
+    "en": "Somebody walks by"
+   },
+   "text": {
+    "tr": "HC-SR501 sıcak bir şeyin hareketini görür ve OUT pinini en az 3 saniye 1 yapar. Ön yüzündeki iki vida bu süreyi ve kaç metre gördüğünü ayarlar.",
+    "en": "The HC-SR501 sees something warm that moves and puts its pin OUT at 1 for at least 3 seconds. Two screws on it set how long that is and how many metres it sees."
+   },
+   "pins": [
+    [
+     "pir",
+     "VCC"
+    ],
+    [
+     "pir",
+     "OUT"
+    ],
+    [
+     "pir",
+     "GND"
+    ],
+    [
+     "uno",
+     "A1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Yumuşak geçiş",
+    "en": "A soft change"
+   },
+   "text": {
+    "tr": "Program lambayı birden açmaz. Her turda parlaklığı hedefe bir adım yaklaştırır: parlarken hızlı, kısılırken yavaş.",
+    "en": "The program does not switch the lamp at once. In each round it takes the brightness one step closer to where it should be: quickly upwards and slowly downwards."
+   },
+   "pins": [
+    [
+     "lamp1",
+     "A"
+    ],
+    [
+     "lamp2",
+     "A"
+    ],
+    [
+     "lamp3",
+     "A"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Ne kadar kazandık?",
+    "en": "How much does it save?"
+   },
+   "text": {
+    "tr": "Lambanın harcadığı, parlaklığı çarpı süresidir. Program bunu toplar ve hep tam yanan bir lambayla karşılaştırır. Seri monitörde yüzdeyi izle.",
+    "en": "What a lamp uses is its brightness times the time. The program adds that up and compares it with a lamp that is always fully on. Watch the percent in the serial monitor."
+   },
+   "pins": [
+    [
+     "uno",
+     "D9"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "const int LAMPS[] = {9, 10, 11};\nconst int EYE = A0;\nconst int PIR = A1;\n\nconst int DUSK = 250;                // bunun altında gece başlar\nconst int DAWN = 350;                // bunun üstünde gündüz başlar\nconst float LOW_LIGHT = 0.15;        // boş yolda yüzde 15\nconst unsigned long STAY = 2000;     // ms, sensör sustuktan sonra\n\nbool night = false;\nfloat level = 0;                     // 0 sönük, 1 tam parlak\nfloat used = 0, possible = 0;\nunsigned long seen = 0;\nunsigned long told = 0;\n\nvoid setup() {\n  for (int pin : LAMPS) pinMode(pin, OUTPUT);\n  pinMode(PIR, INPUT);\n  Serial.begin(9600);\n}\n\nvoid loop() {\n  int light = analogRead(EYE);\n  if (!night && light < DUSK) {\n    night = true;\n    Serial.println(\"Gece başladı\");\n  } else if (night && light > DAWN) {\n    night = false;\n    Serial.println(\"Sabah oldu\");\n  }\n\n  if (digitalRead(PIR) == HIGH) seen = millis();\n  bool somebody = seen > 0 && millis() - seen < STAY;\n\n  float wanted = !night ? 0 : somebody ? 1 : LOW_LIGHT;\n  if (level < wanted) level = min(wanted, level + 0.05f);\n  else level = max(wanted, level - 0.01f);\n  for (int pin : LAMPS) analogWrite(pin, level * 255);\n\n  if (night) {\n    used += level;\n    possible += 1;\n  }\n  if (possible > 0 && millis() - told > 2000) {\n    told = millis();\n    Serial.print(\"Harcanan yüzde: \");\n    Serial.println(100 * used / possible, 0);\n  }\n  delay(20);\n}\n",
+  "en": "const int LAMPS[] = {9, 10, 11};\nconst int EYE = A0;\nconst int PIR = A1;\n\nconst int DUSK = 250;                // below this the night begins\nconst int DAWN = 350;                // above this the day begins\nconst float LOW_LIGHT = 0.15;        // 15 percent on an empty road\nconst unsigned long STAY = 2000;     // ms after the sensor is silent\n\nbool night = false;\nfloat level = 0;                     // 0 is off, 1 is fully bright\nfloat used = 0, possible = 0;\nunsigned long seen = 0;\nunsigned long told = 0;\n\nvoid setup() {\n  for (int pin : LAMPS) pinMode(pin, OUTPUT);\n  pinMode(PIR, INPUT);\n  Serial.begin(9600);\n}\n\nvoid loop() {\n  int light = analogRead(EYE);\n  if (!night && light < DUSK) {\n    night = true;\n    Serial.println(\"Night begins\");\n  } else if (night && light > DAWN) {\n    night = false;\n    Serial.println(\"Good morning\");\n  }\n\n  if (digitalRead(PIR) == HIGH) seen = millis();\n  bool somebody = seen > 0 && millis() - seen < STAY;\n\n  float wanted = !night ? 0 : somebody ? 1 : LOW_LIGHT;\n  if (level < wanted) level = min(wanted, level + 0.05f);\n  else level = max(wanted, level - 0.01f);\n  for (int pin : LAMPS) analogWrite(pin, level * 255);\n\n  if (night) {\n    used += level;\n    possible += 1;\n  }\n  if (possible > 0 && millis() - told > 2000) {\n    told = millis();\n    Serial.print(\"Percent used: \");\n    Serial.println(100 * used / possible, 0);\n  }\n  delay(20);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Karanlığın ve aydınlığın sınırı neden iki ayrı sayı?",
+    "en": "Why are there two numbers for dark and bright?"
+   },
+   "answer": {
+    "tr": "Akşamüstü ışık 249 ile 251 arasında gidip gelir. Tek sayı olsaydı lambalar bir yanar bir sönerdi. İki sayının arası 100 olunca karar verdikten sonra küçük oynamalar bir şey değiştirmez.",
+    "en": "At dusk the light goes to and fro between 249 and 251. With a single number the lamps would go on and off all the time. With 100 between the two, small changes do not matter once it has decided."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "eye": {
+     "turned": 0.9
+    },
+    "pir": {
+     "sense": {
+      "motion": 0
+     }
+    }
+   },
+   "run": 0.6,
+   "lit": {
+    "lamp1": false,
+    "lamp2": false,
+    "lamp3": false
+   },
+   "unsaid": "Night"
+  },
+  {
+   "hold": {
+    "eye": {
+     "turned": 0.05
+    }
+   },
+   "run": 1.5,
+   "said": "Night begins",
+   "milliamps": {
+    "lamp1.A": [
+     1.2,
+     1.8
+    ],
+    "lamp3.A": [
+     1.2,
+     1.8
+    ]
+   }
+  },
+  {
+   "hold": {
+    "eye": {
+     "turned": 0.05
+    },
+    "pir": {
+     "sense": {
+      "motion": 1
+     }
+    }
+   },
+   "run": 1.5,
+   "milliamps": {
+    "lamp1.A": [
+     9,
+     11
+    ],
+    "lamp2.A": [
+     9,
+     11
+    ]
+   }
+  },
+  {
+   "hold": {
+    "pir": {
+     "sense": {
+      "motion": 0
+     }
+    }
+   },
+   "run": 9,
+   "milliamps": {
+    "lamp1.A": [
+     1.2,
+     1.8
+    ]
+   },
+   "said": "Percent used"
+  },
+  {
+   "hold": {
+    "eye": {
+     "turned": 0.9
+    }
+   },
+   "run": 1.5,
+   "said": "Good morning",
+   "lit": {
+    "lamp1": false,
+    "lamp2": false
+   }
+  }
+ ]
+}

@@ -1,0 +1,314 @@
+{
+ "id": "board-that-minds-another",
+ "order": 843,
+ "minutes": 25,
+ "added": "2027-01-01",
+ "title": {
+  "tr": "Arkadaşını kollayan kart",
+  "en": "The board that minds another"
+ },
+ "summary": {
+  "tr": "Nano çalıştığı sürece nabız gönderir. Nabız kesilince Uno kırmızı ışığı yakar ve haber verir.",
+  "en": "A Nano sends a pulse for as long as it runs. When the pulse stops, an Uno lights a red lamp and tells you."
+ },
+ "project": {
+  "format": 1,
+  "name": "The board that minds another",
+  "items": [
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "nano",
+    "item": "arduino/nano",
+    "at": [
+     141.075,
+     7.955
+    ],
+    "rot": 90,
+    "code": "const int PULSE_PIN = 2;\n\nvoid setup() {\n  pinMode(PULSE_PIN, OUTPUT);\n  pinMode(LED_BUILTIN, OUTPUT);\n}\n\nvoid loop() {\n  digitalWrite(PULSE_PIN, HIGH);\n  digitalWrite(LED_BUILTIN, HIGH);\n  delay(200);\n  digitalWrite(PULSE_PIN, LOW);\n  digitalWrite(LED_BUILTIN, LOW);\n  delay(200);\n}\n"
+   },
+   {
+    "uid": "r",
+    "item": "generic/resistor",
+    "at": [
+     95.11,
+     36.78
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 220
+    }
+   },
+   {
+    "uid": "led",
+    "item": "generic/led-5mm",
+    "at": [
+     104.24,
+     18.76
+    ],
+    "rot": 0,
+    "props": {
+     "color": "red"
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "uno",
+     "A0"
+    ],
+    "to": [
+     "bb",
+     "a20"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "uno",
+     "D3"
+    ],
+    "to": [
+     "bb",
+     "a2"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "a7"
+    ],
+    "to": [
+     "bb",
+     "L-6"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "a19"
+    ],
+    "to": [
+     "bb",
+     "L-16"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "uno",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Nano nabız gönderir",
+    "en": "The Nano sends a pulse"
+   },
+   "text": {
+    "tr": "Nano'nun programı çok kısadır: D2 pinini ve üstündeki ışığı saniyede 2,5 kez yakıp söndürür. Program durursa bu değişme de durur.",
+    "en": "The program of the Nano is very short: it switches pin D2 and its own light on and off 2.5 times a second. When the program stops, that changing stops too."
+   },
+   "pins": [
+    [
+     "nano",
+     "D2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Nabzı Uno'ya götür",
+    "en": "Take the pulse to the Uno"
+   },
+   "text": {
+    "tr": "Sarı kablo Nano'nun D2 pinini Uno'nun A0 pinine bağlar. A0 burada yalnız 0 mı 1 mi diye bakar. İki kartın GND pinleri de birleşir, yoksa ikisi aynı 0 V'u görmez.",
+    "en": "The yellow wire joins D2 of the Nano with A0 of the Uno. Here A0 only tells 0 from 1. The GND pins of both boards are joined as well, or else the two do not agree on what 0 V is."
+   },
+   "pins": [
+    [
+     "uno",
+     "A0"
+    ],
+    [
+     "nano",
+     "D2"
+    ],
+    [
+     "uno",
+     "GND2"
+    ],
+    [
+     "nano",
+     "GND2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Uyarı ışığını bağla",
+    "en": "Connect the warning light"
+   },
+   "text": {
+    "tr": "Kırmızı LED, 220 Ω direnç üzerinden Uno'nun D3 pinine gider. Uno bir saniye boyunca hiç değişme görmezse onu yakar.",
+    "en": "The red LED goes to D3 of the Uno through a 220 Ω resistor. The Uno switches it on when it has seen no change for one second."
+   },
+   "pins": [
+    [
+     "uno",
+     "D3"
+    ],
+    [
+     "led",
+     "A"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Yalnız Nano'yu durdur",
+    "en": "Stop only the Nano"
+   },
+   "text": {
+    "tr": "Devreyi aç, elektriği ver. \"Devren\" panelindeki Kartlar listesinde Nano'nun yanındaki kareye bas: Nano durur, Uno çalışmayı sürdürür ve bir saniye sonra haber verir. Nano'yu yeniden çalıştırınca ışık söner. USB kablosunu çekmeyi de dene.",
+    "en": "Open the circuit and switch the power on. In the list of boards in the panel \"Your circuit\", press the square next to the Nano: it stops, while the Uno goes on and tells you a second later. Run the Nano again and the light goes out. Try pulling its USB cable, too."
+   },
+   "pins": [
+    [
+     "nano",
+     "D13"
+    ],
+    [
+     "led",
+     "A"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "const int FRIEND_PIN = A0;  // Nano'nun nabzı buraya gelir\nconst int ALARM_PIN = 3;\nconst unsigned long PATIENCE = 1000;  // ms\n\nint last = HIGH;\nunsigned long heard = 0;\nbool quiet = false;\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(FRIEND_PIN, INPUT_PULLUP);\n  pinMode(ALARM_PIN, OUTPUT);\n  Serial.println(\"Nano'yu kolluyorum\");\n}\n\nvoid loop() {\n  int now = digitalRead(FRIEND_PIN);\n  if (now != last) {  // değişiyor, demek ki çalışıyor\n    last = now;\n    heard = millis();\n  }\n  bool silent = millis() - heard > PATIENCE;\n  if (silent == quiet) return;  // yeni bir haber yok\n  quiet = silent;\n  digitalWrite(ALARM_PIN, quiet);\n  Serial.println(quiet ? \"Nano sustu\" : \"Nano geri geldi\");\n}\n",
+  "en": "const int FRIEND_PIN = A0;  // the pulse of the Nano arrives here\nconst int ALARM_PIN = 3;\nconst unsigned long PATIENCE = 1000;  // ms\n\nint last = HIGH;\nunsigned long heard = 0;\nbool quiet = false;\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(FRIEND_PIN, INPUT_PULLUP);\n  pinMode(ALARM_PIN, OUTPUT);\n  Serial.println(\"Minding the Nano\");\n}\n\nvoid loop() {\n  int now = digitalRead(FRIEND_PIN);\n  if (now != last) {  // it changes, so it runs\n    last = now;\n    heard = millis();\n  }\n  bool silent = millis() - heard > PATIENCE;\n  if (silent == quiet) return;  // nothing new\n  quiet = silent;\n  digitalWrite(ALARM_PIN, quiet);\n  Serial.println(quiet ? \"The Nano is silent\" : \"The Nano is back\");\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Uno neden pinin 1 olmasına değil de değişmesine bakar?",
+    "en": "Why does the Uno look for changes and not simply for a 1?"
+   },
+   "answer": {
+    "tr": "Takılan bir programın pini olduğu yerde, belki de 1'de kalır. Yalnız değişen bir pin programın hâlâ çalıştığını gösterir. Gerçek cihazlarda da böyle nabızlar vardır.",
+    "en": "When a program gets stuck its pin stays as it is, and that may be 1. Only a pin that changes shows that the program still runs. Real machines use such pulses as well."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 2,
+   "said": "Minding the Nano",
+   "unsaid": "silent",
+   "lit": {
+    "led": false
+   },
+   "hertz": {
+    "nano.D2": [
+     2.4,
+     2.6
+    ]
+   }
+  },
+  {
+   "hold": {
+    "nano": {
+     "stopped": true
+    }
+   },
+   "run": 1.5,
+   "said": "The Nano is silent",
+   "lit": {
+    "led": true
+   },
+   "milliamps": {
+    "led.A": [
+     11,
+     15
+    ]
+   }
+  },
+  {
+   "hold": {
+    "nano": {}
+   },
+   "run": 0.6,
+   "said": "The Nano is back",
+   "lit": {
+    "led": false
+   }
+  },
+  {
+   "hold": {
+    "nano": {
+     "paused": true
+    }
+   },
+   "run": 1.5,
+   "said": "The Nano is silent",
+   "lit": {
+    "led": true
+   }
+  },
+  {
+   "hold": {
+    "nano": {}
+   },
+   "run": 0.6,
+   "said": "The Nano is back",
+   "lit": {
+    "led": false
+   }
+  },
+  {
+   "hold": {
+    "nano": {
+     "unplugged": true
+    }
+   },
+   "run": 1.5,
+   "said": "The Nano is silent",
+   "lit": {
+    "led": true
+   }
+  }
+ ]
+}

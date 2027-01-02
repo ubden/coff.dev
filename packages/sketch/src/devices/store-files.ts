@@ -1,9 +1,10 @@
-import { cardBytes, type CardFile } from '@coff/project';
+import { cardBytes, sameCard, type CardFile } from '@coff/project';
 import { readable, toBytes } from '../lex.ts';
 import { handOver, Lasting } from '../lasting.ts';
 import type { World } from '../machine.ts';
 import type { Rig } from '../rig.ts';
 import type { Device } from './device.ts';
+import { savedBy } from './store-kept.ts';
 
 /** Files of a card or a board, as the screen shows them. A path starts with "/". */
 export interface Files {
@@ -271,6 +272,18 @@ export class Flash {
   readonly groups = new Map<string, Map<string, Kept>>();
   /** Files that another language keeps on this board, for example MicroPython. */
   other: Files | undefined;
+  /** What the project kept. It lies there as soon as a program opens the area for files in the same way. */
+  parked: { format: 'spiffs' | 'littlefs'; files: { name: string; data: Uint8Array }[] } | undefined;
+
+  /** The area for files, made ready in this way. */
+  prepare(format: 'spiffs' | 'littlefs', shape: Shape): Disk {
+    const { parked } = this;
+    this.disk = new Disk(shape);
+    this.format = format;
+    this.parked = undefined;
+    if (parked?.format === format) lay(this.disk, parked.files);
+    return this.disk;
+  }
 }
 
 const flashes = new Lasting<Flash>();
@@ -293,9 +306,18 @@ export function storedIn(thing: Device | World): Stored | undefined {
 export function keepStored(from: Rig, to: Rig): void {
   handOver(from.net, to.net);
   const before = new Map([...from.wiring.all()].map(({ device }) => [device.site.uid, device as Device & Stored]));
+  // Where the project keeps what is saved, it has come out of the project already. Only what was too much for the project is still on the old one.
+  const kept = new Set(
+    to.bench.project.items.flatMap((p) => {
+      const was = p.keeps && savedBy(from, p.uid);
+      if (!p.keeps || (was && was.over && sameCard(was.stored ?? was.kept, was.stored ? p.stored : p.kept))) return [];
+      return [p.uid];
+    }),
+  );
+  for (const p of to.bench.project.items) if (p.keeps && !kept.has(p.uid)) to.stocked.add(p.uid);
   for (const { device } of to.wiring.all()) {
     const old = before.get(device.site.uid);
-    if (!old || old.site.item.id !== device.site.item.id) continue;
+    if (kept.has(device.site.uid) || !old || old.site.item.id !== device.site.item.id) continue;
     const now = device as Device & { files?: Files; cells?: Uint8Array };
     if (old.cells) now.cells?.set(old.cells);
     if (old.files) now.files = old.files;

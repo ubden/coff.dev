@@ -37,7 +37,7 @@
     "supplyMilliamps": {"value": 18, "source": "datasheet", "where": "Table 16, ranging average, typical 16 mA, max 18 mA (note 3: long distance mode)", "when": {"tr": "Yalnız sensör, sürekli ölçerken, en çok.", "en": "The sensor alone while it keeps measuring, at most."}},
     "supplyMilliampsPeak": {"value": 40, "source": "datasheet", "where": "Table 16, note 4: peak current including the laser can reach 40 mA", "when": {"tr": "Lazer yandığı kısa anda yalnız sensör.", "en": "The sensor alone for the short moment when its laser is on."}}
   },
-  "i2c": {"addresses": ["0x29"], "source": "page"},
+  "i2c": {"addresses": ["0x29"], "ohms": 4700, "source": "page"},
   "senses": [
     {"id": "centimetres", "min": 4, "max": 400, "source": "page"}
   ],

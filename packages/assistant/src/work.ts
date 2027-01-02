@@ -1,6 +1,6 @@
 import { itemLights, type Item, type Lang, type Text } from '@coff/catalog';
-import { Called, checkProject, ledsOf, legsOf, toVcd, waveOf, type Check, type End, type Hands, type Items, type Picture, type Project, type Solved } from '@coff/project';
-import { lampsOn, Trial } from '@coff/sketch';
+import { abreast, Called, checkProject, cut, ledsOf, legsOf, toVcd, voltsAt, waveOf, type Check, type End, type Hands, type Items, type Picture, type Project, type Solved } from '@coff/project';
+import { FastLines, lampsOn, Tap, Trial } from '@coff/sketch';
 import type { Dots } from './png.ts';
 import { readSteps } from './steps.ts';
 import { glanceAt, tellFindings, tellReport } from './tell.ts';
@@ -70,6 +70,8 @@ export interface Work {
   patience?: number;
   /** Compares what a display shows with the file that a step names, and says what is wrong with it. */
   looks?: (picture: Picture | undefined, file: string) => string | undefined;
+  /** Somebody wants the recording, with the bits of the fast lines. */
+  records?: boolean;
 }
 
 export interface Done extends Report {
@@ -79,12 +81,14 @@ export interface Done extends Report {
   vcd: () => string;
 }
 
+/** Messages of fast lines that a recording holds. */
+const RECORDED = 50_000;
 const round = (n: number, places = 4): number => Number(n.toPrecision(places));
 /** Thousandths are enough. What is left of nothing after a calculation is nothing. */
 const fine = (n: number): number => Math.round(n * 1000) / 1000 + 0;
 
 /** Lets a circuit work and tells what happened. */
-export function work({ project, items, check, hands }: Opened, { lang, seconds, steps: raw = check, send, measure = [], patience = 60_000, looks }: Work): Done {
+export function work({ project, items, check, hands }: Opened, { lang, seconds, steps: raw = check, send, measure = [], patience = 60_000, looks, records }: Work): Done {
   const t = (tr: string, en: string) => (lang === 'tr' ? tr : en);
   const called = new Called(project, items, lang);
   const { steps, wrong } = raw === undefined ? { steps: [], wrong: [] } : readSteps(raw, called, lang);
@@ -97,7 +101,7 @@ export function work({ project, items, check, hands }: Opened, { lang, seconds, 
   if (wrong.length) throw new Wrong(wrong.join('\n'));
 
   const began = performance.now();
-  const trial = new Trial({ project, check: steps.map((s) => s.check) }, items, lang, { patience, hands });
+  const trial = new Trial({ project, check: steps.map((s) => s.check) }, items, lang, { patience, hands, measured: ends });
   const { rig } = trial;
   if (send !== undefined) {
     // The boards have no program before the power is on, and nobody would read it.
@@ -124,6 +128,7 @@ export function work({ project, items, check, hands }: Opened, { lang, seconds, 
   const last = seconds ?? (steps.length ? 0 : 1);
   const trace = ends.length ? rig.bench.record(ends) : undefined;
   const from = rig.bench.time;
+  const tap = records && trace ? (rig.wiring.tap = new Tap(RECORDED)) : undefined;
   const seen = trial.run(last);
   rig.bench.stopRecording();
   problems.push(...trial.problems.slice(known));
@@ -150,7 +155,17 @@ export function work({ project, items, check, hands }: Opened, { lang, seconds, 
     measured,
     trial,
     called,
-    vcd: () => (trace ? toVcd(trace, ends.map((_, i) => ({ name: measure[i]!, read: (k) => trace.volts(i, k) })), from, rig.bench.time) : ''),
+    vcd: () => {
+      if (!trace) return '';
+      const { bench, controllers } = rig;
+      const fast = new FastLines(() => ({ bench, high: (uid) => controllers.find((c) => c.uid === uid)?.board.chip.volts }));
+      const { moments, reads } = abreast(ends.map((end, i) => {
+        const read = (k: number): number => trace.volts(i, k);
+        const over = tap?.messages.length ? fast.look(tap.messages, end, from, bench.time, 0, (time) => voltsAt(trace, read, time)).over : [];
+        return cut(trace, read, from, bench.time, over);
+      }));
+      return toVcd(moments, reads.map((read, i) => ({ name: measure[i]!, read })), from, bench.time);
+    },
   };
 }
 

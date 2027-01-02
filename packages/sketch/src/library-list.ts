@@ -281,6 +281,7 @@ const ARDUINO: Record<LibraryKind, Row[]> = {
     ['avr/sleep.h', 'avr/sleep.h avr/power.h avr/interrupt.h', 'Uyku ve kesmeler, çipin kendi komutlarıyla', 'Sleep and interrupts with the commands of the chip', ['avr']],
     ['avr/wdt.h', 'avr/wdt.h', 'Program takılınca kartı yeniden başlatır', 'Starts the board again when the program hangs', ['avr']],
     ['esp_sleep.h', 'esp_sleep.h driver/rtc_io.h', 'ESP32 için hafif ve derin uyku', 'Light and deep sleep for an ESP32', ['esp32']],
+    ['PSRAM', 'esp32-hal-psram.h', "ESP32'nin ek belleğinden (PSRAM) yer ayırır", 'Takes room in the extra memory (PSRAM) of an ESP32', ['esp32']],
     ['esp_task_wdt.h', 'esp_task_wdt.h', 'Program takılınca ESP32 kartını yeniden başlatır', 'Starts an ESP32 again when the program hangs', ['esp32']],
     ['ESP-IDF', 'esp_log.h esp_check.h esp_timer.h esp_mac.h esp_chip_info.h esp_idf_version.h esp_random.h esp_rom_sys.h esp_heap_caps.h esp_psram.h esp_flash.h esp_cpu.h esp_intr_alloc.h esp_pm.h', "ESP32 yapımcısının araçları: app_main() ile başlayan programlar, kayıt satırları, zamanlayıcılar", 'The kit of the maker of the ESP32: programs that begin with app_main(), log lines, timers', ['esp32']],
     ['esp_adc', 'esp_adc/adc_oneshot.h esp_adc/adc_cali.h esp_adc/adc_cali_scheme.h esp_adc_cal.h', "ESP-IDF ile analog ölçüm, milivolt olarak", 'Analog inputs with ESP-IDF, in millivolts', ['esp32']],

@@ -48,7 +48,7 @@
     "supplyMilliamps": {"value": 0.714, "source": "datasheet", "where": "Table 1, current during pressure measurement IDDP, 714 µA, maximum value at -40 °C", "when": {"tr": "Yalnız çip, basınç ölçtüğü anda, en çok. Ölçümler arasında çok daha azını çeker.", "en": "The chip alone, at the moment it measures pressure, at most. Between measurements it takes far less."}},
     "ioVoltsMax": {"value": 5, "ofSupply": 1, "source": "product", "where": "Features: 3.3V or 5V compatible", "when": {"tr": "SCL ve SDA için, kart 5 V ile beslenirken. 3,3 V verdiysen sinyal de 3,3 V olmalı.", "en": "For SCL and SDA while the board gets 5 V. If you give it 3.3 V, the signals should be 3.3 V too."}}
   },
-  "i2c": {"addresses": ["0x76", "0x77"], "source": "product"},
+  "i2c": {"addresses": ["0x76", "0x77"], "ohms": 10000, "source": "product"},
   "senses": [
     {"id": "celsius"},
     {"id": "humidity"},

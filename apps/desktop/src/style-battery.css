@@ -1,0 +1,16 @@
+/* How long a battery lasts */
+.battery-now { display: grid; gap: 12px; margin: 10px 0 14px; padding: 12px 14px; border: 1px solid var(--edge); border-radius: 12px; }
+.battery-says { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 10px; margin: 0; }
+.battery-says .icon { margin-top: 2px; color: var(--live); }
+.battery-says b { display: block; font-weight: 600; line-height: 1.35; }
+.battery-says small { display: block; margin-top: 4px; color: var(--soft); font-size: 14px; line-height: 1.45; }
+.battery-now .note, .battery-now .quiet { margin: 0; }
+.battery-level { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; align-items: baseline; font-size: 14px; }
+.battery-level > span { color: var(--soft); }
+.battery-level output { font-variant-numeric: tabular-nums; }
+.battery-level meter, .battery-level input { grid-column: 1 / -1; width: 100%; }
+.battery-age { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin: 0; font-size: 14px; }
+.battery-age > span { color: var(--soft); }
+.battery-line { margin: 0; font-size: 14.5px; }
+.battery-line + .battery-line { margin-top: 8px; }
+.battery-line strong { display: block; font-weight: 600; }

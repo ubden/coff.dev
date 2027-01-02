@@ -1,16 +1,21 @@
 import { KNOB_DEGREES, type Item, type Point, type SenseName } from '@coff/catalog';
-import { Bench, boardOfCable, isKnob, meanOf, pinKey, Supply, takenBy, type AllHands, type Feed, type End, type Fan, type Items, type NoSweep, type Ohms, type Overload, type PinSource, type PinState, type Project, type Solved, type Spread, type Sweep, type Trace } from '@coff/project';
-import { fitRobot, Life, LOOK, placeFor, type Pose, type Reading } from '@coff/robot';
-import { build, keepStored, languageOf, Rig, runsSketches, Tap, type Built, type Controller, type Device, type Language, type Message, type Photo, type More, type Net, type Talk } from '@coff/sketch';
+import { Batteries, Bench, boardOfCable, giveUps, isKnob, meanOf, pinKey, Supply, takenBy, type AllHands, type CardFile, type Feed, type End, type Hands, type Fan, type Items, type NoSweep, type Ohms, type Overload, type PinSource, type PinState, type Project, type Solved, type Spread, type Sweep, type Trace } from '@coff/project';
+import { fitRobot, Life, LOOK, placeFor, SceneLife, type Pose, type Reading } from '@coff/robot';
+import { build, emptyIn, FastLines, fillIn, keepStored, languageOf, Rig, runsSketches, savedBy, Tap, type Built, type Controller, type Device, type Language, type Message, type Photo, type More, type Net, type Saved, type Talk } from '@coff/sketch';
+import { pulledOut, withAlone, type Alone } from './boards-alone.ts';
 import { signalFace } from './faces.ts';
 import { NOTCH_DEGREES } from './grasp.ts';
 import { powerSource, withHands } from './power.ts';
 import { moreOf } from './program.ts';
 import type { Heard } from './sound.ts';
+import { shinesOf } from './shines.ts';
 import { canBurn, Wear } from './wear.ts';
+import { WorldLife } from './worlds/world-life.ts';
 
 /** Milliseconds of computing for one picture. The rest of the 16 belongs to the drawing. */
 const WORK = 9;
+/** The most milliseconds for the time between two looks around of a robot. It is done in one piece, so that a slow computer shows the same way as a fast one. */
+const ONE_LOOK = 120;
 /** Milliseconds between two drawings, and drawings between two sets of numbers. */
 const DRAW = 30;
 const NUMBERS = 6;
@@ -67,13 +72,24 @@ export class Run {
   readonly burnt = new Map<string, { item: string; overload: Overload }>();
   /** The robot that this circuit is, on its floor. */
   life: Life | undefined;
+  /** The everyday place that this circuit works in. */
+  scene: SceneLife | undefined;
+  /** The world around it that the person has written. */
+  world: WorldLife | undefined;
+  /** What flows out of the batteries, and how empty they are. */
+  batteries!: Batteries;
+  /** What ended the faster time of the batteries: a board gave up, or a battery is empty. */
+  drained: { uid: string; board?: string; age: number; volts: number } | undefined;
+  /** Nothing moves in the circuit. */
+  private rests = false;
 
   /** `numbers` is called when there are new ones. `before`: the last run of the same desk. What boards and parts had stored then is still there. */
   constructor(project: Project, items: Items, hands: AllHands, numbers: () => void, before?: Run) {
     this.numbers = numbers;
     this.hands = hands;
     this.settle(project, items);
-    this.supply = new Supply(project, items);
+    this.plugs = pulledOut(hands).join();
+    this.supply = new Supply(project, items, undefined, hands);
     this.bench = new Bench(project, items, this.held, undefined, { fed: this.supply.fed });
     this.rig = new Rig(this.bench);
     if (before) keepStored(before.rig, this.rig);
@@ -88,7 +104,7 @@ export class Run {
       turn: (uid) => this.turnOf(uid),
       lean: (uid) => (this.senses(uid, 'across') ? [this.bench.sense(uid, 'across') / 100, this.bench.sense(uid, 'along') / 100] : undefined),
       // A cable shows that something flows also when nobody knows how much the board itself takes.
-      wire: (id) => (id === boardOfCable(id) ? this.now.wire!(id) : this.solved.short || !this.solved.settled ? 0 : Math.max(0.02, this.takes(boardOfCable(id))?.amps ?? 0)),
+      wire: (id) => (id === boardOfCable(id) ? this.now.wire!(id) : this.solved.short || this.hand(boardOfCable(id))?.unplugged || !this.solved.settled ? 0 : Math.max(0.02, this.takes(boardOfCable(id))?.amps ?? 0)),
       burnt: (uid) => this.burnt.has(uid),
       subscribe: (changed) => {
         this.drawings.add(changed);
@@ -175,6 +191,9 @@ export class Run {
     else wiring.tap ??= new Tap();
   }
 
+  /** Draws the edges of fast lines for whoever holds a lead to them. */
+  readonly fast = new FastLines(() => ({ bench: this.bench, high: (uid) => this.controller(uid)?.board.chip.volts }));
+
   /** What was said since somebody listens. */
   get messages(): readonly Message[] {
     return this.rig.wiring.tap?.messages ?? [];
@@ -245,12 +264,45 @@ export class Run {
     return `${this.benches} ${this.bench.version}`;
   }
 
+  /** Boards whose plug is out. Without it they get nothing, so the circuit is another one. */
+  private plugs = '';
+
+  /** What the person does with a board or a part. */
+  hand(uid: string): Hands | undefined {
+    return this.hands.get(uid);
+  }
+
+  /** Whoever keeps the hands. Without one a board cannot be treated by itself. */
+  onHands: ((change: (hands: AllHands) => AllHands) => void) | undefined;
+
+  /** Stops, halts or unplugs some boards, or lets them go on, while the others go on. */
+  alone(uids: readonly string[], change: Alone): void {
+    this.onHands?.((hands) => withAlone(hands, uids, change));
+  }
+
+  /** What a board or a part has saved by now, in the form in which the project keeps it. */
+  saved(uid: string): Saved | undefined {
+    return savedBy(this.rig, uid);
+  }
+
+  /** Throws that away. */
+  empty(uid: string): void {
+    this.act(() => emptyIn(this.rig, uid));
+  }
+
+  /** Puts it back. */
+  giveBack(uid: string, files: readonly CardFile[]): void {
+    this.act(() => fillIn(this.rig, uid, files));
+  }
+
   /** Takes over what changed on the desk or under the hands. */
   follow(project: Project, items: Items, hands: AllHands): void {
-    const other = !sameCircuit(project, this.bench.project) || items !== this.bench.items;
-    const elsewhere = project.drive !== this.drive;
+    const plugs = pulledOut(hands).join();
+    const other = !sameCircuit(project, this.bench.project) || items !== this.bench.items || plugs !== this.plugs;
+    const elsewhere = project.drive !== this.drive || project.scene !== this.place;
     if (!other && !elsewhere && hands === this.hands) return;
     this.hands = hands;
+    this.batteries.changed(this.time);
     if (other || elsewhere) this.settle(project, items);
     if (other) {
       for (const [uid, { item }] of this.burnt) if (project.items.find((i) => i.uid === uid)?.item !== item) this.burnt.delete(uid);
@@ -272,21 +324,80 @@ export class Run {
 
   /** The way the project described its robot when it was put together. */
   private drive: Project['drive'];
+  private place: Project['scene'];
 
   private settle(project: Project, items: Items): void {
-    this.drive = project.drive;
-    const fit = project.drive && fitRobot(project, items);
+    [this.drive, this.place] = [project.drive, project.scene];
+    this.batteries = new Batteries(project, items, this.batteries);
+    const own = project.drive?.world;
+    if (!own) this.world?.close();
+    this.world = own && (this.world?.adopt(project, items) ?? new WorldLife(project, items));
+    const fit = !own && project.drive ? fitRobot(project, items) : undefined;
     this.life = fit && new Life(fit, placeFor(project.drive), this.life);
+    // A circuit is either a robot or works in a place.
+    this.scene = fit || own || !project.scene ? undefined : (this.scene?.adopt(project, items) ?? new SceneLife(project, items));
   }
 
-  /** What the person holds, and what the robot notices around it. */
+  /** What the person holds, what the robot or the place around it does to the sensors, and what the batteries still give. */
   private get held(): AllHands {
-    return this.life ? this.life.hands(this.hands) : this.hands;
+    return this.batteries.hands((this.life ?? this.scene ?? this.world)?.hands(this.hands) ?? this.hands);
   }
 
-  /** What a sensor on the robot measures. Undefined for one that the person holds. */
+  /** Lets time pass faster for the batteries alone. Seconds for them in each second of the circuit. */
+  drain(faster: number): void {
+    const { batteries } = this;
+    batteries.faster = faster;
+    this.drained = undefined;
+    this.flat = new Set(batteries.all.flatMap(({ uid }) => (batteries.used(uid) >= 1 ? [uid] : [])));
+    this.bench.setHands(this.held);
+    this.jolt();
+    this.numbers();
+  }
+
+  /** Puts new cells into them. */
+  freshCells(): void {
+    this.batteries.fresh();
+    this.drain(0);
+  }
+
+  /** The mean current out of a battery, and over how many seconds. In a circuit at rest it is what flows now. */
+  drawnFrom(uid: string): { amps: number; seconds: number | undefined } {
+    const plus = this.batteries.all.find((b) => b.uid === uid)?.plus;
+    if (plus !== undefined && this.rests && !this.batteries.faster) return { amps: Math.abs(this.solved.amps(uid, plus)), seconds: undefined };
+    return { amps: this.batteries.amps(uid), seconds: this.batteries.measured(uid) };
+  }
+
+  /** Boards on a battery that had power when the numbers were new last time. */
+  private lit: ReadonlySet<string> = new Set();
+  /** Batteries that were empty before the time went faster. They stop it no more: others may still have something left. */
+  private flat: ReadonlySet<string> = new Set();
+  /** Stops the faster time when something ends. */
+  private watchCells(): void {
+    const { batteries } = this;
+    const on = new Set(this.project.items.filter((i) => this.itemOf(i.uid)?.kind === 'board' && this.hasPower(i.uid)).map((i) => i.uid));
+    if (batteries.faster) {
+      const board = [...this.lit].find((uid) => !on.has(uid));
+      const from = batteries.all.find((b) => (board === undefined ? batteries.used(b.uid) >= 1 && !this.flat.has(b.uid) : giveUps(this.project, this.items, b.uid).some((g) => g.uid === board)));
+      if (from) {
+        batteries.faster = 0;
+        this.drained = { uid: from.uid, ...(board !== undefined && { board }), age: batteries.age, volts: batteries.gives(from.uid)!.volts };
+      } else if (batteries.all.every((b) => !batteries.gives(b.uid)!.volts)) batteries.faster = 0;
+    }
+    this.lit = on;
+  }
+
+  /** What a sensor on the robot or in the place measures. Undefined for one that the person holds. */
   noticed(uid: string): Reading | undefined {
-    return this.life?.readings.get(uid);
+    return (this.life ?? this.scene ?? this.world)?.readings.get(uid);
+  }
+
+  /** A hand does something in the place: moves somebody, a slider that the place knows, or lets something happen. */
+  inScene(does: (scene: SceneLife) => void): void {
+    if (!this.scene) return;
+    does(this.scene);
+    this.scene.feel();
+    this.bench.setHands(this.held);
+    this.jolt();
   }
 
   /** A hand puts the robot somewhere else. */
@@ -305,6 +416,18 @@ export class Run {
     this.carry({});
   }
 
+  /** A hand puts a ball, a box or a can somewhere else. */
+  putFree(index: number, at: Point): void {
+    this.life?.robot.putFree(index, at);
+    this.carry({});
+  }
+
+  /** Puts fresh cells into a battery of the robot. */
+  refill(): void {
+    this.life?.cells?.fill();
+    this.carry({});
+  }
+
   /** A hand puts a target somewhere else. */
   putTarget(index: number, at: Point): void {
     this.life?.robot.putTarget(index, at);
@@ -317,25 +440,39 @@ export class Run {
     this.carry({});
   }
 
-  /** Lets the circuit go on, and the robot with it. Returns the seconds that this computer managed. */
+  /** Lets the circuit go on and takes out of the batteries what flowed. Returns the seconds that this computer managed. */
   private advance(seconds: number): number {
-    if (!this.life) return this.rig.run(seconds, WORK);
+    const went = this.goOn(seconds);
+    if (went && this.batteries.all.length && this.batteries.follow(this.bench, went)) this.bench.setHands(this.held);
+    return went;
+  }
+
+  /** The circuit, and the robot with it. */
+  private goOn(seconds: number): number {
+    const { life, scene, world } = this;
+    if (!life && !scene && !world) return this.rig.run(seconds, WORK);
     const end = performance.now() + WORK;
     let done = 0;
-    while (seconds - done > 1e-9 && !this.rig.halted) {
-      const left = end - performance.now();
-      if (left <= 0) break;
-      const went = this.rig.run(Math.min(LOOK, seconds - done), left);
+    if (world?.fresh) this.bench.setHands(this.held);
+    while (seconds - done > 1e-9 && !this.rig.halted && performance.now() < end && (world?.ready ?? true)) {
+      const went = this.rig.run(LOOK - this.unseen, ONE_LOOK);
       if (!went) break;
       done += went;
-      if (this.life.follow(this.bench, went)) this.bench.setHands(this.held);
+      this.unseen += went;
+      if (this.unseen < LOOK - 1e-9) break;
+      if (life ? life.follow(this.bench, this.unseen) : scene ? scene.follow(this.bench, this.unseen, this.shines) : world!.follow(this.bench, this.shines)) this.bench.setHands(this.held);
+      this.unseen = 0;
     }
     return done;
   }
+  private readonly shines = shinesOf(() => this.bench, () => this.rig);
+  /** Seconds since the robot or the place looked around. */
+  private unseen = 0;
 
   /** Puts the program on its board and starts it. */
   start(uid: string, source: string, language: Language = 'arduino', more?: More): void {
     this.put(uid, source, language, more);
+    this.alone([uid], { stopped: false, paused: false });
     this.paused = false;
     this.jolt();
     this.numbers();
@@ -363,6 +500,7 @@ export class Run {
   step(uid: string): void {
     const c = this.controller(uid);
     if (!c || c.problem) return;
+    this.alone([uid], { stopped: false, paused: false });
     c.machine.goOn(true);
     this.rush = true;
     this.paused = false;
@@ -372,6 +510,7 @@ export class Run {
   /** As the button on the board does. */
   reset(uid: string): void {
     const c = this.controller(uid);
+    this.alone([uid], { stopped: false, paused: false });
     c?.reset();
     // While the time stands still the program waits in front of its first line.
     if (this.paused) c?.machine.goOn(true);
@@ -461,7 +600,9 @@ export class Run {
   }
 
   private rebuild(project: Project, items: Items): void {
-    if (project !== this.project || items !== this.items) this.supply = new Supply(project, items, this.supply);
+    const plugs = pulledOut(this.hands).join();
+    if (project !== this.project || items !== this.items || plugs !== this.plugs) this.supply = new Supply(project, items, this.supply, this.hands);
+    this.plugs = plugs;
     this.bench = new Bench(project, items, this.held, this.bench, { touched: new Set(this.probes.map((p) => pinKey(...p))), broken: new Set(this.burnt.keys()), fed: this.supply.fed });
     this.benches++;
     this.rig.move(this.bench);
@@ -503,6 +644,7 @@ export class Run {
   stop(): void {
     cancelAnimationFrame(this.frame);
     this.frame = 0;
+    this.world?.close();
     this.listen(true);
   }
 
@@ -563,8 +705,8 @@ export class Run {
       this.rush = false;
     }
     this.listen();
-    // A circuit in which nothing moves needs no time. A measurement goes on, as the paper of a plotter does.
-    const rests = this.bench.still && !this.traced && !this.rig.busy && !this.wear.busy;
+    // A circuit in which nothing moves needs no time. A measurement goes on, as the paper of a plotter does, and so does the day in a place.
+    const rests = (this.rests = this.bench.still && !this.scene && !this.world && !this.traced && !this.rig.busy && !this.wear.busy && !this.batteries.faster);
     this.worked += wanted;
     if ((rests && !this.fading) || this.paused || at - this.drawn >= DRAW) {
       this.drawn = at;
@@ -579,6 +721,8 @@ export class Run {
       if (broken.length) this.burn(broken);
       if (rests) this.looks = [this.look()];
       const due = rests || this.paused || ++this.count % NUMBERS === 0;
+      // With a day in a second every look counts.
+      if ((due || this.batteries.faster) && this.batteries.all.length) this.watchCells();
       this.publish(due);
       this.redraw();
       if (due) this.numbers();

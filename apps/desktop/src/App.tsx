@@ -1,9 +1,11 @@
 import { Component, lazy, Suspense, type ReactNode } from 'react';
 import { hasFaults, hasKits, hasLessons } from './content.ts';
+import { AppMenu } from './parts/AppMenu.tsx';
 import { Arrivals } from './parts/Arrivals.tsx';
 import { Button } from './parts/Button.tsx';
 import { Icon } from './parts/Icon.tsx';
 import { LoadDoor } from './parts/LoadDoor.tsx';
+import { MenuBar } from './parts/Menu.tsx';
 import { Report } from './parts/Report.tsx';
 import { UpdateFlag } from './parts/UpdateBox.tsx';
 import { noteTrouble } from './report.ts';
@@ -81,15 +83,19 @@ export function App() {
           <Mark />
           Coff<span>.dev</span>
         </a>
-        <div className="bar-links">
-          {app().history.now.items.length > 0 || route.screen === 'desk' ? link({ screen: 'desk' }, text(T.circuit)) : null}
-          {hasLessons && link({ screen: 'lessons' }, text(T.lessons))}
-          {hasKits && link({ screen: 'kits' }, text(T.kits))}
-          {link({ screen: 'parts' }, text(T.parts), ['item', 'compare'])}
-          {link({ screen: 'tools' }, text(TOOL.all), ['assistant'])}
-          {hasFaults && link({ screen: 'faults', query: '' }, text(T.faults))}
-          {link({ screen: 'about' }, text(T.about))}
-        </div>
+        {route.screen === 'desk' ? (
+          <MenuBar />
+        ) : (
+          <div className="bar-links">
+            {app().history.now.items.length > 0 && link({ screen: 'desk' }, text(T.circuit))}
+            {hasLessons && link({ screen: 'lessons' }, text(T.lessons))}
+            {hasKits && link({ screen: 'kits' }, text(T.kits))}
+            {link({ screen: 'parts' }, text(T.parts), ['item', 'compare'])}
+            {link({ screen: 'tools' }, text(TOOL.all), ['assistant'])}
+            {hasFaults && link({ screen: 'faults', query: '' }, text(T.faults))}
+            {link({ screen: 'about' }, text(T.about))}
+          </div>
+        )}
         <UpdateFlag />
         {SITE && (
           <a className="update-flag" href={`${SITE}${lang === 'tr' ? 'tr/' : ''}#download`} title={text(LIVE.downloadHint)}>
@@ -108,6 +114,7 @@ export function App() {
       </main>
       <Arrivals />
       <LoadDoor />
+      <AppMenu />
     </>
   );
 }

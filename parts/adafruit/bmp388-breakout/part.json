@@ -58,7 +58,7 @@
     "supplyMilliamps": {"value": 0.8, "source": "datasheet", "where": "Table 2, peak current during pressure measurement, max 800 µA", "when": {"tr": "Yalnız çip, basıncı ölçtüğü anda en çok. Güç ışığı bunun içinde değildir.", "en": "The chip alone, at most, at the moment it measures pressure. The power light is not included."}},
     "ioVoltsMax": {"value": 5, "ofSupply": 1, "source": "pinouts", "where": "SPI Logic pins: all pins going into the breakout have level shifting circuitry to make them 3-5V logic level safe", "when": {"tr": "SCL ve SDA için, VIN 5 V iken. VIN'e 3,3 V verdiysen sinyal de 3,3 V olmalı.", "en": "For SCL and SDA with VIN at 5 V. If VIN gets 3.3 V, the signals should be 3.3 V too."}}
   },
-  "i2c": {"addresses": ["0x77", "0x76"], "leg": {"pin": "SDO", "ground": "0x76", "plus": "0x77"}, "source": "pinouts"},
+  "i2c": {"addresses": ["0x77", "0x76"], "leg": {"pin": "SDO", "ground": "0x76", "plus": "0x77"}, "ohms": 10000, "source": "pinouts"},
   "senses": [{"id": "celsius"}, {"id": "hectopascal"}],
   "works": {"as": "bmp388", "pins": {"out": "INT"}, "source": "datasheet", "where": "Section 4 global memory map and register description, section 3.9 measurement timings, section 9 computation formulae"},
   "guide": [

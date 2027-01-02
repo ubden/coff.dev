@@ -19,6 +19,9 @@ const LONG: Record<string, (v: unknown) => boolean> = {
 export const placesOn = (item: Item, word: 'pressed' | 'touched'): { pin: string; title: Text | undefined }[] =>
   item.kind !== 'board' ? [] : itemGrips(item).flatMap((g) => (g.pin !== undefined && (g.does === 'touch') === (word === 'touched') ? [{ pin: g.pin, title: item.drawing.find((s) => s.id === g.id)?.title }] : [])).reverse();
 
+/** What is done to one board while the others go on. */
+const ALONE = ['stopped', 'paused', 'unplugged'];
+
 /**
  * What hands do to a part, in few words: `true` presses a button or flips a switch, a number from 0 to 1 turns a knob,
  * `{ "celsius": 30 }` changes what is around a sensor. The long way of `Hands` is fine too. A text says what is wrong.
@@ -51,6 +54,9 @@ export function handsOf(value: unknown, item: Item, lang: Lang): Hands | string 
     if (kind) {
       if (!number(v) || v < kind.min || v > kind.max) return t(`"${key}" ${kind.min} ile ${kind.max} arasında olmalı`, `"${key}" goes from ${kind.min} to ${kind.max}`);
       sense[key] = v;
+    } else if (item.kind === 'board' && ALONE.includes(key)) {
+      if (typeof v !== 'boolean') return t(`"${key}" true ya da false olmalı`, `"${key}" has to be true or false`);
+      hands[key] = v;
     } else if (!Object.hasOwn(LONG, key)) return t(`${item.name} "${key}" bilmiyor${only}`, `${item.name} does not know "${key}"${only}`);
     else if (!LONG[key]!(v)) return t(`"${key}" böyle olamaz`, `"${key}" cannot be this`);
     else {

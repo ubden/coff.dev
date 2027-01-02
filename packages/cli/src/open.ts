@@ -63,7 +63,10 @@ export function open(path: string, shelf: Shelf, lang: Lang, words = lang): Open
   const chips = missing.filter(isOwn).map((id) => id.slice(OWN.length));
   if (chips.length) throw new Wrong(t(`devrede kullanılan bu çipler dosyada yok: ${chips.join(', ')}`, `the circuit uses chips that are not in the file: ${chips.join(', ')}`));
   if (missing.length) throw new Wrong(t(`katalogda olmayan parçalar: ${missing.join(', ')}`, `parts that are not in the catalogue: ${missing.join(', ')}`));
-  return { project, items, check, notes: [] };
+  // A world of one's own is a program in JavaScript, and nothing of a file is run as that outside of its cage in the app.
+  const world = project.drive?.world ? [t('devrenin kendi dünyası (JavaScript) yalnız uygulamada çalışır; burada sensörlere değeri sen ver', 'the world of this circuit (JavaScript) runs only in the app; here you give the sensors their values yourself')] : [];
+  const place = project.scene ? [t('devrenin çalıştığı yer (sahne) yalnız uygulamada canlanır; burada sensörlere değeri sen ver', 'the place that this circuit works in (its scene) comes to life only in the app; here you give the sensors their values yourself')] : [];
+  return { project, items, check, notes: [...world, ...place] };
 }
 
 const runs = (p: Placed, shelf: Shelf): boolean => {

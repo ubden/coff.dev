@@ -89,7 +89,7 @@
     "supplyMilliamps": {"value": 18, "source": "datasheet", "where": "Electrical specifications, average supply current for periodic measurement at 3.3 V: typical 15 mA, max 18 mA", "when": {"tr": "Yalnız sensör, 5 saniyede bir ölçerken ortalama, en çok.", "en": "The sensor alone, on average with one measurement every 5 seconds, at most."}},
     "supplyMilliampsPeak": {"value": 205, "source": "datasheet", "where": "Table of the electrical specifications, peak supply current at 3.3 V, max 205 mA", "when": {"tr": "Işık yandığı kısa anda sensörün 3,3 V hattında, en çok.", "en": "On the 3.3 V line of the sensor for the short moment when its light is on, at most."}}
   },
-  "i2c": {"addresses": ["0x62"], "source": "page"},
+  "i2c": {"addresses": ["0x62"], "ohms": 15000, "source": "page"},
   "senses": [
     {"id": "co2", "min": 400, "max": 5000, "source": "page"},
     {"id": "celsius"},

@@ -199,15 +199,18 @@ function sweep(disk: Disk, now?: Machine): void {
   }
 }
 
-/**
- * The part of the flash that is meant for files, as the libraries tell its size: on an ESP32 with 4 MB, on an
- * ESP8266 with 2 MB for files, and on a Pico for which 1 MB was chosen. SPIFFS keeps a part for itself.
- */
-function shapeOf(m: Machine, kind: Kind): Shape {
-  const esp32 = family(m) === 'esp32';
-  if (kind === 'spiffs') return { room: esp32 ? 1_318_001 : 1_953_282, block: 251, taken: 0, flat: true, longest: 30 };
-  const [room, block] = esp32 ? [1_441_792, 4096] : family(m) === 'esp8266' ? [2_072_576, 8192] : [1_048_576, 4096];
-  return { room, block, taken: 2, longest: esp32 ? 63 : 31 };
+/** Bytes of the flash that are meant for files. When nothing is set: 4 MB in the usual parts on an ESP32, 2 MB on an ESP8266 and 1 MB on a Pico. */
+function areaOf(m: Machine, kind: Kind, label = 'spiffs'): number | undefined {
+  const { set } = m.world.chip;
+  // LittleFS takes any part with the right name, SPIFFS also looks at its kind.
+  if (family(m) === 'esp32') return set?.table ? set.table.find((p) => p.type === 'data' && p.name === label && (kind !== 'spiffs' || p.sub === 'spiffs'))?.size : 1_441_792;
+  return (set?.files ?? (family(m) === 'esp8266' ? 2_072_576 : 1_048_576)) || undefined;
+}
+/** How the two libraries use such an area. SPIFFS keeps two blocks, and one page of every other block, for itself. */
+function shapeOf(m: Machine, kind: Kind, room: number): Shape {
+  const block = family(m) === 'esp8266' ? 8192 : 4096;
+  if (kind === 'spiffs') return { room: ((room / block - 2) * (block / 256 - 1) + 1) * 251, block: 251, taken: 0, flat: true, longest: 30 };
+  return { room, block, taken: 2, longest: family(m) === 'esp32' ? 63 : 31 };
 }
 
 interface Mounted {
@@ -354,20 +357,33 @@ export class FileSystem {
   }
 
   /** Opens the part of the flash that is meant for files. `make`: prepares it if nobody has done so yet. */
-  beginFlash(m: Machine, make: boolean): number {
+  beginFlash(m: Machine, make: boolean, label?: string): number {
     const flash = flashOf(m.world);
     const { kind } = this as { kind: 'spiffs' | 'littlefs' };
     const name = NAMES[kind];
     if (this.bare && family(m) === 'esp32') m.stop('Programın başına #include <SPIFFS.h> yaz.', 'Write #include <SPIFFS.h> at the top of the program.');
-    if (family(m) === 'rp2040') m.world.note('flash size', 'Gerçek kartta Arduino IDE içinde Tools > Flash Size altından FS olan bir seçenek seç, yoksa dosyalar için yer olmaz.', 'On a real board choose an option with FS under Tools > Flash Size in the Arduino IDE, or there is no room for files.');
+    const room = areaOf(m, kind, label);
+    if (!room) {
+      const missing = label ?? 'spiffs';
+      if (family(m) === 'esp32') m.world.note('no area', `Belleğin paylaşımında "${missing}" adında bir dosya alanı yok, bu yüzden ${name} açılmadı. Kartın ayarlarından dosya yeri olan bir paylaşım seç ya da partitions.csv dosyasına ${missing}, data, spiffs, , 1M, satırını ekle.`, `The partition table has no area for files with the name "${missing}", so ${name} did not open. Choose a table with room for files in the options of the board, or add the line ${missing}, data, spiffs, , 1M, to partitions.csv.`);
+      else m.world.note('no area', `Bu kartın ayarlarında dosyalar için yer ayrılmamış, bu yüzden ${name} açılmadı. Kartın ayarlarında "Dosyalar için yer" bölümünden bir boyut seç.`, `No room is kept for files on this board, so ${name} did not open. Choose a size under "Room for files" in the options of the board.`);
+      return this.mount(m, undefined);
+    }
+    const shape = shapeOf(m, kind, room);
+    // In an area of another size the library does not find its old files again.
+    if (flash.disk && flash.format === kind && flash.disk.shape.room !== shape.room) {
+      if (flash.disk.list().length) m.world.note('area', 'Dosya alanının boyutu değişti, içindeki eski dosyalar artık okunamıyor. Alan yeniden hazırlanır.', 'The area for files has another size now, and the old files in it cannot be read any more. The area is prepared again.');
+      flash.disk = flash.format = undefined;
+    }
+    if (family(m) === 'rp2040' && !m.world.chip.set?.chosen) m.world.note('flash size', 'Gerçek kartta Arduino IDE içinde Tools > Flash Size altından FS olan bir seçenek seç, yoksa dosyalar için yer olmaz.', 'On a real board choose an option with FS under Tools > Flash Size in the Arduino IDE, or there is no room for files.');
+    if (!flash.disk && flash.parked?.format === kind) flash.prepare(kind, shape);
     if (flash.format !== kind || !flash.disk) {
       if (!make && family(m) === 'esp32') {
         m.world.note(`${name} format`, `Kartın dosya alanı henüz hazır değil. ${name}.begin(true); yaz: alan ilk seferde hazırlanır.`, `The area for files on the board is not ready yet. Write ${name}.begin(true); and it is prepared the first time.`);
         return this.mount(m, undefined);
       }
       if (flash.format && flash.disk?.list().length) m.world.note('format', `Dosya alanı ${name} için yeniden hazırlandı, içindeki eski dosyalar silindi. SPIFFS ve LittleFS aynı alanı kullanır.`, `The area for files was prepared for ${name} and the old files in it are gone. SPIFFS and LittleFS use the same area.`);
-      flash.disk = new Disk(shapeOf(m, kind));
-      flash.format = kind;
+      flash.prepare(kind, shape);
     }
     // The files of another language went away when this program was put on the board.
     flash.other = undefined;
@@ -377,7 +393,9 @@ export class FileSystem {
   format(m: Machine): number {
     const flash = flashOf(m.world);
     if (!flash.disk || flash.format !== this.kind) {
-      flash.disk = new Disk(shapeOf(m, this.kind));
+      const room = areaOf(m, this.kind);
+      if (!room) return 0;
+      flash.disk = new Disk(shapeOf(m, this.kind, room));
       flash.format = this.kind as 'spiffs' | 'littlefs';
     } else flash.disk.clear();
     return 1;
@@ -583,7 +601,7 @@ const place: Functions = {
   'bool begin(int first)': (m: Machine, fs: FileSystem, first: number) => (fs.kind === 'sd' ? fs.beginCard(m, first) : fs.beginFlash(m, first !== 0 || family(m) !== 'esp32')),
   'bool begin(uint32_t first, int second)': (m: Machine, fs: FileSystem, first: number, second: number) => (small(m) ? fs.beginCard(m, second, SPI_OBJECT, Math.min(first, 8e6)) : fs.beginCard(m, first)),
   'bool begin(int select, SPIClass spi, uint32_t hertz = 4000000, text path = "/sd", uint8_t files = 5, bool format = false)': (m: Machine, fs: FileSystem, select: number, spi: Spi, hertz: number) => fs.beginCard(m, select, spi, hertz),
-  'bool begin(bool format, text path, uint8_t files = 10, text label = "spiffs")': (m: Machine, fs: FileSystem, format: number) => fs.beginFlash(m, format !== 0),
+  'bool begin(bool format, text path, uint8_t files = 10, text label = "spiffs")': (m: Machine, fs: FileSystem, format: number, _path: string, _files: number, label: string) => fs.beginFlash(m, format !== 0, label),
   'bool begin(text path, bool single = false, bool format = false, int kilohertz = 40000, uint8_t files = 5)': (m: Machine, fs: FileSystem, _path: string, single: number, _format: number, kilohertz: number) => (mmc(m, fs, 'begin("/sdcard")'), fs.beginLanes(m, single !== 0, Math.min(MOST_KILOHERTZ, Math.max(400, kilohertz)))),
   'bool setPins(int clk, int cmd, int d0)': (m: Machine, fs: FileSystem, ...pins: number[]) => fs.setLanes(m, pins),
   'bool setPins(int clk, int cmd, int d0, int d1, int d2, int d3)': (m: Machine, fs: FileSystem, ...pins: number[]) => fs.setLanes(m, pins),

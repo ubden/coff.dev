@@ -8,6 +8,8 @@ import { T } from '../texts.ts';
 interface Props {
   project: Project;
   items: Items;
+  /** Boards whose plug is out, with commas between them. */
+  pulled: string;
   picked: Target | null;
   flashed: readonly Target[];
   live: PinSource | null;
@@ -18,7 +20,7 @@ interface Props {
 
 /** React shell around the 3D scene. three.js is only loaded when somebody opens it. */
 export function WorldView(props: Props) {
-  const { project, items, picked, flashed, live } = props;
+  const { project, items, pulled, picked, flashed, live } = props;
   const host = useRef<HTMLDivElement>(null);
   const latest = useRef(props);
   latest.current = props;
@@ -44,7 +46,7 @@ export function WorldView(props: Props) {
   }, []);
 
   useEffect(() => world?.setLook(look), [world, look]);
-  useEffect(() => world?.show(project, items, true), [world, project, items]);
+  useEffect(() => world?.show(project, items, true, pulled), [world, project, items, pulled]);
   useEffect(() => world?.setLive(live), [world, live]);
   useEffect(() => world?.pick(picked), [world, picked]);
   useEffect(() => world?.flash(flashed), [world, flashed]);

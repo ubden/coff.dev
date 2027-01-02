@@ -4,6 +4,9 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { Materials } from './body.ts';
 
+/** How much is left out for a slow computer: nothing, every other point of a sharp screen, or the shadows too. */
+export type Saving = 0 | 1 | 2;
+
 /** A room with light, a camera that a hand turns around, and pictures only when something changed. */
 export class Stage {
   protected readonly renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
@@ -16,6 +19,10 @@ export class Stage {
   protected readonly end = new AbortController();
   protected readonly host: HTMLElement;
   private frame = 0;
+  /** The most points of the screen for one of the page. */
+  private sharp = 2;
+  /** The picture had a size before. */
+  private sized = false;
 
   constructor(host: HTMLElement) {
     this.host = host;
@@ -71,6 +78,19 @@ export class Stage {
     this.invalidate();
   }
 
+  /** What the scene is drawn on. Its picture is there until the end of the task that drew it. */
+  get canvas(): HTMLCanvasElement {
+    return this.renderer.domElement;
+  }
+
+  /** Makes the picture easier for a slow computer. */
+  setSaving(saving: Saving): void {
+    this.sharp = [2, 1, 0.75][saving]!;
+    this.sun.castShadow = saving < 2;
+    this.renderer.shadowMap.needsUpdate = true;
+    this.resize();
+  }
+
   /** Reflections of a bright room, painted once by the graphics card. */
   private lightRoom(): void {
     this.scene.environment?.dispose();
@@ -104,11 +124,15 @@ export class Stage {
     c.updateProjectionMatrix();
   }
 
+  /** The size of a ball that just fits into the picture, for each step of distance. Narrow pictures hold less. */
+  private view(): number {
+    return Math.sin(Math.atan(Math.tan((this.camera.fov * Math.PI) / 360) * Math.min(1, this.camera.aspect)));
+  }
+
   /** Brings a ball into view, seen from this side. */
   protected frameBall(middle: THREE.Vector3, radius: number, from: THREE.Vector3): void {
-    const half = Math.atan(Math.tan((this.camera.fov * Math.PI) / 360) * Math.min(1, this.camera.aspect));
     this.controls.target.copy(middle);
-    this.camera.position.copy(middle).add(from.clone().normalize().multiplyScalar(radius / Math.sin(half)));
+    this.camera.position.copy(middle).add(from.clone().normalize().multiplyScalar(radius / this.view()));
     this.controls.update();
     this.invalidate();
   }
@@ -154,18 +178,23 @@ export class Stage {
   protected resize(): void {
     const { clientWidth: w, clientHeight: h } = this.host;
     if (!w || !h) return;
-    this.renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
+    this.renderer.setPixelRatio(Math.min(this.sharp, window.devicePixelRatio || 1));
     this.renderer.setSize(w, h);
+    const before = this.view();
     this.camera.aspect = w / h;
     this.camera.updateProjectionMatrix();
+    // On a phone full screen is high and narrow. The camera steps back, so that what was in the picture stays in it.
+    const closer = this.view() / before;
+    if (this.sized && closer !== 1 && this.controls.enabled) this.zoomBy(closer);
+    this.sized = true;
     this.invalidate();
   }
 
   protected invalidate(): void {
     this.frame ||= requestAnimationFrame(() => {
       this.frame = 0;
-      // With damping the camera keeps moving a little; "change" asks for the next picture.
-      this.controls.update();
+      // With damping the camera keeps moving a little; "change" asks for the next picture. One that sits on a robot is not theirs.
+      if (this.controls.enabled) this.controls.update();
       this.renderNow();
     });
   }
