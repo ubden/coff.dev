@@ -1,5 +1,6 @@
+import type { Text } from '@coff/catalog';
 import { describe, expect, it } from 'vitest';
-import { AC_SECONDS, type Bench, Catcher, Coupler, cut, divFor, emptyProject, measureOf, mix, readProject, readScope, stepFrom, Strip, Trace, voltsAt, VOLT_STEPS, writeProject, type Overlay, type Rule, type Scope } from '../src/index.ts';
+import { AC_SECONDS, type Bench, Catcher, Coupler, cut, divFor, emptyProject, leftOut, measureOf, mix, readProject, readScope, stepFrom, Strip, Trace, voltsAt, VOLT_STEPS, writeProject, type Overlay, type Rule, type Scope } from '../src/index.ts';
 import { load, wire } from './desk.ts';
 
 /** A recording of one line: a point each `step` seconds. */
@@ -37,6 +38,12 @@ describe('the settings of the oscilloscope', () => {
   it('are read with care when somebody else wrote them', () => {
     const wrong: unknown[] = [[], 'x', { leads: [['a']] }, { leads: [1, 2, 3, 4, 5] }, { span: -1 }, { span: 1e9 }, { channels: [{ div: 0 }] }, { channels: [{ shift: 99 }] }, { math: { does: 'plus', of: [0, 1] } }, { math: { does: 'less', of: [0, 7] } }, { trigger: { place: 0.5, level: 0, edge: 'up', mode: 'auto' } }, { trigger: { place: 0, level: Number.NaN, edge: 'up', mode: 'auto' } }, { cursors: { times: [0, 2] } }, { logic: { pins: Array.from({ length: 40 }, () => ['a', 'b']) } }];
     for (const w of wrong) expect(() => readScope(w), JSON.stringify(w)).toThrow('structure');
+    // The circuit still opens, and a person hears what was left out.
+    const text = JSON.stringify({ ...emptyProject('x'), scope: wrong[0], drive: 7, scene: 'moon' });
+    const broken: Text[] = [];
+    expect(readProject(text, broken)).toEqual(emptyProject('x'));
+    expect(leftOut(broken).en).toMatch(/left out: .*\(drive\), .*\(scene\), .*\(scope\)/);
+    expect(() => readProject(text)).toThrow();
     expect(readScope({ leads: [], strange: 'x' })).toEqual({ leads: [] });
   });
   it('have steps of 1, 2 and 5', () => {

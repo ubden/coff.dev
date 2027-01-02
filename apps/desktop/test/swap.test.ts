@@ -88,6 +88,10 @@ const TOLD: Record<string, { left?: number[]; fresh?: string[]; problem?: string
   // WiFiNINA asks the radio for the time, and the radio of the Uno R4 opens its network in its own way.
   'clock-from-the-internet': { problem: 'WiFi' },
   'is-the-garage-free': { problem: 'WiFi' },
+  // The USB port of this ESP32 is no keyboard. The message names the library that does it by radio.
+  'copy-and-paste-buttons': { problem: 'BleKeyboard.h' },
+  'a-mouse-made-of-a-joystick': { problem: 'BleMouse.h' },
+  'temperatures-into-a-table': { problem: 'BleKeyboard.h' },
   // Lights, buttons and switches that sit on the old board.
   'colour-code-lamp': { left: [3] },
   'colours-it-learned': { left: [6] },

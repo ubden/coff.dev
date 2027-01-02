@@ -32,8 +32,8 @@ it('says on which boards a library can be used', () => {
   for (const item of BOARDS) {
     const { family } = boardOf(item)!.chip;
     for (const l of arduino) {
-      // WiFiNINA belongs to other boards of this family.
-      if (l.name === 'WiFiNINA' || (l.chips && !l.chips.includes(family))) continue;
+      // WiFiNINA belongs to other boards of this family, and so do those that say it in words.
+      if (l.name === 'WiFiNINA' || l.only || (l.chips && !l.chips.includes(family))) continue;
       const head = l.heads.find((h) => !build(`#include <${h}>\nvoid setup() {}\nvoid loop() {}\n`, item, 'arduino').problem);
       if (head !== l.heads[0]) wrong.push(`${family}: ${l.name}`);
     }

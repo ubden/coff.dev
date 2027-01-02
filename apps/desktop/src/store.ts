@@ -1,6 +1,6 @@
 import type { Look } from '@coff/canvas';
 import { isOwn, OWN, type Item, type Lang, type Text } from '@coff/catalog';
-import { addStep, BrokenChip, emptyProject, fromWokwi, fromWokwiFolder, goBack, goOn, quietly, readProject, readWokwi, startLanes, wokwiFolderItems, wokwiItems, writeProject, type Items, type Lanes, type Project, type StepLane, type WokwiFolder } from '@coff/project';
+import { addStep, BrokenChip, emptyProject, fromWokwi, fromWokwiFolder, goBack, goOn, leftOut, lostEnds, quietly, readProject, readWokwi, startLanes, wokwiFolderItems, wokwiItems, writeProject, type Items, type Lanes, type Project, type StepLane, type WokwiFolder } from '@coff/project';
 import { LIBRARIES, runsSketches, speaksPython, withChips } from '@coff/sketch';
 import { useCallback, useEffect, useState, useSyncExternalStore } from 'react';
 import { entries, load } from 'virtual:catalogue';
@@ -84,7 +84,7 @@ function leftOpen(): { id: string; project: Project } | null {
     localStorage.removeItem(KEY.restart);
     const { id, project } = JSON.parse(restarted ?? sessionStorage.getItem(KEY.open) ?? 'null') as { id: string; project: Project };
     if (typeof id !== 'string') return null;
-    const open = { id, project: readProject(JSON.stringify(project)) };
+    const open = { id, project: readProject(JSON.stringify(project), []) };
     if (restarted && open.project.items.length) window.history.replaceState(null, '', routeHash({ screen: 'desk' }));
     return open;
   } catch {
@@ -313,6 +313,7 @@ export async function openProject(project: Project, id = newId(), note?: Text): 
   const chips = missing.filter(isOwn).map((i) => i.slice(OWN.length)).join(', ');
   if (chips) note = { tr: CHIPS.gone.tr.replace('{}', chips), en: CHIPS.gone.en.replace('{}', chips) };
   else if (missing.length) note = { tr: `${T.missingItems.tr}: ${missing.join(', ')}`, en: `${T.missingItems.en}: ${missing.join(', ')}` };
+  note ??= lostEnds(project, withChips(loaded, project))[0]?.text;
   if (note) setTimeout(say, 50, note);
 }
 
@@ -354,13 +355,13 @@ export async function openFile(file: File): Promise<boolean> {
 }
 
 /** Puts something that came from outside onto the desk. */
-export async function openArrival({ project, folder, name, apart, film }: Arrival): Promise<void> {
+export async function openArrival({ project, folder, name, apart, broken, film }: Arrival): Promise<void> {
   if (folder) return openWokwi(folder, name);
   if (!project) return;
   // The same file opened again is the same project.
   const text = writeProject(project);
   const same = storedProjects().find((r) => writeProject(r.project) === text);
-  await openProject(project, same?.id, apart ? SHARE.apart : undefined);
+  await openProject(project, same?.id, apart ? SHARE.apart : broken && leftOut(broken));
   if (!same) saveSoon();
   if (film) void bringFilm(state.id, film);
 }

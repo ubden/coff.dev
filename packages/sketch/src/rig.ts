@@ -29,6 +29,7 @@ import type { Talk } from './talk.ts';
 import { SORTING } from './sorting.ts';
 import { PLAIN, through } from './uart.ts';
 import type { More } from './units.ts';
+import { UsbHost } from './usb-host.ts';
 import type { Picture } from './view.ts';
 import { Lines, Wiring, type Bus } from './wiring.ts';
 
@@ -101,6 +102,8 @@ export class Controller implements World {
   watching = false;
   beside: Beside | undefined;
   inbox: number[] = [];
+  /** The computer it writes to as a keyboard or whose pointer it moves. Undefined until a program does that. */
+  computer: UsbHost | undefined;
   /** What the program told its pins, for the drawing. */
   readonly hands = new Map<string, PinHand>();
   /** What came over the serial line, in bytes. */
@@ -145,6 +148,10 @@ export class Controller implements World {
     this.reset();
   }
 
+  host(): UsbHost {
+    return (this.computer ??= new UsbHost());
+  }
+
   starts = 0;
   /** The program starts again, as with the button on the board. */
   reset(): void {
@@ -155,6 +162,8 @@ export class Controller implements World {
     this.notes.clear();
     this.inbox = [];
     this.talks = [];
+    // The page stays, but a board that went away holds no key down any more.
+    this.computer?.gone();
     this.watching = this.again = false;
     this.nap = this.beside = undefined;
     this.leave();
@@ -573,6 +582,7 @@ export class Rig {
       this.aside(to);
       if (to > bench.time) bench.run(to - bench.time, Math.max(1, stop - performance.now()));
       this.wiring.tend();
+      for (const c of controllers) c.computer?.tend(c.time);
       this.net.air.phone.tend(bench.time);
       tendRouters(this.net, bench);
     }

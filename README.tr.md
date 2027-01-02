@@ -43,7 +43,7 @@ Coff.dev yeni sürümü kendi bulur, neyin değiştiğini gösterir ve sen istey
 <td width="50%"><img src="docs/images/conveyor.tr.webp" alt="Renkli küpleri kutulara ayıran konveyör"><br><b>Renkleri ayıran konveyör</b><br>Renk sensörü her küpe bakar, servolar kutusuna iter.</td>
 </tr>
 <tr>
-<td width="50%"><img src="docs/images/kits.tr.webp" alt="Kitler ve parçaları"><br><b>Kitler ve örnekler</b><br>İlk ışıktan yürüyen robota, 17 kitte 754 örnek.</td>
+<td width="50%"><img src="docs/images/kits.tr.webp" alt="Kitler ve parçaları"><br><b>Kitler ve örnekler</b><br>İlk ışıktan yürüyen robota, 17 kitte 759 örnek.</td>
 <td width="50%"><img src="docs/images/parts.tr.webp" alt="Katalogdaki kartlar"><br><b>Kartlar ve parçalar</b><br>Her biri sınırlarıyla ve değerlerin kaynağıyla.</td>
 </tr>
 </table>
@@ -100,10 +100,11 @@ Coff.dev yeni sürümü kendi bulur, neyin değiştiğini gösterir ve sen istey
 - **Ağırlığı olan robotlar.** Yüksek yük hızlı dönüşte devrilir, pil biter ve robot yavaşlar, sensörler veri sayfalarında yazdığı kadar şaşar, toplar, kutular ve tenekeler çarpınca yuvarlanır ve kayar. Aynı başlangıç her bilgisayarda aynı sonucu verir.
 - **Kendi robotun ve kendi dünyan.** Robotunu URDF olarak STL, OBJ ya da GLB dosyalarıyla aç, eklemlerini devrendeki servo ve motorlara bağla. Ya da JavaScript ile pinleri okuyan, sensörlere değer veren [küçük bir dünya](docs/worlds.md) yaz (İngilizce).
 - **Lab içinde WiFi.** Masaya modem koy, uzaklaş ve sinyalin zayıfladığını gör. Kartının sayfasını ekrandaki telefonda aç, her paketi oku, Wireshark için kaydet. Programların gerçek internete yalnız sen [yolu açınca](docs/network.md) (İngilizce) çıkar; başka bir proje açılınca yol yeniden kapanır.
+- **Yazı yazan kartlar.** Leonardo, Pico ya da ESP32-S3, programın yanındaki küçük bilgisayara [klavye, fare ya da ses düğmesi](docs/keyboard.md) olur. ESP32 bunu Bluetooth ile yapar.
 - **Kartlar birbiriyle konuşur:** I2C, SPI ve seri hattan; Arduino, MicroPython ya da yazmaçlarla. Mesaj listesi kimin kime ne dediğini gösterir. Hızlar farklıysa harfler bozulur ve bir ipucu iki hızı da yazar.
 - **Bluetooth Low Energy.** Aynı telefon kartını bulur, değerlerini okur ve yazar, Nordic UART servisi için terminal olur. İki kart da birbirini bulur.
 - **Sesin kendisi.** Dijital sesle (I2S) çalan bir programı bilgisayarının hoparlöründen duyarsın, mikrofonlar ve Arduino kartlarının üstündeki mikrofonlar da çalışır. Pin yanlışsa ya da ses kesiliyorsa ekran söyler.
-- **Kameralar ve hafıza kartları.** Kartın kamerası çizilmiş bir sahneye, kendi resmine ya da bilgisayarının kamerasına bakar. Çektiğini telefonda ya da hafıza kartının dosyalarında görürsün.
+- **Kameralar ve hafıza kartları.** Kartın kamerası çizilmiş bir sahneye, kendi resmine ya da videona, ya da bilgisayarının kamerasına bakar. Çektiğini telefonda ya da hafıza kartının dosyalarında görürsün.
 - **PIO ve RMT.** Pico'nun içindeki küçük makineler, seninkinin yanında kendi programlarını çalıştırır; bunları `@asm_pio` ile ya da pioasm'la yazarsın. ESP32'nin RMT birimi de darbeleri böyle gönderir ve ölçer. Işık şeritleri, servolar ve kadranlar bunlarla adımı adımına çalışır.
 - **Seri ekran, çizici, ölçü aleti ve osiloskop,** masada da sinyal üreteci ve akım sınırlı güç kaynağı. Ölçü aleti gerilimi, etkin değeri, direnci ve kablodaki akımı okur, diyotun yönünü söyler; osiloskopta dört kanal, imleçler ve ölçülen değerler vardır, bir kenarı ya da darbeyi bekler, dalganın tayfını ve bozulmasını gösterir, kaydı CSV ya da VCD olarak indirir.
 - **Hızlı hatların gerçek kenarları.** Ucu bir I2C, SPI, seri, tek kablo ya da NeoPixel hattına tak ve bitleri ekrandan oku; baytlar üstlerinde yazar. Kenarlar, dirençlerinin izin verdiği kadar yavaş yükselir. Mantık çözümleyici birçok pini alt alta gösterir, bir baytı ya da adresi bulur, başka programların `.vcd` kayıtlarını açar.
@@ -135,7 +136,7 @@ Coff.dev yeni sürümü kendi bulur, neyin değiştiğini gösterir ve sen istey
 <summary><b>Henüz çalışmayanlar</b></summary>
 
 - Programı bir yorumlayıcı çalıştırır. Çalıştırdığı her şey gerçek karttaki sonucu verir (örnekler g++ çıktısıyla karşılaştırılır), komutların süresi yaklaşıktır. `std::vector`, `map`, `set`, `queue`, `string`, `unique_ptr`, `sort` ve benzerleri AVR çipli küçük kartlar dışında her kartta çalışır; o kartların kendi derleyicisinde de yoktur. Hata yakalama (`try`), `std::thread`, `std::bind` ve akışlar (`std::cout`) henüz çalışmaz; program satırını söyler.
-- `PORTB`, `TCCR1A` ve `ISR(...)` gibi yazmaçlar ATmega328P, ATmega2560, ATmega32U4 ve ATtiny85 çipli kartlarda çalışır. I2C, SPI ve seri hat yazmaçları ATmega328P, ATmega2560 ve ATmega32U4'te çalışır. EEPROM yazmaçları ile öteki çiplerin yazmaçları henüz yok. `setup()` ve `loop()` yerine kendi `main()` fonksiyonuyla yazılmış programlar da bu kartlarda çalışır.
+- `PORTB`, `TCCR1A` ve `ISR(...)` gibi yazmaçlar ATmega328P, ATmega2560, ATmega32U4 ve ATtiny85 çipli kartlarda çalışır. I2C, SPI ve seri hat yazmaçları ATmega328P, ATmega2560 ve ATmega32U4'te çalışır. Öteki çiplerin yazmaçları henüz yok. `setup()` ve `loop()` yerine kendi `main()` fonksiyonuyla yazılmış programlar da bu kartlarda çalışır.
 - Makine kodu ATmega328P, ATmega2560, ATmega32U4 ve ATtiny85 çipli kartlarda çalışır. ATmega32U4'ün USB bölümü yoktur: derlenmiş bir Leonardo programında `Serial` ile yazılanlar gelmez, `Serial1` çalışır. Assembly tek başına çalışır, Arduino programının içinde çalışmaz. [Çip neyi yapar, neyi yapmaz](docs/machine-code.md#what-does-not-work) (İngilizce).
 - FreeRTOS'un görevleri, kuyrukları, semaforları ve zamanlayıcıları ESP32'de (iki çekirdekte) ve Uno'da çalışır. Görevin yığınındaki baytlar sayılmaz; biraz küçük kalan yığın burada fark edilmez.
 - Bir kart I2C'de her çiple cevap veren taraf olabilir, SPI'da yalnız AVR, ESP32 ya da Pico çipi taşıyan kartlarda. CAN ve RS-485 henüz yok.
@@ -144,7 +145,7 @@ Coff.dev yeni sürümü kendi bulur, neyin değiştiğini gösterir ve sen istey
 - Büyük Raspberry Pi kartları (1'den 5'e ve Zero ailesi) bizim yazdığımız bir Python 3 çalıştırır; pinler için bilinen kütüphaneler içindedir. Arkasında Linux yoktur: `pip`, `subprocess`, kamera, NumPy, pandas ve OpenCV çalışmaz. Uzun hesaplar gerçek karttakinden yaklaşık 10 ile 100 kat uzun sürer.
 - 1647 parçanın 1127 tanesinde çip, sensör ya da motor işini yapar. Henüz yapmayanları ekran yazar.
 - Kütüphaneleri, asıllarının herkese açık fonksiyonlarına bakarak biz yazdık. Az kullanılan bir fonksiyon eksik olabilir. Kendi eklediğin kütüphaneler olduğu gibi okunur; assembler içerenler ve bir sınıfını hazır bir kütüphanenin `Print` ya da `Stream` dışındaki bir sınıfı üzerine kuranlar henüz çalışmaz. Program dosyayı ve satırı söyler.
-- Bluetooth Low Energy kartlar arasında ve telefonla çalışır, ama eşleşme (PIN, şifreleme) olmadan. Kart henüz Bluetooth klavye ya da fare olamaz; öteki üreticilerin nRF52 kartlarında ve micro:bit'te de henüz yok.
+- Bluetooth Low Energy kartlar arasında ve telefonla çalışır, ama eşleşme (PIN, şifreleme) olmadan. Öteki üreticilerin nRF52 kartlarında ve micro:bit'te henüz yok.
 - Dijital seste (I2S) devre her anın sesini tek bir ton olarak hesaplar; örneklerin kendisini yalnız bilgisayarının hoparlörü çalar. Mikrofon, sürgüyle ayarladığın yükseklikte 500 Hz'lik bir ton duyar.
 - Gündelik yerler hazır maketlerdir: saati, havayı ve kimin ne yapacağını sen seçersin, ama duvarlar ve eşyalar yerinde kalır. Bu yerler uygulamada çalışır, terminalde çalışmaz.
 - Yerdeki nesneler yuvarlanır ve kayar, ama devrilmez ve üst üste durmaz; yalnız tekerlekli ve paletli robotların ağırlığı vardır. URDF robotun yüzeylerinde resim olmaz, `.dae` çizimleri okunmaz. 3D'yi gerçek kart sürerken servolar durur, çünkü kart darbelerinin uzunluğunu söylemez. Kendi dünyan yalnız uygulamada çalışır, terminalde çalışmaz.

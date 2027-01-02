@@ -1,6 +1,7 @@
 import type { PinHand } from '@coff/project';
 import { byName, measure, memory, SerialLine, setPace } from './core.ts';
 import { namesOf, PLANS, type Plan, type TimerPlan } from './avr-plans.ts';
+import { EepromRegisters } from './avr-eeprom.ts';
 import { SpiFollower, turned } from './avr-spi.ts';
 import { Twi } from './avr-twi.ts';
 import { shift, SPI_OBJECT } from './libraries/spi.ts';
@@ -248,6 +249,7 @@ class Inside {
   private spi = { got: 0, ready: false, from: 0 };
   private follower: SpiFollower | undefined;
   private readonly twi: Twi;
+  private readonly eeprom: EepromRegisters;
   /** The watchdog: when it bites, and until when its speed may be set. */
   private dog = { due: Infinity, open: 0, ready: false };
 
@@ -261,6 +263,7 @@ class Inside {
       if (name) this.own.set(name, i);
     });
     this.twi = new Twi(m, plan.megahertz, (name) => (name === 'TWBR' ? this.read(name) : this.raw(name)), () => this.arrange());
+    this.eeprom = new EepromRegisters(m, () => this.arrange());
     this.ports();
     this.clocks();
     this.outside();
@@ -345,7 +348,7 @@ class Inside {
     if (twi.due <= m.time) twi.finish();
     if (this.calls.some((c) => c.ready())) m.waits = true;
     const wires = [...this.wires].map(([n, w]) => (this.raw(`UCSR${n}B`) & 96 && w.done > m.time ? Math.max(m.time, this.raw(`UCSR${n}B`) & 64 ? w.done : this.room(w)) : Infinity));
-    const due = Math.min(converter.due, dog.due, twi.due, this.spi.from > m.time ? this.spi.from : Infinity, ...wires, ...this.timers.map((t) => t.due((this.mask(t) | this.trigger(t)) & ~t.flags)));
+    const due = Math.min(converter.due, dog.due, twi.due, this.eeprom.due > m.time ? this.eeprom.due : Infinity, this.spi.from > m.time ? this.spi.from : Infinity, ...wires, ...this.timers.map((t) => t.due((this.mask(t) | this.trigger(t)) & ~t.flags)));
     m.alarm = Math.max(due, m.time + 1e-6);
   }
 
@@ -753,6 +756,7 @@ class Inside {
   /** Interrupts with the higher numbers. */
   private late(): void {
     this.call('ADC', () => this.converter.ready && !!(this.raw('ADCSRA') & 8), () => (this.converter.ready = false));
+    this.call(this.plan.registers.includes('WDTCSR') ? 'EE_READY' : 'EE_RDY', () => this.eeprom.ready);
     if (this.plan.compare) this.call('ANALOG_COMP', () => this.news.has('ANALOG_COMP') && !!(this.raw('ACSR') & 8), () => this.news.delete('ANALOG_COMP'));
     // The program itself takes this flag away, in the function for the interrupt.
     if (this.plan.registers.includes('TWCR')) this.call('TWI', () => this.twi.wants);
@@ -768,6 +772,10 @@ class Inside {
   private rest(): void {
     const { m, plan, dog } = this;
     this.cell('SREG', { get: () => this.raw('SREG') | (m.masked ? 0 : 128), set: (v) => (this.values.set('SREG', v & 127), (m.masked = v & 128 ? 0 : 1)) });
+    const { EEAR, EEDR, EECR } = this.eeprom;
+    this.wide('EEAR', EEAR);
+    this.cell('EEDR', EEDR);
+    this.cell('EECR', EECR);
     this.values.set('MCUSR', causes.get(m.world) ?? 1);
     causes.delete(m.world);
     if (plan.compare) this.cell('ACSR', { get: () => (this.raw('ACSR') & 0xcf) | (this.compared() ? 32 : 0) | (this.news.has('ANALOG_COMP') ? 16 : 0), set: (v) => (v & 16 && this.news.delete('ANALOG_COMP'), this.values.set('ACSR', v), this.levels.delete(-1), this.watch()) });
@@ -933,7 +941,6 @@ export function macrosOf(model: string): Record<string, string> {
 /** Registers of the small chips that are not here yet, and what does the same. */
 export const ELSEWHERE: Record<string, { tr: string; en: string }> = Object.fromEntries([
   ['TWAMR', { tr: '"TWAMR" yazmacı burada henüz yok: kart yalnız TWAR içindeki adreste cevap verir.', en: 'The register "TWAMR" is not here yet: the board only answers at the address in TWAR.' }],
-  ...['EEAR', 'EEARL', 'EEARH', 'EECR', 'EEDR'].map((name) => [name, { tr: `"${name}" yazmacı burada henüz yok. Kalıcı bellek için #include <EEPROM.h> kullan.`, en: `The register "${name}" is not here yet. Use #include <EEPROM.h> for the lasting memory.` }]),
   ...['USIDR', 'USISR', 'USICR', 'USIBR', 'TCCR4A', 'TCCR4B', 'TCCR4C', 'TCCR4D', 'TCCR4E', 'TC4H', 'OCR4A', 'OCR4B', 'OCR4C', 'OCR4D', 'TIMSK4', 'TCNT4'].map((name) => [name, { tr: `"${name}" yazmacı burada henüz yok. Program gerçek kartta çalışır.`, en: `The register "${name}" is not here yet. The program works on a real board.` }]),
 ]);
 /** What to say about registers on a board with another chip. */

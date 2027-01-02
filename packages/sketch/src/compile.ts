@@ -957,6 +957,7 @@ class Compiler {
     }.call(this);
     if (name.startsWith('CONFIG_')) fail(at, `"${name}" projenin ayarlarından gelir (menuconfig). "sdkconfig.defaults" adında bir dosya ekle ve içine ${name}=5 gibi bir satır yaz. Metin tırnak içinde durur.`, `"${name}" comes from the settings of the project (menuconfig). Add a file "sdkconfig.defaults" with a line such as ${name}=5. A text stands in quotes.`);
     if (name === 'LED_BUILTIN') fail(at, 'Bu kartta LED_BUILTIN adı yok. Yakmak istediğin LED hangi pindeyse onun numarasını yaz, örneğin 2.', 'This board has no name LED_BUILTIN. Write the number of the pin your LED is on, for example 2.');
+    if (name.startsWith('KeyboardLayout_')) fail(at, 'Coff yalnız Amerikan klavyesini tanır: Keyboard.begin(); yaz. Bilgisayarın klavyesini "Bilgisayar" sekmesinde değiştirebilirsin.', 'Coff only knows the American keyboard: write Keyboard.begin(). The keyboard of the computer can be changed in the tab "Computer".');
     const hint = this.setting.hints?.[name];
     if (hint) fail(at, hint.tr, hint.en);
     const near = closest(name, names);

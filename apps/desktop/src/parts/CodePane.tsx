@@ -35,6 +35,7 @@ import { FEED } from '../texts-feed.ts';
 import { MACHINE } from '../texts-machine.ts';
 import { M } from '../texts-menu.ts';
 import { S } from '../texts-serial.ts';
+import { USB } from '../texts-usb.ts';
 import { SWAP } from '../texts-swap.ts';
 import { TREE } from '../texts-tree.ts';
 import { STARTER, STARTER_LINUX, STARTER_PYTHON, T } from '../texts.ts';
@@ -56,6 +57,7 @@ import { useStacked } from './stacked.ts';
 import { filledWith } from './Steps.tsx';
 import { TextSteps } from './TextSteps.tsx';
 import { asText, LineChoice, LineWords, sentLines, SerialSend } from './SerialSend.tsx';
+import { UsbScreen } from './UsbScreen.tsx';
 import { plugIn, useWhyOff } from './why-off.ts';
 
 // Both are loaded when somebody opens the code, so that the program opens as fast as before.
@@ -152,7 +154,7 @@ export function CodePane(props: CodeProps) {
   );
 }
 
-type Side = 'problems' | 'serial' | 'plot' | 'values' | 'chip';
+type Side = 'problems' | 'serial' | 'plot' | 'values' | 'chip' | 'usb';
 
 function BoardCode({ project, items, placed, item, run, only, onOnly, blocks, onBlocks, handle, onCode, onLanguage, onSwap, onPower, onClose, onShow, letters, children }: CodeProps & { placed: Placed; item: Item; letters: number; children: ReactNode }) {
   const text = useText();
@@ -668,8 +670,9 @@ export function Monitor({ controller, project, items, variables, halted = false,
     const p = paper.current;
     if (p && low.current) p.scrollTop = p.scrollHeight;
   }, [words, side, folded]);
+  const computer = controller?.computer;
   const plots = controller && !line && (side === 'plot' || readPlot(words, 1).rows.length > 0);
-  const showing: Side = side === 'problems' && dock ? 'problems' : side === 'chip' && chip ? 'chip' : side === 'values' && list.length ? 'values' : side === 'plot' && plots ? 'plot' : 'serial';
+  const showing: Side = side === 'problems' && dock ? 'problems' : side === 'usb' && computer ? 'usb' : side === 'chip' && chip ? 'chip' : side === 'values' && list.length ? 'values' : side === 'plot' && plots ? 'plot' : 'serial';
   const tab = (to: Side, name: Text, hint?: Text, more?: ReactNode) => (
     <button type="button" aria-pressed={showing === to && !folded} title={hint && text(hint)} onClick={() => setSide(to)}>
       {text(name)}
@@ -686,16 +689,20 @@ export function Monitor({ controller, project, items, variables, halted = false,
       <header>
         {dock && tab('problems', CODE.problems, undefined, dock.count > 0 && <b className={`count ${dock.bad ? 'wrong' : 'odd'}`}>{dock.count}</b>)}
         {tab('serial', terminal ? S.terminal : T.monitor)}
+        {computer && tab('usb', USB.tab, USB.hint)}
         {plots && tab('plot', T.plotter, T.plotterHint)}
         {list.length > 0 && tab('values', T.values)}
         {chip && tab('chip', MACHINE.chip, MACHINE.chipHint)}
         <span className="gap" />
         {!folded && showing === 'serial' && lines.length > 0 && <LineChoice lines={lines} value={line ? pin : ''} onChoose={setPin} names={names} />}
         {!folded && (showing === 'serial' || showing === 'plot') && !line && words && <Button look="plain" icon="trash" label={text(T.monitorClear)} onClick={() => controller!.clear()} />}
+        {!folded && showing === 'usb' && <Button look="plain" icon="trash" label={text(USB.clear)} onClick={() => computer!.clear()} />}
         {dock && <Button look="plain" icon={folded ? 'up' : 'down'} label={text(folded ? CODE.unfold : CODE.fold)} aria-expanded={!folded} onClick={() => setRoom({ folded: !folded })} />}
       </header>
       {folded ? null : showing === 'problems' ? (
         dock!.problems
+      ) : showing === 'usb' ? (
+        <UsbScreen host={computer!} />
       ) : showing === 'chip' ? (
         <Suspense fallback={null}>
           <ChipPanel controller={controller} program={variables?.program} still={!!dock?.still} letters={room.letters} />

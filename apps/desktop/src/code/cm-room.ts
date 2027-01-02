@@ -20,6 +20,8 @@ export interface Room {
   folded: boolean;
   /** Pixels of the letters. */
   letters: number;
+  /** Keyboard of the computer that a board writes to. Missing: the American one. */
+  keys?: 'us' | 'tr';
 }
 
 export const USUAL: Room = { share: SHARE, dock: 0.26, folded: false, letters: 14 };
@@ -57,7 +59,7 @@ export function readRoom(json: string | null): Room {
   try {
     const r = (JSON.parse(json ?? '{}') ?? {}) as Partial<Record<keyof Room, unknown>>;
     const number = (n: unknown, least: number, most: number, usual: number): number => (typeof n === 'number' && Number.isFinite(n) ? between(n, least, most) : usual);
-    return { share: number(r.share, 0.15, 0.9, USUAL.share), dock: number(r.dock, 0.08, 0.75, USUAL.dock), folded: r.folded === true, letters: number(r.letters, LETTERS[0], LETTERS.at(-1)!, USUAL.letters) };
+    return { share: number(r.share, 0.15, 0.9, USUAL.share), dock: number(r.dock, 0.08, 0.75, USUAL.dock), folded: r.folded === true, letters: number(r.letters, LETTERS[0], LETTERS.at(-1)!, USUAL.letters), ...(r.keys === 'tr' && { keys: 'tr' }) };
   } catch {
     return USUAL;
   }

@@ -1,4 +1,4 @@
-import { place, type Item, type Pin, type Point, type PropValues } from '@coff/catalog';
+import { place, type Item, type Pin, type Point, type PropValues, type Text } from '@coff/catalog';
 import { readBends, WAYS, type Bends, type Way } from './bends.ts';
 import { readDrive, type Drive } from './drive.ts';
 import { FEEDS, type Feed } from './feed.ts';
@@ -300,8 +300,30 @@ export function withLanguage(placed: Placed, language: 'arduino' | OtherLanguage
 /** More than anybody puts on a desk. A hostile file with more would hold the page for minutes, and a part further away, in millimetres, would never be found. */
 const ROOM = { items: 10_000, wires: 50_000, away: 1e6 } as const;
 
-/** Reads a .coff file. Throws an Error whose message names the problem. */
-export function readProject(text: string): Project {
+/** What lies around the circuit and can be left out when it is broken, with its names for a person. */
+const AROUND: Record<'drive' | 'scene' | 'scope', Text> = {
+  drive: { tr: 'robotun yeri ve zemini (drive)', en: 'the floor of the robot (drive)' },
+  scene: { tr: 'gündelik yer (scene)', en: 'the everyday place (scene)' },
+  scope: { tr: 'osiloskobun ayarları (scope)', en: 'the settings of the oscilloscope (scope)' },
+};
+/** What a person hears when parts of a file were left out. */
+export const leftOut = (broken: readonly Text[]): Text => ({
+  tr: `Devre açıldı, ama dosyanın şu bölümü okunamadı ve alınmadı: ${broken.map((b) => b.tr).join(', ')}.`,
+  en: `The circuit is open, but this part of the file could not be read and was left out: ${broken.map((b) => b.en).join(', ')}.`,
+});
+
+/** Reads a .coff file. Throws an Error whose message names the problem. What is broken around the circuit is left out and named in `broken`; without that list it is an error as well. */
+export function readProject(text: string, broken?: Text[]): Project {
+  const around = <K extends keyof typeof AROUND>(key: K, value: unknown, read: (v: unknown) => NonNullable<Project[K]>): Pick<Project, K> | undefined => {
+    if (value === undefined) return undefined;
+    try {
+      return { [key]: read(value) } as Pick<Project, K>;
+    } catch (e) {
+      if (!broken) throw e;
+      broken.push(AROUND[key]);
+      return undefined;
+    }
+  };
   const data = JSON.parse(text) as Project;
   if (typeof data !== 'object' || data === null || data.format !== 1) throw new Error('format');
   if (typeof data.name !== 'string' || !Array.isArray(data.items) || !Array.isArray(data.wires)) throw new Error('structure');
@@ -327,7 +349,7 @@ export function readProject(text: string): Project {
     if (![w?.from, w?.to].every((end) => Array.isArray(end) && typeof end[1] === 'string')) throw new Error('structure');
     return uids.has(w.from[0]) && uids.has(w.to[0]);
   });
-  const project: Project = { format: 1, name: data.name, items: data.items, wires: [], ...(data.way !== undefined && WAYS.includes(data.way) && { way: data.way }), ...(data.drive !== undefined && { drive: readDrive(data.drive) }), ...(data.scene !== undefined && { scene: readScene(data.scene) }), ...(data.chips !== undefined && { chips: readChips(data.chips) }), ...(data.libraries !== undefined && { libraries: readLibraries(data.libraries) }), ...(data.scope !== undefined && { scope: readScope(data.scope) }) };
+  const project: Project = { format: 1, name: data.name, items: data.items, wires: [], ...(data.way !== undefined && WAYS.includes(data.way) && { way: data.way }), ...around('drive', data.drive, readDrive), ...around('scene', data.scene, readScene), ...(data.chips !== undefined && { chips: readChips(data.chips) }), ...(data.libraries !== undefined && { libraries: readLibraries(data.libraries) }), ...around('scope', data.scope, readScope) };
   const ids = new Set(uids);
   const given = new Set<unknown>(wires.map((w) => w.id));
   let n = 0;

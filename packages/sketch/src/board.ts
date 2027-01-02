@@ -11,6 +11,7 @@ import { CLASSIC } from './libraries/store-fs.ts';
 import type { Library } from './library.ts';
 import type { Chip, ChipPin, SerialPins } from './machine.ts';
 import { MACROS } from './macros.ts';
+import { namesOfCore } from './arm-names.ts';
 import { PICO, PICO_HINTS, picoMacros } from './pico/index.ts';
 import { pinNames } from './python/pin-names.ts';
 import { AVR, WIDE, type Sizes } from './types.ts';
@@ -908,6 +909,9 @@ function read(item: Item, python: boolean): Board | undefined {
   if (family === 'rp2040') Object.assign(macros, { ARDUINO_ARCH_RP2040: '1' }, picoMacros(item.chip!));
   const chipMacro: Record<string, string> = { ATmega328P: '__AVR_ATmega328P__', ATmega2560: '__AVR_ATmega2560__', ATmega32U4: '__AVR_ATmega32U4__', ATtiny85: '__AVR_ATtiny85__' };
   if (chipMacro[item.chip!]) macros[chipMacro[item.chip!]!] = '1';
+  for (const word of namesOfCore(item.id, item.chip!)) macros[word] = '1';
+  // The Nano Every has a core of its own.
+  if (macros['ARDUINO_ARCH_MEGAAVR']) delete macros['ARDUINO_ARCH_AVR'];
 
   // The chips of the row PICO-V3 leave two of them free.
   const flash = modelOf(item.chip!) === 'esp32' ? [6, 7, 8, 9, 10, 11].filter((n) => !/PICO-V3/.test(item.chip!) || (n !== 7 && n !== 8)) : undefined;

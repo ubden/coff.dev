@@ -1,0 +1,404 @@
+{
+ "id": "a-mouse-made-of-a-joystick",
+ "order": 1104,
+ "minutes": 30,
+ "level": "middle",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Joystick'ten fare",
+  "en": "A mouse made of a joystick"
+ },
+ "summary": {
+  "tr": "Çubuğu ittiğin yöne fare oku gider, çubuğa basınca tıklar.",
+  "en": "The pointer goes where you push the stick, and pressing the stick clicks."
+ },
+ "project": {
+  "format": 1,
+  "name": "A mouse made of a joystick",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "leo",
+    "item": "arduino/leonardo",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "stick",
+    "item": "generic/joystick-ky-023",
+    "at": [
+     103,
+     -52.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "right",
+    "item": "generic/push-button-6mm",
+    "at": [
+     120.51,
+     22.49
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "leo",
+     "5V"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "leo",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "L+25"
+    ],
+    "to": [
+     "bb",
+     "R+25"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "L-25"
+    ],
+    "to": [
+     "bb",
+     "R-25"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "leo",
+     "A0"
+    ],
+    "to": [
+     "stick",
+     "VRx"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "leo",
+     "A1"
+    ],
+    "to": [
+     "stick",
+     "VRy"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "leo",
+     "D2"
+    ],
+    "to": [
+     "stick",
+     "SW"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "stick",
+     "5V"
+    ],
+    "to": [
+     "bb",
+     "R+4"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "stick",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "R-2"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "leo",
+     "D3"
+    ],
+    "to": [
+     "bb",
+     "d12"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "a14"
+    ],
+    "to": [
+     "bb",
+     "L-11"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Çubuk iki potansiyometredir",
+    "en": "The stick is two potentiometers"
+   },
+   "text": {
+    "tr": "Biri sağı solu, öteki yukarı aşağıyı ölçer. Ortada dururken ikisi de 2,5 V verir ve analogRead() 512 dolayında okur.",
+    "en": "One measures left and right, the other up and down. In the middle both give 2.5 V, and analogRead() reads about 512."
+   },
+   "pins": [
+    [
+     "stick",
+     "VRx"
+    ],
+    [
+     "stick",
+     "VRy"
+    ],
+    [
+     "leo",
+     "A0"
+    ],
+    [
+     "leo",
+     "A1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Ortası sessiz",
+    "en": "Quiet in the middle"
+   },
+   "text": {
+    "tr": "Bırakılan çubuk tam 512'ye dönmez. Program ortadan 40 adımdan az olan farkı yok sayar, yoksa ok kendi kendine kayar.",
+    "en": "A stick that is let go does not come back to exactly 512. The program ignores less than 40 steps from the middle, otherwise the pointer drifts by itself."
+   }
+  },
+  {
+   "title": {
+    "tr": "Çok iten hızlı gider",
+    "en": "Push more, go faster"
+   },
+   "text": {
+    "tr": "Mouse.move() oku bir yere koymaz, şu kadar ilerletir. Program saniyede 100 kez küçük bir adım gönderir; çubuğu ne kadar itersen adım o kadar büyür.",
+    "en": "Mouse.move() does not put the pointer somewhere, it moves it on by so much. The program sends a small step 100 times a second, and the step grows with your push."
+   }
+  },
+  {
+   "title": {
+    "tr": "İki tuş",
+    "en": "Two buttons"
+   },
+   "text": {
+    "tr": "Çubuğa basmak sol tuştur, breadboard'daki düğme sağ tuş. press() ve release() ayrı olduğu için basılı tutup sürükleyebilirsin: Bilgisayar sekmesindeki ekranda çizgi çizer.",
+    "en": "Pressing the stick is the left button, the one on the breadboard is the right button. With press() and release() apart you can hold and drag: on the screen in the tab Computer that draws a line."
+   },
+   "pins": [
+    [
+     "stick",
+     "SW"
+    ],
+    [
+     "leo",
+     "D2"
+    ],
+    [
+     "right",
+     "1"
+    ],
+    [
+     "leo",
+     "D3"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <Mouse.h>\n\nconst int LEFT = 2, RIGHT = 3;\n\nvoid setup() {\n  pinMode(LEFT, INPUT_PULLUP);\n  pinMode(RIGHT, INPUT_PULLUP);\n  Mouse.begin();\n}\n\n// Ortada 0, en uçta 11 ya da -11\nint push(int pin) {\n  int away = analogRead(pin) - 512;\n  if (abs(away) < 40) return 0;\n  return away / 46;\n}\n\nvoid follow(int pin, int button) {\n  bool down = digitalRead(pin) == LOW;\n  if (down && !Mouse.isPressed(button)) Mouse.press(button);\n  if (!down && Mouse.isPressed(button)) Mouse.release(button);\n}\n\nvoid loop() {\n  int x = push(A0), y = push(A1);\n  if (x != 0 || y != 0) Mouse.move(x, -y);\n  follow(LEFT, MOUSE_LEFT);\n  follow(RIGHT, MOUSE_RIGHT);\n  delay(10);\n}\n",
+  "en": "#include <Mouse.h>\n\nconst int LEFT = 2, RIGHT = 3;\n\nvoid setup() {\n  pinMode(LEFT, INPUT_PULLUP);\n  pinMode(RIGHT, INPUT_PULLUP);\n  Mouse.begin();\n}\n\n// 0 in the middle, 11 or -11 at the end\nint push(int pin) {\n  int away = analogRead(pin) - 512;\n  if (abs(away) < 40) return 0;\n  return away / 46;\n}\n\nvoid follow(int pin, int button) {\n  bool down = digitalRead(pin) == LOW;\n  if (down && !Mouse.isPressed(button)) Mouse.press(button);\n  if (!down && Mouse.isPressed(button)) Mouse.release(button);\n}\n\nvoid loop() {\n  int x = push(A0), y = push(A1);\n  if (x != 0 || y != 0) Mouse.move(x, -y);\n  follow(LEFT, MOUSE_LEFT);\n  follow(RIGHT, MOUSE_RIGHT);\n  delay(10);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "y neden eksi ile gönderiliyor?",
+    "en": "Why is y sent with a minus?"
+   },
+   "answer": {
+    "tr": "Ekranda y aşağı doğru büyür: sol üst köşe 0, 0 noktasıdır. Çubuğu yukarı itince okunan sayı büyür, ok ise yukarı gitmelidir.",
+    "en": "On a screen y grows downwards: the top left corner is 0, 0. Pushing the stick up makes the number grow, but the pointer has to go up."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "stick": {
+     "sense": {
+      "across": 0,
+      "along": 0
+     }
+    }
+   },
+   "run": 1,
+   "pointer": {
+    "x": [
+     640,
+     640
+    ],
+    "y": [
+     360,
+     360
+    ],
+    "left": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "hold": {
+    "stick": {
+     "sense": {
+      "across": 100,
+      "along": 0
+     }
+    }
+   },
+   "run": 0.3,
+   "pointer": {
+    "x": [
+     860,
+     980
+    ],
+    "y": [
+     360,
+     360
+    ]
+   }
+  },
+  {
+   "hold": {
+    "stick": {
+     "sense": {
+      "across": 0,
+      "along": 100
+     }
+    }
+   },
+   "run": 0.1,
+   "pointer": {
+    "x": [
+     860,
+     980
+    ],
+    "y": [
+     240,
+     310
+    ]
+   }
+  },
+  {
+   "hold": {
+    "stick": {
+     "sense": {
+      "across": 0,
+      "along": 0
+     },
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1,
+   "pointer": {
+    "left": [
+     1,
+     1
+    ],
+    "right": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "hold": {
+    "stick": {
+     "sense": {
+      "across": 0,
+      "along": 0
+     }
+    },
+    "right": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1,
+   "pointer": {
+    "left": [
+     1,
+     1
+    ],
+    "right": [
+     1,
+     1
+    ]
+   }
+  }
+ ]
+}

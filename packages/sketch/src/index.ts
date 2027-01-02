@@ -14,6 +14,7 @@ export { Disk, diskAt, PYTHON_KEYWORDS, speaksPython, wordsForPython } from './p
 export { filesOf as pythonFiles } from './python/files.ts';
 export { FONT } from './libraries/font.ts';
 export { Talk } from './talk.ts';
+export { SCREEN, UsbHost, type Layout as KeyboardLayout } from './usb-host.ts';
 export { Ear, Format, PLAIN } from './uart.ts';
 export * from './esp.ts';
 export * from './macros.ts';

@@ -1,0 +1,19 @@
+/* The computer at the other end of the cable */
+.usb-screen { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px 14px; align-content: start; overflow: auto; padding: 4px 12px 12px; font-size: 14px; }
+.usb-screen .usb-page { min-height: 72px; max-height: 220px; margin: 0; padding: 10px 12px; overflow: auto; border: 1px solid var(--edge); border-radius: 10px; background: var(--panel); color: var(--text); font: 15px/1.5 inherit; white-space: pre-wrap; overflow-wrap: anywhere; }
+.usb-screen .usb-page em { color: var(--soft); font-style: normal; }
+.usb-screen .usb-page mark { background: var(--edge); color: inherit; }
+.usb-screen .usb-caret { display: inline-block; width: 2px; height: 1.1em; margin: 0 -1px; vertical-align: text-bottom; background: var(--live); }
+.usb-screen figure { margin: 0; }
+.usb-screen svg { display: block; width: 190px; height: auto; border: 1px solid var(--edge); border-radius: 10px; background: var(--panel); }
+.usb-screen polyline { fill: none; stroke: var(--live); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+.usb-screen .usb-arrow { fill: var(--text); stroke: var(--panel); stroke-width: 4; }
+.usb-screen figcaption { margin-top: 4px; color: var(--soft); font-size: 13px; line-height: 1.45; }
+.usb-screen ul { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.usb-screen kbd { padding: 2px 8px; border: 1px solid var(--edge); border-bottom-width: 2px; border-radius: 6px; background: var(--panel); font: 13px/1.5 inherit; }
+.usb-screen kbd small { margin-left: 4px; color: var(--soft); }
+.usb-screen .usb-state { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; margin: 0; color: var(--soft); }
+.usb-screen .usb-state label { display: flex; align-items: center; gap: 6px; }
+.usb-screen .usb-state select { height: 30px; font-size: 14px; }
+.usb-screen .usb-state p { flex: 1 1 240px; margin: 0; font-size: 13px; line-height: 1.45; }
+@container (max-width: 460px) { .usb-screen { grid-template-columns: minmax(0, 1fr); } .usb-screen svg { width: 100%; } }

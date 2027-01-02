@@ -109,6 +109,7 @@ function stepText(step: unknown, lang: Lang): string {
     if (word === 'run') return [t(`${value(v)} saniye geçer`, `${value(v)} seconds go by`)];
     if (word === 'send') return [t(`seri porta ${quoted(v)} yazılır`, `${quoted(v)} is typed into the serial port`)];
     if (word === 'said') return [t(`${quoted(v)} yazmalı`, `should print ${quoted(v)}`)];
+    if (word === 'typed') return [t(`bilgisayara ${quoted(v)} yazmalı`, `should type ${quoted(v)} on the computer`)];
     if (word === 'unsaid') return [t(`${quoted(v)} yazmamalı`, `should not print ${quoted(v)}`)];
     if (typeof v !== 'object' || v === null || Array.isArray(v)) return [`${word}: ${value(v)}`];
     return Object.entries(v).map(([who, x]) => {

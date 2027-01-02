@@ -126,6 +126,32 @@ describe('what a check can say', () => {
   });
 });
 
+describe('a board that is a keyboard and a mouse', () => {
+  const KEYS = `#include <Keyboard.h>
+#include <Mouse.h>
+void setup() {
+  Keyboard.begin(); Mouse.begin(); delay(1000);
+  Keyboard.print("Hello"); Keyboard.press(KEY_LEFT_CTRL); Keyboard.press('c'); Keyboard.releaseAll();
+  Mouse.move(40, -20); Mouse.click();
+}
+void loop() {}`;
+  const at = (check: Check[], code = KEYS) => wrong({ u: 'arduino/leonardo' }, [], check, code);
+
+  it('is checked by what stands on the computer', () => {
+    expect(at([{ run: 2, typed: ['Hello', 'Ctrl+C'], pointer: { x: [680, 680], y: [340, 340], left: [1, 1], right: [0, 0] } }])).toEqual([]);
+  });
+  it('counts a key only when it was pressed since the last look, and a text as long as it stands there', () => {
+    expect(at([{ run: 2 }, { run: 0.1, typed: 'Hello' }])).toEqual([]);
+    expect(at([{ run: 2 }, { run: 0.1, typed: 'Ctrl+C' }])).toHaveLength(1);
+  });
+  it('tells what was written in its place', () => {
+    expect(at([{ run: 2, typed: 'Hallo', pointer: { x: [0, 10] } }])).toEqual([expect.stringMatching(/"Hallo" is not on the computer\. Written: "Hello"/), expect.stringMatching(/mouse: x is 680, it should be from 0 to 10/)]);
+  });
+  it('says so when no board is a keyboard', () => {
+    expect(at([{ run: 0.1, typed: 'Hello', pointer: { left: [1, 1] } }], 'void setup() {}\nvoid loop() {}')).toHaveLength(2);
+  });
+});
+
 describe('light behind a chip that lifts the signal', () => {
   const show = '#include <Adafruit_NeoPixel.h>\nAdafruit_NeoPixel strip(8, 16, NEO_GRB + NEO_KHZ800);\nvoid setup() { strip.begin(); strip.fill(0xFF0000); strip.show(); }\nvoid loop() {}';
   const parts = { p: PICO, c: 'texas-instruments/sn74hct125n', s: 'adafruit/neopixel-stick-8' };

@@ -1,7 +1,7 @@
 import { projectInPage } from '../../canvas/src/page.ts';
 import { circuitOf, Wrong, type Opened as Circuit } from '@coff/assistant';
-import { isOwn, OWN, type Lang } from '@coff/catalog';
-import { BrokenChip, CIRCUIT_FILE, fromFolder, fromWokwiFolder, isWokwiFile, readProject, readWokwi, readWokwiFolder, wokwiFolderItems, type Check, type Lesson, type Placed, type Project } from '@coff/project';
+import { isOwn, OWN, type Lang, type Text } from '@coff/catalog';
+import { BrokenChip, CIRCUIT_FILE, fromFolder, fromWokwiFolder, isWokwiFile, leftOut, lostEnds, readProject, readWokwi, readWokwiFolder, wokwiFolderItems, type Check, type Lesson, type Placed, type Project } from '@coff/project';
 import { LIBRARIES, runsSketches, speaksPython, withChips } from '@coff/sketch';
 import { existsSync, readFileSync } from 'node:fs';
 import { basename, dirname, join } from 'node:path';
@@ -45,14 +45,15 @@ export function open(path: string, shelf: Shelf, lang: Lang, words = lang): Open
   const inPage = projectInPage(text);
   let project: Project;
   let check: Check[] | undefined;
+  const broken: Text[] = [];
   try {
     const data = JSON.parse(inPage ?? text) as Partial<Lesson>;
     // An example keeps its circuit, its program in two languages and what it promises side by side.
     if (data?.project && data.steps) {
       project = circuitOf({ ...(data as Lesson), project: readProject(JSON.stringify(data.project)) }, (p) => runs(p, shelf), words);
       check = data.check;
-    } else if (basename(file) === CIRCUIT_FILE && !inPage && (folder || (data as { items?: { folder?: unknown }[] }).items?.some((p) => p?.folder !== undefined))) project = fromFolder(filesIn(dirname(file), lang));
-    else project = readProject(inPage ?? text);
+    } else if (basename(file) === CIRCUIT_FILE && !inPage && (folder || (data as { items?: { folder?: unknown }[] }).items?.some((p) => p?.folder !== undefined))) project = fromFolder(filesIn(dirname(file), lang), broken);
+    else project = readProject(inPage ?? text, broken);
   } catch (e) {
     if (e instanceof Wrong) throw e;
     if (e instanceof BrokenChip) throw new Wrong(`${path}: ${e.words()[lang]}`);
@@ -66,7 +67,8 @@ export function open(path: string, shelf: Shelf, lang: Lang, words = lang): Open
   // A world of one's own is a program in JavaScript, and nothing of a file is run as that outside of its cage in the app.
   const world = project.drive?.world ? [t('devrenin kendi dünyası (JavaScript) yalnız uygulamada çalışır; burada sensörlere değeri sen ver', 'the world of this circuit (JavaScript) runs only in the app; here you give the sensors their values yourself')] : [];
   const place = project.scene ? [t('devrenin çalıştığı yer (sahne) yalnız uygulamada canlanır; burada sensörlere değeri sen ver', 'the place that this circuit works in (its scene) comes to life only in the app; here you give the sensors their values yourself')] : [];
-  return { project, items, check, notes: [...world, ...place] };
+  const lost = lostEnds(project, items).map((l) => l.text[lang]);
+  return { project, items, check, notes: [...(broken.length ? [leftOut(broken)[lang]] : []), ...lost, ...world, ...place] };
 }
 
 const runs = (p: Placed, shelf: Shelf): boolean => {

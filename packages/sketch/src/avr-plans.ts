@@ -254,6 +254,9 @@ export function namesOf(plan: Plan): { types: Record<string, string>; bits: Reco
   }
   for (const line of plan.registers.trim().split('\n')) add(...(line.trim().split(' ') as [string, ...string[]]));
   wide('ADC');
+  wide('EEAR');
+  add('EEDR');
+  add('EECR', '-', '-', 'EEPM1', 'EEPM0', 'EERIE', 'EEMPE', 'EEPE', 'EERE');
   types['ADCW'] = 'uint16_t';
   return { types, bits };
 }

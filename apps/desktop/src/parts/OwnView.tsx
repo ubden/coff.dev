@@ -26,24 +26,31 @@ function seen(from: CanvasImageSource, width: number, height: number): Photo | u
   return { width: WIDTH, height: HEIGHT, rgb };
 }
 
-/** The person holds something before the camera of a board: their own camera, or a picture. Nothing of it leaves the computer. */
+/** The person holds something before the camera of a board: their own camera, a picture or a video. Nothing of it leaves the computer. */
 export function OwnView({ run, uid, view }: { run: Run; uid: string; view: number }) {
   const text = useText();
   const [stream, setStream] = useState<MediaStream | null>(null);
   const [still, setStill] = useState<Photo | null>(null);
+  /** The address of a video from a file. */
+  const [clip, setClip] = useState<string | null>(null);
   const [failed, setFailed] = useState<keyof typeof T | null>(null);
   const file = useRef<HTMLInputElement>(null);
-  const on = stream || still;
+  const on = stream || still || clip;
 
   // A button for another view takes it away again.
-  useEffect(() => (setStream(null), setStill(null)), [view, uid]);
+  const only = (next: { stream?: MediaStream; still?: Photo | undefined; clip?: string }) => (setStream(next.stream ?? null), setStill(next.still ?? null), setClip(next.clip ?? null), setFailed(null));
+  useEffect(() => only({}), [view, uid]);
   useEffect(() => () => stream?.getTracks().forEach((track) => track.stop()), [stream]);
+  useEffect(() => () => void (clip && URL.revokeObjectURL(clip)), [clip]);
   useEffect(() => {
     if (!on) return;
-    const video = stream && Object.assign(document.createElement('video'), { srcObject: stream, muted: true, playsInline: true });
-    void video?.play().catch(() => undefined);
+    const video = (stream || clip) && Object.assign(document.createElement('video'), { ...(stream ? { srcObject: stream } : { src: clip!, preload: 'auto' }), muted: true, playsInline: true });
+    if (stream && video) void video.play().catch(() => undefined);
+    if (clip && video) video.onerror = () => (only({}), run.show(uid, undefined), setFailed('ownBroken'));
     // Again and again, because a program that starts anew has not seen it yet.
     const give = () => {
+      // A video goes with the time of the circuit: it waits in a pause and begins again with the program.
+      if (clip && video && video.readyState && !video.seeking) video.currentTime = Number.isFinite(video.duration) ? run.time % video.duration : run.time;
       const picture = video ? seen(video, video.videoWidth, video.videoHeight) : still!;
       if (picture) run.show(uid, picture);
     };
@@ -54,17 +61,19 @@ export function OwnView({ run, uid, view }: { run: Run; uid: string; view: numbe
 
   const film = () =>
     navigator.mediaDevices?.getUserMedia({ video: { width: WIDTH, height: HEIGHT }, audio: false }).then(
-      (s) => (setStream(s), setStill(null), setFailed(null)),
+      (s) => only({ stream: s }),
       () => setFailed('ownNone'),
     ) ?? setFailed('ownNone');
   const open = (f: File | undefined) => {
     if (!f) return;
+    if (f.type.startsWith('video/')) return only({ clip: URL.createObjectURL(f) });
     createImageBitmap(f).then(
-      (b) => (setStill(seen(b, b.width, b.height) ?? null), b.close(), setStream(null), setFailed(null)),
+      (b) => (only({ still: seen(b, b.width, b.height) }), b.close()),
       () => setFailed('ownBroken'),
     );
   };
-  const away = () => (setStream(null), setStill(null), run.show(uid, undefined));
+  const away = () => (only({}), run.show(uid, undefined));
+  const held = !!(still || clip);
 
   return (
     <div className="before">
@@ -72,10 +81,10 @@ export function OwnView({ run, uid, view }: { run: Run; uid: string; view: numbe
         <button type="button" className={`press ${stream ? 'down' : ''}`} aria-pressed={!!stream} onClick={() => (stream ? away() : void film())}>
           {text(T.ownCamera)}
         </button>
-        <button type="button" className={`press ${still ? 'down' : ''}`} aria-pressed={!!still} onClick={() => (still ? away() : file.current?.click())}>
+        <button type="button" className={`press ${held ? 'down' : ''}`} aria-pressed={held} onClick={() => (held ? away() : file.current?.click())}>
           {text(T.ownPicture)}
         </button>
-        <input ref={file} type="file" accept="image/*" hidden onChange={(e) => (open(e.target.files?.[0]), (e.target.value = ''))} />
+        <input ref={file} type="file" accept="image/*,video/*" hidden onChange={(e) => (open(e.target.files?.[0]), (e.target.value = ''))} />
       </div>
       {on && <p className="quiet">{text(T.ownStays)}</p>}
       {failed && (

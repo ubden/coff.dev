@@ -1,0 +1,272 @@
+{
+ "id": "volume-knob-for-the-computer",
+ "order": 1103,
+ "minutes": 25,
+ "level": "middle",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Bilgisayara ses düğmesi",
+  "en": "A volume knob for the computer"
+ },
+ "summary": {
+  "tr": "Düğmeyi çevirince bilgisayarın sesi açılır ve kısılır, basınca susar.",
+  "en": "Turning the knob makes the computer louder or quieter, pressing it makes it silent."
+ },
+ "project": {
+  "format": 1,
+  "name": "A volume knob for the computer",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "micro",
+    "item": "sparkfun/pro-micro-5v",
+    "at": [
+     10.63,
+     8.48
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "knob",
+    "item": "generic/rotary-encoder-ky-040",
+    "at": [
+     110,
+     17.625
+    ],
+    "rot": 180
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "j5"
+    ],
+    "to": [
+     "bb",
+     "R+4"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "j3"
+    ],
+    "to": [
+     "bb",
+     "R-3"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "a6"
+    ],
+    "to": [
+     "knob",
+     "CLK"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "a7"
+    ],
+    "to": [
+     "knob",
+     "DT"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a8"
+    ],
+    "to": [
+     "knob",
+     "SW"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "knob",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "R+25"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "knob",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "R-25"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Küçük ama klavye",
+    "en": "Small, but a keyboard"
+   },
+   "text": {
+    "tr": "Pro Micro, Leonardo ile aynı çipi taşır. Breadboard'un ortasındaki oluğun iki yanına oturur; VCC ve GND'si üst raylara gider.",
+    "en": "The Pro Micro has the same chip as the Leonardo. It sits across the gap of the breadboard; its VCC and GND go to the rails at the top."
+   },
+   "pins": [
+    [
+     "micro",
+     "VCC"
+    ],
+    [
+     "micro",
+     "GND3"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Döner kodlayıcı",
+    "en": "The rotary encoder"
+   },
+   "text": {
+    "tr": "Düğme her tıkta iki ucunu sırayla GND'ye değdirir. Önce CLK değişirse sağa, önce DT değişirse sola dönmüştür. Sonu yoktur, hep çevrilir.",
+    "en": "With each notch the knob joins its two pins to GND, one after the other. If CLK changes first it went right, if DT changes first it went left. It has no end and can always go on."
+   },
+   "pins": [
+    [
+     "knob",
+     "CLK"
+    ],
+    [
+     "knob",
+     "DT"
+    ],
+    [
+     "micro",
+     "D2"
+    ],
+    [
+     "micro",
+     "D3"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Ses tuşu harf değildir",
+    "en": "Volume is not a letter"
+   },
+   "text": {
+    "tr": "Klavyelerin ses, sonraki parça, duraklat gibi tuşları ayrı bir listede durur. HID-Project kütüphanesi onları Consumer adıyla gönderir.",
+    "en": "Keys such as volume, next track or pause stand in a list of their own. The library HID-Project sends them under the name Consumer."
+   }
+  },
+  {
+   "title": {
+    "tr": "Çevir ve bas",
+    "en": "Turn and press"
+   },
+   "text": {
+    "tr": "Kodlayıcıya tıkla, sağa sola çevir. Her tık sesi Windows'ta 2 birim değiştirir. Bilgisayar sekmesinde sesin kaç olduğunu görürsün.",
+    "en": "Click on the encoder and turn it both ways. On Windows each notch changes the volume by 2. The tab Computer shows how loud it is."
+   },
+   "pins": [
+    [
+     "knob",
+     "SW"
+    ],
+    [
+     "micro",
+     "D4"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <HID-Project.h>\n\nconst int CLK = 2, DT = 3, KNOB = 4;\nvolatile int notches = 0;\nint last = HIGH;\n\n// CLK indiği anda DT hâlâ yukarıdaysa sağa dönüyordur\nvoid turned() {\n  notches += digitalRead(DT) == HIGH ? 1 : -1;\n}\n\nvoid setup() {\n  pinMode(CLK, INPUT_PULLUP);\n  pinMode(DT, INPUT_PULLUP);\n  pinMode(KNOB, INPUT_PULLUP);\n  attachInterrupt(digitalPinToInterrupt(CLK), turned, FALLING);\n  Consumer.begin();\n}\n\nvoid loop() {\n  noInterrupts();\n  int steps = notches;\n  notches = 0;\n  interrupts();\n  for (; steps > 0; steps--) Consumer.write(MEDIA_VOLUME_UP);\n  for (; steps < 0; steps++) Consumer.write(MEDIA_VOLUME_DOWN);\n\n  int now = digitalRead(KNOB);\n  if (now == LOW && last == HIGH) Consumer.write(MEDIA_VOLUME_MUTE);\n  last = now;\n  delay(10);\n}\n",
+  "en": "#include <HID-Project.h>\n\nconst int CLK = 2, DT = 3, KNOB = 4;\nvolatile int notches = 0;\nint last = HIGH;\n\n// When CLK falls while DT is still up, it turns right\nvoid turned() {\n  notches += digitalRead(DT) == HIGH ? 1 : -1;\n}\n\nvoid setup() {\n  pinMode(CLK, INPUT_PULLUP);\n  pinMode(DT, INPUT_PULLUP);\n  pinMode(KNOB, INPUT_PULLUP);\n  attachInterrupt(digitalPinToInterrupt(CLK), turned, FALLING);\n  Consumer.begin();\n}\n\nvoid loop() {\n  noInterrupts();\n  int steps = notches;\n  notches = 0;\n  interrupts();\n  for (; steps > 0; steps--) Consumer.write(MEDIA_VOLUME_UP);\n  for (; steps < 0; steps++) Consumer.write(MEDIA_VOLUME_DOWN);\n\n  int now = digitalRead(KNOB);\n  if (now == LOW && last == HIGH) Consumer.write(MEDIA_VOLUME_MUTE);\n  last = now;\n  delay(10);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Potansiyometre neden bu iş için uygun değil?",
+    "en": "Why is a potentiometer not right for this?"
+   },
+   "answer": {
+    "tr": "Potansiyometrenin bir yeri vardır, ama bilgisayarın sesi başka yerden de değişir; ikisi uyuşmaz olur. Kodlayıcı yer değil adım söyler: \"biraz daha aç\". Ses tuşu da tam bunu anlar.",
+    "en": "A potentiometer stands at a place, but the volume can also be changed elsewhere, and then the two no longer agree. An encoder does not tell a place but steps: a little louder. That is just what a volume key means."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {},
+   "run": 1
+  },
+  {
+   "hold": {
+    "knob": {
+     "sense": {
+      "notches": 3
+     }
+    }
+   },
+   "run": 0.6,
+   "typed": "Volume up"
+  },
+  {
+   "hold": {
+    "knob": {
+     "sense": {
+      "notches": 1
+     }
+    }
+   },
+   "run": 0.6,
+   "typed": "Volume down"
+  },
+  {
+   "hold": {
+    "knob": {
+     "sense": {
+      "notches": 1
+     },
+     "closed": [
+      2
+     ]
+    }
+   },
+   "run": 0.2,
+   "typed": "Mute"
+  }
+ ]
+}

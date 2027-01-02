@@ -35,6 +35,10 @@ export interface Check {
   said?: string | string[];
   /** It printed none of these. */
   unsaid?: string | string[];
+  /** A board that is a keyboard has written these texts on the computer, or pressed these keys there since the last check: `Ctrl+C`, `Volume up`, in either language. */
+  typed?: string | string[];
+  /** Where a board that is a mouse has brought the pointer, and how often it clicked: `x`, `y`, `left`, `right`, `middle`, `wheel`. */
+  pointer?: Partial<Record<'x' | 'y' | 'left' | 'right' | 'middle' | 'wheel', Range>>;
   /** A light is on, off, or has this color, `#ff0000`. For an LED the part alone is enough. */
   lit?: Record<string, boolean | string>;
   /** Against ground. The mean of the last moments, as with all these numbers. */

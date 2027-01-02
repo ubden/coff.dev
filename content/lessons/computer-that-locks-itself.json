@@ -1,0 +1,355 @@
+{
+ "id": "computer-that-locks-itself",
+ "order": 1106,
+ "minutes": 30,
+ "topic": "sensors",
+ "level": "advanced",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Kalkınca kilitlenen bilgisayar",
+  "en": "A computer that locks itself"
+ },
+ "summary": {
+  "tr": "Masanın başından kalkınca Pico bunu mesafeden anlar ve bilgisayara Windows+L tuşlarıyla kilitlenmesini söyler.",
+  "en": "When you leave your desk, the Pico notices it by the distance and presses Windows+L, which locks the computer."
+ },
+ "project": {
+  "format": 1,
+  "name": "A computer that locks itself",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-830",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "pico",
+    "item": "raspberry-pi/pico",
+    "at": [
+     16.79,
+     1.15
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "eye",
+    "item": "generic/hc-sr04p",
+    "at": [
+     80.05,
+     -44
+    ],
+    "rot": 180
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     87.03,
+     37.43
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 470
+    }
+   },
+   {
+    "uid": "red",
+    "item": "generic/led-5mm",
+    "at": [
+     96.16,
+     19.41
+    ],
+    "rot": 0,
+    "props": {
+     "color": "red"
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "j5"
+    ],
+    "to": [
+     "bb",
+     "R+3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "a3"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "R+18"
+    ],
+    "to": [
+     "bb",
+     "L+18"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "j3"
+    ],
+    "to": [
+     "bb",
+     "R-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a19"
+    ],
+    "to": [
+     "eye",
+     "Trig"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "a20"
+    ],
+    "to": [
+     "eye",
+     "Echo"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "eye",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "R+50"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "eye",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "R-31"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "a17"
+    ],
+    "to": [
+     "bb",
+     "a34"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "a39"
+    ],
+    "to": [
+     "bb",
+     "L-31"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Sandalyeye bakan göz",
+    "en": "An eye on the chair"
+   },
+   "text": {
+    "tr": "Sensör ekranın altında durur ve sandalyeye bakar. Sen otururken 60 cm, kalkınca arkadaki duvarı, 200 cm ölçer. HC-SR04P, Pico'nun 3,3 V'u ile çalışır.",
+    "en": "The sensor stands under the screen and looks at the chair. With you in it it measures 60 cm, without you the wall behind at 200 cm. The HC-SR04P works with the 3.3 V of the Pico."
+   },
+   "pins": [
+    [
+     "eye",
+     "VCC"
+    ],
+    [
+     "eye",
+     "Trig"
+    ],
+    [
+     "eye",
+     "Echo"
+    ],
+    [
+     "eye",
+     "GND"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Pico klavye olur",
+    "en": "The Pico is a keyboard"
+   },
+   "text": {
+    "tr": "usb.device modülü Pico'yu klavye olarak tanıtır. Gerçek kartta bir kez \"mpremote mip install usb-device-keyboard\" ile yüklenir. builtin_driver=True sayesinde Thonny bağlantısı da kalır.",
+    "en": "The module usb.device makes the Pico known as a keyboard. On a real board you install it once with \"mpremote mip install usb-device-keyboard\". With builtin_driver=True the line to Thonny stays as well."
+   }
+  },
+  {
+   "title": {
+    "tr": "Acele etme",
+    "en": "Do not hurry"
+   },
+   "text": {
+    "tr": "Öne eğilip bir şey alırken bilgisayar kilitlenmesin. Program arka arkaya 5 saniye boş görürse kilitler; kırmızı LED o süre boyunca yanar ve seni uyarır.",
+    "en": "The computer should not lock while you bend down to pick something up. Only after 5 empty seconds in a row does the program lock it. The red LED is on during that time and warns you."
+   },
+   "pins": [
+    [
+     "pico",
+     "GP13"
+    ],
+    [
+     "r1",
+     "1"
+    ],
+    [
+     "red",
+     "K"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Bir kez yeter",
+    "en": "Once is enough"
+   },
+   "text": {
+    "tr": "Kilitledikten sonra program senin dönmeni bekler. Yoksa boş odada saniyede birkaç kez aynı tuşa basar dururdu.",
+    "en": "After locking, the program waits for you to come back. Otherwise it would press the same keys over and over in an empty room."
+   }
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "from machine import Pin, time_pulse_us\nimport time\nimport usb.device\nfrom usb.device.keyboard import KeyboardInterface, KeyCode\n\nFAR = 100       # cm, bundan uzaksa sandalye boş\nWAIT = 5000     # ms\n\ntrigger = Pin(14, Pin.OUT, value=0)\necho = Pin(15, Pin.IN)\nred = Pin(13, Pin.OUT, value=0)\n\nkeyboard = KeyboardInterface()\nusb.device.get().init(keyboard, builtin_driver=True)\nwhile not keyboard.is_open():\n    time.sleep_ms(50)\n\n\ndef distance():\n    trigger.on()\n    time.sleep_us(10)\n    trigger.off()\n    us = time_pulse_us(echo, 1, 30000)\n    return us / 58 if us > 0 else 400\n\n\ndef lock():\n    keyboard.send_keys([KeyCode.LEFT_UI, KeyCode.L])\n    keyboard.send_keys([])\n\n\nsince = None        # sandalye ne zamandan beri boş\nlocked = False\nwhile True:\n    if distance() < FAR:\n        since = None\n        locked = False\n    elif since is None:\n        since = time.ticks_ms()\n    elif not locked and time.ticks_diff(time.ticks_ms(), since) > WAIT:\n        lock()\n        locked = True\n        print(\"kilitlendi\")\n    red.value(since is not None and not locked)\n    time.sleep_ms(200)\n",
+  "en": "from machine import Pin, time_pulse_us\nimport time\nimport usb.device\nfrom usb.device.keyboard import KeyboardInterface, KeyCode\n\nFAR = 100       # cm, farther than this the chair is empty\nWAIT = 5000     # ms\n\ntrigger = Pin(14, Pin.OUT, value=0)\necho = Pin(15, Pin.IN)\nred = Pin(13, Pin.OUT, value=0)\n\nkeyboard = KeyboardInterface()\nusb.device.get().init(keyboard, builtin_driver=True)\nwhile not keyboard.is_open():\n    time.sleep_ms(50)\n\n\ndef distance():\n    trigger.on()\n    time.sleep_us(10)\n    trigger.off()\n    us = time_pulse_us(echo, 1, 30000)\n    return us / 58 if us > 0 else 400\n\n\ndef lock():\n    keyboard.send_keys([KeyCode.LEFT_UI, KeyCode.L])\n    keyboard.send_keys([])\n\n\nsince = None        # since when the chair is empty\nlocked = False\nwhile True:\n    if distance() < FAR:\n        since = None\n        locked = False\n    elif since is None:\n        since = time.ticks_ms()\n    elif not locked and time.ticks_diff(time.ticks_ms(), since) > WAIT:\n        lock()\n        locked = True\n        print(\"locked\")\n    red.value(since is not None and not locked)\n    time.sleep_ms(200)\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Bilgisayarı açmak için şifreyi de karta yazdırsak olmaz mı?",
+    "en": "Could the board type the password as well?"
+   },
+   "answer": {
+    "tr": "Olur ama kilidin anlamı kalmaz: sandalyeye oturan herkes içeri girer, kartı eline alan da programdan şifreyi okur. Kilitlemek serbest, açmak senin işin.",
+    "en": "It could, but then the lock is worth nothing: everybody who sits down gets in, and whoever takes the board can read the password out of the program. Let it lock, and open it yourself."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "eye": {
+     "sense": {
+      "centimetres": 60
+     }
+    }
+   },
+   "run": 2,
+   "lit": {
+    "red": false
+   }
+  },
+  {
+   "hold": {
+    "eye": {
+     "sense": {
+      "centimetres": 200
+     }
+    }
+   },
+   "run": 3,
+   "lit": {
+    "red": true
+   },
+   "unsaid": "locked"
+  },
+  {
+   "hold": {
+    "eye": {
+     "sense": {
+      "centimetres": 60
+     }
+    }
+   },
+   "run": 1,
+   "lit": {
+    "red": false
+   },
+   "unsaid": "locked"
+  },
+  {
+   "hold": {
+    "eye": {
+     "sense": {
+      "centimetres": 200
+     }
+    }
+   },
+   "run": 6,
+   "lit": {
+    "red": false
+   },
+   "said": "locked",
+   "typed": "Windows+L"
+  },
+  {
+   "hold": {
+    "eye": {
+     "sense": {
+      "centimetres": 200
+     }
+    }
+   },
+   "run": 2,
+   "unsaid": "locked"
+  }
+ ]
+}

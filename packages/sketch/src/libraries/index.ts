@@ -29,6 +29,7 @@ import { TEXT } from './text.ts';
 import { CANVASES } from './tft-canvas.ts';
 import { TFT } from './tft.ts';
 import { TOOLS } from './tools.ts';
+import { USB_KEYS } from './usb-keys.ts';
 import { WIRE } from './wire.ts';
 
 /** Every library a program can include, by the name of its header. */
@@ -67,4 +68,5 @@ export const HEADERS: Record<string, Library> = {
   ...STD,
   ...ESP_HEADERS,
   ...PICO_HEADERS,
+  ...USB_KEYS,
 };

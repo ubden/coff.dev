@@ -40,7 +40,7 @@ export interface TrialOptions {
 }
 
 /** Notes that only say how things are done here, by their name. The program is right. */
-const FACTS: ReadonlySet<string> = new Set(['time from', 'mqtt here', 'chip celsius', 'ota', 'espi setup', 'flash size', 'pigpio', 'pil font']);
+const FACTS: ReadonlySet<string> = new Set(['time from', 'mqtt here', 'chip celsius', 'ota', 'espi setup', 'flash size', 'pigpio', 'pil font', 'usb mode', 'usb driver']);
 
 /** The circuit of a lesson at work, with a pair of hands and eyes. */
 export class Trial {
@@ -349,6 +349,29 @@ export class Trial {
     bad(t(`Bluetooth değeri ${uuid}: ${what}, ${want[0]} ile ${want[1]} arasında olmalı`, `the Bluetooth value ${uuid} is ${what}, not from ${want[0]} to ${want[1]}`));
   }
 
+  /** How often each key that writes nothing was pressed on the computers, by its name. */
+  private strokes = new Map<string, number>();
+  private pressed(): Map<string, number> {
+    const count = new Map<string, number>();
+    for (const { computer } of this.rig.controllers) for (const [name, times] of computer?.counts ?? []) count.set(name, (count.get(name) ?? 0) + times);
+    return count;
+  }
+  /** What stands on the computers that the boards are plugged into, as their keyboards and mice. */
+  private computer(check: Check, bad: (what: string) => void): void {
+    const t = this.say;
+    const hosts = this.rig.controllers.flatMap((c) => c.computer ?? []);
+    const now = this.pressed();
+    const page = hosts.map((h) => h.text).join('\n');
+    for (const words of list(check.typed))
+      if (!page.includes(words) && (now.get(words) ?? 0) <= (this.strokes.get(words) ?? 0))
+        bad(t(`bilgisayarda "${words}" yok. Yazılanlar: ${JSON.stringify(page.slice(-300))}, tuşlar: ${[...now.keys()].join(', ') || '-'}`, `"${words}" is not on the computer. Written: ${JSON.stringify(page.slice(-300))}, keys: ${[...now.keys()].join(', ') || '-'}`));
+    for (const [what, [least, most]] of Object.entries(check.pointer ?? {})) {
+      const [host] = hosts;
+      const is = host && { x: host.pointer[0], y: host.pointer[1], ...host.clicks, wheel: host.wheel }[what];
+      if (is === undefined || !(is >= least && is <= most)) bad(t(`fare: ${what} ${is ?? '-'}, ${least} ile ${most} arasında olmalı`, `mouse: ${what} is ${is ?? '-'}, it should be from ${least} to ${most}`));
+    }
+  }
+
   /** Does what a check says and tells what is not as it promises. */
   check(check: Check, name = 'the check'): void {
     const t = this.say;
@@ -401,6 +424,8 @@ export class Trial {
       else at = found + words.length;
     }
     for (const words of list(check.unsaid)) if (said.includes(words)) bad(t(`"${words}" yazıldı`, `"${words}" was printed`));
+    if (check.typed || check.pointer) this.computer(check, bad);
+    this.strokes = this.pressed();
 
     const within = (what: string, value: number | undefined, [least, most]: Range, unit: string) => {
       if (value === undefined || !(value >= least && value <= most)) {

@@ -40,6 +40,8 @@ const WORDS: Record<string, { fits: (v: unknown) => boolean; names: Names; as: [
   send: { fits: (v) => typeof v === 'string', names: 'none', as: ['bir yazı', 'a text'] },
   said: { fits: texts, names: 'none', as: ['bir yazı ya da yazı listesi', 'a text or a list of texts'] },
   unsaid: { fits: texts, names: 'none', as: ['bir yazı ya da yazı listesi', 'a text or a list of texts'] },
+  typed: { fits: texts, names: 'none', as: ['bir yazı ya da yazı listesi', 'a text or a list of texts'] },
+  pointer: { fits: (v) => isObject(v) && Object.entries(v).every(([k, x]) => /^(x|y|left|right|middle|wheel)$/.test(k) && range(x)), names: 'none', as: ['{"x": [700, 760], "left": [1, 1]} gibi bir nesne: x, y, left, right, middle, wheel', 'an object such as {"x": [700, 760], "left": [1, 1]} with x, y, left, right, middle, wheel'] },
   lit: { fits: (v) => typeof v === 'boolean' || (typeof v === 'string' && /^#[0-9a-f]{6}$/i.test(v)), names: 'light', as: ['true, false ya da "#ff0000" gibi bir renk', 'true, false or a color such as "#ff0000"'] },
   volts: { fits: range, names: 'pin', as: ['[en az, en çok]', '[least, most]'] },
   milliamps: { fits: range, names: 'pin', as: ['[en az, en çok]', '[least, most]'] },

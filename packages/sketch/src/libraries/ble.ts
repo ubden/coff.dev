@@ -26,7 +26,7 @@ const arduino = (macros: Record<string, string>): Why => {
 
 /** Parts that no name here comes close to. A program without them works as well. */
 const without = (tr: string, en: string): Library => ({ lacks: () => ({ tr, en }) });
-const HID = without('Bluetooth klavye, fare ve oyun kolu (HID) burada henüz yok. Program gerçek kartta çalışır.', 'Bluetooth keyboards, mice and game pads (HID) are not here yet. The program works on a real board.');
+const HID = without('Bu Bluetooth sınıfları (HID) burada henüz yok. Klavye ve fare için BleKeyboard.h ile BleMouse.h var. Program gerçek kartta çalışır.', 'These Bluetooth classes (HID) are not here yet. For a keyboard and a mouse there are BleKeyboard.h and BleMouse.h. The program works on a real board.');
 const EDDYSTONE = without('Eddystone sınıfları burada henüz yok. Burada bir beacon yapmak için BLEBeacon.h kullan.', 'The Eddystone classes are not here yet. To make a beacon here, use BLEBeacon.h.');
 
 const CORE: Library = { ...ESP32_BLE, lacks: esp };
@@ -38,7 +38,7 @@ export const BLE: Record<string, Library> = {
   ...Object.fromEntries(['BLEServer', 'BLEService', 'BLECharacteristic', 'BLEDescriptor', 'BLEUtils', 'BLEUUID', 'BLEAddress', 'BLE2901', 'BLE2902', 'BLE2904', 'BLEAdvertising', 'BLEAdvertisedDevice', 'BLEScan', 'BLEClient', 'BLEBeacon', 'BLERemoteService', 'BLERemoteCharacteristic', 'BLERemoteDescriptor', 'BLESecurity', 'BLEConnInfo', 'BLEValue'].map((name) => [`${name}.h`, PART])),
   'NimBLEDevice.h': { ...NIMBLE, lacks: esp },
   ...Object.fromEntries(['NimBLEServer', 'NimBLEService', 'NimBLECharacteristic', 'NimBLEDescriptor', 'NimBLE2904', 'NimBLEUtils', 'NimBLEScan', 'NimBLEAdvertising', 'NimBLEAdvertisementData', 'NimBLEAdvertisedDevice', 'NimBLEBeacon', 'NimBLEClient', 'NimBLERemoteService', 'NimBLERemoteCharacteristic', 'NimBLERemoteDescriptor', 'NimBLEAddress', 'NimBLEUUID', 'NimBLEAttValue', 'NimBLEConnInfo'].map((name) => [`${name}.h`, { needs: ['NimBLEDevice.h'], lacks: esp }])),
-  ...Object.fromEntries(['BLEHIDDevice', 'HIDTypes', 'HIDKeyboardTypes', 'NimBLEHIDDevice', 'BleKeyboard', 'BleMouse', 'BleGamepad'].map((name) => [`${name}.h`, HID])),
+  ...Object.fromEntries(['BLEHIDDevice', 'HIDTypes', 'HIDKeyboardTypes', 'NimBLEHIDDevice', 'BleGamepad'].map((name) => [`${name}.h`, HID])),
   ...Object.fromEntries(['BLEEddystoneURL', 'BLEEddystoneTLM', 'NimBLEEddystoneTLM'].map((name) => [`${name}.h`, EDDYSTONE])),
   'ArduinoBLE.h': { ...ARDUINO_BLE, lacks: arduino },
 };

@@ -21,9 +21,14 @@ export interface BuiltIn {
   language: 'arduino' | 'python' | 'linux' | 'microbit';
   /** Only boards with these chips have it. */
   chips?: readonly Family[];
+  /** Of those only some boards, in words. */
+  only?: Text;
 }
 
-export type Row = [name: string, heads: string, tr: string, en: string, chips?: Family[]];
+export type Row = [name: string, heads: string, tr: string, en: string, chips?: Family[], only?: Text];
+/** Boards whose own chip sits at the USB socket and can be something else there than a serial line. */
+const AS_KEYBOARD: Text = { tr: 'Leonardo, Micro, Pro Micro, Pico, MKR, Uno R4', en: 'Leonardo, Micro, Pro Micro, Pico, MKR, Uno R4' };
+const USB_ESP: Text = { tr: 'ESP32-S2, ESP32-S3', en: 'ESP32-S2, ESP32-S3' };
 const WITH_WIFI: Family[] = ['esp32', 'esp8266', 'rp2040'];
 const NOT_ESP32: Family[] = ['avr', 'esp8266', 'rp2040', 'other'];
 const NOT_AVR: Family[] = ['esp32', 'esp8266', 'rp2040', 'other'];
@@ -215,6 +220,12 @@ const ARDUINO: Record<LibraryKind, Row[]> = {
   pins: [
     ['Wire', 'Wire.h', 'I2C hattı: iki kabloda birçok parça', 'The I2C bus: many parts on two wires'],
     ['SPI', 'SPI.h', 'Hızlı SPI hattı', 'The fast SPI bus'],
+    ['Keyboard', 'Keyboard.h', 'Kart bilgisayara klavye gibi yazar', 'The board writes on the computer as a keyboard', ['avr', 'rp2040', 'other'], AS_KEYBOARD],
+    ['Mouse', 'Mouse.h', 'Kart fare okunu hareket ettirir ve tıklar', 'The board moves the pointer and clicks', ['avr', 'rp2040', 'other'], AS_KEYBOARD],
+    ['HID-Project', 'HID-Project.h', 'Klavye, fare ve ses tuşları', 'Keyboard, mouse and keys for sound', ['avr'], { tr: 'Leonardo, Micro, Pro Micro', en: 'Leonardo, Micro, Pro Micro' }],
+    ['USBHID', 'USB.h USBHIDKeyboard.h USBHIDMouse.h USBHIDConsumerControl.h', 'Kart kabloyla klavye, fare ve ses tuşu olur', 'The board is a keyboard, a mouse and keys for sound over its cable', ['esp32'], USB_ESP],
+    ['ESP32 BLE Keyboard', 'BleKeyboard.h', 'ESP32 Bluetooth ile klavye olur', 'An ESP32 is a keyboard over Bluetooth', ['esp32']],
+    ['ESP32 BLE Mouse', 'BleMouse.h', 'ESP32 Bluetooth ile fare olur', 'An ESP32 is a mouse over Bluetooth', ['esp32']],
     ['SPISlave', 'SPISlave.h', 'Pico\'yu SPI hattında dinleyen kart yapar', 'Lets a Pico listen on the SPI bus', ['rp2040']],
     ['SerialPIO', 'SerialPIO.h', 'Pico üzerinde istediğin pinde seri hat', 'A serial line on any pin of a Pico', ['rp2040']],
     ['SoftwareSerial', 'SoftwareSerial.h', 'Sıradan pinlerde seri hat', 'A serial line on ordinary pins'],
@@ -329,6 +340,7 @@ const PYTHON: Partial<Record<LibraryKind, Row[]>> = {
   ],
   pins: [
     ['machine', 'machine umachine', 'Kartın pinleri, analog giriş, PWM, I2C, SPI ve seri hat', 'Pins of the board, analog inputs, PWM, I2C, SPI and serial lines'],
+    ['usb.device', 'usb.device.keyboard usb.device.mouse usb.device usb', 'Kart bilgisayara klavye ya da fare olur', 'The board is a keyboard or a mouse for the computer', ['rp2040', 'esp32'], { tr: 'Pico, ESP32-S2, ESP32-S3', en: 'Pico, ESP32-S2, ESP32-S3' }],
     ['rp2', 'rp2 _rp2', 'Raspberry Pi Pico çipine özel işler', 'What only the chip of the Raspberry Pi Pico can do', ['rp2040']],
     ['picozero', 'picozero', 'Pico için kısa ve kolay komutlar: LED, düğme, buzzer', 'Short and easy commands for a Pico: LED, button, buzzer', ['rp2040']],
   ],
@@ -424,7 +436,7 @@ const LINUX: Partial<Record<LibraryKind, Row[]>> = {
 };
 
 const read = (table: Partial<Record<LibraryKind, Row[]>>, language: BuiltIn['language']): BuiltIn[] =>
-  LIBRARY_KINDS.flatMap((kind) => (table[kind] ?? []).map(([name, heads, tr, en, chips]): BuiltIn => ({ name, kind, heads: heads.split(' '), about: { tr, en }, language, ...(chips && { chips }) })));
+  LIBRARY_KINDS.flatMap((kind) => (table[kind] ?? []).map(([name, heads, tr, en, chips, only]): BuiltIn => ({ name, kind, heads: heads.split(' '), about: { tr, en }, language, ...(chips && { chips }), ...(only && { only }) })));
 
 export const BUILT_IN: readonly BuiltIn[] = [...read(ARDUINO, 'arduino'), ...read(PYTHON, 'python'), ...read(LINUX, 'linux').map((l) => ({ ...l, chips: ['linux'] as const })), ...read(SCHOOL_MODULES, 'microbit').map((l) => ({ ...l, chips: ['microbit'] as const }))];
 
@@ -442,7 +454,7 @@ export const searchBuiltIn = (words: string, from: readonly BuiltIn[] = BUILT_IN
 
 const CHIPS: Record<Family, Text> = { avr: { tr: 'Arduino Uno, Nano ve Mega', en: 'Arduino Uno, Nano and Mega' }, esp32: { tr: 'ESP32', en: 'ESP32' }, esp8266: { tr: 'ESP8266', en: 'ESP8266' }, rp2040: { tr: 'Raspberry Pi Pico', en: 'Raspberry Pi Pico' }, linux: { tr: 'Raspberry Pi', en: 'Raspberry Pi' }, microbit: { tr: 'BBC micro:bit', en: 'BBC micro:bit' }, other: { tr: 'öteki ARM kartlar', en: 'other ARM boards' } };
 /** The boards that have it, in words. Undefined: all of them. */
-export const boardsWith = ({ chips }: Pick<BuiltIn, 'chips'>): Text | undefined => chips && { tr: chips.map((c) => CHIPS[c].tr).join(', '), en: chips.map((c) => CHIPS[c].en).join(', ') };
+export const boardsWith = ({ chips, only }: Pick<BuiltIn, 'chips' | 'only'>): Text | undefined => only ?? (chips &&  { tr: chips.map((c) => CHIPS[c].tr).join(', '), en: chips.map((c) => CHIPS[c].en).join(', ') });
 
 /** Names that a program may write too, but that nobody looks for as a library: pieces of the language, fonts, second names, drivers that only come with others, and headers whose message says what to take instead. */
 export const PIECES = /^((hal|rom|esp32)\/|(sdkconfig|esp_(attr|types|bit_defs|efuse|compiler|macros|rom_gpio|spi_flash|assert)|spi_flash_mmap)\.h$|freertos\/(portmacro|FreeRTOSConfig|idf_additions|portable)\.h$|Fonts\/|c(math|stdint|string|stdio|stdlib|ctype|limits|stddef|float|inttypes)$|(Arduino|avr\/pgmspace|avr\/io|math|string|stdio|stdlib|stdint|stdbool|limits|float|stddef|inttypes|ctype|esp_system|StreamString|fb_gfx|sensor|bsec2?)\.h$|soc\/|Network|(util|compat)\/twi\.h$|driver\/|esp32-hal|(Nim)?BLEHIDDevice\.h$|HID(Keyboard)?Types\.h$|Ble(Keyboard|Mouse|Gamepad)\.h$|(Nim)?BLEEddystone|pico(\/(types|stdio))?\.h$|hardware\/(structs|regs|dma|i2c|spi|uart|flash|rtc|interp)|RP2040Support\.h$|Bootsel\.h$)/;

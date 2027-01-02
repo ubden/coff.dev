@@ -1,4 +1,4 @@
-import type { Item } from '@coff/catalog';
+import type { Item, Text } from '@coff/catalog';
 import { byFileName, FILE_ROOM, isPath, kindOf, languageOf, mainOf, withFiles, type OwnLibrary, type ProgramFile } from './files.ts';
 import { BrokenChip, isChipName, type ChipFiles } from './own-form.ts';
 import { isModelChip } from './spice-item.ts';
@@ -99,7 +99,7 @@ export const textsOf = (files: readonly Loose[]): ProgramFile[] =>
   });
 
 /** Reads such a folder. Throws an Error when it has no circuit or something in it is broken. */
-export function fromFolder(loose: readonly Loose[]): Project {
+export function fromFolder(loose: readonly Loose[], broken?: Text[]): Project {
   const files = textsOf(withoutFolder(loose.filter((f) => belongsToProject(f.name)), /^circuit\.coff$/));
   const texts = new Map(files.map((f) => [f.name, f.text]));
   const data = JSON.parse(texts.get(CIRCUIT_FILE) ?? '') as CircuitFile;
@@ -141,5 +141,5 @@ export function fromFolder(loose: readonly Loose[]): Project {
   );
   const { libraries: _, chips: __, saved: ___, ...rest } = data;
   // Whatever stands in there goes through the same gate as any other file.
-  return readProject(JSON.stringify({ ...rest, items, ...(libraries.length && { libraries }), ...(Object.keys(chips).length && { chips }) }));
+  return readProject(JSON.stringify({ ...rest, items, ...(libraries.length && { libraries }), ...(Object.keys(chips).length && { chips }) }), broken);
 }

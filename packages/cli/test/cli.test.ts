@@ -40,6 +40,13 @@ describe('the command line', { timeout: 60_000 }, () => {
     expect(await coff('dance')).toMatchObject({ code: 2, err: expect.stringContaining('no command "dance"') });
     expect(await coff('check', file('none.coff'))).toMatchObject({ code: 2, err: expect.stringContaining('cannot read') });
     expect(await coff('check', file('odd.coff', '{}'))).toMatchObject({ code: 2, err: expect.stringContaining('is no circuit') });
+    const odd = await coff('check', file('scope.coff', JSON.stringify({ format: 1, name: '', items: [], wires: [], scope: 5 })));
+    expect(odd.out + odd.err).toContain('the settings of the oscilloscope (scope)');
+    const parts = [{ uid: 'u', item: 'arduino/uno-r3', at: [0, 0], rot: 0 }, { uid: 'l', item: 'generic/led-5mm', at: [100, 0], rot: 0 }];
+    const wires = [{ id: 'w1', from: ['u', 'd13'], to: ['l', 'A'] }, { id: 'w2', from: ['l', 'minus'], to: ['u', 'GND1'] }];
+    const lost = await coff('check', file('lost.coff', JSON.stringify({ format: 1, name: '', items: parts, wires })));
+    expect(lost.out + lost.err).toContain('has no pin "d13". Did you mean "D13"?');
+    expect(lost.out + lost.err).toContain('LED 5 mm has no pin "minus". Its pins: A, K');
     expect((await coff('run', '--fast')).code).toBe(2);
   });
 

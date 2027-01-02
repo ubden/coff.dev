@@ -32,3 +32,4 @@ import './ble.ts';
 import './aioble.ts';
 import './espnow.ts';
 import './crypt.ts';
+import './usb.ts';

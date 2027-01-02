@@ -15,6 +15,8 @@ export interface Arrival {
   folder?: WokwiFolder;
   /** The programs of this circuit are files of their own, and those did not come along. */
   apart?: boolean;
+  /** What could not be read around the circuit. */
+  broken?: Text[];
   /** The recording of a saved page, not looked at yet. */
   film?: string;
 }
@@ -32,7 +34,9 @@ export async function readArrival(file: Blob, fileName: string): Promise<Arrival
 /** The same for files that are loose already. */
 export function readLoose(files: readonly Loose[], name: string): Arrival {
   const names = files.map((f) => f.name);
-  if (isProjectFolder(names) && files.length > 1) return { name, project: fromFolder(files) };
+  const broken: Text[] = [];
+  const whole = (project: Project): Arrival => ({ name, project, ...(broken.length && { broken }) });
+  if (isProjectFolder(names) && files.length > 1) return whole(fromFolder(files, broken));
   const own = withoutFolder(files, /^diagram\.json$/);
   const folder = readWokwiFolder(own);
   if (folder) return { name, folder };
@@ -41,7 +45,7 @@ export function readLoose(files: readonly Loose[], name: string): Arrival {
   if (text === undefined) throw new Error('structure');
   const film = filmInPage(text);
   const project = projectInPage(text) ?? text.replace(/^\uFEFF/, '');
-  return { name, project: readProject(project), ...(/"folder"\s*:/.test(project) && !/"code"\s*:/.test(project) && { apart: true }), ...(film && { film }) };
+  return { ...whole(readProject(project, broken)), ...(/"folder"\s*:/.test(project) && !/"code"\s*:/.test(project) && { apart: true }), ...(film && { film }) };
 }
 
 // ---- From an address ----

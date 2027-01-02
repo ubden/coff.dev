@@ -292,6 +292,56 @@ void loop() { attachInterrupt(0, wakeUp, LOW); LowPower.powerDown(SLEEP_FOREVER,
   });
 });
 
+describe('the EEPROM by its registers', () => {
+  const HELP = `
+void put(unsigned int place, unsigned char value) {
+  while (EECR & (1 << EEPE));
+  EEAR = place; EEDR = value;
+  EECR |= (1 << EEMPE);
+  EECR |= (1 << EEPE);
+}
+unsigned char get(unsigned int place) {
+  while (EECR & (1 << EEPE));
+  EEAR = place;
+  EECR |= (1 << EERE);
+  return EEDR;
+}`;
+  it('keeps the bytes that the library reads, and takes its time', () => {
+    const t = run(`#include <EEPROM.h>${HELP}
+void setup() {
+  Serial.begin(9600);
+  Serial.println(get(5));
+  unsigned long from = micros();
+  put(5, 42); put(1023, 7);
+  Serial.println((micros() - from) / 1000);
+  Serial.println(get(5)); Serial.println(EEPROM.read(1023)); Serial.println(EEARH);
+  // Only 1 to 0 can be written without clearing first.
+  EEAR = 5; EEDR = 8; EECR = (1 << EEPM1) | (1 << EEMPE); EECR |= (1 << EEPE);
+  Serial.println(get(5));
+}
+void loop() { }`, 1);
+    expect(t.text.split('\n')).toEqual(['255', '3', '42', '7', '0', '8']);
+    expect(t.notes).toEqual([]);
+  });
+
+  it('writes a text with the interrupt, one byte each time', () => {
+    const t = run(`#include <EEPROM.h>
+const char words[] = "hello"; volatile byte at = 0;
+ISR(EE_READY_vect) {
+  if (at == sizeof(words)) { EECR &= ~(1 << EERIE); return; }
+  EEAR = at; EEDR = words[at++]; EECR |= (1 << EEMPE); EECR |= (1 << EEPE);
+}
+void setup() { Serial.begin(9600); EECR |= (1 << EERIE); Serial.println(at); delay(40); char back[6]; EEPROM.get(0, back); Serial.println(back); Serial.println(at); }
+void loop() { }`, 1);
+    expect(t.text.split('\n')).toEqual(['1', 'hello', '6']);
+  });
+
+  it('says why nothing was written', () => {
+    expect(run(`void setup() { EEAR = 1; EEDR = 2; EECR |= (1 << EEPE); }\nvoid loop() { }`, 0.1).notes.join()).toContain('EEMPE');
+    expect(run(`${HELP}\nvoid setup() { put(1, 2); EEAR = 3; }\nvoid loop() { }`, 0.1).notes.join()).toContain('has not finished the byte before');
+  });
+});
+
 describe('avr/eeprom.h', () => {
   it('keeps numbers, lists and marked variables', () => {
     const t = run(`

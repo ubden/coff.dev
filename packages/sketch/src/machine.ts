@@ -5,6 +5,7 @@ import type { Net } from './net.ts';
 import type { Picture } from './view.ts';
 import type { Partition } from './partitions.ts';
 import type { Talk } from './talk.ts';
+import type { UsbHost } from './usb-host.ts';
 import type { Bus } from './wiring.ts';
 import { readable } from './lex.ts';
 import { fail, SketchError, type Problem } from './problem.ts';
@@ -124,6 +125,8 @@ export interface World {
   chance(): number;
   /** A finger lies on the pin. */
   touched(pin: number): boolean;
+  /** The computer that the board is plugged into, for programs that are a keyboard or a mouse. */
+  host?(): UsbHost;
   /** What stands before the camera of the board: a number from `VIEWS`. */
   sees?(): number;
   /** A picture of the person that stands there instead: a photo, or what the camera of their computer sees. */

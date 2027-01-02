@@ -1,0 +1,355 @@
+{
+ "id": "copy-and-paste-buttons",
+ "order": 1102,
+ "minutes": 20,
+ "level": "first",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Kopyala ve yapıştır düğmeleri",
+  "en": "Copy and paste buttons"
+ },
+ "summary": {
+  "tr": "Leonardo bilgisayara klavye gibi bağlanır: bir düğme adını yazar, biri kopyalar, biri yapıştırır.",
+  "en": "The Leonardo plugs in as a keyboard: one button writes your name, one copies, one pastes."
+ },
+ "project": {
+  "format": 1,
+  "name": "Copy and paste buttons",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "leo",
+    "item": "arduino/leonardo",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "copy",
+    "item": "generic/push-button-6mm",
+    "at": [
+     100.19,
+     22.49
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "paste",
+    "item": "generic/push-button-6mm",
+    "at": [
+     117.97,
+     22.49
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "name",
+    "item": "generic/push-button-6mm",
+    "at": [
+     135.75,
+     22.49
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "leo",
+     "5V"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "leo",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "leo",
+     "D2"
+    ],
+    "to": [
+     "bb",
+     "d4"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "leo",
+     "D3"
+    ],
+    "to": [
+     "bb",
+     "d11"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "leo",
+     "D4"
+    ],
+    "to": [
+     "bb",
+     "d18"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "a6"
+    ],
+    "to": [
+     "bb",
+     "L-5"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "a13"
+    ],
+    "to": [
+     "bb",
+     "L-11"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "a20"
+    ],
+    "to": [
+     "bb",
+     "L-17"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Bu kart klavye olabilir",
+    "en": "This board can be a keyboard"
+   },
+   "text": {
+    "tr": "Leonardo'nun çipi USB'ye kendisi bağlıdır. Bu yüzden bilgisayara \"ben bir klavyeyim\" diyebilir. Uno'da USB başka bir çiptedir, o bunu yapamaz.",
+    "en": "The chip of the Leonardo sits at the USB socket itself. So it can tell the computer that it is a keyboard. On an Uno another chip does the USB, and that one cannot."
+   }
+  },
+  {
+   "title": {
+    "tr": "Üç düğme",
+    "en": "Three buttons"
+   },
+   "text": {
+    "tr": "Her düğmenin bir ucu bir pine, öteki ucu GND'ye gider. Program pinleri INPUT_PULLUP ile açar; basılan düğme LOW okunur.",
+    "en": "One side of each button goes to a pin, the other side to GND. The program opens the pins with INPUT_PULLUP, so a pressed button reads LOW."
+   },
+   "pins": [
+    [
+     "copy",
+     "1"
+    ],
+    [
+     "copy",
+     "3"
+    ],
+    [
+     "paste",
+     "1"
+    ],
+    [
+     "paste",
+     "3"
+    ],
+    [
+     "name",
+     "1"
+    ],
+    [
+     "name",
+     "3"
+    ],
+    [
+     "leo",
+     "D2"
+    ],
+    [
+     "leo",
+     "D3"
+    ],
+    [
+     "leo",
+     "D4"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Ctrl basılı kalır",
+    "en": "Ctrl stays down"
+   },
+   "text": {
+    "tr": "Kısayol iki tuştur: önce Ctrl iner, sonra C. Keyboard.press() tuşu basılı tutar, Keyboard.releaseAll() hepsini bırakır. Bırakmayı unutursan bilgisayar Ctrl'yi hep basılı sanır.",
+    "en": "A shortcut is two keys: first Ctrl goes down, then C. Keyboard.press() holds a key, Keyboard.releaseAll() lets go of all. If you forget that, the computer thinks that Ctrl is still down."
+   }
+  },
+  {
+   "title": {
+    "tr": "Bilgisayar sekmesini aç",
+    "en": "Open the tab Computer"
+   },
+   "text": {
+    "tr": "Programın altındaki \"Bilgisayar\" sekmesi, kartın yazdıklarını gösterir. Önce en sağdaki düğmeye, sonra soldakine, sonra ortadakine bas.",
+    "en": "The tab \"Computer\" under the program shows what the board writes. Press the button on the right first, then the left one, then the one in the middle."
+   },
+   "pins": [
+    [
+     "name",
+     "1"
+    ],
+    [
+     "copy",
+     "1"
+    ],
+    [
+     "paste",
+     "1"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <Keyboard.h>\n\nconst int COPY = 2, PASTE = 3, NAME = 4;\n\nvoid setup() {\n  pinMode(COPY, INPUT_PULLUP);\n  pinMode(PASTE, INPUT_PULLUP);\n  pinMode(NAME, INPUT_PULLUP);\n  Keyboard.begin();\n}\n\n// Düğmeye yeni basıldıysa true. Bırakılana kadar bekler.\nbool pressed(int pin) {\n  if (digitalRead(pin) == HIGH) return false;\n  delay(20);\n  while (digitalRead(pin) == LOW) {}\n  delay(20);\n  return true;\n}\n\nvoid shortcut(char key) {\n  Keyboard.press(KEY_LEFT_CTRL);\n  Keyboard.press(key);\n  Keyboard.releaseAll();\n}\n\nvoid loop() {\n  if (pressed(NAME)) Keyboard.print(\"Ada \");\n  if (pressed(COPY)) {\n    shortcut('a');              // hepsini seç\n    shortcut('c');\n    Keyboard.write(KEY_END);    // seçimi bırak, sona git\n  }\n  if (pressed(PASTE)) shortcut('v');\n}\n",
+  "en": "#include <Keyboard.h>\n\nconst int COPY = 2, PASTE = 3, NAME = 4;\n\nvoid setup() {\n  pinMode(COPY, INPUT_PULLUP);\n  pinMode(PASTE, INPUT_PULLUP);\n  pinMode(NAME, INPUT_PULLUP);\n  Keyboard.begin();\n}\n\n// True when the button was just pressed. Waits until it is let go.\nbool pressed(int pin) {\n  if (digitalRead(pin) == HIGH) return false;\n  delay(20);\n  while (digitalRead(pin) == LOW) {}\n  delay(20);\n  return true;\n}\n\nvoid shortcut(char key) {\n  Keyboard.press(KEY_LEFT_CTRL);\n  Keyboard.press(key);\n  Keyboard.releaseAll();\n}\n\nvoid loop() {\n  if (pressed(NAME)) Keyboard.print(\"Ada \");\n  if (pressed(COPY)) {\n    shortcut('a');              // mark everything\n    shortcut('c');\n    Keyboard.write(KEY_END);    // let go of the mark, go to the end\n  }\n  if (pressed(PASTE)) shortcut('v');\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Program setup() içinde Keyboard.print() yapsaydı ne olurdu?",
+    "en": "What if the program wrote with Keyboard.print() in setup()?"
+   },
+   "answer": {
+    "tr": "Kart her takıldığında, o an açık olan pencereye yazardı. Bu yüzden klavye olan program bir düğmeyi bekler. Hep yazan bir kartı yeniden programlamak da zorlaşır.",
+    "en": "The board would write into whatever window is open each time it is plugged in. So a program that is a keyboard waits for a button. A board that types all the time is also hard to program again."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {},
+   "run": 1,
+   "said": []
+  },
+  {
+   "hold": {
+    "name": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "name": {}
+   },
+   "run": 0.2,
+   "typed": "Ada "
+  },
+  {
+   "hold": {
+    "copy": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "copy": {}
+   },
+   "run": 0.2,
+   "typed": [
+    "Ctrl+A",
+    "Ctrl+C"
+   ]
+  },
+  {
+   "hold": {
+    "paste": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "paste": {}
+   },
+   "run": 0.2,
+   "typed": [
+    "Ctrl+V",
+    "Ada Ada "
+   ]
+  },
+  {
+   "hold": {
+    "paste": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "paste": {}
+   },
+   "run": 0.2,
+   "typed": "Ada Ada Ada "
+  }
+ ]
+}
