@@ -1,0 +1,45 @@
+{
+  "format": 1,
+  "id": "everlight/pt334-6b",
+  "kind": "part",
+  "brand": "Everlight",
+  "name": "PT334-6B",
+  "title": {"tr": "Siyah fototransistör, 5 mm (PT334-6B)", "en": "Black phototransistor, 5 mm (PT334-6B)"},
+  "category": "sensor",
+  "summary": {"tr": "Siyah bir LED'e benzeyen, yalnız kızılötesi ışığı gören sensör. Siyah gövdesi oda ışığını tutar, bu yüzden ışık kapısı ve çizgi izleyen robot için uygundur. Kumanda alıcısı değildir: içinde sinyali ayıran bir çip yoktur.", "en": "A sensor that looks like a black LED and only sees infrared light. Its black body holds back the light of the room, so it suits light barriers and robots that follow a line. It is no receiver for remote controls: there is no chip inside that picks out a signal."},
+  "aliases": ["PT334", "PT334-6C", "fototransistör", "phototransistor", "foto transistör", "siyah LED", "black LED", "IR receiver diode", "ışık kapısı", "light barrier", "çizgi sensörü", "line sensor", "kızılötesi", "infrared", "5 mm"],
+  "size": [5.8, 12],
+  "pins": [
+    {"id": "E", "at": [1.63, 11.7], "kind": "passive", "style": "lead", "side": "bottom", "functions": ["EMITTER"], "notes": [{"level": "caution", "text": {"tr": "LED'in tersine burada uzun bacak eksi taraftır. GND'ye ya da GND'ye giden dirence bağlanır.", "en": "Other than with an LED the long leg is the minus side here. It goes to GND, or to the resistor that leads to GND."}, "source": "datasheet"}]},
+    {"id": "C", "at": [4.17, 11.7], "kind": "passive", "style": "lead", "side": "bottom", "functions": ["COLLECTOR"], "notes": [{"level": "info", "text": {"tr": "Kısa bacak artı taraftır ve gövdenin düz kenarı buradadır. Bir dirençle kartın sinyal gerilimine bağlanır, kartın pini de buraya gelir.", "en": "The short leg is the plus side, and the flat edge of the body is here. It goes to the signal voltage of the board through a resistor, and the pin of the board comes here too."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "leg", "at": [1.63, 4.4], "to": [0, 7.3]},
+    {"use": "leg", "at": [4.17, 4.4], "to": [0, 7.3]},
+    {"use": "silk-path", "at": [2.9, 2.9], "w": 5.8, "h": 5.8, "d": "M2.55 -1.38A2.9 2.9 0 1 0 2.55 1.38z", "fill": true, "color": "#101215"},
+    {"use": "disc", "id": "lens", "at": [2.9, 2.9], "d": 5, "tone": "#1b1d21", "height": 8.6, "title": {"tr": "Siyah gövde", "en": "Black body"}, "info": {"tr": "Siyah plastik görünen ışığı tutar, kızılötesi ışığı geçirir. Gövdenin düz kenarı kollektör bacağını (C) gösterir.", "en": "The black plastic holds back visible light and lets infrared through. The flat edge of the body shows the collector leg (C)."}},
+    {"use": "silk-path", "at": [2.9, 2.9], "w": 2, "h": 2, "d": "M-0.45 -0.45h0.9v0.9h-0.9z", "fill": true, "color": "#33373d"},
+    {"use": "silk-path", "at": [2.9, 2.9], "w": 4, "h": 4, "width": 0.34, "color": "#8d949d", "d": "M-1.5 -0.88A1.75 1.75 0 0 1 -0.15 -1.75"}
+  ],
+  "limits": {
+    "switchVoltsMax": {"value": 30, "source": "datasheet", "where": "page 2, Absolute Maximum Ratings, collector emitter voltage", "when": {"tr": "Kesin üst sınırdır, çalışma değeri değildir.", "en": "The absolute upper edge, not a working value."}},
+    "switchMilliampsMax": {"value": 20, "source": "datasheet", "where": "page 2, Absolute Maximum Ratings, collector current", "when": {"tr": "Kesin üst sınırdır. Direnç, akımı bunun çok altında tutar.", "en": "The absolute upper edge. The resistor keeps the current far below it."}},
+    "reverseVoltsMax": {"value": 5, "source": "datasheet", "where": "page 2, Absolute Maximum Ratings, emitter collector voltage", "when": {"tr": "Ters bağlanırsa dayandığı kesin üst sınır. Ters bağlı parça ışığı görmez.", "en": "The absolute upper edge it survives when connected backwards. Backwards it does not see light."}}
+  },
+  "senses": [
+    {"id": "covered"},
+    {"id": "away"}
+  ],
+  "works": {"as": "phototransistor", "pins": {"collector": "C", "emitter": "E"}, "sees": 2000, "source": "datasheet", "where": "Page 3, on state collector current: 2 mA at 1 mW/cm² and 5 V, typical (0.7 mA at least); page 4, Fig. 2: nothing is seen below about 730 nm, so the light of a room is left out"},
+  "guide": [
+    {"text": {"tr": "Uzun bacağı (E) GND'ye bağla.", "en": "Connect the long leg (E) to GND."}, "pins": ["E"]},
+    {"text": {"tr": "Kısa bacağı (C) 10 kΩ ile kartın sinyal gerilimine bağla ve aynı noktayı kartın bir pinine götür. Işık görünce gerilim düşer.", "en": "Connect the short leg (C) to the signal voltage of the board through 10 kΩ and lead the same point to a pin of the board. The voltage falls when it sees light."}, "pins": ["C"]},
+    {"text": {"tr": "Direnci büyütürsen daha uzağı görür: 10 kΩ birkaç santimetreye, 100 kΩ yaklaşık 20 santimetreye yeter. Oda ışığı onu bozmaz, ama güneş ve ampul ışığında çok kızılötesi vardır.", "en": "With a larger resistor it sees farther: 10 kΩ are enough for a few centimetres, 100 kΩ for about 20 centimetres. The light of a room does not disturb it, but the sun and light bulbs give much infrared."}, "pins": ["C"]},
+    {"text": {"tr": "Işık kapısı için tam karşısına bir kızılötesi LED koy ve onu 220 Ω ile yak. Burada masadaki uzaklık sayılır; araya bir şey koymak için sensörü seç ve “Önünde bir şey var” seçeneğini aç.", "en": "For a light barrier put an infrared LED right across and light it through 220 Ω. Here the distance on the desk counts; to put something in between select the sensor and switch on “Something is in front of it”."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "PT334-6B 5mm phototransistor technical data sheet, Everlight (CDPT-033-001, Rev 2, 2005, copy at SparkFun)", "url": "https://cdn.sparkfun.com/assets/d/f/f/5/1/PT334-6B.pdf", "accessed": "2027-01-02"}
+  ],
+  "drawingSource": "Everlight data sheet CDPT-033-001, page 2: body 5 mm, ring 5.9 mm, 8.6 mm high, legs 2.54 mm apart; leg 1, the longer one by 1 mm, is the emitter, and the flat edge is at the collector. The legs are drawn shorter than on a new part. Drawn from scratch.",
+  "review": {"state": "checked", "date": "2027-01-02", "open": "The sheet sorts the parts into groups from 0.7 to 7 mA at the same light (page 3), the typical 2 mA are used. Sunlight and bulbs are not counted here although a real one sees them. The PT334-6C has the same data in a clear body and sees the light of a room too. The direction of the light is not counted."}
+}

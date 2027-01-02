@@ -173,6 +173,10 @@ export class Run {
   stands(uid: string): ReturnType<Bench['turn']> {
     return this.bench.turn(uid);
   }
+  /** Seconds until a sensor is warm, 0 for one that is. */
+  cold(uid: string): number {
+    return this.bench.cold(uid);
+  }
 
   /** The network around the desk. */
   get net(): Net {
@@ -211,6 +215,11 @@ export class Run {
   /** The memory card in the slot of a board. */
   slot(uid: string): Device | undefined {
     return this.rig.wiring.slot(uid);
+  }
+
+  /** Every chip of a part that has power. Most have one. */
+  chipsOf(uid: string): Device[] {
+    return this.rig.wiring.team(uid).flatMap((key) => this.device(key) ?? []);
   }
 
   /** The person does something to a phone, a card or a part. The circuit follows at once. */

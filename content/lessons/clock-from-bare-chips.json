@@ -1,0 +1,538 @@
+{
+ "id": "clock-from-bare-chips",
+ "order": 936,
+ "minutes": 40,
+ "topic": "power",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Saatin içini kur",
+  "en": "Build the inside of a clock"
+ },
+ "summary": {
+  "tr": "Bir çip, bir kristal, bir düğme pil: elektriği kes, bekle, yeniden ver; saat sen yokken de ilerlemiş olur.",
+  "en": "A chip, a crystal and a coin cell: cut the power, wait, switch it on again, and the clock has gone on without you."
+ },
+ "project": {
+  "format": 1,
+  "name": "Build the inside of a clock",
+  "items": [
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "clock",
+    "item": "analog-devices/ds1307",
+    "at": [
+     123.25,
+     21.57
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "crystal",
+    "item": "generic/crystal-32768hz",
+    "at": [
+     122.92,
+     37.78
+    ],
+    "rot": 180
+   },
+   {
+    "uid": "cell",
+    "item": "generic/battery-cr2032",
+    "at": [
+     135,
+     75.8
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "block",
+    "item": "generic/battery-9v",
+    "at": [
+     -61,
+     -5.33
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "switch",
+    "item": "generic/slide-switch",
+    "at": [
+     94.99,
+     23.16
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     128.13,
+     19
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 4700
+    }
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     130.67,
+     16.46
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 4700
+    }
+   },
+   {
+    "uid": "r3",
+    "item": "generic/resistor",
+    "at": [
+     150.99,
+     13.92
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 1000
+    }
+   },
+   {
+    "uid": "beat",
+    "item": "generic/led-5mm",
+    "at": [
+     147.42,
+     20
+    ],
+    "rot": 180,
+    "props": {
+     "color": "green"
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "uno",
+     "5V"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "uno",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "L+25"
+    ],
+    "to": [
+     "bb",
+     "R+25"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "L-24"
+    ],
+    "to": [
+     "bb",
+     "R-24"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "block",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "a4"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "block",
+     "-"
+    ],
+    "to": [
+     "uno",
+     "GND3"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "a3"
+    ],
+    "to": [
+     "uno",
+     "VIN"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "j13"
+    ],
+    "to": [
+     "bb",
+     "R+11"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "a16"
+    ],
+    "to": [
+     "bb",
+     "L-13"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "cell",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "a15"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "cell",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "L-17"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "uno",
+     "SCL"
+    ],
+    "to": [
+     "bb",
+     "j15"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "uno",
+     "SDA"
+    ],
+    "to": [
+     "bb",
+     "j16"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "j19"
+    ],
+    "to": [
+     "bb",
+     "R+16"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "bb",
+     "j20"
+    ],
+    "to": [
+     "bb",
+     "R+17"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "bb",
+     "j28"
+    ],
+    "to": [
+     "bb",
+     "R+23"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "bb",
+     "i14"
+    ],
+    "to": [
+     "bb",
+     "j23"
+    ],
+    "color": "white"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Çipi ve kristali tak",
+    "en": "Put in the chip and the crystal"
+   },
+   "text": {
+    "tr": "DS1307'nin ilk iki bacağına 32 768 Hz'lik saat kristali gelir; bacakları kısa kalsın. Çip bu titreşimi 15 kez ikiye böler ve tam saniyeyi bulur. Kristal yoksa saat durur.",
+    "en": "The watch crystal of 32,768 Hz goes to the first two legs of the DS1307; keep its legs short. The chip halves this beat 15 times and arrives at exactly one second. Without the crystal the clock stands still."
+   },
+   "pins": [
+    [
+     "clock",
+     "X1"
+    ],
+    [
+     "clock",
+     "X2"
+    ],
+    [
+     "crystal",
+     "1"
+    ],
+    [
+     "crystal",
+     "2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Pili bağla",
+    "en": "Connect the cell"
+   },
+   "text": {
+    "tr": "CR2032'nin artısı VBAT bacağına gider. 5 V kesilince çip pile geçer; yarım mikroamper kadar çektiği için pil yıllarca yeter.",
+    "en": "The plus of the CR2032 goes to the leg VBAT. When the 5 V are gone the chip changes over to the cell; it takes about half a microampere, so the cell lasts for years."
+   },
+   "pins": [
+    [
+     "clock",
+     "VBAT"
+    ],
+    [
+     "cell",
+     "+"
+    ],
+    [
+     "cell",
+     "-"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "İki kabloyla konuş",
+    "en": "Talk over two wires"
+   },
+   "text": {
+    "tr": "SDA ve SCL hatlarını 4,7 kΩ dirençler 5 V'a çeker. Hazır modüllerde bu dirençler kartın üstündedir, çıplak çipte sen koyarsın.",
+    "en": "Resistors of 4.7 kΩ pull the lines SDA and SCL up to 5 V. On a ready module they sit on the board; with a bare chip you add them yourself."
+   },
+   "pins": [
+    [
+     "clock",
+     "SDA"
+    ],
+    [
+     "clock",
+     "SCL"
+    ],
+    [
+     "r1",
+     "1"
+    ],
+    [
+     "r2",
+     "1"
+    ],
+    [
+     "uno",
+     "SDA"
+    ],
+    [
+     "uno",
+     "SCL"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Kalbini gör",
+    "en": "See its heart"
+   },
+   "text": {
+    "tr": "SQW bacağı saniyede bir kez 0 V olur. LED artıdan bu bacağa bağlı olduğu için saat çalıştıkça yanıp söner.",
+    "en": "The leg SQW goes to 0 V once a second. The LED hangs between plus and this leg, so it blinks for as long as the clock runs."
+   },
+   "pins": [
+    [
+     "clock",
+     "SQW"
+    ],
+    [
+     "beat",
+     "A"
+    ],
+    [
+     "beat",
+     "K"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Elektriği kes",
+    "en": "Cut the power"
+   },
+   "text": {
+    "tr": "Uno 9 V pille, anahtarın üstünden çalışır. Programı yükledikten sonra USB kablosunu çıkar. Anahtarı çevir, biraz bekle, geri çevir: program saati bir daha ayarlamaz ve zaman kaldığı yerden değil, olması gereken yerden sürer.",
+    "en": "The Uno runs on a 9 V battery behind a switch. Take the USB cable out once the program is on the board. Flip the switch, wait a little and flip it back: the program does not set the clock again, and the time goes on where it should be, not where it stopped."
+   },
+   "pins": [
+    [
+     "switch",
+     "1"
+    ],
+    [
+     "switch",
+     "2"
+    ],
+    [
+     "uno",
+     "VIN"
+    ],
+    [
+     "block",
+     "+"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <Wire.h>\n#include <RTClib.h>\n\nRTC_DS1307 rtc;\nint lastSecond = -1;\n\nvoid printTwo(int number) {\n  if (number < 10) Serial.print('0');\n  Serial.print(number);\n}\n\nvoid setup() {\n  Serial.begin(9600);\n  rtc.begin();\n  if (!rtc.isrunning()) {            // pil yokken ya da ilk kez\n    rtc.adjust(DateTime(2027, 3, 14, 9, 30, 0));   // buraya şimdiki zamanı yaz\n    Serial.println(\"Saat ayarlandı\");\n  }\n  rtc.writeSqwPinMode(DS1307_SquareWave1HZ);\n}\n\nvoid loop() {\n  DateTime now = rtc.now();\n  if (now.second() != lastSecond) {\n    lastSecond = now.second();\n    printTwo(now.hour());\n    Serial.print(':');\n    printTwo(now.minute());\n    Serial.print(':');\n    printTwo(now.second());\n    Serial.println();\n  }\n  delay(20);\n}\n",
+  "en": "#include <Wire.h>\n#include <RTClib.h>\n\nRTC_DS1307 rtc;\nint lastSecond = -1;\n\nvoid printTwo(int number) {\n  if (number < 10) Serial.print('0');\n  Serial.print(number);\n}\n\nvoid setup() {\n  Serial.begin(9600);\n  rtc.begin();\n  if (!rtc.isrunning()) {            // the very first time, or after a while without a cell\n    rtc.adjust(DateTime(2027, 3, 14, 9, 30, 0));   // write the time of now here\n    Serial.println(\"The clock is set\");\n  }\n  rtc.writeSqwPinMode(DS1307_SquareWave1HZ);\n}\n\nvoid loop() {\n  DateTime now = rtc.now();\n  if (now.second() != lastSecond) {\n    lastSecond = now.second();\n    printTwo(now.hour());\n    Serial.print(':');\n    printTwo(now.minute());\n    Serial.print(':');\n    printTwo(now.second());\n    Serial.println();\n  }\n  delay(20);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Neden 32 768 Hz, neden yuvarlak bir sayı değil?",
+    "en": "Why 32,768 Hz and not a round number?"
+   },
+   "answer": {
+    "tr": "Çip için yuvarlak sayı budur: 2 × 2 × 2 … on beş kez. Her basamak ikiye böler, sonunda saniyede tam bir vuruş kalır.",
+    "en": "For a chip it is a round number: 2 × 2 × 2 … fifteen times. Each stage halves it, and exactly one beat a second is left at the end."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 2.4,
+   "said": [
+    "The clock is set",
+    "09:30:01",
+    "09:30:02"
+   ]
+  },
+  {
+   "hold": {
+    "switch": {
+     "closed": [
+      1
+     ]
+    }
+   },
+   "run": 5,
+   "noted": "gets no power",
+   "volts": {
+    "clock.VCC": [
+     -0.1,
+     0.5
+    ],
+    "clock.VBAT": [
+     2.8,
+     3.1
+    ]
+   }
+  },
+  {
+   "hold": {
+    "switch": {}
+   },
+   "run": 2.6,
+   "said": [
+    "09:30:08",
+    "09:30:09"
+   ],
+   "unsaid": "The clock is set"
+  }
+ ]
+}

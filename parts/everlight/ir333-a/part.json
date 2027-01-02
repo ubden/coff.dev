@@ -31,6 +31,7 @@
     "reverseVoltsMax": {"value": 5, "source": "datasheet", "where": "page 3, Absolute Maximum Ratings, reverse voltage", "when": {"tr": "Ters bağlanırsa dayandığı kesin üst sınır.", "en": "The absolute upper edge it survives when connected backwards."}},
     "forwardMilliamps": {"value": 20, "source": "datasheet", "where": "page 3, forward voltage at IF = 20 mA"}
   },
+  "infrared": {"milliwatts": 20, "at": 20, "source": "datasheet", "where": "page 3, Electro-Optical Characteristics, radiant intensity at IF = 20 mA, typical 20 mW/sr"},
   "guide": [
     {"text": {"tr": "Uzun bacak artı, kısa bacak eksidir. Bacaklar kesilmişse gövdenin düz kenarına bak: eksi bacak o taraftadır.", "en": "The long leg is plus, the short leg is minus. If the legs have been cut, look for the flat edge of the body: the minus leg is on that side."}, "pins": ["A", "K"]},
     {"text": {"tr": "Bağlantı: kartın pini → 220 Ω → uzun bacak, kısa bacak → GND. 5 V'luk kartta (5 − 1,2) ÷ 220 = 17 mA geçer.", "en": "Wiring: board pin → 220 Ω → long leg, short leg → GND. On a 5 V board (5 − 1.2) ÷ 220 = 17 mA flow."}, "pins": ["A", "K"]},

@@ -3,6 +3,7 @@ import type { Point, Text } from '../types.ts';
 import * as board from './board.ts';
 import type { SymbolDef } from './define.ts';
 import * as feeds from './feeds.ts';
+import * as fuses from './fuses.ts';
 import * as loose from './loose.ts';
 import * as own from './own.ts';
 import * as sockets from './sockets.ts';
@@ -60,6 +61,8 @@ export const SYMBOLS = {
   to220: through.to220,
   diode: through.diode,
   'diode-smd': through.diodeSmd,
+  'glass-fuse': fuses.glassFuse,
+  'blade-fuse': fuses.bladeFuse,
   'cap-radial': through.capRadial,
   trimmer: through.trimmer,
   jumper: through.jumper,

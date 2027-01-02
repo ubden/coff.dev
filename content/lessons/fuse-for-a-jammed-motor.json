@@ -1,0 +1,299 @@
+{
+ "id": "fuse-for-a-jammed-motor",
+ "order": 940,
+ "minutes": 15,
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Sıkışan motorun sigortası",
+  "en": "A fuse for a jammed motor"
+ },
+ "summary": {
+  "tr": "Perde motoru sıkışınca akım yirmi katına çıkar; cam sigorta erir ve motoru yanmaktan kurtarır.",
+  "en": "When the curtain motor jams, its current grows twentyfold; the glass fuse melts and saves the motor from burning out."
+ },
+ "project": {
+  "format": 1,
+  "name": "A fuse for a jammed motor",
+  "items": [
+   {
+    "uid": "adapter",
+    "item": "mean-well/gst25a12-p1j",
+    "at": [
+     -250,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "fuse",
+    "item": "schurter/ogn",
+    "at": [
+     -50,
+     -30
+    ],
+    "rot": 0,
+    "props": {
+     "amps": "0.5"
+    }
+   },
+   {
+    "uid": "switch",
+    "item": "generic/toggle-switch",
+    "at": [
+     6,
+     -62
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "motor",
+    "item": "generic/jgb37-520-12v",
+    "at": [
+     60,
+     -70
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "adapter",
+     "+"
+    ],
+    "to": [
+     "fuse",
+     "1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "fuse",
+     "2"
+    ],
+    "to": [
+     "switch",
+     "2"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "switch",
+     "3"
+    ],
+    "to": [
+     "motor",
+     "M1"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "adapter",
+     "-"
+    ],
+    "to": [
+     "motor",
+     "M2"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Sigortayı artı kabloya koy",
+    "en": "Put the fuse into the plus wire"
+   },
+   "text": {
+    "tr": "Sigorta adaptörün hemen yanında durur. Arkasındaki bütün kablolar ve motor onun koruması altındadır.",
+    "en": "The fuse sits close to the adapter. All the wires behind it and the motor are under its protection."
+   },
+   "pins": [
+    [
+     "fuse",
+     "1"
+    ],
+    [
+     "adapter",
+     "+"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Anahtarı ve motoru bağla",
+    "en": "Connect the switch and the motor"
+   },
+   "text": {
+    "tr": "Motor boşta 50 mA çeker. 0,5 A'lik sigorta bunun on katını taşır, yani rahattır.",
+    "en": "Without a load the motor draws 50 mA. The 0.5 A fuse carries ten times as much, so it is at ease."
+   },
+   "pins": [
+    [
+     "switch",
+     "2"
+    ],
+    [
+     "switch",
+     "3"
+    ],
+    [
+     "motor",
+     "M1"
+    ],
+    [
+     "motor",
+     "M2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Motoru sıkıştır",
+    "en": "Jam the motor"
+   },
+   "text": {
+    "tr": "Simülasyonu başlat ve anahtarı aç. Sonra motora tıkla, yükü sonuna kadar artır: mil durur ve akım 1,2 A olur. Sigortanın ince teli çok geçmeden erir.",
+    "en": "Start the simulation and switch on. Then click the motor and raise the load to the end: the shaft stops and the current goes to 1.2 A. Soon after that the thin wire of the fuse melts."
+   },
+   "pins": [
+    [
+     "motor",
+     "M1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Yükü kaldır",
+    "en": "Take the load away"
+   },
+   "text": {
+    "tr": "Motor yine dönmez, çünkü erimiş sigorta kendiliğinden düzelmez. Önce sıkışmayı gider, sonra aynı değerde yeni bir sigorta tak.",
+    "en": "The motor still stands, because a melted fuse does not heal. Free the curtain first, then put in a new fuse with the same value."
+   },
+   "pins": [
+    [
+     "fuse",
+     "2"
+    ]
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "ask": {
+    "tr": "Erimesin diye 2 A'lik bir sigorta taksan ne olurdu?",
+    "en": "What if you put in a 2 A fuse so that it does not melt?"
+   },
+   "answer": {
+    "tr": "Sıkışan motorun 1,2 A'i onu hiç eritmez. Motor ısınmaya devam eder ve sargısı yanar.",
+    "en": "The 1.2 A of the jammed motor never melt it. The motor goes on getting hotter until its winding burns out."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.5,
+   "rpm": {
+    "motor": [
+     0,
+     0
+    ]
+   },
+   "milliamps": {
+    "fuse.1": [
+     -1,
+     1
+    ]
+   }
+  },
+  {
+   "hold": {
+    "switch": {
+     "closed": [
+      1
+     ]
+    }
+   },
+   "run": 2,
+   "rpm": {
+    "motor": [
+     33,
+     36
+    ]
+   },
+   "milliamps": {
+    "fuse.1": [
+     45,
+     60
+    ]
+   }
+  },
+  {
+   "hold": {
+    "switch": {
+     "closed": [
+      1
+     ]
+    },
+    "motor": {
+     "sense": {
+      "load": 100
+     }
+    }
+   },
+   "run": 1.5,
+   "rpm": {
+    "motor": [
+     0,
+     0
+    ]
+   },
+   "milliamps": {
+    "fuse.1": [
+     -0.5,
+     0.5
+    ]
+   },
+   "noted": [
+    "fuse has blown"
+   ]
+  },
+  {
+   "hold": {
+    "switch": {
+     "closed": [
+      1
+     ]
+    },
+    "motor": {
+     "sense": {
+      "load": 0
+     }
+    }
+   },
+   "run": 1,
+   "rpm": {
+    "motor": [
+     0,
+     0
+    ]
+   },
+   "milliamps": {
+    "fuse.1": [
+     -0.5,
+     0.5
+    ]
+   }
+  }
+ ]
+}

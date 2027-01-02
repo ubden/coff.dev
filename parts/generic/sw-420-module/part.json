@@ -48,17 +48,12 @@
   "senses": [
     {"id": "shaking"}
   ],
-  "works": {
-    "as": "sensor",
-    "gives": {"DO": {"of": "shaking", "at": [[0, 0], [1, 1]], "share": true, "ohms": 10000, "sinks": 38}},
-    "source": "handson",
-    "where": "Text: no vibration gives logic LOW, vibration gives logic HIGH; contact normally closed. 10 kΩ from DO to plus as on the light module of the same maker. Here DO stays 1 as long as it is shaken; a real one gives short pulses. The 38 Ω while on are assumed for the LM393, as in the other modules with this chip"
-  },
+  "works": {"as": "sensor", "gives": {"DO": {"of": "shaking", "at": [[0, 0], [1, 1]], "share": true, "ohms": 10000, "sinks": 38, "swings": 20, "lasts": 0.002}}, "source": "handson", "where": "Text: no vibration gives logic LOW, vibration gives logic HIGH; contact normally closed. 10 kΩ from DO to plus as on the light module of the same maker. While it shakes the contact opens again and again: twenty times a second for 2 ms are assumed, 2 ms as for the spring switch SW-18015P. The 38 Ω while on are assumed for the LM393, as in the other modules with this chip"},
   "guide": [
     {"text": {"tr": "VCC'yi 5 V'luk kartta 5 V'a, 3,3 V'luk kartta 3,3 V'a bağla. GND, GND'ye gider.", "en": "Connect VCC to 5 V on a 5 V board and to 3.3 V on a 3.3 V board. GND goes to GND."}, "pins": ["VCC", "GND"]},
     {"text": {"tr": "DO pinini kesme kullanabilen bir pine bağla: Uno'da 2 ya da 3. attachInterrupt ile RISING yakala, böylece kısa atımlar kaçmaz.", "en": "Connect DO to a pin that can use interrupts: 2 or 3 on an Uno. Catch RISING with attachInterrupt, then you miss no short pulse."}, "pins": ["DO"]},
     {"text": {"tr": "Bir darbe çok sayıda atım verir. İlk atımdan sonra yarım saniye bekle, yoksa tek vuruş on vuruş gibi sayılır.", "en": "One knock makes many pulses. Wait half a second after the first one, or a single knock counts as ten."}},
-    {"text": {"tr": "Burada mavi silindire basılı tut ya da sarsıntıyı aç: DO 1 olur ve yeşil ışık söner.", "en": "Here hold the blue cylinder or switch the shaking on: DO becomes 1 and the green light goes out."}, "pins": ["DO"]}
+    {"text": {"tr": "Burada mavi silindiri basılı tut ya da sallanmayı aç: DO kısa kısa 1 olur, yeşil ışık titrer.", "en": "Here hold the blue cylinder or switch the shaking on: DO gives short pulses of 1 and the green light flickers."}, "pins": ["DO"]}
   ],
   "sources": [
     {"id": "handson", "title": "SW-420 Vibration Sensor Module user guide, Handson Technology (SSR1064)", "url": "https://www.handsontec.com/dataspecs/sensor/Vibration%20Sensor.pdf", "accessed": "2027-01-01"},
@@ -68,6 +63,6 @@
   "review": {
     "state": "checked",
     "date": "2027-01-01",
-    "open": "No source says how long the pulses of a real module are or which of the lights has which colour. That DO carries 10 kΩ to plus was taken from the circuit of the light module of the same maker; the circuit at Components101 shows no such resistor."
+    "open": "No source says how long the pulses of a real module are, how many of them come or which of the lights has which colour. That DO carries 10 kΩ to plus was taken from the circuit of the light module of the same maker; the circuit at Components101 shows no such resistor."
   }
 }

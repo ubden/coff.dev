@@ -112,7 +112,7 @@ void loop() {
 
   it('know a display by its size', () => {
     const setup = (id: string) => { const { offers, write } = choices(alone(UNO, id).place); return write(offers[0]!); };
-    expect(setup('adafruit/st7735-tft-096')).toContain('initR(INITR_MINI160x80)');
+    expect(setup('adafruit/st7735-tft-096')).toContain('initR(INITR_MINI160x80_PLUGIN)');
     expect(setup('adafruit/featherwing-oled-128x64')).toMatch(/\(64, 128, &Wire\)[^]*setRotation\(1\)/);
   });
 });
@@ -170,7 +170,7 @@ describe('programs that have their objects', () => {
   };
 
   it('are not made ready a second time', () => {
-    for (const [id, handle] of [['parking', '@LCD'], ['robot-arm', '@Servo'], ['clock', '@Clock'], ['robot-packer', '@OLED']] as const) {
+    for (const [id, handle] of [['parking', '@LCD'], ['robot-arm', '@Servo'], ['clock', '@Clock-module'], ['robot-packer', '@OLED']] as const) {
       const { offers } = written(id, handle);
       expect(offers.length, id).toBeGreaterThan(0);
       expect(offers.filter((o) => /begin|init|attach/.test(o.info?.en ?? '')).map((o) => `${id} ${o.label} ${o.info?.en}`)).toEqual([]);

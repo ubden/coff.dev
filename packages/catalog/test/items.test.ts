@@ -21,7 +21,8 @@ describe('every item in the catalogue', () => {
     it(`${kind}/${folder} is complete and can be drawn`, () => {
       const item = JSON.parse(readFileSync(file, 'utf8')) as Item;
       expect(validateItem(item, folder)).toEqual([]);
-      if (!FLAT.has(item.id)) expect(itemSolids(item).length).toBeGreaterThan(0);
+      // A breadboard for soldering is a bare circuit board, and the 3D world makes its body from that.
+      if (!FLAT.has(item.id) && !(item.category === 'breadboard' && item.pcb)) expect(itemSolids(item).length).toBeGreaterThan(0);
     });
   }
 });

@@ -1,7 +1,8 @@
 import { itemScreens, type Text } from '@coff/catalog';
 import { ACTS } from '../texts-links-code.ts';
-import type { OnBus } from './links-desk.ts';
-import { hex, jobOn, type Act, type Kit, type Maker, type Names } from './links-kit.ts';
+import type { OnBus, Spot } from './links-desk.ts';
+import { HELLO } from './links-chips.ts';
+import { hex, jobOn, type Act, type Kit, type Maker, type Names, type Part } from './links-kit.ts';
 
 /** What a MicroPython program can do with chips that have a module of their own. */
 
@@ -12,6 +13,17 @@ export function busPython(names: Names, bus: OnBus): { name: string; line: strin
   const unit = /\(I2C(\d)\)/.exec(bus.sda.pin.functions?.find((f) => f.startsWith('SDA (')) ?? '')?.[1] ?? '0';
   const name = names.fresh('i2c');
   return { name, line: `${name} = I2C(${unit}, sda=Pin(${bus.sda.word}), scl=Pin(${bus.scl.word}))\n` };
+}
+
+/** The same for SPI. On a Pico each pin belongs to one of the two buses, other chips take any pin. */
+function spiPython(names: Names, clock: Spot, data: Spot): { name: string; line: string } | undefined {
+  const there = /^(\w+)\s*=\s*(?:machine\.)?(?:Soft)?SPI\(/m.exec(names.read.source)?.[1];
+  if (there) return { name: there, line: '' };
+  const pico = names.read.desk.board.chip.family === 'rp2040';
+  const [unit, other] = [clock, data].map((s) => (s.n >> 3) % 2);
+  if (pico && (unit !== other || clock.n % 4 !== 2 || data.n % 4 !== 3)) return undefined;
+  const name = names.fresh('spi');
+  return { name, line: `${name} = SPI(${pico ? unit : 1}, sck=Pin(${clock.word}), mosi=Pin(${data.word}))\n` };
 }
 
 /** In all lines `$` is the object, `#` the bus, `@` the address, `%` the size of the display and `~` a word of hello. */
@@ -41,16 +53,39 @@ const act = ([say, code, into]: Module['acts'][number], names: Names, write: (te
 export const snake: Maker = (part, names) => {
   if (!names.read.python) return undefined;
   const known = MODULES[part.item.works?.as ?? ''];
+  if (known && !part.bus) return glass(part, names, known);
   if (known && part.bus) {
     const there = new RegExp(`^(\\w+)\\s*=\\s*(?:\\w+\\.)?${known.of}\\(`, 'm').exec(names.read.source)?.[1];
     const name = there ?? names.fresh(known.name);
     const bus = there ? { name: '', line: '' } : busPython(names, part.bus);
     const size = (itemScreens(part.item, part.placed.props)[0]?.pixels ?? [128, 64]).join(', ');
-    const write = (text: string) => text.replaceAll('$', name).replaceAll('#', bus.name).replaceAll('@', hex(part.bus!.address ?? 0x3c)).replaceAll('~', names.lang === 'tr' ? 'Merhaba' : 'Hello').replace(/^%,/, `${size},`);
-    return { include: ['machine.Pin', 'machine.I2C', `${known.from}.${known.of}`], object: { name, of: known.of, there: !!there }, top: `${bus.line}${name} = ${known.of}(${write(known.make)})`, acts: known.acts.map((a) => act(a, names, write)) };
+    const write = (text: string) => text.replaceAll('$', name).replaceAll('#', bus.name).replaceAll('@', hex(part.bus!.address ?? 0x3c)).replaceAll('~', HELLO[names.lang]).replace(/^%,/, `${size},`);
+    return { include: ['machine.Pin', 'machine.I2C', `${known.from}.${known.of}`, ...(part.chip?.legs['RST'] ? ['time'] : [])], object: { name, of: known.of, there: !!there }, top: `${woken(part, names)}${bus.line}${name} = ${known.of}(${write(known.make)})`, acts: known.acts.map((a) => act(a, names, write)) };
   }
   return knob(part, names) ?? dots(part, names);
 };
+
+/** A display on a board that has no power or stands still until its program lets it go. */
+function woken(part: Part, names: Names): string {
+  const { switched, legs } = part.chip ?? {};
+  const word = (id: string) => [...names.read.desk.spots.values()].find((s) => s.ids.includes(id))?.word;
+  const reset = legs?.['RST'] && names.fresh('reset');
+  return `${switched ? `Pin(${word(switched.by)}, Pin.OUT).value(${switched.at})\n` : ''}${reset ? `${reset} = Pin(${word(legs!['RST']!)}, Pin.OUT)\n${reset}.value(0)\ntime.sleep(0.05)\n${reset}.value(1)\n` : ''}`;
+}
+
+/** An OLED with more wires: its class has another name in the same module. */
+function glass(part: Part, names: Names, known: Module): Kit | undefined {
+  const of = known.of.replace('_I2C', '_SPI');
+  const at = (does: RegExp) => part.on.find((x) => does.test(x.hang.does[0]!) || does.test(x.hang.job))?.spot;
+  const [clock, data, command, reset, select] = [at(/^sck$/), at(/^mosi$/), at(/\.command$/), at(/\.reset$/), at(/\.select$/)];
+  if (of === known.of || !clock || !data || !command || !reset || !select) return undefined;
+  const it = names.made(new RegExp(of), known.name, [command]);
+  const bus = it.there ? { name: '', line: '' } : spiPython(names, clock, data);
+  if (!bus) return undefined;
+  const pin = (spot: Spot, base: string) => `Pin(${names.pin(spot, base)})`;
+  const write = (text: string) => text.replaceAll('$', it.name).replaceAll('~', HELLO[names.lang]);
+  return { include: ['machine.Pin', 'machine.SPI', `${known.from}.${of}`], object: { ...it, of }, top: `${bus.line}${it.name} = ${of}(${(itemScreens(part.item, part.placed.props)[0]?.pixels ?? [128, 64]).join(', ')}, ${bus.name}, ${pin(command, 'DC_PIN')}, ${pin(reset, 'RST_PIN')}, ${pin(select, 'CS_PIN')})`, acts: known.acts.map((a) => act(a, names, write)) };
+}
 
 /** A knob that turns without an end. Its module has another name on each kind of board. */
 const knob: Maker = (part, names) => {
@@ -62,15 +97,14 @@ const knob: Maker = (part, names) => {
 };
 
 /** Squares of 64 lights behind a MAX7219. */
-const dots = (part: Parameters<Maker>[0], names: Names): Kit | undefined => {
+const dots = (part: Part, names: Names): Kit | undefined => {
   const [data, clock, select] = [jobOn(part, /^max7219\.data/), jobOn(part, /^max7219\.clock/), jobOn(part, /^max7219\.select/)];
   if (!data || !clock || !select || /digit/.test(part.item.id)) return undefined;
-  // On a Pico each pin belongs to one of the two buses. Other chips take any pin.
-  const [unit, other] = [clock, data].map((s) => /(?:SCK|TX|MOSI) \(SPI(\d)\)/.exec(s.pin.functions?.join() ?? '')?.[1]);
-  if (names.read.desk.board.chip.family === 'rp2040' && (!unit || unit !== other)) return undefined;
+  const bus = spiPython(names, clock, data);
+  if (!bus) return undefined;
   const it = names.made(/Matrix8x8/, 'matrix', [select]);
   return {
-    include: ['machine.Pin', 'machine.SPI', 'max7219.Matrix8x8'], object: it, top: `${it.name} = Matrix8x8(SPI(${unit ?? 1}, sck=Pin(${clock.word}), mosi=Pin(${data.word})), Pin(${names.pin(select, 'CS_PIN')}), ${/4in1/.test(part.item.id) ? 4 : 1})`,
+    include: ['machine.Pin', 'machine.SPI', 'max7219.Matrix8x8'], object: it, top: `${it.name} = Matrix8x8(${/= (.*)/.exec(bus.line)?.[1] ?? bus.name}, Pin(${names.pin(select, 'CS_PIN')}), ${/4in1/.test(part.item.id) ? 4 : 1})`,
     acts: [{ say: ACTS.dot, code: `${it.name}.pixel(2, 3, 1)\n${it.name}.show()` }, { say: ACTS.clear, code: `${it.name}.fill(0)\n${it.name}.show()` }],
   };
 };

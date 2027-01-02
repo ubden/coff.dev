@@ -40,7 +40,8 @@
     "supplyVoltsMin": {"value": 4.5, "source": "module", "where": "Key features, input voltage range 4.5 to 24V"},
     "supplyVoltsMax": {"value": 24, "source": "module", "where": "Key features, input voltage range 4.5 to 24V", "when": {"tr": "Üst sınır. 24 V’luk motor beslemesinde kısa tepeler bunu aşabilir; orada LM2596 kullan.", "en": "The upper edge. On a 24 V motor supply short peaks can go beyond it; use an LM2596 there."}},
     "dropoutVolts": {"value": 0.6, "source": "module", "where": "Voltage Adjustment: the upper limit is typically about 0.6V less than the input voltage"},
-    "railMilliampsMax": {"value": 1500, "source": "module", "where": "Output current 1.5A with peaks up to 2A", "when": {"tr": "Sürekli kullanım için. Satıcıların yazdığı 3 A çipin sınırıdır, bu küçük kart o ısıyı atamaz.", "en": "For continuous use. The 3 A of the shops is the limit of the chip; this small board cannot get rid of that heat."}}
+    "railMilliampsMax": {"value": 1500, "source": "module", "where": "Output current 1.5A with peaks up to 2A", "when": {"tr": "Sürekli kullanım için. Satıcıların yazdığı 3 A çipin sınırıdır, bu küçük kart o ısıyı atamaz.", "en": "For continuous use. The 3 A of the shops is the limit of the chip; this small board cannot get rid of that heat."}},
+    "efficiencyPercent": {"value": 88, "source": "module", "where": "Table of measurements: 91 % from 12 V to 5 V at 1 A, 88 % to 3.3 V, 82 to 91 % over all", "when": {"tr": "Ölçümlerin ortası. Ölçümler %82 ile %91 arasındadır.", "en": "The middle of the measurements. They lie between 82 and 91 %."}}
   },
   "guide": [
     {"text": {"tr": "Modüle birlikte gelen dört pini lehimle ve breadboard’a tak. Arkasındaki yazılardan pinleri denetle.", "en": "Solder the four pins that come with it and plug the module into a breadboard. Check the pins with the print on the back."}, "pins": ["IN+", "GND"]},
@@ -55,7 +56,7 @@
   "drawingSource": "Size 20 x 11 mm, pin order, places of the parts: labelled picture and text of the ProtoSupplies page, measured in the picture. Drawn from scratch.",
   "review": {
     "state": "checked",
-    "date": "2027-01-01",
-    "open": "Everything comes from the page of a shop that measured the module; the sheet of the chip could not be opened. The laboratory reckons with an efficiency of 90 percent. Shops sell several boards of this shape under the name mini 360, with other chips and other pin orders; read the print."
+    "date": "2027-01-02",
+    "open": "Everything comes from the page of a shop that measured the module; the sheet of the chip could not be opened. The laboratory reckons with one efficiency at every load. Shops sell several boards of this shape under the name mini 360, with other chips and other pin orders; read the print."
   }
 }

@@ -79,6 +79,9 @@
   },
   "i2c": {"addresses": ["0x68"], "source": "shop"},
   "works": {"as": "ds1307", "pins": {"out": "SQ"}, "source": "datasheet", "where": "Table 2, Timekeeper Registers; Control Register; I2C Data Bus"},
+  "also": [
+    {"title": {"tr": "Saat modülünün belleği (AT24C32)", "en": "Memory of the clock module (AT24C32)"}, "works": {"as": "eeprom", "stores": {"bytes": 4096, "page": 32, "milliseconds": 10}, "source": "memory", "where": "Page 1: 4096 x 8 bits; page write of 32 bytes; AC characteristics, write cycle time 10 ms max"}, "i2c": {"addresses": ["0x50"], "source": "shop"}}
+  ],
   "guide": [
     {"text": {"tr": "Arkadaki yuvaya şarj edilen bir LIR2032 pil tak. CR2032 takma.", "en": "Put a rechargeable LIR2032 into the holder on the back. Do not use a CR2032."}},
     {"text": {"tr": "VCC pinini kartın 5 V pinine, GND pinini GND'ye bağla.", "en": "Connect VCC to 5 V of the board and GND to GND."}, "pins": ["VCC", "GND"]},
@@ -92,5 +95,5 @@
     {"id": "memory", "title": "AT24C32 2-Wire Serial EEPROM, Rev. 0336, Atmel", "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/doc0336.pdf", "accessed": "2026-12-30"}
   ],
   "drawingSource": "Size and holes: shop page. Places of the pins and parts: photo of the chip side on the same page, drawn over a millimetre grid; the pins are 2.54 mm apart. Drawn from scratch, without logos. The battery holder is on the back and is not drawn.",
-  "review": {"state": "checked", "date": "2026-12-31", "open": "What BAT is joined with was not measured. Other sellers have the memory at 0x57 or leave out the glass diode. The page gives 28 x 28 mm as an approximate size."}
+  "review": {"state": "checked", "date": "2027-01-02", "open": "What BAT is joined with was not measured. Other sellers have the memory at 0x57 or leave out the glass diode. The page gives 28 x 28 mm as an approximate size. New: the memory chip on the board answers as a chip of its own, see \"also\"."}
 }

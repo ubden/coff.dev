@@ -12,7 +12,7 @@ import { missing, parse, takings, type Home, type Program, type Taking } from '.
 import { closest, fail, SketchError, written, type Problem, type Spot } from './problem.ts';
 import { stay } from './sleep.ts';
 import { facing, serves } from './stream.ts';
-import { ANY, BOOL, isA, isChars, isNum, isText, isWhole, line, methodsOf, route, ownName, sameType, sizeOf, spaceOf, spacesOf, STRING, typeName, VOID, type Arg, type Decl, type Expr, type Fn, type Num, type Route, type Sizes, type Stmt, type Struct, type Template, type Type, type Veil } from './types.ts';
+import { ANY, BOOL, CORE_FIELD, coreOf, isA, isChars, isNum, isText, isWhole, line, methodsOf, route, ownName, sameType, sizeOf, spaceOf, spacesOf, STRING, typeName, VOID, type Arg, type Decl, type Expr, type Fn, type Num, type Route, type Sizes, type Stmt, type Struct, type Template, type Type, type Veil } from './types.ts';
 import { join, type More } from './units.ts';
 
 export interface Setting {
@@ -157,6 +157,9 @@ const brought = (slot: object, kind: number, name: string): Native => (m: Machin
   if (!(own instanceof Kind)) return m.stop(`"${name}" çağrıldı ama burada bir nesne yok. Adres boş (nullptr) olabilir.`, `"${name}" was called, but there is no object here. The address may be empty (nullptr).`);
   return own.table.get(slot) ?? m.stop(`"${name}" bu sınıfta yazılmamış (= 0).`, `"${name}" is not written in this class (= 0).`);
 };
+/** The object of a library inside of one of a class that is built on it, or the address of it. */
+const theCore: Native = (_m, v: unknown[] | Ref) => (v instanceof Ref ? new Ref(v.at[v.i] as unknown[], 0) : v[0]);
+const held: Native = (_m, v: unknown) => new Ref([v], 0);
 const toFlag: Native = (_m, v: { truth?: () => boolean }) => (v?.truth ? Number(v.truth()) : 1);
 const stringAt: Native = (m, s: string, i: number) => (i < 0 || i >= s.length ? 0 : m.world.chip.kind === 'avr' ? signedChar(s.charCodeAt(i)) : s.charCodeAt(i));
 /** The machine works with 32 bits here. Numbers of 64 bits take the long way: as whole numbers without a limit. */
@@ -234,7 +237,7 @@ const unbundle: Native = (m: Machine) => {
 };
 
 /** Real libraries that are not here yet and are called almost like one that is. Nobody who writes them has made a mistake. */
-const OTHERS = new Set(['Adafruit_GPS.h', 'ESPUI.h', 'MQTT.h', 'WebSocketServer.h']);
+const OTHERS = new Set(['Adafruit_GPS.h', 'ESPUI.h', 'MQTT.h', 'SevenSeg.h', 'TM1637.h', 'WebSocketServer.h']);
 
 /** The words of the libraries, which are the same each time. Of the board they see only what its chip can do. */
 const WORDS = new Map<string, Lexed>();
@@ -280,12 +283,13 @@ function compiled(source: string, setting: Setting, more: More, files: string[])
     if (!lib) {
       if (!at) throw new Error(`a library needs the unknown "${name}"`);
       if (/\.pio\.h$/.test(name)) return fail(at, `"${name}" dosyasını pioasm üretir. İçindekileri kopyala ve bu satırın yerine yapıştır.`, `pioasm makes the file "${name}". Copy what is in it and put it in place of this line.`);
+      if (/^M5(Atom|StickC|StickCPlus|Core2|CoreS3|CoreInk|Cardputer|Dial|Paper|Tough|Station|Stamp\w*|Capsule)\.h$/.test(name)) return fail(at, `"${name}" burada yok. <M5Unified.h> bütün M5Stack kartlarında çalışır: M5.begin();, M5.Display ve M5.BtnA orada da var.`, `"${name}" is not here. <M5Unified.h> works on every board of M5Stack: M5.begin();, M5.Display and M5.BtnA exist there too.`);
       const near = OTHERS.has(name) ? undefined : closest(name, Object.keys(libraries));
       if (near) fail(at, `"${name}" bulunamadı. "${near}" mi demek istedin?`, `"${name}" was not found. Did you mean "${near}"?`);
       if (quoted && !OTHERS.has(name)) fail(at, `"${name}" adında bir dosya yok. Adını kontrol et, dosyayı ekle ya da bir kütüphaneyse onu projeye ekle.`, `There is no file "${name}". Check the name, add the file, or if it is a library, add it to the project.`);
       return fail(at, `"${name}" kütüphanesi burada henüz yok. Dosyaları sende varsa projeye kütüphane olarak ekle.`, `The library "${name}" is not here yet. If you have its files, add it to the project as a library.`);
     }
-    const why = at && lib.lacks?.(setting.macros ?? {});
+    const why = at && lib.lacks?.(setting.macros ?? {}, seen);
     if (why) fail(at, why.tr, why.en);
     const other = standIn(name, lib, setting.family, setting.macros);
     // An empty name: this board has no radio, and no other library helps.
@@ -357,7 +361,7 @@ function compiled(source: string, setting: Setting, more: More, files: string[])
   const bases = withBases(lexed.tokens);
   const code = [...used.map((lib) => lib.code ?? ''), bases.code].join('\n').trim();
   // A String is a type of the language here; the library only brings its methods.
-  const program = parse(bases.code ? { ...lexed, tokens: bases.tokens } : lexed, sizes, [...classes.keys()].filter((name) => name !== 'String'), code ? library(code, setting.macros) : undefined, homes);
+  const program = parse(bases.code ? { ...lexed, tokens: bases.tokens } : lexed, sizes, [...classes.keys()].filter((name) => name !== 'String'), code ? library(code, setting.macros) : undefined, homes, new Set([...classes].flatMap(([name, c]) => (c.base ? [name] : []))));
   program.warnings.push(...hints);
   return { ...new Compiler(program, setting, used, classes, more.whole ? lexed.names.length : lexed.foreign).all(), files: lexed.names };
 }
@@ -423,6 +427,8 @@ class Compiler {
   private readonly makers = new Map<string, Signature[]>();
   private readonly libFields = new Map<string, Map<string, { type: Type; native: Native }>>();
   private readonly libNames = new Map<string, { type: Type; value: unknown }>();
+  /** More general classes that an object of a class also passes for. */
+  private readonly above = new Map<string, readonly string[]>();
   private readonly registers = new Map<string, Register>();
   private readonly typesOf = new Map<Expr, Type>();
   private readonly lines = new Set<number>();
@@ -486,7 +492,8 @@ class Compiler {
       const list = new Map<string, Signature[]>();
       for (const [text, native] of Object.entries(c.methods)) this.enlist(list, signature(text, native, types));
       this.methods.set(name, list);
-      this.libFields.set(name, new Map(Object.entries(c.fields ?? {}).map(([text, read]) => [/\w+$/.exec(text)![0], { type: typeOf(text.replace(/\s*\w+$/, ''), types), native: (_m, self: never) => read(self) }])));
+      if (c.is) this.above.set(name, c.is);
+      this.libFields.set(name, new Map(Object.entries(c.fields ?? {}).map(([text, read]) => [/\w+$/.exec(text)![0], { type: typeOf(text.replace(/\s*\w+$/, ''), types), native: (m, self: never) => read(self, m) }])));
     }
   }
 
@@ -1089,7 +1096,7 @@ class Compiler {
         return fail(e.at, `Köşeli parantez listelerle çalışır, bu ${named(t).tr}.`, `Square brackets work with lists, but this is ${named(t).en}.`);
       }
       case 'cast':
-        return e.to.k === 'auto' ? this.typeOf(e.args[0]!) : e.to;
+        return e.like ? this.decayed(this.typeOf(e.like)) : e.to.k === 'auto' ? this.typeOf(e.args[0]!) : e.to;
       case 'size':
         return this.basic('size_t');
       case 'list':
@@ -2051,17 +2058,30 @@ class Compiler {
       return this.emit(Op.REF, slot);
     }
     this.into(e, to);
+    // An object of a library stays where it is, also after the function with this line has ended: `M5GFX &Display = M5.Display;` in a class.
+    if (to.k === 'lib' && !this.dies(to)) return this.native(held, 1);
     this.emit(Op.STORE, slot);
     if (this.dies(to)) among.push({ slot, type: to });
     this.emit(Op.REF, slot);
   }
 
   private serving(from: Type, to: Type): boolean {
+    const core = coreOf(from);
+    if (core) return to.k === 'lib' && (core.name === to.name || this.serving(core, to));
     if (from.k === 'struct') return to.k === 'lib' && to.name === 'Print' && isPrint(from);
-    return from.k === 'lib' && to.k === 'lib' && from.name !== to.name && takesAll(to) && serves(this.methods.get(from.name), to.name);
+    return from.k === 'lib' && to.k === 'lib' && from.name !== to.name && (this.isAlso(from, to) || (takesAll(to) && serves(this.methods.get(from.name), to.name)));
+  }
+  private isAlso(from: Type, to: Type): boolean {
+    return from.k === 'lib' && to.k === 'lib' && !!this.above.get(from.name)?.includes(to.name);
   }
   /** Makes what lies on the stack fit for a function that wants a Print or a Stream. */
   private face(from: Type, to: Type): void {
+    const core = coreOf(from);
+    if (core && this.serving(from, to)) {
+      this.native(theCore, 1);
+      return this.face(core, to);
+    }
+    if (this.isAlso(from, to)) return;
     const native = !this.serving(from, to) ? undefined : from.k === 'lib' ? facing(this.methods.get(from.name)!) : from.k === 'struct' ? printTo(from) : undefined;
     if (native) this.native(native, 1);
   }
@@ -2957,6 +2977,7 @@ class Compiler {
         const [list, drawn] = [methodsOf(cls, name), this.drawnOf(cls, name)];
         const still = line(cls).map((c) => this.program.functions.filter((f) => f.name === `${c.name}::${name}`)).find((l) => l.length) ?? [];
         if (list.length || drawn.length || still.length) return own([...list, ...still], drawn, of.of, cut >= 0);
+        if (coreOf(cls) && !route(t, name)) return this.findCallee({ ...e, of: { ...of, name, of: { k: 'member', of: of.of, name: CORE_FIELD, arrow: of.arrow, at: of.at }, arrow: false } });
         const field = this.typeOf(of);
         if (field.k === 'fn') return { k: 'value', type: this.meet(field, args) };
         return called(field) ?? fail(of.at, `"${of.name}" bir fonksiyon değil.`, `"${of.name}" is not a function.`);
@@ -2992,6 +3013,8 @@ class Compiler {
         const name = of.name.slice(cut < 0 ? 0 : cut + 2);
         const [mine, drawn] = [methodsOf(cls, name), this.drawnOf(cls, name)];
         if (mine.length || drawn.length) return own([...mine, ...(line(cls).map((c) => this.program.functions.filter((f) => f.name === `${c.name}::${name}`)).find((l) => l.length) ?? [])], drawn, 'this', cut >= 0);
+        const core = coreOf(cls);
+        if (core && this.methods.get(core.name)?.has(name) && !route(cls, name)) return this.findCallee({ ...e, of: { k: 'member', of: { k: 'member', of: { k: 'this', at: of.at }, name: CORE_FIELD, arrow: true, at: of.at }, name, arrow: false, at: of.at } });
         const field = cut < 0 ? this.field(name) : undefined;
         const type = field && plainOf(field.list.fields[field.i]!.type);
         if (type) return type.k === 'fn' ? { k: 'value', type: this.meet(type, args) } : (called(type) ?? fail(of.at, `"${name}" bir fonksiyon değil.`, `"${name}" is not a function.`));
@@ -3434,8 +3457,8 @@ class Compiler {
     }
     this.become(t);
     fields.forEach((f, i) => {
-      if (i < (t.from ?? 0) || i === t.kind) return;
       const own = fn.starts?.find((s) => s.name === f.name);
+      if ((i < (t.from ?? 0) && !(own && !t.base)) || i === t.kind) return;
       if (!own && !f.init && !this.lively(f.type)) return;
       this.full(() => {
         this.emit(Op.LOAD, 0);

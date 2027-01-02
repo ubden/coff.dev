@@ -1,0 +1,64 @@
+{
+  "format": 1,
+  "id": "generic/aht20-bmp280",
+  "kind": "part",
+  "brand": "Generic",
+  "name": "AHT20+BMP280 module",
+  "title": {"tr": "Sıcaklık, nem ve basınç modülü (AHT20+BMP280)", "en": "Temperature, humidity and pressure module (AHT20+BMP280)"},
+  "category": "sensor",
+  "summary": {"tr": "Ucuz bir hava istasyonu için iki çipli mor kart. AHT20 sıcaklığı ve nemi, BMP280 hava basıncını ölçer. Dört pini vardır, iki çip aynı iki telden konuşur. Üstünde regülatör yoktur: 3,3 V ver.", "en": "A purple board with two chips for a cheap weather station. The AHT20 measures temperature and humidity, the BMP280 the air pressure. It has four pins, both chips talk over the same two wires. It has no regulator: give it 3.3 V."},
+  "chip": "AHT20",
+  "aliases": ["AHT20", "BMP280", "AHT20+BMP280", "nem", "sıcaklık", "basınç", "hava durumu", "hava istasyonu", "barometre", "humidity", "temperature", "pressure", "weather station", "BME280 alternative", "I2C", "0x38", "0x77", "0x76"],
+  "size": [16.5, 16],
+  "pcb": {"outline": {"shape": "rect", "radius": 0.2}, "color": "purple", "pinText": null},
+  "props": {
+    "pressure": {"type": "choice", "label": {"tr": "BMP280 adresi (modüle göre değişir)", "en": "Address of the BMP280 (differs between modules)"}, "default": "0x77", "options": [{"value": "0x77", "label": {"tr": "0x77", "en": "0x77"}}, {"value": "0x76", "label": {"tr": "0x76", "en": "0x76"}}]}
+  },
+  "pins": [
+    {"id": "VDD", "at": [4.44, 13.6], "kind": "supply", "side": "bottom", "functions": ["3.3 V"], "notes": [{"level": "danger", "text": {"tr": "3,3 V ver, Uno'da da 3.3V yazan pini kullan. Satıcılar 5 V da yazar ama BMP280 çipi en çok 3,6 V içindir ve kartta regülatör yoktur.", "en": "Give it 3.3 V, on an Uno use the pin marked 3.3V too. Shops also name 5 V, but the BMP280 is made for 3.6 V at most and there is no regulator on the board."}, "source": "bmp"}]},
+    {"id": "SDA", "at": [6.98, 13.6], "kind": "io", "side": "bottom", "functions": ["I2C SDA"], "notes": [{"level": "info", "text": {"tr": "Kartının SDA pinine bağlanır. 4,7 kΩ direnci kartın üstünde hazırdır.", "en": "Goes to the SDA pin of your board. Its 4.7 kΩ resistor is already on the board."}, "source": "photo"}]},
+    {"id": "GND", "at": [9.52, 13.6], "kind": "ground", "side": "bottom", "functions": ["GND"]},
+    {"id": "SCL", "at": [12.06, 13.6], "kind": "input", "side": "bottom", "functions": ["I2C SCL"], "notes": [{"level": "info", "text": {"tr": "Kartının SCL pinine bağlanır. 4,7 kΩ direnci kartın üstünde hazırdır.", "en": "Goes to the SCL pin of your board. Its 4.7 kΩ resistor is already on the board."}, "source": "photo"}]}
+  ],
+  "drawing": [
+    {"use": "mounting-hole", "at": [2.1, 6.2], "d": 2, "ring": 0.6},
+    {"use": "mounting-hole", "at": [14.3, 6.2], "d": 2, "ring": 0.6},
+    {"use": "shield", "id": "pressure", "at": [4.95, 1.8], "w": 2, "h": 2.5, "height": 0.95, "title": {"tr": "BMP280 çipi", "en": "BMP280 chip"}, "info": {"tr": "Kapağındaki küçük delikten giren hava ince bir zarı iter. Çip zarın ne kadar eğildiğini ölçer ve basıncı bulur. Deliği kapatma, ıslatma.", "en": "Air enters through the tiny hole in its lid and pushes on a thin skin. The chip measures how far the skin bends and finds the pressure. Do not cover or wet the hole."}},
+    {"use": "shield", "id": "sensor", "at": [10.1, 1.9], "w": 3, "h": 3, "height": 1, "title": {"tr": "AHT20 çipi", "en": "AHT20 chip"}, "info": {"tr": "Kapağındaki yarıktan hava girer. Sıcaklığı ve nemi bu çip ölçer. Yarığı kapatma, ıslatma.", "en": "Air enters through the slot in its lid. This chip measures temperature and humidity. Do not cover or wet the slot."}},
+    {"use": "block", "at": [9.7, 1.9], "w": 0.4, "h": 1.1, "tone": "#2c3033", "r": 0.2, "height": 1.02},
+    {"use": "passive", "kind": "c", "size": "0805", "at": [5.75, 6], "rot": 90},
+    {"use": "passive", "kind": "r", "size": "0805", "at": [7.65, 6], "rot": 90, "text": "472"},
+    {"use": "passive", "kind": "r", "size": "0805", "at": [9.55, 6], "rot": 90, "id": "pull-ups", "text": "472", "title": {"tr": "Hazır dirençler", "en": "Resistors on board"}, "info": {"tr": "SDA ve SCL hatlarının 4,7 kΩ dirençleri. Bu yüzden ayrıca direnç takman gerekmez.", "en": "The 4.7 kΩ resistors of the lines SDA and SCL. That is why you need not add any."}},
+    {"use": "silk-frame", "at": [8.25, 13.6], "w": 10.3, "h": 2.5, "width": 0.15},
+    {"use": "silk-text", "at": [4.44, 10.7], "rot": 90, "text": "VDD", "size": 1.05, "weight": 700},
+    {"use": "silk-text", "at": [6.98, 10.7], "rot": 90, "text": "SDA", "size": 1.05, "weight": 700},
+    {"use": "silk-text", "at": [9.52, 10.7], "rot": 90, "text": "GND", "size": 1.05, "weight": 700},
+    {"use": "silk-text", "at": [12.06, 10.7], "rot": 90, "text": "SCL", "size": 1.05, "weight": 700}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 2, "source": "aht", "where": "Table 2, electric specification, voltage 2.0 to 5.5 V", "when": {"tr": "AHT20 için. BMP280 daha azıyla da çalışır.", "en": "For the AHT20. The BMP280 runs on less."}},
+    "supplyVoltsMax": {"value": 3.6, "source": "bmp", "where": "Table 2, sensor supply voltage VDD max 3.6 V", "when": {"tr": "BMP280 için. Çip doğrudan VDD pinine bağlıdır, 5 V verme.", "en": "For the BMP280. The chip hangs directly on VDD, do not give it 5 V."}},
+    "supplyMilliamps": {"value": 0.74, "source": "bmp", "where": "Table 2, peak current during a pressure measurement, typical 720 µA; AHT20 manual, Table 2, 23 µA while measuring", "when": {"tr": "İki çip aynı anda ölçerken. Ortalaması çok daha azdır.", "en": "Both chips measuring at the same moment. The average is much lower."}},
+    "ioVoltsMax": {"value": 3.6, "source": "bmp", "where": "Table 3, voltage at any interface pin at most VDDIO + 0.3 V", "when": {"tr": "3,3 V ile beslerken. Uno gibi 5 V ile çalışan bir kartta araya seviye çevirici koy.", "en": "With a supply of 3.3 V. With a 5 V board such as the Uno put a level shifter in between."}}
+  },
+  "i2c": {"addresses": ["0x38"], "source": "shop"},
+  "senses": [{"id": "celsius"}, {"id": "humidity"}, {"id": "hectopascal"}],
+  "works": {"as": "aht20", "source": "aht", "where": "Section 5 Sensor communication, section 6 Signal transformation"},
+  "also": [
+    {"title": {"tr": "BMP280 (basınç)", "en": "BMP280 (pressure)"}, "works": {"as": "bmp280", "source": "bmp", "where": "Section 4 Global memory map and register description, section 3.11.3 Compensation formula"}, "i2c": {"addresses": ["0x77", "0x76"], "setting": "pressure", "source": "photo"}}
+  ],
+  "guide": [
+    {"text": {"tr": "VDD pinini kartının 3,3 V pinine, GND pinini GND pinine bağla. Pinlerin sırasına dikkat et: VDD ile GND yan yana değildir, arada SDA vardır.", "en": "Connect VDD to the 3.3 V pin of your board and GND to GND. Mind the order of the pins: VDD and GND are not side by side, SDA is between them."}, "pins": ["VDD", "GND"]},
+    {"text": {"tr": "SDA ve SCL pinlerini kartının aynı adlı pinlerine bağla: ESP32'de 21 ve 22, Pico'da GP4 ve GP5.", "en": "Connect SDA and SCL to the pins with the same names on your board: 21 and 22 on an ESP32, GP4 and GP5 on a Pico."}, "pins": ["SDA", "SCL"]},
+    {"text": {"tr": "Programda iki kütüphane kullan: Adafruit_AHTX0 ve Adafruit_BMP280. İlki adres istemez, ikincisine bmp.begin(0x77); yaz. Cevap gelmezse 0x76 dene.", "en": "Use two libraries in the program: Adafruit_AHTX0 and Adafruit_BMP280. The first needs no address, for the second write bmp.begin(0x77); and try 0x76 if nothing answers."}},
+    {"text": {"tr": "Sıcaklık için AHT20'nin değerini kullan. BMP280 de sıcaklık verir ama onu basıncı düzeltmek için ölçer.", "en": "Take the temperature from the AHT20. The BMP280 gives one too, but measures it to correct the pressure."}}
+  ],
+  "sources": [
+    {"id": "shop", "title": "AHT20 and BMP280 digital temperature, humidity and air pressure sensor, Bastelgarage (shop page with measures, pins and photos)", "url": "https://www.bastelgarage.ch/aht20-and-bmp280-digital-temperature-humidity-and-air-pressure-sensor", "accessed": "2027-01-02"},
+    {"id": "photo", "title": "AHT20 + BMP280 sensor module, Universal-Solder (photo of the parts, addresses 0x38 and 0x76 or 0x77)", "url": "https://universal-solder.ca/product/aht20-bmp280-sensor-module-replaces-bme280/", "accessed": "2027-01-02"},
+    {"id": "aht", "title": "AHT20 product manual, Aosong, copy at Adafruit", "url": "https://cdn-learn.adafruit.com/assets/assets/000/091/676/original/AHT20-datasheet-2020-4-16.pdf", "accessed": "2027-01-02"},
+    {"id": "bmp", "title": "BMP280 digital pressure sensor data sheet, BST-BMP280-DS001, Bosch Sensortec", "url": "https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bmp280-ds001.pdf", "accessed": "2027-01-02"}
+  ],
+  "drawingSource": "Size 16 x 16.5 mm: shop page. Place of the pins, holes, chips and the three small parts: measured in the slanted photo of the front on the shop page with the 2.54 mm between the pins as the ruler, about half a millimetre exact. Drawn from scratch.",
+  "review": {"state": "checked", "date": "2027-01-02", "open": "No maker publishes a schematic. Shops name up to 5 V for this board; the photos show no regulator, and the BMP280 is made for 3.6 V at most, so 3.6 V counts here. The address of the BMP280 differs between makers."}
+}

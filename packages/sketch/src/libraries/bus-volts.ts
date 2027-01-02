@@ -119,15 +119,18 @@ export const PCF8591: Library = {
 
 /** The bits that order a measurement from the converters MCP3004 to MCP3208, and how the answer lies in three bytes. */
 const order = (single: number, input: number): number[] => [0x04 | (single << 1) | (input >> 2), (input & 3) << 6, 0];
+/** The same for the small ones with two inputs, which have an order of their own: for the MCP3002 two bytes, for the MCP3202 three. */
+const small = (bits: number, single: number, input: number): number[] => (bits === 10 ? [0x48 | (single << 5) | (input << 4), 0] : [1, 0x20 | (single << 7) | (input << 6), 0]);
 
 /** A converter of the header Mcp320x.h. The select pin and SPI belong to the program. */
 interface Plain {
   millivolts: number;
   select: number;
   spi: Spi;
+  two?: boolean;
 }
 const measure = (m: Machine, d: Plain, channel: number): number => {
-  const [, high, low] = d.spi.swap(m, order(channel >> 3, channel & 7), d.select) as [number, number, number];
+  const [, high, low] = d.spi.swap(m, d.two ? small(12, channel >> 1, channel & 1) : order(channel >> 3, channel & 7), d.select) as [number, number, number];
   return ((high & 15) << 8) | low;
 };
 /** Measures so often and says how many times it does so in a second. */
@@ -140,10 +143,10 @@ const many = (m: Machine, d: Plain, channel: number, count: number, hertz = 0, l
   }
   return Math.round((count * 1e6) / Math.max(1, m.time - start));
 };
-const plain = (): LibClass => ({
+const plain = (two = false): LibClass => ({
   make: {
-    '(uint16_t millivolts, uint8_t select)': (_m: Machine, millivolts: number, select: number): Plain => ({ millivolts, select, spi: SPI_OBJECT }),
-    '(uint16_t millivolts, uint8_t select, SPIClass* spi)': (_m: Machine, millivolts: number, select: number, spi: Ref): Plain => ({ millivolts, select, spi: spi.at[spi.i] as Spi }),
+    '(uint16_t millivolts, uint8_t select)': (_m: Machine, millivolts: number, select: number): Plain => ({ millivolts, select, spi: SPI_OBJECT, two }),
+    '(uint16_t millivolts, uint8_t select, SPIClass* spi)': (_m: Machine, millivolts: number, select: number, spi: Ref): Plain => ({ millivolts, select, spi: spi.at[spi.i] as Spi, two }),
   },
   methods: {
     'uint16_t read(int channel)': measure,
@@ -167,8 +170,11 @@ const plain = (): LibClass => ({
 const CHANNELS = [...Array.from({ length: 8 }, (_, i) => [`SINGLE_${i}`, 8 + i] as const), ...Array.from({ length: 4 }, (_, i) => [[`DIFF_${i}PN`, 2 * i] as const, [`DIFF_${i}NP`, 2 * i + 1] as const]).flat()];
 /** Belongs to the header Mcp320x.h. */
 export const MCP320X: Library = {
-  classes: { MCP3204: plain(), MCP3208: plain() },
-  constants: Object.fromEntries(['MCP3204', 'MCP3208'].flatMap((chip) => CHANNELS.map(([name, number]) => [`${chip}::Channel::${name}`, number]))),
+  classes: { MCP3202: plain(true), MCP3204: plain(), MCP3208: plain() },
+  constants: Object.fromEntries([
+    ...['MCP3204', 'MCP3208'].flatMap((chip) => CHANNELS.map(([name, number]) => [`${chip}::Channel::${name}`, number] as const)),
+    ...['DIFF_0PN', 'DIFF_0NP', 'SINGLE_0', 'SINGLE_1'].map((name, i) => [`MCP3202::Channel::${name}`, i] as const),
+  ]),
   needs: ['SPI.h'],
 };
 
@@ -201,12 +207,14 @@ class Adc {
     }
     if (input >= this.inputs) return 0;
     this.count++;
-    const bytes = order(single, input);
+    const two = this.inputs === 2;
+    const bytes = two ? small(this.bits, single, input) : order(single, input);
     const { pins, select } = this;
     if (!pins) this.spi.speed(m, this.hertz);
-    // The number with 10 bits lies two bits further to the front, for the same order.
-    const [, high, low] = (pins ? shift(m, { ...pins, select }, bytes, 1e5) : this.spi.swap(m, bytes, select)) as [number, number, number];
-    return (((high & 15) << 8) | low) >> (12 - this.bits);
+    const got = pins ? shift(m, { ...pins, select }, bytes, 1e5) : this.spi.swap(m, bytes, select);
+    const number = (got.at(-2)! << 8) | got.at(-1)!;
+    // With more than two inputs the number with 10 bits lies two bits further to the front, for the same order.
+    return two ? number & (2 ** this.bits - 1) : (number & 0xfff) >> (12 - this.bits);
   }
 }
 const adc = (name: string, inputs: number, bits: number): LibClass => ({
@@ -234,7 +242,7 @@ const adc = (name: string, inputs: number, bits: number): LibClass => ({
 });
 /** Belongs to the header MCP_ADC.h. */
 export const MCP_ADC: Library = {
-  classes: { MCP3004: adc('MCP3004', 4, 10), MCP3008: adc('MCP3008', 8, 10), MCP3204: adc('MCP3204', 4, 12), MCP3208: adc('MCP3208', 8, 12) },
+  classes: { MCP3002: adc('MCP3002', 2, 10), MCP3202: adc('MCP3202', 2, 12), MCP3004: adc('MCP3004', 4, 10), MCP3008: adc('MCP3008', 8, 10), MCP3204: adc('MCP3204', 4, 12), MCP3208: adc('MCP3208', 8, 12) },
   code: 'const char MCP_ADC_LIB_VERSION[] = "0.5.3";',
   needs: ['SPI.h'],
 };

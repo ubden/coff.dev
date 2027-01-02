@@ -59,6 +59,11 @@ export class Panel extends SpiScreen {
   private on = false;
   private inverse = false;
   private walk = 0;
+  /** Bits that command 0xC0 of the ST7789 turns round in the command 0x36, and the one for inverting. */
+  private cross = 0;
+  private contrary = false;
+  /** Command 0xB6 of the ILI9341: bit 6 turns the lines round, bit 5 the columns. */
+  private ends = 0;
   private bits: 12 | 16 | 18 = 18;
   private x0 = 0;
   private x1 = 0;
@@ -94,7 +99,7 @@ export class Panel extends SpiScreen {
 
   protected restart(): void {
     const { wide, tall } = this.glass;
-    Object.assign(this, { command: 0, given: [], asleep: true, on: false, inverse: false, walk: 0, bits: 18, x0: 0, x1: wide - 1, y0: 0, y1: tall - 1, x: 0, y: 0, pieces: [], top: 0, rolling: tall, first: undefined, answer: () => 0, asked: 0, skip: 0 });
+    Object.assign(this, { command: 0, given: [], asleep: true, on: false, inverse: false, walk: 0, cross: 0, contrary: false, ends: 0, bits: 18, x0: 0, x1: wide - 1, y0: 0, y1: tall - 1, x: 0, y: 0, pieces: [], top: 0, rolling: tall, first: undefined, answer: () => 0, asked: 0, skip: 0 });
     this.version++;
   }
 
@@ -173,10 +178,19 @@ export class Panel extends SpiScreen {
     else if (c === 0x33 && count === 4) [this.top, this.rolling] = [a * 256 + b, d * 256 + e];
     else if (c === 0x36 && count === 1) this.walk = a;
     else if (c === 0x37 && count === 2) this.first = a * 256 + b;
+    else if (c === 0xc0 && count === 1 && this.kind === 'st7789') this.turnRound(a);
+    else if (c === 0xb6 && count === 2 && this.kind === 'ili9341') this.ends = b;
     else if (c === 0x3a && count === 1) this.bits = (a & 7) === 5 ? 16 : (a & 7) === 3 ? 12 : 18;
     else if (c === 0xd9 && count === 1 && this.kind === 'ili9341') this.skip = a & 0x10 ? a & 15 : 0;
     this.version++;
     return this.kind === 'ili9341' ? this.answer(this.asked++) : undefined;
+  }
+
+  /** Datasheet of the ST7789V, 9.2.10: 0x2C at the start. Some libraries write 0x0C, and then red and blue trade places. */
+  private turnRound(byte: number): void {
+    const other = byte ^ 0x2c;
+    this.cross = (other & 0x40 ? MY : 0) | (other & 0x20 ? BGR : 0) | (other & 0x08 ? MX : 0) | (other & 0x02 ? MV : 0);
+    this.contrary = (other & 0x10) !== 0;
   }
 
   /** A byte of the picture. */
@@ -217,10 +231,11 @@ export class Panel extends SpiScreen {
   /** How the addresses that a program gives lead through the memory. */
   private route(): { base: number; stepX: number; stepY: number; limitX: number; limitY: number } {
     const { wide, tall } = this.glass;
-    const across = this.walk & MX ? -1 : 1;
-    const down = this.walk & MY ? -wide : wide;
-    const base = (this.walk & MX ? wide - 1 : 0) + (this.walk & MY ? (tall - 1) * wide : 0);
-    return this.walk & MV ? { base, stepX: down, stepY: across, limitX: tall, limitY: wide } : { base, stepX: across, stepY: down, limitX: wide, limitY: tall };
+    const walk = this.walk ^ this.cross;
+    const across = walk & MX ? -1 : 1;
+    const down = walk & MY ? -wide : wide;
+    const base = (walk & MX ? wide - 1 : 0) + (walk & MY ? (tall - 1) * wide : 0);
+    return walk & MV ? { base, stepX: down, stepY: across, limitX: tall, limitY: wide } : { base, stepX: across, stepY: down, limitX: wide, limitY: tall };
   }
 
   /** Puts the same color into the next places of the window. */
@@ -300,17 +315,18 @@ export class Panel extends SpiScreen {
     const cover = Math.round(255 * Math.min(1, light) ** (1 / 2.2)) * 2 ** 24;
     if (this.asleep || !this.on) dots.fill(cover + (glass.ips ? 0x0c0a0a : 0xffffff));
     else {
-      const flip = this.inverse !== glass.ips ? 0xffffff : 0;
-      const swapped = ((this.walk & BGR) !== 0) !== glass.bgr;
+      const flip = (this.inverse !== this.contrary) !== glass.ips ? 0xffffff : 0;
+      const swapped = (((this.walk ^ this.cross) & BGR) !== 0) !== glass.bgr;
       const { wide, tall, spare = 0 } = glass;
       const { top, first } = this;
       const rolling = Math.min(this.rolling, tall - top);
-      const step = glass.right ? -1 : 1;
+      const [right, bottom] = [glass.right !== ((this.ends & 0x20) !== 0), glass.bottom !== ((this.ends & 0x40) !== 0)];
+      const step = right ? -1 : 1;
       for (let y = 0; y < height; y++) {
-        let row = glass.bottom ? tall - 1 - spare - y : y + spare;
+        let row = bottom ? tall - 1 - spare - y : y + spare;
         // A part of the lines may start further down in the memory.
         if (first !== undefined && row >= top && row < top + rolling) row = top + ((((row - 2 * top + first) % rolling) + rolling) % rolling);
-        let from = row * wide + (glass.right ? wide - 1 : 0);
+        let from = row * wide + (right ? wide - 1 : 0);
         const to = y * width;
         for (let x = 0; x < width; x++, from += step) {
           let c = ram[from]! ^ flip;

@@ -2,14 +2,17 @@ import type { Item, Prop } from './types.ts';
 
 export type PropValues = Record<string, string | number>;
 
-/** What was chosen if the item knows it, otherwise the default. Files written by hand or by a newer version can hold anything. */
+/**
+ * What was chosen if the item knows it, otherwise the default. Files written by hand or by a newer version can hold
+ * anything. A number that is too small or too large becomes the nearest one that the item has.
+ */
 export function propOf(item: Pick<Item, 'props'>, values: PropValues | undefined, name: string): string | number | undefined {
   const prop = item.props?.[name];
   const value = values?.[name];
   if (!prop) return value;
   if (prop.type === 'text') return fitsText(prop, value) ? value : prop.default;
   if (prop.type === 'choice') return prop.options.some((o) => o.value === value) ? value : prop.default;
-  return typeof value === 'number' && value >= prop.min && value <= prop.max ? value : prop.default;
+  return typeof value === 'number' && !Number.isNaN(value) ? Math.min(prop.max, Math.max(prop.min, value)) : prop.default;
 }
 
 /** Whether these words can stand in a setting for text. Letters count as bytes, because that is how a radio sends them. */

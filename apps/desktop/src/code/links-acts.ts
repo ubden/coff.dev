@@ -1,5 +1,6 @@
 import { itemLights, type Text } from '@coff/catalog';
 import { ACTS, COMMENTS } from '../texts-links-code.ts';
+import { aboard } from './links-aboard.ts';
 import { canvas, chip, radio, shifts, stranger } from './links-chips.ts';
 import type { Does, Hang, Spot } from './links-desk.ts';
 import { busPython, snake } from './links-python.ts';
@@ -389,7 +390,7 @@ const stepper: Maker = (part, names) => {
   return { include: ['Stepper.h'], object: it, top: `Stepper ${it.name}(2048, ${coils.map((c) => c!.word).join(', ')});  // IN1, IN3, IN2, IN4`, setup: `${it.name}.setSpeed(10);`, acts: [{ say: ACTS.turn, code: `${it.name}.step(512);` }, { say: ACTS.back, code: `${it.name}.step(-512);` }] };
 };
 
-const MAKERS: Maker[] = [servo, ranger, dht, onewire, ir, pixels, digits, matrix, letters, snake, canvas, chip, radio, shifts, scale, reader, encoder, keypad, driver, stepper, stranger, button, senses, switched];
+const MAKERS: Maker[] = [aboard, servo, ranger, dht, onewire, ir, pixels, digits, matrix, letters, snake, canvas, chip, radio, shifts, scale, reader, encoder, keypad, driver, stepper, stranger, button, senses, switched];
 
 /** What the program can do with a part, or undefined for those that only the ready blocks know. */
 export function kitFor(part: Part, read: Read, lang: 'tr' | 'en'): Kit | undefined {

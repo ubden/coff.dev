@@ -53,7 +53,7 @@ const INSIDE: Record<string, Record<string, number>> = {
   'arduino/nano-r4': { LED_BUILTIN: 22, LEDR: 23, LEDG: 24, LEDB: 25, QWIIC_SDA: 27, J4: 27, QWIIC_SCL: 26, J3: 26 },
   'arduino/nano-esp32': { GPIO45: 16 },
   // variant.cpp of the core for the Uno R4.
-  'arduino/uno-r4-wifi': { QWIIC_SDA: 27, QWIIC_SCL: 26 },
+  'arduino/uno-r4-wifi': { QWIIC_SDA: 27, QWIIC_SCL: 26, P003: 28, P004: 29, P011: 30, P012: 31, P013: 32, P015: 33, P204: 34, P205: 35, P206: 36, P212: 37, P213: 38 },
   'raspberry-pi/pico-w': { WL_GPIO0: 64 },
   'raspberry-pi/pico-2-w': { WL_GPIO0: 64 },
   'seeed/xiao-nrf52840': { 'P0.26': 11, 'P0.30': 13, 'P0.06': 12 },
@@ -410,6 +410,8 @@ const NAMES: Record<string, Record<string, string>> = {
   'adafruit/qt-py-esp32-c3': { BUTTON: '9', PIN_NEOPIXEL: '2', SS: '6', A4: '5' },
   'adafruit/qt-py-esp32-s3': { PIN_NEOPIXEL: '39', NEOPIXEL_NUM: '1', NEOPIXEL_POWER: '38', NEOPIXEL_POWER_ON: 'HIGH', SDA1: '41', SCL1: '40', SS: '42', A4: '7', A5: '6', A6: '5', A7: '16' },
   'adafruit/qt-py-rp2040': { PIN_NEOPIXEL: '12', NEOPIXEL_POWER: '11' },
+  // A macro of TextAnimation.h, which only this board can use.
+  'arduino/uno-r4-wifi': { 'TEXT_ANIMATION_DEFINE(NAME, MAX)': 'TextAnimation NAME(MAX);' },
   'dfrobot/firebeetle-2-esp32-e': { D8: '5' },
   'dfrobot/romeo-esp32-s3': { M1_EN: '12', M1_PH: '13', M2_EN: '14', M2_PH: '21', M3_EN: '9', M3_PH: '10', M4_EN: '47', M4_PH: '11' },
   'adafruit/feather-esp32-s3': { PIN_NEOPIXEL: '33', NEOPIXEL_POWER: '21', NEOPIXEL_NUM: '1' },
@@ -793,6 +795,8 @@ function read(item: Item, python: boolean): Board | undefined {
     if (n !== undefined) for (const id of group) if (!numbers.has(id) && io.some((p) => p.id === id)) place(n, id);
   }
   if (!python || school) for (const [id, n] of Object.entries(INSIDE[item.id] ?? {})) place(n, id);
+  // Only the library of the lights uses these. A program that does is told that they lead nowhere.
+  for (const { works, legs } of item.aboard ?? []) if (works?.as === 'board-matrix') for (const id of Object.values(legs)) pins.delete(numbers.get(id)!);
   for (const id of item.internal ?? []) {
     const m = /^(?:GPIO|GP)(\d+)$/.exec(id);
     if (m && !numbers.has(id)) place(Number(m[1]), id);

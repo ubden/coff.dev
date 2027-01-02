@@ -1,0 +1,344 @@
+{
+ "id": "bathroom-fan",
+ "order": 941,
+ "minutes": 25,
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Banyo fanı",
+  "en": "The bathroom fan"
+ },
+ "summary": {
+  "tr": "Işık sönünce fan bir süre daha döner. 12 V tarafı ile Arduino arasında tek bir kablo bile yoktur, yalnız ışık vardır.",
+  "en": "The fan runs on for a while after the light goes out. Between the 12 V side and the Arduino there is not one wire, only light."
+ },
+ "project": {
+  "format": 1,
+  "name": "The bathroom fan",
+  "items": [
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "gate",
+    "item": "generic/d4184-isolated-module",
+    "at": [
+     10,
+     -50
+    ],
+    "rot": 90
+   },
+   {
+    "uid": "adapter",
+    "item": "mean-well/gst25a12-p1j",
+    "at": [
+     -190,
+     -110
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "fan",
+    "item": "noctua/nf-a4x10-flx",
+    "at": [
+     62,
+     -140
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "lamp",
+    "item": "generic/toggle-switch",
+    "at": [
+     92,
+     14
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "uno",
+     "D9"
+    ],
+    "to": [
+     "gate",
+     "PWM"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "uno",
+     "GND1"
+    ],
+    "to": [
+     "gate",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "adapter",
+     "+"
+    ],
+    "to": [
+     "gate",
+     "+"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "adapter",
+     "-"
+    ],
+    "to": [
+     "gate",
+     "-"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "gate",
+     "+"
+    ],
+    "to": [
+     "fan",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "gate",
+     "LOAD"
+    ],
+    "to": [
+     "fan",
+     "GND"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "lamp",
+     "3"
+    ],
+    "to": [
+     "uno",
+     "D4"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "lamp",
+     "2"
+    ],
+    "to": [
+     "uno",
+     "GND3"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "12 V tarafını kur",
+    "en": "Build the 12 V side"
+   },
+   "text": {
+    "tr": "Adaptörün iki ucu ile fan, modülün üç büyük delikli tarafına gider. Modül fanın eksi kablosunu açıp kapatır.",
+    "en": "The two ends of the adapter and the fan go to the side with the three large holes. The module switches the minus wire of the fan."
+   },
+   "pins": [
+    [
+     "adapter",
+     "+"
+    ],
+    [
+     "adapter",
+     "-"
+    ],
+    [
+     "gate",
+     "LOAD"
+    ],
+    [
+     "fan",
+     "VCC"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Arduino tarafını kur",
+    "en": "Build the Arduino side"
+   },
+   "text": {
+    "tr": "D9 ve GND modülün küçük pinlerine gider. Buradan yalnız küçük bir ışık yanar; karşısındaki çip bu ışığı görünce fanı açar. İki tarafın GND'si bu yüzden birleşmez.",
+    "en": "D9 and GND go to the small pins of the module. They only light a tiny lamp; a chip on the other side sees it and switches the fan on. That is why the grounds of the two sides stay apart."
+   },
+   "pins": [
+    [
+     "gate",
+     "PWM"
+    ],
+    [
+     "gate",
+     "GND"
+    ],
+    [
+     "uno",
+     "D9"
+    ],
+    [
+     "uno",
+     "GND1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Lamba anahtarını bağla",
+    "en": "Connect the switch of the lamp"
+   },
+   "text": {
+    "tr": "Anahtar banyo lambasının yerine geçer. Açıkken D4'ü GND'ye bağlar; kart kendi GND'sini kullanır, adaptörünkini değil.",
+    "en": "The switch stands for the lamp of the bathroom. While it is on, it joins D4 with GND. The board uses its own GND for that, not the one of the adapter."
+   },
+   "pins": [
+    [
+     "lamp",
+     "3"
+    ],
+    [
+     "lamp",
+     "2"
+    ],
+    [
+     "uno",
+     "D4"
+    ],
+    [
+     "uno",
+     "GND3"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Dene",
+    "en": "Try it"
+   },
+   "text": {
+    "tr": "Anahtarı aç, fan başlar. Kapat, fan 4 saniye daha döner. Gerçek bir banyoda RUN_ON değerini 300000 yap, bu 5 dakika eder.",
+    "en": "Switch on and the fan starts. Switch off and it turns for 4 more seconds. In a real bathroom set RUN_ON to 300000, which makes 5 minutes."
+   },
+   "pins": [
+    [
+     "fan",
+     "VCC"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "const int FAN = 9;\nconst int SWITCH = 4;\nconst unsigned long RUN_ON = 4000;   // lamba sönünce kaç milisaniye daha\n\nunsigned long lastLight = 0;\nbool running = false;\n\nvoid setup() {\n  pinMode(FAN, OUTPUT);\n  pinMode(SWITCH, INPUT_PULLUP);       // anahtar kapalıyken 1, açıkken 0 okunur\n  Serial.begin(9600);\n}\n\nvoid loop() {\n  if (digitalRead(SWITCH) == LOW) {\n    lastLight = millis();\n    if (!running) Serial.println(\"Fan açıldı\");\n    running = true;\n  } else if (running && millis() - lastLight > RUN_ON) {\n    Serial.println(\"Fan kapandı\");\n    running = false;\n  }\n  digitalWrite(FAN, running ? HIGH : LOW);\n  delay(20);\n}\n",
+  "en": "const int FAN = 9;\nconst int SWITCH = 4;\nconst unsigned long RUN_ON = 4000;   // how many milliseconds more after the lamp\n\nunsigned long lastLight = 0;\nbool running = false;\n\nvoid setup() {\n  pinMode(FAN, OUTPUT);\n  pinMode(SWITCH, INPUT_PULLUP);       // reads 1 while the switch is off and 0 while it is on\n  Serial.begin(9600);\n}\n\nvoid loop() {\n  if (digitalRead(SWITCH) == LOW) {\n    lastLight = millis();\n    if (!running) Serial.println(\"Fan on\");\n    running = true;\n  } else if (running && millis() - lastLight > RUN_ON) {\n    Serial.println(\"Fan off\");\n    running = false;\n  }\n  digitalWrite(FAN, running ? HIGH : LOW);\n  delay(20);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Motorlu devrelerde tarafları ayırmak neden iyidir?",
+    "en": "Why is it good to keep the sides apart in circuits with motors?"
+   },
+   "answer": {
+    "tr": "Motorlar kabloda gerilim sıçramaları yapar. Ortak kablo olmayınca bunlar karta ulaşamaz.",
+    "en": "Motors make the voltage in their wires jump. Without a common wire these jumps cannot reach the board."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.5,
+   "rpm": {
+    "fan": [
+     0,
+     1
+    ]
+   },
+   "milliamps": {
+    "fan.VCC": [
+     -1,
+     1
+    ]
+   }
+  },
+  {
+   "hold": {
+    "lamp": {
+     "closed": [
+      1
+     ]
+    }
+   },
+   "run": 1.5,
+   "said": "Fan on",
+   "rpm": {
+    "fan": [
+     4300,
+     4600
+    ]
+   },
+   "milliamps": {
+    "fan.VCC": [
+     45,
+     55
+    ]
+   }
+  },
+  {
+   "hold": {
+    "lamp": {}
+   },
+   "run": 3,
+   "rpm": {
+    "fan": [
+     4300,
+     4600
+    ]
+   },
+   "unsaid": "Fan off"
+  },
+  {
+   "run": 3,
+   "said": "Fan off",
+   "rpm": {
+    "fan": [
+     0,
+     50
+    ]
+   }
+  }
+ ]
+}

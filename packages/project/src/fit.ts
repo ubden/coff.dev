@@ -28,6 +28,17 @@ const measures = (p: Pin): boolean => p.functions?.some((f) => f.startsWith('ADC
 /** Pins with warnings, pins that can only read and pins that usually stay free are taken last. */
 const risky = (p: Pin): number => (p.notes ?? []).reduce((s, n) => s + { info: 0, caution: 1, danger: 100 }[n.level], (p.kind === 'input' ? 0.5 : 0) + (p.optional ? 20 : 0));
 
+/** The pins of a Grove socket, 2 mm apart: GND, the supply and two signals. Where there are several, the first one is the way in. */
+function plug(item: Item, power: Pin['kind']): readonly [ground: Pin, power: Pin, near: Pin, far: Pin] | undefined {
+  const pins = item.pins.filter((p) => p.style === 'socket');
+  for (const ground of pins.filter((p) => p.kind === 'ground'))
+    for (const [x, y] of [[2, 0], [-2, 0], [0, 2], [0, -2]] as const) {
+      const [supply, near, far] = [1, 2, 3].map((n) => pins.find((p) => Math.hypot(p.at[0] - ground.at[0] - n * x, p.at[1] - ground.at[1] - n * y) < 0.1));
+      if (supply?.kind === power && near && far) return [ground, supply, near, far];
+    }
+  return undefined;
+}
+
 /**
  * Can this part be used with this board, and what does it need? Never says "ok" when a value is missing.
  * `busy`: pins of the board that are in use already; the suggested wiring avoids them, except on a shared bus.
@@ -54,8 +65,21 @@ export function fitPart(part: Item, board: Item, busy: ReadonlySet<string> = new
   const supply = part.pins.find((p) => p.kind === 'supply');
   const min = part.limits.supplyVoltsMin?.value;
   const max = part.limits.supplyVoltsMax?.value;
-  const rails = board.pins.filter((p) => p.kind === 'rail' && p.volts !== undefined);
   let volts: number | undefined;
+  // A cable with four wires goes from socket to socket, if the pins behind them can do what the part needs.
+  const [own, theirs] = [plug(part, 'supply'), plug(board, 'rail')];
+  // Without a limit a signal is as high as the supply, but where only the supply of the whole module is known, a regulator may sit in between.
+  const voltsOf = (p: Pin, from = volts) => (limitOf(part, 'outputVoltsMax', { pin: p }) ?? limitOf(part, 'logicVolts', { pin: p }))?.value ?? (min === undefined || max === undefined ? undefined : from);
+  const does = (p: Pin, b: Pin): boolean => {
+    const bus = p.functions?.find((f) => BUS.includes(f));
+    if (p.kind === 'nc' || p.optional) return true;
+    if (busy.has(b.id) && !bus) return false;
+    if (p.kind !== 'input' && (voltsOf(p, theirs![1].volts) ?? 0) > (limitOf(board, 'ioVoltsMax', { pin: b })?.value ?? Infinity) + 0.001) return false;
+    if (bus) return (b.functions?.includes(bus) ?? false) || (board.chip?.startsWith('ESP32') ?? false);
+    return p.functions?.includes('ANALOG OUT') ? measures(b) : b.kind === 'io';
+  };
+  const socket = own && theirs && does(own[2], theirs[2]) && does(own[3], theirs[3]) && !part.pins.some((p) => ['io', 'input', 'output'].includes(p.kind) && !p.optional && !own.includes(p)) ? new Map(own.map((p, i) => [p.id, theirs[i]!])) : undefined;
+  const rails = board.pins.filter((p) => p.kind === 'rail' && p.volts !== undefined);
   for (const own of part.pins.filter((p) => p.ownSupply)) add('extra', t(`${own.label ?? own.id} için pil ya da adaptör gerekir, karttan beslenmez. GND'leri birleştir.`, `${own.label ?? own.id} needs a battery or an adapter, not the board. Connect the grounds.`));
   const coil = part.limits.coilOhms?.value;
   if (supply && coil !== undefined) {
@@ -65,13 +89,16 @@ export function fitPart(part: Item, board: Item, busy: ReadonlySet<string> = new
     return { level: 'extra', reasons, wiring, rest: [] };
   }
   if (supply && !supply.ownSupply) {
-    if (min === undefined || max === undefined) add('unknown', t('Besleme gerilimi bilinmiyor.', 'The supply voltage is not known.'));
+    // Makers of modules with a plug often give one voltage and no range.
+    const said = min === undefined || max === undefined ? supply.volts : undefined;
+    const [low, high] = [said ?? min, said ?? max];
+    if (low === undefined || high === undefined) add('unknown', t('Besleme gerilimi bilinmiyor.', 'The supply voltage is not known.'));
     else {
-      const fits = rails.filter((r) => r.volts! >= min && r.volts! <= max);
-      // The voltage that suits the signals of the board comes first.
-      const far = (r: Pin) => Math.abs(r.volts! - (board.limits.logicVolts?.value ?? 0));
-      const rail = fits.sort((a, b) => far(a) - far(b) || Number(a.optional ?? false) - Number(b.optional ?? false))[0];
-      if (!rail) add('extra', t(`${min === max ? tr(min) : `${tr(min)}–${tr(max)}`} V ister, kartta böyle bir güç pini yok. Ayrı besleme gerekir.`, `It needs ${min === max ? en(min) : `${en(min)}–${en(max)}`} V and the board has no such power pin. It needs its own supply.`));
+      const fits = rails.filter((r) => r.volts! >= low && r.volts! <= high);
+      // The voltage that suits the signals of the board comes first. A module with a plug does not go to a pin that usually stays free, such as that of a battery.
+      const far = (r: Pin) => Math.abs(r.volts! - (board.limits.logicVolts?.value ?? 0)) + (own && r.optional ? 10 : 0);
+      const rail = fits.sort((a, b) => Number(b === socket?.get(supply.id)) - Number(a === socket?.get(supply.id)) || far(a) - far(b) || Number(a.optional ?? false) - Number(b.optional ?? false))[0];
+      if (!rail) add('extra', t(`${low === high ? tr(low) : `${tr(low)}–${tr(high)}`} V ister, kartta böyle bir güç pini yok. Ayrı besleme gerekir.`, `It needs ${low === high ? en(low) : `${en(low)}–${en(high)}`} V and the board has no such power pin. It needs its own supply.`));
       else {
         volts = rail.volts!;
         wiring.push([supply.id, rail.id]);
@@ -83,7 +110,7 @@ export function fitPart(part: Item, board: Item, busy: ReadonlySet<string> = new
       }
     }
   }
-  const boardGround = board.pins.find((p) => p.kind === 'ground');
+  const boardGround = (own && socket?.get(own[0].id)) ?? board.pins.find((p) => p.kind === 'ground');
   // Grounds that are not joined inside the part each need their own wire.
   const grounds = part.pins.filter((p) => p.kind === 'ground').sort((a, b) => Number(b.id.startsWith('GND')) - Number(a.id.startsWith('GND')));
   for (const ground of boardGround ? grounds : []) {
@@ -97,7 +124,6 @@ export function fitPart(part: Item, board: Item, busy: ReadonlySet<string> = new
   const signals = part.pins.filter((p) => !p.optional && ['io', 'input', 'output'].includes(p.kind));
   // Highest voltage the part puts on a wire, and the lowest "1" it sends.
   const sends = (p: Pin) => p.kind !== 'input' && !p.functions?.includes('SINK');
-  const voltsOf = (p: Pin) => (limitOf(part, 'outputVoltsMax', { pin: p }) ?? limitOf(part, 'logicVolts', { pin: p }))?.value ?? volts;
   const levels = signals.filter(sends).map((p) => ({ analog: p.functions?.includes('ANALOG OUT') ?? false, volts: voltsOf(p) }));
   const partLevel = levels.some((l) => l.volts === undefined) ? undefined : Math.max(...levels.map((l) => l.volts!));
   const partOne = Math.min(...levels.filter((l) => !l.analog).map((l) => l.volts ?? Infinity));
@@ -114,7 +140,9 @@ export function fitPart(part: Item, board: Item, busy: ReadonlySet<string> = new
     const good = (b: Pin) => bears(b) && risky(b) < 20;
     const free = (b: Pin) => plain(b) && !b.functions?.some((f) => RESERVED.includes(f));
     const digital = () => take((b) => free(b) && good(b)) ?? take((b) => plain(b) && good(b)) ?? take(free);
-    if (bus) pin = take((b) => b.functions?.includes(bus) ?? false, bus !== 'SPI CS') ?? (bus === 'SPI CS' ? digital() : undefined);
+    const plugged = socket?.get(p.id);
+    if (plugged) used.add((pin = plugged).id);
+    else if (bus) pin = take((b) => b.functions?.includes(bus) ?? false, bus !== 'SPI CS') ?? (bus === 'SPI CS' ? digital() : undefined);
     else if (words.includes('UART TX')) pin = take((b) => b.functions?.includes('UART RX') ?? false);
     else if (words.includes('UART RX')) pin = take((b) => b.functions?.includes('UART TX') ?? false);
     else if (words.includes('ANALOG OUT')) {

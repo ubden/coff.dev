@@ -43,6 +43,7 @@
     "forwardVolts": {"value": 1.1, "source": "joyit", "where": "Technical data, forward voltage (Vf) 1,1 V"},
     "forwardMilliamps": {"value": 20, "source": "joyit", "where": "Technical data, forward current (If) 20 mA", "when": {"tr": "220 Ω ile 5 V'ta (5 − 1,1) ÷ 220 = 18 mA, 120 Ω ile 3,3 V'ta yaklaşık 18 mA geçer.", "en": "With 220 Ω at 5 V (5 − 1.1) ÷ 220 = 18 mA flow, with 120 Ω at 3.3 V about 18 mA."}}
   },
+  "infrared": {"milliwatts": 20, "at": 20, "source": "led", "where": "page 3, radiant intensity at IF = 20 mA, typical 20 mW/sr of a usual LED of 5 mm"},
   "guide": [
     {"text": {"tr": "Kartın pini → 220 Ω → S, − → GND. 3,3 V'luk kartta 120 Ω kullan.", "en": "Board pin → 220 Ω → S, − → GND. On a 3.3 V board use 120 Ω."}, "pins": ["S", "GND"]},
     {"text": {"tr": "Arduino Uno'da S'yi dirençle birlikte 3 numaralı pine bağla; IRremote kütüphanesi çoğunlukla bu pinden gönderir.", "en": "On an Arduino Uno connect S, with its resistor, to pin 3; the IRremote library mostly sends from this pin."}, "pins": ["S"]},
@@ -51,12 +52,13 @@
   ],
   "sources": [
     {"id": "joyit", "title": "KY-005 Infrared transmitter, SensorKit, Joy-IT", "url": "https://sensorkit.joy-it.net/en/sensors/ky-005", "accessed": "2027-01-01"},
-    {"id": "shop", "title": "IR Emitter Module, ProtoSupplies", "url": "https://protosupplies.com/product/ir-emitter-module/", "accessed": "2027-01-01"}
+    {"id": "shop", "title": "IR Emitter Module, ProtoSupplies", "url": "https://protosupplies.com/product/ir-emitter-module/", "accessed": "2027-01-01"},
+    {"id": "led", "title": "IR333-A 5.0 mm infrared LED datasheet, Everlight (DIR-0000930, V5, 13-Dec-2016): a usual LED of this size", "url": "https://everlightamericas.com/datasheets/IR333-A.pdf", "accessed": "2027-01-02"}
   ],
   "drawingSource": "Order of the pins and values: Joy-IT page. Places of the holes, the empty place R1 and the LED from the photo on the ProtoSupplies page, measured against the pins 2.54 mm apart. Drawn from scratch.",
   "review": {
     "state": "checked",
     "date": "2027-01-01",
-    "open": "The size of the board is measured in a photo, not stated. The ProtoSupplies page names 850 nm, Joy-IT 940 nm. It also says that some modules have a 10 kΩ resistor between S and the middle pin. The light does not reach a receiver in the app."
+    "open": "The size of the board is measured in a photo, not stated. The ProtoSupplies page names 850 nm, Joy-IT 940 nm. It also says that some modules have a 10 kΩ resistor between S and the middle pin. Nobody says how strong its light is, so the value of a usual LED of 5 mm is used."
   }
 }

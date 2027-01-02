@@ -1,5 +1,5 @@
-import { senseOf, type Item, type Sense } from '@coff/catalog';
-import { type AllHands, buildNets, fedVolts, hasContacts, isFed, isFlat, isKnob, isPulse, isTwoWay, itemGrips, legsOf, nameOf, noteOf, OVERLOAD, pressed, variedOhms, wattsOf, type Items, type Overload, type Placed, type Project, type Solved } from '@coff/project';
+import { senseOf, type Item, type Sense, type Text } from '@coff/catalog';
+import { type AllHands, buildNets, fedVolts, hasContacts, isFed, isFlat, isKnob, isPulse, isTwoWay, itemGrips, lightKeys, nameOf, noteOf, OVERLOAD, pressed, variedOhms, wattsOf, type Items, type Overload, type Placed, type Project, type Solved } from '@coff/project';
 import type { Target } from '@coff/canvas';
 import { useReducer, useRef } from 'react';
 import { useText } from '../store.ts';
@@ -13,12 +13,14 @@ import { BatteryNow } from './BatteryNow.tsx';
 import { ChipControls, ChipTroubles } from './ChipControls.tsx';
 import { Files } from './Files.tsx';
 import { FeedNow, Unpowered } from './Feed.tsx';
+import { Fields } from './Fields.tsx';
 import { LastPhoto } from './LastPhoto.tsx';
 import { Icon } from './Icon.tsx';
 import { TimeSwitch } from './Meter.tsx';
 import { OwnView } from './OwnView.tsx';
 import { Phone } from './Phone.tsx';
 import { useNumber, usePercent } from './numbers.ts';
+import { WarmUp } from './WarmUp.tsx';
 
 export interface PowerState {
   hands: AllHands;
@@ -187,7 +189,7 @@ export function ItemHands(props: Handed) {
 }
 
 /** A remote control. A button is held down as long as a finger or a key is on it, but long enough for one message. */
-function Remote({ title, buttons, value, set, stays }: { title: string; buttons: readonly string[]; value: number; set: (v: number) => void; stays: boolean }) {
+function Remote({ title, buttons, value, set }: { title: string; buttons: readonly string[]; value: number; set: (v: number) => void }) {
   const change = useRef(set);
   change.current = set;
   const since = useRef(0);
@@ -207,17 +209,13 @@ function Remote({ title, buttons, value, set, stays }: { title: string; buttons:
           type="button"
           className={`press ${value === i + 1 ? 'down' : ''}`}
           aria-pressed={value === i + 1}
-          {...(stays
-            ? { onClick: () => set(value === i + 1 ? 0 : i + 1) }
-            : {
-                onPointerDown: () => down(i),
-                onPointerUp: up,
-                onPointerLeave: up,
-                onPointerCancel: up,
-                onKeyDown: (e) => (e.key === ' ' || e.key === 'Enter') && !e.repeat && down(i),
-                onKeyUp: up,
-                onBlur: up,
-              })}
+          onPointerDown={() => down(i)}
+          onPointerUp={up}
+          onPointerLeave={up}
+          onPointerCancel={up}
+          onKeyDown={(e) => (e.key === ' ' || e.key === 'Enter') && !e.repeat && down(i)}
+          onKeyUp={up}
+          onBlur={up}
         >
           {label}
         </button>
@@ -226,7 +224,20 @@ function Remote({ title, buttons, value, set, stays }: { title: string; buttons:
   );
 }
 
-/** What a sensor feels. */
+/** Things of which one lies there until it is taken away. */
+function Choice({ title, buttons, value, set }: { title: string; buttons: readonly string[]; value: number; set: (v: number) => void }) {
+  return (
+    <div className="remote two" role="group" aria-label={title}>
+      <span>{title}</span>
+      {buttons.map((label, i) => (
+        <button key={label} type="button" className={`press ${value === i + 1 ? 'down' : ''}`} aria-pressed={value === i + 1} onClick={() => set(value === i + 1 ? 0 : i + 1)}>
+          {label}
+        </button>
+      ))}
+    </div>
+  );
+}
+
 /** The camera of a board: what the person holds before it, and the last picture it took. */
 function BeforeCamera({ hands, placed, run }: Handed) {
   return (
@@ -237,16 +248,24 @@ function BeforeCamera({ hands, placed, run }: Handed) {
   );
 }
 
+/** What a sensor feels. */
 function Around({ hands, setHands, placed, sense, run }: Handed & { sense: Sense }) {
   const text = useText();
   const number = useNumber();
-  const { id, title, unit, min, max, start, step, wide, flips, buttons, stays = false } = senseOf(sense);
+  const { id, title, unit, min, max, start, step, wide, flips, buttons: all, several } = senseOf(sense);
+  // A module may have fewer fields than the longest row of them.
+  const buttons = all?.slice(0, max);
   // On a robot it is the floor that decides, and in a place the place. Some sliders move the place with them.
   const noticed = run?.noticed(placed.uid)?.sense?.[id];
   const moves = !!run?.scene?.pushes(placed.uid, id);
   const value = noticed ?? hands.get(placed.uid)?.sense?.[id] ?? start;
   const set = (v: number) => (moves ? run!.inScene((s) => s.push(placed.uid, id, v)) : setHands(withHands(hands, placed.uid, { sense: { ...hands.get(placed.uid)?.sense, [id]: v } })));
-  if (buttons) return <Remote title={text(title)} buttons={buttons.map((b) => (typeof b === 'string' ? b : text(b)))} value={value} set={set} stays={stays} />;
+  if (buttons) {
+    const Row = flips ? Choice : Remote;
+    const labels = buttons.map((b) => (typeof b === 'string' ? b : text(b)));
+    if (several) return <Fields title={text(title)} buttons={labels} uid={placed.uid} sense={id} hands={hands} setHands={setHands} />;
+    return <Row title={text(title)} buttons={labels} value={value} set={set} />;
+  }
   if (flips)
     return (
       <button type="button" className={`press ${value ? 'down' : ''}`} aria-pressed={value > 0} disabled={noticed !== undefined && !moves} title={noticed !== undefined ? text(moves ? S.shared : run?.scene ? S.measured : run?.world ? W.measured : R.measured) : undefined} onClick={() => set(value ? 0 : 1)}>
@@ -365,9 +384,9 @@ function Burnt({ run, uid, name }: { run: Run; uid: string; name?: string | unde
   return (
     <div className="note danger burnt">
       <Icon name="danger" />
-      <span title={text(BURNT.hint)}>
+      <span title={what.kind === 'blown' ? undefined : text(BURNT.hint)}>
         {name && <strong>{name}</strong>}
-        {text(what.kind === 'light' ? BURNT.light : BURNT.heat).replace('{1}', round(what.value)).replace('{2}', round(what.max))}
+        {text(what.kind === 'light' ? BURNT.light : what.kind === 'blown' ? BURNT.blown : BURNT.heat).replace('{1}', round(what.value)).replace('{2}', round(what.max))}
         <button type="button" className="chip" onClick={() => run.replace(uid)}>
           {text(BURNT.again)}
         </button>
@@ -395,6 +414,7 @@ export function ItemNow(props: Place) {
     <section className="now">
       <h3>{text(T.powerNow)}</h3>
       {item.kind === 'board' && <FeedNow run={run} uid={placed.uid} />}
+      <WarmUp {...props} />
       <ItemHands {...props} />
       {item.own && <ChipTroubles run={run} uid={placed.uid} />}
       <Phone run={props.run} uid={placed.uid} />
@@ -414,18 +434,32 @@ export function ItemNow(props: Place) {
   );
 }
 
+/** More lights than this are counted, not listed. */
+const MANY = 10;
+/** The two lights of an LED with two legs have nothing but their color. */
+const COLOR_NAMES: Record<string, Text> = { R: T.lampRed, G: T.lampGreen };
+
 function useFacts(item: Item, uid: string, solved: Solved, perMinute?: number): [string, string][] {
   const text = useText();
   const round = useRound();
   const milliamps = (amps: number) => (Math.abs(amps) > 5e-7 ? `${round(Math.abs(amps) * 1000)} mA` : text(T.noCurrent));
   const out: [string, string][] = [];
   const lamps = item.leds ?? (item.category === 'led' ? [['A', 'K'] as [string, string]] : []);
-  for (const pair of lamps) {
-    const pin = legsOf(item, pair).find((p) => solved.light(uid, p) !== undefined);
-    const amps = pin && solved.light(uid, pin);
-    if (typeof amps !== 'number') continue;
-    const how = amps > 5e-4 ? T.lampOn : amps > 2e-5 ? T.lampDim : T.lampOff;
-    out.push([lamps.length > 1 ? pin! : text(T.lamp), amps > 2e-5 ? `${text(how)} · ${milliamps(amps)}` : text(how)]);
+  const lights = lightKeys(item).flatMap((names) => {
+    const name = names.find((n) => solved.light(uid, n) !== undefined);
+    return name === undefined ? [] : [[name, solved.light(uid, name)!] as const];
+  });
+  // A display has too many of them for a list. The drawing shows which ones are on.
+  if (lights.length > MANY) {
+    const most = Math.max(...lights.map(([, amps]) => amps));
+    // These are means of the last moments. A dot that a running text only passed does not count.
+    out.push([text(T.lampsOn), `${lights.filter(([, amps]) => amps > Math.max(2e-5, most / 4)).length} / ${lights.length}`]);
+    if (most > 2e-5) out.push([text(T.lampMost), milliamps(most)]);
+  } else {
+    for (const [name, amps] of lights) {
+      const how = amps > 5e-4 ? T.lampOn : amps > 2e-5 ? T.lampDim : T.lampOff;
+      out.push([lamps.length < 2 ? text(T.lamp) : item.pins.length === 2 && COLOR_NAMES[name] ? text(COLOR_NAMES[name]) : name, amps > 2e-5 ? `${text(how)} · ${milliamps(amps)}` : text(how)]);
+    }
   }
   if (item.kind === 'board') {
     for (const p of item.pins) {

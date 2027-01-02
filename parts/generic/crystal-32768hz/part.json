@@ -1,0 +1,38 @@
+{
+  "format": 1,
+  "id": "generic/crystal-32768hz",
+  "kind": "part",
+  "brand": "Generic",
+  "name": "Watch crystal 32.768 kHz",
+  "title": {"tr": "Saat kristali (32,768 kHz)", "en": "Watch crystal (32.768 kHz)"},
+  "category": "passive",
+  "summary": {"tr": "Kol saatlerinde de duran, pirinç tanesi kadar küçük kuvars parçası. Saniyede tam 32.768 kez titrer; DS1307 ve PCF8563 gibi saat çipleri saniyeyi bu titreşimi sayarak bulur. Çıplak bir saat çipi onsuz ilerlemez.", "en": "A piece of quartz as small as a grain of rice, the same as in wristwatches. It swings exactly 32,768 times each second; clock chips such as the DS1307 and the PCF8563 count this to find the second. A bare clock chip does not go on without it."},
+  "aliases": ["32.768 kHz", "32,768 kHz", "32768", "32.768", "AB26T", "kristal", "crystal", "quartz", "kuvars", "saat kristali", "RTC kristali", "watch crystal", "tuning fork", "osilatör", "XTAL", "DS1307", "PCF8563"],
+  "size": [4, 11],
+  "pins": [
+    {"id": "1", "at": [0.73, 10.7], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Yönü yoktur. Saat çipinin bir kristal bacağına gider, DS1307'de adı X1'dir.", "en": "It has no direction. It goes to one crystal leg of the clock chip, on the DS1307 it is called X1."}, "source": "ds1307"}]},
+    {"id": "2", "at": [3.27, 10.7], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Çipin öbür kristal bacağına gider, DS1307'de adı X2'dir. Yanına kondansatör gerekmez, çipin içinde vardır.", "en": "It goes to the other crystal leg of the chip, on the DS1307 it is called X2. It needs no capacitors next to it, the chip has them inside."}, "source": "ds1307"}]}
+  ],
+  "drawing": [
+    {"use": "leg", "at": [1.65, 6.2], "to": [-0.92, 4.5], "width": 0.3},
+    {"use": "leg", "at": [2.35, 6.2], "to": [0.92, 4.5], "width": 0.3},
+    {"use": "block", "id": "can", "at": [2, 3.2], "w": 2.1, "h": 6.2, "r": 0.5, "tone": "#c3c8ce", "height": 2.1, "material": "metal", "title": {"tr": "Metal boru", "en": "Metal tube"}, "info": {"tr": "İçinde diyapazon biçiminde ince bir kuvars çatal vardır. 32.768, ikinin on beş kez kendisiyle çarpımıdır; çip bu sayıyı on beş kez ikiye bölünce tam bir saniye elde eder.", "en": "Inside is a thin fork of quartz, shaped like a tuning fork. 32,768 is two multiplied by itself fifteen times; when the chip halves it fifteen times it gets exactly one second."}},
+    {"use": "silk-path", "at": [1.35, 3], "w": 0.3, "h": 5, "width": 0.3, "color": "#f2f4f6", "d": "M0 -2.3V2.2"}
+  ],
+  "limits": {
+
+  },
+  "works": {"as": "crystal", "pins": {"a": "1", "b": "2"}, "hertz": 32768, "source": "datasheet", "where": "page 1, Standard Specifications: standard frequency 32.768 kHz, load capacitance 12.5 pF"},
+  "guide": [
+    {"text": {"tr": "İki bacağı saat çipinin iki kristal bacağına bağla: DS1307'de X1 ve X2, PCF8563'te OSCI ve OSCO. Hangi bacak hangisine gelirse gelsin fark etmez.", "en": "Connect the two legs to the two crystal legs of the clock chip: X1 and X2 on a DS1307, OSCI and OSCO on a PCF8563. It does not matter which one goes where."}, "pins": ["1", "2"]},
+    {"text": {"tr": "Kristali çipin dibine koy. Uzun kablolar gürültü toplar ve saat hızlı gider.", "en": "Place the crystal right next to the chip. Long wires pick up noise and the clock runs fast."}},
+    {"text": {"tr": "Bacaklar incedir: bükerken gövdeden en az 1,5 mm uzaktan bük, gövdesine lehim yapma.", "en": "The legs are thin: bend them at least 1.5 mm away from the body, and do not solder on the body."}, "pins": ["1", "2"]},
+    {"text": {"tr": "Hazır saat modüllerinde kristal kartın üstündedir, ayrıca almana gerek yoktur.", "en": "Ready-made clock modules have the crystal on board, you do not need to buy one for them."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "AB26T 32.768 kHz watch crystal, 6.2 x 2.1 mm cylinder package, data sheet, Abracon (revised 06.29.10)", "url": "https://abracon.com/Resonators/AB26T.pdf", "accessed": "2027-01-02"},
+    {"id": "ds1307", "title": "DS1307 64 x 8, serial, I2C real-time clock datasheet, Maxim (REV 100208), copy at Adafruit", "url": "https://cdn-shop.adafruit.com/datasheets/DS1307.pdf", "accessed": "2027-01-02"}
+  ],
+  "drawingSource": "Abracon AB26T data sheet, page 1: tube 6.2 x 2.1 mm, two thin legs of 6 mm at least. The legs are drawn spread to 2.54 mm so that they fit a breadboard. Drawn from scratch.",
+  "review": {"state": "checked", "date": "2027-01-02", "open": "The laboratory keeps exact time; a real crystal is off by 20 parts in a million at 25 °C, about two seconds a day, and runs slower when it is colder or warmer. The load of 12.5 pF is not checked against the chip."}
+}

@@ -237,7 +237,8 @@ function sound(m: Machine, trigger: number, echo: number, max: number): () => nu
     if (from >= 0) return !high ? Math.round(m.time - from) : m.time - from > most ? 0 : undefined;
     if (high) from = m.time;
     else if (m.time - begin > BEGINS) {
-      m.world.note(`echo ${echo}`, `Uzaklık sensörü cevap vermiyor. Programda Trig için ${trigger}, Echo için ${echo} numaralı pin yazıyor: kablolar da öyle mi, sensörün elektriği var mı?`, `The distance sensor does not answer. The program uses pin ${trigger} for Trig and pin ${echo} for Echo: are the wires the same, and does the sensor have power?`);
+      // The sensor itself knows best why it stays quiet.
+      if (!m.world.bus.silent?.(echo)) m.world.note(`echo ${echo}`, `Uzaklık sensörü cevap vermiyor. Programda Trig için ${trigger}, Echo için ${echo} numaralı pin yazıyor: kablolar da öyle mi, sensörün elektriği var mı?`, `The distance sensor does not answer. The program uses pin ${trigger} for Trig and pin ${echo} for Echo: are the wires the same, and does the sensor have power?`);
       return 0;
     }
     return undefined;

@@ -1,0 +1,82 @@
+{
+  "format": 1,
+  "id": "sparkfun/ens160-bme280-qwiic",
+  "kind": "part",
+  "brand": "SparkFun",
+  "name": "SparkFun Environmental Sensor Combo Breakout - ENS160/BME280 (Qwiic)",
+  "title": {"tr": "Hava kalitesi ve hava durumu sensörü, tek kartta (SparkFun)", "en": "Air quality and weather sensor on one board (SparkFun)"},
+  "category": "sensor",
+  "summary": {"tr": "Bir kartta iki çip vardır. ENS160 havadaki buharları ölçer ve havaya 1 ile 5 arasında not verir. BME280 sıcaklığı, nemi ve basıncı ölçer. İkisi de aynı iki tele bağlıdır, her birinin kendi adresi vardır.", "en": "Two chips on one board. The ENS160 measures vapours and gives the air a mark from 1 to 5. The BME280 measures temperature, humidity and pressure. Both hang on the same two wires, each with its own address."},
+  "chip": "ENS160",
+  "aliases": ["SEN-22858", "22858", "BME280", "ENS160", "AQI", "TVOC", "eCO2", "nem", "sıcaklık", "basınç", "hava kalitesi", "air quality", "humidity", "temperature", "pressure", "weather", "Qwiic", "I2C", "0x53", "0x77"],
+  "size": [25.4, 25.4],
+  "pcb": {"outline": {"shape": "rect"}, "color": "red", "pinText": null},
+  "props": {
+    "address": {"type": "choice", "label": {"tr": "ENS160 adres köprüsü (ENS_ADR)", "en": "Address bridge of the ENS160 (ENS_ADR)"}, "default": "0x53", "options": [{"value": "0x53", "label": {"tr": "Geldiği gibi (0x53)", "en": "As delivered (0x53)"}}, {"value": "0x52", "label": {"tr": "Öbür tarafa lehimli (0x52)", "en": "Soldered to the other side (0x52)"}}]},
+    "weather": {"type": "choice", "label": {"tr": "BME280 adres köprüsü (BME_ADR)", "en": "Address bridge of the BME280 (BME_ADR)"}, "default": "0x77", "options": [{"value": "0x77", "label": {"tr": "Geldiği gibi, açık (0x77)", "en": "As delivered, open (0x77)"}}, {"value": "0x76", "label": {"tr": "Lehimli (0x76)", "en": "Soldered (0x76)"}}]}
+  },
+  "pins": [
+    {"id": "GND", "at": [7.62, 24.13], "kind": "ground", "side": "bottom", "functions": ["GND"]},
+    {"id": "3V3", "at": [10.16, 24.13], "kind": "supply", "side": "bottom", "functions": ["3.3 V"], "notes": [{"level": "danger", "text": {"tr": "Yalnız 3,3 V. Arduino Uno'da 5 V pinine değil, 3.3V yazan pine bağla.", "en": "Only 3.3 V. On an Arduino Uno use the pin marked 3.3V, not 5V."}, "source": "hookup"}]},
+    {"id": "SDA", "at": [12.7, 24.13], "kind": "io", "side": "bottom", "functions": ["I2C SDA"], "notes": [{"level": "caution", "text": {"tr": "Kartının SDA pinine bağlanır. 2,2 kΩ direnci kartın üstünde hazırdır. Uno gibi 5 V ile çalışan bir kartta araya seviye çevirici koy.", "en": "Goes to the SDA pin of your board. Its 2.2 kΩ resistor is already on the board. With a 5 V board such as the Uno put a level shifter in between."}, "source": "hookup"}]},
+    {"id": "SCL", "at": [15.24, 24.13], "kind": "input", "side": "bottom", "functions": ["I2C SCL"], "notes": [{"level": "caution", "text": {"tr": "Kartının SCL pinine bağlanır. 2,2 kΩ direnci kartın üstünde hazırdır. Uno gibi 5 V ile çalışan bir kartta araya seviye çevirici koy.", "en": "Goes to the SCL pin of your board. Its 2.2 kΩ resistor is already on the board. With a 5 V board such as the Uno put a level shifter in between."}, "source": "hookup"}]},
+    {"id": "INT", "at": [17.78, 24.13], "kind": "output", "side": "bottom", "optional": true, "functions": ["INT"], "notes": [{"level": "info", "text": {"tr": "ENS160 yeni bir değer hazır olunca buradan haber verebilir. Bunu önce programda açman gerekir. BME280'in böyle bir pini yoktur.", "en": "The ENS160 can report here that a new value is ready. The program has to switch this on first. The BME280 has no such pin."}, "source": "hookup"}]}
+  ],
+  "drawing": [
+    {"use": "mounting-hole", "at": [2.54, 2.54], "d": 3.3},
+    {"use": "mounting-hole", "at": [22.86, 2.54], "d": 3.3},
+    {"use": "mounting-hole", "at": [2.54, 22.86], "d": 3.3},
+    {"use": "mounting-hole", "at": [22.86, 22.86], "d": 3.3},
+    {"use": "shield", "id": "sensor", "w": 3, "h": 3, "height": 0.9, "title": {"tr": "ENS160 çipi", "en": "ENS160 chip"}, "info": {"tr": "İçinde dört küçük sıcak levha vardır. Hava metal kapaktaki delikten girer, buharlar levhaların direncini değiştirir. Deliği kapatma, su değdirme.", "en": "Inside are four tiny hot plates. Air enters through the hole in the metal lid, and vapours change the resistance of the plates. Do not cover the hole and keep water away."}, "at": [10.16, 12.7]},
+    {"use": "shield", "id": "weather", "w": 2.5, "h": 2.5, "height": 0.93, "title": {"tr": "BME280 çipi", "en": "BME280 chip"}, "info": {"tr": "Metal kapaktaki küçük delikten hava girer. Sıcaklığı, nemi ve hava basıncını bu çip ölçer. Kendi I2C adresi vardır.", "en": "Air enters through the tiny hole in the metal lid. This chip measures temperature, humidity and air pressure. It has an I2C address of its own."}, "at": [16.51, 12.7]},
+    {"use": "sot23", "id": "regulator", "pins": 5, "at": [10.33, 18.26], "title": {"tr": "1,8 V regülatörü", "en": "1.8 V regulator"}, "info": {"tr": "3V3 pinine gelen gerilimi ENS160 çipinin istediği 1,8 V'a düşürür.", "en": "Lowers the voltage at 3V3 to the 1.8 V that the ENS160 wants."}},
+    {"use": "passive", "kind": "c", "size": "0603", "at": [7.3, 18.26], "rot": 90},
+    {"use": "passive", "kind": "c", "size": "0603", "at": [13.3, 18.26], "rot": 90},
+    {"use": "passive", "kind": "c", "size": "0603", "at": [10.16, 9.6]},
+    {"use": "passive", "kind": "c", "size": "0603", "at": [16.51, 9.9]},
+    {"use": "passive", "kind": "r", "size": "0603", "at": [12.9, 15.9], "id": "pull-ups", "title": {"tr": "Hazır dirençler", "en": "Resistors on board"}, "info": {"tr": "SDA ve SCL hatlarının 2,2 kΩ dirençleri. Bu yüzden ayrıca direnç takman gerekmez.", "en": "The 2.2 kΩ resistors of the lines SDA and SCL. That is why you need not add any."}},
+    {"use": "passive", "kind": "r", "size": "0603", "at": [15.4, 15.9]},
+    {"use": "led-chip", "id": "power-led", "at": [22.33, 7.06], "rot": 90, "color": "red", "size": "0603", "light": "power", "title": {"tr": "Güç ışığı", "en": "Power light"}, "info": {"tr": "Karta güç gelince yanar.", "en": "Lit while the board has power."}},
+    {"use": "passive", "kind": "r", "size": "0603", "at": [20.5, 7.06], "rot": 90},
+    {"use": "plug", "id": "qwiic-left", "at": [2.6, 12.7], "rot": 90, "w": 6, "h": 4.25, "ways": 4, "tone": "#17191c", "height": 2.9, "title": {"tr": "Qwiic girişi", "en": "Qwiic port"}, "info": {"tr": "Lehimsiz bağlantı için. Kablosu sırasıyla GND, 3,3 V, SDA ve SCL hatlarını taşır: siyah, kırmızı, mavi, sarı. Pinlerle aynı hatlardır.", "en": "For connecting without soldering. Its cable carries GND, 3.3 V, SDA and SCL in this order: black, red, blue, yellow. They are the same lines as the pins."}},
+    {"use": "plug", "id": "qwiic-right", "at": [22.8, 12.7], "rot": -90, "w": 6, "h": 4.25, "ways": 4, "tone": "#17191c", "height": 2.9, "title": {"tr": "Qwiic girişi", "en": "Qwiic port"}, "info": {"tr": "Soldaki girişle aynıdır. Buraya ikinci bir I2C parçası takabilirsin.", "en": "The same as the port on the left. You can plug a second I2C part in here."}},
+    {"use": "silk-text", "at": [12.7, 1.5], "text": "Environmental", "size": 1.05, "weight": 700},
+    {"use": "silk-text", "at": [12.7, 3], "text": "Combo", "size": 1.05, "weight": 700},
+    {"use": "silk-text", "at": [10.16, 7.6], "text": "ENS160", "size": 0.95, "weight": 700},
+    {"use": "silk-text", "at": [16.3, 7.6], "text": "BME280", "size": 0.95, "weight": 700},
+    {"use": "silk-text", "at": [22.3, 5.3], "text": "PWR", "size": 0.8, "weight": 700},
+    {"use": "silk-text", "at": [7.62, 21.3], "rot": -90, "text": "GND", "size": 1, "weight": 700},
+    {"use": "silk-text", "at": [10.16, 21.3], "rot": -90, "text": "3V3", "size": 1, "weight": 700},
+    {"use": "silk-text", "at": [12.7, 21.3], "rot": -90, "text": "SDA", "size": 1, "weight": 700},
+    {"use": "silk-text", "at": [15.24, 21.3], "rot": -90, "text": "SCL", "size": 1, "weight": 700},
+    {"use": "silk-text", "at": [17.78, 21.3], "rot": -90, "text": "INT", "size": 1, "weight": 700}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 3.3, "source": "hookup", "where": "Hardware overview, Power: the board is made for 3.3 V from a Qwiic cable or the pins", "when": {"tr": "Kart 3,3 V için yapılmıştır.", "en": "The board is made for 3.3 V."}},
+    "supplyVoltsMax": {"value": 3.6, "source": "hookup", "where": "Hardware overview, Power: VDDIO of the ENS160 1.71 to 3.6 V, BME280 1.71 to 3.6 V", "when": {"tr": "İki çipin sinyal tarafı doğrudan 3V3 pinine bağlıdır. 5 V verme.", "en": "The signal side of both chips hangs directly on 3V3. Never give it 5 V."}},
+    "supplyMilliamps": {"value": 24, "source": "ens", "where": "Table 3, average supply current in STANDARD mode, typical 24 mA", "when": {"tr": "ENS160, ortalama. BME280 buna 1 mA bile eklemez, güç ışığı bunun içinde değildir.", "en": "The ENS160, on average. The BME280 adds less than 1 mA, the power light is not included."}},
+    "supplyMilliampsPeak": {"value": 65, "source": "ens", "where": "Table 3, peak supply current in STANDARD mode, 65 mA for less than 5 ms", "when": {"tr": "Isıtıcılar açılırken 5 milisaniyeden kısa süre.", "en": "For less than 5 milliseconds when the heaters start."}},
+    "ioVoltsMax": {"value": 3.6, "source": "hookup", "where": "Hardware overview, Power: VDDIO of the ENS160 1.71 to 3.6 V", "when": {"tr": "Sinyal gerilimi 3V3 pinindeki gerilimi geçmemeli.", "en": "The signals should not go above the voltage at 3V3."}}
+  },
+  "i2c": {"addresses": ["0x53", "0x52"], "source": "hookup"},
+  "senses": [{"id": "gas", "start": 10}, {"id": "celsius"}, {"id": "humidity"}, {"id": "hectopascal"}],
+  "works": {"as": "ens160", "pins": {"out": "INT"}, "source": "ens", "where": "Section 16.2 registers from PART_ID (0x00) to GPR_READ (0x48), Table 10 validity flag, section 14 I2C operation"},
+  "also": [
+    {"title": {"tr": "BME280 (sıcaklık, nem, basınç)", "en": "BME280 (temperature, humidity, pressure)"}, "works": {"as": "bme280", "source": "bme", "where": "Section 5 Global memory map and register description, section 4.2.3 Compensation formulas"}, "i2c": {"addresses": ["0x77", "0x76"], "setting": "weather", "source": "hookup"}}
+  ],
+  "guide": [
+    {"text": {"tr": "3V3 pinini kartının 3,3 V pinine, GND pinini GND pinine bağla. Uno'da da 3.3V yazan pini kullan.", "en": "Connect 3V3 to the 3.3 V pin of your board and GND to GND. On an Uno use the pin marked 3.3V as well."}, "pins": ["3V3", "GND"]},
+    {"text": {"tr": "SDA ve SCL pinlerini kartının aynı adlı pinlerine bağla. İki çip için ayrı tel gerekmez, ikisi de bu hattı dinler.", "en": "Connect SDA and SCL to the pins with the same names on your board. The two chips need no wires of their own, both listen to this line."}, "pins": ["SDA", "SCL"]},
+    {"text": {"tr": "Programda iki kütüphane kullan: ENS160 için adres 0x53, BME280 için 0x77.", "en": "Use two libraries in the program: the address is 0x53 for the ENS160 and 0x77 for the BME280."}},
+    {"text": {"tr": "ENS160 havayı ısıttığı için BME280 odadan biraz daha sıcak gösterebilir. Karşılaştırmak için ayrı bir termometre kullan.", "en": "The ENS160 warms the air, so the BME280 may show a little more than the room has. Use a thermometer of its own to compare."}},
+    {"text": {"tr": "Bu sensör öğrenmek içindir. Gaz kaçağına ya da dumana karşı can güvenliği için onaylı bir alarm cihazı kullan.", "en": "This sensor is for learning. To protect people from leaking gas or smoke use an approved alarm."}}
+  ],
+  "sources": [
+    {"id": "hookup", "title": "SparkFun Environmental Combo Breakout - ENS160/BME280 (Qwiic), hookup guide, SparkFun", "url": "https://docs.sparkfun.com/SparkFun_Environmental_Combo_Breakout_ENS160_BME280_QWIIC/single_page", "accessed": "2027-01-02"},
+    {"id": "design", "title": "SparkFun Environmental Combo Breakout (open Eagle design files), SparkFun", "url": "https://github.com/sparkfun/SparkFun_Environmental_Combo_Breakout_ENS160_BME280_QWIIC", "accessed": "2027-01-02"},
+    {"id": "ens", "title": "ENS160 Digital Metal-Oxide Multi-Gas Sensor, datasheet v0.95 preliminary, ScioSense (copy at Adafruit)", "url": "https://cdn-learn.adafruit.com/assets/assets/000/115/331/original/SC_001224_DS_1_ENS160_Datasheet_Rev_0_95-2258311.pdf?1663951433", "accessed": "2027-01-02"},
+    {"id": "bme", "title": "BME280 Combined humidity and pressure sensor data sheet, BST-BME280-DS002, Bosch Sensortec", "url": "https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bme280-ds002.pdf", "accessed": "2027-01-02"}
+  ],
+  "drawingSource": "Board size, holes, pins, chips, regulator, plugs and power light: read from the open Eagle file of the maker. The small resistors and capacitors stand about where they are. Drawn from scratch, without the logo.",
+  "review": {"state": "checked", "date": "2027-01-02", "open": "The heat of the ENS160 does not reach the BME280 here; both measure what the sliders say. No document gives the values for a gas concentration, so the curve from the gas slider is our own."}
+}

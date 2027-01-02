@@ -1,0 +1,635 @@
+{
+ "id": "running-text-chip-and-dots",
+ "order": 928,
+ "minutes": 60,
+ "topic": "displays",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Hazır modül yok: kayan yazı",
+  "en": "Running text without a module"
+ },
+ "summary": {
+  "tr": "Yalın bir MAX7219 çipi ile 64 ışıklı matrisi kendin bağla. Yazını Seri Port'tan gönder, ekrandan kayıp geçsin.",
+  "en": "Wire a bare MAX7219 chip to a matrix of 64 lights yourself. Send your text over serial and watch it run past."
+ },
+ "project": {
+  "format": 1,
+  "name": "Running text without a module",
+  "items": [
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "chip",
+    "item": "analog-devices/max7219cng",
+    "at": [
+     120.71,
+     11.41
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "rset",
+    "item": "generic/resistor",
+    "at": [
+     143.37,
+     13.92
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 27000
+    }
+   },
+   {
+    "uid": "big",
+    "item": "generic/capacitor-electrolytic",
+    "at": [
+     145.08,
+     18.76
+    ],
+    "rot": 0,
+    "props": {
+     "microfarads": 10
+    }
+   },
+   {
+    "uid": "small",
+    "item": "generic/capacitor-ceramic",
+    "at": [
+     152.85,
+     19.76
+    ],
+    "rot": 0,
+    "props": {
+     "nanofarads": 100
+    }
+   },
+   {
+    "uid": "dots",
+    "item": "generic/matrix-8x8-1088as",
+    "at": [
+     136,
+     -58.5
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "uno",
+     "D11"
+    ],
+    "to": [
+     "bb",
+     "a8"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "uno",
+     "D10"
+    ],
+    "to": [
+     "bb",
+     "a19"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "uno",
+     "D13"
+    ],
+    "to": [
+     "bb",
+     "h19"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "a11"
+    ],
+    "to": [
+     "bb",
+     "L-9"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a16"
+    ],
+    "to": [
+     "bb",
+     "L-14"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "j13"
+    ],
+    "to": [
+     "bb",
+     "R+11"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "h14"
+    ],
+    "to": [
+     "bb",
+     "h21"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "j25"
+    ],
+    "to": [
+     "bb",
+     "R+21"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "a22"
+    ],
+    "to": [
+     "bb",
+     "L+18"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "a23"
+    ],
+    "to": [
+     "bb",
+     "L-19"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "a25"
+    ],
+    "to": [
+     "bb",
+     "L+21"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "a26"
+    ],
+    "to": [
+     "bb",
+     "L-22"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "L+25"
+    ],
+    "to": [
+     "bb",
+     "R+25"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "uno",
+     "5V"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "uno",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "bb",
+     "j10"
+    ],
+    "to": [
+     "dots",
+     "C1"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "bb",
+     "j18"
+    ],
+    "to": [
+     "dots",
+     "C2"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w18",
+    "from": [
+     "bb",
+     "j16"
+    ],
+    "to": [
+     "dots",
+     "C3"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w19",
+    "from": [
+     "bb",
+     "j12"
+    ],
+    "to": [
+     "dots",
+     "C4"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w20",
+    "from": [
+     "bb",
+     "j9"
+    ],
+    "to": [
+     "dots",
+     "C5"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w21",
+    "from": [
+     "bb",
+     "j11"
+    ],
+    "to": [
+     "dots",
+     "C6"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w22",
+    "from": [
+     "bb",
+     "j17"
+    ],
+    "to": [
+     "dots",
+     "C7"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w23",
+    "from": [
+     "bb",
+     "j15"
+    ],
+    "to": [
+     "dots",
+     "C8"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w24",
+    "from": [
+     "bb",
+     "c9"
+    ],
+    "to": [
+     "dots",
+     "R1"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w25",
+    "from": [
+     "bb",
+     "c18"
+    ],
+    "to": [
+     "dots",
+     "R2"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w26",
+    "from": [
+     "bb",
+     "c13"
+    ],
+    "to": [
+     "dots",
+     "R3"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w27",
+    "from": [
+     "bb",
+     "c14"
+    ],
+    "to": [
+     "dots",
+     "R4"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w28",
+    "from": [
+     "bb",
+     "c10"
+    ],
+    "to": [
+     "dots",
+     "R5"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w29",
+    "from": [
+     "bb",
+     "c17"
+    ],
+    "to": [
+     "dots",
+     "R6"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w30",
+    "from": [
+     "bb",
+     "c12"
+    ],
+    "to": [
+     "dots",
+     "R7"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w31",
+    "from": [
+     "bb",
+     "c15"
+    ],
+    "to": [
+     "dots",
+     "R8"
+    ],
+    "color": "orange"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Çipi besle",
+    "en": "Feed the chip"
+   },
+   "text": {
+    "tr": "MAX7219'un V+ bacağı 5V'a, iki GND bacağı da GND'ye gider. Yanındaki iki kondansatör, çip ışıkları açıp kapatırken beslemeyi sakin tutar.",
+    "en": "V+ of the MAX7219 goes to 5V and both of its GND legs go to GND. The two capacitors beside it keep the supply calm while the chip switches the lights."
+   },
+   "pins": [
+    [
+     "chip",
+     "V+"
+    ],
+    [
+     "chip",
+     "GND1"
+    ],
+    [
+     "chip",
+     "GND2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Parlaklığı direnç belirler",
+    "en": "A resistor sets the brightness"
+   },
+   "text": {
+    "tr": "V+ ile ISET arasındaki 27 kΩ, çipin her ışığa en çok 20 mA vermesini sağlar. Matriste başka direnç gerekmez. Bu direnci unutursan ışıklar karanlık kalır.",
+    "en": "The 27 kΩ between V+ and ISET lets the chip give each light 20 mA at most. The matrix needs no other resistors. Without this one the lights stay dark."
+   },
+   "pins": [
+    [
+     "chip",
+     "ISET"
+    ],
+    [
+     "rset",
+     "1"
+    ],
+    [
+     "rset",
+     "2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "On altı kablo",
+    "en": "Sixteen wires"
+   },
+   "text": {
+    "tr": "Turuncu kablolar satırlara (DIG bacakları), maviler sütunlara (SEG bacakları) gider. Matrisin bacakları sıralı değildir, bu yüzden her birinin adına bak.",
+    "en": "The orange wires go to the rows (legs DIG), the blue ones to the columns (legs SEG). The legs of a matrix are in no order at all, so look at the name of each one."
+   },
+   "pins": [
+    [
+     "dots",
+     "R1"
+    ],
+    [
+     "dots",
+     "C1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Üç kabloyla haber",
+    "en": "Three wires for the news"
+   },
+   "text": {
+    "tr": "Kart yazıyı DIN, CLK ve CS üzerinden gönderir. Satırları sırayla yakmayı çip kendisi yapar, saniyede 800 kez.",
+    "en": "The board sends the picture over DIN, CLK and CS. The chip lights the rows in turn all by itself, 800 times a second."
+   },
+   "pins": [
+    [
+     "uno",
+     "D11"
+    ],
+    [
+     "uno",
+     "D13"
+    ],
+    [
+     "uno",
+     "D10"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Yazını gönder",
+    "en": "Send your text"
+   },
+   "text": {
+    "tr": "Seri Port penceresine bir söz yaz ve gönder. Ekrandaki yazı bitince seninki başlar. Kütüphane İngilizce harfleri bilir, bu yüzden ş yerine s yaz.",
+    "en": "Type something into the serial window and send it. Yours begins when the text on the display is over. The library knows the letters of English only."
+   }
+  }
+ ],
+ "code": {
+  "tr": "#include <MD_Parola.h>\n#include <MD_MAX72xx.h>\n#include <SPI.h>\n\nMD_Parola screen = MD_Parola(MD_MAX72XX::FC16_HW, 10, 1);  // CS pini 10, 1 çip\nchar text[60] = \"LED\";\n\nvoid setup() {\n  Serial.begin(9600);\n  Serial.println(\"Yazını yaz ve gönder\");\n  screen.begin();\n  screen.setIntensity(6);      // 0 ile 15 arası\n  screen.displayText(text, PA_LEFT, 70, 0, PA_SCROLL_LEFT, PA_SCROLL_LEFT);\n}\n\nvoid loop() {\n  if (!screen.displayAnimate()) return;  // yazı hâlâ kayıyor\n\n  if (Serial.available()) {\n    int length = Serial.readBytesUntil('\\n', text, sizeof(text) - 1);\n    text[length] = '\\0';\n  }\n  screen.displayReset();                 // baştan başlasın\n}\n",
+  "en": "#include <MD_Parola.h>\n#include <MD_MAX72xx.h>\n#include <SPI.h>\n\nMD_Parola screen = MD_Parola(MD_MAX72XX::FC16_HW, 10, 1);  // CS on pin 10, 1 chip\nchar text[60] = \"LED\";\n\nvoid setup() {\n  Serial.begin(9600);\n  Serial.println(\"Type your text and send it\");\n  screen.begin();\n  screen.setIntensity(6);      // from 0 to 15\n  screen.displayText(text, PA_LEFT, 70, 0, PA_SCROLL_LEFT, PA_SCROLL_LEFT);\n}\n\nvoid loop() {\n  if (!screen.displayAnimate()) return;  // the text is still running\n\n  if (Serial.available()) {\n    int length = Serial.readBytesUntil('\\n', text, sizeof(text) - 1);\n    text[length] = '\\0';\n  }\n  screen.displayReset();                 // start again\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Yazı neden yan ya da ters çıkabilir?",
+    "en": "Why could the text come out sideways or mirrored?"
+   },
+   "answer": {
+    "tr": "Satırlarla sütunlar yer değiştirmiş ya da sıraları ters bağlanmıştır. Kabloları düzelt ya da FC16_HW yerine başka bir tür dene.",
+    "en": "Rows and columns have changed places, or their order is turned round. Put the wires right or try another kind in place of FC16_HW."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.9,
+   "shown": {
+    "dots": [
+     ".#####.#",
+     ".#.....#",
+     ".#.....#",
+     ".####..#",
+     ".#.....#",
+     ".#.....#",
+     ".#####.#",
+     "........"
+    ]
+   }
+  },
+  {
+   "send": "AB",
+   "run": 1.16,
+   "shown": {
+    "dots": [
+     "...#...#",
+     "..#.#..#",
+     ".#...#.#",
+     ".#...#.#",
+     ".#####.#",
+     ".#...#.#",
+     ".#...#.#",
+     "........"
+    ]
+   }
+  },
+  {
+   "run": 0.44,
+   "shown": {
+    "dots": [
+     "####....",
+     "#...#...",
+     "#...#...",
+     "####....",
+     "#...#...",
+     "#...#...",
+     "####....",
+     "........"
+    ]
+   }
+  }
+ ]
+}

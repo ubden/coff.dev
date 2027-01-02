@@ -104,7 +104,7 @@ void loop() { Wire.beginTransmission(0x68); Wire.write(0); Wire.endTransmission(
   it('does not run a DS1307 from 3.3 V', () => {
     const t = new Trial({ u: UNO, c: DS }, ['u:3V3 c:VCC', ...wires.slice(1)], CLOCK).run(1);
     expect(t.text).toBe("Couldn't find RTC");
-    expect(t.notes.join()).toMatch(/no power/);
+    expect(t.notes.join()).toMatch(/gets 3.3 V and needs 4.5 V or more/);
   });
 
   it('finds the clock and the memory on a Tiny RTC module', () => {

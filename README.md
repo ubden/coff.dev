@@ -43,7 +43,7 @@ Coff.dev looks for new versions by itself, shows what is new and installs them w
 <td width="50%"><img src="docs/images/conveyor.webp" alt="A conveyor belt sorts coloured cubes into boxes"><br><b>A conveyor that sorts by colour</b><br>A colour sensor looks at each cube, servos push it into its box.</td>
 </tr>
 <tr>
-<td width="50%"><img src="docs/images/kits.webp" alt="Kits with their parts"><br><b>Kits and examples</b><br>865 examples in 17 kits, from the first light to a robot that walks.</td>
+<td width="50%"><img src="docs/images/kits.webp" alt="Kits with their parts"><br><b>Kits and examples</b><br>889 examples in 17 kits, from the first light to a robot that walks.</td>
 <td width="50%"><img src="docs/images/parts.webp" alt="Boards of the catalogue"><br><b>Boards and parts</b><br>Each with its limits, and where the values come from.</td>
 </tr>
 </table>
@@ -78,7 +78,7 @@ Coff.dev looks for new versions by itself, shows what is new and installs them w
 ## What it can do
 
 **Build**
-- **213 boards and 1647 parts** of real products: Arduino, ESP32, Raspberry Pi, Pico, STM32, Teensy, micro:bit, Deneyap Kart, XIAO and others. Every pin and chip can be clicked and explains itself. Limits come with their source; what nobody confirmed says "unknown".
+- **213 boards and 1720 parts** of real products: Arduino, ESP32, Raspberry Pi, Pico, STM32, Teensy, micro:bit, Deneyap Kart, XIAO and others. Every pin and chip can be clicked and explains itself. Limits come with their source; what nobody confirmed says "unknown".
 - **Another board in one step.** Put an ESP32 in the place of an Arduino: wires move to pins that can do the same work, the program follows, and a 5 V signal gets two resistors where the new board needs them.
 - **Tidy wires.** Let them hang, or lay them in straight lines that find their way around the parts and lie next to each other. Pull a line or a corner where you want it.
 - **Mistakes are found while you wire:** short circuits, 5 V on a 3.3 V pin, a forgotten resistor or GND, too much current.
@@ -93,6 +93,10 @@ Coff.dev looks for new versions by itself, shows what is new and installs them w
 - **One board by itself.** With several boards on the desk, stop, pause or restart one of them or pull its USB plug, while the others go on.
 - **Options of the board** as in the Arduino program: clock, flash, partition table, extra memory, USB and more for the ESP32 family, the ESP8266, the Pico, the STM32 and the Teensy. What a program saves in the EEPROM, in Preferences, in files or on a card can stay with the project.
 - **Displays, sensors and motors answer** to their usual libraries. Warm a sensor up with a slider, press on the display, point the remote.
+- **Boards with a display, keys or sensors of their own,** such as those of M5Stack and LILYGO. Their displays light up, you press the keys on the case, tilt the whole board and shake it. M5Unified, LovyanGFX, TFT_eSPI, Arduino_GFX and the libraries of Adafruit draw on them.
+- **Lights in rows and columns.** Digits, dot matrices and LEDs with two colours are lit by your own program, through a 74HC595 or by a bare MAX7219. Scan quickly and the picture stands still, scan slowly and it flickers, as your eye sees it.
+- **Boards with two chips, fuses and cards.** Both chips of a sensor board or a clock module answer, each with its own library. A fuse melts when too much flows, and you put in a new one. You lay cards and key rings on an RFID reader, and they keep what a program writes on them.
+- **Parts with their habits.** A gas sensor needs minutes to warm up, and you can skip the wait. An infrared LED on one board reaches the receiver of another one. You hold several fields of a touch pad at once, wave a hand over a gesture sensor, and a bare clock chip stands still until it gets its crystal.
 - **Chips of your own.** Write a sensor or a chip that is not in the catalogue: its pins, its sliders and a small program in C. It is wired and checked like every other part and travels with the project. [Custom chips](docs/custom-chips.md) written for Wokwi open too.
 - **Robots** on wheels, tracks, two, four, six and eight legs, a car that is steered, one that goes sideways, an arm, a hand, a conveyor belt, turrets, a drawing machine and a drone, in rooms with walls, lines, lamps, dust and hills.
 - **Floors of your own.** Draw walls, ramps, hills, lamps and lines with the mouse or the keyboard, lay carpet, sand, ice and water, take a track from a picture, and save your floor as a file for others.
@@ -144,7 +148,7 @@ Coff.dev looks for new versions by itself, shows what is new and installs them w
 - MicroPython behaves like version 1.25, with `machine.I2CTarget` from 1.26, and runs on boards with an ESP32, an ESP8266 or a chip of the Pico. The BBC micro:bit V2 runs its own, with `from microbit import *`: [what works and what differs](docs/microbit.md).
 - On the Pico, DMA works in MicroPython but not in Arduino C++ yet. On the ESP32 the functions of the core (`rmtWrite`, `ledcAttach`) work, and of the [drivers of ESP-IDF](docs/esp-idf.md) those for pins, PWM, analog inputs, I2C, serial lines and sound. `driver/rmt_tx.h`, `driver/mcpwm.h`, `driver/spi_master.h` and the WiFi of ESP-IDF are not there yet.
 - The large boards of Raspberry Pi (1 to 5 and the Zero family) run a Python 3 of our own with the usual libraries for pins. There is no Linux behind it: no `pip`, no `subprocess`, no camera, no NumPy, pandas or OpenCV. Long calculations take about 10 to 100 times longer than on the real board.
-- 1127 of the 1647 parts have a chip, sensor or motor that does its work. The screen names the parts that do not yet.
+- 1176 of the 1720 parts have a chip, sensor or motor that does its work. The screen names the parts that do not yet.
 - The libraries are written by us after the public functions of the originals. A function that is rarely used can be missing. Libraries that you add yourself are read as they are; those with assembler, or with classes built on a class of a built-in library other than `Print` and `Stream`, do not work yet, and the program names the file and the line.
 - Bluetooth Low Energy works between boards and with a phone, but without pairing (PIN, encryption). nRF52 boards of other makers and the micro:bit do not have it yet.
 - With digital sound (I2S) the circuit takes each moment as one single tone; only the speakers of your computer play the samples themselves. A microphone hears a tone of 500 Hz, as loud as you set it with the slider.

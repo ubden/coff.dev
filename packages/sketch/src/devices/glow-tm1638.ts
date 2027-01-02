@@ -41,8 +41,8 @@ export class Tm1638 extends Device {
 
   /** Four bytes of keys. The module has its eight on one of the three lines, so each byte holds two of them. */
   keys(): number[] {
-    const pressed = Math.round(this.site.sense('keys')) - 1;
-    return [0, 1, 2, 3].map((i) => (pressed >= 0 && pressed % 4 === i ? (pressed < 4 ? 0x01 : 0x10) : 0));
+    const pressed = this.site.fingers('keys');
+    return [0, 1, 2, 3].map((i) => (pressed.includes(i + 1) ? 0x01 : 0) | (pressed.includes(i + 5) ? 0x10 : 0));
   }
 
   /** A whole message, as if the three wires had moved. */

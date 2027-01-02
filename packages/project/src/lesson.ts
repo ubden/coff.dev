@@ -65,6 +65,8 @@ export interface Check {
   shows?: Record<string, string | string[]>;
   /** Does not stand there any more, or not yet. */
   hides?: Record<string, string | string[]>;
+  /** Digits made of bars, `12:34`, or the picture on a field of lights, its rows from the top: `#` is lit, `.` is dark, and `R`, `G`, `Y` and so on ask for a color. */
+  shown?: Record<string, string | string[]>;
   /** Percent of the dots of a display that are not the ground. */
   drawn?: Record<string, Range>;
   /** Displays with another picture than at the last check. */
@@ -204,7 +206,7 @@ export function validateLesson(lesson: Lesson, items: Items): string[] {
   const uids = new Set(lesson.project.items.map((i) => i.uid));
   lesson.check?.forEach((c, i) => {
     if (!(c.run > 0 && c.run <= 60)) bad(`check ${i + 1} has to run for some seconds, 60 at most`);
-    const named = [c.hold, c.lit, c.volts, c.milliamps, c.hertz, c.reads, c.climbs, c.lasts, c.degrees, c.rpm, c.pulled, c.sounds, c.shows, c.hides, c.drawn].flatMap((o) => Object.keys(o ?? {})).concat(c.changed ?? []);
+    const named = [c.hold, c.lit, c.volts, c.milliamps, c.hertz, c.reads, c.climbs, c.lasts, c.degrees, c.rpm, c.pulled, c.sounds, c.shows, c.hides, c.shown, c.drawn].flatMap((o) => Object.keys(o ?? {})).concat(c.changed ?? []);
     if (c.clock !== undefined && !isMoment(c.clock)) bad(`check ${i + 1} has the clock "${c.clock}", which is no time such as "2027-03-14T09:30:00Z"`);
     // A phone that only joins a network looks at no page.
     const joins = c.visit?.network !== undefined && c.visit.address === undefined && c.page === undefined;

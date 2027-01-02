@@ -100,6 +100,11 @@ export const LIMITS = {
     label: { tr: 'Sürekli en çok akım', en: 'Highest continuous current' },
     plain: { tr: 'Bundan fazlası parçayı yakar.', en: 'More than this burns it out.' },
   },
+  pulseMilliampsMax: {
+    unit: 'mA',
+    label: { tr: 'Kısa darbede en çok akım', en: 'Highest current in short pulses' },
+    plain: { tr: 'Işık zamanın en çok onda birinde yanıyorsa bu kadarına dayanır. Satırları sırayla yanan göstergelerde işe yarar.', en: 'What a light survives if it is on for a tenth of the time at most. Useful for displays whose rows take turns.' },
+  },
   reverseVoltsMax: {
     unit: 'V',
     label: { tr: 'Ters yönde en çok gerilim', en: 'Highest reverse voltage' },
@@ -239,6 +244,26 @@ export const LIMITS = {
     unit: 'V',
     label: { tr: 'Girişte istediği gerilim payı', en: 'Extra voltage it needs at the input' },
     plain: { tr: 'Giriş, çıkıştan en az bu kadar yüksek olmalı.', en: 'The input must be at least this much higher than the output.' },
+  },
+  fuseMilliamps: {
+    unit: 'mA',
+    label: { tr: 'Anma akımı', en: 'Rated current' },
+    plain: { tr: 'Sigortanın hep taşıdığı akım. Biraz fazlası uzun sürede, çok fazlası hemen atar.', en: 'The current a fuse always carries. A little more blows it after a while, much more at once.' },
+  },
+  meltEnergy: {
+    unit: 'A²s',
+    label: { tr: 'Erime değeri (I²t)', en: 'Melting value (I²t)' },
+    plain: { tr: 'Akımın karesi ile sürenin çarpımı buna varınca sigortanın teli erir.', en: 'When the square of the current times the seconds gets there, the wire of the fuse melts.' },
+  },
+  coldOhms: {
+    unit: 'Ω',
+    label: { tr: 'Soğukken direnci', en: 'Resistance when cold' },
+    plain: { tr: 'Sigortanın sağlamken akıma gösterdiği küçük direnç.', en: 'The small resistance of the fuse while it is whole.' },
+  },
+  efficiencyPercent: {
+    unit: '%',
+    label: { tr: 'Verim', en: 'Efficiency' },
+    plain: { tr: 'Aldığı gücün çıkışa ulaşan kısmı. Gerisi ısıya döner.', en: 'The part of the power it takes that reaches the output. The rest turns into heat.' },
   },
   clockMegahertz: {
     unit: 'MHz',

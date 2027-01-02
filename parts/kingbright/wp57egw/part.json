@@ -1,0 +1,38 @@
+{
+  "format": 1,
+  "id": "kingbright/wp57egw",
+  "kind": "part",
+  "brand": "Kingbright",
+  "name": "WP57EGW",
+  "title": {"tr": "Kırmızı ve yeşil LED, 2 bacaklı, 5 mm (WP57EGW)", "en": "Red and green LED with 2 legs, 5 mm (WP57EGW)"},
+  "category": "led",
+  "summary": {"tr": "Tek gövdede iki renk ve yalnız iki bacak: akım bir yönde akarsa kırmızı, öbür yönde akarsa yeşil yanar. Evet ve hayır diyen bir ışık için birebirdir; yönü programın iki pinle çevirir.", "en": "Two colours in one body and only two legs: it is red when the current flows one way and green when it flows the other way. Just right for a light that says yes or no; your program turns the direction with two pins."},
+  "aliases": ["iki renkli LED", "bicolor LED", "bi-color", "2 bacaklı LED", "two legs", "kırmızı yeşil LED", "red green LED", "ters paralel", "antiparallel", "WP57EGW", "ışık", "light", "5 mm"],
+  "size": [5.88, 13],
+  "pins": [
+    {"id": "1", "at": [1.67, 12.7], "kind": "passive", "style": "lead", "side": "bottom", "limits": {"forwardVolts": {"value": 2.2, "source": "datasheet", "where": "page 2, Electrical / Optical Characteristics, forward voltage at 20 mA, Green, typical (max 2.5 V)", "when": {"tr": "Yeşil ışık için tipik değer, 20 mA'de. Bu bacak artı olunca yanar.", "en": "Typical value of the green light at 20 mA. It is on while this leg is plus."}}, "forwardMilliampsMax": {"value": 25, "source": "datasheet", "where": "page 2, Absolute Maximum Ratings, DC forward current, Green", "when": {"tr": "Yeşil ışık için kesin üst sınırdır, 25 °C'de, sürekli yanarken.", "en": "The absolute upper edge of the green light at 25 °C while it is on all the time."}}, "pulseMilliampsMax": {"value": 140, "source": "datasheet", "where": "page 2, Absolute Maximum Ratings, peak forward current, Green, 1/10 duty cycle, 0.1 ms pulse width", "when": {"tr": "Yeşil ışık için kesin üst sınırdır: zamanın en çok onda birinde ve 0,1 milisaniyelik darbelerde.", "en": "The absolute upper edge of the green light: at most a tenth of the time and in pulses of 0.1 milliseconds."}}}, "notes": [{"level": "info", "text": {"tr": "Kısa bacak. Bu bacak artı, öbürü eksi olunca yeşil yanar.", "en": "The short leg. With this leg plus and the other one minus the LED is green."}, "source": "datasheet"}, {"level": "danger", "text": {"tr": "LED'i dirençsiz bağlama. Fazla akım iki ışığı da bozar.", "en": "Never connect the LED without a resistor. Too much current destroys both lights."}, "source": "datasheet"}]},
+    {"id": "2", "at": [4.21, 12.7], "kind": "passive", "style": "lead", "side": "bottom", "limits": {"forwardVolts": {"value": 2, "source": "datasheet", "where": "page 2, Electrical / Optical Characteristics, forward voltage at 20 mA, High Efficiency Red, typical (max 2.5 V)", "when": {"tr": "Kırmızı ışık için tipik değer, 20 mA'de. Bu bacak artı olunca yanar.", "en": "Typical value of the red light at 20 mA. It is on while this leg is plus."}}, "forwardMilliampsMax": {"value": 30, "source": "datasheet", "where": "page 2, Absolute Maximum Ratings, DC forward current, High Efficiency Red", "when": {"tr": "Kırmızı ışık için kesin üst sınırdır, 25 °C'de, sürekli yanarken.", "en": "The absolute upper edge of the red light at 25 °C while it is on all the time."}}, "pulseMilliampsMax": {"value": 160, "source": "datasheet", "where": "page 2, Absolute Maximum Ratings, peak forward current, High Efficiency Red, 1/10 duty cycle, 0.1 ms pulse width", "when": {"tr": "Kırmızı ışık için kesin üst sınırdır: zamanın en çok onda birinde ve 0,1 milisaniyelik darbelerde.", "en": "The absolute upper edge of the red light: at most a tenth of the time and in pulses of 0.1 milliseconds."}}}, "notes": [{"level": "info", "text": {"tr": "Uzun bacak. Bu bacak artı, öbürü eksi olunca kırmızı yanar.", "en": "The long leg. With this leg plus and the other one minus the LED is red."}, "source": "datasheet"}]}
+  ],
+  "leds": [["2", "1", "R"], ["1", "2", "G"]],
+  "drawing": [
+    {"use": "leg", "at": [1.67, 5], "to": [0, 2.567]},
+    {"use": "leg", "at": [1.67, 7.567], "to": [0, 5.133]},
+    {"use": "leg", "at": [4.21, 5], "to": [0.7, 2.6]},
+    {"use": "leg", "at": [4.91, 7.6], "to": [0, 2.3]},
+    {"use": "leg", "at": [4.91, 9.9], "to": [-0.7, 0.9]},
+    {"use": "leg", "at": [4.21, 10.8], "to": [0, 1.9]},
+    {"use": "led", "id": "lens", "at": [2.94, 2.95], "rot": 180, "color": "white", "title": {"tr": "Işık veren gövde", "en": "Lamp body"}, "info": {"tr": "Süt beyazı gövdenin içinde iki ışık ters yönde yan yana durur. Akımın yönü hangisinin yanacağını seçer: bir yönde kırmızı, öbür yönde yeşil.", "en": "In the milky white body two lights stand side by side, each the other way round. The direction of the current chooses which one is on: red one way, green the other."}}
+  ],
+  "limits": {},
+  "guide": [
+    {"text": {"tr": "Uzun bacak 2, kısa bacak 1'dir. Ters takmaktan korkma: öyle de yanar, yalnız renkler yer değiştirir.", "en": "The long leg is 2, the short one 1. Do not worry about the direction: it lights up either way, only the colours change places."}, "pins": ["1", "2"]},
+    {"text": {"tr": "İki pin arasına bağla: pin 9 → 330 Ω → bacak 2, bacak 1 → pin 10. GND'ye gitmez. Tek direnç yeter, çünkü aynı anda yalnız bir renk yanar.", "en": "Connect it between two pins: pin 9 → 330 Ω → leg 2, leg 1 → pin 10. It does not go to GND. One resistor is enough because only one colour is on at a time."}, "pins": ["1", "2"]},
+    {"text": {"tr": "Pin 9 1, pin 10 0 iken kırmızı, tersinde yeşil yanar. İki pin aynıysa LED söner. 5 V'ta akım yaklaşık 8 mA olur.", "en": "With pin 9 at 1 and pin 10 at 0 it is red, the other way round green. While both pins are the same the LED is dark. At 5 V about 8 mA flows."}, "pins": ["1", "2"]},
+    {"text": {"tr": "İki yönü saniyede 100 kez değiştirirsen göz iki rengi karışmış görür. Kırmızı ile yeşil turuncuya benzer.", "en": "If you change the direction 100 times a second the eye sees both colours mixed. Red and green look like orange."}, "pins": ["1", "2"]}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "WP57EGW T-1 3/4 (5 mm) bi-color indicator lamp datasheet, Kingbright (DSAF2642, Rev. V.12A, 20 August 2025)", "url": "https://www.kingbrightusa.com/images/catalog/SPEC/WP57EGW.pdf", "accessed": "2027-01-02"}
+  ],
+  "drawingSource": "Kingbright datasheet, page 1: lens 5 mm, ring 5.9 mm (drawn 5.8 mm), two legs 2.54 mm apart, leg 2 is the longer one; which colour belongs to which direction from the circuit beside it. The small flat edge belongs to the drawing shared by all LEDs. The legs are drawn shorter than they are; the kink stands for the longer leg. Drawn from scratch.",
+  "review": {"state": "checked", "date": "2027-01-02", "open": "The mixed colour in the guide is general knowledge, not from the sheet. Kingbright sells the same body in red and yellow (WP57EYW); its values are others."}
+}

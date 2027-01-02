@@ -1,0 +1,58 @@
+{
+  "format": 1,
+  "id": "crydom/d1d20",
+  "kind": "part",
+  "brand": "Crydom",
+  "name": "D1D20",
+  "title": {"tr": "Doğru akım için katı hal rölesi, 20 A", "en": "Solid state relay for direct current, 20 A"},
+  "category": "driver",
+  "summary": {"tr": "Kartının küçük sinyaliyle 100 V'a kadar doğru akım yüklerini açıp kapatır: motor, pompa, ısıtıcı, LED şerit. İçinde hareketli parça yoktur, tık sesi çıkarmaz ve eskimez. Priz için olan katı hal röleleri doğru akımı kapatamaz; bunun içinde bu yüzden transistör vardır.", "en": "A small signal of your board switches loads for direct current up to 100 V: motors, pumps, heaters, LED strips. Nothing moves inside, so it makes no sound and does not wear out. Solid state relays for the mains cannot switch off direct current; that is why this one has a transistor inside."},
+  "aliases": ["SSR", "DC SSR", "katı hal rölesi", "solid state relay", "SSR-DD", "DC-DC SSR", "röle", "relay", "1-DC", "MOSFET", "izole", "isolated", "24V", "12V"],
+  "size": [45.7, 58.4],
+  "pins": [
+    {"id": "1", "label": "1 (−)", "at": [8.9, 7.6], "kind": "passive", "style": "socket", "side": "top", "functions": ["Load minus"], "notes": [{"level": "caution", "text": {"tr": "Yükün eksisi buraya gelir: kaynağın artısı 2'ye, 1'den yüke, yükten kaynağın eksisine. Yönü karıştırma, yük hiç kapanmaz.", "en": "The load hangs here: plus of its supply to 2, from 1 to the load, from the load to minus of the supply. Do not swap 1 and 2, or the load never goes off."}, "source": "datasheet"}]},
+    {"id": "2", "label": "2 (+)", "at": [36.8, 7.6], "kind": "passive", "style": "socket", "side": "top", "functions": ["Load plus"], "notes": [{"level": "info", "text": {"tr": "Yük kaynağının artısı. En çok 100 V doğru akım.", "en": "The plus of the load supply, 100 V direct current at most."}, "source": "datasheet"}]},
+    {"id": "3", "label": "3 (+)", "at": [35.55, 50.8], "kind": "input", "style": "socket", "side": "bottom", "functions": ["Control plus"], "notes": [{"level": "caution", "text": {"tr": "Kartın çıkış pini. 3,5 V ister; 3,3 V'luk ESP32 ve Pico pini güvenli açmaz, araya bir transistör koyup 5 V ver.", "en": "The output pin of your board. It wants 3.5 V; the 3.3 V pin of an ESP32 or a Pico does not open it for sure, so switch 5 V with a transistor."}, "source": "datasheet"}]},
+    {"id": "4", "label": "4 (−)", "at": [10.15, 50.8], "kind": "passive", "style": "socket", "side": "bottom", "functions": ["Control minus"], "notes": [{"level": "info", "text": {"tr": "Kartın GND pini. Yük tarafına bağlı değildir.", "en": "GND of your board. It is not joined with the load side."}, "source": "datasheet"}]}
+  ],
+  "diodes": [["1", "2"]],
+  "works": {"as": "switches", "pins": {"on": ["3"], "one": ["2"], "other": ["1"]}, "levels": {"up": 3.5, "down": 1, "of": "volts"}, "lights": {"3": ["4", 2200]}, "drive": [{"supply": 5, "high": [[2, 20000]]}], "source": "datasheet", "where": "Output specifications D1D20: maximum on-state resistance 0.1 Ω; input specifications: turn-on 3.5 V, turn-off 1.0 V, 1.6 mA at 5 V"},
+  "drawing": [
+    {"use": "block", "at": [22.85, 29.2], "w": 45.7, "h": 58.4, "tone": "#d9d6cc", "r": 1.6, "height": 19.8},
+    {"use": "mounting-hole", "at": [22.85, 5.45], "d": 4.3},
+    {"use": "mounting-hole", "at": [22.85, 52.95], "d": 4.3},
+    {"use": "block", "id": "label", "at": [22.85, 29.9], "w": 43, "h": 30, "tone": "#eceae3", "r": 0.6, "height": 20, "text": ["D1D20", "100 VDC  20 A", "3.5-32 VDC"], "textColor": "#2a2c2e", "textSize": 3.4, "title": {"tr": "Etiket", "en": "Label"}, "info": {"tr": "Üstte OUTPUT yük tarafı, altta INPUT kumanda tarafıdır. İki taraf birbirine bağlı değildir.", "en": "OUTPUT at the top is the load side, INPUT at the bottom is the control side. The two sides are not joined."}},
+    {"use": "silk-text", "at": [22.85, 17.2], "color": "#2a2c2e", "text": "OUTPUT", "size": 1.9, "weight": 700},
+    {"use": "silk-text", "at": [22.85, 42.6], "color": "#2a2c2e", "text": "INPUT", "size": 1.9, "weight": 700},
+    {"use": "silk-text", "at": [4.6, 18], "color": "#2a2c2e", "text": "− 1", "size": 2.6, "weight": 700},
+    {"use": "silk-text", "at": [41, 18], "color": "#2a2c2e", "text": "2 +", "size": 2.6, "weight": 700},
+    {"use": "silk-text", "at": [4.6, 42], "color": "#2a2c2e", "text": "− 4", "size": 2.6, "weight": 700},
+    {"use": "silk-text", "at": [41, 42], "color": "#2a2c2e", "text": "3 +", "size": 2.6, "weight": 700},
+    {"use": "disc", "id": "screw", "title": {"tr": "Vidalar", "en": "Screws"}, "info": {"tr": "Kablo metal kelepçenin altına sıkışır. Çok akımda gevşek vida ısınır.", "en": "The wire is clamped under the metal. With much current a loose screw gets hot."}, "at": [8.9, 7.6], "d": 8, "tone": "#c9ced2", "height": 22.9, "material": "metal"},
+    {"use": "silk-path", "at": [0, 0], "d": "M6.5 7.6H11.3M8.9 5.199999999999999V10", "width": 0.8, "color": "#6a7077"},
+    {"use": "disc", "at": [36.8, 7.6], "d": 8, "tone": "#c9ced2", "height": 22.9, "material": "metal"},
+    {"use": "silk-path", "at": [0, 0], "d": "M34.4 7.6H39.199999999999996M36.8 5.199999999999999V10", "width": 0.8, "color": "#6a7077"},
+    {"use": "disc", "at": [10.15, 50.8], "d": 7, "tone": "#c9ced2", "height": 22.9, "material": "metal"},
+    {"use": "silk-path", "at": [0, 0], "d": "M7.75 50.8H12.55M10.15 48.4V53.199999999999996", "width": 0.8, "color": "#6a7077"},
+    {"use": "disc", "at": [35.55, 50.8], "d": 7, "tone": "#c9ced2", "height": 22.9, "material": "metal"},
+    {"use": "silk-path", "at": [0, 0], "d": "M33.15 50.8H37.949999999999996M35.55 48.4V53.199999999999996", "width": 0.8, "color": "#6a7077"}
+  ],
+  "limits": {
+    "switchVoltsMax": {"value": 100, "source": "datasheet", "where": "Output specifications, operating voltage D1D20: 0-100 Vdc", "when": {"tr": "Yalnız doğru akım. Prizde kullanılmaz.", "en": "Direct current only. Not for the mains."}},
+    "switchMilliampsMax": {"value": 20000, "source": "datasheet", "where": "Output specifications, maximum load current D1D20: 20 Adc", "when": {"tr": "Kalın bir alüminyum soğutucuya vidalanmışken. Soğutucusuz bunun çok altında kal.", "en": "When it is screwed to a thick aluminium heat sink. Without one stay far below it."}},
+    "forwardVolts": {"value": 1, "source": "datasheet", "where": "Page 2: output polarity must be observed. The sheet names no value for the diode inside the MOSFET; 1 V is the usual one", "when": {"tr": "1 ile 2 ters bağlanırsa akım, transistörün içindeki diyottan hep geçer. Değer bizim tahminimiz.", "en": "With 1 and 2 swapped the current always passes through the diode inside the transistor. The value is our guess."}},
+    "inputHighVoltsMin": {"value": 3.5, "source": "datasheet", "where": "Input specifications, turn-on voltage, max 3.5 Vdc", "when": {"tr": "3 ile 4 arasında.", "en": "Between 3 and 4."}},
+    "ioVoltsMax": {"value": 32, "source": "datasheet", "where": "Input specifications, control voltage range 3.5-32 Vdc", "when": {"tr": "3 ile 4 arasında üst sınır.", "en": "The upper edge between 3 and 4."}}
+  },
+  "guide": [
+    {"text": {"tr": "Kumanda tarafı: kartın pini 3'e, GND'si 4'e. 5 V'ta pinden yalnız 1,6 mA çeker.", "en": "Control side: the pin of your board to 3, its GND to 4. At 5 V it takes only 1.6 mA from the pin."}, "pins": ["3", "4"]},
+    {"text": {"tr": "Yük tarafı: kaynağın artısı 2'ye, 1'den yükün artısına, yükün eksisi kaynağın eksisine.", "en": "Load side: plus of the supply to 2, from 1 to the plus of the load, minus of the load to the minus of the supply."}, "pins": ["1", "2"]},
+    {"text": {"tr": "Motor, röle ya da bobin açıyorsan yükün uçlarına ters yönde bir diyot koy, çizgili ucu artıya. Yoksa kapanırken çıkan sıçrama röleyi bozar.", "en": "For a motor, a relay or a coil put a diode across the load, its ring towards plus. Otherwise the kick at switching off breaks the relay."}, "pins": ["1", "2"]},
+    {"text": {"tr": "20 mA'den az çeken yüklerde kullanma ve 1 A'in üstünde soğutucuya vidala.", "en": "Do not use it for loads below 20 mA, and above 1 A screw it to a heat sink."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "Series 1-DC solid state relays, 7-40 Amp, 0-500 Vdc, DC output, Crydom (Rev. 111003)", "url": "https://www.artisantg.com/info/crydom_1dc_datasheet.pdf", "accessed": "2027-01-02"}
+  ],
+  "drawingSource": "Dimension drawing on page 2: 45.7 x 58.4 x 22.9 mm, load screws 27.9 mm apart, control screws 25.4 mm apart, rows 43.2 mm apart, holes 4.3 mm and 47.5 mm apart. Drawn from scratch, without the name of the maker.",
+  "review": {"state": "checked", "date": "2027-01-02", "open": "The 1 V of the diode inside is not in the sheet. The voltage at the output follows from the largest resistance; the sheet names a drop of 2.1 V at full load. Not calculated: the heat, the current of 0.3 mA that still flows while it is off, and the milliseconds it takes to switch. That 1 A is safe without a heat sink is our careful guess."}
+}

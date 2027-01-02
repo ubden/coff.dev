@@ -1,5 +1,6 @@
 import { after, listed, mode, printing, takes, write } from '../core.ts';
 import { OwnChip } from '../devices/own.ts';
+import { Pcf8574 } from '../devices/store-pins.ts';
 import { Hd44780, TextDisplay } from '../devices/text.ts';
 import { fromBytes } from '../lex.ts';
 import type { Functions, Library } from '../library.ts';
@@ -218,19 +219,24 @@ class Pins extends Lcd {
     if (!d) return;
     if (this.asked) this.fits(m, d);
     else m.world.note('lcd begin', 'setup içinde lcd.begin(16, 2); yok. Onsuz ekranın yalnız üst satırı çalışır.', 'lcd.begin(16, 2); is missing in setup. Without it only the upper row of the display works.');
-    const { knob, knobVolts: volts } = d;
-    if (knob !== undefined && !d.clear)
-      m.world.note(
-        'lcd contrast',
-        volts === undefined
-          ? `Yazı görünmüyor, çünkü ekranın ${knob} ucu boşta. 10 kΩ potansiyometrenin orta bacağına bağla; öteki iki bacağı 5 V ve GND'ye gider.`
-          : `Yazı görünmüyor, çünkü ekranın ${knob} ucunda ${volts.toFixed(1).replace('.', ',')} V var. Potansiyometreyi, orada 0,5 V kadar kalana dek çevir.`,
-        volts === undefined
-          ? `The text cannot be seen because ${knob} of the display is open. Connect it to the middle leg of a 10 kΩ potentiometer; the two other legs go to 5 V and GND.`
-          : `The text cannot be seen because there are ${volts.toFixed(1)} V at ${knob} of the display. Turn the potentiometer until about 0.5 V are left there.`,
-      );
+    pale(m, d, 'Potansiyometreyi', 'Turn the potentiometer');
     if (d.lamp === 'open') m.world.note('lcd light', 'Ekranın arka ışığı bağlı değil, bu yüzden yazı zor okunur. A ucunu 220 Ω dirençle 5 V\'a, K ucunu GND\'ye bağla.', 'The light behind the display is not connected, so the text is hard to read. Connect A to 5 V through a 220 Ω resistor and K to GND.');
   }
+}
+
+/** Says what to do when the letters are there and nobody can see them. */
+function pale(m: Machine, d: Hd44780, screw: string, turn: string): void {
+  const { knob, knobVolts: volts } = d;
+  if (knob === undefined || d.clear) return;
+  m.world.note(
+    'lcd contrast',
+    volts === undefined
+      ? `Yazı görünmüyor, çünkü ekranın ${knob} ucu boşta. 10 kΩ potansiyometrenin orta bacağına bağla; öteki iki bacağı 5 V ve GND'ye gider.`
+      : `Yazı görünmüyor, çünkü ekranın ${knob} ucunda ${volts.toFixed(1).replace('.', ',')} V var. ${screw}, orada 0,5 V kadar kalana dek çevir.`,
+    volts === undefined
+      ? `The text cannot be seen because ${knob} of the display is open. Connect it to the middle leg of a 10 kΩ potentiometer; the two other legs go to 5 V and GND.`
+      : `The text cannot be seen because there are ${volts.toFixed(1)} V at ${knob} of the display. ${turn} until about 0.5 V are left there.`,
+  );
 }
 
 /** Bits of the chip on the back, as nearly all of these boards are wired. */
@@ -305,6 +311,13 @@ class Backpack extends Lcd {
     const { sda } = theWire(m).of(m);
     const all = [...new Set(sda === undefined ? [] : m.world.bus.at(sda).flatMap(({ device }) => (device instanceof TextDisplay ? [device] : [])))];
     if (all.length === 1) this.fits(m, all[0]!);
+    // A display of its own can hang on the small board. Its enable pin is the third of the chip.
+    for (const { device } of sda === undefined ? [] : m.world.bus.at(sda))
+      for (const { device: d } of device instanceof Pcf8574 ? device.behind(2) : [])
+        if (d instanceof Hd44780) {
+          this.fits(m, d);
+          pale(m, d, 'Arkasındaki kartın vidasını', 'Turn the screw of the board on its back');
+        }
     if (!this.light) m.world.note('lcd backlight', 'Ekranın ışığı kapalı, bu yüzden yazı zor okunur. setup içinde lcd.init(); satırından sonra lcd.backlight(); yaz.', 'The light of the display is off, so the text is hard to read. Write lcd.backlight(); behind lcd.init(); in setup.');
   }
 

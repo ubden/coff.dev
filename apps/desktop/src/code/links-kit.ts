@@ -1,4 +1,4 @@
-import type { Item, Text } from '@coff/catalog';
+import type { Item, OnBoard, Text } from '@coff/catalog';
 import type { Placed } from '@coff/project';
 import { LIBRARIES, type Ask, type Board } from '@coff/sketch';
 import type { Does, Hang, OnBus, Spot } from './links-desk.ts';
@@ -16,10 +16,12 @@ export interface Part {
   on: { spot: Spot; hang: Hang }[];
   bus?: OnBus;
   /** It is a piece of the board itself. */
-  own?: 'light' | 'color' | 'button' | 'aboard';
+  own?: 'light' | 'color' | 'button' | 'aboard' | 'chip';
   /** `aboard`: which one it is, and what it is for. */
   key?: string;
   about?: Text;
+  /** `chip`: the one on the board that it is. */
+  chip?: OnBoard;
 }
 
 export interface Act {
@@ -61,7 +63,7 @@ export class Names {
   #taken(name: string): boolean {
     let words = WORDS.get(this.read);
     if (!words) WORDS.set(this.read, (words = new Set(this.read.source.match(/[\p{L}_][\p{L}\p{N}_]*/gu))));
-    return words.has(name) || this.#new.has(name) || KEPT.has(name);
+    return words.has(name) || this.#new.has(name) || KEPT.has(name) || name in this.read.desk.board.macros;
   }
 
   fresh(base: string): string {

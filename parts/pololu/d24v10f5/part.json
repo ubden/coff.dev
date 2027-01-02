@@ -45,7 +45,8 @@
     "supplyVoltsMin": {"value": 5.1, "source": "specs", "where": "Specs, notes: 5.1 V for small loads, rising to 5.8 V at 1 A output", "when": {"tr": "Küçük yükler için; 1 A çekerken 5,8 V gerekir. 6 V'un altına inme.", "en": "For small loads; at 1 A 5.8 V are needed. Stay above 6 V."}},
     "supplyVoltsMax": {"value": 36, "source": "product", "where": "Features, input voltage up to 36 V", "when": {"tr": "Üst sınır. 20 V'tan yüksek bir kaynağı taktığın anda oluşan kısa gerilim tepesi bunu aşabilir.", "en": "The upper edge. The short voltage peak when you plug in a supply above 20 V can go over it."}},
     "dropoutVolts": {"value": 0.1, "source": "specs", "where": "Specs, notes: 5.1 V for small loads, rising to 5.8 V at 1 A output", "when": {"tr": "Küçük yükler için, 5 V'luk çıkışa göre. 1 A'de 0,8 V olur.", "en": "For small loads, against the 5 V of the output. It is 0.8 V at 1 A."}},
-    "railMilliampsMax": {"value": 1000, "source": "product", "where": "Features, maximum output current 1 A", "when": {"tr": "En çok. Çalışırken parmağını yakacak kadar ısınabilir, dokunma.", "en": "At most. At work it can get hot enough to burn you, do not touch it."}}
+    "railMilliampsMax": {"value": 1000, "source": "product", "where": "Features, maximum output current 1 A", "when": {"tr": "En çok. Çalışırken parmağını yakacak kadar ısınabilir, dokunma.", "en": "At most. At work it can get hot enough to burn you, do not touch it."}},
+    "efficiencyPercent": {"value": 86, "source": "product", "where": "Description: typical efficiency 80 to 93 %", "when": {"tr": "Sayfa %80 ile %93 arasını yazar, bu değer ortasıdır. Çok küçük akımda verim düşer.", "en": "The page names 80 to 93 %, this value is the middle. With a very small current it is less."}}
   },
   "guide": [
     {"text": {"tr": "7,4 V pil yuvasının ya da 9 V ile 12 V arası bir adaptörün artısını VIN'e, eksisini GND'ye bağla. Önce artıyı eksiyi multimetreyle ölç.", "en": "Connect the plus of a 7.4 V battery holder or of a 9 V to 12 V adapter to VIN and the minus to GND. Check plus and minus with a multimeter first."}, "pins": ["VIN", "GND"]},
@@ -61,7 +62,7 @@
   "drawingSource": "Board 0.5 x 0.7 inch, holes and the places of all parts: Pololu dimension diagram. Colours: photos on the product page. Drawn from scratch, without the logo; the names of the pins are printed on the underside.",
   "review": {
     "state": "checked",
-    "date": "2027-01-01",
+    "date": "2027-01-02",
     "open": "PG stays without a voltage in the calculation. The drop-out is the one for a small load, it does not grow with the load there. The calculation takes 90 % as the share of the power that comes out; the page shows 80 % to 93 %."
   }
 }

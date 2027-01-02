@@ -1,6 +1,6 @@
 import { itemLights, limitOf, type Item } from '@coff/catalog';
 import { supplyLight } from './faces.ts';
-import { boardOfCable, hasContacts, isFed, isFlat, isHigh, isPulse, isTwoWay, type AllHands, type Hands, type Items, type PinHand, type PinSource, type PinState, type Project, type Solved } from '@coff/project';
+import { boardOfCable, hasContacts, isFed, isFlat, isHigh, isPulse, isTwoWay, litFrom, readLight, type AllHands, type Hands, type Items, type PinHand, type PinSource, type PinState, type Project, type Solved } from '@coff/project';
 
 /** Slower than this the eye sees the light go on and off. */
 const FLICKERS = 25;
@@ -25,9 +25,11 @@ export function powerSource(project: Project, items: Items, hands: AllHands, sol
       const light = supplyLight(item, placed.get(uid)!, pin, mean);
       if (light) return light;
     }
-    if (pin === 'lit' && !item.pins.some((x) => x.id === 'A')) return mixed(COLOURS.map((id) => brightness(solved.light(uid, id) ?? 0)));
-    const amps = solved.light(uid, pin === 'lit' ? 'A' : pin);
-    if (amps !== undefined) return { on: amps > LIT_AMPS, level: brightness(amps), ...voltsOf(mean.volts(uid, pin)) };
+    const one = pin === 'lit' && item.pins.some((x) => x.id === 'A') ? 'A' : pin;
+    const light = readLight((key) => solved.light(uid, key), one);
+    const least = Math.min(LIT_AMPS, litFrom(item));
+    if (light?.parts || one === 'lit') return mixed((light?.parts ?? [0]).map((amps) => brightness(amps, least)));
+    if (light) return { on: light.amps > least, level: brightness(light.amps, least), ...voltsOf(mean.volts(uid, pin)) };
     const p = item.pins.find((x) => x.id === pin);
     const volts = solved.volts(uid, pin);
     const asked = item.kind === 'board' && !runs(uid) ? undefined : hands.get(uid)?.pins?.[pin];
@@ -50,10 +52,9 @@ export function powerSource(project: Project, items: Items, hands: AllHands, sol
 }
 
 const LIT_AMPS = 1e-4;
-const brightness = (amps: number): number => (amps > LIT_AMPS ? Math.min(1, Math.sqrt(amps / 0.01)) : 0);
+const brightness = (amps: number, least: number): number => (amps > least ? Math.min(1, Math.sqrt(amps / 0.01)) : 0);
 
-/** The legs of a part with three lights in one lens, and what the eye makes of them together. */
-const COLOURS = ['R', 'G', 'B'];
+/** What the eye makes of two or three colors in one lens. */
 function mixed(levels: readonly number[]): PinState {
   const level = Math.max(...levels);
   return { on: level > 0, level, ...(level && { color: levels.reduce((color, l) => color * 256 + Math.round((l / level) * 255), 0) }) };
@@ -67,6 +68,15 @@ function isClosed(hand: Hands | undefined, item: Item, name: string): boolean {
 }
 
 const voltsOf = (volts: number | undefined): { volts?: number } => (volts === undefined ? {} : { volts });
+
+/** Fields of a touch sensor with a finger on them. */
+export const fieldsOf = (mine: Hands | undefined, sense: string): readonly number[] => (mine?.fingers?.length ? mine.fingers : mine?.sense?.[sense] ? [mine.sense[sense]] : []);
+/** Puts a finger on a field or takes it away. The others stay. */
+export function withField(hands: AllHands, uid: string, sense: string, field: number, down: boolean): AllHands {
+  const mine = hands.get(uid);
+  const fingers = [...fieldsOf(mine, sense).filter((f) => f !== field), ...(down ? [field] : [])];
+  return withHands(hands, uid, { fingers, sense: { ...mine?.sense, [sense]: fingers.at(-1) ?? 0 } });
+}
 
 export const withHands = (hands: AllHands, uid: string, change: Partial<Hands>): AllHands => new Map(hands).set(uid, { ...hands.get(uid), ...change });
 

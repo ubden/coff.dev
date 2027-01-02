@@ -1,0 +1,46 @@
+{
+  "format": 1,
+  "id": "kingbright/sc36-11",
+  "kind": "part",
+  "brand": "Kingbright",
+  "name": "SC36-11EWA",
+  "title": {"tr": "Küçük tek haneli gösterge, ortak eksi (SC36-11EWA)", "en": "Small single digit display, common minus (SC36-11EWA)"},
+  "category": "display",
+  "summary": {"tr": "Serçe parmağının tırnağı kadar bir rakam, 9 mm yüksek. Her çubuğun kendi bacağı vardır, tarama gerekmez. Gövdesi çok dardır: yan yana dizip istediğin kadar haneli bir sayaç kurabilirsin.", "en": "A digit as small as the nail of your little finger, 9 mm high. Each bar has its own leg, so nothing has to be scanned. The body is very narrow: put some side by side for a counter with as many digits as you like."},
+  "aliases": ["7 segment", "seven segment", "yedi parçalı gösterge", "rakam ekranı", "ortak katot", "common cathode", "tek haneli", "single digit", "SC36-11", "SC36-11EWA", "0.36 inch", "9.14 mm", "küçük", "small"],
+  "size": [7.5, 14],
+  "pins": [
+    {"id": "K1", "label": "−", "at": [1.21, 1.92], "kind": "passive", "style": "lead", "side": "left", "functions": ["Common minus"], "notes": [{"level": "info", "text": {"tr": "Sekiz ışığın ortak eksisi. GND'ye bağlanır. İçeride öbür − bacağıyla birdir, birini bağlaman yeter.", "en": "The shared minus of all eight lights. It goes to GND. Inside it is the same wire as the other − leg; connecting one of them is enough."}, "source": "datasheet"}]},
+    {"id": "f", "at": [1.21, 4.46], "kind": "passive", "style": "lead", "side": "left", "notes": [{"level": "caution", "text": {"tr": "Sol üstteki çubuk. Kendi direnciyle bağla: pin → 330 Ω → f.", "en": "The bar at the upper left. Connect it with its own resistor: pin → 330 Ω → f."}, "source": "datasheet"}]},
+    {"id": "g", "at": [1.21, 7], "kind": "passive", "style": "lead", "side": "left", "notes": [{"level": "caution", "text": {"tr": "Ortadaki çubuk. Kendi direnciyle bağla: pin → 330 Ω → g.", "en": "The bar in the middle. Connect it with its own resistor: pin → 330 Ω → g."}, "source": "datasheet"}]},
+    {"id": "e", "at": [1.21, 9.54], "kind": "passive", "style": "lead", "side": "left", "notes": [{"level": "caution", "text": {"tr": "Sol alttaki çubuk. Kendi direnciyle bağla: pin → 330 Ω → e.", "en": "The bar at the lower left. Connect it with its own resistor: pin → 330 Ω → e."}, "source": "datasheet"}]},
+    {"id": "d", "at": [1.21, 12.08], "kind": "passive", "style": "lead", "side": "left", "notes": [{"level": "caution", "text": {"tr": "Alttaki çubuk. Kendi direnciyle bağla: pin → 330 Ω → d.", "en": "The bar at the bottom. Connect it with its own resistor: pin → 330 Ω → d."}, "source": "datasheet"}]},
+    {"id": "a", "at": [6.29, 1.92], "kind": "passive", "style": "lead", "side": "right", "notes": [{"level": "caution", "text": {"tr": "Üstteki çubuk. Kendi direnciyle bağla: pin → 330 Ω → a.", "en": "The bar at the top. Connect it with its own resistor: pin → 330 Ω → a."}, "source": "datasheet"}]},
+    {"id": "b", "at": [6.29, 4.46], "kind": "passive", "style": "lead", "side": "right", "notes": [{"level": "caution", "text": {"tr": "Sağ üstteki çubuk. Kendi direnciyle bağla: pin → 330 Ω → b.", "en": "The bar at the upper right. Connect it with its own resistor: pin → 330 Ω → b."}, "source": "datasheet"}]},
+    {"id": "c", "at": [6.29, 7], "kind": "passive", "style": "lead", "side": "right", "notes": [{"level": "caution", "text": {"tr": "Sağ alttaki çubuk. Kendi direnciyle bağla: pin → 330 Ω → c.", "en": "The bar at the lower right. Connect it with its own resistor: pin → 330 Ω → c."}, "source": "datasheet"}]},
+    {"id": "DP", "at": [6.29, 9.54], "kind": "passive", "style": "lead", "side": "right", "optional": true, "notes": [{"level": "caution", "text": {"tr": "Sağ alttaki nokta. Kendi direnciyle bağla: pin → 330 Ω → DP.", "en": "The dot. Connect it with its own resistor: pin → 330 Ω → DP."}, "source": "datasheet"}]},
+    {"id": "K2", "label": "−", "at": [6.29, 12.08], "kind": "passive", "style": "lead", "side": "right", "functions": ["Common minus"], "optional": true, "notes": [{"level": "info", "text": {"tr": "Sekiz ışığın ortak eksisi. GND'ye bağlanır. İçeride öbür − bacağıyla birdir, birini bağlaman yeter.", "en": "The shared minus of all eight lights. It goes to GND. Inside it is the same wire as the other − leg; connecting one of them is enough."}, "source": "datasheet"}]}
+  ],
+  "joined": [["K1", "K2"]],
+  "leds": [["a", "K1"], ["b", "K1"], ["c", "K1"], ["d", "K1"], ["e", "K1"], ["f", "K1"], ["g", "K1"], ["DP", "K1"]],
+  "drawing": [
+    {"use": "digits", "id": "display", "by": "pin", "at": [3.75, 7], "count": 1, "w": 7.5, "h": 14, "digit": [4.5, 9.14], "pitch": 7.5, "tone": "#7d858c", "off": "#f1f2ee", "height": 8.5, "title": {"tr": "Rakam", "en": "The digit"}, "info": {"tr": "Çubukların harfleri üstten başlar ve saat yönünde gider: a üstte, b ve c sağda, d altta, e ve f solda, g ortada. 10 bacak gövdenin altındadır.", "en": "The letters of the bars start at the top and go clockwise: a at the top, b and c on the right, d at the bottom, e and f on the left, g in the middle. The 10 legs are under the body."}}
+  ],
+  "limits": {
+    "forwardVolts": {"value": 1.9, "source": "datasheet", "where": "page 2, Electrical / Optical Characteristics, forward voltage at 10 mA, typical (max 2.3 V)", "when": {"tr": "Her çubuk için tipik değer, 10 mA'de.", "en": "Typical value for each bar at 10 mA."}},
+    "forwardMilliampsMax": {"value": 30, "source": "datasheet", "where": "page 2, Absolute Maximum Ratings, DC forward current", "when": {"tr": "Tek çubuk için kesin üst sınırdır, 25 °C'de, sürekli yanarken.", "en": "The absolute upper edge for one bar at 25 °C while it is on all the time."}},
+    "pulseMilliampsMax": {"value": 160, "source": "datasheet", "where": "page 2, Absolute Maximum Ratings, peak forward current, 1/10 duty cycle, 0.1 ms pulse width", "when": {"tr": "Tek çubuk için kesin üst sınırdır: zamanın en çok onda birinde ve 0,1 milisaniyelik darbelerde.", "en": "The absolute upper edge for one bar: at most a tenth of the time and in pulses of 0.1 milliseconds."}},
+    "reverseVoltsMax": {"value": 5, "source": "datasheet", "where": "page 2, Absolute Maximum Ratings, reverse voltage", "when": {"tr": "Tek çubuk için kesin üst sınırdır, 25 °C'de.", "en": "The absolute upper edge for one bar at 25 °C."}}
+  },
+  "guide": [
+    {"text": {"tr": "Nokta sağ altta olsun. Sol sütun yukarıdan aşağıya: −, f, g, e, d. Sağ sütun yukarıdan aşağıya: a, b, c, DP, −.", "en": "Turn it so that the dot is at the lower right. Left column from top to bottom: −, f, g, e, d. Right column from top to bottom: a, b, c, DP, −."}, "pins": ["K1", "f", "g", "e", "d", "a", "b", "c", "DP", "K2"]},
+    {"text": {"tr": "İki bacak sütunu arasında yalnız 5,08 mm vardır. Breadboard'un orta oluğu 7,62 mm olduğu için gösterge oraya oturmaz, bir yarıya takılırsa bacakları kısa devre olur. Delikli plaketle ya da dişi uçlu jumper tellerle bağla.", "en": "The two columns of legs are only 5.08 mm apart. The gap in the middle of a breadboard is 7.62 mm wide, so the display does not fit across it, and within one half its legs would be joined. Use a perforated board or jumper wires with sockets."}},
+    {"text": {"tr": "İki − bacağından birini GND'ye bağla.", "en": "Connect one of the two − legs to GND."}, "pins": ["K1"]},
+    {"text": {"tr": "Yedi çubuğun her birini kendi direnciyle bir pine bağla: pin → 330 Ω → bacak. 5 V'ta her çubuktan (5 − 1,9) ÷ 330 = yaklaşık 9 mA geçer. Çubuk, pini 1 olunca yanar.", "en": "Connect each of the seven bars to a pin with its own resistor: pin → 330 Ω → leg. At 5 V about (5 − 1.9) ÷ 330 = 9 mA flows through each bar. A bar is on while its pin is 1."}, "pins": ["a", "b", "c", "d", "e", "f", "g"]}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "SC36-11EWA 9.14 mm (0.36 inch) single digit numeric display datasheet, Kingbright (DSAP8404, Rev. V.1A, 11 March 2020)", "url": "https://www.kingbrightusa.com/images/catalog/SPEC/SC36-11EWA.pdf", "accessed": "2027-01-02"}
+  ],
+  "drawingSource": "Kingbright datasheet, page 1: body 7.5 x 14 mm, 8.5 mm deep, digit 9.14 mm high and 4.82 mm wide, two columns of five legs 5.08 mm apart, grid 2.54 mm; leg numbers from the circuit beside it; gray face with white bars. The legs sit under the body, the pins show where they are. Drawn from scratch.",
+  "review": {"state": "checked", "date": "2027-01-02", "open": "Only the red EWA version was read; other colours have other voltages. The gap of 7.62 mm is that of the breadboards in this catalogue."}
+}

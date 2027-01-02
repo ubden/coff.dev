@@ -39,12 +39,13 @@ describe('sensors whose voltage follows what is around them', () => {
 
   it('the gas sensor MQ-2 passes its limit at 1000 parts in a million', () => {
     const b = alone('generic/mq-2-module', ['VCC', 'GND'], ['AO', 'DO']);
+    b.setHands(new Map([['s', { warm: true }]]));
     b.run(0.001);
     // Clean air, as long as nobody changes anything.
-    expect(volts(b, 'AO')).toBeCloseTo(0.3, 1);
+    expect(volts(b, 'AO')).toBeCloseTo(0.1, 1);
     expect(volts(b, 'DO')).toBeCloseTo(5, 1);
     feel(b, { gas: 1000 });
-    expect(volts(b, 'AO')).toBeCloseTo(3.05, 1);
+    expect(volts(b, 'AO')).toBeCloseTo(1.25, 1);
     expect(volts(b, 'DO')).toBeLessThan(0.1);
   });
 
@@ -115,7 +116,13 @@ describe('sensors that notice something', () => {
   });
 
   describe('motion sensor HC-SR501', () => {
-    const desk = () => alone('generic/hc-sr501', ['VCC', 'GND'], ['OUT']);
+    const desk = () => {
+      const b = alone('generic/hc-sr501', ['VCC', 'GND'], ['OUT']);
+      // Its restless first minute has tests of its own.
+      b.setHands(new Map([['s', { warm: true }]]));
+      b.run(0.001);
+      return b;
+    };
     const sees = (b: Bench) => volts(b, 'OUT') > 3;
 
     it('gives 3.3 V and keeps it for 3 seconds after the movement', () => {

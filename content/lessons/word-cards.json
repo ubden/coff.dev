@@ -1,0 +1,248 @@
+{
+ "id": "word-cards",
+ "order": 920,
+ "minutes": 20,
+ "topic": "displays",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Kelime kartları",
+  "en": "Word cards"
+ },
+ "summary": {
+  "tr": "Cebine sığan bir kelime defteri: bildiğin kart gider, bilmediğin yine gelir.",
+  "en": "A word trainer that fits in your pocket: a card you know goes away, a card you do not know comes back."
+ },
+ "project": {
+  "format": 1,
+  "name": "Word cards",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "lcd",
+    "item": "waveshare/rp2040-lcd-0-96",
+    "at": [
+     18.15,
+     1
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "key",
+    "item": "generic/push-button-6mm",
+    "at": [
+     65.53,
+     22.99
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "a20"
+    ],
+    "to": [
+     "bb",
+     "a25"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "j18"
+    ],
+    "to": [
+     "bb",
+     "j27"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Kartı tak",
+    "en": "Plug in the board"
+   },
+   "text": {
+    "tr": "Kartın iki sıra bacağı, ortadaki oluğun iki yanına gelir. Ekran kartın kendi üstündedir, ona kablo gerekmez.",
+    "en": "The two rows of legs go on both sides of the groove in the middle. The display sits on the board itself and needs no wires."
+   },
+   "pins": [
+    [
+     "lcd",
+     "GP0"
+    ],
+    [
+     "lcd",
+     "GP15"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Bir düğme ekle",
+    "en": "Add a button"
+   },
+   "text": {
+    "tr": "Düğmenin bir bacağı GP15'e, öbürü GND'ye gider. Basınca GP15 0 olur, basmayınca çipin içindeki direnç onu 1'de tutar.",
+    "en": "One leg of the button goes to GP15, the other to GND. A press makes GP15 0; without one a resistor inside the chip keeps it at 1."
+   },
+   "pins": [
+    [
+     "key",
+     "1"
+    ],
+    [
+     "key",
+     "4"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Çalış",
+    "en": "Learn"
+   },
+   "text": {
+    "tr": "Mavi kart sorar. Düğmeye bas, arkası yeşil gelir. Bildiysen kısa bas, kart gider. Bilmediysen yarım saniyeden uzun bas, kart sona geçer.",
+    "en": "A blue card asks. Press the button and its green back comes up. Short press: you knew it and the card goes away. Press for more than half a second and the card goes to the end of the pile."
+   },
+   "pins": [
+    [
+     "key",
+     "1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Kendi kelimelerin",
+    "en": "Your own words"
+   },
+   "text": {
+    "tr": "CARDS listesine kendi kelimelerini yaz. Bu yazı tipinde ı, ş ve ğ yoktur, onların yerine i, s ve g yaz.",
+    "en": "Write your own words into the list CARDS. The font of this library has plain letters only, so leave accents out."
+   }
+  }
+ ],
+ "code": {
+  "tr": "#include <SPI.h>\n#include <Adafruit_GFX.h>\n#include <Adafruit_ST7735.h>\n\nconst int BUTTON_PIN = 15;\nconst int LIGHT_PIN = 25;              // ekranın ışığı\nAdafruit_ST7735 tft(&SPI1, 9, 8, 12);  // CS, DC, RST\n\nconst char *CARDS[][2] = {\n  {\"ekmek\", \"bread\"}, {\"su\", \"water\"}, {\"elma\", \"apple\"}, {\"deniz\", \"sea\"},\n};\nconst int COUNT = 4;\n\nint pile[COUNT];   // desteye kalan kartlar, sıradaki en başta\nint left = COUNT;\n\nvoid show(const char *words, uint16_t colour) {\n  tft.fillScreen(colour);\n  tft.setTextSize(3);\n  tft.setCursor((160 - strlen(words) * 18) / 2, 22);  // ortaya\n  tft.print(words);\n  tft.setTextSize(1);\n  tft.setCursor(4, 68);\n  tft.print(\"Kalan kart: \");\n  tft.print(left);\n}\n\n// Basılıp bırakılmasını bekler, ne kadar basıldığını söyler.\nunsigned long press() {\n  while (digitalRead(BUTTON_PIN) == HIGH) delay(5);\n  unsigned long start = millis();\n  while (digitalRead(BUTTON_PIN) == LOW) delay(5);\n  delay(20);\n  return millis() - start;\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(BUTTON_PIN, INPUT_PULLUP);\n  pinMode(LIGHT_PIN, OUTPUT);\n  digitalWrite(LIGHT_PIN, HIGH);\n  SPI1.setSCK(10);\n  SPI1.setTX(11);\n  tft.initR(INITR_MINI160x80_PLUGIN);  // bu cam renkleri ters ister\n  tft.setRotation(3);\n  tft.setTextColor(ST77XX_WHITE);\n  for (int i = 0; i < COUNT; i++) pile[i] = i;\n}\n\nvoid loop() {\n  if (left == 0) {\n    show(\"Bitti\", ST77XX_BLACK);\n    press();\n    left = COUNT;\n  }\n\n  int card = pile[0];\n  show(CARDS[card][0], ST77XX_BLUE);\n  press();\n  show(CARDS[card][1], 0x0400);        // koyu yeşil\n  bool knew = press() < 500;\n\n  for (int i = 1; i < left; i++) pile[i - 1] = pile[i];\n  if (knew) left--;\n  else pile[left - 1] = card;\n  Serial.println(knew ? \"Bildin\" : \"Yine gelecek\");\n}\n",
+  "en": "#include <SPI.h>\n#include <Adafruit_GFX.h>\n#include <Adafruit_ST7735.h>\n\nconst int BUTTON_PIN = 15;\nconst int LIGHT_PIN = 25;              // the light of the display\nAdafruit_ST7735 tft(&SPI1, 9, 8, 12);  // CS, DC, RST\n\nconst char *CARDS[][2] = {\n  {\"bread\", \"pan\"}, {\"water\", \"agua\"}, {\"apple\", \"manzana\"}, {\"sea\", \"mar\"},\n};\nconst int COUNT = 4;\n\nint pile[COUNT];   // the cards that are left, the next one first\nint left = COUNT;\n\nvoid show(const char *words, uint16_t colour) {\n  tft.fillScreen(colour);\n  tft.setTextSize(3);\n  tft.setCursor((160 - strlen(words) * 18) / 2, 22);  // in the middle\n  tft.print(words);\n  tft.setTextSize(1);\n  tft.setCursor(4, 68);\n  tft.print(\"Cards left: \");\n  tft.print(left);\n}\n\n// Waits for a press and tells how long it was.\nunsigned long press() {\n  while (digitalRead(BUTTON_PIN) == HIGH) delay(5);\n  unsigned long start = millis();\n  while (digitalRead(BUTTON_PIN) == LOW) delay(5);\n  delay(20);\n  return millis() - start;\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(BUTTON_PIN, INPUT_PULLUP);\n  pinMode(LIGHT_PIN, OUTPUT);\n  digitalWrite(LIGHT_PIN, HIGH);\n  SPI1.setSCK(10);\n  SPI1.setTX(11);\n  tft.initR(INITR_MINI160x80_PLUGIN);  // this glass wants its colours inverted\n  tft.setRotation(3);\n  tft.setTextColor(ST77XX_WHITE);\n  for (int i = 0; i < COUNT; i++) pile[i] = i;\n}\n\nvoid loop() {\n  if (left == 0) {\n    show(\"Done\", ST77XX_BLACK);\n    press();\n    left = COUNT;\n  }\n\n  int card = pile[0];\n  show(CARDS[card][0], ST77XX_BLUE);\n  press();\n  show(CARDS[card][1], 0x0400);        // dark green\n  bool knew = press() < 500;\n\n  for (int i = 1; i < left; i++) pile[i - 1] = pile[i];\n  if (knew) left--;\n  else pile[left - 1] = card;\n  Serial.println(knew ? \"You knew it\" : \"It will come back\");\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Kelimeler elektriği kesince neden baştan başlıyor?",
+    "en": "Why do the cards start again when the power goes off?"
+   },
+   "answer": {
+    "tr": "Deste RAM'de durur, RAM elektriksiz her şeyi unutur. Flash belleğe yazarsan (EEPROM kütüphanesi) kaldığın yerden sürer.",
+    "en": "The pile is in RAM, which forgets everything without power. Write it to flash (library EEPROM) and it goes on where you were."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 1,
+   "drawn": {
+    "lcd": [
+     5,
+     12
+    ]
+   }
+  },
+  {
+   "hold": {
+    "key": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "key": {}
+   },
+   "run": 0.2,
+   "changed": [
+    "lcd"
+   ],
+   "unsaid": "knew"
+  },
+  {
+   "hold": {
+    "key": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "key": {}
+   },
+   "run": 0.2,
+   "said": "You knew it",
+   "changed": [
+    "lcd"
+   ]
+  },
+  {
+   "hold": {
+    "key": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "key": {}
+   },
+   "run": 0.2,
+   "changed": [
+    "lcd"
+   ]
+  },
+  {
+   "hold": {
+    "key": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.8
+  },
+  {
+   "hold": {
+    "key": {}
+   },
+   "run": 0.2,
+   "said": "It will come back",
+   "changed": [
+    "lcd"
+   ]
+  }
+ ]
+}

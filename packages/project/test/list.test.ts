@@ -25,6 +25,12 @@ describe('lists of a circuit', () => {
     expect([settingsOf(item, undefined, 'tr'), settingsOf(item, { address: '0x71' }, 'tr'), settingsOf(item, { address: '0x71' }, 'en')]).toEqual([[], ['adres 0x71'], ['address 0x71']]);
   });
 
+  it('keeps the capitals of units and names', () => {
+    const label = (word: string) => ({ tr: word, en: word });
+    const item = { ...catalogue.get('led')!, props: { amps: { type: 'choice', label: label('Amps'), default: '1', options: [{ value: '1', label: label('500 mA') }, { value: '2', label: label('Red') }, { value: '3', label: label('GND (0x3C)') }] } } } as unknown as Item;
+    expect(['1', '2', '3'].map((amps) => settingsOf(item, { amps }, 'en')[0])).toEqual(['500 mA', 'red', 'GND (0x3C)']);
+  });
+
   it('writes each wire with both ends', () => {
     const wires = wireList(project, catalogue, 'en');
     expect(wires).toHaveLength(3);

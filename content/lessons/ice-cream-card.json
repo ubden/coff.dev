@@ -1,0 +1,403 @@
+{
+ "id": "ice-cream-card",
+ "order": 938,
+ "minutes": 35,
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Dondurma kartı",
+  "en": "An ice cream card"
+ },
+ "summary": {
+  "tr": "Her okutuşta karta bir damga yazılır; dördüncü dondurma bedavadır ve ışık yanar.",
+  "en": "Each visit writes one stamp onto the card; the fourth ice cream is free and the light comes on."
+ },
+ "project": {
+  "format": 1,
+  "name": "An ice cream card",
+  "items": [
+   {
+    "uid": "esp",
+    "item": "espressif/esp32-devkitc-v4",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     51.9,
+     0.05
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "reader",
+    "item": "generic/rfid-rc522",
+    "at": [
+     -2.05,
+     -78
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "r",
+    "item": "generic/resistor",
+    "at": [
+     64.09,
+     37.33
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 220
+    }
+   },
+   {
+    "uid": "gift",
+    "item": "generic/led-5mm",
+    "at": [
+     73.22,
+     19.31
+    ],
+    "rot": 0,
+    "props": {
+     "color": "green"
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "reader",
+     "3.3V"
+    ],
+    "to": [
+     "esp",
+     "3V3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "reader",
+     "GND"
+    ],
+    "to": [
+     "esp",
+     "GND2"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "reader",
+     "RST"
+    ],
+    "to": [
+     "esp",
+     "GPIO4"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "reader",
+     "SDA"
+    ],
+    "to": [
+     "esp",
+     "GPIO5"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "reader",
+     "SCK"
+    ],
+    "to": [
+     "esp",
+     "GPIO18"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "reader",
+     "MISO"
+    ],
+    "to": [
+     "esp",
+     "GPIO19"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "reader",
+     "MOSI"
+    ],
+    "to": [
+     "esp",
+     "GPIO23"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "esp",
+     "GPIO16"
+    ],
+    "to": [
+     "bb",
+     "a4"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "a9"
+    ],
+    "to": [
+     "bb",
+     "L-7"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "esp",
+     "GND3"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Okuyucuyu bağla",
+    "en": "Connect the reader"
+   },
+   "text": {
+    "tr": "Okuyucu 3,3 V ile çalışır, 5 V onu bozar. Öteki kablolar kartla konuştuğu hatlardır.",
+    "en": "The reader runs on 3.3 V, 5 V would break it. The other wires are the lines on which it talks to the board."
+   },
+   "pins": [
+    [
+     "reader",
+     "3.3V"
+    ],
+    [
+     "reader",
+     "GND"
+    ],
+    [
+     "reader",
+     "SDA"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Ödül ışığını tak",
+    "en": "Put in the light for the prize"
+   },
+   "text": {
+    "tr": "Yeşil LED, 220 Ω dirençle 16 numaralı pine bağlanır. Yalnız bedava dondurmada yanar.",
+    "en": "The green LED goes to pin 16 through a 220 Ω resistor. It comes on only for the free ice cream."
+   },
+   "pins": [
+    [
+     "gift",
+     "A"
+    ],
+    [
+     "r",
+     "1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Kartı okut",
+    "en": "Lay a card on the reader"
+   },
+   "text": {
+    "tr": "Programı çalıştır, okuyucuya tıkla ve bir kart seç. Damga sayısı programda değil, kartın içindeki 4 numaralı blokta durur. Mavi anahtarlığın sayısı bu yüzden ayrıdır.",
+    "en": "Run the program, click the reader and choose a card. The number of stamps is not kept in the program but in block 4 inside the card. That is why the blue key ring has a count of its own."
+   },
+   "pins": [
+    [
+     "reader",
+     "MISO"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Kartı kaldır, yine okut",
+    "en": "Take it away and lay it down again"
+   },
+   "text": {
+    "tr": "Okuyucu aynı kartı ancak kaldırıp yeniden koyunca sayar. Dördüncüde ışık yanar ve sayı sıfırdan başlar.",
+    "en": "The reader counts the same card again only after you have taken it away. At the fourth visit the light comes on and the count starts from zero."
+   },
+   "pins": [
+    [
+     "gift",
+     "A"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <SPI.h>\n#include <MFRC522.h>\n\nconst int LIGHT = 16;\nconst byte BLOCK = 4;      // damgaların durduğu blok, 16 bayt\nconst int FREE = 4;        // kaçıncı dondurma bedava\n\nMFRC522 reader(5, 4);      // SDA, RST\nMFRC522::MIFARE_Key key;\n\nvoid setup() {\n  pinMode(LIGHT, OUTPUT);\n  Serial.begin(115200);\n  SPI.begin();\n  reader.PCD_Init();\n  for (int i = 0; i < 6; i++) key.keyByte[i] = 0xFF;  // yeni kartların anahtarı\n  Serial.println(\"Kartını okut\");\n}\n\nvoid loop() {\n  if (!reader.PICC_IsNewCardPresent() || !reader.PICC_ReadCardSerial()) return;\n\n  byte data[18];           // 16 bayt ve iki denetim baytı\n  byte size = sizeof(data);\n  MFRC522::StatusCode result = reader.PCD_Authenticate(MFRC522::PICC_CMD_MF_AUTH_KEY_A, BLOCK, &key, &reader.uid);\n  if (result == MFRC522::STATUS_OK) result = reader.MIFARE_Read(BLOCK, data, &size);\n\n  int stamps = data[0] + 1;\n  bool free = stamps >= FREE;\n  data[0] = free ? 0 : stamps;\n  if (result == MFRC522::STATUS_OK) result = reader.MIFARE_Write(BLOCK, data, 16);\n\n  reader.PICC_HaltA();\n  reader.PCD_StopCrypto1();\n\n  if (result != MFRC522::STATUS_OK) {\n    Serial.println(\"Bu karta damga yazılamadı\");\n  } else if (free) {\n    Serial.println(\"Bu dondurma bedava\");\n    digitalWrite(LIGHT, HIGH);\n    delay(1000);\n    digitalWrite(LIGHT, LOW);\n  } else {\n    Serial.print(\"Damga: \");\n    Serial.println(stamps);\n  }\n}\n",
+  "en": "#include <SPI.h>\n#include <MFRC522.h>\n\nconst int LIGHT = 16;\nconst byte BLOCK = 4;      // the block for the stamps, 16 bytes\nconst int FREE = 4;        // which ice cream is free\n\nMFRC522 reader(5, 4);      // SDA, RST\nMFRC522::MIFARE_Key key;\n\nvoid setup() {\n  pinMode(LIGHT, OUTPUT);\n  Serial.begin(115200);\n  SPI.begin();\n  reader.PCD_Init();\n  for (int i = 0; i < 6; i++) key.keyByte[i] = 0xFF;  // the key of every new card\n  Serial.println(\"Lay your card on the reader\");\n}\n\nvoid loop() {\n  if (!reader.PICC_IsNewCardPresent() || !reader.PICC_ReadCardSerial()) return;\n\n  byte data[18];           // 16 bytes and two bytes that check them\n  byte size = sizeof(data);\n  MFRC522::StatusCode result = reader.PCD_Authenticate(MFRC522::PICC_CMD_MF_AUTH_KEY_A, BLOCK, &key, &reader.uid);\n  if (result == MFRC522::STATUS_OK) result = reader.MIFARE_Read(BLOCK, data, &size);\n\n  int stamps = data[0] + 1;\n  bool free = stamps >= FREE;\n  data[0] = free ? 0 : stamps;\n  if (result == MFRC522::STATUS_OK) result = reader.MIFARE_Write(BLOCK, data, 16);\n\n  reader.PICC_HaltA();\n  reader.PCD_StopCrypto1();\n\n  if (result != MFRC522::STATUS_OK) {\n    Serial.println(\"This card did not take the stamp\");\n  } else if (free) {\n    Serial.println(\"This ice cream is free\");\n    digitalWrite(LIGHT, HIGH);\n    delay(1000);\n    digitalWrite(LIGHT, LOW);\n  } else {\n    Serial.print(\"Stamps: \");\n    Serial.println(stamps);\n  }\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Programı kapatıp açarsan damgalar silinir mi?",
+    "en": "Are the stamps gone when you switch the program off and on?"
+   },
+   "answer": {
+    "tr": "Hayır. Sayı kartın belleğinde durur; kart güç olmadan da onu saklar.",
+    "en": "No. The number is in the memory of the card, and a card keeps it without any power."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.3,
+   "said": "Lay your card",
+   "lit": {
+    "gift": false
+   }
+  },
+  {
+   "hold": {
+    "reader": {
+     "sense": {
+      "card": 1
+     }
+    }
+   },
+   "run": 0.3,
+   "said": "Stamps: 1",
+   "lit": {
+    "gift": false
+   }
+  },
+  {
+   "hold": {
+    "reader": {
+     "sense": {
+      "card": 2
+     }
+    }
+   },
+   "run": 0.3,
+   "said": "Stamps: 1"
+  },
+  {
+   "hold": {
+    "reader": {
+     "sense": {
+      "card": 1
+     }
+    }
+   },
+   "run": 0.3,
+   "said": "Stamps: 2"
+  },
+  {
+   "hold": {
+    "reader": {
+     "sense": {
+      "card": 0
+     }
+    }
+   },
+   "run": 0.2,
+   "unsaid": "Stamps"
+  },
+  {
+   "hold": {
+    "reader": {
+     "sense": {
+      "card": 1
+     }
+    }
+   },
+   "run": 0.3,
+   "said": "Stamps: 3",
+   "unsaid": "free"
+  },
+  {
+   "hold": {
+    "reader": {
+     "sense": {
+      "card": 0
+     }
+    }
+   },
+   "run": 0.2
+  },
+  {
+   "hold": {
+    "reader": {
+     "sense": {
+      "card": 1
+     }
+    }
+   },
+   "run": 0.3,
+   "said": "This ice cream is free",
+   "lit": {
+    "gift": true
+   }
+  },
+  {
+   "hold": {
+    "reader": {
+     "sense": {
+      "card": 0
+     }
+    }
+   },
+   "run": 1,
+   "lit": {
+    "gift": false
+   }
+  },
+  {
+   "hold": {
+    "reader": {
+     "sense": {
+      "card": 1
+     }
+    }
+   },
+   "run": 0.3,
+   "said": "Stamps: 1"
+  }
+ ]
+}

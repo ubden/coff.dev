@@ -47,7 +47,8 @@
     "supplyVoltsMin": {"value": 5.3, "source": "specs", "where": "Specs, notes: 5.3 V for small loads, rising to around 5.8 V at 2.5 A output", "when": {"tr": "Küçük yükler için; 2,5 A çekerken yaklaşık 5,8 V gerekir. 6 V'un altına inme.", "en": "For small loads; at 2.5 A about 5.8 V are needed. Stay above 6 V."}},
     "supplyVoltsMax": {"value": 36, "source": "product", "where": "Features, input voltage up to 36 V", "when": {"tr": "Üst sınır. 24 V'luk bir adaptör altında kalır.", "en": "The upper edge. A 24 V adapter stays below it."}},
     "dropoutVolts": {"value": 0.3, "source": "specs", "where": "Specs, notes: 5.3 V for small loads, rising to around 5.8 V at 2.5 A output", "when": {"tr": "Küçük yükler için, 5 V'luk çıkışa göre. 2,5 A'de yaklaşık 0,8 V olur.", "en": "For small loads, against the 5 V of the output. It is about 0.8 V at 2.5 A."}},
-    "railMilliampsMax": {"value": 2200, "source": "specs", "where": "Specs, continuous output current 2.2 A, typical at 24 V in, limited by heat", "when": {"tr": "Sürekli, giriş 24 V iken. Daha düşük girişte biraz daha çok, sıcak yerde daha az.", "en": "Continuous, with 24 V at the input. A little more with a lower input, less in a warm place."}}
+    "railMilliampsMax": {"value": 2200, "source": "specs", "where": "Specs, continuous output current 2.2 A, typical at 24 V in, limited by heat", "when": {"tr": "Sürekli, giriş 24 V iken. Daha düşük girişte biraz daha çok, sıcak yerde daha az.", "en": "Continuous, with 24 V at the input. A little more with a lower input, less in a warm place."}},
+    "efficiencyPercent": {"value": 90, "source": "product", "where": "Description: typical efficiency 85 to 95 %", "when": {"tr": "Sayfa %85 ile %95 arasını yazar, bu değer ortasıdır. Çok küçük akımda verim düşer.", "en": "The page names 85 to 95 %, this value is the middle. With a very small current it is less."}}
   },
   "guide": [
     {"text": {"tr": "7,4 V pil yuvasının ya da 12 V'luk bir adaptörün artısını VIN'e, eksisini GND'ye bağla.", "en": "Connect the plus of a 7.4 V battery holder or of a 12 V adapter to VIN and the minus to GND."}, "pins": ["VIN", "GND"]},
@@ -63,7 +64,7 @@
   "drawingSource": "Board 0.7 x 0.7 inch, holes and the places of all parts: Pololu dimension diagram. Colours: photos on the product page. Drawn from scratch, without the logo. The dimension diagram does not show the exact edge of the coil; its place is read off the photo.",
   "review": {
     "state": "checked",
-    "date": "2027-01-01",
+    "date": "2027-01-02",
     "open": "PG stays without a voltage in the calculation. The drop-out is the one for a small load, it does not grow with the load there. The heat of the module is not calculated. Beside the GND hole of the row there is no print."
   }
 }

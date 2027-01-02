@@ -63,6 +63,7 @@ export type Material =
   | 'pcb-white'
   | 'pcb-purple'
   | 'pcb-teal'
+  | 'pcb-tan'
   | 'plastic-black'
   | 'plastic-white'
   | 'plastic-blue'

@@ -53,6 +53,7 @@
     "forwardMilliampsMax": {"value": 100, "source": "led", "where": "page 1, Absolute Maximum Ratings, forward current", "when": {"tr": "Sürekli yanarken kesin üst sınır, çalışma değeri değil. 100 µs’den kısa ve yarı yarıya aralıklı darbelerde sınır 200 mA’dir.", "en": "The absolute upper edge while it is on all the time, not a working value. For pulses shorter than 100 µs with equal pauses the edge is 200 mA."}}
   },
   "works": {"as": "pull-ups", "pins": {"in": ["SIG"], "out": ["+"], "power": "VCC"}, "levels": {"up": 2, "down": 0.6, "of": "volts"}, "drive": [{"supply": 5, "high": [[0.71, 1], [2.3, 100], [3.9, 200]]}], "source": "sch", "where": "Q1 stands between VCC and the LED: 0.7 V, R1 11 Ω and R2 1 kΩ divided by a gain of 200. Voltage and gain from page 1 of the S9013 datasheet (0.7 V; 120 to 400), the 200 are chosen from that range"},
+  "infrared": {"milliwatts": 72, "at": 100, "source": "led", "where": "page 2, Basic Characteristics, radiant intensity at IF = 100 mA, typical 72 mW/sr"},
   "guide": [
     {"text": {"tr": "Kırmızı teli 5V ya da 3V3 pinine, siyah teli GND pinine bağla.", "en": "Connect the red wire to 5V or 3V3 and the black wire to GND."}, "pins": ["VCC", "GND"]},
     {"text": {"tr": "Sarı teli (TX) PWM verebilen bir pine bağla. Arduino kütüphaneleri Uno kartında çoğunlukla 3 numaralı pini kullanır. Beyaz tel boş kalır.", "en": "Connect the yellow wire (TX) to a pin that can give PWM. Arduino libraries mostly use pin 3 on an Uno. The white wire stays free."}, "pins": ["SIG", "NC"]},
@@ -66,5 +67,5 @@
     {"id": "s9013", "title": "S9013 transistor datasheet, JCET (copy at Seeed)", "url": "https://files.seeedstudio.com/wiki/Grove-2-Channel_SPDT_Relay/res/Transistors_NPN_25V-500mA.pdf", "accessed": "2026-12-30"}
   ],
   "drawingSource": "Outline, holes and places of the parts: read from the board file of version 1.1. On the photo the LED lies flat and looks over the edge; here it is drawn upright on its ring. Drawn from scratch, without the logo of the maker.",
-  "review": {"state": "checked", "date": "2026-12-30", "open": "The LED current is worked out from the schematic and a transistor gain chosen inside its range; the maker names no current. The light does not reach a receiver in the app. The board file is of version 1.1; version 1.2 only changed the capacitor."}
+  "review": {"state": "checked", "date": "2026-12-30", "open": "The LED current is worked out from the schematic and a transistor gain chosen inside its range; the maker names no current. The board file is of version 1.1; version 1.2 only changed the capacitor."}
 }

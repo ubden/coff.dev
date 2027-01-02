@@ -1,0 +1,164 @@
+{
+ "id": "level-that-beeps",
+ "order": 925,
+ "minutes": 20,
+ "topic": "sensors",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Öten su terazisi",
+  "en": "A level that beeps"
+ },
+ "summary": {
+  "tr": "StickC Plus2'yi rafın üstüne yatır: kabarcık nerenin yüksek olduğunu gösterir, tam düz olunca öter.",
+  "en": "Lay the StickC Plus2 on a shelf: a bubble shows which side is higher, and it beeps when everything is level."
+ },
+ "project": {
+  "format": 1,
+  "name": "A level that beeps",
+  "items": [
+   {
+    "uid": "stick",
+    "item": "m5stack/stickc-plus2",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": []
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Düz yatır",
+    "en": "Lay it flat"
+   },
+   "text": {
+    "tr": "Ekran yukarı baksın. Kartın içindeki MPU6886 çipi yerçekiminin yönünü üç eksende ölçer, kablo gerekmez.",
+    "en": "The display looks up. The chip MPU6886 inside the board measures the direction of gravity on three axes; there is nothing to wire."
+   }
+  },
+  {
+   "title": {
+    "tr": "Kabarcık neden yukarı gider",
+    "en": "Why the bubble climbs"
+   },
+   "text": {
+    "tr": "Gerçek su terazisinde hava sudan hafiftir ve yüksek yana kaçar. Program da kabarcığı eğime göre ters yana iter.",
+    "en": "In a real level the air is lighter than the water and runs to the high side. The program pushes the bubble the same way, away from the slope."
+   }
+  },
+  {
+   "title": {
+    "tr": "Açı nasıl bulunur",
+    "en": "Where the angle comes from"
+   },
+   "text": {
+    "tr": "Kart yana yatınca yerçekiminin bir kısmı x eksenine düşer. atan2(x, z) bu iki değerden açıyı verir.",
+    "en": "When the board leans to a side, part of gravity falls on the x axis. atan2(x, z) makes the angle from these two values."
+   }
+  },
+  {
+   "title": {
+    "tr": "Sıfırını sen seç",
+    "en": "Choose your own zero"
+   },
+   "text": {
+    "tr": "Her çip biraz yamuk lehimlenir. Kartı düz bildiğin bir masaya koyup büyük tuşa (A) bas: o andaki eğim sıfır sayılır.",
+    "en": "Every chip is soldered a little crooked. Put the board on a table that you know is level and press the large key (A): the slope of that moment counts as zero."
+   }
+  }
+ ],
+ "code": {
+  "tr": "#include <M5Unified.h>\n#include <math.h>\n\nM5Canvas page(&M5.Display);\nfloat zeroX = 0, zeroY = 0;     // A tuşuyla sıfır sayılan eğim\nbool wasLevel = false;\n\nvoid draw(float tiltX, float tiltY, bool level) {\n  const int X = 67, Y = 105, R = 60;\n  uint16_t colour = level ? TFT_GREEN : TFT_ORANGE;\n  page.fillSprite(TFT_BLACK);\n  page.fillCircle(X, Y, R, 0x0320);\n  page.drawCircle(X, Y, R, TFT_WHITE);\n  page.drawCircle(X, Y, 17, TFT_WHITE);\n\n  // Kabarcık yüksek yana, 10 derecede camın kenarına\n  float away = min(1.0f, sqrtf(tiltX * tiltX + tiltY * tiltY) / 10);\n  float way = atan2f(tiltY, tiltX);\n  page.fillCircle(X + (R - 15) * away * cosf(way), Y + (R - 15) * away * sinf(way), 14, colour);\n\n  page.setTextColor(TFT_WHITE);\n  page.setTextDatum(middle_center);\n  page.drawString(String(tiltX, 1) + \"   \" + String(tiltY, 1), X, 205, &fonts::FreeSans12pt7b);\n  page.pushSprite(0, 0);\n}\n\nvoid setup() {\n  M5.begin();\n  Serial.begin(115200);\n  page.createSprite(135, 240);\n}\n\nvoid loop() {\n  M5.update();\n  float x, y, z;\n  M5.Imu.getAccel(&x, &y, &z);\n  float slopeX = atan2f(x, z) * RAD_TO_DEG;\n  float slopeY = atan2f(y, z) * RAD_TO_DEG;\n  if (M5.BtnA.wasPressed()) {\n    zeroX = slopeX;\n    zeroY = slopeY;\n    Serial.println(\"Burası sıfır\");\n  }\n\n  float tiltX = slopeX - zeroX;\n  float tiltY = zeroY - slopeY;\n  bool level = fabsf(tiltX) < 0.5 && fabsf(tiltY) < 0.5;\n  if (level && !wasLevel) {\n    M5.Speaker.tone(1800, 150);\n    Serial.println(\"Düz\");\n  }\n  if (!level && wasLevel) Serial.printf(\"Eğim %.1f ve %.1f derece\\n\", tiltX, tiltY);\n  wasLevel = level;\n\n  draw(tiltX, tiltY, level);\n  delay(30);\n}\n",
+  "en": "#include <M5Unified.h>\n#include <math.h>\n\nM5Canvas page(&M5.Display);\nfloat zeroX = 0, zeroY = 0;     // the slope that key A made zero\nbool wasLevel = false;\n\nvoid draw(float tiltX, float tiltY, bool level) {\n  const int X = 67, Y = 105, R = 60;\n  uint16_t colour = level ? TFT_GREEN : TFT_ORANGE;\n  page.fillSprite(TFT_BLACK);\n  page.fillCircle(X, Y, R, 0x0320);\n  page.drawCircle(X, Y, R, TFT_WHITE);\n  page.drawCircle(X, Y, 17, TFT_WHITE);\n\n  // The bubble runs to the high side and is at the rim at 10 degrees\n  float away = min(1.0f, sqrtf(tiltX * tiltX + tiltY * tiltY) / 10);\n  float way = atan2f(tiltY, tiltX);\n  page.fillCircle(X + (R - 15) * away * cosf(way), Y + (R - 15) * away * sinf(way), 14, colour);\n\n  page.setTextColor(TFT_WHITE);\n  page.setTextDatum(middle_center);\n  page.drawString(String(tiltX, 1) + \"   \" + String(tiltY, 1), X, 205, &fonts::FreeSans12pt7b);\n  page.pushSprite(0, 0);\n}\n\nvoid setup() {\n  M5.begin();\n  Serial.begin(115200);\n  page.createSprite(135, 240);\n}\n\nvoid loop() {\n  M5.update();\n  float x, y, z;\n  M5.Imu.getAccel(&x, &y, &z);\n  float slopeX = atan2f(x, z) * RAD_TO_DEG;\n  float slopeY = atan2f(y, z) * RAD_TO_DEG;\n  if (M5.BtnA.wasPressed()) {\n    zeroX = slopeX;\n    zeroY = slopeY;\n    Serial.println(\"This is zero now\");\n  }\n\n  float tiltX = slopeX - zeroX;\n  float tiltY = zeroY - slopeY;\n  bool level = fabsf(tiltX) < 0.5 && fabsf(tiltY) < 0.5;\n  if (level && !wasLevel) {\n    M5.Speaker.tone(1800, 150);\n    Serial.println(\"Level\");\n  }\n  if (!level && wasLevel) Serial.printf(\"Slope %.1f and %.1f degrees\\n\", tiltX, tiltY);\n  wasLevel = level;\n\n  draw(tiltX, tiltY, level);\n  delay(30);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Bir metrelik rafta 0,5 derece kaç milimetre eder?",
+    "en": "How many millimetres are 0.5 degrees on a shelf of one metre?"
+   },
+   "answer": {
+    "tr": "Yaklaşık 9 mm: 1000 x sin(0,5 derece).",
+    "en": "About 9 mm: 1000 x sin(0.5 degrees)."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.5,
+   "said": "Level",
+   "drawn": {
+    "stick": [
+     20,
+     60
+    ]
+   }
+  },
+  {
+   "run": 0.5,
+   "sounds": {
+    "stick": false
+   }
+  },
+  {
+   "hold": {
+    "stick": {
+     "sense": {
+      "roll": 6,
+      "pitch": 0
+     }
+    }
+   },
+   "run": 0.3,
+   "said": "Slope",
+   "changed": [
+    "stick"
+   ]
+  },
+  {
+   "hold": {
+    "stick": {
+     "sense": {
+      "roll": 6,
+      "pitch": 0
+     },
+     "pressed": [
+      "GPIO37"
+     ]
+    }
+   },
+   "run": 0.12,
+   "said": [
+    "This is zero now",
+    "Level"
+   ],
+   "sounds": {
+    "stick": [
+     1750,
+     1850
+    ]
+   }
+  },
+  {
+   "hold": {
+    "stick": {
+     "sense": {
+      "roll": 0,
+      "pitch": 0
+     }
+    }
+   },
+   "run": 0.4,
+   "said": "Slope",
+   "sounds": {
+    "stick": false
+   },
+   "changed": [
+    "stick"
+   ]
+  }
+ ]
+}

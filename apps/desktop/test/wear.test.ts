@@ -25,6 +25,13 @@ describe('parts that carry too much', () => {
     expect(wear.busy).toBe(false);
   });
 
+  it('takes a fuse that has blown away at once', () => {
+    const blown: Overload = { kind: 'blown', uid: 'f', value: 2600, max: 1000 };
+    expect(new Wear().step([blown], 0.001, all)).toEqual([blown]);
+    expect(canBurn({ kind: 'part', category: 'power', works: { as: 'fuse', melts: 1.9 } } as Item)).toBe(true);
+    expect(canBurn({ kind: 'part', category: 'power', works: { as: 'fuse' } } as Item)).toBe(false);
+  });
+
   it('cools down in between', () => {
     const wear = new Wear();
     for (let i = 0; i < 5; i++) {

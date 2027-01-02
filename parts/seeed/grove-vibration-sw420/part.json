@@ -55,12 +55,7 @@
   "senses": [
     {"id": "shaking"}
   ],
-  "works": {
-    "as": "sensor",
-    "gives": {"SIG": {"of": "shaking", "at": [[0, 1], [1, 0]], "share": true, "ohms": 10000, "sinks": 38}},
-    "source": "wiki",
-    "where": "Text: when the module is stable the output is high, with vibration it goes low for a moment. 10 kΩ to VCC from the board file; 38 Ω from 150 mV at 4 mA, the output low voltage of an LM393 in the data sheet of TI"
-  },
+  "works": {"as": "sensor", "gives": {"SIG": {"of": "shaking", "at": [[0, 1], [1, 0]], "share": true, "ohms": 10000, "sinks": 38, "swings": 20, "lasts": 0.002}}, "source": "wiki", "where": "Text: when the module is stable the output is high, with vibration it goes low for a moment. 10 kΩ to VCC from the board file; 38 Ω from 150 mV at 4 mA, the output low voltage of an LM393 in the data sheet of TI. While it shakes the line dips again and again: twenty times a second for 2 ms are assumed"},
   "guide": [
     {"text": {"tr": "Kırmızı teli kartının sinyal gerilimine bağla: Uno kartında 5V, ESP32 ya da Pico kartında 3V3. Siyah tel GND pinine gider.", "en": "Connect the red wire to the signal voltage of your board: 5V on an Uno, 3V3 on an ESP32 or Pico. The black wire goes to GND."}, "pins": ["VCC", "GND"]},
     {"text": {"tr": "Sarı teli kesme yakalayan bir pine bağla: Uno kartında 2 ya da 3. Beyaz tel boş kalır.", "en": "Connect the yellow wire to a pin that can catch interrupts: 2 or 3 on an Uno. The white wire stays free."}, "pins": ["SIG", "NC"]},
@@ -76,6 +71,6 @@
   "review": {
     "state": "checked",
     "date": "2027-01-01",
-    "open": "The page names no current. How long the dip lasts and how strong the shake must be is not given; the program shows it as 0 for as long as the sensor is shaken."
+    "open": "The page names no current. How long the dip lasts, how many come and how strong the shake must be is not given; the calculation takes twenty dips of 2 ms in a second."
   }
 }

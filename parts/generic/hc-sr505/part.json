@@ -47,7 +47,8 @@
     "as": "sensor",
     "gives": {"OUT": {"of": "motion", "at": [[0, 0], [1, 3.3]], "ohms": 1000, "holds": 8}},
     "source": "trusens",
-    "where": "Product specification: high 3.3 V, low 0 V, delay 8 s ± 30 %, trigger again while it is high; circuit diagram: 1 kΩ (R14) in front of the output"
+    "where": "Product specification: high 3.3 V, low 0 V, delay 8 s ± 30 %, trigger again while it is high; circuit diagram: 1 kΩ (R14) in front of the output",
+    "warms": {"seconds": 15, "stirs": [5]}
   },
   "guide": [
     {"text": {"tr": "+ pinini kartın 5 V pinine, − pinini GND'ye bağla.", "en": "Connect + to the 5 V pin of the board and − to GND."}, "pins": ["+", "-"]},
@@ -63,6 +64,6 @@
   "review": {
     "state": "checked",
     "date": "2027-01-01",
-    "open": "The sheet of Rapid gives 23 x 10 mm for the board, the shop 25 x 10. Its circuit shows a BISS0001 with 16 legs, the board carries a chip with 8 whose print cannot be read. The warm-up of 15 seconds and the time after the output goes to 0 are not in the calculation."
+    "open": "The sheet of Rapid gives 23 x 10 mm for the board, the shop 25 x 10. Its circuit shows a BISS0001 with 16 legs, the board carries a chip with 8 whose print cannot be read. The time after the output goes to 0 is not in the calculation. The sheet does not say what the output does in the first 15 seconds; here it goes to 1 once, as the larger HC-SR501 does."
   }
 }

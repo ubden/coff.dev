@@ -22,9 +22,9 @@
     {"id": "3.3V", "at": [1.9, 27.28], "kind": "supply", "side": "left", "functions": ["3.3 V"], "notes": [{"level": "danger", "text": {"tr": "Yalnız 3,3 V pinine bağla, 5 V verme. Çip en çok 4 V'a dayanır, modülün üzerinde de gerilimi düşüren bir parça yoktur.", "en": "Connect it to 3.3 V only, never to 5 V. The chip survives 4 V at most and the module has nothing that lowers the voltage."}, "source": "chip"}]}
   ],
   "drawing": [
-    {"use": "silk-path", "at": [38.75, 19.7], "w": 41.2, "h": 37.0, "width": 0.62, "color": "#2c6cc0", "d": "M-17.400000000000002 -18.5H17.400000000000002L20.6 -15.3V15.3L17.400000000000002 18.5H-17.400000000000002L-20.6 15.3V-15.3Z"},
+    {"use": "silk-path", "at": [38.75, 19.7], "w": 41.2, "h": 37, "width": 0.62, "color": "#2c6cc0", "d": "M-17.400000000000002 -18.5H17.400000000000002L20.6 -15.3V15.3L17.400000000000002 18.5H-17.400000000000002L-20.6 15.3V-15.3Z"},
     {"use": "silk-path", "at": [38.75, 19.7], "w": 39.1, "h": 34.9, "width": 0.62, "color": "#2c6cc0", "d": "M-16.7 -17.45H16.7L19.55 -14.6V14.6L16.7 17.45H-16.7L-19.55 14.6V-14.6Z"},
-    {"use": "silk-path", "at": [38.75, 19.7], "w": 37.0, "h": 32.8, "width": 0.62, "color": "#2c6cc0", "d": "M-16.0 -16.4H16.0L18.5 -13.899999999999999V13.899999999999999L16.0 16.4H-16.0L-18.5 13.899999999999999V-13.899999999999999Z"},
+    {"use": "silk-path", "at": [38.75, 19.7], "w": 37, "h": 32.8, "width": 0.62, "color": "#2c6cc0", "d": "M-16.0 -16.4H16.0L18.5 -13.899999999999999V13.899999999999999L16.0 16.4H-16.0L-18.5 13.899999999999999V-13.899999999999999Z"},
     {"use": "silk-path", "at": [38.75, 19.7], "w": 34.9, "h": 30.7, "width": 0.62, "color": "#2c6cc0", "d": "M-15.299999999999999 -15.35H15.299999999999999L17.45 -13.2V13.2L15.299999999999999 15.35H-15.299999999999999L-17.45 13.2V-13.2Z"},
     {"use": "mounting-hole", "at": [15.65, 2.48], "d": 3.2},
     {"use": "mounting-hole", "at": [15.65, 37.48], "d": 3.2},
@@ -49,7 +49,7 @@
     {"use": "passive", "kind": "r", "size": "0805", "at": [6.5, 34.7], "rot": 90},
     {"use": "passive", "kind": "l", "size": "0805", "at": [9.4, 34.7], "rot": 90},
     {"use": "passive", "kind": "l", "size": "0805", "at": [12.3, 34.7], "rot": 90},
-    {"use": "passive", "kind": "c", "size": "0805", "at": [25.3, 12.0]},
+    {"use": "passive", "kind": "c", "size": "0805", "at": [25.3, 12]},
     {"use": "passive", "kind": "c", "size": "0805", "at": [25.3, 14.95]},
     {"use": "passive", "kind": "c", "size": "0805", "at": [25.3, 17.9]},
     {"use": "passive", "kind": "c", "size": "0805", "at": [25.3, 20.85]},
@@ -71,13 +71,16 @@
     {"text": {"tr": "3.3V pinini kontrol kartının 3,3 V pinine, GND pinini GND pinine bağla. 5 V pinine bağlama.", "en": "Connect 3.3V to the 3.3 V pin of the board and GND to GND. Do not use the 5 V pin."}, "pins": ["3.3V", "GND"]},
     {"text": {"tr": "SCK, MOSI ve MISO pinlerini kontrol kartının aynı adlı SPI pinlerine bağla. Uno kartında bunlar 13, 11 ve 12 numaralı pinlerdir.", "en": "Connect SCK, MOSI and MISO to the SPI pins with the same names on the board. On an Uno these are pins 13, 11 and 12."}, "pins": ["SCK", "MOSI", "MISO"]},
     {"text": {"tr": "SDA ve RST pinlerini iki boş dijital pine bağla, IRQ boş kalsın. Yaygın örnekler Uno'da SDA için 10, RST için 9 numaralı pini kullanır.", "en": "Connect SDA and RST to two free digital pins and leave IRQ open. Many examples use pin 10 for SDA and pin 9 for RST on an Uno."}, "pins": ["SDA", "RST", "IRQ"]},
-    {"text": {"tr": "5 V ile çalışan kartta SDA, SCK, MOSI ve RST hatlarına seviye çevirici koy. Doğrudan bağlayınca da çalıştığı olur, ama bu, çipin izin verdiği sınırın dışındadır ve çipi bozabilir.", "en": "On a 5 V board put a level shifter on SDA, SCK, MOSI and RST. It may also work when connected directly, but that is outside the limits of the chip and can damage it."}, "pins": ["SDA", "SCK", "MOSI", "RST"]}
+    {"text": {"tr": "5 V ile çalışan kartta SDA, SCK, MOSI ve RST hatlarına seviye çevirici koy. Doğrudan bağlayınca da çalıştığı olur, ama bu, çipin izin verdiği sınırın dışındadır ve çipi bozabilir.", "en": "On a 5 V board put a level shifter on SDA, SCK, MOSI and RST. It may also work when connected directly, but that is outside the limits of the chip and can damage it."}, "pins": ["SDA", "SCK", "MOSI", "RST"]},
+    {"text": {"tr": "Devre çalışırken parçayı seç: okuyucuya koyabileceğin dört şey görürsün: beyaz kart, mavi anahtarlık, kırmızı anahtarlık ve uzun numaralı kart. Her birinin kendi numarası vardır ve üzerine yazdığın veri onda kalır.", "en": "Select the part while the circuit runs and you see four things that you can lay on the reader: a white card, a blue key ring, a red key ring and a card with a long number. Each has a number of its own and keeps what you write to it."}},
+    {"text": {"tr": "Bir kartta 16 bölüm, her bölümde dört blok vardır. Her dördüncü blok anahtarları tutar: oraya yazma, yoksa bölüm kilitlenir. 0. blok kartın numarasıdır ve değişmez.", "en": "A card has 16 sectors with four blocks each. Every fourth block holds the keys: do not write there, or the sector locks. Block 0 is the number of the card and never changes."}}
   ],
   "sources": [
     {"id": "chip", "title": "MFRC522 Standard performance MIFARE and NTAG frontend, product data sheet, NXP", "url": "https://www.nxp.com/docs/en/data-sheet/MFRC522.pdf", "accessed": "2026-12-30"},
     {"id": "proto", "title": "MFRC522 RFID Reader, Key Card and Key Ring, ProtoSupplies (shop page with tests)", "url": "https://protosupplies.com/product/mfrc522-rfid-reader-key-card-and-key-ring/", "accessed": "2026-12-30"},
-    {"id": "footprint", "title": "AZ_Delivery_RC522 KiCad footprint, tonberry-pico (open hardware design file)", "url": "https://github.com/tonberry-pico/tonberry-pico/blob/main/hardware/tonberry-pico/Modules.pretty/AZ_Delivery_RC522.kicad_mod", "accessed": "2026-12-30"}
+    {"id": "footprint", "title": "AZ_Delivery_RC522 KiCad footprint, tonberry-pico (open hardware design file)", "url": "https://github.com/tonberry-pico/tonberry-pico/blob/main/hardware/tonberry-pico/Modules.pretty/AZ_Delivery_RC522.kicad_mod", "accessed": "2026-12-30"},
+    {"id": "card", "title": "MF1S50YYX_V1 MIFARE Classic EV1 1K contactless smart card, product data sheet, Rev. 3.2, NXP", "url": "https://datasheet.chipsmall.com/MF1S5001XDUD-V1V/682708.pdf", "accessed": "2027-01-02"}
   ],
   "drawingSource": "Board 60 x 40 mm, pin positions and holes: dimensions read from the open KiCad footprint; ProtoSupplies names the same size. Place of the crystal, the chip, the small parts and the antenna: judged from the photo on the ProtoSupplies page. Drawn from scratch; the wave symbol is a simple set of arcs.",
-  "review": {"state": "checked", "date": "2026-12-30", "open": "Generic module sold by many makers; the order of the pins was the same in both sources. The module is sold with loose header pins that you solder yourself. The highest current of the whole module was not measured; the 100 mA are the chip maker's words for a typical circuit. The colour of the power light is not named in the sources. That no regulator is fitted is judged from the photo and from the sellers naming 3.3 V only."}
+  "review": {"state": "checked", "date": "2027-01-02", "open": "Generic module sold by many makers; the order of the pins was the same in both sources. The module is sold with loose header pins that you solder yourself. The highest current of the whole module was not measured; the 100 mA are the chip maker's words for a typical circuit. The colour of the power light is not named in the sources. That no regulator is fitted is judged from the photo and from the sellers naming 3.3 V only. New: the four cards and key rings of the guide and how their blocks are laid out (data sheet of the card, sections 8.6 and 8.7)."}
 }

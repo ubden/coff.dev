@@ -427,7 +427,7 @@ void loop() {
     t.sense('d', { centimetres: 8 }).run(0.25);
     const [far] = last(t).split(' ').map(Number) as [number];
     expect(near).toBeGreaterThan(5 * far);
-    expect(t.notes.join()).toContain('Gestures cannot be played here');
+    expect(t.notes.join()).toContain('Gestures are off');
   });
 });
 
@@ -639,7 +639,7 @@ function alone(id: string, pins: Record<string, string | string[]>, senses: Part
   const item = { ...load(id), works: { as: 'hx711', pins, source: 'datasheet' } } as unknown as Site['item'];
   const state = { now: 0, volts: {} as Record<string, number>, hand: undefined as PinHand | undefined, since: 0 };
   const site: Site = {
-    uid: 'd', item, props: undefined, now: () => state.now, world: () => 0, sense: (name) => senses[name] ?? 0, finger: () => undefined, load: () => undefined,
+    uid: 'd', item, props: undefined, now: () => state.now, world: () => 0, sense: (name) => senses[name] ?? 0, fingers: () => [], turns: () => 0, finger: () => undefined, load: () => undefined,
     volts: (pin) => state.volts[pin], level: (pin) => (state.volts[pin] ?? 0) / 5, drive: (_pin, hand) => void Object.assign(state, { hand, since: state.now }), others: () => [], say: () => undefined, near: () => [], slide: () => undefined, swing: () => undefined, play: () => undefined,
   };
   /** What its output shows now. A pulse begins with a 1. */

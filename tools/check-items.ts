@@ -2,11 +2,13 @@
  * Checks every board.json and part.json, and can write previews.
  *   node tools/check-items.ts [--svg <folder>] [--scale <pixels per mm>] [filter]
  * With --svg it writes one picture per item and a gallery.html that holds them all.
+ * A hint is nothing wrong by itself, but somebody should look at it once more.
  */
 import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { BLEED, drawItem, toSvg, validateItem, type Item } from '../packages/catalog/src/index.ts';
+import { hintsFor } from './item-hints.ts';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -41,7 +43,8 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     }
     const problems = validateItem(data, folder);
     if (problems.length) broken++;
-    console.log(`${problems.length ? 'FAIL' : 'ok  '} ${file}${problems.map((p) => `\n     ${p}`).join('')}`);
+    const hints = problems.length ? [] : hintsFor(data as Item);
+    console.log(`${problems.length ? 'FAIL' : 'ok  '} ${file}${problems.map((p) => `\n     ${p}`).join('')}${hints.map((h) => `\n     hint: ${h}`).join('')}`);
     if (out && !problems.length) {
       const item = data as Item;
       const [w, h] = item.size;

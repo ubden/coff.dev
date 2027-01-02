@@ -20,6 +20,7 @@
     {"use": "crystal", "id": "can", "at": [5.75, 2.5], "w": 10.3, "h": 3.8, "text": "16.000", "title": {"tr": "Metal kutu", "en": "Metal can"}, "info": {"tr": "İçinde ince bir kuvars parçası vardır, gerilim verilince hep aynı hızda titrer. Üstündeki sayı MHz olarak hızıdır. Sert yere düşerse içindeki kuvars çatlayabilir.", "en": "Inside is a thin piece of quartz that always swings at the same speed when it gets a voltage. The number on it is its speed in MHz. If it falls on a hard floor the quartz inside can crack."}}
   ],
   "limits": {},
+  "works": {"as": "crystal", "pins": {"a": "1", "b": "2"}, "hertz": 16000000, "source": "datasheet", "where": "page 1, the series from 3.579545 to 70 MHz; this one is made for 16 MHz"},
   "guide": [
     {"text": {"tr": "Arduino, ESP32 ya da Pico gibi hazır bir kart kullanıyorsan buna gerek yoktur; kartın kendi saati vardır.", "en": "If you use a ready-made board such as an Arduino, an ESP32 or a Pico you do not need this; the board has its own clock."}},
     {"text": {"tr": "Çıplak bir çip kullanıyorsan iki bacağı çipin iki kristal bacağına bağla. Hangi bacak hangisine gelirse gelsin fark etmez.", "en": "If you use a bare chip connect the two legs to the two crystal legs of the chip. It does not matter which one goes where."}, "pins": ["1", "2"]},

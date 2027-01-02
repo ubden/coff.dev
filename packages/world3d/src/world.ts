@@ -323,7 +323,7 @@ export class World extends Stage {
     if (!grip) return false;
     // The hand moves on the height at which it took hold.
     const plane = new THREE.Plane(new THREE.Vector3(0, 1, 0), -y);
-    const held = this.onHold(placed.uid, grip, toItem(placed, item, [x, z]), e.shiftKey);
+    const held = this.onHold(placed.uid, grip, toItem(placed, item, [x, z]), e.shiftKey, e.pointerType === 'touch');
     this.hand = {
       pointer: e.pointerId,
       up: () => held.up(),

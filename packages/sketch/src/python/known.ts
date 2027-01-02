@@ -17,6 +17,8 @@ const HARDWARE = new Set('machine neopixel dht onewire ds18x20 ssd1306 framebuf 
 const PUT = new Set('ssd1306 aioble'.split(' '));
 /** Files with a driver that tutorials ask people to put on the board, each for one part. */
 const DRIVERS = new Set('mfrc522 st7735 ST7735 st7789 st7789py ili9341 ili934x gc9a01 sh1107 ssd1309 xglcd_font writer vl53l0x vl53l1x ina219 hx711 pca9685 nrf24l01 bh1750 tcs34725 tcs3472 ads1x15 ads1115 max30102 max6675 max31855 dfplayer dfplayermini micropyGPS ahtx0 aht10 aht20 si7021 mlx90614 apds9960 ir_rx ir_tx lora sx127x adxl345 hmc5883l qmc5883l tm1638 pcf8563 pcf8574 mcp23017 veml7700 tsl2561 sgp30 ccs811 scd4x pms5003 keypad stepper microdot phew wifimgr BlynkLib'.split(' '));
+/** Modules of UIFlow, the MicroPython that M5Stack makes for its own boards. */
+const UIFLOW = new Set('M5 m5ui m5stack m5stack_ui uiflow'.split(' '));
 /** Modules of the Python on a computer that no board has. */
 const COMPUTER = new Set('RPi gpiozero numpy pandas matplotlib tkinter turtle pygame threading multiprocessing subprocess typing dataclasses enum statistics decimal fractions csv sqlite3 smbus smbus2 serial pyserial Adafruit_DHT cv2 PIL queue signal tempfile shutil glob email http urllib xml abc secrets'.split(' '));
 
@@ -40,6 +42,7 @@ export function missing(name: string, family: string): Text | undefined {
   return fromElsewhere(name);
 }
 const fromElsewhere = (name: string): Text | undefined => {
+  if (UIFLOW.has(name)) return { tr: `${name} modülü UIFlow ile gelir, o da M5Stack'in kendi MicroPython'udur. Burada sade MicroPython çalışır. Arduino'yu seçip M5Unified.h kütüphanesiyle yazarsan kartın ekranı ve düğmeleri çalışır.`, en: `The module ${name} comes with UIFlow, the MicroPython that M5Stack makes for its boards. Plain MicroPython runs here. Choose Arduino and write with the library M5Unified.h, then the display and the keys of the board work.` };
   if (COMPUTER.has(name)) return { tr: `${name} bilgisayardaki Python'un modülüdür. Kartlarda çalışan MicroPython'da yoktur.`, en: `${name} is a module for Python on a computer. MicroPython, which runs on boards, does not have it.` };
   return undefined;
 }

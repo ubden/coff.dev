@@ -1,4 +1,4 @@
-import { itemLights, itemScreens, type Item, type Text } from '@coff/catalog';
+import { itemLights, itemScreens, tabOf, type Item, type Text } from '@coff/catalog';
 import { LIBRARIES } from '@coff/sketch';
 import { ACTS } from '../texts-links-code.ts';
 import type { Spot } from './links-desk.ts';
@@ -141,6 +141,7 @@ const CHIPS: Record<string, Chip> = {
   pcf8563: { header: 'RTClib.h', of: 'RTC_PCF8563', name: 'rtc', acts: clock },
   fram: { header: 'Adafruit_FRAM_I2C.h', of: 'Adafruit_FRAM_I2C', name: 'memory', at: '0x50', start: '$.begin(@);', acts: [['keep', '$.write(0, 42);'], ['recall', '$.read(0)', 'int number']] },
   '24lc256': { header: 'SparkFun_External_EEPROM.h', of: 'ExternalEEPROM', name: 'memory', at: '0x50', start: '$.setMemoryType(256);\n$.begin(@);', acts: [['keep', '$.write(0, 42);'], ['recall', '$.read(0)', 'int number']] },
+  eeprom: { header: 'SparkFun_External_EEPROM.h', of: 'ExternalEEPROM', name: 'memory', at: '0x50', start: '$.setMemoryType(#kilobits);\n$.begin(@);', acts: [['keep', '$.write(0, 42);'], ['recall', '$.read(0)', 'int number']] },
   w25q: { header: 'SPIMemory.h', of: 'SPIFlash', name: 'memory', make: '(%cs)', acts: [['keep', '$.eraseSector(0);\n$.writeByte(0, 42);'], ['recall', '$.readByte(0)', 'int number']] },
   'sd-card': { header: 'SD.h', of: 'SDClass', name: 'SD', made: true, start: '$.begin(%cs);', acts: [['writeFile', 'File {file} = $.open("/log.txt", FILE_WRITE);\n{file}.println("#hello");\n{file}.close();'], ['readFile', 'File {file} = $.open("/log.txt");\nwhile ({file}.available()) {\n  Serial.write({file}.read());\n}\n{file}.close();']] },
   pca9685: { header: 'Adafruit_PWMServoDriver.h', of: 'Adafruit_PWMServoDriver', name: 'servos', make: '(@)', at: '0x40', start: '$.begin();\n$.setPWMFreq(50);', acts: [['channel', '$.writeMicroseconds(0, 1500);']] },
@@ -197,7 +198,7 @@ export function lineFor(part: Part, names: Names, baud: number, base = 'line'): 
   return { ...it, include: ['SoftwareSerial.h'], top: `SoftwareSerial ${it.name}(${names.pin(hears, 'RX_PIN')}, ${tells ? names.pin(tells, 'TX_PIN') : -1});`, setup: `${it.name}.begin(${baud});` };
 }
 
-const HELLO = { tr: 'Merhaba', en: 'Hello' };
+export const HELLO = { tr: 'Merhaba', en: 'Hello' };
 
 /** Every chip of the table. */
 export const chip: Maker = (part, names) => {
@@ -224,7 +225,7 @@ export const chip: Maker = (part, names) => {
   const plain = address === known.at;
   const it = known.made ? { name: known.name, of: known.of, there: true } : names.object(known.of, known.name, pins.flatMap((p) => spotOf(part, p) ?? []), pins.length ? undefined : part.bus?.address);
   const write = (text: string) => text.replace(/(, )?@/g, (_, comma = '') => (plain ? '' : `${comma}${address}`)).replace(/%(\w+)/g, (_, key: string) => pinWord(key)).replaceAll('~', port?.name ?? '')
-    .replaceAll('#hello', HELLO[names.lang]).replaceAll('#fast', String(names.read.desk.board.chip.family !== 'avr')).replaceAll('#lights', () => String(itemLights(part.item, part.placed.props).length)).replace(/\$(?!0)/g, it.name);
+    .replaceAll('#hello', HELLO[names.lang]).replaceAll('#fast', String(names.read.desk.board.chip.family !== 'avr')).replaceAll('#lights', () => String(itemLights(part.item, part.placed.props).length)).replaceAll('#kilobits', () => String((part.item.works?.stores?.bytes ?? 32768) / 128)).replace(/\$(?!0)/g, it.name);
   const spi = pins.includes('cs') || pins.includes('sck');
   const strange = spi && !usual(part, names);
   const make = write((strange && known.soft) || (known.make ?? '')).replace(/^\(\)$/, '');
@@ -286,17 +287,18 @@ interface Glass {
   /** Letters are dark on a light ground. */
   dark?: true;
 }
-interface Wired { w: number; h: number; address: string; cs: string; dc: string; rst: string; busy: string; mosi: string; sck: string; bus: boolean; usual: boolean; select: boolean }
+interface Wired { w: number; h: number; tab: string; address: string; cs: string; dc: string; rst: string; busy: string; mosi: string; sck: string; bus: boolean; usual: boolean; select: boolean }
 
+const overSpi = (p: Wired) => `${p.usual ? '&SPI' : `${p.mosi}, ${p.sck}`}, ${p.dc}, ${p.rst}, ${p.cs}`;
 const tftPins = (p: Wired) => (p.usual ? `${p.cs}, ${p.dc}, ${p.rst}` : `${p.cs}, ${p.dc}, ${p.mosi}, ${p.sck}, ${p.rst}`);
 const GLASSES: Record<string, Glass> = {
-  ssd1306: { header: 'Adafruit_SSD1306.h', of: 'Adafruit_SSD1306', colors: 'SSD1306', make: (p) => `${p.w}, ${p.h}, ${p.bus ? '&Wire, -1' : `&SPI, ${p.dc}, ${p.rst}, ${p.cs}`}`, start: (p) => `begin(SSD1306_SWITCHCAPVCC${p.bus ? `, ${p.address}` : ''})`, kept: true },
+  ssd1306: { header: 'Adafruit_SSD1306.h', of: 'Adafruit_SSD1306', colors: 'SSD1306', make: (p) => `${p.w}, ${p.h}, ${p.bus ? '&Wire, -1' : overSpi(p)}`, start: (p) => `begin(SSD1306_SWITCHCAPVCC${p.bus ? `, ${p.address}` : ''})`, kept: true },
   sh1107: { header: 'Adafruit_SH110X.h', of: 'Adafruit_SH1107', colors: 'SH110X', make: (p) => `${p.w}, ${p.h}, &Wire`, start: (p) => `begin(${p.address}, true)`, kept: true },
-  sh1106: { header: 'Adafruit_SH110X.h', of: 'Adafruit_SH1106G', colors: 'SH110X', make: (p) => `${p.w}, ${p.h}, ${p.bus ? '&Wire, -1' : `&SPI, ${p.dc}, ${p.rst}, ${p.cs}`}`, start: (p) => `begin(${p.bus ? p.address : '0'}, true)`, kept: true },
-  ssd1327: { header: 'Adafruit_SSD1327.h', of: 'Adafruit_SSD1327', colors: 'SSD1327', make: (p) => `${p.w}, ${p.h}, ${p.bus ? '&Wire, -1' : `&SPI, ${p.dc}, ${p.rst}, ${p.cs}`}`, start: (p) => `begin(${p.bus ? p.address : ''})`, kept: true },
+  sh1106: { header: 'Adafruit_SH110X.h', of: 'Adafruit_SH1106G', colors: 'SH110X', make: (p) => `${p.w}, ${p.h}, ${p.bus ? '&Wire, -1' : overSpi(p)}`, start: (p) => `begin(${p.bus ? p.address : '0'}, true)`, kept: true },
+  ssd1327: { header: 'Adafruit_SSD1327.h', of: 'Adafruit_SSD1327', colors: 'SSD1327', make: (p) => `${p.w}, ${p.h}, ${p.bus ? '&Wire, -1' : overSpi(p)}`, start: (p) => `begin(${p.bus ? p.address : ''})`, kept: true },
   pcd8544: { header: 'Adafruit_PCD8544.h', of: 'Adafruit_PCD8544', colors: '', make: (p) => (p.usual ? `${p.dc}, ${p.cs}, ${p.rst}` : `${p.sck}, ${p.mosi}, ${p.dc}, ${p.cs}, ${p.rst}`), start: () => 'begin()', kept: true, dark: true },
   st7789: { header: 'Adafruit_ST7789.h', of: 'Adafruit_ST7789', colors: 'ST77XX', make: tftPins, start: (p) => `init(${p.w}, ${p.h}${p.select ? '' : ', SPI_MODE3'})` },
-  st7735: { header: 'Adafruit_ST7735.h', of: 'Adafruit_ST7735', colors: 'ST77XX', make: tftPins, start: (p) => `initR(${p.w === 80 ? 'INITR_MINI160x80' : p.h === 128 ? 'INITR_144GREENTAB' : 'INITR_BLACKTAB'})` },
+  st7735: { header: 'Adafruit_ST7735.h', of: 'Adafruit_ST7735', colors: 'ST77XX', make: tftPins, start: (p) => `initR(${p.tab})` },
   ili9341: { header: 'Adafruit_ILI9341.h', of: 'Adafruit_ILI9341', colors: 'ILI9341', make: tftPins, start: () => 'begin()' },
   gc9a01: { header: 'Adafruit_GC9A01A.h', of: 'Adafruit_GC9A01A', colors: 'GC9A01A', make: tftPins, start: () => 'begin()' },
   ili9488: { header: 'Arduino_GFX_Library.h', of: 'Arduino_ILI9488_18bit', colors: 'RGB565', bus: (p, name) => `Arduino_HWSPI ${name}(${p.dc}, ${p.cs});`, make: (p, bus) => `&${bus}, ${p.rst}`, start: () => 'begin()' },
@@ -312,9 +314,23 @@ function wiredOf(part: Part, names: Names, bases: Partial<Record<'cs' | 'dc' | '
   const pin = (key: 'cs' | 'dc' | 'rst' | 'busy' | 'mosi' | 'sck') => { const spot = spotOf(part, key); return spot ? names.pin(spot, bases[key as 'cs'] ?? PIN[key]![1]) : '-1'; };
   const bus = !!part.bus && !spotOf(part, 'mosi');
   const fine = usual(part, names);
-  return { w, h, address: hex(part.bus?.address ?? 0x3c), bus, usual: fine, select: !!spotOf(part, 'cs'), ...(bus ? { cs: '', dc: '', rst: '', busy: '', mosi: '', sck: '' } : { cs: pin('cs'), dc: pin('dc'), rst: pin('rst'), busy: PAPERS[model(part.item)] ? pin('busy') : '', mosi: fine ? '' : pin('mosi'), sck: fine ? '' : pin('sck') }) };
+  return { w, h, tab: tabOf(part.item) ?? 'INITR_BLACKTAB', address: hex(part.bus?.address ?? 0x3c), bus, usual: fine, select: !!spotOf(part, 'cs'), ...(bus ? { cs: '', dc: '', rst: '', busy: '', mosi: '', sck: '' } : { cs: pin('cs'), dc: pin('dc'), rst: pin('rst'), busy: PAPERS[model(part.item)] ? pin('busy') : '', mosi: fine ? '' : pin('mosi'), sck: fine ? '' : pin('sck') }) };
 }
 const model = (item: Item): string => item.id.split('/')[1]!;
+
+/** How large letters can be so that a word fits. */
+export const lettersFor = (w: number): number => (w < 100 ? 1 : w < 170 ? 2 : 3);
+/** What can be done on a display with one colour. A picture is drawn in the memory and shown when it is ready. */
+export function inked(name: string, w: number, h: number, ink: string, hello: string): Act[] {
+  const [big, wide] = w < 100 ? [1, 2] : [2, 3];
+  const show = (size: number, what: string) => `${name}.clearDisplay();\n${name}.setTextSize(${size});\n${name}.setCursor(0, 0);\n${name}.print(${what});\n${name}.display();`;
+  return [{ say: ACTS.write, code: show(big, `"${hello}"`) }, { say: ACTS.writeNumber, code: show(wide, '42') }, { say: ACTS.circle, code: `${name}.fillCircle(${w >> 1}, ${h >> 1}, 10, ${ink});\n${name}.display();` }, { say: ACTS.clear, code: `${name}.clearDisplay();\n${name}.display();` }];
+}
+/** The same in colour. `name` ends with the dot, or with the arrow of a pointer. */
+export function painted(name: string, w: number, h: number, color: (c: string) => string, hello: string, size = ''): Act[] {
+  const at = `${name}setCursor(${w < 170 ? 10 : 20}, ${(h >> 1) - 10});${size}`;
+  return [{ say: ACTS.write, code: `${at}\n${name}print("${hello}");` }, { say: ACTS.writeNumber, code: `${at}\n${name}print(42);` }, { say: ACTS.circle, code: `${name}fillCircle(${w >> 1}, ${h >> 1}, 30, ${color('YELLOW')});` }, { say: ACTS.clear, code: `${name}fillScreen(${color('BLACK')});` }];
+}
 
 export const canvas: Maker = (part, names) => {
   if (names.read.python) return undefined;
@@ -334,19 +350,16 @@ export const canvas: Maker = (part, names) => {
   const hello = HELLO[names.lang];
   if (kind.kept) {
     const ink = kind.dark ? 'BLACK' : color('WHITE');
-    const [big, wide] = p.w < 100 ? [1, 2] : [2, 3];
-    const show = (size: number, what: string) => `${name}.clearDisplay();\n${name}.setTextSize(${size});\n${name}.setCursor(0, 0);\n${name}.print(${what});\n${name}.display();`;
     return {
       include: [part.bus && !command ? 'Wire.h' : 'SPI.h', 'Adafruit_GFX.h', kind.header], object: it, top: `${kind.of} ${name}(${made});`,
       setup: [...ready, `${name}.${kind.start(p)};`, ...(lying ? [`${name}.setRotation(1);`] : []), `${name}.setTextColor(${ink});`].join('\n'),
-      acts: [{ say: ACTS.write, code: show(big, `"${hello}"`) }, { say: ACTS.writeNumber, code: show(wide, '42') }, { say: ACTS.circle, code: `${name}.fillCircle(${p.w / 2}, ${p.h / 2}, 10, ${ink});\n${name}.display();` }, { say: ACTS.clear, code: `${name}.clearDisplay();\n${name}.display();` }],
+      acts: inked(name, p.w, p.h, ink, hello),
     };
   }
-  const at = `${name}.setCursor(20, ${p.h / 2 - 10});`;
   return {
     include: kind.bus ? [kind.header] : ['SPI.h', 'Adafruit_GFX.h', kind.header], object: it, top: `${kind.bus ? `${kind.bus(p, bus)}\n` : ''}${kind.of} ${name}(${made});`,
-    setup: `${name}.${kind.start(p)};\n${name}.fillScreen(${color('BLACK')});\n${name}.setTextColor(${color('WHITE')}, ${color('BLACK')});\n${name}.setTextSize(${p.w < 130 ? 2 : 3});`,
-    acts: [{ say: ACTS.write, code: `${at}\n${name}.print("${hello}");` }, { say: ACTS.writeNumber, code: `${at}\n${name}.print(42);` }, { say: ACTS.circle, code: `${name}.fillCircle(${p.w / 2}, ${p.h / 2}, 30, ${color('YELLOW')});` }, { say: ACTS.clear, code: `${name}.fillScreen(${color('BLACK')});` }],
+    setup: `${name}.${kind.start(p)};\n${name}.fillScreen(${color('BLACK')});\n${name}.setTextColor(${color('WHITE')}, ${color('BLACK')});\n${name}.setTextSize(${lettersFor(p.w)});`,
+    acts: painted(`${name}.`, p.w, p.h, color, hello),
   };
 };
 

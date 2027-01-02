@@ -236,7 +236,6 @@ const INSTEAD: Record<string, Text> = {
   'Adafruit FT6206 Library': { tr: 'Dokunmatik ekran için XPT2046_Touchscreen ya da TFT_eSPI kullan.', en: 'For a display that feels fingers take XPT2046_Touchscreen or TFT_eSPI.' },
   HX711_ADC: { tr: 'HX711 kütüphanesi aynı çipi okur.', en: 'The HX711 library reads the same chip.' },
   IRremoteESP8266: { tr: 'IRremote kütüphanesi ESP32 kartlarında da çalışır.', en: 'The IRremote library works on ESP32 boards too.' },
-  SevSeg: { tr: 'Rakamları kendi kodunla yak ya da TM1637 ekranı kullan.', en: 'Light the digits with code of your own, or take a TM1637 display.' },
 };
 
 /** `built`: comes with Coff.dev. `own`: its files are in the project. `silent`: nothing has to be done. */

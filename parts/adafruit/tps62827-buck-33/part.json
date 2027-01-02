@@ -41,7 +41,8 @@
     "supplyVoltsMin": {"value": 3.4, "source": "product", "where": "Description, input voltage range 3.4 to 5.5 V", "when": {"tr": "Vin için, tam akımda.", "en": "For Vin, at the full current."}},
     "supplyVoltsMax": {"value": 5.5, "source": "product", "where": "Description, input voltage range 3.4 to 5.5 V", "when": {"tr": "Vin için üst sınır.", "en": "The upper edge for Vin."}},
     "dropoutVolts": {"value": 0.1, "source": "product", "where": "Description, input from 3.4 V for 3.3 V at the output", "when": {"tr": "Çıkışın 3,3 V kalması için girişte gereken fazlalık.", "en": "What the input needs on top so that the output stays at 3.3 V."}},
-    "railMilliampsMax": {"value": 2000, "source": "product", "where": "Description, up to 2 A across the entire input voltage range", "when": {"tr": "3V için, sürekli.", "en": "For 3V, continuous."}}
+    "railMilliampsMax": {"value": 2000, "source": "product", "where": "Description, up to 2 A across the entire input voltage range", "when": {"tr": "3V için, sürekli.", "en": "For 3V, continuous."}},
+    "efficiencyPercent": {"value": 92, "source": "product", "where": "Description: typical efficiency 90 to 95 %", "when": {"tr": "Sayfa %90 ile %95 arasını yazar, bu değer ortasıdır. Çok küçük akımda verim düşer.", "en": "The page names 90 to 95 %, this value is the middle. With a very small current it is less."}}
   },
   "guide": [
     {"text": {"tr": "Kaynağın artısını Vin'e, eksisini GND'ye bağla.", "en": "Connect the plus of the supply to Vin and its minus to GND."}, "pins": ["VIN", "GND"]},
@@ -57,7 +58,7 @@
   "drawingSource": "Outline, holes and the places of all parts: read from the open Eagle file of the maker. Colours and prints: photos on the product page. Drawn from scratch, without the logo.",
   "review": {
     "state": "checked",
-    "date": "2026-12-31",
+    "date": "2027-01-02",
     "open": "The calculation takes 90 % as the share of the power that comes out. The chip itself can give 4 A; the maker advises 2 A for a steady load on this board. The light PG simply follows the supply."
   }
 }

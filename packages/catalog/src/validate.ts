@@ -1,5 +1,7 @@
 import { isFeatureName } from './features.ts';
+import { checkLeds } from './leds.ts';
 import { isLimitName, type LimitName } from './limits.ts';
+import { checkAlso, checkBridges, hasChoice, givesVolts } from './also-check.ts';
 import { BLEED, drawItem, symbolBoxes } from './compose.ts';
 import { fitsText } from './props.ts';
 import { checkSenses } from './senses.ts';
@@ -13,18 +15,19 @@ const PIN_KINDS = ['io', 'input', 'output', 'control', 'supply', 'rail', 'ground
 const PIN_STYLES = ['header', 'hole', 'castellated', 'socket', 'lead', 'contact', 'flat'];
 const SIDES = ['left', 'right', 'top', 'bottom'];
 const DAY = /^\d{4}-\d{2}-\d{2}$/;
-const ITEM_KEYS = ['$schema', 'format', 'id', 'kind', 'brand', 'name', 'title', 'category', 'summary', 'chip', 'aliases', 'size', 'pcb', 'props', 'pins', 'internal', 'joined', 'contacts', 'closedAtRest', 'varies', 'senses', 'leds', 'diodes', 'resistors', 'drawing', 'limits', 'features', 'i2c', 'works', 'aboard', 'camera', 'guide', 'sources', 'drawingSource', 'review'];
+const ITEM_KEYS = ['$schema', 'format', 'id', 'kind', 'brand', 'name', 'title', 'category', 'summary', 'chip', 'aliases', 'size', 'pcb', 'props', 'pins', 'internal', 'joined', 'bridges', 'contacts', 'closedAtRest', 'varies', 'senses', 'leds', 'infrared', 'diodes', 'resistors', 'drawing', 'limits', 'features', 'i2c', 'works', 'also', 'aboard', 'camera', 'guide', 'sources', 'drawingSource', 'review'];
 const ABOARD_KEYS = ['title', 'legs', 'works', 'i2c', 'screen', 'lights', 'turned', 'switched'];
 /** Chips aboard that need neither I2C nor SPI. */
-const BY_PINS = new Set(['light-grid', 'pin-speaker', 'pin-microphone', 'i2s-mic']);
-const PIN_KEYS = ['id', 'label', 'at', 'kind', 'style', 'side', 'volts', 'functions', 'notes', 'limits', 'optional', 'adjustable', 'converts', 'enable', 'switched', 'ownSupply'];
+const BY_PINS = new Set(['light-grid', 'board-matrix', 'pin-speaker', 'pin-microphone', 'bit-microphone', 'i2s-mic', 'st7789-eight']);
+const PIN_KEYS = ['id', 'label', 'at', 'kind', 'style', 'side', 'volts', 'functions', 'notes', 'limits', 'optional', 'adjustable', 'converts', 'enable', 'switched', 'cut', 'ownSupply'];
 
 /** Behaviours that work without a supply of their own. */
-const NO_SUPPLY: ReadonlySet<string> = new Set(['pull-downs', 'load-cell', 'stepper', 'motor', 'photodiode', 'solar', 'shunt', 'signal', 'thyristor', 'fuse', 'solenoid', 'encoder']);
+const NO_SUPPLY: ReadonlySet<string> = new Set(['pull-downs', 'load-cell', 'stepper', 'motor', 'photodiode', 'solar', 'shunt', 'signal', 'thyristor', 'fuse', 'solenoid', 'encoder', 'heat-diode', 'phototransistor', 'felt-contact', 'gas-cell', 'crystal']);
 
 /** Limits that only mean something next to others: each one needs all of the names behind it. */
 const NEEDS: Partial<Record<LimitName, readonly LimitName[]>> = {
   forwardMilliamps: ['forwardVolts'],
+  pulseMilliampsMax: ['forwardMilliampsMax'],
   zenerMilliamps: ['zenerVolts'],
   zenerOhms: ['zenerVolts', 'zenerMilliamps'],
   thresholdVolts: ['turnOnVolts'],
@@ -145,7 +148,7 @@ function check(data: unknown, folder: string | undefined, problems: string[]): v
     if ((p.kind === 'rail' || p.kind === 'supply') && item.kind === 'board' && p.volts === undefined) bad(where, 'a power pin of a board needs "volts"');
     if (p.adjustable) {
       if (p.kind !== 'rail') bad(where, '"adjustable" only makes sense for a rail');
-      if ('prop' in p.adjustable ? item.props?.[p.adjustable.prop]?.type !== 'number' : !item.pins.some((o) => o.id === (p.adjustable as { pin: string }).pin) || !(p.adjustable.volts > 0)) bad(where, '"adjustable" needs a prop with a number, or another pin and its volts');
+      if ('prop' in p.adjustable ? !givesVolts(item, p.adjustable.prop) : !item.pins.some((o) => o.id === (p.adjustable as { pin: string }).pin) || !(p.adjustable.volts > 0)) bad(where, '"adjustable" needs a prop with a number or a choice of volts, or another pin and its volts');
       if ('most' in p.adjustable && item.props?.[p.adjustable.most!]?.type !== 'number') bad(where, '"most" needs a prop with a number');
     }
     if (p.converts !== undefined && (p.kind !== 'rail' || !['down', 'up'].includes(p.converts) || !item.pins.some((o) => o.kind === 'supply'))) bad(where, '"converts" is "down" or "up" and belongs to a rail of an item with a supply pin');
@@ -154,6 +157,7 @@ function check(data: unknown, folder: string | undefined, problems: string[]): v
       const { by, at } = p.switched;
       if (p.kind !== 'rail' || item.kind !== 'board' || (at !== 0 && at !== 1) || !(item.internal?.includes(by) || item.pins.some((o) => o.id === by && o.kind === 'io'))) bad(where, '"switched" belongs to a rail of a board and names a pin that is in pins or internal, and 0 or 1');
     }
+    if (p.cut !== undefined && !hasChoice(item, p.cut.prop, p.cut.at)) bad(where, '"cut" needs a setting and one of its choices');
     for (const f of p.functions ?? []) {
       const word = BUS_FUNCTIONS.find((w) => w.toLowerCase() === f.toLowerCase());
       if (word && word !== f) bad(where, `write the function "${word}" in this way, the rules do not know "${f}"`);
@@ -187,6 +191,8 @@ function check(data: unknown, folder: string | undefined, problems: string[]): v
     }
   }
 
+  checkBridges(item, pins, bad);
+
   const inside = (item.resistors ?? []).flatMap(([from, to]) => [from, to]).filter((id) => id.startsWith('.'));
   const places = new Set([...pins, ...inside]);
   for (const [from, to, ohms] of item.resistors ?? []) {
@@ -217,7 +223,7 @@ function check(data: unknown, folder: string | undefined, problems: string[]): v
     if (!item.sources.some((s) => s.id === source)) bad('varies', `source "${source}" does not exist`);
     if (item.pins.length !== 2) bad('varies', 'only works for a part with two legs');
   }
-  if (item.category === 'switch' && !item.contacts) bad('contacts', 'say which pins the switch connects');
+  if (item.category === 'switch' && !item.contacts && item.works?.as !== 'felt-contact') bad('contacts', 'say which pins the switch connects');
 
   // Limits
   for (const [name, limit] of Object.entries(item.limits ?? {})) {
@@ -232,10 +238,11 @@ function check(data: unknown, folder: string | undefined, problems: string[]): v
     seen.add(f.what);
     cites(`feature ${f.what}`, f.source);
   }
-  for (const pair of item.leds ?? []) {
-    if (pair.length !== 2 || pair[0] === pair[1]) bad('leds', 'each entry needs two different pins');
-    for (const id of pair) if (!places.has(id)) bad('leds', `pin "${id}" does not exist`);
+  for (const [plus, minus, ...rest] of item.leds ?? []) {
+    if (!minus || plus === minus || rest.length > 1) bad('leds', 'each entry needs two different pins and at most a name');
+    for (const id of [plus, minus]) if (!places.has(id)) bad('leds', `pin "${id}" does not exist`);
   }
+  checkLeds(item, bad);
   if (item.category === 'led' && !item.leds) for (const id of ['A', 'K']) if (!pins.has(id)) bad('pins', `the legs of an LED are named "A" and "K", "${id}" is missing`);
   const low = item.limits?.supplyVoltsMin?.value;
   const high = item.limits?.supplyVoltsMax?.value;
@@ -266,6 +273,7 @@ function check(data: unknown, folder: string | undefined, problems: string[]): v
   }
 
   checkSenses(item, (what) => bad('senses', what));
+  checkAlso(item, pins, { bad, text, cites });
   for (const [i, chip] of (item.aboard ?? []).entries()) {
     const where = `aboard ${i}`;
     if (item.kind !== 'board') bad(where, 'only a board has chips of its own');
@@ -280,7 +288,7 @@ function check(data: unknown, folder: string | undefined, problems: string[]): v
     for (const a of chip.i2c?.addresses ?? []) if (!/^0x[0-7][0-9a-f]$/.test(a)) bad(where, `"${a}" is not a 7-bit address like 0x3c`);
     if (chip.i2c) cites(where, chip.i2c.source);
     if (chip.i2c ? !chip.legs['SDA'] || !chip.legs['SCL'] : !chip.legs['SCK'] && !BY_PINS.has(chip.works.as)) bad(where, 'needs the legs SDA and SCL with "i2c", or SCK');
-    if (chip.screen !== undefined && !item.drawing.some((s) => s.use === 'screen' && s.id === chip.screen)) bad(where, `there is no display "${chip.screen}" in the drawing`);
+    if (chip.screen !== undefined && !item.drawing.some((s) => (s.use === 'screen' || s.use === 'light-field') && s.id === chip.screen)) bad(where, `there is no display "${chip.screen}" in the drawing`);
     if (chip.lights !== undefined && !item.drawing.some((s) => s.use === 'light-field' && s.id === chip.lights)) bad(where, `there are no lights "${chip.lights}" in the drawing`);
     if (chip.turned !== undefined && ![90, 180, 270].includes(chip.turned)) bad(where, '"turned" is 90, 180 or 270');
     if (chip.switched && (!there(chip.switched.by) || ![0, 1].includes(chip.switched.at))) bad(where, '"switched" needs a pin of the board and the level at which there is power');
@@ -309,7 +317,16 @@ function check(data: unknown, folder: string | undefined, problems: string[]): v
         }
       });
     cites('works', item.works.source);
-    for (const kind of ['supply', 'ground']) if (!(NO_SUPPLY.has(item.works.as) && !(item.works.as === 'motor' && jobOf(item.works, 'in').length)) && !item.pins.some((p) => p.kind === kind)) bad('works', `needs a pin of the kind "${kind}"`);
+    // A switch that a light moves needs nothing else.
+    const own = item.works.as === 'switches' && item.works.lights;
+    for (const kind of ['supply', 'ground']) if (!own && !(NO_SUPPLY.has(item.works.as) && !(item.works.as === 'motor' && jobOf(item.works, 'in').length)) && !item.pins.some((p) => p.kind === kind)) bad('works', `needs a pin of the kind "${kind}"`);
+  }
+
+  if (item.infrared) {
+    const { milliwatts, at, source } = item.infrared;
+    if (!(milliwatts > 0) || !(at > 0)) bad('infrared', 'needs "milliwatts" and the milliamperes "at" which that holds');
+    if (!item.sources.some((s) => s.id === source)) bad('infrared', `unknown source "${source}"`);
+    for (const key of Object.keys(item.infrared)) if (!['milliwatts', 'at', 'source', 'where'].includes(key)) bad('infrared', `unknown field "${key}"`);
   }
 
   // Props

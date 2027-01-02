@@ -67,9 +67,7 @@
     "supplyVoltsMax": {"value": 5, "source": "joyit", "where": "Technical data, operating voltage 3.3 V - 5 V", "when": {"tr": "Çalışma aralığının üst ucu.", "en": "Upper end of the working range."}},
     "supplyMilliamps": {"value": 1.5, "source": "joyit", "where": "Technical data, operating current 0.4 - 1.5 mA", "when": {"tr": "Üst uç. Işık yanarken birkaç mA daha geçer.", "en": "Upper end. A few mA more flow while the light is on."}}
   },
-  "senses": [
-    {"id": "remote"}
-  ],
+  "senses": [{"id": "remote"}, {"id": "covered"}, {"id": "away"}],
   "works": {
     "as": "ir-receiver",
     "pins": {"out": "S"},

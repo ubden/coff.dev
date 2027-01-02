@@ -14,6 +14,7 @@ import { LIGHTS } from './lights.ts';
 import { LINK, LINK_WIFI } from './link.ts';
 import { MEASURE } from './measure.ts';
 import { MICROBIT } from './microbit.ts';
+import { MORE } from './more.ts';
 import { MOTION } from './motion.ts';
 import { NET } from './net.ts';
 import { SSD1306 } from './oled.ts';
@@ -61,6 +62,7 @@ export const HEADERS: Record<string, Library> = {
   ...HEAT,
   ...MOTION,
   ...MICROBIT,
+  ...MORE,
   ...GLOW,
   ...PANELS,
   ...CAMERA,

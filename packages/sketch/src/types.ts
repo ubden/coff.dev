@@ -89,6 +89,10 @@ const partsOf = (t: Struct): string[] => {
 };
 /** The name of a class without its namespaces and types. */
 export const ownName = (t: Struct): string => partsOf(t).at(-1)!;
+/** Name of the field in which a class that is built on one of a library keeps its object. */
+export const CORE_FIELD = '~';
+/** The class of a library that this one is built on. */
+export const coreOf = (t: Type): Lib | undefined => (t.k === 'struct' && t.fields[0]?.name === CORE_FIELD ? (t.fields[0].type as Lib) : undefined);
 /** The namespaces around a class. */
 export const spacesOf = (t: Struct): string[] => (t.outer ? spacesOf(t.outer) : partsOf(t).slice(0, -1));
 /** Where the names in a class are looked up next: in the class around it, or in its namespace. */
@@ -197,7 +201,7 @@ export type Expr = { at: Token } & (
   | { k: 'member'; of: Expr; name: string; arrow: boolean; given?: Arg[] }
   | { k: 'index'; of: Expr; i: Expr }
   /** `tried`: dynamic_cast, which looks whether the object is one. `gone`: `std::move(x)`. */
-  | { k: 'cast'; to: Type; args: Expr[]; tried?: boolean; gone?: boolean; braces?: boolean; /** `(Point){ .x = 1 }`: a nameless variable, the way C writes it. Its list is the only one of `args`. */ literal?: boolean }
+  | { k: 'cast'; to: Type; args: Expr[]; tried?: boolean; gone?: boolean; braces?: boolean; /** To the type of this. */ like?: Expr; /** `(Point){ .x = 1 }`: a nameless variable, the way C writes it. Its list is the only one of `args`. */ literal?: boolean }
   | { k: 'size'; type?: Type; of?: Expr }
   /** `names`: `{.x = 5}`. */
   | { k: 'list'; items: Expr[]; names?: (string | undefined)[] }

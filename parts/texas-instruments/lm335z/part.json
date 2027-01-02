@@ -1,0 +1,42 @@
+{
+  "format": 1,
+  "id": "texas-instruments/lm335z",
+  "kind": "part",
+  "brand": "Texas Instruments",
+  "name": "LM335Z",
+  "title": {"tr": "Sıcaklık sensörü (LM335Z)", "en": "Temperature sensor (LM335Z)"},
+  "category": "sensor",
+  "summary": {"tr": "Üzerinde tuttuğu gerilim sıcaklıkla artan sensör: her derece için 10 mV. 25 °C'de yaklaşık 2,98 V durur. Bir dirençle beslenir ve −40 °C ile 100 °C arasını ölçer.", "en": "A sensor that holds a voltage which grows with the temperature: 10 mV for each degree. At 25 °C it stands at about 2.98 V. It is fed through a resistor and measures from −40 °C to 100 °C."},
+  "aliases": ["LM335", "LM335AZ", "LM135", "LM235", "sıcaklık sensörü", "temperature sensor", "termometre", "thermometer", "kelvin", "analog", "TO-92"],
+  "size": [5.7, 12],
+  "pins": [
+    {"id": "ADJ", "at": [0.31, 11.7], "kind": "passive", "style": "lead", "side": "bottom", "functions": ["Adjust"], "optional": true, "notes": [{"level": "info", "text": {"tr": "İnce ayar bacağı, boş kalabilir. 10 kΩ potansiyometrenin orta ucu buraya gelirse sensör bilinen bir sıcaklıkta ayarlanır.", "en": "The leg for the fine trim, it can stay free. With the middle end of a 10 kΩ potentiometer here the sensor can be set at a known temperature."}, "source": "datasheet"}]},
+    {"id": "+", "at": [2.85, 11.7], "kind": "supply", "style": "lead", "side": "bottom", "notes": [{"level": "danger", "text": {"tr": "Beslemeyi doğrudan bağlama. Araya direnç koymazsan içinden geçen akımı hiçbir şey sınırlamaz ve sensör yanar.", "en": "Do not connect a supply straight to it. Without a resistor in between nothing limits the current through it and the sensor burns out."}, "source": "datasheet"}, {"level": "info", "text": {"tr": "Sıcaklığı gösteren gerilim burada durur: kelvin × 10 mV. Kartın analog pinine buradan gidilir.", "en": "The voltage that shows the temperature stands here: kelvin × 10 mV. An analog pin of the board reads it."}, "source": "datasheet"}]},
+    {"id": "-", "at": [5.39, 11.7], "kind": "ground", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "GND'ye bağlanır. LM35'te de en sağdaki bacak GND'dir, ama onda orta bacak besleme değil çıkıştır.", "en": "It connects to GND. The LM35 has GND on the right as well, but there you feed the left leg and not the middle one."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "to92", "id": "body", "at": [2.85, 2.3], "text": ["LM335", "Z"], "reach": 4, "title": {"tr": "Sensör gövdesi (düz yüz)", "en": "Sensor body (flat side)"}, "info": {"tr": "İçindeki çip, tuttuğu gerilimi kendi sıcaklığına göre değiştirir. Çok akım geçirirsen kendi kendini ısıtır ve olduğundan sıcak gösterir; bu yüzden yaklaşık 1 mA yeter.", "en": "The chip inside changes the voltage it holds with its own temperature. With too much current it warms itself and shows more than there is; about 1 mA is enough."}},
+    {"use": "leg", "at": [0.31, 6.75], "to": [0, 5.25]},
+    {"use": "leg", "at": [2.85, 5], "to": [0, 7]},
+    {"use": "leg", "at": [5.39, 6.75], "to": [0, 5.25]}
+  ],
+  "limits": {
+    "switchMilliampsMax": {"value": 5, "source": "datasheet", "where": "page 4, section 6.2, Recommended Operating Conditions, 0.4 to 5 mA, 1 mA usual; section 6.1, Absolute Maximum Ratings, reverse current 15 mA", "when": {"tr": "Artı bacaktan geçen akım, çalışma aralığının üst ucu. 15 mA kesin üst sınırdır. En az 0,4 mA geçmeli.", "en": "The current through the plus leg, the top end of the working range. 15 mA is the absolute upper edge. At least 0.4 mA have to flow."}}
+  },
+  "senses": [
+    {"id": "celsius", "min": -40, "max": 100, "source": "datasheet"}
+  ],
+  "works": {"as": "heat-diode", "pins": {"cathode": "+", "anode": "-"}, "perKelvin": 0.01, "source": "datasheet", "where": "Page 5, section 6.5, LM335: 2.98 V at 25 °C and 1 mA, 10 mV for each degree, typical; page 8: the voltage grows from 0 kelvin on; page 4: −40 to 100 °C"},
+  "guide": [
+    {"text": {"tr": "Düz, yazılı yüzü kendine, bacakları aşağı çevir. Soldan sağa: ADJ, +, −.", "en": "Turn the flat printed side towards you with the legs pointing down. From left to right: ADJ, +, −."}, "pins": ["ADJ", "+", "-"]},
+    {"text": {"tr": "5 V → 2,2 kΩ → artı bacak, eksi bacak → GND bağla. Dirençten yaklaşık 0,9 mA geçer.", "en": "Connect 5 V → 2.2 kΩ → plus leg and minus leg → GND. About 0.9 mA flow through the resistor."}, "pins": ["+", "-"]},
+    {"text": {"tr": "3,3 V'luk kartta da 5 V'tan besle, çünkü 25 °C'de tek başına 2,98 V tutar. 57 °C'nin üstünde gerilim 3,3 V'u geçer; ESP32 ya da Pico'nun pinini korumak için gerilimi iki dirençle böl.", "en": "On a 3.3 V board feed it from 5 V as well, because at 25 °C it already holds 2.98 V. Above 57 °C the voltage passes 3.3 V; to protect a pin of an ESP32 or a Pico divide it with two resistors."}, "pins": ["+"]},
+    {"text": {"tr": "Artı bacağı kartın analog pinine bağla. Sıcaklık = gerilim × 100 − 273,15. Uno'da bir basamak yaklaşık 0,5 °C eder.", "en": "Connect the plus leg to an analog pin of the board. Temperature = voltage × 100 − 273.15. On an Uno one step is about 0.5 °C."}, "pins": ["+"]},
+    {"text": {"tr": "Ayarsız sensör birkaç derece yanılabilir. Yanına bildiğin bir termometre koy ve aradaki farkı programda düzelt.", "en": "Without trimming the sensor can be wrong by a few degrees. Put a thermometer you trust beside it and correct the difference in the program."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "LM135, LM235, LM335 precision temperature sensors datasheet, Texas Instruments (SNIS160E, revised February 2015)", "url": "https://www.ti.com/lit/ds/symlink/lm335.pdf", "accessed": "2027-01-02"}
+  ],
+  "drawingSource": "Leg order: TI datasheet SNIS160E, page 3 (package LP, shown there from below). Drawn 4.7 x 4.6 mm like the other TO-92 parts. The legs are drawn bent to 2.54 mm for a breadboard and shorter than they are. Drawn from scratch.",
+  "review": {"state": "checked", "date": "2027-01-02", "open": "An LM335 that is not trimmed is off by 2 °C typically and by 6 °C at most (page 5); here it is exact. The calculation does not move the voltage with ADJ. How the voltage falls with less than 0.4 mA is in no table; here it goes down smoothly. The plus leg is listed as a supply as with the other parts that hold a voltage; no supply voltage is given on purpose, a resistor belongs in between."}
+}

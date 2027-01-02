@@ -1,0 +1,443 @@
+{
+ "id": "who-rang-the-bell",
+ "order": 943,
+ "minutes": 35,
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Zile en son ne zaman basıldı?",
+  "en": "When did the bell ring last?"
+ },
+ "summary": {
+  "tr": "Saat modülünün yanındaki küçük bellek son zili saklar; elektrik gitse de ekran saati gösterir.",
+  "en": "The small memory beside the clock keeps the last ring; the display shows its time even after the power was gone."
+ },
+ "project": {
+  "format": 1,
+  "name": "When did the bell ring last?",
+  "items": [
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "lcd",
+    "item": "generic/lcd1602-parallel",
+    "at": [
+     90.25,
+     38.12
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "back",
+    "item": "generic/lcd-i2c-backpack",
+    "at": [
+     89.3,
+     14.06
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "clock",
+    "item": "generic/ds3231-zs-042",
+    "at": [
+     18,
+     -52
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bell",
+    "item": "generic/push-button-6mm",
+    "at": [
+     156.07,
+     22.49
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "uno",
+     "5V"
+    ],
+    "to": [
+     "bb",
+     "R+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "uno",
+     "GND1"
+    ],
+    "to": [
+     "bb",
+     "R-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "back",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "R+2"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "back",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "R-2"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "back",
+     "SDA"
+    ],
+    "to": [
+     "uno",
+     "SDA"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "back",
+     "SCL"
+    ],
+    "to": [
+     "uno",
+     "SCL"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "clock",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "R+4"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "clock",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "R-4"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "clock",
+     "SDA"
+    ],
+    "to": [
+     "uno",
+     "SDA"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "clock",
+     "SCL"
+    ],
+    "to": [
+     "uno",
+     "SCL"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "uno",
+     "D2"
+    ],
+    "to": [
+     "bb",
+     "j26"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "d28"
+    ],
+    "to": [
+     "bb",
+     "R-25"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Ekranı ve arka kartını tak",
+    "en": "Put in the display and the board for its back"
+   },
+   "text": {
+    "tr": "LCD ekranın 16 pini vardır. Arkasındaki küçük kart bunları dört kabloya indirir; aynı sütunda duran pinler birbirine bağlıdır. Program çalışırken yazı görünmüyorsa karta tıkla ve mavi vidayı yazı çıkana kadar çevir.",
+    "en": "The display has 16 pins. The small board for its back brings them down to four wires; pins in the same column are connected. If you cannot see any text while the program runs, click that board and turn its blue screw until the text shows."
+   },
+   "pins": [
+    [
+     "lcd",
+     "VSS"
+    ],
+    [
+     "lcd",
+     "K"
+    ],
+    [
+     "back",
+     "VSS"
+    ],
+    [
+     "back",
+     "K"
+    ],
+    [
+     "back",
+     "V0"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Saat modülünü bağla",
+    "en": "Connect the clock module"
+   },
+   "text": {
+    "tr": "SDA ve SCL kabloları ekranla ortaktır. Modülde iki çip var: saat 0x68 adresinde, küçük bellek 0x57 adresinde yanıt verir.",
+    "en": "It shares the wires SDA and SCL with the display. There are two chips on the module: the clock answers at address 0x68, the small memory at 0x57."
+   },
+   "pins": [
+    [
+     "clock",
+     "SDA"
+    ],
+    [
+     "clock",
+     "SCL"
+    ],
+    [
+     "uno",
+     "SDA"
+    ],
+    [
+     "uno",
+     "SCL"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Zil düğmesini tak",
+    "en": "Put in the bell button"
+   },
+   "text": {
+    "tr": "Bir yanı D2'ye, öbür yanı GND'ye gider. Basınca program saati okur ve belleğe yazar.",
+    "en": "One side goes to D2, the other one to GND. When somebody presses it, the program reads the clock and writes the time into the memory."
+   },
+   "pins": [
+    [
+     "bell",
+     "1"
+    ],
+    [
+     "bell",
+     "2"
+    ],
+    [
+     "uno",
+     "D2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Zili çal, sonra kartı yeniden başlat",
+    "en": "Ring, then start the board again"
+   },
+   "text": {
+    "tr": "Programı çalıştır ve düğmeye bas. Sonra karttaki RESET düğmesine bas: program baştan başlar ama son zilin saati durur. Arduino unutur, modüldeki bellek unutmaz.",
+    "en": "Run the program and press the button. Then press RESET on the board: the program starts all over, but the time of the last ring is still there. The Arduino forgets, the memory on the module does not."
+   },
+   "pins": [
+    [
+     "clock",
+     "VCC"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <Wire.h>\n#include <LiquidCrystal_I2C.h>\n#include <RTClib.h>\n#include <SparkFun_External_EEPROM.h>\n\nconst int BELL = 2;\n\nstruct Record {\n  uint32_t time;                     // 1970'ten beri geçen saniyeler\n  uint16_t number;                   // kaçıncı zil\n};\n\nLiquidCrystal_I2C lcd(0x27, 16, 2);\nRTC_DS3231 rtc;\nExternalEEPROM memory;\nRecord last;\n\nvoid show() {\n  lcd.clear();\n  if (last.number == 0) {\n    lcd.print(\"Kimse gelmedi\");\n    return;\n  }\n  lcd.print(\"Zil no: \");\n  lcd.print(last.number);\n  DateTime t(last.time);\n  char text[17];\n  snprintf(text, sizeof(text), \"%02d.%02d.%d %02d:%02d\", t.day(), t.month(), t.year(), t.hour(), t.minute());\n  lcd.setCursor(0, 1);\n  lcd.print(text);\n}\n\nvoid setup() {\n  pinMode(BELL, INPUT_PULLUP);\n  lcd.init();\n  lcd.backlight();\n  rtc.begin();\n  if (rtc.lostPower()) rtc.adjust(DateTime(F(__DATE__), F(__TIME__)));  // pili yeniyse bilgisayarın saati\n  memory.setMemoryType(32);          // AT24C32: 32 kilobit, 4096 bayt\n  memory.begin(0x57);\n  memory.get(0, last);\n  if (last.number == 0xFFFF) last.number = 0;  // boş bellekte her bit 1'dir\n  show();\n}\n\nvoid loop() {\n  if (digitalRead(BELL) == LOW) {\n    last.time = rtc.now().unixtime();\n    last.number++;\n    memory.put(0, last);\n    show();\n    while (digitalRead(BELL) == LOW) delay(10);\n    delay(50);                       // düğmenin sekmesi geçsin\n  }\n}\n",
+  "en": "#include <Wire.h>\n#include <LiquidCrystal_I2C.h>\n#include <RTClib.h>\n#include <SparkFun_External_EEPROM.h>\n\nconst int BELL = 2;\n\nstruct Record {\n  uint32_t time;                     // seconds since 1970\n  uint16_t number;                   // which ring it was\n};\n\nLiquidCrystal_I2C lcd(0x27, 16, 2);\nRTC_DS3231 rtc;\nExternalEEPROM memory;\nRecord last;\n\nvoid show() {\n  lcd.clear();\n  if (last.number == 0) {\n    lcd.print(\"Nobody yet\");\n    return;\n  }\n  lcd.print(\"Ring no. \");\n  lcd.print(last.number);\n  DateTime t(last.time);\n  char text[17];\n  snprintf(text, sizeof(text), \"%02d.%02d.%d %02d:%02d\", t.day(), t.month(), t.year(), t.hour(), t.minute());\n  lcd.setCursor(0, 1);\n  lcd.print(text);\n}\n\nvoid setup() {\n  pinMode(BELL, INPUT_PULLUP);\n  lcd.init();\n  lcd.backlight();\n  rtc.begin();\n  if (rtc.lostPower()) rtc.adjust(DateTime(F(__DATE__), F(__TIME__)));  // with a new battery the time of your computer\n  memory.setMemoryType(32);          // AT24C32: 32 kilobits, 4096 bytes\n  memory.begin(0x57);\n  memory.get(0, last);\n  if (last.number == 0xFFFF) last.number = 0;  // every bit of an empty memory is 1\n  show();\n}\n\nvoid loop() {\n  if (digitalRead(BELL) == LOW) {\n    last.time = rtc.now().unixtime();\n    last.number++;\n    memory.put(0, last);\n    show();\n    while (digitalRead(BELL) == LOW) delay(10);\n    delay(50);                       // wait until the button has stopped bouncing\n  }\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Saat neden kartın kendi belleğine değil, modüldekine yazılıyor?",
+    "en": "Why does the time go into the memory on the module and not into that of the board?"
+   },
+   "answer": {
+    "tr": "Modüldeki bellek her yerine yaklaşık bir milyon kez yazılmaya dayanır, Uno'nun kendi EEPROM'u 100.000 kez. Kartı değiştirsen de kayıt modülde kalır.",
+    "en": "Every place of the memory on the module can be written about a million times, the EEPROM of the Uno 100,000 times. And the record stays with the module when you change the board."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "back": {
+     "turned": 0.1
+    }
+   },
+   "run": 2,
+   "shows": {
+    "lcd": [
+     "Nobody yet"
+    ]
+   }
+  },
+  {
+   "hold": {
+    "bell": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.3,
+   "hides": {
+    "lcd": [
+     "Nobody yet"
+    ]
+   },
+   "shows": {
+    "lcd": [
+     "Ring no. 1",
+     "20"
+    ]
+   }
+  },
+  {
+   "hold": {
+    "bell": {}
+   },
+   "run": 0.3,
+   "shows": {
+    "lcd": [
+     "Ring no. 1"
+    ]
+   }
+  },
+  {
+   "hold": {
+    "bell": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.3,
+   "shows": {
+    "lcd": [
+     "Ring no. 2"
+    ]
+   }
+  },
+  {
+   "hold": {
+    "bell": {},
+    "uno": {
+     "pressed": [
+      "RESET"
+     ]
+    }
+   },
+   "run": 0.3
+  },
+  {
+   "hold": {
+    "uno": {}
+   },
+   "run": 4,
+   "shows": {
+    "lcd": [
+     "Ring no. 2",
+     "20"
+    ]
+   },
+   "hides": {
+    "lcd": [
+     "Nobody yet"
+    ]
+   }
+  },
+  {
+   "hold": {
+    "bell": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.3,
+   "shows": {
+    "lcd": [
+     "Ring no. 3"
+    ]
+   }
+  }
+ ]
+}

@@ -31,7 +31,8 @@
     "supplyVoltsMin": {"value": 3.8, "source": "hookup", "where": "Hardware overview, features: VIN 3.8V to 32V", "when": {"tr": "VIN için, alt sınır.", "en": "For VIN, the lower edge."}},
     "supplyVoltsMax": {"value": 32, "source": "hookup", "where": "Hardware overview, features: VIN 3.8V to 32V", "when": {"tr": "VIN için, üst sınır.", "en": "For VIN, the upper edge."}},
     "dropoutVolts": {"value": 0.5, "source": "hookup", "where": "Hardware overview, features: VIN 3.8V to 32V, VOUT 3.3V, so at least 0.5 V more at the input", "when": {"tr": "Girişin çıkıştan en az bu kadar büyük olması gerekir.", "en": "The input has to be larger than the output by at least this much."}},
-    "railMilliampsMax": {"value": 1000, "source": "hookup", "where": "Thermal characteristics, graph of the BabyBuck: chip about 65 °C at 1 A with VIN 12 V; the line for 24 V ends at 1.1 A, the one for 32 V at 0.8 A and about 110 °C", "when": {"tr": "VIN 12 V ile çip yaklaşık 65 °C'ye ısınır. Çip en çok 2 A verebilir ama bu küçük kart o ısıyı atamaz. VIN 32 V ise 800 mA'i geçme.", "en": "With VIN at 12 V the chip gets about 65 °C warm. The chip alone can give 2 A, but this small board cannot get rid of that heat. With VIN at 32 V stay below 800 mA."}}
+    "railMilliampsMax": {"value": 1000, "source": "hookup", "where": "Thermal characteristics, graph of the BabyBuck: chip about 65 °C at 1 A with VIN 12 V; the line for 24 V ends at 1.1 A, the one for 32 V at 0.8 A and about 110 °C", "when": {"tr": "VIN 12 V ile çip yaklaşık 65 °C'ye ısınır. Çip en çok 2 A verebilir ama bu küçük kart o ısıyı atamaz. VIN 32 V ise 800 mA'i geçme.", "en": "With VIN at 12 V the chip gets about 65 °C warm. The chip alone can give 2 A, but this small board cannot get rid of that heat. With VIN at 32 V stay below 800 mA."}},
+    "efficiencyPercent": {"value": 90, "source": "datasheet", "where": "Figure 4, 12 V in and 3.3 V out: 88 % at 0.1 A, 93 % at 0.6 A, 88 % at 2 A", "when": {"tr": "12 V girişte. 24 V girişte 5 puan daha azdır.", "en": "At 12 V in. At 24 V in it is 5 points less."}}
   },
   "guide": [
     {"text": {"tr": "Pilin artısını VIN'e, eksisini GND'ye bağla. Ters bağlama, koruma diyotu yoktur.", "en": "Connect plus of the battery to VIN and minus to GND. Do not swap them, there is no protection diode."}, "pins": ["VIN", "GND"]},
@@ -48,7 +49,7 @@
   "drawingSource": "Board size, holes, pins and parts: read from the open Eagle file of the maker, print as in that file. Drawn from scratch, without the logo.",
   "review": {
     "state": "checked",
-    "date": "2027-01-01",
+    "date": "2027-01-02",
     "open": "Heat is not calculated. The calculation takes 90 % as the share of the power that comes out. The pin names are printed on the back of the board only."
   }
 }

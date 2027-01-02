@@ -38,10 +38,13 @@ export function tellItem(item: Item, lang: Lang): string {
   if (item.category === 'breadboard') {
     const last = Math.max(...item.pins.map((p) => Number(/\d+$/.exec(p.id)?.[0] ?? 0)));
     const rails = item.pins.some((p) => p.id === 'L+1');
+    // Many boards cut their power lines in the middle.
+    const half = item.joined?.find((group) => group[0] === 'L+1')?.length ?? 0;
+    const cut = rails && item.pins.some((p) => p.id === `L+${half + 1}`);
     lines.push(
       t(
-        `${item.pins.length} delik: a1–j${last}, ${rails ? 'hatlar L+1, L-1, R+1, R-1 ve devamı' : 'güç hattı yok'}. a–e ve f–j her sütunda kendi içinde birleşiktir.`,
-        `${item.pins.length} holes: a1 to j${last}, ${rails ? 'rails L+1, L-1, R+1, R-1 and so on' : 'no power rails'}. a to e are one wire in each column, and so are f to j.`,
+        `${item.pins.length} delik: a1–j${last}, ${rails ? 'hatlar L+1, L-1, R+1, R-1 ve devamı' : 'güç hattı yok'}. a–e ve f–j her sütunda kendi içinde birleşiktir.${cut ? ` Her güç hattı ortada kesiktir: L+${half} ile L+${half + 1} bağlı değildir.` : ''}`,
+        `${item.pins.length} holes: a1 to j${last}, ${rails ? 'rails L+1, L-1, R+1, R-1 and so on' : 'no power rails'}. a to e are one wire in each column, and so are f to j.${cut ? ` Every rail is cut in the middle: L+${half} and L+${half + 1} are not joined.` : ''}`,
       ),
     );
   } else
@@ -57,7 +60,7 @@ export function tellItem(item: Item, lang: Lang): string {
 
   const props = Object.entries(item.props ?? {}).map(([key, p]) => `- ${key}: ${p.label[lang]}, ${p.type === 'choice' ? p.options.map((o) => o.value).join(' | ') : p.type === 'text' ? (p.hint?.[lang] ?? t('bir metin', 'a text')) : `${figure(p.min, lang)}–${figure(p.max, lang)} ${p.unit}`}; ${t('başta', 'at first')} ${p.default}`);
   if (props.length) lines.push('', `## ${t('Ayarlar', 'Settings')} (props)`, ...props);
-  const senses = [...(item.senses ?? []).map(senseOf), ...(item.own?.controls ?? []).map(controlSense)].map((s) => `- ${s.id}: ${s.title[lang]}, ${'buttons' in s && s.buttons ? s.buttons.map((b, i) => `${i + 1} = ${typeof b === 'string' ? b : b[lang]}`).join(', ') : `${figure(s.min, lang)}–${figure(s.max, lang)} ${s.unit}`}; ${t('başta', 'at first')} ${figure(s.start, lang)}`);
+  const senses = [...(item.senses ?? []).map(senseOf), ...(item.own?.controls ?? []).map(controlSense)].map((s) => `- ${s.id}: ${s.title[lang]}, ${figure(s.min, lang)}–${figure(s.max, lang)} ${s.unit}; ${t('başta', 'at first')} ${figure(s.start, lang)}${'buttons' in s && s.buttons ? `; ${s.buttons.map((b, i) => `${i + 1} = ${typeof b === 'string' ? b : b[lang]}`).join(', ')}` : ''}`);
   if (item.varies) senses.push(`- ${t('0 ile 1 arasında bir sayı', 'a number from 0 to 1')} (${item.varies.what[lang]}): ${item.varies.steps.map((s, i, all) => `${figure(i / (all.length - 1), lang)} = ${s.label[lang]}, ${figure(s.ohms, lang)} Ω`).join('; ')}${item.varies.steps.some((s) => s.lux) ? t('. {"lux": 100} de olur', '. {"lux": 100} works too') : ''}`);
   else if (item.contacts && !item.pins.some((p) => p.kind === 'supply')) senses.push(isKnob(item) ? t('- 0 ile 1 arasında bir sayı çevirir', '- a number from 0 to 1 turns it') : t('- true basar ya da öbür yana alır, false bırakır', '- true presses or flips it, false lets go'));
   for (const word of ['pressed', 'touched'] as const) for (const { pin, title } of placesOn(item, word)) senses.push(`- "${word}": ["${pin}"]${title ? `: ${title[lang]}` : ''}`);
@@ -73,7 +76,7 @@ function tellSight(s: Sight, lang: Lang): string[] {
   const lines: string[] = [];
   if (s.lights.length) lines.push(`${t('Yanan ışıklar', 'Lights that are on')}: ${s.lights.map((l) => [l.part + (l.light === undefined ? '' : `.${l.light}`), l.color, l.milliamps === undefined ? undefined : `${figure(l.milliamps, lang)} mA`].filter((x) => x !== undefined).join(' ')).join(', ')}`);
   if (s.dark.length) lines.push(`${t('Sönük', 'Dark')}: ${s.dark.join(', ')}`);
-  for (const x of s.screens) lines.push(`${x.part}${x.size ? ` (${x.size})` : ''}: ${x.lines ? JSON.stringify(x.lines) : t('bir resim gösteriyor', 'shows a picture')}`);
+  for (const x of s.screens) lines.push(x.rows ? [`${x.part}:`, ...x.rows.map((r) => `    ${r}`)].join('\n') : x.digits !== undefined ? `${x.part}: ${JSON.stringify(x.digits)}` : `${x.part}${x.size ? ` (${x.size})` : ''}: ${x.lines ? JSON.stringify(x.lines) : t('bir resim gösteriyor', 'shows a picture')}`);
   for (const x of s.sounds) lines.push(`${x.part}: ${x.hertz} Hz ${t('ses', 'sound')}`);
   for (const x of s.motors) lines.push(`${x.part}: ${x.rpm === undefined ? `${figure(x.degrees ?? 0, lang)}°` : `${figure(x.rpm, lang)} ${t('devir/dakika', 'turns a minute')}`}`);
   return lines;
@@ -86,7 +89,7 @@ export function glanceAt(s: Sight): Text | undefined {
     const [light, ...more] = s.lights;
     return [
       ...(light ? [more.length ? t(`${more.length + 1} ışık yanıyor`, `${more.length + 1} lights are on`) : `${light.part} ${t('yanıyor', 'is on')}${light.milliamps === undefined ? '' : `, ${figure(light.milliamps, lang)} mA`}`] : []),
-      ...s.screens.flatMap((x) => (x.lines?.some((l) => l) ? [`${x.part}: "${x.lines.filter((l) => l).join(' / ')}"`] : [])),
+      ...s.screens.flatMap((x) => (x.digits?.trim() ? [`${x.part}: "${x.digits}"`] : x.rows?.some((r) => /[^.]/.test(r)) ? [`${x.part} ${t('bir resim gösteriyor', 'shows a picture')}`] : x.lines?.some((l) => l) ? [`${x.part}: "${x.lines.filter((l) => l).join(' / ')}"`] : [])),
       ...s.sounds.map((x) => `${x.part} ${t('ses çıkarıyor', 'makes a sound')}`),
       ...s.motors.map((x) => `${x.part} ${x.rpm === undefined ? `${figure(x.degrees ?? 0, lang)}°` : t('dönüyor', 'turns')}`),
     ].slice(0, 2);

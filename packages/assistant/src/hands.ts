@@ -13,6 +13,8 @@ const LONG: Record<string, (v: unknown) => boolean> = {
   finger: (v) => list(v, share, 2),
   pressed: (v) => list(v, (x) => typeof x === 'string'),
   touched: (v) => list(v, (x) => typeof x === 'string'),
+  fingers: (v) => list(v, (x) => Number.isInteger(x) && (x as number) > 0) && (v as number[]).length <= 16,
+  warm: (v) => v === true,
 };
 
 /** The buttons on a board, or the pads that feel a finger, with the pins that name them. */
@@ -61,7 +63,8 @@ export function handsOf(value: unknown, item: Item, lang: Lang): Hands | string 
     else if (!LONG[key]!(v)) return t(`"${key}" böyle olamaz`, `"${key}" cannot be this`);
     else {
       const places = key === 'pressed' || key === 'touched' ? placesOn(item, key).map((p) => p.pin) : [];
-      const lost = places.length ? (v as string[]).find((pin) => !places.includes(pin)) : undefined;
+      // The button for a new start has no pin of the program.
+      const lost = places.length ? (v as string[]).find((pin) => !places.includes(pin) && !(key === 'pressed' && pin === 'RESET')) : undefined;
       if (lost !== undefined) return t(`"${key}" içinde "${lost}" olamaz; burada olanlar: ${places.join(', ')}`, `"${key}" cannot hold "${lost}"; here are: ${places.join(', ')}`);
       hands[key] = v;
     }

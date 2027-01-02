@@ -31,7 +31,7 @@
     {"use": "silk-text", "at": [15.1, 17.5], "rot": 180, "text": "Left", "size": 2.1, "color": "#14171a", "weight": 700},
     {"use": "silk-text", "at": [8.8, 11.2], "rot": -90, "text": "Up", "size": 2.1, "color": "#14171a", "weight": 700},
     {"use": "silk-path", "at": [1.4, 11.2], "w": 2, "h": 6, "d": "M0.6 -2.7A5.4 5.4 0 0 0 0.6 2.7M-0.4 -2.2L0.6 -2.7L0.8 -1.6M-0.4 2.2L0.6 2.7L0.8 1.6", "width": 0.2},
-    {"use": "block", "id": "sensor", "hand": "feel:gesture", "at": [15.1, 11.2], "w": 3, "h": 5.2, "tone": "#3a3d40", "r": 0.1, "height": 2, "title": {"tr": "PAJ7620U2 çipi", "en": "PAJ7620U2 chip"}, "info": {"tr": "Bir pencereden gözünün görmediği ışık çıkar, ötekinin arkasındaki küçük kamera elinden dönen ışığa bakar.", "en": "Light that your eye cannot see leaves through one window. Behind the other a tiny camera watches what comes back from your hand."}},
+    {"use": "block", "id": "sensor", "hand": "feel:gesture", "at": [15.1, 11.2], "w": 5.2, "h": 3, "rot": 90, "tone": "#3a3d40", "r": 0.1, "height": 2, "title": {"tr": "PAJ7620U2 çipi", "en": "PAJ7620U2 chip"}, "info": {"tr": "Bir pencereden gözünün görmediği ışık çıkar, ötekinin arkasındaki küçük kamera elinden dönen ışığa bakar.", "en": "Light that your eye cannot see leaves through one window. Behind the other a tiny camera watches what comes back from your hand."}},
     {"use": "block", "at": [15.1, 9.4], "w": 1.9, "h": 1.4, "tone": "#8d6a63", "r": 0.15, "height": 2.02},
     {"use": "disc", "at": [15.1, 12.6], "d": 0.8, "tone": "#8a4f4a", "height": 2.03},
     {"use": "silk-text", "at": [24.9, 11], "rot": -90, "text": "PAJ7620U2 Gesture", "size": 1.35, "weight": 700},
@@ -62,7 +62,7 @@
     {"text": {"tr": "Yeşil tel SDA, mavi tel SCL pinine gider. Uno kartında bunlar A4 ve A5 pinleridir, ESP32 kartında çoğunlukla 21 ve 22.", "en": "The green wire goes to SDA and the blue one to SCL. On an Uno these are A4 and A5, on an ESP32 mostly 21 and 22."}, "pins": ["D", "C"]},
     {"text": {"tr": "DFRobot_PAJ7620U2 kütüphanesini kur. DFRobot_PAJ7620U2 paj; yaz, setup içinde paj.begin(); ve paj.setGestureHighRate(true); ile başlat.", "en": "Install the library DFRobot_PAJ7620U2. Write DFRobot_PAJ7620U2 paj; and start it in setup with paj.begin(); and paj.setGestureHighRate(true);"}},
     {"text": {"tr": "loop içinde paj.getGesture() son hareketi verir, paj.gestureDescription(...) onu yazıya çevirir.", "en": "In loop, paj.getGesture() gives the last movement and paj.gestureDescription(...) turns it into words."}},
-    {"text": {"tr": "Kablo aşağı bakacak biçimde tutarsan karttaki “Up” yukarıya gelir.", "en": "Hold it with the cable pointing down and the “Up” on the board is at the top."}}
+    {"text": {"tr": "Kablo aşağı bakacak biçimde tutarsan karttaki “Up” yukarıya gelir ve kütüphanenin yönleri tutar. Masada da parçayı öyle çevir: yukarı, aşağı, sağ ve sol masaya baktığın gibidir.", "en": "Hold it with the cable pointing down: the “Up” on the board is at the top then, and the directions of the library are right. Turn the part like that on the desk as well: up, down, left and right are meant as you look at the desk."}}
   ],
   "sources": [
     {"id": "wiki", "title": "Gravity: PAJ7620U2 Gesture Sensor (SEN0315), DFRobot wiki", "url": "https://wiki.dfrobot.com/sen0315/", "accessed": "2026-12-31"},
@@ -76,6 +76,6 @@
   "review": {
     "state": "checked",
     "date": "2026-12-31",
-    "open": "The page speaks of 13 movements: four slow ones are worked out by the library. The app plays the nine of the chip. The dots at the edge are the test points of the schematic; their places are taken from the picture, their order from the socket behind them."
+    "open": "The page speaks of 13 movements: four slow ones are worked out by the library. The app plays the nine of the chip. How the chip sits on the board: on the front photo of the maker the window of its light is at the right when the printed Up is at the top; with the figure of the data sheet (direction of gestures) all four printed directions then fit the library. The dots at the edge are the test points of the schematic; their places are taken from the picture, their order from the socket behind them."
   }
 }

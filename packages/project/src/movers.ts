@@ -1,10 +1,14 @@
 import { senseOf, type Works } from '@coff/catalog';
 import type { Kit } from './chips.ts';
 import { buildEndless } from './endless.ts';
+import { buildFeltContact, buildGasCell, buildHeatDiode, buildPhototransistor } from './felt.ts';
 import { Block, Curve, junction, Line, Reader } from './flow.ts';
+import { buildFlasher } from './flasher.ts';
 import { buildFuse } from './fuse.ts';
+import { buildMelt } from './melt.ts';
 import { above, clamp } from './math.ts';
 import { buildSolenoid } from './solenoid.ts';
+import { warmthOf } from './warm.ts';
 
 /** Shortest way from one angle to another, -180 to 180. */
 const way = (degrees: number): number => ((((degrees + 180) % 360) + 360) % 360) - 180;
@@ -75,8 +79,11 @@ export function buildMover(kit: Kit): boolean {
         const [quiet, most] = [g.at[0]![1], Math.max(...g.at.map(([, v]) => v))];
         /** Seconds at its value, each time that it swings. */
         const up = g.lasts ?? 0.5 / (g.swings ?? 1);
-        const feels = () => (lamp === undefined || bit(lamp) ? socket.sense(g.of) : g.at.at(-1)![0]);
-        const measured = () => between(g.at, feels());
+        const warmth = warmthOf(works, g, socket, chip);
+        const there = () => (lamp === undefined || bit(lamp) ? socket.sense(g.of) : g.at.at(-1)![0]);
+        const feels = () => (warmth ? warmth.feels(there()) : g.both ? Math.abs(there()) : there());
+        // Several fingers on several pads: each output looks for its own.
+        const measured = () => (socket.held(g.of).length > 1 ? Math.max(...socket.held(g.of).map((value) => between(g.at, value))) : between(g.at, feels()));
         const volts = () => (g.snaps ? g.at[memory[does] === 3 ? 1 : 0]![1] : memory[does] === 0 ? measured() : memory[does] === 1 && g.holds ? most : g.swings ? Math.max(0, 2 * quiet - measured()) : quiet);
         holds(pin, g.ohms, (supply) => (bit(0) ? Math.min(g.share ? volts() * supply : volts(), Math.max(0, supply - (g.below ?? 0))) : undefined), g.sinks);
         /** What it measures has changed. */
@@ -101,17 +108,21 @@ export function buildMover(kit: Kit): boolean {
           look();
         };
         const stop = () => ([memory[does], memory[ends]] = [0, Infinity]);
-        return { look, end, stop, ends };
+        return { look, end, stop, ends, warmth };
       });
-      const wait = () => (chip.alarm = Math.min(...outputs.map((o) => memory[o.ends]!)));
-      chip.mark = () => outputs.map((o) => memory[o.ends - 1]).join('');
+      const wait = () => (chip.alarm = Math.min(...outputs.map((o) => memory[o.ends]!), bit(0) ? (outputs[0]!.warmth?.next() ?? Infinity) : Infinity));
+      chip.mark = () => outputs.map((o) => memory[o.ends - 1]).join('') + (works.warms ? `w${outputs[0]!.warmth!.mark()}` : '');
+      if (works.warms) chip.cold = () => (bit(0) ? outputs[0]!.warmth!.left() : 0);
       chip.react = () => {
         for (const o of outputs) bit(0) ? o.look() : o.stop();
         wait();
       };
       socket.follow(() => chip.react(chip.bits, true));
       chip.ring = () => {
-        for (const o of outputs) if (memory[o.ends]! <= socket.now() + 1e-9) o.end();
+        for (const o of outputs) {
+          if (memory[o.ends]! <= socket.now() + 1e-9) o.end();
+          if (o.warmth && bit(0)) o.look();
+        }
         wait();
       };
       return true;
@@ -147,6 +158,21 @@ export function buildMover(kit: Kit): boolean {
       add(new Curve(uid, [anode, cathode], [node(anode), node(cathode)], (volts) => forward(volts) - between(works.light!, socket.sense('lux')) * 1e-6));
       return true;
     }
+    case 'phototransistor':
+      buildPhototransistor(kit, () => (works.light ? between(works.light, socket.sense('lux')) : 0));
+      return true;
+    // It hums for the chip next to it. For everything else there is a gap between its legs.
+    case 'crystal':
+      return true;
+    case 'heat-diode':
+      buildHeatDiode(kit);
+      return true;
+    case 'felt-contact':
+      buildFeltContact(kit);
+      return true;
+    case 'gas-cell':
+      buildGasCell(kit);
+      return true;
     case 'solar': {
       const ends = [list('plus')[0]!, list('minus')[0]!] as const;
       const most = works.light!.at(-1)![1] * 1e-6;
@@ -279,7 +305,11 @@ export function buildMover(kit: Kit): boolean {
       chip.react = (before) => {
         if (!bit(0)) [memory[0], chip.alarm] = [0, Infinity];
         else if (bit(trigger) && !before[trigger]) memory[1] = alone && memory[0] ? Infinity : socket.now();
-        else if (!bit(trigger) && before[trigger] && !memory[0] && socket.now() - memory[1]! >= (alone ? 1.9e-6 : 9.5e-6)) {
+        else if (!bit(trigger) && before[trigger] && !memory[0]) {
+          const [lasted, wants] = [(socket.now() - memory[1]!) * 1e6, works.hears?.pulse ?? (alone ? 2 : 10)];
+          const late = lasted < 0.95 * wants;
+          chip.advice = late ? { tr: `${item.name} başlamak için en az ${wants} mikrosaniyelik bir tetik ister, gelen ${Math.round(lasted)} mikrosaniye sürdü. Programda tetik 1 iken bu kadar bekle: delayMicroseconds(${wants}).${wants > 10 ? ' NewPing gibi kütüphanelerin tetiği daha kısadır, onların yerine pulseIn ile ölç.' : ''}`, en: `${item.name} wants a trigger of at least ${wants} microseconds to begin, and this one lasted ${Math.round(lasted)}. Let the program wait that long while the trigger is 1: delayMicroseconds(${wants}).${wants > 10 ? ' Libraries like NewPing send a shorter one, so measure with pulseIn instead.' : ''}` } : undefined;
+          if (late) return;
           memory[0] = 1;
           chip.alarm = socket.now() + 460e-6;
         }
@@ -287,10 +317,11 @@ export function buildMover(kit: Kit): boolean {
       chip.ring = () => {
         if (memory[0] !== 1) return void (memory[0] = 0);
         memory[0] = 2;
-        const { max } = senseOf(item.senses!.find((s) => s.id === 'centimetres')!);
-        const far = socket.sense('centimetres');
-        // Nothing comes back from farther away: after 38 ms it gives up.
-        chip.alarm = socket.now() + (far >= max ? 0.038 : far * ECHO * 1e-6);
+        const max = works.hears?.far ?? senseOf(item.senses!.find((s) => s.id === 'centimetres')!).max;
+        // What is too near is heard while it still sends, and counts as the nearest it can tell.
+        const far = Math.max(works.hears?.near ?? 0, socket.sense('centimetres'));
+        // Nothing comes back from farther away: after a while it gives up.
+        chip.alarm = socket.now() + (far >= max ? (works.hears?.lost ?? 38) * 1e-3 : far * ECHO * 1e-6);
       };
       return true;
     }
@@ -339,7 +370,10 @@ export function buildMover(kit: Kit): boolean {
       return true;
     }
     case 'fuse':
-      buildFuse(kit);
+      (works.melts ? buildMelt : buildFuse)(kit);
+      return true;
+    case 'flasher':
+      buildFlasher(kit);
       return true;
     case 'solenoid':
       buildSolenoid(kit);

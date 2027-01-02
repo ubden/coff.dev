@@ -1,0 +1,46 @@
+{
+  "format": 1,
+  "id": "panasonic/aqy211eh",
+  "kind": "part",
+  "brand": "Panasonic",
+  "name": "AQY211EH",
+  "title": {"tr": "Işıklı yarı iletken röle, 30 V 1 A", "en": "Relay with light and transistors, 30 V 1 A"},
+  "category": "semiconductor",
+  "summary": {"tr": "Optokuplör gibi görünür ama röle gibi çalışır: içindeki LED yanınca iki MOSFET öbür taraftaki iki bacağı birleştirir. Akım iki yöne de geçer, iki taraf birbirine bağlı değildir ve hiç ses çıkmaz. Breadboard'a oturur.", "en": "It looks like an optocoupler but works like a relay: when the LED inside shines, two MOSFETs join the two legs on the other side. Current may go either way, the two sides are not joined, and it makes no sound. It fits a breadboard."},
+  "aliases": ["PhotoMOS", "photo relay", "MOSFET relay", "katı hal rölesi", "SSR", "solid state relay", "opto MOSFET", "AQY", "DIP-4", "röle", "yalıtım", "isolation"],
+  "size": [8.42, 5.08],
+  "pins": [
+    {"id": "1", "at": [0.4, 1.27], "kind": "passive", "style": "lead", "side": "left", "functions": ["LED plus"], "notes": [{"level": "danger", "text": {"tr": "İçerideki LED'in artı ucu. Pini dirençle bağla: 5 V'luk kartta 470 Ω, 3,3 V'luk kartta 220 Ω.", "en": "The plus of the LED inside. Connect the pin through a resistor: 470 Ω with a 5 V board, 220 Ω with a 3.3 V board."}, "source": "datasheet"}]},
+    {"id": "2", "at": [0.4, 3.81], "kind": "passive", "style": "lead", "side": "left", "functions": ["LED minus"], "notes": [{"level": "info", "text": {"tr": "LED'in eksi ucu, kartın GND'sine gider.", "en": "The minus of the LED, goes to GND of your board."}, "source": "datasheet"}]},
+    {"id": "3", "at": [8.02, 3.81], "kind": "passive", "style": "lead", "side": "right", "functions": ["Load"], "notes": [{"level": "info", "text": {"tr": "4 ile birlikte anahtarın iki ucudur. Yönü yoktur.", "en": "Together with 4 the two ends of the switch. It has no direction."}, "source": "datasheet"}]},
+    {"id": "4", "at": [8.02, 1.27], "kind": "passive", "style": "lead", "side": "right", "functions": ["Load"], "notes": [{"level": "info", "text": {"tr": "3 ile birlikte anahtarın iki ucudur. Yönü yoktur.", "en": "Together with 3 the two ends of the switch. It has no direction."}, "source": "datasheet"}]}
+  ],
+  "leds": [
+    ["1", "2"]
+  ],
+  "works": {"as": "switches", "pins": {"on": ["1"], "one": ["4"], "other": ["3"]}, "levels": {"up": 1.114, "down": 1.064, "of": "volts"}, "lights": {"1": ["2", 0]}, "drive": [{"supply": 5, "high": [[0.25, 1000]]}], "source": "datasheet", "where": "Electrical characteristics: LED operate current 3.0 mA max, LED turn off current 1.1 mA typ, here as the voltage of the LED with these currents; on resistance 0.25 Ω typ"},
+  "drawing": [
+    {"use": "dip", "at": [4.21, 2.54], "pins": 4},
+    {"use": "block", "id": "chip", "at": [4.21, 2.54], "w": 6.4, "h": 4.78, "tone": "#24272b", "r": 0.25, "text": ["211EH"], "textColor": "#c3c8cd", "textSize": 1.3, "height": 3.2, "material": "chip", "title": {"tr": "PhotoMOS röle", "en": "PhotoMOS relay"}, "info": {"tr": "Köşedeki nokta 1 numaralı bacağı gösterir. Solda LED'in iki ucu, sağda anahtarın iki ucu vardır.", "en": "The dot in the corner marks leg 1. On the left are the two ends of the LED, on the right the two ends of the switch."}},
+    {"use": "disc", "at": [2.05, 1.2], "d": 0.8, "tone": "#0f1113", "height": 3.25}
+  ],
+  "limits": {
+    "forwardVolts": {"value": 1.14, "source": "datasheet", "where": "Electrical characteristics, LED dropout voltage, 1.14 V typ at IF = 5 mA", "when": {"tr": "İçerideki LED için, 5 mA'de.", "en": "For the LED inside, at 5 mA."}},
+    "forwardMilliamps": {"value": 5, "source": "datasheet", "where": "Recommended operating conditions, input LED current 5 to 10 mA", "when": {"tr": "5 ile 10 mA arası önerilir.", "en": "5 to 10 mA are recommended."}},
+    "forwardMilliampsMax": {"value": 50, "source": "datasheet", "where": "Absolute maximum ratings, LED forward current 50 mA", "when": {"tr": "Kesin üst sınır, çalışma değeri değildir.", "en": "The absolute upper edge, not a working value."}},
+    "reverseVoltsMax": {"value": 5, "source": "datasheet", "where": "Absolute maximum ratings, LED reverse voltage 5 V", "when": {"tr": "LED ters bağlanırsa.", "en": "When the LED is connected backwards."}},
+    "switchVoltsMax": {"value": 30, "source": "datasheet", "where": "Absolute maximum ratings, load voltage AQY211EH: 30 V (peak AC)", "when": {"tr": "3 ile 4 arasında, röle kapalıyken.", "en": "Between 3 and 4 while it is open."}},
+    "switchMilliampsMax": {"value": 1000, "source": "datasheet", "where": "Absolute maximum ratings, continuous load current AQY211EH: 1 A; peak 3 A for 100 ms", "when": {"tr": "Sürekli, 25 °C'de. Sıcakta daha az.", "en": "Continuous, at 25 °C. Less when it is warm."}}
+  },
+  "guide": [
+    {"text": {"tr": "Kart tarafı: pin → direnç → 1, 2 → GND. 5 V'ta 470 Ω ile LED'den yaklaşık 8 mA geçer.", "en": "Board side: pin → resistor → 1, 2 → GND. At 5 V and 470 Ω about 8 mA flow through the LED."}, "pins": ["1", "2"]},
+    {"text": {"tr": "Yük tarafı: kaynağın artı kablosunu kes ve iki ucunu 3 ile 4'e bağla.", "en": "Load side: cut the plus wire of the load supply and connect the two ends to 3 and 4."}, "pins": ["3", "4"]},
+    {"text": {"tr": "Motor ve röle bobini için yükün uçlarına ters yönde bir diyot koy. 30 V'u aşan sıçrama çipi bozar.", "en": "For a motor or the coil of a relay put a diode across the load the other way round. A kick above 30 V breaks the chip."}, "pins": ["3", "4"]},
+    {"text": {"tr": "Açılması 1,5 ms kadar sürer. Bir şeridi analogWrite ile kısmak için değil, açıp kapatmak için kullan.", "en": "It needs about 1.5 ms to open. Use it to switch something on and off, not to dim a strip with analogWrite."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "GU-E PhotoMOS (AQY21○EH), general use and economy type, DIP 4-pin, Panasonic", "url": "https://assets.rs-online.com/v1699293989/Datasheets/1c5fc9d627e0376f6d4839c6e6aa9e75.pdf", "accessed": "2027-01-02"}
+  ],
+  "drawingSource": "Page 1: body 4.78 x 6.4 x 3.2 mm, order of the four legs; rows 7.62 mm apart. Print without the letters AQY as the note on page 1 says. Drawn from scratch.",
+  "review": {"state": "checked", "date": "2027-01-02", "open": "The LED opens the switch here from 3 mA on, which the sheet promises for every part; most parts need only 1.2 mA. The time for opening and closing is not calculated, so here it also follows a fast PWM, which the real one does not."}
+}

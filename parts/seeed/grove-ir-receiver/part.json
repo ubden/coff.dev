@@ -49,7 +49,7 @@
     "supplyVoltsMax": {"value": 5, "source": "wiki", "where": "Specifications, voltage 3.3-5V", "when": {"tr": "Yalnız 5 V ile çalışan kartta. 3,3 V kartta 3,3 V ver.", "en": "Only with a 5 V board. Use 3.3 V with a 3.3 V board."}},
     "supplyMilliamps": {"value": 0.45, "source": "tsop", "where": "page 3, Electrical and Optical Characteristics, supply current, max in the dark and typical in sunlight"}
   },
-  "senses": [{"id": "remote"}],
+  "senses": [{"id": "remote"}, {"id": "covered"}, {"id": "away"}],
   "works": {"as": "ir-receiver", "pins": {"out": "SIG"}, "source": "tsop", "where": "page 1, block diagram: 30 kΩ to VS and a transistor to GND"},
   "guide": [
     {"text": {"tr": "Kırmızı teli kartının sinyal gerilimine bağla: Uno kartında 5V, ESP32 ya da Pico kartında 3V3. Siyah tel GND pinine gider.", "en": "Connect the red wire to the signal voltage of your board: 5V on an Uno, 3V3 on an ESP32 or Pico. The black wire goes to GND."}, "pins": ["VCC", "GND"]},

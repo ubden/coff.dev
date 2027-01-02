@@ -90,7 +90,7 @@
   },
   "works": {
     "as": "w25q",
-    "pins": {"select": "CS", "hold": "HOLD"},
+    "pins": {"select": "CS", "protect": "WP", "hold": "HOLD"},
     "source": "datasheet",
     "where": "Instruction set tables: write enable, status registers, page program, sector and block erase, read data, JEDEC ID, power-down"
   },
@@ -111,6 +111,6 @@
   "review": {
     "state": "checked",
     "date": "2027-01-01",
-    "open": "The product page names the W25Q128JV, but the data sheet offered there is that of the older W25Q128FV; the values come from that one. The schematic gives 10 kΩ for the power light, the part on the photo is marked 1 kΩ. WP does nothing in the simulation."
+    "open": "The product page names the W25Q128JV, but the data sheet offered there is that of the older W25Q128FV; the values come from that one. The schematic gives 10 kΩ for the power light, the part on the photo is marked 1 kΩ."
   }
 }

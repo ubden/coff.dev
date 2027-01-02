@@ -1,0 +1,524 @@
+{
+ "id": "remote-that-learns",
+ "order": 932,
+ "minutes": 40,
+ "topic": "wireless",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Öğrenen kumanda",
+  "en": "A remote that learns"
+ },
+ "summary": {
+  "tr": "Kumandanın bir düğmesini ona göster, aynı ışığı o da yollasın: uzaktaki lamba farkı anlamaz.",
+  "en": "Show it one button of your remote and it sends the same light: the lamp across the room cannot tell the difference."
+ },
+ "project": {
+  "format": 1,
+  "name": "A remote that learns",
+  "items": [
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "eye",
+    "item": "vishay/tsop4838",
+    "at": [
+     115.57,
+     17.46
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "button",
+    "item": "generic/push-button-6mm",
+    "at": [
+     145.91,
+     22.49
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     95.11,
+     36.78
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 220
+    }
+   },
+   {
+    "uid": "ir",
+    "item": "vishay/tsal6200",
+    "at": [
+     104.24,
+     18.76
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "lamp",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     78.34
+    ],
+    "rot": 0,
+    "code": "#include <IRremote.hpp>\n\nconst int RECEIVER_PIN = 2;\nconst int LAMP_PIN = 5;\nconst int PLAY = 0x43;\n\nbool on = false;\n\nvoid setup() {\n  pinMode(LAMP_PIN, OUTPUT);\n  IrReceiver.begin(RECEIVER_PIN);\n}\n\nvoid loop() {\n  if (!IrReceiver.decode()) return;\n  bool again = IrReceiver.decodedIRData.flags & IRDATA_FLAGS_IS_REPEAT;\n  if (IrReceiver.decodedIRData.command == PLAY && !again) {\n    on = !on;\n    digitalWrite(LAMP_PIN, on);\n  }\n  IrReceiver.resume();\n}\n"
+   },
+   {
+    "uid": "bl",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     78.8
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "far",
+    "item": "vishay/tsop4838",
+    "at": [
+     115.57,
+     96.76
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     95.11,
+     116.08
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 220
+    }
+   },
+   {
+    "uid": "light",
+    "item": "generic/led-5mm",
+    "at": [
+     104.24,
+     98.06
+    ],
+    "rot": 0,
+    "props": {
+     "color": "yellow"
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "uno",
+     "5V"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "uno",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "uno",
+     "D2"
+    ],
+    "to": [
+     "bb",
+     "a10"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "a11"
+    ],
+    "to": [
+     "bb",
+     "L-9"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a12"
+    ],
+    "to": [
+     "bb",
+     "L+10"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "uno",
+     "D4"
+    ],
+    "to": [
+     "bb",
+     "j22"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "a24"
+    ],
+    "to": [
+     "bb",
+     "L-20"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "uno",
+     "D3"
+    ],
+    "to": [
+     "bb",
+     "a2"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "a7"
+    ],
+    "to": [
+     "bb",
+     "L-6"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "lamp",
+     "5V"
+    ],
+    "to": [
+     "bl",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "lamp",
+     "GND2"
+    ],
+    "to": [
+     "bl",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "lamp",
+     "D2"
+    ],
+    "to": [
+     "bl",
+     "a10"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bl",
+     "a11"
+    ],
+    "to": [
+     "bl",
+     "L-9"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bl",
+     "a12"
+    ],
+    "to": [
+     "bl",
+     "L+10"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "lamp",
+     "D5"
+    ],
+    "to": [
+     "bl",
+     "a2"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "bl",
+     "a7"
+    ],
+    "to": [
+     "bl",
+     "L-6"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Gözü tak",
+    "en": "Put in the eye"
+   },
+   "text": {
+    "tr": "TSOP4838 kızılötesi ışığı görür, ama yalnız saniyede 38 000 kez yanıp söneni. Böylece güneşi ve lambaları kumandayla karıştırmaz.",
+    "en": "The TSOP4838 sees infrared light, but only light that blinks 38,000 times a second. That way it never mistakes the sun or a lamp for a remote."
+   },
+   "pins": [
+    [
+     "eye",
+     "OUT"
+    ],
+    [
+     "eye",
+     "GND"
+    ],
+    [
+     "eye",
+     "VS"
+    ],
+    [
+     "uno",
+     "D2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Kendi ışığını ekle",
+    "en": "Add a light of its own"
+   },
+   "text": {
+    "tr": "TSAL6200 gözle görünmeyen ışık verir. 220 Ω dirençle içinden yaklaşık 15 mA geçer; bu bir odaya yeter. D3 bu hızlı yanıp sönmeyi kendi başına yapabilen bir pindir.",
+    "en": "The TSAL6200 gives light that nobody can see. With 220 Ω about 15 mA flow through it, which is enough for a room. D3 is a pin that can do the fast blinking by itself."
+   },
+   "pins": [
+    [
+     "ir",
+     "A"
+    ],
+    [
+     "ir",
+     "K"
+    ],
+    [
+     "r1",
+     "1"
+    ],
+    [
+     "uno",
+     "D3"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Lambayı kur",
+    "en": "Build the lamp"
+   },
+   "text": {
+    "tr": "İkinci kart lambadır. O da bir gözle bekler ve tek bir düğmeyi tanır: kodu 0x43 olan oynat düğmesi.",
+    "en": "The second board is the lamp. It waits with an eye as well and knows a single button: the play button with the code 0x43."
+   },
+   "pins": [
+    [
+     "far",
+     "OUT"
+    ],
+    [
+     "light",
+     "A"
+    ],
+    [
+     "lamp",
+     "D2"
+    ],
+    [
+     "lamp",
+     "D5"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Öğret ve dene",
+    "en": "Teach it and try"
+   },
+   "text": {
+    "tr": "Masada üstteki kartın gözüne tıkla ve kumandanın >|| düğmesine bas: program kodu ekrana yazar. Sonra devredeki düğmeye bas; lamba yanar, bir daha basınca söner.",
+    "en": "Click the eye of the upper board and press >|| on the remote: the program prints its code. Then press the button of the circuit; the lamp goes on, and off again with the next press."
+   },
+   "pins": [
+    [
+     "eye",
+     "OUT"
+    ],
+    [
+     "button",
+     "1"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <IRremote.hpp>\n\nconst int RECEIVER_PIN = 2;\nconst int SENDER_PIN = 3;\nconst int BUTTON_PIN = 4;\n\nIRData learned;                 // öğrendiği düğme\nbool knows = false;\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(BUTTON_PIN, INPUT_PULLUP);\n  IrReceiver.begin(RECEIVER_PIN);\n  IrSender.begin(SENDER_PIN);\n  Serial.println(\"Bana bir düğme göster\");\n}\n\nvoid loop() {\n  if (IrReceiver.decode()) {\n    IRData &heard = IrReceiver.decodedIRData;\n    bool again = heard.flags & IRDATA_FLAGS_IS_REPEAT;   // düğme basılı tutuluyor\n    if (heard.protocol == NEC && !again) {\n      learned = heard;\n      knows = true;\n      Serial.print(\"Öğrendim: 0x\");\n      Serial.println(learned.command, HEX);\n    }\n    IrReceiver.resume();\n  }\n\n  if (knows && digitalRead(BUTTON_PIN) == LOW) {\n    IrSender.sendNEC(learned.address, learned.command, 0);\n    Serial.println(\"Yolladım\");\n    while (digitalRead(BUTTON_PIN) == LOW) delay(10);\n    delay(50);\n  }\n}\n",
+  "en": "#include <IRremote.hpp>\n\nconst int RECEIVER_PIN = 2;\nconst int SENDER_PIN = 3;\nconst int BUTTON_PIN = 4;\n\nIRData learned;                 // the button it has learned\nbool knows = false;\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(BUTTON_PIN, INPUT_PULLUP);\n  IrReceiver.begin(RECEIVER_PIN);\n  IrSender.begin(SENDER_PIN);\n  Serial.println(\"Show me a button\");\n}\n\nvoid loop() {\n  if (IrReceiver.decode()) {\n    IRData &heard = IrReceiver.decodedIRData;\n    bool again = heard.flags & IRDATA_FLAGS_IS_REPEAT;   // the button is being held down\n    if (heard.protocol == NEC && !again) {\n      learned = heard;\n      knows = true;\n      Serial.print(\"Learned: 0x\");\n      Serial.println(learned.command, HEX);\n    }\n    IrReceiver.resume();\n  }\n\n  if (knows && digitalRead(BUTTON_PIN) == LOW) {\n    IrSender.sendNEC(learned.address, learned.command, 0);\n    Serial.println(\"Sent\");\n    while (digitalRead(BUTTON_PIN) == LOW) delay(10);\n    delay(50);\n  }\n}\n"
+ },
+ "others": {
+  "lamp": "#include <IRremote.hpp>\n\nconst int RECEIVER_PIN = 2;\nconst int LAMP_PIN = 5;\nconst int PLAY = 0x43;\n\nbool on = false;\n\nvoid setup() {\n  pinMode(LAMP_PIN, OUTPUT);\n  IrReceiver.begin(RECEIVER_PIN);\n}\n\nvoid loop() {\n  if (!IrReceiver.decode()) return;\n  bool again = IrReceiver.decodedIRData.flags & IRDATA_FLAGS_IS_REPEAT;\n  if (IrReceiver.decodedIRData.command == PLAY && !again) {\n    on = !on;\n    digitalWrite(LAMP_PIN, on);\n  }\n  IrReceiver.resume();\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Kumandayı lambanın gözüne de gösterseydin ne olurdu?",
+    "en": "What if the eye of the lamp could see the remote as well?"
+   },
+   "answer": {
+    "tr": "Lamba kumandanın kendisini de dinlerdi, öğrenme sırasında yanardı. Kopya ile aslı aynı ışıktır; alıcı kimin yolladığını bilemez.",
+    "en": "The lamp would listen to the remote itself and go on while you teach. The copy and the original are the same light; a receiver cannot know who sent it."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.3,
+   "said": "Show me a button",
+   "unsaid": "Sent",
+   "lit": {
+    "light": false
+   }
+  },
+  {
+   "hold": {
+    "button": {},
+    "eye": {
+     "sense": {
+      "remote": 6
+     }
+    }
+   },
+   "run": 0.3,
+   "said": "Learned: 0x43",
+   "lit": {
+    "light": false
+   }
+  },
+  {
+   "hold": {
+    "eye": {}
+   },
+   "run": 0.3
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.3,
+   "said": "Sent",
+   "lit": {
+    "light": true
+   }
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 0.3,
+   "lit": {
+    "light": true
+   }
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.3,
+   "said": "Sent",
+   "lit": {
+    "light": false
+   }
+  }
+ ]
+}

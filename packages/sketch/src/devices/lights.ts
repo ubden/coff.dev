@@ -107,6 +107,11 @@ export class Tm1637 extends Device {
 
   private changed(): void {
     this.version++;
+    if (!this.names.length) {
+      // The loose chip: the circuit works out the lights on its legs.
+      this.site.load(TM1637_AMPS);
+      return void this.site.scan?.({ rows: this.pulse ? [...this.memory] : [], on: this.pulse });
+    }
     const most = (limitOf(this.site.item, 'supplyMilliampsPeak')?.value ?? 80) / 1000;
     const share = this.names.filter((n) => this.lit(n)).length / this.names.length;
     this.site.load(TM1637_AMPS + ((most - TM1637_AMPS) * share * this.pulse) / PULSE[7]!);

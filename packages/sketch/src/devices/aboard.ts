@@ -1,5 +1,5 @@
 import type { Sound } from '@coff/project';
-import { isPulse, type PinHand } from '@coff/project';
+import { isFlat, isPulse, type PinHand } from '@coff/project';
 import { Device, type Glow, type Kinds } from './device.ts';
 
 /** Seconds over which the eye adds up the light of a lamp that goes on and off. */
@@ -97,12 +97,15 @@ export class LightGrid extends Device {
 
 /** Fewer turns in a second are clicks and not a tone. */
 const LOWEST = 20;
+const isUp = (hand: PinHand | undefined): boolean => (isFlat(hand) ? hand.volts > MIDDLE : hand === 'high');
 
 /** A speaker with its amplifier that hangs on a pin of the board: it follows whatever the pin does. */
 export class PinSpeaker extends Device {
   private hand: PinHand | undefined;
   /** When the pin went up the last times. */
   private rises: number[] = [];
+  /** It moved since the last time somebody listened. */
+  private click = false;
   /** What the software of the board plays on it, which mixes tones and sets how loud they are. */
   private tune: (() => Sound | undefined) | undefined;
 
@@ -112,6 +115,7 @@ export class PinSpeaker extends Device {
   override alone(): void {
     this.hand = this.tune = undefined;
     this.rises = [];
+    this.click = false;
   }
 
   play(tune: (() => Sound | undefined) | undefined): void {
@@ -119,18 +123,22 @@ export class PinSpeaker extends Device {
   }
 
   override handed(_pin: string, hand: PinHand | undefined): void {
-    if (hand === 'high' && this.hand === 'low') this.rises = [...this.rises.slice(-4), this.site.now()];
+    if (isUp(hand) !== isUp(this.hand)) {
+      this.click = true;
+      if (isUp(hand)) this.rises = [...this.rises.slice(-4), this.site.now()];
+    }
     this.hand = hand;
   }
 
   override hum(): Sound | undefined {
     const now = this.site.now();
-    const { hand, rises } = this;
+    const { hand, rises, click } = this;
+    this.click = false;
     const played = this.tune?.();
     if (played) return played;
     if (isPulse(hand)) return hand.hertz >= LOWEST && hand.duty > 0 && hand.duty < 1 ? { hertz: hand.hertz, volume: Math.sin(Math.PI * Math.min(hand.duty, 1 - hand.duty)) } : undefined;
     const period = rises.length > 1 ? (rises.at(-1)! - rises[0]!) / (rises.length - 1) : 1;
-    return period < 1 / LOWEST && now - rises.at(-1)! < 2.5 * period ? { hertz: 1 / period, volume: 1 } : undefined;
+    return period < 1 / LOWEST && now - rises.at(-1)! < 2.5 * period ? { hertz: 1 / period, volume: 1 } : click ? { hertz: undefined, volume: 0.5 } : undefined;
   }
 }
 

@@ -160,18 +160,25 @@ class Reader {
     return this.call(m, 0x26).status === OK;
   }
 
-  /** Asks the card for its number and chooses it with that number. */
+  /** Asks the card for its number and chooses it with that number. A long number comes in two parts, and the first one begins with 0x88. */
   choose(m: Machine): number {
     this.change(m, COLLISION, 0x80, 0);
-    const { status, bytes } = this.talk(m, [0x93, 0x20]);
-    if (status !== OK) return status;
-    if (bytes.length !== 5 || bytes.reduce((sum, b) => sum ^ b, 0)) return FAILED;
-    const chosen = this.talk(m, [0x93, 0x70, ...bytes], 0, true);
-    if (chosen.status !== OK) return chosen.status;
-    this.uid.size = 4;
-    bytes.slice(0, 4).forEach((b, i) => (this.uid.bytes[i] = b));
-    this.uid.kind = chosen.bytes[0]!;
-    return OK;
+    const all: number[] = [];
+    for (const step of [0x93, 0x95, 0x97]) {
+      const { status, bytes } = this.talk(m, [step, 0x20]);
+      if (status !== OK) return status;
+      if (bytes.length !== 5 || bytes.reduce((sum, b) => sum ^ b, 0)) return FAILED;
+      const chosen = this.talk(m, [step, 0x70, ...bytes], 0, true);
+      if (chosen.status !== OK) return chosen.status;
+      const more = (chosen.bytes[0]! & 4) !== 0;
+      all.push(...bytes.slice(more ? 1 : 0, 4));
+      if (more) continue;
+      this.uid.size = all.length;
+      all.forEach((b, i) => (this.uid.bytes[i] = b));
+      this.uid.kind = chosen.bytes[0]!;
+      return OK;
+    }
+    return FAILED;
   }
 
   /** The card that has been sent to sleep says nothing, and that is the right answer. */
@@ -181,7 +188,7 @@ class Reader {
   }
 
   unlock(m: Machine, command: number, block: number, key: number[], uid: Uid): number {
-    const status = this.run(m, AUTHENT, [command, block, ...key, ...(uid.size ? uid.used : uid.bytes).slice(0, 4)]);
+    const status = this.run(m, AUTHENT, [command, block, ...key, ...(uid.size ? uid.used : uid.bytes.slice(0, 4)).slice(-4)]);
     return status === OK && !(this.get(m, STATUS2) & 8) ? FAILED : status;
   }
   /** Leaves the secret language that `unlock` began. Without it the reader finds no other card. */
@@ -201,6 +208,22 @@ class Reader {
     }
     // The card needs a moment to store the bytes.
     const { status } = this.talk(m, bytes, 0, true);
+    m.time += 3000;
+    return status;
+  }
+  /** Counts the number in a block up or down, or picks it up as it is. The card holds the result until `transfer` stores it. */
+  count(m: Machine, order: number, block: number, by: number): number {
+    const first = this.talk(m, [order, block], 0, true).status;
+    if (first !== OK) {
+      m.world.note('mfrc value', `Kartın ${block}. bloğunda sayı yok ya da blok açılmadı. Önce PCD_Authenticate ile sektörü aç, sonra sayıyı MIFARE_SetValue ile yaz.`, `Block ${block} of the card holds no number, or it is locked. First open its sector with PCD_Authenticate, then write the number with MIFARE_SetValue.`);
+      return first;
+    }
+    // To this half the card says nothing when all is well.
+    const { status } = this.talk(m, [by, by >> 8, by >> 16, by >> 24].map((b) => b & 255), 0, true);
+    return status === TIMEOUT ? OK : status;
+  }
+  transfer(m: Machine, block: number): number {
+    const { status } = this.talk(m, [0xb0, block], 0, true);
     m.time += 3000;
     return status;
   }
@@ -260,7 +283,7 @@ const NAMES: Record<string, Record<string, number>> = {
     PICC_TYPE_UNKNOWN: 0, PICC_TYPE_ISO_14443_4: 1, PICC_TYPE_ISO_18092: 2, PICC_TYPE_MIFARE_MINI: 3, PICC_TYPE_MIFARE_1K: 4, PICC_TYPE_MIFARE_4K: 5, PICC_TYPE_MIFARE_UL: 6,
     PICC_TYPE_MIFARE_PLUS: 7, PICC_TYPE_MIFARE_DESFIRE: 8, PICC_TYPE_TNP3XXX: 9, PICC_TYPE_NOT_COMPLETE: 255,
   },
-  PICC_Command: { PICC_CMD_REQA: 0x26, PICC_CMD_WUPA: 0x52, PICC_CMD_HLTA: 0x50, PICC_CMD_MF_AUTH_KEY_A: 0x60, PICC_CMD_MF_AUTH_KEY_B: 0x61, PICC_CMD_MF_READ: 0x30, PICC_CMD_MF_WRITE: 0xa0 },
+  PICC_Command: { PICC_CMD_REQA: 0x26, PICC_CMD_WUPA: 0x52, PICC_CMD_HLTA: 0x50, PICC_CMD_MF_AUTH_KEY_A: 0x60, PICC_CMD_MF_AUTH_KEY_B: 0x61, PICC_CMD_MF_READ: 0x30, PICC_CMD_MF_WRITE: 0xa0, PICC_CMD_MF_DECREMENT: 0xc0, PICC_CMD_MF_INCREMENT: 0xc1, PICC_CMD_MF_RESTORE: 0xc2, PICC_CMD_MF_TRANSFER: 0xb0 },
   MIFARE_Misc: { MF_ACK: 0xa, MF_KEY_SIZE: 6 },
   PCD_RxGain: { RxGain_18dB: 0, RxGain_23dB: 0x10, RxGain_33dB: 0x40, RxGain_38dB: 0x50, RxGain_43dB: 0x60, RxGain_48dB: 0x70, RxGain_min: 0, RxGain_avg: 0x40, RxGain_max: 0x70 },
   // An address stands one place higher, as it goes over the wires.
@@ -336,6 +359,19 @@ export const MFRC522: Library = {
           return OK;
         },
         'StatusCode MIFARE_Write(uint8_t block, uint8_t* buffer, uint8_t size)': (m: Machine, r: Reader, block: number, buffer: Ref, size: number) => (size < 16 ? INVALID : r.writeBlock(m, block, bytesAt(buffer, 16))),
+        'StatusCode MIFARE_Increment(uint8_t block, int32_t delta)': (m: Machine, r: Reader, block: number, delta: number) => r.count(m, 0xc1, block, delta),
+        'StatusCode MIFARE_Decrement(uint8_t block, int32_t delta)': (m: Machine, r: Reader, block: number, delta: number) => r.count(m, 0xc0, block, delta),
+        'StatusCode MIFARE_Restore(uint8_t block)': (m: Machine, r: Reader, block: number) => r.count(m, 0xc2, block, 0),
+        'StatusCode MIFARE_Transfer(uint8_t block)': (m: Machine, r: Reader, block: number) => r.transfer(m, block),
+        'StatusCode MIFARE_GetValue(uint8_t block, int32_t* value)': (m: Machine, r: Reader, block: number, value: Ref) => {
+          const { status, bytes } = r.read(m, block);
+          if (status === OK) value.at[value.i] = bytes[0]! | (bytes[1]! << 8) | (bytes[2]! << 16) | (bytes[3]! << 24);
+          return status;
+        },
+        'StatusCode MIFARE_SetValue(uint8_t block, int32_t value)': (m: Machine, r: Reader, block: number, value: number) => {
+          const four = [value, value >> 8, value >> 16, value >> 24].map((b) => b & 255);
+          return r.writeBlock(m, block, [...four, ...four.map((b) => b ^ 255), ...four, block, block ^ 255, block, block ^ 255]);
+        },
         'text GetStatusCodeName(int status)': (_m: Machine, _r: Reader, status: number) => ENDINGS[status] ?? 'Unknown error',
         'PICC_Type PICC_GetType(uint8_t kind)': (_m: Machine, _r: Reader, kind: number) => kindOf(kind),
         'text PICC_GetTypeName(int kind)': (_m: Machine, _r: Reader, kind: number) => kindName(kind),

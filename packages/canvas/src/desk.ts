@@ -101,8 +101,8 @@ export interface DeskEvents {
   join?(from: End, onto: string, at: Point): void;
   /** Wiring from a pin began or ended. */
   wiring?(from: End | null): void;
-  /** While there are live values: a hand took hold of a button, a knob or a display. `keep`: it should stay when the hand is gone. */
-  hold?(uid: string, grip: Grip, at: Point, keep: boolean): Held;
+  /** While there are live values: a hand took hold of a button, a knob or a display. `keep`: it should stay when the hand is gone. `finger`: it is one on a touch screen. */
+  hold?(uid: string, grip: Grip, at: Point, keep: boolean, finger?: boolean): Held;
   /** The graphics card let go of the drawing, for example after its driver was reset. A new desk has to take its place. */
   lost?(): void;
 }
@@ -1025,9 +1025,11 @@ export class Desk {
       shine(light.at, light.r * 3.6 * (0.6 + 0.4 * level), color, 0.85 * (0.25 + 0.75 * level));
       return shine(light.at, light.r * 1.1, 0xffffff, 0.5 * level);
     }
-    const alpha = 0.3 + 0.7 * level;
+    const alpha = 0.5 + 0.5 * level;
+    // White plastic with a weak light in it would only look pale among the white bars that are dark. Its middle turns white only when it is strong.
+    marks.moveTo(...at(light.at)).lineTo(...at(light.to)).stroke({ width: 2 * light.r * U, color: 0x000000, alpha: 0.5 * (1 - level), cap: 'round' });
     marks.moveTo(...at(light.at)).lineTo(...at(light.to)).stroke({ width: 2 * light.r * U, color, alpha, cap: 'round' });
-    marks.moveTo(...at(light.at)).lineTo(...at(light.to)).stroke({ width: 0.8 * light.r * U, color: 0xffffff, alpha: 0.35 * alpha, cap: 'round' });
+    marks.moveTo(...at(light.at)).lineTo(...at(light.to)).stroke({ width: 0.8 * light.r * U, color: 0xffffff, alpha: 0.35 * level, cap: 'round' });
     shine(light.at, light.r * 3, color, 0.5 * alpha, light.to);
   }
 
@@ -1311,7 +1313,7 @@ export class Desk {
     const hand = this.gripAt(at);
     if (hand) {
       const { uid } = hand.view.placed;
-      this.gesture = { kind: 'hand', uid, held: this.events.hold!(uid, hand.grip, toItem(hand.view.placed, hand.view.item, at), e.shiftKey) };
+      this.gesture = { kind: 'hand', uid, held: this.events.hold!(uid, hand.grip, toItem(hand.view.placed, hand.view.item, at), e.shiftKey, e.pointerType === 'touch') };
       if (hand.grip.does === 'turn' || hand.grip.does === 'stick') this.host.style.cursor = 'grabbing';
       return;
     }

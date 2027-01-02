@@ -1,4 +1,4 @@
-import type { Item, Pin } from '@coff/catalog';
+import { propOf, type Item, type Pin } from '@coff/catalog';
 import { deskBox, pluggedHoles, type Items, type Placed, type Project } from './project.ts';
 
 /** A pin of an item on the desk. */
@@ -26,6 +26,8 @@ interface Layout {
   index: Map<string, number>;
   /** Positions of pins that are connected inside the item. */
   joined: number[][];
+  /** The same for jumpers and solder bridges, each with the setting that closes it. */
+  bridges: { prop: string; at: string; group: number[] }[];
 }
 
 const layouts = new WeakMap<Item, Layout>();
@@ -34,7 +36,8 @@ function layoutOf(item: Item): Layout {
   let made = layouts.get(item);
   if (!made) {
     const index = new Map(item.pins.map((p, i) => [p.id, i]));
-    made = { index, joined: (item.joined ?? []).map((g) => g.flatMap((id) => index.get(id) ?? [])) };
+    const places = (ids: readonly string[]) => ids.flatMap((id) => index.get(id) ?? []);
+    made = { index, joined: (item.joined ?? []).map(places), bridges: (item.bridges ?? []).map(({ prop, at, pins }) => ({ prop, at, group: places(pins) })) };
     layouts.set(item, made);
   }
   return made;
@@ -102,8 +105,10 @@ function follow(project: Project, items: Items, all = false): Nets {
     }
   }
   // Wires inside an item only matter where something is connected to it.
-  for (const { first, layout } of present) {
-    for (const group of layout.joined) {
+  for (const { placed, item, first, layout } of present) {
+    const closed = layout.bridges.filter(({ prop, at }) => propOf(item, placed.props, prop) === at).map((b) => b.group);
+    // What a bridge reaches may be joined with something else again.
+    for (const group of closed.length ? [...layout.joined, ...closed, ...layout.joined] : layout.joined) {
       const used = all ? group[0] : group.find((i) => parent[first + i]);
       if (used !== undefined) for (const i of group) join(first + used, first + i);
     }
@@ -115,6 +120,8 @@ function follow(project: Project, items: Items, all = false): Nets {
   for (const { placed, item, first } of present) {
     for (let i = 0; i < item.pins.length; i++) {
       if (!parent[first + i]) continue;
+      const { cut } = item.pins[i]!;
+      if (cut && propOf(item, placed.props, cut.prop) === cut.at) continue;
       const root = find(first + i);
       let net = byRoot.get(root);
       if (!net) {

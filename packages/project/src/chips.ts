@@ -1,4 +1,4 @@
-import { counterWidths, isDevice, jobOf, limitOf, type Drive, type GateName, type Item, type Works } from '@coff/catalog';
+import { counterWidths, isDevice, jobOf, limitOf, type Drive, type GateName, type Item, type Works, type Text } from '@coff/catalog';
 import { Block, Contact, junction, Line, type Part } from './flow.ts';
 import { above, clamp } from './math.ts';
 import { buildMover } from './movers.ts';
@@ -22,6 +22,10 @@ export interface Socket {
   now(): number;
   /** What the person set around the part. */
   sense(id: string): number;
+  /** All the buttons or pads of this sense that the person holds, one number for each. */
+  held(id: string): readonly number[];
+  /** The person does not want to wait until it is warm. */
+  warm(): boolean;
   /** Calls back when the hands of the person moved, and once at the start. */
   follow(moved: () => void): void;
   /** Volts of a node at this moment. */
@@ -58,6 +62,12 @@ export interface Chip {
   linked?(): string;
   /** Everything in its memory that decides how it acts on the circuit. Without it that is all of it. */
   mark?(): string;
+  /** The amperes that melted the wire of a fuse, and those it is made for. */
+  melted?(): { amps: number; rated: number } | undefined;
+  /** Why it does not do what somebody wants from it. */
+  advice?: Text | undefined;
+  /** Seconds until it is warm, for a sensor that has to warm up. */
+  cold?(): number;
   /** Whether its coil has moved its rod. */
   pulled?(): boolean;
   /** Which of its relays pull, from 0. */
@@ -197,7 +207,7 @@ export function buildChip(works: Works, socket: Socket): Chip | undefined {
   const { uid, item, node, add } = socket;
   const list = (job: string) => jobOf(works, job);
   const supplies = item.pins.filter((p) => p.kind === 'supply').map((p) => p.id);
-  const plus = supplies.find((id) => id !== list('power')[0]) ?? supplies[0];
+  const plus = supplies.find((id) => (id === list('power')[0]) === (works.as === 'relays' && !!list('power').length)) ?? supplies[0];
   const minus = item.pins.find((p) => p.kind === 'ground')?.id ?? item.pins[0]!.id;
   const [vcc, gnd] = [node(plus ?? minus), node(minus)];
   const strengthOf = (pin: string) => [strength(driveOf(works, pin), 'high'), strength(driveOf(works, pin), 'low')] as const;
@@ -291,9 +301,10 @@ export function buildChip(works: Works, socket: Socket): Chip | undefined {
     const at = node(pin);
     const light = works.lights?.[pin];
     if (light) {
-      const [back, ohms] = [node(light[0]), light[1]];
-      add(new Block(uid, [pin, light[0]], [at, back], ([a, b]) => [above(a! - b! - 1.2, 0.05) / ohms, -above(a! - b! - 1.2, 0.05) / ohms]));
-      return watch((v, now) => sign * ((socket.meets(at, back) ? v[at]! - v[back]! : 0) - ((sign > 0 ? now : !now) ? levels.down : levels.up)));
+      const [into, out, ohms] = sign > 0 ? [at, node(light[0]), light[1]] : [node(light[0]), at, light[1]];
+      // Without ohms the light is one of its `leds`, which is built already.
+      if (ohms) add(new Block(uid, sign > 0 ? [pin, light[0]] : [light[0], pin], [into, out], ([a, b]) => [above(a! - b! - 1.2, 0.05) / ohms, -above(a! - b! - 1.2, 0.05) / ohms]));
+      return watch((v, now) => (socket.meets(into, out) ? v[into]! - v[out]! : 0) - (now ? levels.down : levels.up));
     }
     const line = (v: Float64Array, now: boolean) => (now ? levels.down : levels.up) * (levels.of === 'volts' ? 1 : v[vcc]! - v[gnd]!);
     return watch((v, now) => sign * ((socket.meets(at, gnd) ? v[at]! - v[gnd]! : 0) - line(v, sign > 0 ? now : !now)));
@@ -405,7 +416,7 @@ export function buildChip(works: Works, socket: Socket): Chip | undefined {
         if (rises(latch)) memory[1] = memory[0]!;
         if (!bit(0) || !bit(clear, true)) memory[0] = 0;
         else if (rises(clock)) memory[0] = ((memory[0]! << 1) | (data.every((i) => before[i]) ? 1 : 0)) & (2 ** out.length - 1);
-        if (!bit(0)) memory[1] = 0;
+        if (!bit(0) || (works.wipes && !bit(clear, true))) memory[1] = 0;
         else if (latch === undefined && (follow === undefined || bit(follow))) memory[1] = memory[0]!;
         out.forEach((set, i) => set(bit(off) ? undefined : !!((memory[1]! >> i) & 1)));
         next?.(!!((memory[0]! >> (out.length - 1)) & 1));
@@ -604,8 +615,9 @@ export function buildChip(works: Works, socket: Socket): Chip | undefined {
       const common = list('common')[0];
       const sets = list('out').map((pin, i) => {
         const into = list('in')[i]!;
-        // 2.7 kΩ in front of two junctions.
-        add(new Block(uid, [into, minus], [node(into), gnd], ([a, g]) => [above(a! - g! - 1.4, 0.05) / 2700, -above(a! - g! - 1.4, 0.05) / 2700]));
+        // A resistor in front of two junctions, where the input is not a light of its own.
+        const front = works.ohms ?? 2700;
+        if (!works.lights?.[into]) add(new Block(uid, [into, minus], [node(into), gnd], ([a, g]) => [above(a! - g! - 1.4, 0.05) / front, -above(a! - g! - 1.4, 0.05) / front]));
         if (common) add(new Block(uid, [pin, common], [node(pin), node(common)], ([a, k]) => [above(a! - k! - 0.9, 0.05) / 2, -above(a! - k! - 0.9, 0.05) / 2]));
         return output(pin, undefined);
       });

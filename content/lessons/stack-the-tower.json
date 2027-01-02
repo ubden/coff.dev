@@ -1,0 +1,153 @@
+{
+ "id": "stack-the-tower",
+ "order": 923,
+ "minutes": 20,
+ "topic": "displays",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Kuleyi dik",
+  "en": "Stack the tower"
+ },
+ "summary": {
+  "tr": "Tek düğmeli bir oyun: kayan bloğu tam altındakinin üstünde durdur, taşan kısım kesilir.",
+  "en": "A game with one button: stop the sliding block right above the last one; what sticks out is cut off."
+ },
+ "project": {
+  "format": 1,
+  "name": "Stack the tower",
+  "items": [
+   {
+    "uid": "s3",
+    "item": "lilygo/t-display-s3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": []
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Uzun bir ekran",
+    "en": "A tall display"
+   },
+   "text": {
+    "tr": "T-Display-S3'ün ekranı 170 x 320 noktadır ve kartın üstündedir. Oyun için yalnız USB gerekir.",
+    "en": "The display of the T-Display-S3 has 170 x 320 dots and sits on the board. All the game needs is USB."
+   }
+  },
+  {
+   "title": {
+    "tr": "Sekiz telden birden",
+    "en": "Over eight lines at once"
+   },
+   "text": {
+    "tr": "Çoğu küçük ekran bitleri tek telden sırayla alır. Bu ekran sekizini birden alır, bu yüzden bütün resmi saniyede onlarca kez değiştirebilir.",
+    "en": "Most small displays get their bits one after the other on a single line. This one gets eight at a time, so it can change the whole picture dozens of times a second."
+   }
+  },
+  {
+   "title": {
+    "tr": "Kütüphaneyi ayarla",
+    "en": "Set up the library"
+   },
+   "text": {
+    "tr": "TFT_eSPI pinleri programdan değil kendi klasöründeki User_Setup_Select.h dosyasından okur. Gerçek kart için o dosyada User_Setup.h satırını kapat, Setup206 satırını aç. Simülatör bu dosyayı kendisi seçer.",
+    "en": "TFT_eSPI does not read the pins from the program but from the file User_Setup_Select.h in its folder. For the real board switch off the line with User_Setup.h there and switch on the one with Setup206. The simulator picks that file by itself."
+   }
+  },
+  {
+   "title": {
+    "tr": "Oyna",
+    "en": "Play"
+   },
+   "text": {
+    "tr": "Sağ düğmeye (GPIO14) basınca blok durur. Taşan kısım kesilir, yeni blok kalanın boyundadır ve biraz daha hızlı kayar. 13 blok dizersen kule tamamdır.",
+    "en": "Press the button GPIO14 and the block stops. What sticks out is cut off; the next block is as wide as the rest and slides a little faster. With 13 blocks the tower is done."
+   }
+  }
+ ],
+ "code": {
+  "tr": "#include <TFT_eSPI.h>\n\nconst int BUTTON_PIN = 14;\nconst int HIGH_OF_BLOCK = 20;\nconst int TOP = 13;            // bu kadar blok dizen kazanır\nconst uint16_t COLOURS[] = {TFT_RED, TFT_ORANGE, TFT_YELLOW, TFT_GREEN, TFT_CYAN, TFT_MAGENTA};\n\nTFT_eSPI tft;\nint level;                     // dizilen blok sayısı\nint x, width;                  // kayan blok\nint baseX;                     // altındaki blok\nunsigned long start;\n\nint lineOf(int n) { return 300 - n * HIGH_OF_BLOCK; }\n\nvoid block(int atX, int wide, int n, uint16_t colour) {\n  tft.fillRect(atX, lineOf(n), wide, HIGH_OF_BLOCK - 2, colour);\n}\n\nvoid newGame() {\n  tft.fillScreen(TFT_BLACK);\n  level = 1;\n  width = 80;\n  baseX = x = 45;\n  block(baseX, width, 0, TFT_WHITE);\n  start = millis();\n}\n\n// Blok iki duvar arasında gidip gelir.\nint slide() {\n  int way = 170 - width;\n  int steps = (millis() - start) / (12 - level / 2);   // kule yükseldikçe hızlanır\n  steps %= 2 * way;\n  return steps < way ? steps : 2 * way - steps;\n}\n\nvoid tell(const char *text) {\n  tft.setTextDatum(TC_DATUM);\n  tft.setTextColor(TFT_WHITE, TFT_BLACK);\n  tft.drawString(text, 85, 4, 4);\n}\n\nvoid drop() {\n  int from = max(x, baseX);\n  int to = min(x + width, baseX + width);\n  block(x, width, level, TFT_BLACK);\n  if (to <= from) {\n    Serial.printf(\"Düştü: %d blok\\n\", level - 1);\n    tell(\"Dustu\");\n    delay(1500);\n    newGame();\n    return;\n  }\n\n  width = to - from;\n  baseX = from;\n  block(baseX, width, level, COLOURS[level % 6]);\n  Serial.printf(\"Blok %d: %d nokta kaldı\\n\", level, width);\n  level++;\n  if (level > TOP) {\n    tell(\"Kule tamam\");\n    delay(3000);\n    newGame();\n  }\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(BUTTON_PIN, INPUT_PULLUP);\n  tft.init();\n  newGame();\n}\n\nvoid loop() {\n  int next = slide();\n  if (next != x) {\n    block(x, width, level, TFT_BLACK);\n    x = next;\n    block(x, width, level, COLOURS[level % 6]);\n  }\n  if (digitalRead(BUTTON_PIN) == LOW) {\n    drop();\n    while (digitalRead(BUTTON_PIN) == LOW) delay(5);\n    delay(20);\n    start = millis();          // yeni blok soldan başlar\n  }\n  delay(2);\n}\n",
+  "en": "#include <TFT_eSPI.h>\n\nconst int BUTTON_PIN = 14;\nconst int HIGH_OF_BLOCK = 20;\nconst int TOP = 13;            // so many blocks win the game\nconst uint16_t COLOURS[] = {TFT_RED, TFT_ORANGE, TFT_YELLOW, TFT_GREEN, TFT_CYAN, TFT_MAGENTA};\n\nTFT_eSPI tft;\nint level;                     // blocks on the tower\nint x, width;                  // the sliding block\nint baseX;                     // the block below\nunsigned long start;\n\nint lineOf(int n) { return 300 - n * HIGH_OF_BLOCK; }\n\nvoid block(int atX, int wide, int n, uint16_t colour) {\n  tft.fillRect(atX, lineOf(n), wide, HIGH_OF_BLOCK - 2, colour);\n}\n\nvoid newGame() {\n  tft.fillScreen(TFT_BLACK);\n  level = 1;\n  width = 80;\n  baseX = x = 45;\n  block(baseX, width, 0, TFT_WHITE);\n  start = millis();\n}\n\n// The block runs to and fro between the walls.\nint slide() {\n  int way = 170 - width;\n  int steps = (millis() - start) / (12 - level / 2);   // faster with every block\n  steps %= 2 * way;\n  return steps < way ? steps : 2 * way - steps;\n}\n\nvoid tell(const char *text) {\n  tft.setTextDatum(TC_DATUM);\n  tft.setTextColor(TFT_WHITE, TFT_BLACK);\n  tft.drawString(text, 85, 4, 4);\n}\n\nvoid drop() {\n  int from = max(x, baseX);\n  int to = min(x + width, baseX + width);\n  block(x, width, level, TFT_BLACK);\n  if (to <= from) {\n    Serial.printf(\"Missed: %d blocks\\n\", level - 1);\n    tell(\"Missed\");\n    delay(1500);\n    newGame();\n    return;\n  }\n\n  width = to - from;\n  baseX = from;\n  block(baseX, width, level, COLOURS[level % 6]);\n  Serial.printf(\"Block %d: %d dots left\\n\", level, width);\n  level++;\n  if (level > TOP) {\n    tell(\"Tower done\");\n    delay(3000);\n    newGame();\n  }\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(BUTTON_PIN, INPUT_PULLUP);\n  tft.init();\n  newGame();\n}\n\nvoid loop() {\n  int next = slide();\n  if (next != x) {\n    block(x, width, level, TFT_BLACK);\n    x = next;\n    block(x, width, level, COLOURS[level % 6]);\n  }\n  if (digitalRead(BUTTON_PIN) == LOW) {\n    drop();\n    while (digitalRead(BUTTON_PIN) == LOW) delay(5);\n    delay(20);\n    start = millis();          // the next block starts on the left\n  }\n  delay(2);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Hep tam ortada bırakırsan blok neden küçülmez?",
+    "en": "Why does the block keep its width when you hit the middle every time?"
+   },
+   "answer": {
+    "tr": "Kalan kısım iki bloğun üst üste geldiği yerdir. Tam üstündeyse bu, bloğun tamamıdır.",
+    "en": "What is left is the part where the two blocks overlap. Right above each other that is the whole block."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.9,
+   "drawn": {
+    "s3": [
+     2,
+     8
+    ]
+   },
+   "noted": "Setup206_LilyGo_T_Display_S3.h"
+  },
+  {
+   "hold": {
+    "s3": {
+     "pressed": [
+      "GPIO14"
+     ]
+    }
+   },
+   "run": 0.1,
+   "said": "Block 1: ",
+   "changed": [
+    "s3"
+   ]
+  },
+  {
+   "hold": {
+    "s3": {}
+   },
+   "run": 0.05
+  },
+  {
+   "hold": {
+    "s3": {
+     "pressed": [
+      "GPIO14"
+     ]
+    }
+   },
+   "run": 0.1,
+   "said": "Block 2: ",
+   "unsaid": "Missed"
+  },
+  {
+   "hold": {
+    "s3": {}
+   },
+   "run": 0.05
+  },
+  {
+   "hold": {
+    "s3": {
+     "pressed": [
+      "GPIO14"
+     ]
+    }
+   },
+   "run": 0.1,
+   "said": "Missed: 2 blocks",
+   "changed": [
+    "s3"
+   ]
+  }
+ ]
+}

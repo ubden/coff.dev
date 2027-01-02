@@ -18,6 +18,7 @@ const LOOK: Record<Exclude<Material, `#${string}`>, Look> = {
   'pcb-white': { color: '#dfe2e4' },
   'pcb-purple': { color: '#4b2a73' },
   'pcb-teal': { color: '#00808a' },
+  'pcb-tan': { color: '#bda86c' },
   'plastic-black': { color: '#1c1f22', rough: 0.55 },
   'plastic-white': { color: '#e6e4dc', rough: 0.5 },
   'plastic-blue': { color: '#2b6fc4', rough: 0.45 },

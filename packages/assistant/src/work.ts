@@ -1,13 +1,13 @@
 import { itemLights, type Item, type Lang, type Text } from '@coff/catalog';
-import { abreast, Called, checkProject, cut, ledsOf, legsOf, toVcd, voltsAt, waveOf, type Check, type End, type Hands, type Items, type Picture, type Project, type Solved } from '@coff/project';
-import { FastLines, lampsOn, Tap, Trial } from '@coff/sketch';
+import { abreast, Called, checkProject, cut, lightKeys, litFrom, toVcd, voltsAt, waveOf, type Check, type End, type Hands, type Items, type Picture, type Project, type Solved } from '@coff/project';
+import { asText, FastLines, lampsOn, lightsInFields, shownOn, Tap, Trial } from '@coff/sketch';
 import type { Dots } from './png.ts';
 import { readSteps } from './steps.ts';
 import { glanceAt, tellFindings, tellReport } from './tell.ts';
 import { Wrong } from './wrong.ts';
 
-/** Amperes and brightness from which on people see a light. */
-const [LIT_AMPS, LIT_LEVEL] = [2e-4, 0.01];
+/** Brightness from which on people see a light. */
+const LIT_LEVEL = 0.01;
 
 /** A circuit with everything that is needed to work it out. */
 export interface Opened {
@@ -34,7 +34,8 @@ export interface Sight {
   lights: { part: string; light?: string; color?: string; milliamps?: number }[];
   /** Lights that are dark. */
   dark: string[];
-  screens: { part: string; lines?: string[]; size?: string }[];
+  /** `digits`: what digits made of bars say. `rows`: the picture on a field of lights. */
+  screens: { part: string; lines?: string[]; size?: string; digits?: string; rows?: string[] }[];
   sounds: { part: string; hertz: number }[];
   motors: { part: string; degrees?: number; rpm?: number }[];
 }
@@ -179,15 +180,21 @@ function look(trial: Trial, called: Called, seen: Solved, project: Opened['proje
     const part = called.name(uid);
     const device = wiring.device(uid);
 
-    const pairs = ledsOf(item);
+    // Nobody reads a display light by light.
+    const field = shownOn(trial.rig, placed, item, seen);
+    const inField: ReadonlySet<string> = field?.rows || (field?.digits?.length ?? 0) > 1 ? lightsInFields(item, props) : new Set();
+    if (field?.digits) sight.screens.push({ part, digits: asText(field) });
+    if (field?.rows) sight.screens.push({ part, rows: field.rows });
+
+    const pairs = lightKeys(item);
     for (const pair of pairs) {
-      const pin = legsOf(item, pair).find((p) => seen.light(uid, p) !== undefined);
-      if (pin === undefined) continue;
+      const pin = pair.find((p) => seen.light(uid, p) !== undefined);
+      if (pin === undefined || inField.has(pin.replace(/:[RGB]$/, ''))) continue;
       const amps = seen.light(uid, pin)!;
-      if (amps > LIT_AMPS) sight.lights.push({ part, ...(pairs.length > 1 && { light: pin }), milliamps: round(amps * 1000, 3) });
+      if (amps > litFrom(item)) sight.lights.push({ part, ...(pairs.length > 1 && { light: pin }), milliamps: round(amps * 1000, 3) });
       else sight.dark.push(pairs.length > 1 ? `${part}.${pin}` : part);
     }
-    const names = new Set(itemLights(item, props).flatMap((l) => (l.signal?.startsWith('light:') ? [l.signal.slice(6)] : [])));
+    const names = new Set(itemLights(item, props).flatMap((l) => (l.signal?.startsWith('light:') && !inField.has(l.signal.slice(6)) ? [l.signal.slice(6)] : [])));
     let dark = 0;
     for (const light of names) {
       const glow = device?.light(light);

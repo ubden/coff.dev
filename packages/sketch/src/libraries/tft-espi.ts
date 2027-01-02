@@ -1,29 +1,30 @@
 import { itemScreens, jobOf, titleOf } from '@coff/catalog';
 import { decimals } from '../decimals.ts';
 import { pulse, takes } from '../core.ts';
-import type { Device } from '../devices/device.ts';
+import { EightPanel } from '../devices/panels-eight.ts';
 import { Panel } from '../devices/tft-panel.ts';
 import type { Functions, Library } from '../library.ts';
 import { Ref, type Machine } from '../machine.ts';
 import { fontObjects, letterOf, lineOf, reach, READY } from './gfx-fonts.ts';
 import { drawing } from './gfx.ts';
 import { WideCable } from './panels-display.ts';
-import { setupOf } from './panels-espi.ts';
+import { setupOf, type Setup } from './panels-espi.ts';
 import { Spi } from './spi.ts';
-import { Cable } from './tft-cable.ts';
+import { Cable, type Pins } from './tft-cable.ts';
 import { color565, ColorGfx } from './tft-color.ts';
+import { EightCable } from './tft-eight.ts';
 import { distance, glyph, hasFont, heightOf } from './tft-letters.ts';
 
 /** This number in place of a color means: whatever is there already. */
-const UNDER = 0xffffff;
+export const UNDER = 0xffffff;
 
-const blend = (share: number, over: number, under: number): number => {
+export const blend = (share: number, over: number, under: number): number => {
   const mix = (shift: number, mask: number) => Math.round(((under >> shift) & mask) + (((over >> shift) & mask) - ((under >> shift) & mask)) * share) << shift;
   return mix(11, 31) | mix(5, 63) | mix(0, 31);
 };
 
 /** Drawing and letters as TFT_eSPI does them, on a display or on a picture in the memory. */
-abstract class Paint extends ColorGfx {
+export abstract class Paint extends ColorGfx {
   font = 1;
   datum = 0;
   padding = 0;
@@ -164,12 +165,16 @@ abstract class Paint extends ColorGfx {
   }
 }
 
+/** Boards for whose own display a file lies ready in the folder User_Setups of the library. */
+const OWN_FILE: Record<string, string> = { 'lilygo/t-display': 'Setup25_TTGO_T_Display.h', 'lilygo/t-display-s3': 'Setup206_LilyGo_T_Display_S3.h', 'waveshare/rp2040-lcd-0-96': 'Setup108_RP2040_ST7735.h' };
+
 /** The display. Its pins are not in the program, so they are looked up on the wires. */
-class Tft extends Paint {
+export class Tft extends Paint {
   cable: Cable | undefined;
   private readonly asked: readonly [number, number];
   private size: readonly [number, number];
   private kind = '';
+  private plan: Setup = setupOf('', [0, 0]);
   private touchSelect = -1;
   /** The program called `init`. If there is no cable after it, a hint about the wires was given. */
   private tried = false;
@@ -197,7 +202,7 @@ class Tft extends Paint {
     this.cable = undefined;
     const { chip, bus } = m.world;
     // All pins of the board that lead to a pin of the first display.
-    let panel: Device | undefined;
+    let panel: Panel | undefined;
     const found = new Map<string, number>();
     for (const n of chip.pins.keys())
       for (const { device, pin } of bus.at(n)) {
@@ -208,39 +213,45 @@ class Tft extends Paint {
     if (!panel) return m.world.note('espi none', 'TFT_eSPI bağlı ve elektriği olan bir ekran bulamadı. Ekranın VCC, GND, SCK, MOSI, DC ve CS kablolarına bak.', 'TFT_eSPI found no display that is connected and has power. Look at the wires of VCC, GND, SCK, MOSI, DC and CS of the display.');
     const { item } = panel.site;
     const works = item.works!;
-    this.kind = works.as;
+    this.kind = panel.kind;
+    if (this.kind === 'gc9107') return m.world.note('espi chip', 'TFT_eSPI bu ekranın çipini, GC9107\'yi tanımaz. M5Unified ya da Arduino_GFX_Library ile dene.', 'TFT_eSPI does not know the chip of this display, the GC9107. Try it with M5Unified or Arduino_GFX_Library.');
     const at = (id: string | undefined) => (id === undefined ? -1 : (found.get(id) ?? -1));
     const job = (name: string) => at(jobOf(works, name)[0]);
     const [port, touch] = panel.ports;
-    const sck = at(port!.clock);
-    const mosi = at(port!.hears);
-    const read = this.kind === 'ili9341' ? at(port!.speaks) : -1;
+    const eight = panel instanceof EightPanel;
+    const sck = at(port?.clock);
+    const mosi = at(port?.hears);
+    const read = this.kind === 'ili9341' ? at(port?.speaks) : -1;
     const miso = read >= 0 ? read : at(touch?.speaks);
-    const pins = { cs: job('select'), dc: job('command'), rst: job('reset') };
+    const data = eight ? jobOf(works, 'data').map(at) : [];
+    const pins = { cs: job('select'), dc: job('command'), rst: job('reset'), wr: job('write'), rd: job('read'), data };
     this.touchSelect = job('touchSelect');
     const light = job('light');
-    const own = setupOf(this.kind, itemScreens(item)[0]!.pixels as [number, number]);
+    const own = setupOf(this.kind, itemScreens(item)[0]!.pixels as [number, number], works.glass);
     this.size = this.asked[0] && this.asked[1] ? this.asked : own.size;
-    const missing = [[sck, port!.clock], [mosi, port!.hears], [pins.dc, jobOf(works, 'command')[0]], ...(port!.select === undefined ? [] : [[pins.cs, port!.select]])].filter(([n]) => (n as number) < 0);
+    this.plan = setupOf(this.kind, this.size, works.glass);
+    const select = eight ? jobOf(works, 'select')[0] : port!.select;
+    const wires: [number, string | undefined][] = eight ? [[pins.wr, jobOf(works, 'write')[0]], ...data.map((n, i): [number, string] => [n, jobOf(works, 'data')[i]!])] : [[sck, port!.clock], [mosi, port!.hears]];
+    const missing = [...wires, [pins.dc, jobOf(works, 'command')[0]] as const, ...(select === undefined ? [] : [[pins.cs, select] as const])].filter(([n]) => n < 0);
     if (missing.length) {
       const names = missing.map(([, id]) => id).join(', ');
       return m.world.note('espi open', `Ekranın şu uçları kartın pinlerine bağlı değil: ${names}.`, `These pins of the display are not connected to pins of the board: ${names}.`);
     }
-    this.setup(m, titleOf(item), [
-      `#define ${this.kind.toUpperCase()}_DRIVER`,
+    const file = OWN_FILE[item.id];
+    if (file) m.world.note('espi setup', `TFT_eSPI pinleri programdan değil, kendi klasöründeki dosyalardan okur. Bu kartın dosyası burada kendiliğinden seçildi. Gerçek kart için User_Setup_Select.h dosyasında User_Setup.h satırını kapat, şu satırı aç:\n#include <User_Setups/${file}>`, `TFT_eSPI reads its pins from files in its own folder, not from the program. The file of this board was picked here by itself. For the real board open User_Setup_Select.h, switch off the line with User_Setup.h and switch on this one:\n#include <User_Setups/${file}>`);
+    else this.setup(m, titleOf(item), [
+      `#define ${own.driver ?? this.kind.toUpperCase()}_DRIVER`,
       ...own.lines,
+      ...(eight ? ['#define TFT_INVERSION_ON', '#define TFT_PARALLEL_8_BIT', `#define TFT_WR ${pins.wr}`, `#define TFT_RD ${pins.rd}`, ...data.map((n, i) => `#define TFT_D${i} ${n}`)] : []),
       ...(miso >= 0 ? [`#define TFT_MISO ${miso}`] : []),
-      `#define TFT_MOSI ${mosi}`,
-      `#define TFT_SCLK ${sck}`,
+      ...(eight ? [] : [`#define TFT_MOSI ${mosi}`, `#define TFT_SCLK ${sck}`]),
       `#define TFT_CS ${pins.cs}`,
       `#define TFT_DC ${pins.dc}`,
       `#define TFT_RST ${pins.rst}`,
       ...(light >= 0 ? [`#define TFT_BL ${light}`, '#define TFT_BACKLIGHT_ON HIGH'] : []),
       ...(this.touchSelect >= 0 ? [`#define TOUCH_CS ${this.touchSelect}`] : []),
     ]);
-    const spi = new Spi();
-    spi.begin(m, { sck, mosi, miso });
-    const cable = (this.cable = new (own.wide ? WideCable : Cable)(spi, pins, 27e6));
+    const cable = (this.cable = eight ? new EightCable(pins, 1e7) : this.serial(m, { sck, mosi, miso }, pins, own.wide));
     cable.begin(m);
     cable.reset(m, 5, 20, 150);
     const pause = (ms: number) => void (m.time += ms * 1000);
@@ -257,7 +268,13 @@ class Tft extends Paint {
     cable.check(m, this.kind);
   }
 
-  private setup(m: Machine, { tr, en }: { tr: string; en: string }, lines: string[]): void {
+  private serial(m: Machine, lines: { sck: number; mosi: number; miso: number }, pins: Pins, wide: boolean): Cable {
+    const spi = new Spi();
+    spi.begin(m, lines);
+    return new (wide ? WideCable : Cable)(spi, pins, 27e6);
+  }
+
+  protected setup(m: Machine, { tr, en }: { tr: string; en: string }, lines: string[]): void {
     m.world.note('espi setup', `TFT_eSPI pinleri programdan değil, kütüphanenin User_Setup.h dosyasından okur. Burada kablolara bakılarak bulundu. Gerçek kartta bu ekran (${tr}) için o dosyada şunlar yazmalı:\n${lines.join('\n')}`, `TFT_eSPI reads its pins from the file User_Setup.h of the library, not from the program. Here they were found by looking at the wires. On a real board that file needs these lines for the display (${en}):\n${lines.join('\n')}`);
   }
 
@@ -268,13 +285,13 @@ class Tft extends Paint {
 
   /** Where the picture begins in the memory: some glass shows only a part of it. */
   private get offset(): readonly [number, number] {
-    return setupOf(this.kind, this.size).starts[this.rotation]!;
+    return this.plan.starts[this.rotation]!;
   }
 
   turn(m: Machine, rotation: number): void {
     this.rotation = rotation & 3;
     if (!this.cable) return;
-    this.cable.order(m, 0x36, [setupOf(this.kind, this.size).walk[this.rotation]!]);
+    this.cable.order(m, 0x36, [this.plan.walk[this.rotation]!]);
   }
 
   window(m: Machine, x: number, y: number, w: number, h: number): void {
@@ -480,8 +497,8 @@ const picture = (m: Machine, p: Paint, x: number, y: number, w: number, h: numbe
   if (!p.swaps) m.world.note('espi swap', 'Resmin renkleri yanlışsa pushImage komutundan önce setSwapBytes(true); yaz.', 'If the colors of the picture are wrong, write setSwapBytes(true); before pushImage.');
   p.draw(m, () => p.colors(x, y, list, w, h, !p.swaps, clear));
 };
-const smooth = (m: Machine, p: Paint, box: readonly [number, number, number, number], far: (x: number, y: number) => number, c: number, back: number) => p.draw(m, () => p.soft(box, far, c, back));
-const around = (x: number, y: number, r: number) => [x - r - 1, y - r - 1, x + r + 1, y + r + 1] as const;
+export const smooth = (m: Machine, p: Paint, box: readonly [number, number, number, number], far: (x: number, y: number) => number, c: number, back: number) => p.draw(m, () => p.soft(box, far, c, back));
+export const around = (x: number, y: number, r: number) => [x - r - 1, y - r - 1, x + r + 1, y + r + 1] as const;
 
 /** A piece of a ring. The angles start at the bottom and go with the clock. */
 function arc(m: Machine, p: Paint, x: number, y: number, r: number, inner: number, from: number, to: number, c: number, back: number, round: boolean): void {

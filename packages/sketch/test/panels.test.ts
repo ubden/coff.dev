@@ -313,7 +313,7 @@ describe('the modules of the catalogue', () => {
     ['adafruit/st7789-tft-13', 'Adafruit_ST7789.h', st89, 'tft.init(240, 240);', adaWires, 2],
     ['adafruit/st7789-tft-20', 'Adafruit_ST7789.h', st89, 'tft.init(240, 320);', adaWires, 2],
     ['adafruit/st7735-tft-144', 'Adafruit_ST7735.h', st35, 'tft.initR(INITR_144GREENTAB);', adaWires, 0],
-    ['adafruit/st7735-tft-096', 'Adafruit_ST7735.h', st35, 'tft.initR(INITR_MINI160x80);', adaWires, 0],
+    ['adafruit/st7735-tft-096', 'Adafruit_ST7735.h', st35, 'tft.initR(INITR_MINI160x80_PLUGIN);', adaWires, 0],
     ['adafruit/ili9341-tft-28', 'Adafruit_ILI9341.h', 'Adafruit_ILI9341 tft = Adafruit_ILI9341(5, 2, 4);', 'tft.begin();', adaWires, 0],
     ['adafruit/ssd1351-oled-15', 'Adafruit_SSD1351.h', 'Adafruit_SSD1351 tft = Adafruit_SSD1351(128, 128, &SPI, 5, 2, 4);', 'tft.begin();', adaWires, 0],
     ['waveshare/lcd-13-module', 'Adafruit_ST7789.h', st89, 'tft.init(240, 240);', wsWires, 2],

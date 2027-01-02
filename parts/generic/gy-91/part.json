@@ -1,0 +1,76 @@
+{
+  "format": 1,
+  "id": "generic/gy-91",
+  "kind": "part",
+  "brand": "Generic",
+  "name": "GY-91 (MPU-9250+BMP280)",
+  "title": {"tr": "On eksenli hareket ve yükseklik sensörü (GY-91)", "en": "Ten axis motion and height sensor (GY-91)"},
+  "category": "sensor",
+  "summary": {"tr": "Parmak ucu kadar kartta iki çip vardır. MPU-9250 ivmeyi, dönmeyi ve pusulayı, BMP280 hava basıncını ölçer. Dron ve robotlarda yön ile yüksekliği birlikte bulmak için kullanılır. VIN pinine 5 V da 3,3 V da verebilirsin.", "en": "Two chips on a board as small as a fingertip. The MPU-9250 measures acceleration, turning and the compass, the BMP280 the air pressure. Drones and robots use it to find direction and height together. VIN takes 5 V and 3.3 V."},
+  "chip": "MPU-9250",
+  "aliases": ["GY91", "MPU9250", "MPU-9250", "BMP280", "AK8963", "10DOF", "IMU", "ivme", "jiroskop", "pusula", "eğim", "basınç", "yükseklik", "dron", "drone", "accelerometer", "gyroscope", "compass", "magnetometer", "barometer", "altitude", "I2C", "SPI", "0x68", "0x76"],
+  "size": [20.5, 14.3],
+  "pcb": {"outline": {"shape": "rect", "radius": 0.5}, "color": "purple", "pinText": null},
+  "pins": [
+    {"id": "VIN", "at": [1.36, 12.94], "kind": "supply", "side": "bottom", "functions": ["3.3 V", "5 V"], "notes": [{"level": "info", "text": {"tr": "Kartının sinyal gerilimi neyse onu ver: Uno için 5 V, ESP32 ya da Pico için 3,3 V. Regülatör bunu çipler için düşürür.", "en": "Give it the signal voltage of your board: 5 V for an Uno, 3.3 V for an ESP32 or Pico. The regulator lowers it for the chips."}, "source": "sch"}]},
+    {"id": "3V3", "at": [3.9, 12.94], "kind": "rail", "side": "bottom", "volts": 3.3, "optional": true, "functions": ["3.3 V"], "notes": [{"level": "info", "text": {"tr": "Regülatörün çıkışıdır. VIN kullanıyorsan boş bırak.", "en": "The output of the regulator. Leave it open when you use VIN."}, "source": "sch"}]},
+    {"id": "GND", "at": [6.44, 12.94], "kind": "ground", "side": "bottom", "functions": ["GND"]},
+    {"id": "SCL", "at": [8.98, 12.94], "kind": "input", "side": "bottom", "functions": ["I2C SCL"], "notes": [{"level": "info", "text": {"tr": "Kartının SCL pinine bağlanır. Direnci ve seviye çeviricisi kartın üstündedir.", "en": "Goes to the SCL pin of your board. Its resistor and the level shifter are on the board."}, "source": "sch"}]},
+    {"id": "SDA", "at": [11.52, 12.94], "kind": "io", "side": "bottom", "functions": ["I2C SDA"], "notes": [{"level": "info", "text": {"tr": "Kartının SDA pinine bağlanır. Direnci ve seviye çeviricisi kartın üstündedir.", "en": "Goes to the SDA pin of your board. Its resistor and the level shifter are on the board."}, "source": "sch"}]},
+    {"id": "SAO", "label": "SDO/SAO", "at": [14.06, 12.94], "kind": "io", "side": "bottom", "optional": true, "functions": ["I2C address", "SPI MISO"], "limits": {"ioVoltsMax": {"value": 3.6, "source": "bmp", "where": "Table 3, voltage at any interface pin at most VDDIO + 0.3 V", "when": {"tr": "Bu pin çiplere doğrudan bağlıdır. 5 V verme, 3V3 pinini kullan.", "en": "This pin goes straight to the chips. Do not give it 5 V, use the pin 3V3."}}}, "notes": [{"level": "info", "text": {"tr": "İki çipin de adresini birlikte seçer. Boşken 0x68 ve 0x76, 3V3 pinine bağlarsan 0x69 ve 0x77 olur.", "en": "Chooses the address of both chips together. Left open they are 0x68 and 0x76, connected to the pin 3V3 they are 0x69 and 0x77."}, "source": "sch"}]},
+    {"id": "CSB", "at": [16.6, 12.94], "kind": "passive", "side": "bottom", "optional": true, "functions": ["SPI CS"], "notes": [{"level": "info", "text": {"tr": "BMP280'i SPI ile seçmek içindir. I2C kullanıyorsan boş bırak.", "en": "Selects the BMP280 over SPI. Leave it open with I2C."}, "source": "sch"}]},
+    {"id": "NCS", "at": [19.14, 12.94], "kind": "passive", "side": "bottom", "optional": true, "functions": [], "notes": [{"level": "info", "text": {"tr": "MPU-9250'yi SPI ile seçmek içindir. I2C kullanıyorsan boş bırak.", "en": "Selects the MPU-9250 over SPI. Leave it open with I2C."}, "source": "sch"}]}
+  ],
+  "drawing": [
+    {"use": "mounting-hole", "at": [2.6, 2.5], "d": 3, "ring": 0.6},
+    {"use": "mounting-hole", "at": [17.9, 2.6], "d": 3, "ring": 0.6},
+    {"use": "sot23", "id": "regulator", "pins": 5, "at": [1.75, 7.4], "title": {"tr": "3,3 V regülatörü", "en": "3.3 V regulator"}, "info": {"tr": "VIN pinine gelen gerilimi çiplerin istediği 3,3 V'a düşürür.", "en": "Lowers the voltage at VIN to the 3.3 V that the chips want."}},
+    {"use": "passive", "kind": "c", "size": "tantalum", "at": [4.75, 8.4], "rot": 90},
+    {"use": "passive", "kind": "c", "size": "0603", "at": [1.7, 10.4]},
+    {"use": "sot23", "id": "shifter", "pins": 6, "at": [8.6, 8.3], "title": {"tr": "Seviye çevirici", "en": "Level shifter"}, "info": {"tr": "İçindeki iki transistör, kartının sinyalini çiplerin 3,3 V sinyaliyle birleştirir.", "en": "The two transistors inside join the signal of your board with the 3.3 V signal of the chips."}},
+    {"use": "passive", "kind": "r", "size": "0603", "at": [6.75, 8.7], "rot": 90},
+    {"use": "passive", "kind": "r", "size": "0603", "at": [7.1, 11]},
+    {"use": "passive", "kind": "r", "size": "0603", "at": [10.4, 10.6]},
+    {"use": "passive", "kind": "r", "size": "0603", "at": [11.5, 8.5], "rot": 90},
+    {"use": "led-chip", "id": "power-led", "at": [12.9, 9.8], "rot": 90, "color": "green", "size": "0603", "light": "power", "title": {"tr": "Güç ışığı", "en": "Power light"}, "info": {"tr": "Karta güç gelince yanar.", "en": "Lit while the board has power."}},
+    {"use": "passive", "kind": "r", "size": "0603", "at": [14.4, 9.9], "rot": 90},
+    {"use": "passive", "kind": "r", "size": "0603", "at": [15.9, 10.1], "rot": 90},
+    {"use": "passive", "kind": "r", "size": "0603", "at": [17.4, 10.1], "rot": 90},
+    {"use": "passive", "kind": "r", "size": "0603", "at": [18.9, 10.1], "rot": 90},
+    {"use": "passive", "kind": "c", "size": "0603", "at": [14.3, 6.9], "rot": 90},
+    {"use": "passive", "kind": "c", "size": "0603", "at": [15.8, 6.95], "rot": 90},
+    {"use": "passive", "kind": "c", "size": "0603", "at": [15, 3.1], "rot": 90},
+    {"use": "passive", "kind": "c", "size": "0603", "at": [11, 1.1]},
+    {"use": "passive", "kind": "c", "size": "0603", "at": [6.5, 1.1]},
+    {"use": "shield", "id": "height", "at": [6.5, 3.9], "w": 2, "h": 2.5, "height": 0.95, "title": {"tr": "BMP280 çipi", "en": "BMP280 chip"}, "info": {"tr": "Kapağındaki küçük delikten giren hava ince bir zarı iter. Çip zarın ne kadar eğildiğini ölçer ve basıncı bulur. Deliği kapatma, ıslatma.", "en": "Air enters through the tiny hole in its lid and pushes on a thin skin. The chip measures how far the skin bends and finds the pressure. Do not cover or wet the hole."}},
+    {"use": "chip", "id": "sensor", "at": [10.7, 4], "w": 3, "h": 3, "sides": [6, 6, 6, 6], "pitch": 0.4, "lead": "none", "height": 1, "text": ["MP92"], "textSize": 0.7, "title": {"tr": "MPU-9250 çipi", "en": "MPU-9250 chip"}, "info": {"tr": "İçinde ivme, dönme hızı ve pusula ölçen üç sensör vardır. Pusula motor, mıknatıs ve demir yanında yanılır.", "en": "It holds three sensors for acceleration, turning speed and the compass. The compass goes wrong next to motors, magnets and iron."}}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 3, "source": "shop", "where": "Operating voltage range 3.0 to 5.0 V (on-board low dropout regulator)", "when": {"tr": "Satıcının verdiği aralığın alt ucu.", "en": "Lower end of the range the shop gives."}},
+    "supplyVoltsMax": {"value": 5, "source": "shop", "where": "Operating voltage range 3.0 to 5.0 V (on-board low dropout regulator)", "when": {"tr": "Satıcının verdiği aralığın üst ucu. Çiplerin kendisi en çok 3,6 V ile çalışır.", "en": "Upper end of the range the shop gives. The chips themselves run on 3.6 V at most."}},
+    "supplyMilliamps": {"value": 4.4, "source": "mpu", "where": "Table 3, supply current, normal mode, 9-axis, typical 3.7 mA; BMP280 data sheet, Table 2, peak current 720 µA", "when": {"tr": "İki çip birlikte ölçerken. Güç ışığı bunun içinde değildir.", "en": "Both chips while they measure. The power light is not included."}},
+    "ioVoltsMax": {"value": 5, "ofSupply": 1, "source": "sch", "where": "N-MOS level shifters with 4.7 kΩ resistors from SCL and SDA to VIN", "when": {"tr": "SCL ve SDA için, VIN 5 V iken. VIN'e 3,3 V verdiysen sinyal de 3,3 V olmalı.", "en": "For SCL and SDA with VIN at 5 V. If VIN gets 3.3 V, the signals should be 3.3 V too."}}
+  },
+  "i2c": {"addresses": ["0x68", "0x69"], "legs": ["SAO"], "source": "sch"},
+  "senses": [{"id": "roll"}, {"id": "pitch"}, {"id": "spin"}, {"id": "heading"}, {"id": "celsius"}, {"id": "hectopascal"}, {"id": "shaking"}, {"id": "falling"}],
+  "works": {"as": "mpu9250", "source": "registers", "where": "Register map, registers 0x19 to 0x75; magnetometer registers 0x00 to 0x12; sensitivities: Product Specification Tables 1 to 3"},
+  "also": [
+    {"title": {"tr": "BMP280 (basınç ve sıcaklık)", "en": "BMP280 (pressure and temperature)"}, "works": {"as": "bmp280", "source": "bmp", "where": "Section 4 Global memory map and register description, section 3.11.3 Compensation formula"}, "i2c": {"addresses": ["0x76", "0x77"], "legs": ["SAO"], "source": "sch"}}
+  ],
+  "guide": [
+    {"text": {"tr": "VIN pinini Uno'da 5 V'a, ESP32 ya da Pico'da 3,3 V'a bağla. GND pinini kartının GND pinine bağla.", "en": "Connect VIN to 5 V on an Uno, or to 3.3 V on an ESP32 or a Pico. Connect GND to GND of your board."}, "pins": ["VIN", "GND"]},
+    {"text": {"tr": "SCL ve SDA pinlerini kartının aynı adlı pinlerine bağla: Uno'da A5 ve A4, ESP32'de 22 ve 21. Öbür pinler boş kalır.", "en": "Connect SCL and SDA to the pins with the same names on your board: A5 and A4 on an Uno, 22 and 21 on an ESP32. The other pins stay open."}, "pins": ["SCL", "SDA"]},
+    {"text": {"tr": "Programda iki kütüphane kullan: MPU9250_asukiaaa ve Adafruit_BMP280. İkincisine bmp.begin(0x76); yaz.", "en": "Use two libraries in the program: MPU9250_asukiaaa and Adafruit_BMP280. For the second write bmp.begin(0x76);"}},
+    {"text": {"tr": "Üstünde DS3231 gibi bir saat de varsa adres çakışır, ikisi de 0x68 ister. O zaman SDO/SAO pinini 3V3 pinine bağla ve 0x69 ile 0x77 adreslerini yaz.", "en": "With a clock such as the DS3231 on the same lines the addresses clash, both want 0x68. Then connect SDO/SAO to the pin 3V3 and use the addresses 0x69 and 0x77."}, "pins": ["SAO", "3V3"]},
+    {"text": {"tr": "Ucuz kartların bazısında pusulasız MPU-6500 vardır. Çipe kim olduğunu sor: 0x75 yazmacında 0x71 varsa MPU-9250, 0x70 varsa MPU-6500'dür.", "en": "Some cheap boards carry an MPU-6500 without a compass. Ask the chip what it is: 0x71 in register 0x75 means MPU-9250, 0x70 means MPU-6500."}}
+  ],
+  "sources": [
+    {"id": "shop", "title": "GY91 10DOF MPU9250 and BMP280 multisensor module, HAOYU Electronics (size, supply, photos)", "url": "https://www.hotmcu.com/gy91-10dof-mpu9250-and-bmp280-multisensor-module-p-341.html", "accessed": "2027-01-02"},
+    {"id": "sch", "title": "GY-91 schematic, HAOYU Electronics", "url": "https://www.haoyuelectronics.com/Attachment/GY-91/GY-91_SCH.jpg", "accessed": "2027-01-02"},
+    {"id": "mpu", "title": "MPU-9250 Product Specification, Revision 1.0, InvenSense (copy at SparkFun)", "url": "https://cdn.sparkfun.com/assets/learn_tutorials/5/5/0/MPU9250REV1.0.pdf", "accessed": "2027-01-02"},
+    {"id": "registers", "title": "MPU-9250 Register Map and Descriptions, Revision 1.4, InvenSense (copy at SparkFun)", "url": "https://cdn.sparkfun.com/assets/learn_tutorials/5/5/0/MPU-9250-Register-Map.pdf", "accessed": "2026-12-30"},
+    {"id": "bmp", "title": "BMP280 digital pressure sensor data sheet, BST-BMP280-DS001, Bosch Sensortec", "url": "https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bmp280-ds001.pdf", "accessed": "2027-01-02"}
+  ],
+  "drawingSource": "Size 20.5 x 14.3 mm: shop page. Holes and parts: measured in the slanted photo of the front, about half a millimetre exact. Order of the pins: schematic; their names stand on the back of the board. Drawn from scratch.",
+  "review": {"state": "checked", "date": "2027-01-02", "open": "The photo shows 2.2 kΩ resistors where the schematic names 4.7 kΩ. The schematic puts CSB before NCS in the row of pins, some other makers the other way round; with I2C both stay open. Many boards carry other chips."}
+}

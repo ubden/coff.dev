@@ -1,0 +1,453 @@
+{
+ "id": "two-digits-by-hand",
+ "order": 926,
+ "minutes": 40,
+ "topic": "displays",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "İki rakam, ortak bacaklar",
+  "en": "Two digits that share their legs"
+ },
+ "summary": {
+  "tr": "İki rakamı sırayla yak, göz ikisini birden görsün. Düğmeyi çevirince hileyi yavaş çekimde izlersin.",
+  "en": "Light two digits in turn so fast that the eye sees both. A knob shows you the trick in slow motion."
+ },
+ "project": {
+  "format": 1,
+  "name": "Two digits that share their legs",
+  "items": [
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "digits",
+    "item": "kingbright/dc03-11",
+    "at": [
+     123.52,
+     20.42
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "rb",
+    "item": "generic/resistor",
+    "at": [
+     117.97,
+     11.38
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 1200
+    }
+   },
+   {
+    "uid": "rc",
+    "item": "generic/resistor",
+    "at": [
+     120.51,
+     13.92
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 1200
+    }
+   },
+   {
+    "uid": "re",
+    "item": "generic/resistor",
+    "at": [
+     133.21,
+     11.38
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 1200
+    }
+   },
+   {
+    "uid": "rd",
+    "item": "generic/resistor",
+    "at": [
+     135.75,
+     13.92
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 1200
+    }
+   },
+   {
+    "uid": "rg",
+    "item": "generic/resistor",
+    "at": [
+     115.43,
+     36.78
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 1200
+    }
+   },
+   {
+    "uid": "ra",
+    "item": "generic/resistor",
+    "at": [
+     120.51,
+     39.32
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 1200
+    }
+   },
+   {
+    "uid": "rf",
+    "item": "generic/resistor",
+    "at": [
+     133.21,
+     36.78
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 1200
+    }
+   },
+   {
+    "uid": "pot",
+    "item": "generic/potentiometer",
+    "at": [
+     153.51,
+     17.16
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "uno",
+     "D3"
+    ],
+    "to": [
+     "bb",
+     "h11"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "uno",
+     "D4"
+    ],
+    "to": [
+     "bb",
+     "h12"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "uno",
+     "D6"
+    ],
+    "to": [
+     "bb",
+     "h21"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "uno",
+     "D5"
+    ],
+    "to": [
+     "bb",
+     "h22"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "uno",
+     "D9"
+    ],
+    "to": [
+     "bb",
+     "h14"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "uno",
+     "D2"
+    ],
+    "to": [
+     "bb",
+     "c12"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "uno",
+     "D8"
+    ],
+    "to": [
+     "bb",
+     "a10"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "uno",
+     "D7"
+    ],
+    "to": [
+     "bb",
+     "a21"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "uno",
+     "D10"
+    ],
+    "to": [
+     "bb",
+     "a18"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "uno",
+     "A0"
+    ],
+    "to": [
+     "bb",
+     "a27"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "a26"
+    ],
+    "to": [
+     "bb",
+     "L-21"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "a28"
+    ],
+    "to": [
+     "bb",
+     "L+23"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "uno",
+     "5V"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "uno",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Göstergeyi ortaya tak",
+    "en": "Put the display in the middle"
+   },
+   "text": {
+    "tr": "Göstergenin 14 çubuğu var, ama yalnız 9 bacağı. İki rakamda aynı harfli çubuklar içeride birbirine bağlıdır: a bacağı iki rakamın da üst çubuğudur.",
+    "en": "The display has 14 bars but only 9 legs. Inside, the bars with the same letter are joined: leg a is the top bar of both digits."
+   },
+   "pins": [
+    [
+     "digits",
+     "a"
+    ],
+    [
+     "digits",
+     "g"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Hangi rakam?",
+    "en": "Which digit?"
+   },
+   "text": {
+    "tr": "DIG1 ve DIG2 rakamların ortak eksi uçlarıdır. Yanmasını istediğin rakamın ucunu 0 yap, öbürünü 1. Ucu 1 olan rakamdan akım geçmez, karanlık kalır.",
+    "en": "DIG1 and DIG2 are the common minus ends of the digits. Set the end of the digit you want to 0 and the other one to 1. No current flows through a digit whose end is at 1, so it stays dark."
+   },
+   "pins": [
+    [
+     "digits",
+     "DIG1"
+    ],
+    [
+     "digits",
+     "DIG2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Yedi direnç",
+    "en": "Seven resistors"
+   },
+   "text": {
+    "tr": "Her harfe 1,2 kΩ. Bir çubuktan yaklaşık 2,5 mA geçer. 8 yanarken yedisi birden DIG ucuna bağlı pine akar: 18 mA. Dirençler küçük olsaydı o pin zorlanırdı.",
+    "en": "Each letter gets 1.2 kΩ, so about 2.5 mA flows through a bar. For an 8 all seven of them flow into the pin at the DIG leg: 18 mA. With smaller resistors that pin would suffer."
+   },
+   "pins": [
+    [
+     "digits",
+     "DIG1"
+    ],
+    [
+     "uno",
+     "D9"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Gözü kandır",
+    "en": "Fool the eye"
+   },
+   "text": {
+    "tr": "Program bir rakamı yakar, biraz bekler, söndürür, ötekine geçer. Düğme beklemeyi ayarlar. Bekleme 10 milisaniyenin altına inince göz titremeyi seçemez, iki rakam birden yanıyor sanır.",
+    "en": "The program lights one digit, waits a little, puts it out and goes on to the other. The knob sets the wait. Below 10 milliseconds the eye cannot follow any more and believes that both are on."
+   },
+   "pins": [
+    [
+     "pot",
+     "2"
+    ],
+    [
+     "uno",
+     "A0"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "const int BARS[] = {2, 3, 4, 5, 6, 7, 8};  // a b c d e f g\nconst int ENDS[] = {9, 10};                // soldaki ve sağdaki rakamın ortak ucu\n\n// Rakamların çubukları. Sağdaki bit a, soldaki g.\nconst byte SHAPES[] = {\n  B0111111, B0000110, B1011011, B1001111, B1100110,\n  B1101101, B1111101, B0000111, B1111111, B1101111\n};\n\nvoid light(int place, int digit, int wait) {\n  for (int i = 0; i < 7; i++) {\n    digitalWrite(BARS[i], bitRead(SHAPES[digit], i));\n  }\n  digitalWrite(ENDS[place], LOW);   // bu rakam yansın\n  delay(wait);\n  digitalWrite(ENDS[place], HIGH);  // çubuklar değişmeden önce söndür\n}\n\nvoid setup() {\n  for (int pin : BARS) pinMode(pin, OUTPUT);\n  for (int pin : ENDS) {\n    pinMode(pin, OUTPUT);\n    digitalWrite(pin, HIGH);\n  }\n}\n\nvoid loop() {\n  int wait = map(analogRead(A0), 0, 1023, 5, 400);\n  int seconds = millis() / 1000 % 100;\n  light(0, seconds / 10, wait);\n  light(1, seconds % 10, wait);\n}\n",
+  "en": "const int BARS[] = {2, 3, 4, 5, 6, 7, 8};  // a b c d e f g\nconst int ENDS[] = {9, 10};                // common ends of the left and the right digit\n\n// The bars of each digit. The bit on the right is a, the one on the left g.\nconst byte SHAPES[] = {\n  B0111111, B0000110, B1011011, B1001111, B1100110,\n  B1101101, B1111101, B0000111, B1111111, B1101111\n};\n\nvoid light(int place, int digit, int wait) {\n  for (int i = 0; i < 7; i++) {\n    digitalWrite(BARS[i], bitRead(SHAPES[digit], i));\n  }\n  digitalWrite(ENDS[place], LOW);   // this digit is on\n  delay(wait);\n  digitalWrite(ENDS[place], HIGH);  // dark again before the bars change\n}\n\nvoid setup() {\n  for (int pin : BARS) pinMode(pin, OUTPUT);\n  for (int pin : ENDS) {\n    pinMode(pin, OUTPUT);\n    digitalWrite(pin, HIGH);\n  }\n}\n\nvoid loop() {\n  int wait = map(analogRead(A0), 0, 1023, 5, 400);\n  int seconds = millis() / 1000 % 100;\n  light(0, seconds / 10, wait);\n  light(1, seconds % 10, wait);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Üç rakam olsaydı kaç pin gerekirdi?",
+    "en": "How many pins would three digits need?"
+   },
+   "answer": {
+    "tr": "Yalnız bir pin daha: 7 çubuk ve 3 ortak uç, toplam 10. Her rakam zamanın üçte birinde yanacağı için biraz daha sönük görünür.",
+    "en": "Only one more: 7 bars and 3 common ends, 10 in all. Each digit is on for a third of the time, so it looks a little dimmer."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "pot": {
+     "turned": 0
+    }
+   },
+   "run": 2.5,
+   "shown": {
+    "digits": "02"
+   },
+   "milliamps": {
+    "uno.D9": [
+     6,
+     8
+    ]
+   }
+  },
+  {
+   "run": 10,
+   "shown": {
+    "digits": "12"
+   }
+  },
+  {
+   "hold": {
+    "pot": {
+     "turned": 1
+    }
+   },
+   "run": 0.2,
+   "lit": {
+    "digits.0b": true,
+    "digits.1b": false
+   }
+  },
+  {
+   "run": 0.4,
+   "lit": {
+    "digits.0b": false,
+    "digits.1b": true
+   }
+  }
+ ]
+}

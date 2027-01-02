@@ -55,9 +55,7 @@
     "supplyVoltsMin": {"value": 3, "source": "product", "where": "Power the board by connecting V+ and ground to 3~5VDC", "when": {"tr": "V+ pini için, çalışma aralığının alt ucu.", "en": "For the V+ pin, lower end of the working range."}},
     "supplyVoltsMax": {"value": 5, "source": "product", "where": "Power the board by connecting V+ and ground to 3~5VDC", "when": {"tr": "V+ pini için, çalışma aralığının üst ucu.", "en": "For the V+ pin, upper end of the working range."}}
   },
-  "senses": [
-    {"id": "remote"}
-  ],
+  "senses": [{"id": "remote"}, {"id": "covered"}, {"id": "away"}],
   "works": {
     "as": "ir-receiver",
     "pins": {"out": "SIG"},

@@ -1,5 +1,5 @@
-import { chipsAboard, colorLight, limitOf, propOf, titleOf, type Item, type PropValues, type SenseName, type Text } from '@coff/catalog';
-import { isFlat, isPulse, nameOf, type Bench, type End, type OwnPins, type Picture, type PinHand, type Placed, type Swing } from '@coff/project';
+import { chipsAboard, chipsBeside, colorLight, limitOf, propOf, suppliesOf, titleOf, type Item, type Pin, type PropValues, type SenseName, type Text } from '@coff/catalog';
+import { isFlat, isPulse, nameOf, type Bench, type End, type Frame, type OwnPins, type Picture, type PinHand, type Placed, type Swing } from '@coff/project';
 import type { Board } from './board.ts';
 import { Canvas, pinWith, type Contact, type Device, type Site } from './devices/device.ts';
 import { Dht } from './devices/climate-dht.ts';
@@ -86,6 +86,8 @@ export interface Bus {
   type?(send: string, bytes: string): void;
   /** Something next to the program reads this pin by itself, so it needs the levels and not only the bytes. */
   watch?(pin: number): void;
+  /** Nothing came at this pin. A part at its other end may know why, and tells the person. Gives whether one did. */
+  silent?(pin: number): boolean;
   /** Serial line: sends bytes over a pin, one after the other. The first one starts in `later` seconds. */
   say(pin: number, bytes: string, baud: number, later: number, format?: Format): void;
 }
@@ -149,9 +151,11 @@ const HIGH_VOLTS = 1.5;
 /** Seconds between two looks at the supply of a part. */
 const LOOK = 1e-3;
 
-/** The surroundings of one part. */
+/** The surroundings of one chip. */
 class Place implements Site {
   readonly uid: string;
+  /** The part or the board on the desk that it belongs to. */
+  readonly home: string;
   readonly item: Item;
   props: PropValues | undefined;
   /** What programs do with its pins: the share of the time they are 1. */
@@ -161,22 +165,27 @@ class Place implements Site {
   protected readonly wiring: Wiring;
   private readonly ground: string | undefined;
 
-  constructor(wiring: Wiring, uid: string, item: Item, props: PropValues | undefined) {
+  constructor(wiring: Wiring, uid: string, item: Item, props: PropValues | undefined, home = uid) {
     this.wiring = wiring;
     this.uid = uid;
+    this.home = home;
     this.item = item;
     this.props = props;
-    this.ground = item.pins.find((p) => p.kind === 'ground' && wiring.bench.wired(uid, p.id))?.id;
+    this.ground = item.pins.find((p) => p.kind === 'ground' && wiring.bench.wired(home, p.id))?.id;
   }
 
   now = (): number => Math.max(this.wiring.now, this.wiring.bench.time);
   world = (): number => this.wiring.clock();
-  sense = (id: SenseName): number => this.wiring.bench.sense(this.uid, id);
-  finger = (): readonly [x: number, y: number] | undefined => this.wiring.bench.finger(this.uid);
+  sense = (id: SenseName): number => this.wiring.bench.sense(this.home, id);
+  fingers = (id: SenseName): readonly number[] => this.wiring.bench.fingers(this.home, id);
+  eye = () => this.wiring.bench.eye(this.home);
+  turns = (): number => (this.wiring.bench.project.items.find((p) => p.uid === this.home)?.rot ?? 0) / 90;
+  finger = (): readonly [x: number, y: number] | undefined => this.wiring.bench.finger(this.home);
   load(amps: number): void {
-    this.wiring.bench.load(this.uid, amps);
+    // The number of a part with several chips holds for all of them.
+    if (this.uid === this.home) this.wiring.bench.load(this.uid, amps);
   }
-  volts = (pin: string): number | undefined => (this.ground === undefined ? undefined : this.wiring.bench.probe(this.uid, pin, this.ground));
+  volts = (pin: string): number | undefined => (this.ground === undefined ? undefined : this.wiring.bench.probe(this.home, pin, this.ground));
 
   level(pin: string): number | undefined {
     const told = this.told.get(pin);
@@ -188,33 +197,47 @@ class Place implements Site {
   }
 
   drive(pin: string, hand: PinHand | undefined, volts?: number): void {
-    this.wiring.bench.drive(this.uid, pin, hand, volts);
+    this.wiring.bench.drive(this.home, pin, hand, volts);
+    if (this.wiring.part(this.uid)?.leads) this.wiring.pass(this.home, pin, hand);
   }
 
-  slide(share: number): void {
-    this.wiring.bench.slide(this.uid, share);
+  slide(share: number, which?: number): void {
+    this.wiring.bench.slide(this.home, share, which);
   }
 
   swing(pin: string, wave: (Swing & { ohms: number }) | undefined): void {
-    this.wiring.bench.swing(this.uid, pin, wave);
+    this.wiring.bench.swing(this.home, pin, wave);
   }
 
   play(pin: string, steps: readonly (readonly [after: number, hand: PinHand | undefined])[] | undefined): void {
-    this.wiring.bench.play(this.uid, pin, steps);
+    this.wiring.bench.play(this.home, pin, steps);
   }
 
+  scan = (frame: Frame): number | undefined => this.wiring.bench.scan(this.home, frame);
+
   others(pin: string): readonly Contact[] {
-    return this.wiring.contacts(this.uid, pin);
+    return this.wiring.contacts(this.home, pin);
   }
 
   say(pin: string, bytes: string, baud: number, at = this.now()): void {
-    this.wiring.say(this.uid, pin, bytes, baud, at);
+    this.wiring.say(this.home, pin, bytes, baud, at);
   }
 
   own = (): OwnPins | undefined => this.wiring.bench.own(this.uid);
   catchUp(): void {
     const more = this.wiring.now - this.wiring.bench.time;
     if (more > 1e-9) this.wiring.bench.run(more);
+  }
+
+  crystal(a: string, b: string): number | undefined {
+    const { bench } = this.wiring;
+    const other = bench.reach(this.home, b);
+    for (const [uid, id] of bench.reach(this.home, a)) {
+      const placed = bench.project.items.find((p) => p.uid === uid);
+      const works = placed && bench.items.get(placed.item)?.works;
+      if (works?.as === 'crystal' && other.some(([u, i]) => u === uid && i !== id)) return works.hertz;
+    }
+    return undefined;
   }
 
   near<T extends Device>(kind: abstract new (...values: never[]) => T): T[] {
@@ -229,8 +252,21 @@ class Place implements Site {
       return this.own()?.on ?? false;
     }
     if (!this.ground || this.volts(this.ground) === undefined) return false;
-    const least = limitOf(this.item, 'supplyVoltsMin')?.value ?? 2.5;
-    return this.item.pins.some((p) => (p.kind === 'supply' || p.kind === 'rail') && (this.volts(p.id) ?? 0) >= 0.88 * Math.min(least, p.volts ?? least));
+    const { needed, spare } = suppliesOf(this.item);
+    if (needed.length && needed.every(this.high)) return true;
+    // One line of power may also come in at another pin, or from behind the regulator.
+    return needed.length < 2 && this.item.pins.some((p) => (p.kind === 'rail' || (spare.includes(p) && !p.limits)) && this.high(p));
+  }
+  private high = (p: Pin): boolean => {
+    const least = this.least(p);
+    return (this.volts(p.id) ?? 0) >= 0.88 * Math.min(least, p.volts ?? least);
+  };
+  private least = (p: Pin): number => limitOf(this.item, 'supplyVoltsMin', { pin: p })?.value ?? 2.5;
+
+  /** The power pin for want of which it does not work, and what is there instead. */
+  get lacks(): { pin: string; volts: number; least: number } | undefined {
+    const pin = suppliesOf(this.item).needed.find((p) => !this.high(p));
+    return pin && { pin: pin.label ?? pin.id, volts: this.volts(pin.id) ?? 0, least: this.least(pin) };
   }
 }
 
@@ -274,13 +310,11 @@ function ownsOf(board: Item): readonly Own[] {
 
 /** Something on a board. It has power as long as its board has some, and what the person does around the board reaches it. */
 class Aboard extends Place {
-  readonly home: string;
   readonly chip: Own;
   private readonly zero: string | undefined;
   private readonly plus: number;
   constructor(wiring: Wiring, uid: string, home: string, board: Item, own: Own) {
-    super(wiring, uid, own.item, undefined);
-    this.home = home;
+    super(wiring, uid, own.item, undefined, home);
     this.chip = own;
     this.zero = board.pins.find((p) => p.kind === 'ground')?.id;
     this.plus = limitOf(board, 'logicVolts')?.value ?? 3.3;
@@ -355,6 +389,8 @@ export class Wiring {
   private readonly known = new Map<string, Contact[]>();
   /** What is soldered on each board: the names of its places. */
   private readonly aboard = new Map<string, string[]>();
+  /** The names of all chips of a part that has more than one. */
+  private readonly teams = new Map<string, readonly string[]>();
   /** Pins of boards that a chip on them holds. */
   private readonly soldered = new Map<string, PinHand | (() => number)>();
   private version = -1;
@@ -375,13 +411,18 @@ export class Wiring {
     const old = new Map(this.places);
     this.places.clear();
     this.aboard.clear();
+    this.teams.clear();
+    this.passed.clear();
     for (const placed of bench.project.items) {
       const item = bench.items.get(placed.item);
       if (!item) continue;
       const own = ownsOf(item);
       if (!own.length) this.put(new Place(this, placed.uid, item, placed.props), placed, old);
+      const more = chipsBeside(item).map((chip, i) => new Place(this, `${placed.uid}/${i + 1}`, chip, placed.props, placed.uid));
+      for (const place of more) this.put(place, placed, old);
+      if (more.length) this.teams.set(placed.uid, [placed.uid, ...more.map((p) => p.uid)].filter((uid) => this.places.has(uid)));
       for (const [i, chip] of own.entries()) {
-        const place = new Aboard(this, chip.light ? placed.uid : `${placed.uid}/${i}`, placed.uid, item, chip);
+        const place = new Aboard(this, chip.light || chip.item.works?.as === 'board-matrix' ? placed.uid : `${placed.uid}/${i}`, placed.uid, item, chip);
         this.put(place, placed, old);
         if (this.places.has(place.uid)) this.aboard.set(placed.uid, [...(this.aboard.get(placed.uid) ?? []), place.uid]);
       }
@@ -407,12 +448,15 @@ export class Wiring {
       return;
     }
     const device = new Kind(place);
-    if (!(place instanceof Aboard) || device instanceof SdCard) {
+    if ((place.home === uid && !(place instanceof Aboard)) || device instanceof SdCard) {
       stock(device, stored);
       if (keeps && kept) stockPart(device, kept, this.clock());
     }
     this.places.set(uid, { place, device });
   }
+
+  /** The chips of a part, or the names under which this one is known. */
+  team = (uid: string): readonly string[] => this.teams.get(uid) ?? (this.places.has(uid) ? [uid] : []);
 
   /** Chips that a person wrote. They also work in a circuit without any board. */
   *chips(): Generator<OwnChip, void> {
@@ -450,7 +494,7 @@ export class Wiring {
 
   /** The picture of a part or of the display on a board. */
   private shown(uid: string, of: (key: string) => Picture | undefined): Picture | undefined {
-    for (const key of this.aboard.get(uid) ?? [uid]) {
+    for (const key of this.aboard.get(uid) ?? this.team(uid)) {
       const { place } = this.places.get(key) ?? {};
       const picture = of(key);
       if (picture) return lying(picture, place instanceof Aboard ? place.chip.turned : 0);
@@ -473,7 +517,7 @@ export class Wiring {
   /** Pins on the wire of a leg, the pin of the board that a chip is soldered to among them. */
   ends({ site }: Device, leg: string): readonly End[] {
     const { place } = this.places.get(site.uid) ?? {};
-    if (!(place instanceof Aboard)) return this.bench.reach(site.uid, leg);
+    if (!(place instanceof Aboard)) return this.bench.reach(place?.home ?? site.uid, leg);
     const pin = place.at(leg);
     return pin === undefined ? [] : [[place.home, pin], ...this.bench.reach(place.home, pin)];
   }
@@ -486,8 +530,7 @@ export class Wiring {
 
   /** The part or the board on the desk that this belongs to. */
   homeOf(uid: string): string {
-    const { place } = this.places.get(uid) ?? {};
-    return place instanceof Aboard ? place.home : uid;
+    return this.places.get(uid)?.place.home ?? uid;
   }
 
   has = (uid: string): boolean => this.places.has(uid);
@@ -528,6 +571,7 @@ export class Wiring {
       place.looked = -1;
     }
     for (const { uid, hands } of this.speakers()) for (const [pin, hand] of hands) this.tell(uid, pin, hand, true);
+    for (const again of this.passed.values()) again();
   }
 
   /** Pins of parts on the wire of this pin. */
@@ -536,10 +580,12 @@ export class Wiring {
     const key = `${uid} ${pin}`;
     let list = this.known.get(key);
     if (!list) {
-      list = this.bench.reach(uid, pin).flatMap(([other, id]) => {
-        const entry = this.places.get(other);
-        return entry && !(entry.place instanceof Aboard) ? [{ device: entry.device, pin: id }] : [];
-      });
+      list = this.bench.reach(uid, pin).flatMap(([other, id]) =>
+        this.team(other).flatMap((key) => {
+          const { place, device } = this.places.get(key)!;
+          return place instanceof Aboard ? [] : [{ device, pin: id }];
+        }),
+      );
       for (const key of this.aboard.get(uid) ?? []) {
         const { place, device } = this.places.get(key)!;
         const leg = place instanceof Aboard ? place.chip.legs.get(pin) : undefined;
@@ -602,17 +648,32 @@ export class Wiring {
 
   /** Boards that wait for another one right now, in the middle of a line of their program. */
   readonly calling = new Set<string>();
+  /** Boards whose program takes a step right now. Another step inside of it would mix them up. */
+  readonly running = new Set<string>();
+  private go(c: Speaker, until: number): void {
+    this.running.add(c.uid);
+    c.machine.run(until);
+    this.running.delete(c.uid);
+  }
+  /** One board wants the circuit to go on to this second: the programs of the others come along. Within a call from board to board only those that take part go on. */
+  even(first: string, at: number): void {
+    if (this.calling.size) return;
+    const mine = !this.running.has(first);
+    if (mine) this.running.add(first);
+    for (const c of this.speakers()) if (c.at < at - 1e-9 && !c.held && !c.paused && !this.running.has(c.uid)) this.go(c, c.machine.time + (at - c.at) * 1e6);
+    if (mine) this.running.delete(first);
+  }
 
   /** The programs of the boards at these ends go on up to this second, so that they know what happened until then. */
   follow(ends: readonly End[], at: number): void {
-    for (const c of this.speakers()) if (c.at < at && !c.held && !c.paused && !this.calling.has(c.uid) && ends.some(([uid]) => uid === c.uid)) c.machine.run(c.machine.time + (at - c.at) * 1e6);
+    for (const c of this.speakers()) if (c.at < at && !c.held && !c.paused && !this.calling.has(c.uid) && !this.running.has(c.uid) && ends.some(([uid]) => uid === c.uid)) this.go(c, c.machine.time + (at - c.at) * 1e6);
   }
   /** The program of a board goes on until it is ready, for a while at most. Gives the seconds that it took. */
   settle(uid: string, ready: () => boolean): number {
     const c = [...this.speakers()].find((x) => x.uid === uid);
     if (!c) return 0;
     const from = c.at;
-    while (!ready() && c.at < from + PATIENCE && !this.calling.has(uid) && !c.machine.problem && !c.machine.halted) c.machine.run(c.machine.time + 10);
+    while (!ready() && c.at < from + PATIENCE && !this.calling.has(uid) && !this.running.has(uid) && !c.machine.problem && !c.machine.halted) this.go(c, c.machine.time + 10);
     return c.at - from;
   }
   /** Only one board on the desk has a program. */
@@ -649,10 +710,11 @@ export class Wiring {
     this.spell(uid, pin, others, bytes, baud, at, format);
     // Parts expect 8 bits without a check bit, whatever the program sends.
     const plain = format.same(PLAIN) ? bytes : through(bytes, baud, format, baud, PLAIN);
-    for (const [other, id] of others) {
-      const entry = this.places.get(other);
-      if (entry && !(entry.place instanceof Aboard) && this.awake(entry)) entry.device.hear(id, plain, baud, at);
-    }
+    for (const [other, id] of others)
+      for (const key of this.team(other)) {
+        const entry = this.places.get(key)!;
+        if (!(entry.place instanceof Aboard) && this.awake(entry)) entry.device.hear(id, plain, baud, at);
+      }
   }
 
   /** A pin moves for chips made of gates, see `Bus.alone`. */
@@ -689,6 +751,22 @@ export class Wiring {
     }
   }
 
+  /** The power that a part is short of. */
+  lacks = (uid: string) => this.places.get(uid)?.place.lacks;
+
+  /** What chips with more pins for a program do with them. */
+  private readonly passed = new Map<string, () => void>();
+  /** Such a chip moves a pin. Other parts on that wire notice it in the same moment, as they do with a pin of a board. */
+  pass(uid: string, pin: string, hand: PinHand | undefined): void {
+    const tell = (quiet: boolean) => {
+      const on = this.contacts(uid, pin);
+      // Its weak 1 holds as long as nothing but inputs of such parts hangs on the wire.
+      if (on.length) this.tell(uid, pin, hand === 'up' && on.length === this.bench.reach(uid, pin).length ? 'high' : hand, quiet);
+    };
+    this.passed.set(`${uid} ${pin}`, () => tell(true));
+    tell(false);
+  }
+
   /** Every part that understands messages, for hints to people. */
   *all(): Iterable<{ device: Device; on: boolean }> {
     for (const entry of this.places.values()) yield { device: entry.device, on: this.awake(entry) };
@@ -699,7 +777,7 @@ export class Wiring {
 export function addressOf(device: Device): number {
   const { site, ownAddress } = device;
   if (ownAddress !== undefined) return ownAddress;
-  const { addresses, legs, leg } = site.item.i2c!;
+  const { addresses, legs, leg, setting = 'address' } = site.item.i2c!;
   if (leg) {
     const near = site.others(leg.pin);
     const on = (name: string) => near.some((c) => c.device === device && site.item.pins.find((p) => p.id === c.pin)?.functions?.includes(name));
@@ -707,7 +785,7 @@ export function addressOf(device: Device): number {
     const joined = on('I2C SDA') ? leg.sda : on('I2C SCL') ? leg.scl : level === undefined ? undefined : level > 0.5 ? leg.plus : leg.ground;
     if (joined) return Number(joined);
   }
-  const chosen = propOf(site.item, site.props, 'address');
+  const chosen = propOf(site.item, site.props, setting);
   if (!legs && chosen !== undefined) return Number(chosen);
   const place = (legs ?? []).reduce((sum, leg, i) => sum + ((site.level(leg) ?? 0) > 0.5 ? 2 ** i : 0), 0);
   return Number(addresses[Math.min(place, addresses.length - 1)]);
@@ -1108,6 +1186,16 @@ export class Lines implements Bus {
     return back;
   }
 
+  silent(pin: number): boolean {
+    let told = false;
+    for (const [uid] of this.ends(pin)) {
+      const advice = this.wiring.bench.advice(uid);
+      if (advice) this.note(`advice ${uid}`, advice.tr, advice.en);
+      told ||= !!advice;
+    }
+    return told;
+  }
+
   /** A part knows best why it does not do what the program wants. */
   private advise({ advice, site }: Device): void {
     if (advice) this.note(`advice ${site.uid} ${advice.en}`, advice.tr, advice.en);
@@ -1296,6 +1384,10 @@ export class Lines implements Bus {
       return this.note(key, `${tr} cevap vermiyor, çünkü elektriği kapalı: onu ${feeds.by} pini ${one} iken alır. Programın başında ${feeds.by} pinini OUTPUT yapıp ${one} ver.`, `${en} does not answer because its power is off: it gets it while pin ${feeds.by} is ${one}. Make ${feeds.by} an OUTPUT at the start of the program and set it ${one}.`);
     }
     const asleep = item.pins.flatMap((p) => (p.kind === 'supply' ? [this.wiring.bench.asleep(uid, p.id)] : [])).find((x) => x);
+    const lacks = this.wiring.lacks(uid);
+    const volts = (v: number, lang: string) => (Math.round(v * 10) / 10).toLocaleString(lang);
+    if (!asleep && lacks && lacks.volts > 0.5) return this.note(key, `${tr} cevap vermiyor: ${lacks.pin} ucuna ${volts(lacks.volts, 'tr-TR')} V geliyor, en az ${volts(lacks.least, 'tr-TR')} V ister.`, `${en} does not answer: ${lacks.pin} gets ${volts(lacks.volts, 'en-US')} V and needs ${volts(lacks.least, 'en-US')} V or more.`);
+    if (!asleep && lacks && suppliesOf(item).needed.length > 1) return this.note(key, `${tr} cevap vermiyor, çünkü ${lacks.pin} ucunda elektrik yok. Bu parçanın ${suppliesOf(item).needed.map((p) => p.label ?? p.id).join(' ve ')} uçlarının hepsi beslenmeli.`, `${en} does not answer because there is no power at ${lacks.pin}. All of ${suppliesOf(item).needed.map((p) => p.label ?? p.id).join(' and ')} need it.`);
     if (!asleep) return this.note(key, `${tr} cevap vermiyor, çünkü elektriği yok. + ve GND kablolarına bak.`, `${en} does not answer because it has no power. Look at its wires to plus and GND.`);
     const { pin } = asleep;
     const [by, one] = [pin.switched!.by, pin.switched!.at ? 'HIGH' : 'LOW'];

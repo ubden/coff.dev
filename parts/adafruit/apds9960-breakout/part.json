@@ -62,10 +62,11 @@
     {"id": "red"},
     {"id": "green"},
     {"id": "blue"},
-    {"id": "gesture"}
+    {"id": "gesture", "max": 6, "source": "datasheet"}
   ],
   "works": {
     "as": "apds9960",
+    "pins": {"out": "INT"},
     "source": "datasheet",
     "where": "Register set, gesture engine and proximity characteristics"
   },
@@ -73,7 +74,7 @@
     {"text": {"tr": "VIN pinini Arduino Uno'da 5 V'a, ESP32 ya da Pico'da 3,3 V'a bağla. GND pinini kartın GND pinine bağla.", "en": "Connect VIN to 5 V on an Arduino Uno, or to 3.3 V on an ESP32 or a Pico. Connect GND to GND of the board."}, "pins": ["VIN", "GND"]},
     {"text": {"tr": "SCL pinini kartının SCL pinine, SDA pinini SDA pinine bağla: Uno'da A5 ve A4, ESP32'de 22 ve 21.", "en": "Connect SCL to the SCL pin of your board and SDA to its SDA pin: A5 and A4 on an Uno, 22 and 21 on an ESP32."}, "pins": ["SCL", "SDA"]},
     {"text": {"tr": "Adafruit_APDS9960 kütüphanesinde apds.begin(); apds.enableProximity(true); apds.enableGesture(true); yaz. Sırası önemlidir: hareketi görmek için yakınlık da açık olmalı.", "en": "With the library Adafruit_APDS9960 write apds.begin(); apds.enableProximity(true); apds.enableGesture(true); The order matters: to see gestures, proximity has to be on as well."}},
-    {"text": {"tr": "apds.readGesture() sonucu APDS9960_UP, DOWN, LEFT ya da RIGHT olur. Elini sensörün üstünden kesintisiz ve düz geçir.", "en": "The result of apds.readGesture() is APDS9960_UP, DOWN, LEFT or RIGHT. Move your hand across the sensor in one straight sweep."}}
+    {"text": {"tr": "apds.readGesture() sonucu APDS9960_UP, DOWN, LEFT ya da RIGHT olur, hareket yoksa 0. Elini sensörün üstünden kesintisiz ve düz geçir. Pinler altta dururken yukarı gerçekten yukarıdır. Yaklaşıp uzaklaşan eli bu kütüphane söylemez, SparkFun_APDS9960 söyler.", "en": "The result of apds.readGesture() is APDS9960_UP, DOWN, LEFT or RIGHT, and 0 without a movement. Move your hand across the sensor in one straight sweep. With the pins at the bottom, up is really up. This library does not tell of a hand that comes nearer or goes away, SparkFun_APDS9960 does."}}
   ],
   "sources": [
     {"id": "product", "title": "Adafruit APDS9960 Proximity, Light, RGB, and Gesture Sensor - STEMMA QT / Qwiic, product 3595, Adafruit", "url": "https://www.adafruit.com/product/3595", "accessed": "2026-12-31"},

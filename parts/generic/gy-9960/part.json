@@ -59,18 +59,20 @@
     {"id": "lux"},
     {"id": "red"},
     {"id": "green"},
-    {"id": "blue"}
+    {"id": "blue"},
+    {"id": "gesture", "max": 6, "source": "datasheet"}
   ],
   "works": {
     "as": "apds9960",
+    "pins": {"out": "INT"},
     "source": "datasheet",
-    "where": "Register set and proximity characteristics"
+    "where": "Register set, gesture engine with Figure 11 for the directions, and proximity characteristics"
   },
   "guide": [
     {"text": {"tr": "VCC pinini 3,3 V pinine, GND pinini GND pinine bağla. VL boş kalsın.", "en": "Connect VCC to 3.3 V and GND to GND. Leave VL open."}, "pins": ["VCC", "GND", "VL"]},
     {"text": {"tr": "SCL ve SDA pinlerini ESP32'de 22 ve 21 numaralı pinlere bağla. Uno gibi 5 V sinyal veren kartta araya seviye çevirici koy.", "en": "Connect SCL and SDA to pins 22 and 21 of an ESP32. On a board with 5 V signals such as an Uno, put a level shifter in between."}, "pins": ["SCL", "SDA"]},
     {"text": {"tr": "Önce yakınlığı dene: Adafruit_APDS9960 kütüphanesinde enableProximity(true) yaz ve readProximity() değerini yazdır. Elin yaklaştıkça sayı büyür, en çok 255 olur.", "en": "Try nearness first: with the Adafruit_APDS9960 library write enableProximity(true) and print readProximity(). The number grows as your hand comes closer, up to 255."}},
-    {"text": {"tr": "El hareketi için ayrıca enableGesture(true) yaz, sonra readGesture() ile yönü oku. Gerçek kartta elini 3 ile 5 cm önünden bir kenardan ötekine geçir. Bu programda el hareketi oynatılamaz, yalnız yakınlık, ışık ve renk denenir.", "en": "For gestures add enableGesture(true) and read the direction with readGesture(). With the real board pass your hand from one side to the other, 3 to 5 cm in front of it. In this program gestures cannot be played; you can try nearness, light and colour."}}
+    {"text": {"tr": "El hareketi için ayrıca enableGesture(true) yaz, sonra readGesture() ile yönü oku. Yakınlık da açık kalmalı. Elini 3 ile 5 cm önünden bir kenardan ötekine geçir. Pinler altta dururken yukarı gerçekten yukarıdır.", "en": "For gestures add enableGesture(true) and read the direction with readGesture(). Nearness has to stay on as well. Pass your hand from one side to the other, 3 to 5 cm in front of it. With the pins at the bottom, up is really up."}}
   ],
   "sources": [
     {"id": "shop", "title": "GY-9960-3.3 APDS-9960 Gesture Sensor Module, ProtoSupplies (photos, pins, jumpers)", "url": "https://protosupplies.com/product/gy-9960-3-3-apds-9960-gesture-sensor-module/", "accessed": "2027-01-01"},
@@ -80,6 +82,6 @@
   "review": {
     "state": "checked",
     "date": "2027-01-01",
-    "open": "The shop gives 21 x 15.5 mm; the photo measures 20.3 x 15.2 mm by the pitch of the pins, which was drawn. Gestures cannot be played here, so that sense was left out. 3 to 5 cm for the hand is the shop's 1 to 2 inches; 15 cm is where the curve of the sheet ends."
+    "open": "The shop gives 21 x 15.5 mm; the photo measures 20.3 x 15.2 mm by the pitch of the pins, which was drawn. 3 to 5 cm for the hand is the shop's 1 to 2 inches; 15 cm is where the curve of the sheet ends."
   }
 }

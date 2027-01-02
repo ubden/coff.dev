@@ -1,0 +1,49 @@
+{
+  "format": 1,
+  "id": "vishay/bpw85a",
+  "kind": "part",
+  "brand": "Vishay",
+  "name": "BPW85A",
+  "title": {"tr": "Fototransistör, 3 mm (BPW85A)", "en": "Phototransistor, 3 mm (BPW85A)"},
+  "category": "sensor",
+  "summary": {"tr": "Küçük saydam bir LED'e benzeyen ışık sensörü. Üstüne ışık düşünce iletir; görünen ışığı da kızılötesi ışığı da görür. Kızılötesi bir LED'le karşı karşıya durunca ışık kapısı olur: araya bir şey girince kart bunu anlar.", "en": "A light sensor that looks like a small clear LED. It conducts when light falls on it, and sees visible light as well as infrared. Face to face with an infrared LED it makes a light barrier: the board notices when something comes in between."},
+  "aliases": ["BPW85", "BPW85B", "BPW85C", "fototransistör", "phototransistor", "foto transistör", "ışık sensörü", "light sensor", "ışık kapısı", "light barrier", "çizgi sensörü", "SFH309", "PT204", "kızılötesi", "infrared", "3 mm"],
+  "size": [3.6, 10],
+  "pins": [
+    {"id": "E", "at": [0.53, 9.7], "kind": "passive", "style": "lead", "side": "bottom", "functions": ["EMITTER"], "notes": [{"level": "caution", "text": {"tr": "LED'in tersine burada uzun bacak eksi taraftır. GND'ye ya da GND'ye giden dirence bağlanır.", "en": "Other than with an LED the long leg is the minus side here. It goes to GND, or to the resistor that leads to GND."}, "source": "datasheet"}]},
+    {"id": "C", "at": [3.07, 9.7], "kind": "passive", "style": "lead", "side": "bottom", "functions": ["COLLECTOR"], "notes": [{"level": "info", "text": {"tr": "Kısa bacak artı taraftır. 10 kΩ ile kartın sinyal gerilimine bağlanır, kartın pini de buraya gelir.", "en": "The short leg is the plus side. It goes to the signal voltage of the board through 10 kΩ, and the pin of the board comes here too."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "leg", "at": [0.9, 2.6], "to": [-0.37, 1.4], "width": 0.5},
+    {"use": "leg", "at": [0.53, 4], "to": [0, 5.7], "width": 0.5},
+    {"use": "leg", "at": [2.7, 2.6], "to": [0.37, 1.4], "width": 0.5},
+    {"use": "leg", "at": [3.07, 4], "to": [0, 5.7], "width": 0.5},
+    {"use": "disc", "at": [1.8, 1.8], "d": 3.2, "tone": "#cfd6da", "height": 1},
+    {"use": "disc", "id": "lens", "at": [1.8, 1.8], "d": 3, "tone": "#e6ecee", "height": 4.4, "title": {"tr": "Saydam gövde", "en": "Clear body"}, "info": {"tr": "Yuvarlak uç ışığı içteki küçük silisyum parçasının üstüne toplar. En çok tam karşısından gelen ışığı görür; 25 derece yana dönünce yarısını görür.", "en": "The round end gathers the light onto the small piece of silicon inside. It sees best what comes straight from the front; turned aside by 25 degrees it sees half of it."}},
+    {"use": "silk-path", "at": [1.8, 1.8], "w": 1.6, "h": 1.6, "d": "M-0.35 -0.35h0.7v0.7h-0.7z", "fill": true, "color": "#3f4b62"},
+    {"use": "silk-path", "at": [1.8, 1.8], "w": 2.6, "h": 2.6, "width": 0.22, "color": "#ffffff", "d": "M-0.95 -0.3A1 1 0 0 1 -0.2 -0.98"}
+  ],
+  "limits": {
+    "switchVoltsMax": {"value": 70, "source": "datasheet", "where": "page 1, Absolute Maximum Ratings, collector emitter voltage", "when": {"tr": "Kesin üst sınırdır, çalışma değeri değildir.", "en": "The absolute upper edge, not a working value."}},
+    "switchMilliampsMax": {"value": 50, "source": "datasheet", "where": "page 1, Absolute Maximum Ratings, collector current", "when": {"tr": "Kesin üst sınırdır. Kartla 1 mA'in altında kalırsın.", "en": "The absolute upper edge. With a board you stay below 1 mA."}},
+    "reverseVoltsMax": {"value": 5, "source": "datasheet", "where": "page 1, Absolute Maximum Ratings, emitter collector voltage", "when": {"tr": "Ters bağlanırsa dayandığı kesin üst sınır. Ters bağlı parça ışığı görmez.", "en": "The absolute upper edge it survives when connected backwards. Backwards it does not see light."}}
+  },
+  "senses": [
+    {"id": "lux", "max": 5000, "min": 1, "source": "sfh309"},
+    {"id": "covered"},
+    {"id": "away"}
+  ],
+  "works": {"as": "phototransistor", "pins": {"collector": "C", "emitter": "E"}, "light": [[1, 2.4], [5000, 12000]], "sees": 1500, "source": "datasheet", "where": "Page 3, Fig. 4, BPW85A: about 1.5 mA at 1 mW/cm² of 950 nm and 5 V, straight from 0.01 to 1 mW/cm²; page 2: 0.8 to 2.5 mA. For lux the sheet has no value: the SFH 309 (pages 5 and 6), a part of the same kind, gives with 1000 lx of a light bulb about as much as with 1.6 mW/cm², which makes 2.4 mA here"},
+  "guide": [
+    {"text": {"tr": "Uzun bacak (E) GND'ye gider, LED'deki gibi artıya değil.", "en": "The long leg (E) goes to GND, not to plus as with an LED."}, "pins": ["E"]},
+    {"text": {"tr": "Kısa bacağı (C) 10 kΩ ile kartın sinyal gerilimine bağla ve aynı noktayı kartın bir pinine götür. Işık varken düşük, karanlıkta yüksek gerilim okursun.", "en": "Connect the short leg (C) to the signal voltage of the board through 10 kΩ and lead the same point to a pin of the board. With light you read a low voltage, in the dark a high one."}, "pins": ["C"]},
+    {"text": {"tr": "Oda ışığı da onu iletir. Yalnız kızılötesi LED'i görsün istiyorsan direnci küçült (1 kΩ) ya da üstüne siyah bir boru geçir.", "en": "The light of the room makes it conduct as well. If it should only see the infrared LED use a smaller resistor (1 kΩ) or put a black tube over it."}, "pins": ["C"]},
+    {"text": {"tr": "Işık kapısı için TSAL6200 gibi bir kızılötesi LED'i 220 Ω ile yak ve tam karşısına koy. Burada masadaki uzaklık sayılır; eli araya koymak için sensörü seç ve “Önünde bir şey var” seçeneğini aç.", "en": "For a light barrier light an infrared LED such as the TSAL6200 through 220 Ω and put it right across. Here the distance on the desk counts; to put a hand in between select the sensor and switch on “Something is in front of it”."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "BPW85 silicon NPN phototransistor data sheet, Vishay (document 81531, Rev. 2.1, 4 August 2014)", "url": "https://www.vishay.com/docs/81531/bpw85a.pdf", "accessed": "2027-01-02"},
+    {"id": "sfh309", "title": "SFH 309 phototransistor data sheet, ams-OSRAM (version 1.5, 28 November 2025)", "url": "https://mouser.com/datasheet/3/5912/1/SFH_309_EN.pdf", "accessed": "2027-01-02"}
+  ],
+  "drawingSource": "Vishay data sheet 81531, page 5: body 3 mm, ring 3.2 mm, 4.4 mm high, legs 2.54 mm apart; seen from above E is on the left and C on the right, E is longer by 1.5 mm. The legs are drawn shorter than on a new part (34.4 mm over all). Drawn from scratch.",
+  "review": {"state": "checked", "date": "2027-01-02", "open": "The current at a lux value is worked out from a part of another maker and from the light of a bulb, which has much infrared. Under a white LED lamp a real one gives clearly less. Above 1 mW/cm² the sheet shows no curve; the line is simply continued. The direction of the light is not counted."}
+}

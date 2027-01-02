@@ -1,4 +1,4 @@
-import { itemLights } from '@coff/catalog';
+import { itemLights, type Text } from '@coff/catalog';
 import { Device, type Glow, type Port } from './device.ts';
 import { awake, barOf, digitOf, digitsOf, fieldOf, seen } from './glow-lights.ts';
 
@@ -42,9 +42,19 @@ class Chip {
     return (this.decode >> y) & 1 ? (value & 0x80) | CODE_B[value & 15]! : value;
   }
 
+  /** The digits that take turns now. */
+  get turns(): number {
+    return this.test ? 8 : this.works ? this.scanned : 0;
+  }
+
+  /** Share of its turn in which a digit is on. */
+  get on(): number {
+    return this.test ? 31 / 32 : (2 * this.strength + 1) / 32;
+  }
+
   /** Share of the time that a light is on, measured against one of eight digits. */
   get share(): number {
-    return this.test ? 31 / 32 : (((2 * this.strength + 1) / 32) * 8) / this.scanned;
+    return this.test ? this.on : (this.on * 8) / this.scanned;
   }
 
   /** Amperes: 40 mA for a light while its digit has its turn, 8 mA for the chip, 150 µA while it sleeps. */
@@ -54,6 +64,30 @@ class Chip {
     for (let y = 0; y < 8; y++) for (let bits = this.row(y); bits; bits &= bits - 1) lit++;
     return 0.008 + (lit * this.share * 0.04) / 8;
   }
+}
+
+/** The most milliamperes for a light when only one, two or three digits take turns, and the resistor for it with lights of 2 V. */
+const FEW: readonly (readonly [milliamps: number, kilohms: number])[] = [[10, 68], [20, 30], [30, 18]];
+/** What is wrong with the resistor at ISET, in words. */
+function adviceFor(milliamps: number, turns: number): Text | undefined {
+  const few = FEW[turns - 1];
+  const show = (n: number) => String(Math.round(n));
+  if (milliamps < 0.5)
+    return {
+      tr: 'MAX7219 ışıklara akım vermiyor, çünkü ISET bacağında direnç yok. ISET ile V+ arasına bir direnç koy, 27 kΩ iyi bir başlangıçtır.',
+      en: 'The MAX7219 gives the lights no current because its leg ISET has no resistor. Put a resistor between ISET and V+; 27 kΩ is a good start.',
+    };
+  if (few && milliamps > few[0] * 1.05)
+    return {
+      tr: `MAX7219 ısınır: yalnız ${turns} hane sırayla yanıyor ve her ışığa ${show(milliamps)} mA gidiyor. Üreticisi bu durumda en çok ${few[0]} mA'e izin verir. ISET direncini en az ${few[1]} kΩ yap.`,
+      en: `The MAX7219 gets hot: only ${turns} ${turns > 1 ? 'digits take' : 'digit takes its'} turns and each light gets ${show(milliamps)} mA. Its maker allows ${few[0]} mA then. Use ${few[1]} kΩ or more at ISET.`,
+    };
+  if (milliamps > 43)
+    return {
+      tr: `MAX7219 her ışığa ${show(milliamps)} mA veriyor, ama 40 mA için yapılmış. ISET direncini en az 12 kΩ yap.`,
+      en: `The MAX7219 sends ${show(milliamps)} mA through each light, but it is made for 40 mA. Use 12 kΩ or more at ISET.`,
+    };
+  return undefined;
 }
 
 /**
@@ -71,6 +105,8 @@ export class Max7219 extends Device {
   readonly count = this.digits.length ? 1 : Math.max(1, Math.round(fieldOf(this).cols / 8));
   private readonly chips = Array.from({ length: this.count }, () => new Chip());
   private readonly fromRight = this.entersRight();
+  /** A chip without lights of its own. */
+  private readonly loose = this.site.item.works!.pins?.digits !== undefined;
 
   override get ports(): Port[] {
     return [{ clock: this.clock, hears: this.data, select: this.select }];
@@ -126,7 +162,16 @@ export class Max7219 extends Device {
 
   private changed(): void {
     this.version++;
+    if (this.loose) return this.show();
     this.site.load(this.chips.reduce((sum, chip) => sum + chip.amps, 0));
+  }
+
+  /** The loose chip: the circuit works out the lights that hang on its legs, and what they take. */
+  private show(): void {
+    const [chip] = this.chips as [Chip];
+    this.site.load(chip.turns ? 0.008 : 0.00015);
+    const milliamps = this.site.scan?.({ rows: Array.from({ length: chip.turns }, (_, y) => chip.row(y)), on: chip.on });
+    if (milliamps !== undefined && chip.turns) this.advice = adviceFor(milliamps, chip.turns);
   }
 
   override light(name: string): Glow {

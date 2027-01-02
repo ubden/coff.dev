@@ -1,0 +1,164 @@
+{
+ "id": "friend-in-your-pocket",
+ "order": 922,
+ "minutes": 20,
+ "topic": "displays",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Cebindeki arkadaş",
+  "en": "A friend in your pocket"
+ },
+ "summary": {
+  "tr": "AtomS3'ün ekranında bir yüz: sallarsan başı döner, yan yatırırsan uyur, dokunursan güler.",
+  "en": "A face on the display of the AtomS3: it gets dizzy when you shake it, sleeps when you lay it on its side and laughs when you poke it."
+ },
+ "project": {
+  "format": 1,
+  "name": "A friend in your pocket",
+  "items": [
+   {
+    "uid": "atom",
+    "item": "m5stack/atoms3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": []
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "24 milimetrelik bir kutu",
+    "en": "A box of 24 millimetres"
+   },
+   "text": {
+    "tr": "AtomS3'te ekran, hareket çipi ve bir düğme vardır. Düğme ekranın kendisidir: cama bastırırsın.",
+    "en": "The AtomS3 has a display, a motion chip and a button. The button is the display itself: you push the glass."
+   }
+  },
+  {
+   "title": {
+    "tr": "Hareketi nasıl anlar",
+    "en": "How it feels you"
+   },
+   "text": {
+    "tr": "İçindeki MPU6886 çipi her yöndeki itmeyi ölçer. Dururken yalnız yerçekimini görür: 1 g. Sallayınca değer hızla değişir.",
+    "en": "The chip MPU6886 inside measures the push in every direction. At rest it only sees gravity: 1 g. Shake it and the value jumps."
+   }
+  },
+  {
+   "title": {
+    "tr": "Yüz titremesin",
+    "en": "A face without flicker"
+   },
+   "text": {
+    "tr": "Yüz önce belleğe çizilir (M5Canvas), sonra tek seferde ekrana gider. Doğrudan ekrana çizseydik silme anlarını görür, yüz titrerdi.",
+    "en": "The face is drawn in memory first (M5Canvas) and then goes to the display in one piece. Drawn straight on the display, it would flicker each time it is wiped."
+   }
+  },
+  {
+   "title": {
+    "tr": "Sen dene",
+    "en": "Your turn"
+   },
+   "text": {
+    "tr": "Çalıştır, sonra kartın sürgülerinden salla ve çevir. Yeni bir duygu eklemek istersen face() içine bir göz daha yaz.",
+    "en": "Run it, then shake and turn the board with its sliders. For another mood add one more pair of eyes in face()."
+   }
+  }
+ ],
+ "code": {
+  "tr": "#include <M5Unified.h>\n\nenum Mood { HAPPY, DIZZY, ASLEEP, LAUGHING };\nconst char *NAMES[] = {\"mutlu\", \"başı dönüyor\", \"uyuyor\", \"gülüyor\"};\n\nM5Canvas page(&M5.Display);\nMood mood = HAPPY;\nunsigned long until = 0;   // bu duygu ne zamana kadar sürer\nfloat before = 1;\n\nvoid eye(int x, bool blink) {\n  if (mood == DIZZY) {\n    for (int r = 4; r <= 16; r += 4) page.drawCircle(x, 50, r, TFT_BLACK);\n  } else if (mood == ASLEEP || blink) {\n    page.fillRect(x - 12, 52, 24, 4, TFT_BLACK);\n  } else if (mood == LAUGHING) {\n    page.fillArc(x, 58, 10, 14, 180, 360, TFT_BLACK);\n  } else {\n    page.fillCircle(x, 50, 11, TFT_BLACK);\n    page.fillCircle(x + 4, 46, 4, TFT_WHITE);\n  }\n}\n\nvoid face() {\n  const uint16_t SKIN[] = {TFT_YELLOW, TFT_GREENYELLOW, TFT_SKYBLUE, TFT_ORANGE};\n  page.fillSprite(TFT_BLACK);\n  page.fillCircle(64, 64, 62, SKIN[mood]);\n  bool blink = millis() % 3000 > 2850;\n  eye(42, blink);\n  eye(86, blink);\n  if (mood == DIZZY) page.drawWideLine(46, 96, 82, 90, 3, TFT_BLACK);\n  else if (mood == ASLEEP) page.fillCircle(64, 92, 6, TFT_BLACK);\n  else page.fillArc(64, 76, mood == LAUGHING ? 0 : 20, 25, 20, 160, TFT_BLACK);\n  page.pushSprite(0, 0);\n}\n\nvoid feel(Mood next, int milliseconds) {\n  if (next != mood) Serial.println(NAMES[next]);\n  mood = next;\n  until = millis() + milliseconds;\n}\n\nvoid setup() {\n  M5.begin();\n  Serial.begin(115200);\n  page.createSprite(128, 128);\n}\n\nvoid loop() {\n  M5.update();\n  float x, y, z;\n  M5.Imu.getAccel(&x, &y, &z);\n  float push = sqrt(x * x + y * y + z * z);\n\n  if (abs(push - before) > 0.6) feel(DIZZY, 2000);\n  else if (M5.BtnA.wasPressed()) feel(LAUGHING, 1000);\n  else if (millis() > until) feel(abs(x) > 0.7 ? ASLEEP : HAPPY, 0);\n  before = push;\n\n  face();\n  delay(40);\n}\n",
+  "en": "#include <M5Unified.h>\n\nenum Mood { HAPPY, DIZZY, ASLEEP, LAUGHING };\nconst char *NAMES[] = {\"happy\", \"dizzy\", \"asleep\", \"laughing\"};\n\nM5Canvas page(&M5.Display);\nMood mood = HAPPY;\nunsigned long until = 0;   // when this mood is over\nfloat before = 1;\n\nvoid eye(int x, bool blink) {\n  if (mood == DIZZY) {\n    for (int r = 4; r <= 16; r += 4) page.drawCircle(x, 50, r, TFT_BLACK);\n  } else if (mood == ASLEEP || blink) {\n    page.fillRect(x - 12, 52, 24, 4, TFT_BLACK);\n  } else if (mood == LAUGHING) {\n    page.fillArc(x, 58, 10, 14, 180, 360, TFT_BLACK);\n  } else {\n    page.fillCircle(x, 50, 11, TFT_BLACK);\n    page.fillCircle(x + 4, 46, 4, TFT_WHITE);\n  }\n}\n\nvoid face() {\n  const uint16_t SKIN[] = {TFT_YELLOW, TFT_GREENYELLOW, TFT_SKYBLUE, TFT_ORANGE};\n  page.fillSprite(TFT_BLACK);\n  page.fillCircle(64, 64, 62, SKIN[mood]);\n  bool blink = millis() % 3000 > 2850;\n  eye(42, blink);\n  eye(86, blink);\n  if (mood == DIZZY) page.drawWideLine(46, 96, 82, 90, 3, TFT_BLACK);\n  else if (mood == ASLEEP) page.fillCircle(64, 92, 6, TFT_BLACK);\n  else page.fillArc(64, 76, mood == LAUGHING ? 0 : 20, 25, 20, 160, TFT_BLACK);\n  page.pushSprite(0, 0);\n}\n\nvoid feel(Mood next, int milliseconds) {\n  if (next != mood) Serial.println(NAMES[next]);\n  mood = next;\n  until = millis() + milliseconds;\n}\n\nvoid setup() {\n  M5.begin();\n  Serial.begin(115200);\n  page.createSprite(128, 128);\n}\n\nvoid loop() {\n  M5.update();\n  float x, y, z;\n  M5.Imu.getAccel(&x, &y, &z);\n  float push = sqrt(x * x + y * y + z * z);\n\n  if (abs(push - before) > 0.6) feel(DIZZY, 2000);\n  else if (M5.BtnA.wasPressed()) feel(LAUGHING, 1000);\n  else if (millis() > until) feel(abs(x) > 0.7 ? ASLEEP : HAPPY, 0);\n  before = push;\n\n  face();\n  delay(40);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Neden ivmenin kendisine değil değişimine bakıyoruz?",
+    "en": "Why do we look at the change of the push and not at the push itself?"
+   },
+   "answer": {
+    "tr": "Yerçekimi yüzünden değer dururken de 1 g'dir. Değişim ise yalnız kart hareket edince olur.",
+    "en": "Because of gravity the value is 1 g even at rest. A change only comes when the board moves."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.6,
+   "drawn": {
+    "atom": [
+     30,
+     34
+    ]
+   },
+   "unsaid": "dizzy"
+  },
+  {
+   "hold": {
+    "atom": {
+     "pressed": [
+      "GPIO41"
+     ]
+    }
+   },
+   "run": 0.15,
+   "said": "laughing",
+   "changed": [
+    "atom"
+   ]
+  },
+  {
+   "hold": {
+    "atom": {}
+   },
+   "run": 1.1,
+   "said": "happy",
+   "changed": [
+    "atom"
+   ]
+  },
+  {
+   "hold": {
+    "atom": {
+     "sense": {
+      "shaking": 1
+     }
+    }
+   },
+   "run": 0.4,
+   "said": "dizzy",
+   "changed": [
+    "atom"
+   ]
+  },
+  {
+   "hold": {
+    "atom": {
+     "sense": {
+      "shaking": 0
+     }
+    }
+   },
+   "run": 2.3,
+   "said": "happy"
+  },
+  {
+   "hold": {
+    "atom": {
+     "sense": {
+      "roll": 90
+     }
+    }
+   },
+   "run": 0.5,
+   "said": "asleep",
+   "changed": [
+    "atom"
+   ]
+  }
+ ]
+}

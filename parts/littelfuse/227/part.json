@@ -1,0 +1,39 @@
+{
+  "format": 1,
+  "id": "littelfuse/227",
+  "kind": "part",
+  "category": "passive",
+  "brand": "Littelfuse",
+  "name": "227 Series",
+  "title": {"tr": "Cam sigorta 5x20 mm, telli", "en": "Glass fuse 5x20 mm with wires"},
+  "summary": {"tr": "Cam tüpün içinde ince bir tel vardır. Devre fazla akım çekerse tel erir ve akım tamamen kesilir; böylece kablolar ve parçalar yanmaz. Bir kez atar, sonra yenisi takılır. İki ucundaki tellerle breadboard'a oturur.", "en": "Inside the glass tube there is a thin wire. When the circuit takes too much current the wire melts and nothing flows any more, so cables and parts do not burn. It blows once and is then replaced. With its two wires it fits a breadboard."},
+  "aliases": ["sigorta", "cam sigorta", "fuse", "glass fuse", "hızlı sigorta", "fast acting", "5x20", "217", "XE", "atan sigorta", "aşırı akım", "kısa devre", "short circuit"],
+  "size": [29.14, 5.25],
+  "props": {
+    "amps": {"type": "choice", "label": {"tr": "Anma akımı", "en": "Rated current"}, "default": "0.5", "options": [{"value": "0.1", "label": {"tr": "100 mA", "en": "100 mA"}}, {"value": "0.125", "label": {"tr": "125 mA", "en": "125 mA"}}, {"value": "0.16", "label": {"tr": "160 mA", "en": "160 mA"}}, {"value": "0.2", "label": {"tr": "200 mA", "en": "200 mA"}}, {"value": "0.25", "label": {"tr": "250 mA", "en": "250 mA"}}, {"value": "0.315", "label": {"tr": "315 mA", "en": "315 mA"}}, {"value": "0.4", "label": {"tr": "400 mA", "en": "400 mA"}}, {"value": "0.5", "label": {"tr": "500 mA", "en": "500 mA"}}, {"value": "0.63", "label": {"tr": "630 mA", "en": "630 mA"}}, {"value": "0.8", "label": {"tr": "800 mA", "en": "800 mA"}}, {"value": "1", "label": {"tr": "1 A", "en": "1 A"}}, {"value": "1.25", "label": {"tr": "1,25 A", "en": "1.25 A"}}, {"value": "1.6", "label": {"tr": "1,6 A", "en": "1.6 A"}}, {"value": "2", "label": {"tr": "2 A", "en": "2 A"}}, {"value": "2.5", "label": {"tr": "2,5 A", "en": "2.5 A"}}, {"value": "3.15", "label": {"tr": "3,15 A", "en": "3.15 A"}}, {"value": "4", "label": {"tr": "4 A", "en": "4 A"}}, {"value": "5", "label": {"tr": "5 A", "en": "5 A"}}, {"value": "6.3", "label": {"tr": "6,3 A", "en": "6.3 A"}}]}
+  },
+  "pins": [
+    {"id": "1", "at": [0.6, 2.63], "kind": "passive", "style": "lead", "side": "left", "notes": [{"level": "info", "text": {"tr": "Yönü yoktur, ters takılmaz.", "en": "It has no direction, either way round is fine."}, "source": "datasheet"}]},
+    {"id": "2", "at": [28.54, 2.63], "kind": "passive", "style": "lead", "side": "right"}
+  ],
+  "drawing": [
+    {"use": "glass-fuse", "id": "body", "at": [14.57, 2.63], "amps": "$amps", "w": 22.5, "h": 5.25, "span": 27.94, "title": {"tr": "Cam tüp ve tel", "en": "Glass tube and wire"}, "info": {"tr": "Sigorta atınca içindeki tel kopar. Gözle görünmüyorsa multimetreyle direncini ölç: sağlamsa en çok birkaç Ω görürsün, atmışsa hiç geçirmez.", "en": "When the fuse blows, the wire inside breaks. If you cannot see it, measure it with a multimeter: a good one has a few ohms at most, a blown one lets nothing through."}}
+  ],
+  "limits": {
+    "fuseMilliamps": {"value": 500, "by": {"prop": "amps", "values": {"1": 1000, "2": 2000, "4": 4000, "5": 5000, "0.1": 100, "0.125": 125, "0.16": 160, "0.2": 200, "0.25": 250, "0.315": 315, "0.4": 400, "0.5": 500, "0.63": 630, "0.8": 800, "1.25": 1250, "1.6": 1600, "2.5": 2500, "3.15": 3150, "6.3": 6300}}, "source": "datasheet", "where": "Ordering information, ampere rating", "when": {"tr": "Bunu hep taşır. Devrenin normal akımı bunun en çok dörtte üçü olsun.", "en": "It always carries this. Let the usual current of the circuit be three quarters of it at most."}},
+    "coldOhms": {"value": 0.21, "by": {"prop": "amps", "values": {"1": 0.096, "2": 0.04, "4": 0.016, "5": 0.013, "0.1": 5.1, "0.125": 3.68, "0.16": 2.53, "0.2": 1.65, "0.25": 1.18, "0.315": 0.81, "0.4": 0.277, "0.5": 0.21, "0.63": 0.168, "0.8": 0.134, "1.25": 0.07, "1.6": 0.046, "2.5": 0.033, "3.15": 0.022, "6.3": 0.0098}}, "source": "datasheet", "where": "Ordering information, nominal cold resistance"},
+    "meltEnergy": {"value": 0.225, "by": {"prop": "amps", "values": {"1": 1.07, "2": 5.88, "4": 30, "5": 43.9, "0.1": 0.0034, "0.125": 0.0049, "0.16": 0.011, "0.2": 0.025, "0.25": 0.043, "0.315": 0.11, "0.4": 0.13, "0.5": 0.225, "0.63": 0.42, "0.8": 0.87, "1.25": 2.29, "1.6": 4.74, "2.5": 9.72, "3.15": 18.2, "6.3": 64.2}}, "source": "datasheet", "where": "Ordering information, nominal melting I²t", "when": {"tr": "Ortalama değer.", "en": "A mean value."}},
+    "voltsMax": {"value": 250, "source": "datasheet", "where": "Ordering information, voltage rating 250", "when": {"tr": "Atınca arasında kalabilecek en yüksek gerilim. Evdeki prizle deney yapma.", "en": "The highest voltage that may be across it after it has blown. Never experiment with the mains at home."}}
+  },
+  "works": {"as": "fuse", "pins": {"one": "1", "other": "2"}, "melts": 1.9, "source": "datasheet", "where": "Opening times of the table: 150 % at least 60 minutes, 210 % at most 30 minutes, 275 % 0.05 to 2 s, 400 % 0.01 to 0.3 s, 1000 % at most 0.02 s (0.125 to 6.3 A). Between them the simulator counts with the melting I²t and lets the wire melt from 1.9 times the rated current on"},
+  "guide": [
+    {"text": {"tr": "Sigortayı gücün artı yolunun en başına koy: pilin artısı, sigorta, sonra devrenin geri kalanı.", "en": "Put the fuse at the very beginning of the plus side: plus of the battery, fuse, then the rest of the circuit."}, "pins": ["1", "2"]},
+    {"text": {"tr": "Devrenin normal akımını bul ve biraz üstündeki değeri seç. 300 mA çeken devreye 500 mA uygundur.", "en": "Find the usual current of your circuit and choose the next value above it. For a circuit that takes 300 mA, 500 mA fits."}},
+    {"text": {"tr": "Attıysa önce nedenini bul: kısa devre ya da sıkışmış motor. Sonra gücü kes ve aynı değerde yenisini tak. Büyük sigorta ya da tel takma.", "en": "If it has blown, find the reason first: a short circuit or a stuck motor. Then switch off the power and put in a new one of the same value. Never a bigger one and never a piece of wire."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "5 x 20 mm Fast-Acting Fuse 217/227 Series, Littelfuse (data book, page 294)", "url": "https://mouser.com/datasheet/2/240/227-1317328.pdf", "accessed": "2027-01-02"}
+  ],
+  "drawingSource": "Dimension drawing of the 227 Series on the page: caps 5.25 mm thick, 22.5 mm long at most, wires 0.635 mm. The wires are 40 mm long in the original; here they are bent so that the ends stand 27.94 mm apart, eleven holes of a breadboard. Drawn from scratch.",
+  "review": {"state": "checked", "date": "2027-01-02", "open": "How long it takes between the points of the table follows from the I²t and from our assumption of 1.9 times the rated current; the real spread is large, a fuse may take ten times longer. Heat of the air around it is not counted."}
+}

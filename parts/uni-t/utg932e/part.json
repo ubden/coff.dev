@@ -80,20 +80,23 @@
     {"use": "block", "at": [158.5, 52.7], "w": 6, "h": 10.3, "tone": "#bfd6ea", "r": 1.2, "height": 25, "text": ["CH1"], "textColor": "#1d2126", "textSize": 2},
     {"use": "block", "at": [158.5, 71.3], "w": 6, "h": 10.3, "tone": "#bfd6ea", "r": 1.2, "height": 25, "text": ["CH2"], "textColor": "#1d2126", "textSize": 2}
   ],
+  "joined": [["GND1", "GND2"]],
   "limits": {
   },
   "works": {"as": "signal", "pins": {"out": ["CH1", "CH2"], "minus": ["GND1", "GND2"]}, "ohms": 50, "volts": 10, "source": "manual", "where": "appendix B, output characteristics: 50 Ω, 10 Vpp into a load of 50 Ω, which is ±10 V without a load"},
   "guide": [
     {"text": {"tr": "Dalganın biçimini, frekansını ve tepeden tepeye gerilimini seç.", "en": "Choose the shape, the frequency and the volts from peak to peak."}},
     {"text": {"tr": "Siyah kıskacı devrenin GND hattına, kırmızı kıskacı devrenin girişine tak.", "en": "Clip the black clip to GND of the circuit and the red clip to its input."}, "pins": ["CH1", "GND1"]},
+    {"text": {"tr": "İki kanalın siyah kıskaçları içeride birbirine bağlıdır. Birini GND’ye, ötekini devrenin başka bir yerine takma; orası da GND olur.", "en": "The black clips of both channels are one wire inside. Never clip one to GND and the other to another place of the circuit: that place becomes GND too."}, "pins": ["GND1", "GND2"]},
     {"text": {"tr": "Sinyali bir karta vereceksen orta gerilimi yükselt. Örneğin 0 ile 5 V arası için tepeden tepeye 5 V, ortası 2,5 V.", "en": "For a board raise the middle. For 0 to 5 V set 5 V from peak to peak and a middle of 2.5 V."}, "pins": ["CH1"]},
     {"text": {"tr": "Ölçü aletini aç ve bir ucunu girişe, bir ucunu çıkışa koy. Devrenin dalgayı nasıl değiştirdiğini görürsün.", "en": "Open the meter and put one lead on the input and one on the output. You see how the circuit changes the wave."}}
   ],
   "sources": [
     {"id": "manual", "title": "UTG900E Series Function Generator, user manual, UNI-T", "url": "https://www.batronix.com/files/Uni-Trend/UTG900E/UTG900E%20Series%20Waveform%20Generators%20-%20User%20Manual.pdf", "accessed": "2026-12-31"},
     {"id": "catalog", "title": "UNI-T 2024 catalog, UTG900E series: 2 mVpp to 20 Vpp and ±10 V into high resistance", "url": "https://storage.googleapis.com/uni-tdocuments/2024_Catalog_v5.pdf", "accessed": "2026-12-31"},
-    {"id": "shop", "title": "UTG932E 30 MHz arbitrary waveform generator, 172 x 90 x 68 mm, UNI-T US", "url": "https://uni-trendus.com/products/utg932e", "accessed": "2026-12-31"}
+    {"id": "shop", "title": "UTG932E 30 MHz arbitrary waveform generator, 172 x 90 x 68 mm, UNI-T US", "url": "https://uni-trendus.com/products/utg932e", "accessed": "2026-12-31"},
+    {"id": "faq", "title": "Signal generators, questions and answers, UNI-T: GND of the power input and of the output sockets are one", "url": "https://instruments.uni-trend.com/cate/22.html", "accessed": "2027-01-02"}
   ],
   "drawingSource": "Case of 172 x 90 mm. Screen, keys, knob and the sockets on the right side are measured on the photos of the maker, about 1 mm of doubt. The lead with two clips comes with it and is drawn much shorter than it is. No logo. Drawn from scratch.",
-  "review": {"state": "checked", "date": "2026-12-31", "open": "The real one goes up to 30 MHz (square 15 MHz, sawtooth and triangle 400 kHz); here the setting ends at 1 MHz because the circuit is worked out step by step. Pulse, noise, own waves, modulation and sweep are missing."}
+  "review": {"state": "checked", "date": "2027-01-02", "open": "New: both minus clips are one wire, from the answers of the maker for its signal generators in general. The real one goes up to 30 MHz (square 15 MHz, sawtooth and triangle 400 kHz); here the setting ends at 1 MHz because the circuit is worked out step by step. Pulse, noise, own waves, modulation and sweep are missing."}
 }

@@ -75,6 +75,7 @@
     "source": "chip",
     "where": "Page 2: on resistance 48 mΩ typical at VGS = 4.5 V, gate threshold voltage 1.5 V to 2.5 V"
   },
+  "infrared": {"milliwatts": 92, "at": 100, "source": "led", "where": "Page 4, ordering information, radiant intensity at 100 mA, typical 92 mW/sr"},
   "guide": [
     {"text": {"tr": "Kırmızı teli Uno'da 5 V'a, ESP32 ya da Pico'da 3,3 V'a, siyah teli GND'ye bağla.", "en": "Connect the red wire to 5 V on an Uno or to 3.3 V on an ESP32 or a Pico, and the black wire to GND."}, "pins": ["V+", "GND"]},
     {"text": {"tr": "Beyaz teli bir dijital pine bağla, örneğin Uno'da 3 numaraya. Kumanda kodları için IRremote kütüphanesini kullan ve ona bu pini söyle.", "en": "Connect the white wire to a digital pin, for example number 3 on an Uno. For the codes of a remote use the library IRremote and tell it this pin."}, "pins": ["In"]},

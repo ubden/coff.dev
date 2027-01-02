@@ -36,14 +36,45 @@ const FULL: Text = {
   en: 'Wrong numbers are in the memory now because you wrote over a place that was not empty. Flash memory is only written correctly where it was erased. Erase the 4096 bytes of that place with the order 0x20 first.',
 };
 
+const GUARDED: Text = {
+  tr: 'Bellek çipi yazmadı ve silmedi, çünkü bu yer korunuyor. Koruma bitleri 0x01 emriyle kalkar: önce 0x06, sonra 0x01 ve 0 gönder.',
+  en: 'The memory chip did not write or erase because this place is protected. The order 0x01 takes the protection bits away: send 0x06 first, then 0x01 and 0.',
+};
+/** A memory whose hold pin is low from the first byte of a message on hears none of it. */
+export const HELD: Text = {
+  tr: "Bellek çipi cevap vermiyor, çünkü HOLD bacağı GND'de. Bu bacak konuşmayı durdurur. Onu çipin artısına bağla.",
+  en: 'The memory chip does not answer because its pin HOLD is at GND. That pin stops the talk. Connect it to the plus of the chip.',
+};
+const SEALED: Text = {
+  tr: "Koruma bitleri değişmedi, çünkü kilitliler. Kilidi açmak için WP pinini 3,3 V'a bağla ya da çipin elektriğini kesip ver.",
+  en: 'The protection bits did not change because they are locked. To open the lock connect the pin WP to 3.3 V, or switch the power of the chip off and on.',
+};
+
 /**
  * The memories W25Q32, W25Q64 and W25Q128 of Winbond. They keep their contents without power. A page can only turn ones
  * into zeros, so it has to be erased first, and each of these orders needs the permission to write just before.
- * Left out: reading over two or four wires, protected blocks, and the registers with secrets.
+ * Bits in its first two registers protect a part of it, and a low WP pin locks those bits.
+ * Left out: reading over two or four wires, locks for single blocks, and the registers with secrets.
  */
 export class W25q extends BusChip {
   /** The first sector, which people can look at. The others exist as soon as something is written there. */
   readonly cells = new Uint8Array(SECTOR).fill(255);
+  /** Bytes from the first to the one behind the last that its protection bits lock. All others, when they are the other way round. */
+  private guards(from: number, size: number): boolean {
+    const [low = 0, high = 0] = this.settings;
+    const bits = (low >> 2) & 7;
+    const many = !bits ? 0 : bits === 7 ? this.size : low & 0x40 ? Math.min(32768, SECTOR << (bits - 1)) : Math.min(this.size, Math.max(65536, this.size / 64) << (bits - 1));
+    const first = low & 0x20 ? 0 : this.size - many;
+    const inside = many > 0 && from < first + many && from + size > first;
+    const outside = from < first || from + size > first + many;
+    return high & 0x40 ? outside : inside;
+  }
+  /** Nobody can change the protection bits. With four wires (bit QE) WP is no such pin any more. */
+  private get sealed(): boolean {
+    const [low = 0, high = 0] = this.settings;
+    return !!(high & 1) || (!!(low & 0x80) && !(high & 2) && !this.high('protect', true));
+  }
+
   private sectors = new Map<number, Uint8Array>([[0, this.cells]]);
   private message: number[] = [];
   private place = 0;
@@ -83,6 +114,7 @@ export class W25q extends BusChip {
   override resume(before: Device): void {
     this.sectors = new Map((before as W25q).sectors);
     this.sectors.set(0, this.cells);
+    this.settings.splice(0, 3, ...(before as W25q).settings);
   }
   override start(): void {
     super.start();
@@ -90,6 +122,8 @@ export class W25q extends BusChip {
     this.allowed = this.asleep = false;
     this.ready = 0;
     this.advice = undefined;
+    // This lock only holds until the power is gone.
+    this.settings[1]! &= ~1;
   }
 
   private get working(): boolean {
@@ -127,26 +161,36 @@ export class W25q extends BusChip {
       return;
     }
     const changes = order === PROGRAM || ERASE.has(order) || ERASE_ALL.includes(order);
+    const register = [1, 0x31, 0x11].indexOf(order);
     if (this.working) {
       if (changes) this.advice = BUSY;
       return;
     }
     if (order === WRITE_ON) this.allowed = true;
+    else if (order === 0x50 && !this.sealed) this.allowed = true;
     else if (order === WRITE_OFF) this.allowed = false;
     else if (order === SLEEP) this.asleep = true;
     else if (order === 0x99) this.start();
     else if (!this.allowed) {
       if (changes) this.advice = FORBIDDEN;
-    } else if (order === PROGRAM && message.length > 4) this.program(message.slice(4));
+    } else if (changes && this.guards(...this.meant(order))) this.advice = GUARDED;
+    else if (order === PROGRAM && message.length > 4) this.program(message.slice(4));
     else if (ERASE.has(order) && message.length >= 4) this.erase(ERASE.get(order)!);
     else if (ERASE_ALL.includes(order)) {
       this.clear();
       this.advice = undefined;
       this.work((TIMES.chip * this.megabits) / 64);
-    } else if (order === 1 && message.length > 1) {
-      message.slice(1, 3).forEach((value, i) => (this.settings[i] = value));
+    } else if (register >= 0 && message.length > 1) {
+      if (this.sealed) return void (this.advice = SEALED);
+      message.slice(1, 3).forEach((value, i) => (this.settings[register + i] = value));
       this.work(TIMES.settings);
     }
+  }
+  /** The bytes that an order would change. */
+  private meant(order: number): [from: number, size: number] {
+    if (ERASE_ALL.includes(order)) return [0, this.size];
+    const size = ERASE.get(order) ?? PAGE;
+    return [Math.floor(this.address / size) * size, size];
   }
   private program(values: number[]): void {
     const { address } = this;
@@ -172,7 +216,11 @@ export class W25q extends BusChip {
 
   override swap(byte: number, _port: Port): number | undefined {
     // A low hold pin stops the talk. Without a wire the resistors of a module keep it high.
-    if (!this.high('hold', true)) return undefined;
+    if (!this.high('hold', true)) {
+      if (!this.message.length) this.advice = HELD;
+      return undefined;
+    }
+    if (this.advice === HELD) this.advice = undefined;
     const { message } = this;
     const at = message.length;
     // Longer than an address and a page nothing has to be kept.
@@ -222,15 +270,15 @@ const LOCKED: Text = {
   en: 'The memory does not keep what is written, because its pin WP is high. Leave WP open or connect it to GND to write.',
 };
 
-/** The memory MB85RC256V: 32,768 bytes that need no pause after writing and do not forget. */
+/** The memory MB85RC256V and its smaller sisters: 32,768 bytes or less that need no pause after writing and do not forget. */
 export class Fram extends BusChip {
   /** New ones hold zeros or anything else, the data sheet promises nothing. */
-  readonly cells = new Uint8Array(32768);
+  readonly cells = new Uint8Array(this.site.item.works?.stores?.bytes ?? 32768);
   private place = 0;
   private readonly identity = new Identity(this.site);
 
   override beside(address: number): Device | undefined {
-    return address === IDENTITY ? this.identity : undefined;
+    return address === IDENTITY && this.cells.length === 32768 ? this.identity : undefined;
   }
   override start(): void {
     super.start();
@@ -238,7 +286,7 @@ export class Fram extends BusChip {
   }
   override receive(bytes: readonly number[]): boolean {
     if (bytes.length < 2) return true;
-    this.place = ((bytes[0]! & 0x7f) << 8) | bytes[1]!;
+    this.place = ((bytes[0]! << 8) | bytes[1]!) % this.cells.length;
     const values = bytes.slice(2);
     if (!values.length) return true;
     const locked = this.high('protect', false);

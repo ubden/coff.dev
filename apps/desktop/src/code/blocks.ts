@@ -1,4 +1,4 @@
-import { fold, itemLights, itemScreens, propOf, type Item, type Pin, type Text } from '@coff/catalog';
+import { fold, itemLights, itemScreens, propOf, tabOf, type Item, type Pin, type Text } from '@coff/catalog';
 import { buildNets, Circuit, type Contact, type End, type Net, type Placed } from '@coff/project';
 import { boardOf, build, INTERRUPTS, LIBRARIES, pinsUsed, speaksPython, standIn, writtenPin, type Board, type Problem } from '@coff/sketch';
 import { moreOf } from '../program.ts';
@@ -499,8 +499,8 @@ function fill(text: string, block: Block, chosen: ReadonlyMap<string, string>, w
       case 'DHT':
         return item?.id.includes('dht11') ? 'DHT11' : usual!;
       case 'TAB':
-        // The glass of an ST7735 comes in three sizes, the library wants to know which.
-        return { '128x128': 'INITR_144GREENTAB', '80x160': 'INITR_MINI160x80' }[(item && itemScreens(item, part.props)[0]?.pixels?.join('x')) ?? ''] ?? usual!;
+        // The library wants to know which glass is on the ST7735.
+        return tabOf(item) ?? usual!;
       case 'RELAY_ON': {
         const low = item?.pins.some((p) => p.functions?.some((f) => /\(0 = on\)/.test(f)));
         return low ? (python ? '0' : 'LOW') : usual!;

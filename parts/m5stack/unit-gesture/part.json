@@ -48,7 +48,7 @@
   "guide": [
     {"text": {"tr": "Siyah teli GND pinine, kırmızı teli 5V pinine bağla.", "en": "Connect the black wire to GND and the red one to 5V."}, "pins": ["GND", "5V"]},
     {"text": {"tr": "Sarı tel SDA, beyaz tel SCL pinine gider. Uno kartında bunlar A4 ve A5 pinleridir. Seeed’in Grove kablosunu takarsan bu iki rengin yeri değişir.", "en": "The yellow wire goes to SDA and the white one to SCL. On an Uno these are A4 and A5. With a Grove cable from Seeed these two colours change places."}, "pins": ["SDA", "SCL"]},
-    {"text": {"tr": "PAJ7620 kütüphanesini kullan, adres 0x73. Yuvası altta duracak biçimde tuttuğunda yönleri dene ve programdaki adlarla karşılaştır.", "en": "Use a PAJ7620 library, address 0x73. Hold it with the socket at the bottom, try each direction and compare it with the names in the program."}, "pins": ["SDA", "SCL"]},
+    {"text": {"tr": "PAJ7620 kütüphanesini kullan, adres 0x73. RevEng kütüphanesinin yönleri, yuva solda duracak biçimde tutunca tutar. Yuva alttayken yukarı giden ele sağ der. Masada da parçayı çevirebilirsin: yönler masaya baktığın gibidir.", "en": "Use a PAJ7620 library, address 0x73. The directions of the RevEng library are right when the socket is at the left. With the socket at the bottom it calls a hand that goes up right. You can turn the part on the desk too: directions are meant as you look at the desk."}, "pins": ["SDA", "SCL"]},
     {"text": {"tr": "Elini tek ve düz bir hareketle geçir, sonra geri çek. Elin sensörün önünde kalırsa dönüşün de bir hareket sayılır.", "en": "Move your hand past in one straight movement and take it away. If it stays in front, the way back counts as a gesture too."}}
   ],
   "sources": [
@@ -61,6 +61,6 @@
   "review": {
     "state": "checked",
     "date": "2026-12-31",
-    "open": "The page names 2.2 mA for the whole unit, less than the sheet names for the chip alone, so the sheet is used. The interrupt pin is not on the plug; a program has to ask again and again. Which direction is called up depends on the library."
+    "open": "The page names 2.2 mA for the whole unit, less than the sheet names for the chip alone, so the sheet is used. The interrupt pin is not on the plug; a program has to ask again and again. Which direction is called up depends on the library. On the photo of the maker with the socket at the bottom the window of the light is at the left and the lens at the right; the direction figure of the data sheet V1.2 gives the rest."
   }
 }

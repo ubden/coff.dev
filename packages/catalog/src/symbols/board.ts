@@ -13,11 +13,12 @@ export const LED_COLORS = {
   yellow: '#ffc531',
   orange: '#ff8a2a',
   white: '#f3f7ff',
+  violet: '#9a5bff',
 } as const;
 export type LedColor = keyof typeof LED_COLORS;
 
 export const ledMaterial = (c: LedColor): `led-${'red' | 'green' | 'blue' | 'yellow' | 'white'}` =>
-  c === 'orange' ? 'led-yellow' : `led-${c}`;
+  c === 'orange' ? 'led-yellow' : c === 'violet' ? 'led-blue' : `led-${c}`;
 
 /**
  * What switches a light on: "power" while the board is supplied, "pin:<id>" while that pin is high,

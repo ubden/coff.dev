@@ -1,14 +1,19 @@
-import { controlValue, isDevice, jobOf, limitOf, propOf, senseOf, shuntsOf, sliderOf, type Item, type Pin } from '@coff/catalog';
+import { chipsBeside, controlValue, isDevice, jobOf, limitOf, propOf, senseOf, shuntsOf, slidersOf, type Item, type Pin, type Text } from '@coff/catalog';
 import { buildChip, type Chip, type Socket, type Turn } from './chips.ts';
 import { OwnPins } from './own.ts';
-import { currentLimit, diodesOf, isCoupler, ledLimit, ledsOf, legsOf } from './circuit.ts';
+import { currentLimit, diodesOf, isCoupler, ledLimit, ledsOf } from './circuit.ts';
 import { earOf, type Ear, type Sound } from './ears.ts';
 import type { Fed } from './feed.ts';
 import { buttonsOf, resetsOf } from './grips.ts';
+import { blinking } from './flasher.ts';
 import { Block, Brake, Capacitor, Coil, Contact, Curve, junction, Line, Reader, Store, type Part } from './flow.ts';
+import { inCompany } from './company.ts';
+import { joinInfrared, type Eye } from './infrared.ts';
+import { lamp, lightKeys } from './lights.ts';
 import { clamp, Equations, Links } from './math.ts';
 import { buildNets, pinKey, type Net } from './nets.ts';
 import type { End, Items, Placed, Project } from './project.ts';
+import { Scanner, scans, type Frame } from './scan.ts';
 import { signalsOf, Signal, type Swing } from './signal.ts';
 import { overloadsOf, wireAmps, type Solved } from './solved.ts';
 import { broughtTo, pullOf, strayOf, type Pull } from './pull.ts';
@@ -46,6 +51,10 @@ export interface Hands {
   turned?: number;
   /** What there is around a sensor, see `senses` in the catalogue. What is not here is as usual. */
   sense?: Record<string, number>;
+  /** All pads or buttons of a sensor that are held at once, by their numbers. Without it that is the one in `sense`. */
+  fingers?: number[];
+  /** The person does not want to wait until a sensor is warm. */
+  warm?: true;
   /** Where a finger presses on a display: 0 to 1 from the left and from the top of the picture. */
   finger?: readonly [x: number, y: number];
   /** Pins of a board whose button is held down, which connects them to ground. */
@@ -216,6 +225,8 @@ interface State extends Flow {
 }
 /** Pulses in a second from which on a wave is worked out once and then counted. */
 const RUSH = 50_000;
+/** Seconds. A capacitor that a supply fills quicker than this counts as full at once. */
+const AT_ONCE = 1e-4;
 /** Number of states that are kept. */
 const STATES = 1024;
 
@@ -339,6 +350,10 @@ export class Bench {
   private readonly parts: Part[] = [];
   /** Capacitors and coils. */
   private readonly stores: Store[] = [];
+  /** Those that have to be followed step by step now. */
+  private live: readonly Store[] = [];
+  /** Capacitors right across a supply, with the line of that supply. */
+  private tied: readonly (readonly [Store, Line])[] = [];
   private coils = 0;
   /** Signal generators. */
   private readonly signals: Signal[] = [];
@@ -369,6 +384,7 @@ export class Bench {
   private readonly rods = new Map<string, () => boolean>();
   /** Chips that a person wrote. */
   private readonly owns = new Map<string, OwnPins>();
+  private readonly scanners = new Map<string, Scanner>();
   private readonly pulses = new Map<Line, Pulse & { on: boolean; begin: number; next: number; volts: number }>();
   /** Where an island of the circuit can have its zero, the first ones first. */
   private readonly zeros: number[] = [];
@@ -460,6 +476,17 @@ export class Bench {
     const wireEnds = new Set(project.wires.flatMap((w) => [pinKey(...w.from), pinKey(...w.to)]));
     for (const { placed, item } of this.present) if (!broken.has(placed.uid)) this.build(placed, item, wireEnds, off?.get(placed.uid) ?? 1);
     if (this.grounds.length) joinGrounds(this.grounds, this.parts, this.zeros, this.count, this.add, (n) => this.zeros.push(n));
+    this.eyes = this.dead ? [] : joinInfrared({
+      present: this.present.filter(({ placed }) => !broken.has(placed.uid)),
+      lamp: (uid, plus) => this.lights.get(pinKey(uid, plus)),
+      node: (uid, pin) => this.nodeOf(uid, pin),
+      add: (part) => this.add(part),
+      now: () => this.time,
+      sense: (uid, id) => this.sense(uid, id),
+      drive: (uid, pin, hand) => this.drive(uid, pin, hand),
+      volts: (plus, minus) => this.v[plus]! - this.v[minus]!,
+    });
+    this.chips.push(...this.eyes);
     if (tester) {
       const [a, b] = tester.ends;
       const [from, to] = [this.nodeOf(...a), b ? this.nodeOf(...b) : this.zeros[0]];
@@ -493,6 +520,8 @@ export class Bench {
     [this.flows, this.before] = [flow(), flow()];
     [this.slow, this.heavy] = [new Float64Array(all), new Float64Array(all)];
     if (earlier) this.inherit(earlier);
+    this.tied = this.stores.flatMap((c) => this.supplies.filter(({ part: { nodes: [a, b] } }) => c instanceof Capacitor && c.nodes.includes(a) && c.nodes.includes(b)).map(({ part }) => [c, part] as const));
+    this.live = this.stores;
     for (const s of this.signals) s.go(this.time);
     this.setHands(hands);
   }
@@ -513,9 +542,13 @@ export class Bench {
       const old = earlier.stores.find((o) => o.uid === s.uid && o.size === s.size && !passed.has(o));
       if (old) (passed.add(old), (s.charge = old.charge));
     }
+    for (const eye of this.eyes) {
+      const old = earlier.eye(eye.uid);
+      if (old) eye.follow(old);
+    }
     for (const c of this.chips) {
       const old = earlier.chips.find((o) => o.uid === c.uid && o.watch.length === c.watch.length);
-      if (!old) continue;
+      if (!old || !c.watch.length) continue;
       c.bits = [...old.bits];
       c.memory.splice(0, c.memory.length, ...old.memory);
       c.since = old.since;
@@ -535,6 +568,8 @@ export class Bench {
   private turns = 0;
   /** Chips that let a signal through, such as a 74HCT125, and which of their gates are open. */
   private readonly links: Chip[] = [];
+  /** Fuses with a wire that melts. */
+  private readonly fuses: Chip[] = [];
   private linked = '';
 
   /** The second up to which nothing changes by itself. Now: something has just changed. One that is over: something always moves. */
@@ -732,10 +767,11 @@ export class Bench {
   }
   private readonly plays = new Map<string, { uid: string; pin: string; steps: readonly (readonly [time: number, hand: PinHand | undefined])[]; at: number }>();
 
-  /** A part moves the sliding contact of its resistor: 0 at the end `low`, 1 at the end `high`. */
-  slide(uid: string, share: number): void {
-    if (this.slid.get(uid) === clamp(share)) return;
-    this.slid.set(uid, clamp(share));
+  /** A part moves a sliding contact of its resistors: 0 at the end `low`, 1 at the end `high`. `which`: the place of it in a part with several. */
+  slide(uid: string, share: number, which = 0): void {
+    const key = which ? `${uid} ${which}` : uid;
+    if (this.slid.get(key) === clamp(share)) return;
+    this.slid.set(key, clamp(share));
     this.setHands(this.hands);
   }
 
@@ -844,6 +880,8 @@ export class Bench {
 
   /** The pins of a chip that a person wrote. Undefined: it is broken, or its GND leads nowhere. */
   own = (uid: string): OwnPins | undefined => this.owns.get(uid);
+  /** What a chip lets its lights show that hang on its legs. Gives the milliamperes it sends through one of them while that is on. */
+  scan = (uid: string, frame: Frame): number | undefined => this.scanners.get(uid)?.show(frame);
 
   /** Coulombs that this pin of a supply has given since the circuit was put together. */
   drawn(uid: string, pin: string): number {
@@ -854,6 +892,20 @@ export class Bench {
   sense(uid: string, id: string): number {
     return this.hands.get(uid)?.sense?.[id] ?? this.usual.get(uid)?.get(id) ?? 0;
   }
+
+  /** All the buttons or pads of this sense that a person holds. */
+  fingers(uid: string, id: string): readonly number[] {
+    const { fingers } = this.hands.get(uid) ?? {};
+    return fingers?.length ? fingers : [this.sense(uid, id)];
+  }
+
+  /** Seconds until a sensor that was just switched on is warm. 0: it is, or it needs no time. */
+  cold = (uid: string): number => this.chips.find((c) => c.uid === uid && c.cold)?.cold!() ?? 0;
+  /** Why a part does not answer, if it knows. */
+  advice = (uid: string): Text | undefined => this.chips.find((c) => c.uid === uid && c.advice)?.advice;
+  /** What the receivers for remote controls have seen of the infrared lights on the desk. */
+  eye = (uid: string): Eye | undefined => this.eyes.find((e) => e.uid === uid);
+  private readonly eyes: readonly Eye[];
 
   /**
    * Pins that a signal at this pin reaches: over wires, resistors as they stand in signal lines, closed
@@ -884,6 +936,14 @@ export class Bench {
     return known;
   }
   private readonly reached = new Map<string, End[]>();
+  /** Whether another board can change what this pin reads. */
+  shared(uid: string, pin: string): boolean {
+    const key = pinKey(uid, pin);
+    let known = this.company.get(key);
+    if (known === undefined) this.company.set(key, (known = inCompany(this.nets, uid, pin)));
+    return known;
+  }
+  private readonly company = new Map<string, boolean>();
   private reachedAt = -1;
 
   /** Pins of the same part to which a signal goes on. */
@@ -966,18 +1026,23 @@ export class Bench {
       return;
     }
 
+    const gives = new Set<string>();
     for (const p of item.pins) {
       if (p.kind !== 'rail' || !wired(p.id)) continue;
       const set = p.adjustable;
-      const own = set && 'prop' in set ? propOf(item, placed.props, set.prop) : set ? set.volts : p.volts;
-      if (typeof own !== 'number') continue;
+      // A jumper that sits nowhere leaves the pin without a voltage.
+      const own = set && 'prop' in set ? Number(propOf(item, placed.props, set.prop)) : set ? set.volts : p.volts;
+      if (!own) continue;
       const base = set && 'pin' in set ? set.pin : ground?.id;
       if (!base) continue;
       const into = item.pins.find((o) => o.kind === 'supply');
       if (!into) {
         this.zeros.push(this.nodeOf(uid, base));
       }
-      if (this.dead) continue;
+      // Two pins of one line are one supply, as on a board. The one with the wire speaks for it.
+      const one = `${this.nodeOf(uid, p.id)} ${own}`;
+      if (this.dead || gives.has(one)) continue;
+      gives.add(one);
       if (!into) {
         const most = currentLimit({ placed, item, pin: p });
         if (most !== undefined) this.block(uid, [p.id, base], ([o, b]) => ((amps) => [-amps, amps])(regulated(own - (o! - b!), most / 1000))).ease = overCliff(own, most / 1000);
@@ -992,6 +1057,7 @@ export class Bench {
       }
       const less = limit('dropoutVolts') ?? 0;
       const least = limit('supplyVoltsMin') ?? 1;
+      const share = (limit('efficiencyPercent') ?? CONVERTS * 100) / 100;
       const off = p.enable !== undefined && wired(p.enable) ? p.enable : undefined;
       // Its own resistor holds the leg up while nothing else pulls at it.
       if (off) line(uid, into.id, off, ENABLE_OHMS);
@@ -1000,11 +1066,12 @@ export class Bench {
       this.block(uid, [into.id, base, p.id, ...(off ? [off] : [])], ([i, b, o, e]) => {
         const comes = i! - b!;
         const on = e === undefined ? 1 : clamp((e - b! - ENABLE_VOLTS / 2) / (ENABLE_VOLTS / 2));
-        // One that lifts gives up when too little comes in. Then, or switched off, its input reaches the output through its coil and a diode.
-        const makes = p.converts === 'up' ? Math.max(own * on * clamp((comes / least - 0.6) / 0.2), comes - THROUGH_VOLTS) : Math.min(own * on, Math.max(Math.min(0, comes), comes - less));
+        // A converter gives up when too little comes in. Of one that lifts, or that is switched off, the input then reaches the output through its coil and a diode.
+        const starts = clamp((comes / least - 0.6) / 0.2);
+        const makes = p.converts === 'up' ? Math.max(own * on * starts, comes - THROUGH_VOLTS) : Math.min(own * on * (p.converts ? starts : 1), Math.max(Math.min(0, comes), comes - less));
         const amps = regulated(b! + makes - o!);
         // It takes from its input what it gives. One that switches turns volts into amperes instead of heat.
-        const takes = p.converts ? amps * clamp((o! - b!) / (Math.max(1, comes) * CONVERTS), 0, p.converts === 'up' ? 20 : 1) : amps;
+        const takes = p.converts ? amps * clamp((o! - b!) / (Math.max(1, comes) * share), 0, p.converts === 'up' ? 20 : 1) : amps;
         return [takes, amps - takes, -amps, ...(off ? [0] : [])];
       });
     }
@@ -1014,17 +1081,16 @@ export class Bench {
     const passes = (limit('switchMilliampsMax') ?? 500) / 500;
 
     for (const [from, to, ohms] of item.resistors ?? []) line(uid, from, to, ohms);
-    const pairs = ledsOf(item);
-    const lamps = pairs.map((pair) => {
+    const keys = lightKeys(item);
+    const lamps = ledsOf(item).map((pair, i) => {
       const volts = ledLimit(item, 'forwardVolts', placed, pair) ?? 2;
       // Datasheets give the voltage of a small light at about 10 mA and that of a strong one at its full current.
       const full = (ledLimit(item, 'forwardMilliampsMax', placed, pair) ?? 30) / 1000;
       const amps = (limit('forwardMilliamps') ?? (full > 0.05 ? full * 1000 : 10)) / 1000;
       const ohms = (LED_OHMS * 0.01) / amps;
-      const part = this.diode(uid, ...pair, junction(volts - amps * ohms, amps, 0.05), ohms);
-      // The leg that only this light has stands for it.
-      const others = pairs.filter((o) => o !== pair).flatMap((o) => legsOf(item, o));
-      for (const id of legsOf(item, pair)) if (!others.includes(id)) this.lights.set(pinKey(uid, id), part);
+      const [a, k, name] = pair;
+      const part = item.works?.blinks ? this.diode(uid, a, k, blinking(item.works.blinks, () => this.shares.get(uid)?.() === 1), 0) : name === undefined ? this.diode(uid, a, k, junction(volts - amps * ohms, amps, 0.05), ohms) : this.diode(uid, a, k, lamp(volts - amps * ohms, amps, 0.05, ohms));
+      for (const id of keys[i]!) this.lights.set(pinKey(uid, id), part);
       return part;
     });
 
@@ -1038,7 +1104,8 @@ export class Bench {
         a.passes = 1 / Math.max(1, ohms * at);
         b.passes = 1 / Math.max(1, ohms * (1 - at));
       });
-      return;
+      // A screw on a board with a chip: the chip comes further down.
+      if (!item.works) return;
     }
     const coil = limit('coilOhms');
     const heard = earOf(item);
@@ -1064,7 +1131,7 @@ export class Bench {
       });
       // One whose behaviour is described moves its contacts by itself.
     } else if (isRelay(item)) void (item.works?.as === 'relays' || this.relay(uid, item, coil));
-    else if (item.contacts) {
+    else if (item.contacts && !isKnob(item)) {
       const lines = item.contacts.map((pair) => line(uid, ...pair, CONTACT_OHMS));
       this.follow.push(() => {
         const closed = closedOf(item, hand());
@@ -1074,19 +1141,20 @@ export class Bench {
 
     // The current that this one measures goes through a small resistor on it.
     for (const [plus, minus, ohms] of shuntsOf(item.works)) line(uid, plus, minus, ohms);
-    const slider = sliderOf(item.works);
-    if (slider) {
+    slidersOf(item.works).forEach((slider, which) => {
       const [above, below] = [line(uid, slider.high, slider.slide, slider.ohms), line(uid, slider.slide, slider.low, slider.ohms)];
       this.follow.push(() => {
-        const at = this.slid.get(uid) ?? 0.5;
+        const at = this.slid.get(which ? `${uid} ${which}` : uid) ?? 0.5;
         above.passes = 1 / Math.max(1, slider.ohms * (1 - at));
         below.passes = 1 / Math.max(1, slider.ohms * at);
       });
-    }
-    if (item.works && isDevice(item.works) && ground && !this.dead) {
-      const out = jobOf(item.works, 'out');
+    });
+    for (const { works } of item.also ? [item, ...chipsBeside(item)] : [item]) {
+      if (!works || !isDevice(works) || !ground || this.dead) continue;
+      const out = jobOf(works, 'out');
+      const own = scans(works) ? [...jobOf(works, 'digits'), ...jobOf(works, 'segments')] : [];
       // Its pins are open until the chip answers on them. Those of I2C are carried as whole messages.
-      if (!item.own) for (const p of item.pins) if (wired(p.id) && (out.includes(p.id) || p.kind === 'output' || (p.kind === 'io' && !item.i2c))) this.pin(uid, p.id, ground.id, 5);
+      if (!item.own) for (const p of item.pins) if (wired(p.id) && !this.pins.has(pinKey(uid, p.id)) && !own.includes(p.id) && (out.includes(p.id) || p.kind === 'output' || (p.kind === 'io' && !item.i2c))) this.pin(uid, p.id, ground.id, 5);
     }
     if (item.works?.as === 'signal') {
       for (const set of signalsOf(item, placed)) {
@@ -1108,6 +1176,8 @@ export class Bench {
         inner: () => (this.pulls.push(this.count), this.count++),
         now: () => this.time,
         sense: (id) => this.sense(uid, id),
+        held: (id) => this.fingers(uid, id),
+        warm: () => !!this.hands.get(uid)?.warm,
         follow: (moved) => void this.follow.push(moved),
         at: (node) => this.v[node]!,
         holds: (node) => this.mask()[node] === 1,
@@ -1120,8 +1190,15 @@ export class Bench {
       };
       let chip = buildChip(item.works, socket);
       if (item.own && ground) this.owns.set(uid, (chip = new OwnPins(socket, item.pins.find((p) => p.kind === 'supply' && wired(p.id))?.id, ground.id)));
+      else if (ground && scans(item.works)) this.scanners.set(uid, (chip = new Scanner(socket, item.pins.find((p) => p.kind === 'supply' && wired(p.id))?.id, ground.id, limit('supplyVoltsMin') ?? 4)));
       if (chip) this.chips.push(chip);
+      for (const other of chipsBeside(item)) {
+        const more = buildChip(other.works!, { ...socket, item: other });
+        if (more) this.chips.push(more);
+        if (more?.links) this.links.push(more);
+      }
       if (chip?.links) this.links.push(chip);
+      if (chip?.melted) this.fuses.push(chip);
       if (chip?.share) this.shares.set(uid, () => chip.share!());
       if (chip?.pulled) {
         this.rods.set(uid, () => chip.pulled!());
@@ -1207,7 +1284,7 @@ export class Bench {
     // What a servo takes depends on what it does.
     // The heater of a gas sensor takes the same all the time. Where its maker only gives the most, that is the number.
     const needs = item.works?.as.startsWith('servo') ? undefined : (limit('supplyMilliamps') ?? (item.works?.as === 'sensor' ? limit('supplyMilliampsPeak') : undefined));
-    if (item.works?.draws) return;
+    if (item.works?.draws || item.works?.blinks) return;
     if (item.category === 'motor' && item.pins.length === 2) {
       const top = limit('supplyVoltsMax');
       if (needs && top) line(uid, first!.id, second!.id, top / (needs / 1000));
@@ -1230,7 +1307,10 @@ export class Bench {
       else if (farads > 0) this.stores.push(this.add(new Capacitor(uid, [first.id, second.id], [this.nodeOf(uid, first.id), this.nodeOf(uid, second.id)], off * farads * unlike(uid))));
       return;
     }
-    const supply = item.pins.find((p) => p.kind === 'supply' && wired(p.id));
+    // The coils of a relay board can hang on a supply of their own.
+    const main = item.pins.find((p) => p.kind === 'supply' && wired(p.id));
+    const coils = main && item.works?.as === 'relays' ? item.pins.find((p) => p.id === jobOf(item.works!, 'power')[0] && wired(p.id) && this.nodeOf(uid, p.id) !== this.nodeOf(uid, main.id)) : undefined;
+    const supply = coils ?? main;
     if (supply && ground && !this.dead && (needs || (item.works && isDevice(item.works)))) {
       const least = limit('supplyVoltsMin') ?? 3;
       const load = { amps: (needs ?? 0) / 1000 };
@@ -1453,10 +1533,11 @@ export class Bench {
 
   /** Works out the very moment after something switched. Chips that answer switch again. */
   private jump(rest = false): void {
-    const steady = !this.stores.length && this.slope === Infinity;
+    if (this.tied.length) this.sort();
+    const steady = !this.live.length && this.slope === Infinity;
     const seen: string[] = [];
     for (let round = 0; ; round++) {
-      for (const s of this.stores) rest ? s.rest() : s.hold();
+      for (const s of this.live) rest ? s.rest() : s.hold();
       // Most jumps are over after a round or two, so circles are only looked for after that.
       const key = steady || round > 1 ? this.key() : '';
       const known = steady ? this.known.get(key) : undefined;
@@ -1484,8 +1565,18 @@ export class Bench {
     }
     for (const [c, until] of this.naps) if (!until) this.naps.delete(c);
     this.hold();
+    for (const [c] of this.tied) if (!this.live.includes(c)) c.take(this.v);
     this.sudden = false;
     this.soft = true;
+  }
+
+  /**
+   * Once it is full, a capacitor right across a supply follows it within microseconds. Nobody sees that, but a display that
+   * switches thousands of times in a second would have to be worked out in a dozen steps each time. An oscilloscope still shows it.
+   */
+  private sort(): void {
+    const rests = this.trace ? [] : this.tied.filter(([c, by]) => by.passes >= 1 && c.size < AT_ONCE * by.passes && Math.abs(Math.abs(c.charge) - Math.abs(by.volts)) <= 0.1 * Math.abs(by.volts) && !this.signals.some((s) => s.line === by));
+    this.live = this.stores.filter((s) => !rests.some(([c]) => c === s) || (s.rest(), false));
   }
 
   /** Everything that decides the voltages of a circuit without capacitors and coils. */
@@ -1643,7 +1734,7 @@ export class Bench {
       return;
     }
     const slowest = this.slope;
-    if (!this.stores.length && slowest === Infinity) {
+    if (!this.live.length && slowest === Infinity) {
       // Nothing moves between two edges.
       this.measure(most, false);
       this.hear(most);
@@ -1657,7 +1748,7 @@ export class Bench {
     let h = Math.min(this.step, most, slowest);
     let far = 0;
     for (let tries = 0; ; tries++) {
-      for (const s of this.stores) s.step(h, this.soft);
+      for (const s of this.live) s.step(h, this.soft);
       for (const s of this.signals) s.line.volts = s.at(this.time + h);
       // Where the circuit is about to flip over, a short step finds the moment faster than a long search.
       if (!this.settle(this.v, hurry && h > FLIP)) {
@@ -1668,7 +1759,7 @@ export class Bench {
       if (tries > 30 || h < 1e-10) break;
       // How far the capacitors and the coils are from where they were heading.
       far = 0;
-      for (const s of this.stores) {
+      for (const s of this.live) {
         const now = s.next(this.tried);
         far = Math.max(far, Math.min(Math.abs(now - s.charge - s.speed * h), 2 * Math.abs(now - s.charge)) / s.fine(now));
       }
@@ -1687,7 +1778,7 @@ export class Bench {
     const old = this.moved;
     old.set(this.v);
     this.accept();
-    for (const s of this.stores) s.take(this.v);
+    for (const s of this.live) s.take(this.v);
     this.measure(h, true, old);
     this.hear(h);
     this.time = h === most ? Math.min(end, edge) : this.time + h;
@@ -1760,7 +1851,7 @@ export class Bench {
    * it, all the others up to the next thing that happens are the same. False: there is nothing like that here.
    */
   private leap(end: number): boolean {
-    if (!this.pulses.size || this.stores.length || this.signals.length || this.ears.size) return false;
+    if (!this.pulses.size || this.live.length || this.signals.length || this.ears.size) return false;
     let stop = end;
     const quick: { hertz: number; on: boolean; begin: number; next: number }[] = [];
     for (const p of this.pulses.values()) {
@@ -1826,7 +1917,7 @@ export class Bench {
     }
     // Without anything that moves a short does not need time to show.
     const waits = this.pulses.size > 0 || this.plays.size > 0 || this.naps.size > 0 || this.signals.some((s) => s.shape !== 'flat') || this.chips.some((c) => c.alarm < Infinity);
-    if (!this.stores.length && !waits && !this.short && !this.lost) this.checkShort();
+    if (!this.live.length && !waits && !this.short && !this.lost) this.checkShort();
     this.still = !!this.short || this.lost || (!this.sudden && !waits && this.stores.every((s) => s.settled));
     return this.time - start;
   }
@@ -1841,7 +1932,9 @@ export class Bench {
       this.jump(true);
     }
     // A motor that runs up takes less and less, which lets its supply come up again.
-    for (let i = 0; i < SETTLES && !this.lost && this.chips.filter((c) => c.rest?.()).length; i++) this.jump(true);
+    // A fuse waits for that, or it would melt with the current of the first moment. Then one goes after the other.
+    const calm = (): boolean => !this.chips.filter((c) => !c.melted && c.rest?.()).length && !this.fuses.some((c) => c.rest?.());
+    for (let i = 0; i < SETTLES && !this.lost && !calm(); i++) this.jump(true);
     this.checkShort();
     return this.look();
   }
@@ -2060,6 +2153,10 @@ export class Bench {
     const warm = new Map([...heat].map(([uid, watts]) => [uid, share * watts + (1 - share) * (this.warm.get(uid) ?? watts)]));
     if (time) this.warm = warm;
     result.overloads = overloadsOf(this.present, result, (uid) => warm.get(uid) ?? 0);
+    for (const { uid, melted } of this.fuses) {
+      const gone = melted!();
+      if (gone) result.overloads.push({ kind: 'blown', uid, value: gone.amps * 1000, max: gone.rated * 1000 });
+    }
     meter.clear();
     this.held.fill(0);
     heavy.set(this.slow);

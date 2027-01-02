@@ -1,5 +1,6 @@
-import { jobOf, limitOf, propOf, type Item, type Text } from '@coff/catalog';
-import { currentLimit, diodesOf, ledLimit, ledsOf, legsOf } from './circuit.ts';
+import { jobOf, limitOf, propOf, suppliesOf, type Item, type Text } from '@coff/catalog';
+import { currentLimit, diodesOf, ledsOf } from './circuit.ts';
+import { hasNames, lightKeys, tooMuch } from './lights.ts';
 import { Equations } from './math.ts';
 import { buildNets, buildPieces, pinKey, type Net } from './nets.ts';
 import type { End, Items, Placed, Project } from './project.ts';
@@ -8,14 +9,18 @@ import type { End, Items, Placed, Project } from './project.ts';
  * `limited`: a supply that holds its current and lowers its voltage. `value` and `max` are the volts it gives and the ones it should.
  * `under` and `over`: an input of an amplifier is too near to ground or to the supply to be understood. `value` and `max` are its volts and where that begins.
  * `tripped`: a fuse that has got hot. `value` is what still flows, `max` what it holds.
+ * `blown`: a fuse whose wire has melted. `value` is what flowed then, `max` what it is made for.
+ * `weak`: a part whose supply is there but too low to work. `value` and `max` are the volts it gets and the ones it needs.
  * `cable`: a board takes more over its USB cable than the other end gives.
+ * `pulse`: a light that is on for a part of the time gets too much in that part.
  */
-export type Trouble = 'light' | 'pin' | 'rail' | 'heat' | 'switch' | 'volts' | 'coil' | 'limited' | 'under' | 'over' | 'cable' | 'tripped';
+export type Trouble = 'light' | 'pulse' | 'pin' | 'rail' | 'heat' | 'switch' | 'volts' | 'coil' | 'limited' | 'under' | 'over' | 'cable' | 'tripped' | 'blown' | 'weak';
 
 const t = (tr: string, en: string): Text => ({ tr, en });
 /** What is wrong and what to do. {0} is the pin, {1} and {2} are `value` and `max`. */
 export const OVERLOAD: Record<Trouble, Text> = {
   light: t('LED yanar: içinden {1} mA geçiyor, en çok {2} mA dayanır. Önüne direnç koy ya da direnci büyüt.', 'The LED burns out: {1} mA flow through it, it survives {2} mA. Put a resistor in front of it or use a larger one.'),
+  pulse: t('{0} ışığı sırası geldiğinde {1} mA alıyor, bu kadar kısa yanarken en çok {2} mA dayanır. Dirençleri büyüt.', 'Light {0} gets {1} mA when its turn comes; on for so short a time it survives {2} mA. Use larger resistors.'),
   pin: t('{0} pinine çok yük bindi: {1} mA, sınırı {2} mA.', 'Pin {0} carries too much: {1} mA, its limit is {2} mA.'),
   rail: t('{0} hattı yetmiyor: {1} mA isteniyor, en çok {2} mA verir.', 'The {0} line is too weak: {1} mA are needed, it gives {2} mA at most.'),
   heat: t('Fazla ısınıyor: {1} W, sınırı {2} W.', 'It gets too hot: {1} W, its limit is {2} W.'),
@@ -26,6 +31,8 @@ export const OVERLOAD: Record<Trouble, Text> = {
   over: t('{0} bacağında {1} V var. Bu çip orada en çok {2} V anlar, daha fazlasında sonucuna güvenilmez. Besleme gerilimini yükselt ya da girişi böl.', 'There are {1} V at {0}. This chip understands {2} V there at most; above that you cannot trust it. Raise the supply or divide the input.'),
   cable: t('Kart USB kablosundan {1} mA çekiyor, kaynağı en çok {2} mA verir. Çok akım isteyen parçayı ayrı bir pilden ya da adaptörden besle.', 'The board takes {1} mA over its USB cable, the other end gives {2} mA at most. Feed what needs that much from a battery or a supply of its own.'),
   tripped: t('Sigorta attı: {2} mA taşır, devre daha çoğunu istedi. Şimdi yalnız {1} mA geçiyor. Kısa devreyi gider ya da yükü azalt; gücü kesince soğur ve yeniden çalışır.', 'The fuse has tripped: it holds {2} mA, and the circuit wanted more. Only {1} mA flow now. Remove the short circuit or take some load away; without power it cools down and works again.'),
+  blown: t('Sigorta attı: {2} mA’lik tel {1} mA ile eridi. Önce nedenini gider, sonra yeni bir sigorta tak.', 'The fuse has blown: its wire is made for {2} mA and melted at {1} mA. First remove the cause, then put in a new fuse.'),
+  weak: t('Çalışmıyor: {0} ucuna {1} V geliyor, en az {2} V ister. Daha yüksek bir besleme bağla ya da beslemeye yük olan parçayı ayır.', 'It does not work: {0} gets {1} V and needs {2} V or more. Use a higher supply, or take the part away that pulls the supply down.'),
   limited: t('Akım sınırında: devre daha çok istiyor, bu yüzden {2} V yerine {1} V veriyor. Kısa devre yoksa sınırı büyüt.', 'At its current limit: the circuit wants more, so it gives {1} V instead of {2} V. If nothing is shorted, raise the limit.'),
 };
 
@@ -58,7 +65,7 @@ export interface Solved {
   most(uid: string, pin: string): number;
   /** Amperes from the first end of a wire to the second. */
   wire(id: string): number;
-  /** Amperes through one light of the item, by its plus leg or by its own minus leg. */
+  /** Amperes through one light of the item, by its name, by its plus leg or by its own minus leg. */
   light(uid: string, pin: string): number | undefined;
   /** Heat of an item. */
   watts(uid: string): number;
@@ -82,7 +89,7 @@ export function meanOf(list: readonly Solved[]): Solved {
   };
   const worst = new Map<string, Overload>();
   // Capacitors that fill ask a supply for a lot, but only for a moment. That harms nothing.
-  const lasts = (o: Overload) => o.kind !== 'rail' || list.filter((s) => s.overloads.some((x) => x.kind === 'rail' && x.uid === o.uid && x.pin === o.pin)).length >= list.length / 2;
+  const lasts = (o: Overload) => (o.kind !== 'rail' && o.kind !== 'weak') || list.filter((s) => s.overloads.some((x) => x.kind === o.kind && x.uid === o.uid && x.pin === o.pin)).length >= list.length / 2;
   for (const one of list.flatMap((s) => s.overloads)) {
     // Nothing gets hot in the moment of one pulse: what counts is the mean.
     const o = one.kind === 'heat' ? { ...one, value: mean((s) => s.watts(one.uid))! } : one;
@@ -114,10 +121,15 @@ export function overloadsOf(present: { placed: Placed; item: Item }[], solved: S
   for (const { placed, item } of present) {
     const { uid } = placed;
     const milliamps = (pin: string) => solved.most(uid, pin) * 1000;
-    for (const pair of ledsOf(item)) {
-      const pin = legsOf(item, pair).find((p) => solved.light(uid, p) !== undefined);
-      if (pin !== undefined) check('light', uid, milliamps(pin), ledLimit(item, 'forwardMilliampsMax', placed, pair), pin);
-    }
+    const lights = lightKeys(item);
+    const burning = ledsOf(item).flatMap((pair, i) => {
+      const pin = lights[i]!.find((p) => solved.light(uid, p) !== undefined);
+      const much = pin === undefined ? undefined : tooMuch(item, placed, pair, milliamps(pin) / TOLERATED, Math.abs(solved.light(uid, pin)!) * 1000);
+      return much ? [{ ...much, value: much.value * TOLERATED, uid, pin: pin! }] : [];
+    });
+    // Of many lights in rows and columns only the one that gets the most is worth a word.
+    if (hasNames(item) && burning.length) out.push(burning.reduce((a, b) => (b.value / b.max > a.value / a.max ? b : a)));
+    else out.push(...burning);
     const pairs = diodesOf(item);
     // A leg with several diodes carries the current of all of them. In a bridge every leg does, and its number holds for the whole.
     const alone = [...new Set(pairs.flat())].filter((id, _, all) => pairs.flat().filter((o) => o === id).length === 1 || all.every((o) => pairs.flat().filter((x) => x === o).length > 1));
@@ -155,9 +167,28 @@ export function overloadsOf(present: { placed: Placed; item: Item }[], solved: S
     const minus = plus && (item.pins.find((p) => p.kind === 'ground') ?? item.pins[1]);
     const [a, b] = [plus && solved.volts(uid, plus.id), minus && solved.volts(uid, minus.id)];
     if (a !== undefined && b !== undefined) check('volts', uid, Math.abs(a - b), top, plus!.id);
+    out.push(...tooWeak(item, placed, solved));
     if (item.works?.reach && a !== undefined && b !== undefined && a - b >= (limitOf(item, 'supplyVoltsMin', placed)?.value ?? 1)) out.push(...misheard(item, uid, solved, a, b));
   }
   return out;
+}
+
+/** Below this share of its lowest supply a chip stands still. */
+const STANDS = 0.85;
+/** From here on a pin has a supply at all. */
+const FED = 0.5;
+
+/** A supply that is there but does not reach what the chip needs. Lights and motors only get weaker, they have no such line. */
+function tooWeak(item: Item, placed: Placed, solved: Solved): Overload[] {
+  if (item.kind !== 'part' || !item.works || item.works.spins || item.works.blinks) return [];
+  const ground = item.pins.find((p) => p.kind === 'ground');
+  const zero = ground && solved.volts(placed.uid, ground.id);
+  if (zero === undefined) return [];
+  return [...suppliesOf(item).needed, ...item.pins.filter((p) => (p.ownSupply && p.limits?.supplyVoltsMin) || (item.works?.as === 'relays' && jobOf(item.works!, 'power').includes(p.id)))].flatMap((p) => {
+    const volts = (solved.volts(placed.uid, p.id) ?? zero) - zero;
+    const least = limitOf(item, 'supplyVoltsMin', { ...placed, pin: p })?.value ?? 0;
+    return volts > FED && volts < STANDS * least ? [{ kind: 'weak' as const, uid: placed.uid, pin: p.label ?? p.id, value: volts, max: least }] : [];
+  });
 }
 
 /** Inputs that an amplifier does not understand. A comparator is still right while one of the two is where it should be. */

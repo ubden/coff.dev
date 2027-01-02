@@ -1,0 +1,186 @@
+{
+ "id": "which-tone-is-higher",
+ "order": 921,
+ "minutes": 15,
+ "topic": "displays",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Hangi ses daha ince?",
+  "en": "Which tone is higher?"
+ },
+ "summary": {
+  "tr": "M5Stack Core iki ses çalar, hangisinin daha ince olduğunu tuşla söylersin. Her turda fark biraz daha küçülür.",
+  "en": "The M5Stack Core plays two tones and you tell with a key which one is higher. In each round they come closer together."
+ },
+ "project": {
+  "format": 1,
+  "name": "Which tone is higher?",
+  "items": [
+   {
+    "uid": "core",
+    "item": "m5stack/core-basic",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": []
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Her şey kutunun içinde",
+    "en": "Everything is in the box"
+   },
+   "text": {
+    "tr": "Ekran, hoparlör ve üç tuş kartın kendi üstündedir. Kablo gerekmez, yalnız USB'yi tak.",
+    "en": "The display, the speaker and the three keys are on the board itself. No wires: just plug in USB."
+   }
+  },
+  {
+   "title": {
+    "tr": "Dinle ve bas",
+    "en": "Listen and press"
+   },
+   "text": {
+    "tr": "Önce 1, sonra 2 çalar. Daha ince olanın tuşuna bas: soldaki 1, sağdaki 2. Ortadaki tuş ikisini bir daha çalar.",
+    "en": "First comes 1, then 2. Press the key of the higher one: the left key is 1, the right key is 2. The middle key plays both again."
+   },
+   "pins": [
+    [
+     "core",
+     "GPIO25"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Fark nasıl küçülür",
+    "en": "How the gap shrinks"
+   },
+   "text": {
+    "tr": "İlk turda sesler 120 Hz ayrıdır, son turda 8 Hz. 440 Hz'de yarım ses 26 Hz eder, yani son turlar bir piyanonun iki komşu tuşundan daha yakındır.",
+    "en": "In the first round the tones are 120 Hz apart, in the last one 8 Hz. At 440 Hz a semitone is 26 Hz, so the last rounds are closer than two neighbouring keys of a piano."
+   }
+  },
+  {
+   "title": {
+    "tr": "Tek kütüphane",
+    "en": "One library for all"
+   },
+   "text": {
+    "tr": "M5Unified hangi M5Stack kartında çalıştığını kendi bulur; ekranın ve hoparlörün pinlerini o bilir. M5.update() her turda tuşlara bakar, onsuz hiçbir tuş basılmış görünmez.",
+    "en": "M5Unified finds out by itself which board of M5Stack it runs on and knows the pins of its display and speaker. M5.update() looks at the keys in every round; without it no key ever seems pressed."
+   }
+  }
+ ],
+ "code": {
+  "tr": "#include <M5Unified.h>\n\n// İkinci ses birinciden kaç Hz ince? Eksi sayı: daha kalın.\nconst int STEPS[] = {120, -90, 60, -45, 30, 20, -12, 8};\nconst int ROUNDS = 8;\nint turn = 0;\nint points = 0;\n\nvoid big(const char *text, uint16_t colour) {\n  M5.Display.fillRect(0, 60, 320, 120, TFT_BLACK);\n  M5.Display.setTextColor(colour);\n  M5.Display.setTextDatum(middle_center);\n  M5.Display.drawString(text, 160, 120, &fonts::FreeSansBold24pt7b);\n}\n\nvoid play(const char *name, int hertz) {\n  big(name, TFT_CYAN);\n  M5.Speaker.tone(hertz, 400);\n  delay(500);\n}\n\nvoid listen() {\n  play(\"1\", 440);\n  play(\"2\", 440 + STEPS[turn]);\n  big(\"?\", TFT_WHITE);\n}\n\nvoid answer(bool second) {\n  bool right = second == (STEPS[turn] > 0);\n  if (right) points++;\n  big(right ? \"Evet\" : \"Hayir\", right ? TFT_GREEN : TFT_RED);\n  Serial.printf(\"Tur %d: %s, fark %d Hz\\n\", turn + 1, right ? \"evet\" : \"hayır\", abs(STEPS[turn]));\n  delay(700);\n\n  turn++;\n  if (turn == ROUNDS) {\n    char text[20];\n    sprintf(text, \"%d / %d\", points, ROUNDS);\n    big(text, TFT_YELLOW);\n    delay(4000);\n    turn = points = 0;\n  }\n  listen();\n}\n\nvoid setup() {\n  M5.begin();\n  Serial.begin(115200);\n  M5.Speaker.setVolume(100);\n  M5.Display.setTextColor(TFT_LIGHTGREY);\n  M5.Display.setTextDatum(top_center);\n  M5.Display.drawString(\"Hangisi daha ince?\", 160, 16, &fonts::FreeSans12pt7b);\n  M5.Display.setTextDatum(bottom_center);      // tuşların tam üstü\n  M5.Display.drawString(\"1\", 65, 236, &fonts::FreeSans12pt7b);\n  M5.Display.drawString(\"tekrar\", 160, 236, &fonts::FreeSans12pt7b);\n  M5.Display.drawString(\"2\", 255, 236, &fonts::FreeSans12pt7b);\n  listen();\n}\n\nvoid loop() {\n  M5.update();\n  if (M5.BtnA.wasPressed()) answer(false);\n  if (M5.BtnB.wasPressed()) listen();\n  if (M5.BtnC.wasPressed()) answer(true);\n  delay(5);\n}\n",
+  "en": "#include <M5Unified.h>\n\n// How many Hz is the second tone higher? Minus: it is lower.\nconst int STEPS[] = {120, -90, 60, -45, 30, 20, -12, 8};\nconst int ROUNDS = 8;\nint turn = 0;\nint points = 0;\n\nvoid big(const char *text, uint16_t colour) {\n  M5.Display.fillRect(0, 60, 320, 120, TFT_BLACK);\n  M5.Display.setTextColor(colour);\n  M5.Display.setTextDatum(middle_center);\n  M5.Display.drawString(text, 160, 120, &fonts::FreeSansBold24pt7b);\n}\n\nvoid play(const char *name, int hertz) {\n  big(name, TFT_CYAN);\n  M5.Speaker.tone(hertz, 400);\n  delay(500);\n}\n\nvoid listen() {\n  play(\"1\", 440);\n  play(\"2\", 440 + STEPS[turn]);\n  big(\"?\", TFT_WHITE);\n}\n\nvoid answer(bool second) {\n  bool right = second == (STEPS[turn] > 0);\n  if (right) points++;\n  big(right ? \"Yes\" : \"No\", right ? TFT_GREEN : TFT_RED);\n  Serial.printf(\"Round %d: %s, %d Hz apart\\n\", turn + 1, right ? \"yes\" : \"no\", abs(STEPS[turn]));\n  delay(700);\n\n  turn++;\n  if (turn == ROUNDS) {\n    char text[20];\n    sprintf(text, \"%d / %d\", points, ROUNDS);\n    big(text, TFT_YELLOW);\n    delay(4000);\n    turn = points = 0;\n  }\n  listen();\n}\n\nvoid setup() {\n  M5.begin();\n  Serial.begin(115200);\n  M5.Speaker.setVolume(100);\n  M5.Display.setTextColor(TFT_LIGHTGREY);\n  M5.Display.setTextDatum(top_center);\n  M5.Display.drawString(\"Which one is higher?\", 160, 16, &fonts::FreeSans12pt7b);\n  M5.Display.setTextDatum(bottom_center);      // right above the keys\n  M5.Display.drawString(\"1\", 65, 236, &fonts::FreeSans12pt7b);\n  M5.Display.drawString(\"again\", 160, 236, &fonts::FreeSans12pt7b);\n  M5.Display.drawString(\"2\", 255, 236, &fonts::FreeSans12pt7b);\n  listen();\n}\n\nvoid loop() {\n  M5.update();\n  if (M5.BtnA.wasPressed()) answer(false);\n  if (M5.BtnB.wasPressed()) listen();\n  if (M5.BtnC.wasPressed()) answer(true);\n  delay(5);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Oyunu ezberlememek için ne yaparsın?",
+    "en": "How do you keep players from learning the order by heart?"
+   },
+   "answer": {
+    "tr": "Yönü karta bırak: farkı random(2) ile artı ya da eksi yap.",
+    "en": "Let the board choose the direction: make the gap plus or minus with random(2)."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.6,
+   "sounds": {
+    "core": [
+     438,
+     442
+    ]
+   },
+   "drawn": {
+    "core": [
+     1,
+     8
+    ]
+   }
+  },
+  {
+   "run": 0.5,
+   "sounds": {
+    "core": [
+     556,
+     564
+    ]
+   }
+  },
+  {
+   "run": 0.5,
+   "sounds": {
+    "core": false
+   }
+  },
+  {
+   "hold": {
+    "core": {
+     "pressed": [
+      "GPIO38"
+     ]
+    }
+   },
+   "run": 0.1,
+   "sounds": {
+    "core": [
+     438,
+     442
+    ]
+   }
+  },
+  {
+   "hold": {
+    "core": {}
+   },
+   "run": 1,
+   "sounds": {
+    "core": false
+   }
+  },
+  {
+   "hold": {
+    "core": {
+     "pressed": [
+      "GPIO37"
+     ]
+    }
+   },
+   "run": 0.1,
+   "said": "Round 1: yes, 120 Hz apart",
+   "changed": [
+    "core"
+   ]
+  },
+  {
+   "hold": {
+    "core": {}
+   },
+   "run": 2,
+   "sounds": {
+    "core": false
+   }
+  },
+  {
+   "hold": {
+    "core": {
+     "pressed": [
+      "GPIO37"
+     ]
+    }
+   },
+   "run": 0.1,
+   "said": "Round 2: no, 90 Hz apart"
+  }
+ ]
+}

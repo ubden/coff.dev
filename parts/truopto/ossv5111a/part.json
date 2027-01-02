@@ -1,0 +1,43 @@
+{
+  "format": 1,
+  "id": "truopto/ossv5111a",
+  "kind": "part",
+  "brand": "TruOpto",
+  "name": "OSSV5111A",
+  "title": {"tr": "5 mm mor LED (OSSV5111A)", "en": "5 mm violet LED (OSSV5111A)"},
+  "category": "led",
+  "summary": {"tr": "405 nanometrelik gerçek mor ışık. Göz onu sönük görür, ama beyaz kâğıt, floresan kalem ve banknotların gizli işaretleri bu ışıkta parlar. Diğer LED'lerden daha yüksek gerilim ister.", "en": "Real violet light of 405 nanometres. The eye sees it as dim, but white paper, highlighter pens and the hidden marks on banknotes glow in it. It wants a higher voltage than other LEDs."},
+  "aliases": ["mor LED", "violet LED", "purple LED", "UV", "morötesi", "ultraviolet", "405 nm", "floresan", "sahte para", "money detector", "OSSV5111A", "55-1818", "5 mm", "ışık", "light"],
+  "size": [5.8, 12],
+  "pins": [
+    {"id": "A", "label": "+", "at": [1.63, 11.7], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Artı bacak. LED yeniyken uzun olan budur.", "en": "The plus leg. On a new LED it is the longer one."}, "source": "datasheet"}, {"level": "danger", "text": {"tr": "LED'i dirençsiz bağlama. Fazla akım onu bozar.", "en": "Never connect the LED without a resistor. Too much current destroys it."}, "source": "datasheet"}]},
+    {"id": "K", "label": "−", "at": [4.17, 11.7], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Eksi bacak. LED yeniyken kısa olan budur ve gövdenin düz kenarı bu taraftadır.", "en": "The minus leg. On a new LED it is the shorter one, and the flat edge of the body is on this side."}, "source": "datasheet"}]}
+  ],
+  "leds": [["A", "K"]],
+  "drawing": [
+    {"use": "leg", "at": [1.63, 4.4], "to": [-0.75, 2.4]},
+    {"use": "leg", "at": [0.88, 6.8], "to": [0, 1.8]},
+    {"use": "leg", "at": [0.88, 8.6], "to": [0.75, 1.1]},
+    {"use": "leg", "at": [1.63, 9.7], "to": [0, 2]},
+    {"use": "leg", "at": [4.17, 4.4], "to": [0, 7.3]},
+    {"use": "led", "id": "lens", "at": [2.9, 2.9], "color": "violet", "title": {"tr": "Işık veren gövde", "en": "Lamp body"}, "info": {"tr": "Gövdesi aslında renksizdir, mor yalnız ışığın rengidir. Işığını 15 derecelik dar bir koni içinde yayar.", "en": "The body itself is colourless, only the light is violet. It spreads its light in a narrow cone of 15 degrees."}}
+  ],
+  "limits": {
+    "forwardVolts": {"value": 3.4, "source": "datasheet", "where": "page 1, Electrical - Optical characteristics, DC forward voltage at 20 mA, typical (2.8 to 4.0 V)", "when": {"tr": "Tipik değer, 20 mA'de. Tek tek LED'lerde 2,8 ile 4,0 V arasında değişir.", "en": "Typical value at 20 mA. Single LEDs lie between 2.8 and 4.0 V."}},
+    "forwardMilliamps": {"value": 20, "source": "datasheet", "where": "page 1, forward voltage measured at IF = 20 mA", "when": {"tr": "LED gerilimi bu akımda ölçülmüştür.", "en": "The LED voltage was measured at this current."}},
+    "forwardMilliampsMax": {"value": 30, "source": "datasheet", "where": "page 1, Absolute maximum rating, DC forward current", "when": {"tr": "Kesin üst sınırdır, 25 °C'de, sürekli yanarken.", "en": "The absolute upper edge at 25 °C while it is on all the time."}},
+    "pulseMilliampsMax": {"value": 100, "source": "datasheet", "where": "page 1, Absolute maximum rating, pulse forward current, width at most 10 ms, duty at most 1/10", "when": {"tr": "Kesin üst sınırdır: en çok 10 milisaniyelik darbelerde, zamanın en çok onda birinde.", "en": "The absolute upper edge: in pulses of at most 10 milliseconds and at most a tenth of the time."}},
+    "reverseVoltsMax": {"value": 5, "source": "datasheet", "where": "page 1, Absolute maximum rating, reverse voltage", "when": {"tr": "Kesin üst sınırdır, 25 °C'de.", "en": "The absolute upper edge at 25 °C."}}
+  },
+  "guide": [
+    {"text": {"tr": "Uzun bacak artı, kısa bacak eksidir. Gövdenin düz kenarı eksi taraftadır.", "en": "The long leg is plus, the short leg is minus. The flat edge of the body is on the minus side."}, "pins": ["A", "K"]},
+    {"text": {"tr": "Kartın pini → 150 Ω → uzun bacak, kısa bacak → GND. 5 V'ta (5 − 3,4) ÷ 150 = yaklaşık 11 mA geçer.", "en": "Board pin → 150 Ω → long leg, short leg → GND. At 5 V about (5 − 3.4) ÷ 150 = 11 mA flows."}, "pins": ["A", "K"]},
+    {"text": {"tr": "3,3 V'luk kartla yanmaz ya da çok sönük yanar: kendisi 3,4 V ister. 5 V'tan besle ve bir NPN transistörle aç.", "en": "With a 3.3 V board it stays dark or very dim: it needs 3.4 V itself. Feed it from 5 V and switch it with an NPN transistor."}, "pins": ["A", "K"]},
+    {"text": {"tr": "Işığın içine doğrudan bakma ve kimsenin gözüne tutma. Göz bu rengi sönük görür, ama ışık göründüğünden güçlüdür.", "en": "Do not look straight into the light and never point it at the eyes of others. The eye sees this colour as dim, but the light is stronger than it looks."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "OSSV5111A 5 mm high brightness violet LED, TruOpto, product sheet for order code 55-1818", "url": "https://static.rapidonline.com/pdf/55-1818.pdf", "accessed": "2027-01-02"}
+  ],
+  "drawingSource": "TruOpto product sheet, page 1: lens 5 mm, ring 5.9 mm (drawn 5.8 mm), 8.7 mm long, legs 2.54 mm apart, flat side at the shorter leg. The legs are drawn shorter than they are; the kink stands for the longer leg. The real body is clear; here it is drawn in the colour of its light. Drawn from scratch.",
+  "review": {"state": "checked", "date": "2027-01-02", "open": "The sheet names money detectors as a use. That the eye sees 405 nm as dim and the warning about looking into the light are general knowledge, not from the sheet."}
+}

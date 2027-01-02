@@ -1,0 +1,356 @@
+{
+ "id": "washing-weather",
+ "order": 939,
+ "minutes": 30,
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Çamaşır havası",
+  "en": "Washing weather"
+ },
+ "summary": {
+  "tr": "Tek modüldeki iki sensör birlikte karar verir: yeşil ışıkta çamaşırı as, kırmızıda topla.",
+  "en": "Two sensors on one small board decide together: hang out the washing at green, take it in at red."
+ },
+ "project": {
+  "format": 1,
+  "name": "Washing weather",
+  "items": [
+   {
+    "uid": "esp",
+    "item": "espressif/esp32-devkitc-v4",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     51.9,
+     0.05
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "air",
+    "item": "generic/aht20-bmp280",
+    "at": [
+     111.05,
+     -0.37
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     64.09,
+     37.33
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 220
+    }
+   },
+   {
+    "uid": "green",
+    "item": "generic/led-5mm",
+    "at": [
+     73.22,
+     19.31
+    ],
+    "rot": 0,
+    "props": {
+     "color": "green"
+    }
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     89.49,
+     37.33
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 220
+    }
+   },
+   {
+    "uid": "red",
+    "item": "generic/led-5mm",
+    "at": [
+     98.62,
+     19.31
+    ],
+    "rot": 0,
+    "props": {
+     "color": "red"
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "esp",
+     "3V3"
+    ],
+    "to": [
+     "bb",
+     "i24"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "esp",
+     "GPIO21"
+    ],
+    "to": [
+     "bb",
+     "h25"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "esp",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "i26"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "esp",
+     "GPIO22"
+    ],
+    "to": [
+     "bb",
+     "h27"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "esp",
+     "GPIO17"
+    ],
+    "to": [
+     "bb",
+     "a4"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "esp",
+     "GPIO16"
+    ],
+    "to": [
+     "bb",
+     "a14"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "a9"
+    ],
+    "to": [
+     "bb",
+     "L-7"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "a19"
+    ],
+    "to": [
+     "bb",
+     "L-16"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "esp",
+     "GND3"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Modülü tak",
+    "en": "Put in the module"
+   },
+   "text": {
+    "tr": "Bu küçük kartta iki çip var. AHT20 sıcaklığı ve nemi, BMP280 hava basıncını ölçer. İkisi aynı iki kabloyu paylaşır; adresleri farklı olduğu için karışmazlar: 0x38 ve 0x77.",
+    "en": "There are two chips on this small board. The AHT20 measures warmth and moisture, the BMP280 the pressure of the air. They share the same two wires and do not get mixed up, because their addresses differ: 0x38 and 0x77."
+   },
+   "pins": [
+    [
+     "air",
+     "VDD"
+    ],
+    [
+     "air",
+     "SDA"
+    ],
+    [
+     "air",
+     "GND"
+    ],
+    [
+     "air",
+     "SCL"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "İki ışığı tak",
+    "en": "Put in the two lights"
+   },
+   "text": {
+    "tr": "Yeşil LED \"as\", kırmızı LED \"topla\" demek. İkisi de sönükse hava kurutmaya uygun değildir.",
+    "en": "The green LED means \"hang it out\", the red one \"take it in\". With both of them dark the air is no good for drying."
+   },
+   "pins": [
+    [
+     "green",
+     "A"
+    ],
+    [
+     "red",
+     "A"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Evinin yüksekliğini yaz",
+    "en": "Write how high you live"
+   },
+   "text": {
+    "tr": "Yukarı çıktıkça basınç düşer. HOME yerine bulunduğun yerin denizden yüksekliğini yaz, yoksa dağ köyünde hep yağmur bekler.",
+    "en": "The higher you live, the lower the pressure. Put the height of your place above the sea into HOME, otherwise a village in the mountains always expects rain."
+   },
+   "pins": [
+    [
+     "esp",
+     "GPIO21"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Havayı değiştir",
+    "en": "Change the weather"
+   },
+   "text": {
+    "tr": "Programı çalıştır, modüle tıkla ve kaydırıcıları oynat. Hava ne kadar kuruysa içine o kadar su daha sığar ve çamaşır o kadar çabuk kurur.",
+    "en": "Run the program, click the module and move the sliders. The drier the air, the more water still fits into it, and the sooner the washing dries."
+   },
+   "pins": [
+    [
+     "air",
+     "SCL"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <Wire.h>\n#include <Adafruit_AHTX0.h>\n#include <Adafruit_BMP280.h>\n\nconst int GREEN = 17;\nconst int RED = 16;\nconst float HOME = 0;        // evinin denizden yüksekliği, metre\n\nAdafruit_AHTX0 air;          // sıcaklık ve nem\nAdafruit_BMP280 barometer;   // hava basıncı\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(GREEN, OUTPUT);\n  pinMode(RED, OUTPUT);\n  if (!air.begin() || !barometer.begin(0x77)) {\n    Serial.println(\"Sensörler yanıt vermiyor\");\n    while (true) delay(100);\n  }\n}\n\nvoid loop() {\n  sensors_event_t moisture, warmth;\n  air.getEvent(&moisture, &warmth);\n  float t = warmth.temperature;\n  float most = 6.112 * exp(17.62 * t / (243.12 + t));              // bu havanın alabileceği en çok su buharı, hPa\n  float room = most * (1 - moisture.relative_humidity / 100);      // daha sığacak olan\n  float pressure = barometer.readPressure() / 100;\n  pressure = pressure / pow(1 - HOME / 44330, 5.255);              // deniz kıyısında olsaydı\n\n  bool rain = pressure < 1005;\n  bool dry = room > 8;       // 20 derecede yaklaşık %65 nem\n  digitalWrite(RED, rain);\n  digitalWrite(GREEN, dry && !rain);\n\n  Serial.print(\"Yer: \");\n  Serial.print(room, 1);\n  Serial.print(\"  Basınç: \");\n  Serial.println(pressure, 0);\n  delay(1000);\n}\n",
+  "en": "#include <Wire.h>\n#include <Adafruit_AHTX0.h>\n#include <Adafruit_BMP280.h>\n\nconst int GREEN = 17;\nconst int RED = 16;\nconst float HOME = 0;        // height of your home above the sea, in metres\n\nAdafruit_AHTX0 air;          // warmth and moisture\nAdafruit_BMP280 barometer;   // pressure of the air\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(GREEN, OUTPUT);\n  pinMode(RED, OUTPUT);\n  if (!air.begin() || !barometer.begin(0x77)) {\n    Serial.println(\"The sensors do not answer\");\n    while (true) delay(100);\n  }\n}\n\nvoid loop() {\n  sensors_event_t moisture, warmth;\n  air.getEvent(&moisture, &warmth);\n  float t = warmth.temperature;\n  float most = 6.112 * exp(17.62 * t / (243.12 + t));              // the most water vapour this air can hold, in hPa\n  float room = most * (1 - moisture.relative_humidity / 100);      // what still fits in\n  float pressure = barometer.readPressure() / 100;\n  pressure = pressure / pow(1 - HOME / 44330, 5.255);              // as it would be at the sea\n\n  bool rain = pressure < 1005;\n  bool dry = room > 8;       // about 65 % moisture at 20 degrees\n  digitalWrite(RED, rain);\n  digitalWrite(GREEN, dry && !rain);\n\n  Serial.print(\"Room: \");\n  Serial.print(room, 1);\n  Serial.print(\"  Pressure: \");\n  Serial.println(pressure, 0);\n  delay(1000);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Aynı nemde, sıcak günde çamaşır neden daha çabuk kurur?",
+    "en": "Why does washing dry sooner on a warm day with the same moisture?"
+   },
+   "answer": {
+    "tr": "Sıcak hava daha çok su buharı alabilir. %50 nemde bile 30 derecede, 10 derecedekinin üç katından çok yer vardır.",
+    "en": "Warm air can take in more water vapour. At 50 % moisture there is more than three times as much room at 30 degrees as at 10 degrees."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "air": {
+     "sense": {
+      "celsius": 25,
+      "humidity": 40,
+      "hectopascal": 1018
+     }
+    }
+   },
+   "run": 2.5,
+   "said": "Room: 19.0  Pressure: 1018",
+   "lit": {
+    "green": true,
+    "red": false
+   }
+  },
+  {
+   "hold": {
+    "air": {
+     "sense": {
+      "celsius": 25,
+      "humidity": 90,
+      "hectopascal": 1018
+     }
+    }
+   },
+   "run": 2.2,
+   "said": "Room: 3.2  Pressure: 1018",
+   "lit": {
+    "green": false,
+    "red": false
+   }
+  },
+  {
+   "hold": {
+    "air": {
+     "sense": {
+      "celsius": 25,
+      "humidity": 40,
+      "hectopascal": 998
+     }
+    }
+   },
+   "run": 2.2,
+   "said": "Room: 19.0  Pressure: 998",
+   "lit": {
+    "green": false,
+    "red": true
+   }
+  }
+ ]
+}

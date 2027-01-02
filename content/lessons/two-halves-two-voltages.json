@@ -1,0 +1,399 @@
+{
+ "id": "two-halves-two-voltages",
+ "order": 942,
+ "minutes": 30,
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Bir breadboard, iki gerilim",
+  "en": "One breadboard, two voltages"
+ },
+ "summary": {
+  "tr": "Uzun breadboard'un güç hattı ortada kesiktir. Sol yarı ışıklara 5 V, sağ yarı sensöre 3,3 V verir.",
+  "en": "The power line of a long breadboard is cut in the middle. The left half gives 5 V to the lights, the right half 3.3 V to the sensor."
+ },
+ "project": {
+  "format": 1,
+  "name": "One breadboard, two voltages",
+  "items": [
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "sparkfun/breadboard-full-size",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "sensor",
+    "item": "analog-devices/tmp36gt9z",
+    "at": [
+     200.72,
+     18.75
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "lights",
+    "item": "adafruit/neopixel-stick-8",
+    "at": [
+     111.95,
+     69.79
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "uno",
+     "5V"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "uno",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "uno",
+     "3V3"
+    ],
+    "to": [
+     "bb",
+     "L+27"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "L-25"
+    ],
+    "to": [
+     "bb",
+     "L-26"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "L+10"
+    ],
+    "to": [
+     "lights",
+     "5V"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "L-9"
+    ],
+    "to": [
+     "lights",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "uno",
+     "A5"
+    ],
+    "to": [
+     "lights",
+     "DIN"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "a44"
+    ],
+    "to": [
+     "bb",
+     "L+36"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "a46"
+    ],
+    "to": [
+     "bb",
+     "L-37"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "uno",
+     "AREF"
+    ],
+    "to": [
+     "bb",
+     "R+27"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "L+49"
+    ],
+    "to": [
+     "bb",
+     "R+49"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "uno",
+     "A0"
+    ],
+    "to": [
+     "bb",
+     "b45"
+    ],
+    "color": "yellow"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Kesiği bul",
+    "en": "Find the cut"
+   },
+   "text": {
+    "tr": "Breadboard'un kırmızı ve mavi çizgisi ortada biter. Çizgi nerede bitiyorsa altındaki metal de orada biter: iki yarı birbirine bağlı değildir.",
+    "en": "The red and the blue line of the breadboard end in the middle. Where the line ends, the metal below ends too: the two halves are not connected."
+   },
+   "pins": [
+    [
+     "bb",
+     "L+25"
+    ],
+    [
+     "bb",
+     "L+26"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "İki gerilimi ver",
+    "en": "Give the two voltages"
+   },
+   "text": {
+    "tr": "Sol yarıya 5 V, sağ yarıya 3,3 V gelir. Hat kesik olmasaydı bu iki kablo birbirine değer, kartı zorlardı.",
+    "en": "5 V goes to the left half and 3.3 V to the right one. If the line were not cut, these two wires would meet and strain the board."
+   },
+   "pins": [
+    [
+     "uno",
+     "5V"
+    ],
+    [
+     "uno",
+     "3V3"
+    ],
+    [
+     "bb",
+     "L+1"
+    ],
+    [
+     "bb",
+     "L+27"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Eksi hattı birleştir",
+    "en": "Join the minus line"
+   },
+   "text": {
+    "tr": "Kısa siyah kablo iki yarının eksisini birleştirir. Sıfır noktası ortak olmazsa sensörün gerilimi ölçülemez.",
+    "en": "The short black wire joins the minus of both halves. Without a common zero nobody can measure the voltage of the sensor."
+   },
+   "pins": [
+    [
+     "bb",
+     "L-25"
+    ],
+    [
+     "bb",
+     "L-26"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Sensörü ve ölçüyü bağla",
+    "en": "Connect the sensor and the ruler"
+   },
+   "text": {
+    "tr": "TMP36 her derecede 10 mV verir. AREF pini karta \"en büyük değer 3,3 V\" der. Böylece ışıklar 5 V'u oynatsa da ölçüm değişmez.",
+    "en": "The TMP36 gives 10 mV for each degree. The AREF pin tells the board \"3.3 V is the largest value\". So the measurement stays the same even when the lights make the 5 V sag."
+   },
+   "pins": [
+    [
+     "sensor",
+     "+VS"
+    ],
+    [
+     "sensor",
+     "VOUT"
+    ],
+    [
+     "uno",
+     "AREF"
+    ],
+    [
+     "uno",
+     "A0"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Işıkları bağla",
+    "en": "Connect the lights"
+   },
+   "text": {
+    "tr": "Işıkların sinyali A5'ten gelir; analog pinler sıradan birer çıkış da olabilir. Sensöre tıkla ve ısıt: 16 dereceden sonra her 2 derecede bir ışık daha yanar.",
+    "en": "The signal for the lights comes from A5; analog pins can be ordinary outputs too. Click the sensor and warm it up: above 16 degrees one more light comes on every 2 degrees."
+   },
+   "pins": [
+    [
+     "lights",
+     "5V"
+    ],
+    [
+     "lights",
+     "DIN"
+    ],
+    [
+     "uno",
+     "A5"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <Adafruit_NeoPixel.h>\n\nconst int COUNT = 8;\nAdafruit_NeoPixel lights(COUNT, A5, NEO_GRB + NEO_KHZ800);\n\nvoid setup() {\n  analogReference(EXTERNAL);         // en büyük değer AREF pinindeki 3,3 V olsun\n  Serial.begin(9600);\n  lights.begin();\n  lights.setBrightness(40);\n}\n\nvoid loop() {\n  float volts = analogRead(A0) * 3.3 / 1024;\n  float degrees = (volts - 0.5) * 100;\n  int lit = constrain((degrees - 14) / 2, 0, COUNT);\n\n  lights.clear();\n  for (int i = 0; i < lit; i++) {\n    lights.setPixelColor(i, lights.Color(i * 36, 40, 255 - i * 36));  // maviden kırmızıya\n  }\n  lights.show();\n\n  Serial.println(degrees, 1);\n  delay(500);\n}\n",
+  "en": "#include <Adafruit_NeoPixel.h>\n\nconst int COUNT = 8;\nAdafruit_NeoPixel lights(COUNT, A5, NEO_GRB + NEO_KHZ800);\n\nvoid setup() {\n  analogReference(EXTERNAL);         // the largest value is the 3.3 V at the AREF pin\n  Serial.begin(9600);\n  lights.begin();\n  lights.setBrightness(40);\n}\n\nvoid loop() {\n  float volts = analogRead(A0) * 3.3 / 1024;\n  float degrees = (volts - 0.5) * 100;\n  int lit = constrain((degrees - 14) / 2, 0, COUNT);\n\n  lights.clear();\n  for (int i = 0; i < lit; i++) {\n    lights.setPixelColor(i, lights.Color(i * 36, 40, 255 - i * 36));  // from blue to red\n  }\n  lights.show();\n\n  Serial.println(degrees, 1);\n  delay(500);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Bütün breadboard'da 5 V istersen ne yaparsın?",
+    "en": "What do you do if you want 5 V on the whole breadboard?"
+   },
+   "answer": {
+    "tr": "3,3 V kablosunu çıkarır, kırmızı hattın iki yarısını da kısa bir kabloyla birleştirirsin.",
+    "en": "Take out the 3.3 V wire and join the two halves of the red line with a short wire as well."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "sensor": {
+     "sense": {
+      "celsius": 25
+     }
+    }
+   },
+   "run": 0.8,
+   "said": "24.",
+   "volts": {
+    "sensor.+VS": [
+     3.2,
+     3.35
+    ],
+    "lights.5V": [
+     4.6,
+     5.1
+    ],
+    "sensor.VOUT": [
+     0.74,
+     0.76
+    ]
+   },
+   "lit": {
+    "lights.4": true,
+    "lights.5": false
+   }
+  },
+  {
+   "hold": {
+    "sensor": {
+     "sense": {
+      "celsius": 31
+     }
+    }
+   },
+   "run": 1,
+   "said": "30.",
+   "lit": {
+    "lights.0": true,
+    "lights.7": true
+   }
+  },
+  {
+   "hold": {
+    "sensor": {
+     "sense": {
+      "celsius": 10
+     }
+    }
+   },
+   "run": 1,
+   "lit": {
+    "lights.0": false
+   }
+  }
+ ]
+}

@@ -1,0 +1,336 @@
+{
+ "id": "lamp-with-a-menu",
+ "order": 924,
+ "minutes": 25,
+ "topic": "light",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Menüsü olan lamba",
+  "en": "A lamp with a menu"
+ },
+ "summary": {
+  "tr": "Üç tuş ve bir ekranla 37 ışıklı bir panelin rengini, parlaklığını ve kaç dakika yanacağını seç.",
+  "en": "Pick the colour, the brightness and the minutes of a panel with 37 lights, with three keys and a display."
+ },
+ "project": {
+  "format": 1,
+  "name": "A lamp with a menu",
+  "items": [
+   {
+    "uid": "core",
+    "item": "m5stack/core-basic",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "panel",
+    "item": "m5stack/unit-neohex",
+    "at": [
+     115.08,
+     -5.46
+    ],
+    "rot": 180
+   },
+   {
+    "uid": "power",
+    "item": "generic/battery-aa-3",
+    "at": [
+     94.33,
+     55.54
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "core",
+     "GPIO26"
+    ],
+    "to": [
+     "panel",
+     "IN"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "core",
+     "GND"
+    ],
+    "to": [
+     "panel",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "power",
+     "-"
+    ],
+    "to": [
+     "panel",
+     "GND2"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "power",
+     "+"
+    ],
+    "to": [
+     "panel",
+     "5V2"
+    ],
+    "color": "red"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Paneli bağla",
+    "en": "Connect the panel"
+   },
+   "text": {
+    "tr": "IN GPIO26'ya, GND GND'ye gider. Core'un yanındaki Grove yuvasının pinleri (21 ve 22) kutunun içinde güç çipine de gider, bu yüzden ışık verisi için boş bir pin seçtik.",
+    "en": "IN goes to GPIO26 and GND to GND. The pins of the Grove socket of the Core (21 and 22) also lead to the power chip inside the box, so we took a free pin for the lights."
+   },
+   "pins": [
+    [
+     "panel",
+     "GND"
+    ],
+    [
+     "panel",
+     "IN"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Üç tuş yeter",
+    "en": "Three keys will do"
+   },
+   "text": {
+    "tr": "Soldaki tuş bir satır aşağı iner, ortadaki değeri azaltır, sağdaki artırır. Son satırdan sonra yine ilk satır gelir.",
+    "en": "The left key goes one line down, the middle key takes the value back, the right key moves it on. After the last line comes the first one again."
+   }
+  },
+  {
+   "title": {
+    "tr": "Basılı tut, aksın",
+    "en": "Hold it and it runs"
+   },
+   "text": {
+    "tr": "wasPressed() bir basışı bir kez sayar. Parmağını yarım saniye tutarsan pressedFor() değeri kendiliğinden ilerletir.",
+    "en": "wasPressed() counts one press once. Hold your finger down for half a second and pressedFor() lets the value run by itself."
+   }
+  },
+  {
+   "title": {
+    "tr": "Işığın kendi pili",
+    "en": "Batteries for the lights"
+   },
+   "text": {
+    "tr": "37 ışık tam beyazda 0,6 A'e yakın çeker. Core'un 5V pini bunu veremez, bu yüzden panele üç pil bağladık. Pilin eksisi panelin GND'sinde Core ile birleşir.",
+    "en": "At full white 37 lights take almost 0.6 A. The 5V pin of the Core cannot give that, so three batteries feed the panel. Their minus meets the Core at GND of the panel."
+   },
+   "pins": [
+    [
+     "power",
+     "+"
+    ],
+    [
+     "power",
+     "-"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <M5Unified.h>\n#include <Adafruit_NeoPixel.h>\n\nconst unsigned long MINUTE = 1000;    // gerçek lambada 60000\nAdafruit_NeoPixel panel(37, 26, NEO_GRB + NEO_KHZ800);\n\n// Ekranın yazı tipinde ı, ş, ğ ve ü yok.\nconst char *COLOURS[] = {\"beyaz\", \"kirmizi\", \"yesil\", \"mavi\"};\nconst uint32_t LIGHT[] = {0xFFFFFF, 0xFF0000, 0x00FF00, 0x0000FF};\n\nstruct Line { const char *name; int value, most; };\nLine lines[] = {{\"Renk\", 0, 3}, {\"Parlaklik\", 5, 10}, {\"Sure\", 0, 3}};\nconst int MINUTES[] = {0, 1, 5, 15};\nint chosen = 0;\nunsigned long off = 0;                // sönme zamanı, 0: hep yanar\n\nString words(int i) {\n  int v = lines[i].value;\n  if (i == 0) return COLOURS[v];\n  if (i == 1) return String(v * 10) + \" %\";\n  return v == 0 ? String(\"hep acik\") : String(MINUTES[v]) + \" dk\";\n}\n\nvoid draw() {\n  auto &d = M5.Display;\n  d.startWrite();\n  for (int i = 0; i < 3; i++) {\n    int y = 44 + i * 50;\n    uint16_t back = i == chosen ? TFT_NAVY : TFT_BLACK;\n    d.fillRoundRect(8, y, 304, 44, 8, back);\n    d.setTextColor(TFT_WHITE, back);\n    d.setTextDatum(middle_left);\n    d.drawString(lines[i].name, 20, y + 22);\n    d.setTextDatum(middle_right);\n    d.drawString(words(i), 300, y + 22);\n  }\n  d.endWrite();\n}\n\nvoid light(bool on) {\n  panel.fill(on ? panel.gamma32(LIGHT[lines[0].value]) : 0);\n  panel.setBrightness(lines[1].value * 255 / 10);\n  panel.show();\n}\n\nvoid change(int by) {\n  Line &line = lines[chosen];\n  line.value = constrain(line.value + by, chosen == 1 ? 1 : 0, line.most);\n  int minutes = MINUTES[lines[2].value];\n  off = minutes ? millis() + minutes * MINUTE : 0;\n  Serial.printf(\"%s: %s\\n\", line.name, words(chosen).c_str());\n  draw();\n  light(true);\n}\n\n// Bir basış ya da basılı tutunca saniyede beş kez\nbool presses(m5::Button_Class &key) {\n  static unsigned long last = 0;\n  if (!key.wasPressed() && !(key.pressedFor(500) && millis() - last > 200)) return false;\n  last = millis();\n  return true;\n}\n\nvoid setup() {\n  M5.begin();\n  Serial.begin(115200);\n  panel.begin();\n  M5.Display.setFont(&fonts::FreeSans12pt7b);\n  M5.Display.setTextDatum(top_center);\n  M5.Display.drawString(\"Lamba\", 160, 10);\n  M5.Display.setTextDatum(bottom_center);\n  M5.Display.drawString(\"v\", 65, 236);\n  M5.Display.drawString(\"-\", 160, 236);\n  M5.Display.drawString(\"+\", 255, 236);\n  draw();\n  light(true);\n}\n\nvoid loop() {\n  M5.update();\n  if (M5.BtnA.wasPressed()) {\n    chosen = (chosen + 1) % 3;\n    draw();\n  }\n  if (presses(M5.BtnB)) change(-1);\n  if (presses(M5.BtnC)) change(1);\n  if (off && millis() > off) {\n    off = 0;\n    light(false);\n    Serial.println(\"Söndü\");\n  }\n  delay(5);\n}\n",
+  "en": "#include <M5Unified.h>\n#include <Adafruit_NeoPixel.h>\n\nconst unsigned long MINUTE = 1000;    // 60000 for a real lamp\nAdafruit_NeoPixel panel(37, 26, NEO_GRB + NEO_KHZ800);\n\n// The font of the display knows plain letters only.\nconst char *COLOURS[] = {\"white\", \"red\", \"green\", \"blue\"};\nconst uint32_t LIGHT[] = {0xFFFFFF, 0xFF0000, 0x00FF00, 0x0000FF};\n\nstruct Line { const char *name; int value, most; };\nLine lines[] = {{\"Colour\", 0, 3}, {\"Brightness\", 5, 10}, {\"Timer\", 0, 3}};\nconst int MINUTES[] = {0, 1, 5, 15};\nint chosen = 0;\nunsigned long off = 0;                // when it goes dark, 0: never\n\nString words(int i) {\n  int v = lines[i].value;\n  if (i == 0) return COLOURS[v];\n  if (i == 1) return String(v * 10) + \" %\";\n  return v == 0 ? String(\"always on\") : String(MINUTES[v]) + \" min\";\n}\n\nvoid draw() {\n  auto &d = M5.Display;\n  d.startWrite();\n  for (int i = 0; i < 3; i++) {\n    int y = 44 + i * 50;\n    uint16_t back = i == chosen ? TFT_NAVY : TFT_BLACK;\n    d.fillRoundRect(8, y, 304, 44, 8, back);\n    d.setTextColor(TFT_WHITE, back);\n    d.setTextDatum(middle_left);\n    d.drawString(lines[i].name, 20, y + 22);\n    d.setTextDatum(middle_right);\n    d.drawString(words(i), 300, y + 22);\n  }\n  d.endWrite();\n}\n\nvoid light(bool on) {\n  panel.fill(on ? panel.gamma32(LIGHT[lines[0].value]) : 0);\n  panel.setBrightness(lines[1].value * 255 / 10);\n  panel.show();\n}\n\nvoid change(int by) {\n  Line &line = lines[chosen];\n  line.value = constrain(line.value + by, chosen == 1 ? 1 : 0, line.most);\n  int minutes = MINUTES[lines[2].value];\n  off = minutes ? millis() + minutes * MINUTE : 0;\n  Serial.printf(\"%s: %s\\n\", line.name, words(chosen).c_str());\n  draw();\n  light(true);\n}\n\n// One press, or five times a second while it is held\nbool presses(m5::Button_Class &key) {\n  static unsigned long last = 0;\n  if (!key.wasPressed() && !(key.pressedFor(500) && millis() - last > 200)) return false;\n  last = millis();\n  return true;\n}\n\nvoid setup() {\n  M5.begin();\n  Serial.begin(115200);\n  panel.begin();\n  M5.Display.setFont(&fonts::FreeSans12pt7b);\n  M5.Display.setTextDatum(top_center);\n  M5.Display.drawString(\"Lamp\", 160, 10);\n  M5.Display.setTextDatum(bottom_center);\n  M5.Display.drawString(\"v\", 65, 236);\n  M5.Display.drawString(\"-\", 160, 236);\n  M5.Display.drawString(\"+\", 255, 236);\n  draw();\n  light(true);\n}\n\nvoid loop() {\n  M5.update();\n  if (M5.BtnA.wasPressed()) {\n    chosen = (chosen + 1) % 3;\n    draw();\n  }\n  if (presses(M5.BtnB)) change(-1);\n  if (presses(M5.BtnC)) change(1);\n  if (off && millis() > off) {\n    off = 0;\n    light(false);\n    Serial.println(\"Off\");\n  }\n  delay(5);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Menüye bir satır daha nasıl eklersin?",
+    "en": "How do you add one more line to the menu?"
+   },
+   "answer": {
+    "tr": "lines listesine adını, ilk değerini ve en büyük değerini yaz, words() içinde o değerin sözünü ver ve 3 yazan yerleri 4 yap.",
+    "en": "Write its name, first value and largest value into the list lines, give the words for the value in words() and turn each 3 into a 4."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.7,
+   "lit": {
+    "panel.0": true,
+    "panel.36": true
+   },
+   "drawn": {
+    "core": [
+     3,
+     30
+    ]
+   }
+  },
+  {
+   "hold": {
+    "core": {
+     "pressed": [
+      "GPIO37"
+     ]
+    }
+   },
+   "run": 0.1,
+   "said": "Colour: red",
+   "lit": {
+    "panel.18": "#ff0000"
+   },
+   "changed": [
+    "core"
+   ]
+  },
+  {
+   "hold": {
+    "core": {}
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "core": {
+     "pressed": [
+      "GPIO37"
+     ]
+    }
+   },
+   "run": 0.1,
+   "said": "Colour: green",
+   "lit": {
+    "panel.18": "#00ff00"
+   }
+  },
+  {
+   "hold": {
+    "core": {}
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "core": {
+     "pressed": [
+      "GPIO39"
+     ]
+    }
+   },
+   "run": 0.1,
+   "unsaid": "Colour",
+   "changed": [
+    "core"
+   ]
+  },
+  {
+   "hold": {
+    "core": {}
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "core": {
+     "pressed": [
+      "GPIO38"
+     ]
+    }
+   },
+   "run": 0.1,
+   "said": "Brightness: 40 %",
+   "lit": {
+    "panel.18": true
+   }
+  },
+  {
+   "hold": {
+    "core": {}
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "core": {
+     "pressed": [
+      "GPIO37"
+     ]
+    }
+   },
+   "run": 1,
+   "said": [
+    "Brightness: 50 %",
+    "Brightness: 60 %",
+    "Brightness: 70 %"
+   ]
+  },
+  {
+   "hold": {
+    "core": {}
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "core": {
+     "pressed": [
+      "GPIO39"
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "core": {}
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "core": {
+     "pressed": [
+      "GPIO37"
+     ]
+    }
+   },
+   "run": 0.1,
+   "said": "Timer: 1 min",
+   "lit": {
+    "panel.18": true
+   }
+  },
+  {
+   "hold": {
+    "core": {}
+   },
+   "run": 1.1,
+   "said": "Off",
+   "lit": {
+    "panel.0": false,
+    "panel.18": false
+   }
+  }
+ ]
+}

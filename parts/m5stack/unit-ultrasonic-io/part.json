@@ -41,9 +41,7 @@
     "supplyVoltsMax": {"value": 5.5, "source": "datasheet", "where": "Working voltage 2.8 to 5.5 V", "when": {"tr": "Çipin aralığının üst ucu. M5Stack 5 V verir.", "en": "The upper edge for the chip. M5Stack gives 5 V."}},
     "supplyMilliamps": {"value": 3, "source": "page", "where": "Specification, operating current 3mA; the sheet of the chip names 3 mA typical and 3.5 mA at most at 5 V"}
   },
-  "senses": [
-    {"id": "centimetres", "min": 2, "max": 400, "source": "page"}
-  ],
+  "senses": [{"id": "centimetres", "min": 2, "max": 450, "source": "page"}],
   "works": {
     "as": "ranger",
     "pins": {"trigger": "TRIG", "echo": "ECHO"},
@@ -67,6 +65,6 @@
   "review": {
     "state": "checked",
     "date": "2027-01-01",
-    "open": "The slider for the distance ends at 400 cm, the real unit reaches 450 cm. M5Stack shows no schematic; that ECHO reaches the supply and the two levels of TRIG are taken from the kind of chip. The beam of 60 degrees is not calculated."
+    "open": "M5Stack shows no schematic; that ECHO reaches the supply and the two levels of TRIG are taken from the kind of chip. The beam of 60 degrees is not calculated."
   }
 }

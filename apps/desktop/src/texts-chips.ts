@@ -109,6 +109,7 @@ export const CHIP_COLORS: Record<string, Text> = {
   white: t('Beyaz', 'White'),
   purple: t('Mor', 'Purple'),
   teal: t('Turkuaz', 'Teal'),
+  tan: t('Boyasız', 'Without lacquer'),
 };
 
 /** What the names of the interface for chips do, in one sentence. */

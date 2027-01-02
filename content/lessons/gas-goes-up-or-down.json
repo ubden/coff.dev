@@ -468,8 +468,8 @@
     "en": "If there is a leak"
    },
    "text": {
-    "tr": "Üsttekinin gazını 6000, alttakinin gazını 3000 yap ve hangi ışığın yandığına bak. Gerçek kaçakta elektrik düğmesine hiç dokunma, çünkü kıvılcım yeter; pencereyi aç, vanayı kapat, dışarı çık ve oradan ara. Bu devre öğretir, satılan gaz alarmının yerini tutmaz.",
-    "en": "Set the gas of the upper sensor to 6000 and that of the lower one to 3000 and see which light comes on. In a real leak do not touch any switch, as one spark is enough: open the window, close the valve, go out and call for help from there. This circuit is for learning and does not replace an alarm from a shop."
+    "tr": "İki sensörün de ısınmasını atla, sonra üsttekinin gazını 6000, alttakinin gazını 3000 yap ve hangi ışığın yandığına bak. Gerçek kaçakta elektrik düğmesine hiç dokunma, çünkü kıvılcım yeter; pencereyi aç, vanayı kapat, dışarı çık ve oradan ara. Bu devre öğretir, satılan gaz alarmının yerini tutmaz.",
+    "en": "Skip the warm-up of both sensors, then set the gas of the upper one to 6000 and that of the lower one to 3000 and see which light comes on. In a real leak do not touch any switch, as one spark is enough: open the window, close the valve, go out and call for help from there. This circuit is for learning and does not replace an alarm from a shop."
    },
    "pins": [
     [
@@ -505,6 +505,14 @@
  ],
  "check": [
   {
+   "hold": {
+    "high": {
+     "warm": true
+    },
+    "low": {
+     "warm": true
+    }
+   },
    "run": 1,
    "lit": {
     "up": false,

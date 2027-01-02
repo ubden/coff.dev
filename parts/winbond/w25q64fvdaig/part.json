@@ -30,7 +30,7 @@
   },
   "works": {
     "as": "w25q",
-    "pins": {"select": "CS", "hold": "HOLD"},
+    "pins": {"select": "CS", "protect": "WP", "hold": "HOLD"},
     "source": "datasheet",
     "where": "Page 22, Instruction Set Table 1: write enable, status registers, page program, sector and block erase, read data, JEDEC ID, power-down; page 21, device identification"
   },
@@ -47,6 +47,6 @@
   "review": {
     "state": "checked",
     "date": "2027-01-01",
-    "open": "The FV is an older series; shops also sell other letters in DIP-8 with the same legs. With WP and HOLD at VCC a program must not set the bit QE (page 18). The calculation stops the talk while HOLD is at GND, but does not look at WP and takes an open HOLD as 1. The 100 nF are common practice."
+    "open": "The FV is an older series; shops also sell other letters in DIP-8 with the same legs. With WP and HOLD at VCC a program must not set the bit QE (page 18). The calculation stops the talk while HOLD is at GND, keeps the protection bits while WP is at GND and they are locked, and takes an open HOLD or WP as 1. The 100 nF are common practice."
   }
 }

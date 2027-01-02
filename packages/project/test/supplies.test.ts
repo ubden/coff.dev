@@ -42,8 +42,8 @@ describe('a converter with a coil', () => {
     const s = seen(wire({ a: lab(12), m: ['generic/lm2596-module', { volts: 5 }], l: r(10) }, ['a:+ m:IN+', 'a:- m:IN-', 'm:OUT+ l:1', 'l:2 m:OUT-']));
     expect(s.volts('m', 'OUT+')).toBeCloseTo(5, 1);
     expect(s.amps('l', '1')).toBeCloseTo(0.5, 2);
-    // 2.5 W go out, a tenth is lost on the way.
-    expect(-s.amps('a', '+')).toBeCloseTo(2.5 / 0.9 / 12, 2);
+    // 2.5 W go out, a fifth is lost on the way.
+    expect(-s.amps('a', '+')).toBeCloseTo(2.5 / 0.8 / 12, 2);
   });
 
   it('is off while its enable leg is at ground, and works with nothing on it', () => {

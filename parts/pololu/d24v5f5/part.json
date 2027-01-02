@@ -35,7 +35,8 @@
     "supplyVoltsMin": {"value": 5.6, "source": "product", "where": "Details for item 2843, graph of the typical dropout voltage: about 0.6 V at 500 mA", "when": {"tr": "500 mA için. Az akımda 5,2 V yeter.", "en": "For 500 mA. At a small current 5.2 V are enough."}},
     "supplyVoltsMax": {"value": 36, "source": "product", "where": "Features, input voltage up to 36 V", "when": {"tr": "Üst sınır. Kısa gerilim tepeleri de bunu aşmamalı.", "en": "The upper edge. Short voltage peaks must not exceed it either."}},
     "dropoutVolts": {"value": 0.6, "source": "product", "where": "Details for item 2843, graph of the typical dropout voltage", "when": {"tr": "500 mA çekerken. 100 mA'de yaklaşık 0,2 V.", "en": "At 500 mA. At 100 mA about 0.2 V."}},
-    "railMilliampsMax": {"value": 500, "source": "product", "where": "Features, maximum output current 500 mA", "when": {"tr": "VOUT için, en çok.", "en": "For VOUT, at most."}}
+    "railMilliampsMax": {"value": 500, "source": "product", "where": "Features, maximum output current 500 mA", "when": {"tr": "VOUT için, en çok.", "en": "For VOUT, at most."}},
+    "efficiencyPercent": {"value": 86, "source": "product", "where": "Description: typical efficiency 80 to 93 %", "when": {"tr": "Sayfa %80 ile %93 arasını yazar, bu değer ortasıdır. Çok küçük akımda verim düşer.", "en": "The page names 80 to 93 %, this value is the middle. With a very small current it is less."}}
   },
   "guide": [
     {"text": {"tr": "Kabloları ya da verilen pinleri deliklere lehimle.", "en": "Solder wires or the supplied pins into the holes."}},
@@ -50,7 +51,7 @@
   "drawingSource": "Board size, holes and the places of all parts: Pololu dimension diagram. Names, colours and prints: labelled picture and photos on the product page. Drawn from scratch, without the logo.",
   "review": {
     "state": "checked",
-    "date": "2026-12-31",
+    "date": "2027-01-02",
     "open": "The calculation takes 90 % as the share of the power that comes out. The names of the pins are printed on the underside; the sister boards for other voltages look the same."
   }
 }

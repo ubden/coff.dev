@@ -1021,7 +1021,9 @@ function find(code: string, from: Item, python: boolean): Found {
   function library(cls: string, i: number, args: [number, number][], object?: string): void {
     const made = known.get(cls);
     if (!made) return;
-    const signatures = made.make;
+    // Two ways to make an object can take as many values. A plain number is not a bus, which tells them apart.
+    const plain = ([a, b]: [number, number]): boolean => b - a === 1 && (/^\d/.test(tokens[a]!.t) || new RegExp(`(?:#\\s*define|\\b(?:int|byte|uint8_t))\\s+${tokens[a]!.t}\\b`).test(code));
+    const signatures = made.make.filter((s) => !s.split(',').some((p, k) => /\b(?:SPIClass|TwoWire)\b/.test(p) && args[k] && plain(args[k])));
     const address = addressIn(signatures, args.length);
     if (address) call(i, cls, object, args[address.k], address.usual);
     if (args.length) for (const [k, value] of pinsOf(signatures, args.length, cls, '')) request(i, cls, args[k]!, cls === 'IRrecv' || value === 'echo' || value === 'echoPin' ? INPUT : OUTPUT, { ...(object !== undefined && { object }), value });

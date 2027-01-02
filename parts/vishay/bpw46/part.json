@@ -25,16 +25,8 @@
     "reverseVoltsMax": {"value": 60, "source": "datasheet", "where": "page 1, Absolute Maximum Ratings, reverse voltage", "when": {"tr": "K artıda, A eksideyken kesin üst sınır. 3,3 V ve 5 V için hiç sorun değildir.", "en": "The absolute upper edge with K at plus and A at minus. 3.3 V and 5 V are no problem at all."}},
     "powerWattsMax": {"value": 0.215, "source": "datasheet", "where": "page 1, Absolute Maximum Ratings, power dissipation at 25 °C or less", "when": {"tr": "Kesin üst sınırdır, çalışma değeri değildir.", "en": "The absolute upper edge, not a working value."}}
   },
-  "senses": [
-    {"id": "lux", "min": 10, "max": 8000, "source": "datasheet"}
-  ],
-  "works": {
-    "as": "photodiode",
-    "pins": {"anode": "A", "cathode": "K"},
-    "light": [[10, 0.75], [8000, 600]],
-    "source": "datasheet",
-    "where": "Page 2, reverse light current 75 µA at 1 klx and 5 V, typical; page 3, Fig. 4, straight from 10 to about 8000 lx"
-  },
+  "senses": [{"id": "lux", "min": 10, "max": 8000, "source": "datasheet"}, {"id": "covered"}, {"id": "away"}],
+  "works": {"as": "photodiode", "pins": {"anode": "A", "cathode": "K"}, "light": [[10, 0.75], [8000, 600]], "sees": 50, "source": "datasheet", "where": "Page 2, reverse light current 75 µA at 1 klx and 5 V, typical; page 3, Fig. 4, straight from 10 to about 8000 lx; page 1, product summary, 50 µA at 1 mW/cm² of 950 nm and 5 V"},
   "guide": [
     {"text": {"tr": "K bacağını kartın sinyal gerilimine bağla: 5 V'luk kartta 5V, 3,3 V'luk kartta 3V3. Fotodiyot LED'in tersi yönde çalışır, yani katot artıya gelir.", "en": "Connect K to the signal voltage of the board: 5V on a 5 V board, 3V3 on a 3.3 V board. A photodiode works the other way round than an LED, so the cathode goes to plus."}, "pins": ["K"]},
     {"text": {"tr": "A bacağını 47 kΩ ile GND'ye bağla. A ile direncin birleştiği yeri kartın analog bir pinine götür.", "en": "Connect A to GND through 47 kΩ. Run a wire from the point where A and the resistor meet to an analog pin of the board."}, "pins": ["A"]},

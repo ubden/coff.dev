@@ -93,7 +93,7 @@
     "as": "sensor",
     "gives": {"OUT1": {"of": "pads", "at": [[1, 0], [2, 1], [3, 0]], "share": true, "ohms": 150}, "OUT2": {"of": "pads", "at": [[2, 0], [3, 1], [4, 0]], "share": true, "ohms": 150}, "OUT3": {"of": "pads", "at": [[3, 0], [4, 1], [5, 0]], "share": true, "ohms": 150}, "OUT4": {"of": "pads", "at": [[4, 0], [5, 1], [6, 0]], "share": true, "ohms": 150}},
     "source": "tontek",
-    "where": "Page 4, direct mode, CMOS active high is the default; page 3, 4 mA at VDD 3 V and VOH 2.4 V make 150 Ω. One finger at a time here; a real one notices several"
+    "where": "Page 4, direct mode, CMOS active high is the default; page 3, 4 mA at VDD 3 V and VOH 2.4 V make 150 Ω"
   },
   "guide": [
     {"text": {"tr": "VCC'yi 5 V'luk kartta 5 V'a, ESP32 ya da Pico'da 3,3 V'a, GND'yi GND'ye bağla.", "en": "Connect VCC to 5 V on a 5 V board or to 3.3 V on an ESP32 or a Pico, and GND to GND."}, "pins": ["VCC", "GND"]},

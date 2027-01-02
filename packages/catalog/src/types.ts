@@ -1,3 +1,4 @@
+import type { Also } from './also.ts';
 import type { FeatureName } from './features.ts';
 import type { OwnChip } from './own.ts';
 import type { Sense } from './senses.ts';
@@ -64,7 +65,8 @@ export interface Pin {
   /** Stays empty in ordinary use, so no wire is suggested for it: interrupt outputs, extra buses. */
   optional?: true;
   /**
-   * A `rail` whose voltage the user sets: with the setting `prop`, or with two resistors at the leg `pin`, which `volts`
+   * A `rail` whose voltage the user sets: with the setting `prop`, a number or a choice of volts such as "5" for a jumper
+   * that sits in one of a few places ("0": it gives nothing), or with two resistors at the leg `pin`, which `volts`
    * keeps at. `most`: the setting with the milliamperes that it never gives more of.
    */
   adjustable?: { prop: string; most?: string } | { pin: string; volts: number };
@@ -81,6 +83,8 @@ export interface Pin {
    * one of its `internal` ones. Until the program sets that pin the `rail` is off, or on with `starts`.
    */
   switched?: { by: string; at: 0 | 1; starts?: true };
+  /** A switch on the part itself: nothing gets in at this pin while the setting `prop` is `at`. */
+  cut?: { prop: string; at: string };
   /** Power input that never comes from a board, for example the motor supply of a driver. */
   ownSupply?: true;
   /** Limits of this pin where they differ from those of the whole item. */
@@ -88,7 +92,7 @@ export interface Pin {
 }
 
 /** Limits that can differ from pin to pin. */
-export const PIN_LIMITS = ['supplyVoltsMin', 'supplyVoltsMax', 'railMilliampsMax', 'logicVolts', 'outputVoltsMax', 'ioVoltsMax', 'inputHighVoltsMin', 'ioMilliampsSafe', 'ioMilliampsUp', 'ioMilliampsMax', 'pwmHertz', 'forwardVolts', 'forwardMilliampsMax'] as const;
+export const PIN_LIMITS = ['supplyVoltsMin', 'supplyVoltsMax', 'railMilliampsMax', 'logicVolts', 'outputVoltsMax', 'ioVoltsMax', 'inputHighVoltsMin', 'ioMilliampsSafe', 'ioMilliampsUp', 'ioMilliampsMax', 'pwmHertz', 'forwardVolts', 'forwardMilliampsMax', 'pulseMilliampsMax'] as const;
 export type PinLimitName = (typeof PIN_LIMITS)[number];
 
 /** Fixed units per name, see LIMITS in limits.ts. */
@@ -105,6 +109,9 @@ export interface Limit {
   /** The limit follows the supply of the part: this share of it. `value` holds for the usual supply. */
   ofSupply?: number;
 }
+
+/** A light between two pins of an item, or places inside. */
+export type Led = [plus: string, minus: string, name?: string];
 
 export interface Feature {
   what: FeatureName;
@@ -127,7 +134,7 @@ export type Outline =
   /** SVG path in millimetres. */
   | { shape: 'path'; d: string };
 
-export type PcbColor = 'black' | 'blue' | 'green' | 'red' | 'white' | 'purple' | 'teal';
+export type PcbColor = 'black' | 'blue' | 'green' | 'red' | 'white' | 'purple' | 'teal' | 'tan';
 
 /** A value the user can change on the placed item, for example the resistance. */
 export type Prop =
@@ -259,6 +266,8 @@ export interface Item {
   internal?: string[];
   /** Groups of pins that are one wire inside the item. */
   joined?: string[][];
+  /** Pins that a jumper cap, a solder bridge or a switch on the part joins while the setting `prop` is `at`. */
+  bridges?: { prop: string; at: string; pins: string[] }[];
   /** Pairs of pins that a button, a switch or a knob connects: ["2", "1"] and ["2", "3"] for a switch with three legs. */
   contacts?: [string, string][];
   /** Places in `contacts` that are closed as long as nobody touches the button, and open while it is held: [0] for an emergency stop. */
@@ -267,8 +276,16 @@ export interface Item {
   varies?: { what: Text; steps: { label: Text; ohms: number; /** For light. */ lux?: number }[]; source: string };
   /** What a person can change around the item while the power is on: how warm it is, how far the wall is. */
   senses?: Sense[];
-  /** Lights inside the item, plus leg first: ["R", "K"], ["G", "K"], ["B", "K"]. A plain LED needs no entry, its legs are "A" and "K". */
-  leds?: [string, string][];
+  /**
+   * Lights inside the item, plus leg first: ["R", "K"], ["G", "K"], ["B", "K"]. A plain LED needs no entry, its legs are "A" and "K".
+   * Where lights stand in rows and columns and share both legs, each gets a name, the one that the drawing uses: ["13", "9", "0,0"].
+   */
+  leds?: Led[];
+  /**
+   * The light of its LEDs is infrared. `milliwatts` for each steradian that one of them sends straight ahead while `at`
+   * milliamperes flow. Receivers for remote controls and light transistors on the same desk see it.
+   */
+  infrared?: { milliwatts: number; at: number; source: string; where?: string };
   /** Diodes inside the item, anode first, for example the four of a bridge. All have the same limits. A plain diode needs no entry, its legs are "A" and "K". */
   diodes?: [string, string][];
   /**
@@ -286,10 +303,13 @@ export interface Item {
    * `leg`: a pin with an address for each thing it can be joined to. While it is loose the setting `address` counts, or the first address.
    * `bare`: it brings no resistors from SDA and SCL to plus along.
    * `ohms`: how large the ones are that it brings. They decide how fast the lines climb on an oscilloscope.
+   * `setting`: the setting with the address where it is not called `address`.
    */
-  i2c?: { addresses: string[]; legs?: string[]; leg?: { pin: string } & Partial<Record<Joined, string>>; bare?: true; ohms?: number; source: string };
+  i2c?: { addresses: string[]; setting?: string; legs?: string[]; leg?: { pin: string } & Partial<Record<Joined, string>>; bare?: true; ohms?: number; source: string };
   /** How the chip works while it has power. Missing: the desk only counts the current it needs. */
   works?: Works;
+  /** More chips on a part, each with a behaviour of its own, where `works` tells of the first one. */
+  also?: Also[];
   /** Chips on a board that its program talks to over lines of the board, such as the one behind its display. */
   aboard?: Aboard[];
   camera?: Camera;

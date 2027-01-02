@@ -1,0 +1,272 @@
+{
+ "id": "bell-that-misses-no-shake",
+ "order": 935,
+ "minutes": 25,
+ "topic": "sensors",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Sarsıntıyı kaçırmayan zil",
+  "en": "A bell that misses no shake"
+ },
+ "summary": {
+  "tr": "Titreşim anahtarı saniyenin binde ikisi kadar değer; kart o an başka iş yapsa bile kesme onu yakalar.",
+  "en": "A vibration switch only touches for two thousandths of a second; an interrupt catches it even while the board is busy with something else."
+ },
+ "project": {
+  "format": 1,
+  "name": "A bell that misses no shake",
+  "items": [
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "spring",
+    "item": "generic/sw-18015p",
+    "at": [
+     92.14,
+     22.54
+    ],
+    "rot": 180
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     128.13,
+     16.46
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 220
+    }
+   },
+   {
+    "uid": "bell",
+    "item": "generic/buzzer-passive",
+    "at": [
+     128.93,
+     22.54
+    ],
+    "rot": 180
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "uno",
+     "GND1"
+    ],
+    "to": [
+     "bb",
+     "R-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "uno",
+     "D2"
+    ],
+    "to": [
+     "bb",
+     "j2"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "j1"
+    ],
+    "to": [
+     "bb",
+     "R-2"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "uno",
+     "D9"
+    ],
+    "to": [
+     "bb",
+     "j15"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "j16"
+    ],
+    "to": [
+     "bb",
+     "R-13"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Yaylı anahtarı tak",
+    "en": "Put in the spring switch"
+   },
+   "text": {
+    "tr": "SW-18015P'nin içinde ince bir yay var. Sarsılınca yay ortadaki çubuğa kısacık değer, sonra bırakır. Yönü önemli değil, beslemeye de bağlanmaz.",
+    "en": "Inside the SW-18015P there is a thin spring. When it is shaken the spring touches the pin in its middle for a moment and lets go. It has no direction and needs no supply."
+   },
+   "pins": [
+    [
+     "spring",
+     "1"
+    ],
+    [
+     "spring",
+     "2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "D2'ye bağla",
+    "en": "Connect it to D2"
+   },
+   "text": {
+    "tr": "D2 kesme yapabilen iki pinden biridir. Kartın içindeki direnç onu 5 V'ta tutar; yay değince 0 V olur.",
+    "en": "D2 is one of the two pins that can interrupt the program. A resistor inside the board keeps it at 5 V, and the spring pulls it to 0 V."
+   },
+   "pins": [
+    [
+     "uno",
+     "D2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Zili ekle",
+    "en": "Add the bell"
+   },
+   "text": {
+    "tr": "220 Ω direnç buzzerın akımını pinin rahatça verebileceği kadarda tutar.",
+    "en": "The 220 Ω resistor keeps the current of the buzzer at what the pin can give with ease."
+   },
+   "pins": [
+    [
+     "bell",
+     "+"
+    ],
+    [
+     "bell",
+     "-"
+    ],
+    [
+     "r1",
+     "1"
+    ],
+    [
+     "uno",
+     "D9"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Salla",
+    "en": "Shake it"
+   },
+   "text": {
+    "tr": "Masada anahtara tıkla ve sallamayı aç. Program saniyede yalnız beş kez bakar, yine de hiçbir vuruşu kaçırmaz: sayan program değil, kesmedir.",
+    "en": "Click the switch on the desk and let it shake. The program only looks five times a second and still misses nothing, because it is the interrupt that counts."
+   },
+   "pins": [
+    [
+     "spring",
+     "1"
+    ],
+    [
+     "bell",
+     "+"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "const int SWITCH_PIN = 2;\nconst int BELL_PIN = 9;\nconst int ENOUGH = 2;                // bir bakışta en az bu kadar vuruş\n\nvolatile int touches = 0;            // kesmenin yazdığı sayı\n\nvoid touched() {\n  touches++;\n}\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(SWITCH_PIN, INPUT_PULLUP);\n  attachInterrupt(digitalPinToInterrupt(SWITCH_PIN), touched, FALLING);\n}\n\nvoid loop() {\n  noInterrupts();                    // okurken sayı değişmesin\n  int count = touches;\n  touches = 0;\n  interrupts();\n\n  if (count >= ENOUGH) {\n    Serial.print(\"vuruş: \");\n    Serial.println(count);\n    tone(BELL_PIN, 2000, 600);\n  }\n  delay(200);                        // kart burada başka işler yapabilir\n}\n",
+  "en": "const int SWITCH_PIN = 2;\nconst int BELL_PIN = 9;\nconst int ENOUGH = 2;                // at least so many touches between two looks\n\nvolatile int touches = 0;            // the number that the interrupt writes\n\nvoid touched() {\n  touches++;\n}\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(SWITCH_PIN, INPUT_PULLUP);\n  attachInterrupt(digitalPinToInterrupt(SWITCH_PIN), touched, FALLING);\n}\n\nvoid loop() {\n  noInterrupts();                    // the number must not change while we read it\n  int count = touches;\n  touches = 0;\n  interrupts();\n\n  if (count >= ENOUGH) {\n    Serial.print(\"touches: \");\n    Serial.println(count);\n    tone(BELL_PIN, 2000, 600);\n  }\n  delay(200);                        // the board could do other work here\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Kesme yerine loop içinde digitalRead kullansan ne olurdu?",
+    "en": "What would happen with digitalRead in loop instead of the interrupt?"
+   },
+   "answer": {
+    "tr": "Program 200 ms'de bir kez bakar, yay ise 2 ms değer. Yüz vuruşun aşağı yukarı birini görürdün, zil çoğu sarsıntıda susardı.",
+    "en": "The program looks once in 200 ms while the spring touches for 2 ms. You would see about one touch in a hundred, and the bell would stay silent most of the time."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.5,
+   "sounds": {
+    "bell": false
+   },
+   "unsaid": "touches"
+  },
+  {
+   "hold": {
+    "spring": {
+     "sense": {
+      "shaking": 1
+     }
+    }
+   },
+   "run": 0.6,
+   "sounds": {
+    "bell": [
+     1900,
+     2100
+    ]
+   },
+   "said": "touches: 4"
+  },
+  {
+   "hold": {
+    "spring": {}
+   },
+   "run": 1.2,
+   "sounds": {
+    "bell": false
+   }
+  },
+  {
+   "run": 0.5,
+   "unsaid": "touches"
+  }
+ ]
+}

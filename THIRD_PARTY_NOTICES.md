@@ -59,3 +59,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
+
+## The fixed fonts of the X Window System
+
+[`packages/sketch/src/libraries/r4-letters.ts`](packages/sketch/src/libraries/r4-letters.ts) holds the dots of two small fonts, 4x6 and 5x7. They come from `4x6.bdf` and `5x7.bdf` of the package [misc-misc of X.Org](https://gitlab.freedesktop.org/xorg/font/misc-misc), which says "Public domain font. Share and enjoy." The library ArduinoGraphics uses the same letters.

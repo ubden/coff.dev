@@ -58,7 +58,8 @@
   "limits": {
     "supplyVoltsMin": {"value": 0.9, "source": "page", "where": "Specification, input voltage 0.9 V to 5 V", "when": {"tr": "En az. Bu gerilimde çok az akım verebilir.", "en": "The least. At this voltage it can give very little current."}},
     "supplyVoltsMax": {"value": 5, "source": "page", "where": "Specification, input voltage 0.9 V to 5 V", "when": {"tr": "Üst sınır.", "en": "The upper edge."}},
-    "railMilliampsMax": {"value": 500, "source": "page", "where": "Features, up to 500–600 mA output current", "when": {"tr": "En iyi koşulda, girişi 5 V’a yakınken. Pil zayıfladıkça azalır.", "en": "At best, with an input close to 5 V. It gets less as the battery gets weaker."}}
+    "railMilliampsMax": {"value": 500, "source": "page", "where": "Features, up to 500–600 mA output current", "when": {"tr": "En iyi koşulda, girişi 5 V’a yakınken. Pil zayıfladıkça azalır.", "en": "At best, with an input close to 5 V. It gets less as the battery gets weaker."}},
+    "efficiencyPercent": {"value": 85, "source": "page", "where": "Specifications, efficiency 85 %", "when": {"tr": "Sayfanın yazdığı değer.", "en": "The value of the page."}}
   },
   "guide": [
     {"text": {"tr": "Pilin artısını VIN + deliğine, eksisini VIN − deliğine sok. Lityum pilin fişi varsa beyaz yuvayı kullan ve önce kutupları denetle.", "en": "Put the plus of the battery into VIN + and its minus into VIN −. If your lithium cell has a plug use the white socket, and check plus and minus first."}, "pins": ["VIN+", "VIN-"]},
@@ -74,7 +75,7 @@
   "drawingSource": "Size 43 x 33 mm, holes 35 x 25 mm apart, places of the parts and print: layout with measures from DFRobot; colours from the photo on the product page. No logo. Drawn from scratch.",
   "review": {
     "state": "checked",
-    "date": "2027-01-01",
-    "open": "The laboratory lets it give up to 500 mA at every input; really a single AA cell manages far less. It reckons with an efficiency of 90 percent, the page names 85. In the program you put wires straight onto the contacts of the USB socket; really you need a USB cable."
+    "date": "2027-01-02",
+    "open": "The laboratory lets it give up to 500 mA at every input; really a single AA cell manages far less. It reckons with an efficiency of 85 percent at every load. In the program you put wires straight onto the contacts of the USB socket; really you need a USB cable."
   }
 }

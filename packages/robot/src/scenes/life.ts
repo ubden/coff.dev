@@ -235,7 +235,7 @@ export class SceneLife {
     return Object.keys(sense).length ? { sense } : undefined;
   }
 
-  /** What the person does, and what the parts feel in the place. */
+  /** What the person does, and what the parts feel in the place. They have been there for a while, so that a sensor that needs to warm up is warm. */
   hands(person: AllHands): AllHands {
     this.person = person;
     const all = new Map(person);
@@ -244,7 +244,7 @@ export class SceneLife {
       const button = closed && [...this.crew.values()].some((w) => w.uid === uid && w.skill === 'button');
       // A finger of the person counts as well as one in the place. A magnet is only where it is.
       const together = closed && (button ? [...new Set([...(own?.closed ?? []), ...closed])] : closed);
-      const next: Hands = { ...own, ...(turned !== undefined && { turned }), ...(sense && { sense: { ...own?.sense, ...sense } }), ...(together && { closed: together }) };
+      const next: Hands = { ...own, ...(turned !== undefined && { turned }), ...(sense && { warm: true, sense: { ...own?.sense, ...sense } }), ...(together && { closed: together }) };
       all.set(uid, next);
     }
     return all;

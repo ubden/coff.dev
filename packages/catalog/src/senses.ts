@@ -10,12 +10,12 @@ export interface SenseKind {
   step: number;
   /** Goes over several powers of ten, so the slider does too. */
   wide?: true;
-  /** Only there or not there. */
+  /** Only there or not there. Together with `buttons`: one of them stays until it is pressed again or another one is. */
   flips?: true;
   /** Labels of buttons, three in a row. The value is the number of the button that is held down, from 1, or 0. */
   buttons?: readonly (string | Text)[];
-  /** A button stays down until it is pressed again, or another one is. */
-  stays?: true;
+  /** Several of its buttons can be held at once. */
+  several?: true;
 }
 
 /** What a person can change around a sensor while the power is on. */
@@ -39,6 +39,10 @@ export const SENSES = {
   white: { title: { tr: 'Altındaki yüzey: siyahtan beyaza', en: 'Surface below: from black to white' }, unit: '%', min: 0, max: 100, start: 90, step: 1 },
   motion: { title: { tr: 'Biri hareket ediyor', en: 'Somebody moves' }, unit: '', min: 0, max: 1, start: 0, step: 1, flips: true },
   touch: { title: { tr: 'Parmak değiyor', en: 'A finger touches it' }, unit: '', min: 0, max: 1, start: 0, step: 1, flips: true },
+  /** For parts that wait for light: a hand or a card keeps it away. */
+  covered: { title: { tr: 'Önünde bir şey duruyor', en: 'Something stands in front of it' }, unit: '', min: 0, max: 1, start: 0, step: 1, flips: true },
+  /** For receivers of infrared light. At 0 it is as far as the parts are apart on the desk. */
+  away: { title: { tr: 'Gönderen LED ne kadar uzakta (0: masadaki gibi)', en: 'How far the sending LED is (0: as on the desk)' }, unit: 'm', min: 0, max: 60, start: 0, step: 0.5 },
   magnet: { title: { tr: 'Mıknatısın açısı', en: 'Angle of the magnet' }, unit: '°', min: 0, max: 359, start: 0, step: 1 },
   /** Strength of a magnet at the place where the sensor feels it, above zero for the south pole. */
   field: { title: { tr: 'Mıknatısın gücü', en: 'Strength of the magnet' }, unit: 'mT', min: -100, max: 100, start: 0, step: 0.5 },
@@ -54,9 +58,11 @@ export const SENSES = {
     buttons: [{ tr: 'Yukarı', en: 'Up' }, { tr: 'Aşağı', en: 'Down' }, { tr: 'Sola', en: 'Left' }, { tr: 'Sağa', en: 'Right' }, { tr: 'Yaklaş', en: 'Nearer' }, { tr: 'Uzaklaş', en: 'Away' }, { tr: 'Saat yönü', en: 'Clockwise' }, { tr: 'Ters yön', en: 'Other way' }, { tr: 'Salla', en: 'Wave' }],
   },
   /** Pads for fingers, or fruit on wires. */
-  pads: { title: { tr: 'Dokunulan uç', en: 'Pad that is touched' }, unit: '', min: 0, max: 12, start: 0, step: 1, buttons: ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11'] },
+  pads: { title: { tr: 'Dokunulan uç', en: 'Pad that is touched' }, unit: '', min: 0, max: 12, start: 0, step: 1, buttons: ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11'], several: true },
+  /** The same on modules that count from 1. */
+  fields: { title: { tr: 'Dokunulan alan', en: 'Field that is touched' }, unit: '', min: 0, max: 16, start: 0, step: 1, buttons: Array.from({ length: 16 }, (_, i) => String(i + 1)), several: true },
   /** Buttons on a module with eight digits. */
-  keys: { title: { tr: 'Basılan düğme', en: 'Button that is pressed' }, unit: '', min: 0, max: 8, start: 0, step: 1, buttons: ['S1', 'S2', 'S3', 'S4', 'S5', 'S6', 'S7', 'S8'] },
+  keys: { title: { tr: 'Basılan düğme', en: 'Button that is pressed' }, unit: '', min: 0, max: 8, start: 0, step: 1, buttons: ['S1', 'S2', 'S3', 'S4', 'S5', 'S6', 'S7', 'S8'], several: true },
   /** What stands before a camera. 0 is an empty room. The order is the one of `VIEWS` in packages/sketch/src/view.ts. */
   view: {
     title: { tr: 'Kameranın gördüğü', en: 'What the camera sees' },
@@ -65,7 +71,7 @@ export const SENSES = {
     max: 6,
     start: 0,
     step: 1,
-    stays: true,
+    flips: true,
     buttons: [{ tr: 'Biri geldi', en: 'Somebody' }, { tr: 'Kedi', en: 'Cat' }, { tr: 'Kırmızı top', en: 'Red ball' }, { tr: 'Yeşil top', en: 'Green ball' }, { tr: 'Çizgi', en: 'Line' }, { tr: 'Karanlık', en: 'Dark' }],
   },
   bend: { title: { tr: 'Bükülme', en: 'Bend' }, unit: '°', min: 0, max: 90, start: 0, step: 1 },
@@ -93,9 +99,19 @@ export const SENSES = {
   /** For an access point: what the walls between it and the boards take away from its signal. A wall of brick takes 5 to 10. */
   walls: { title: { tr: 'Aradaki duvarlar', en: 'Walls in between' }, unit: 'dB', min: 0, max: 60, start: 0, step: 1 },
   unplugged: { title: { tr: 'Fişi çekili', en: 'It is unplugged' }, unit: '', min: 0, max: 1, start: 0, step: 1, flips: true },
-  card: { title: { tr: 'Kart okuyucunun üstünde', en: 'A card lies on the reader' }, unit: '', min: 0, max: 1, start: 0, step: 1, flips: true },
   /** For readers of memory cards. 0: the card is in. */
   cardOut: { title: { tr: 'Hafıza kartını çıkar', en: 'Take the memory card out' }, unit: '', min: 0, max: 1, start: 0, step: 1, flips: true },
+  /** Each has its own number, and keeps what is written on it. The last one has a number of seven bytes, the others one of four. */
+  card: {
+    title: { tr: 'Okuyucunun üstüne koy', en: 'Lay on the reader' },
+    unit: '',
+    min: 0,
+    max: 4,
+    start: 0,
+    step: 1,
+    flips: true,
+    buttons: [{ tr: 'Beyaz kart', en: 'White card' }, { tr: 'Mavi anahtarlık', en: 'Blue key ring' }, { tr: 'Kırmızı anahtarlık', en: 'Red key ring' }, { tr: 'Uzun numaralı kart', en: 'Card with a long number' }],
+  },
   sky: { title: { tr: 'Gökyüzünü görüyor', en: 'It sees the sky' }, unit: '', min: 0, max: 1, start: 1, step: 1, flips: true },
   // The place it starts at is Anıtkabir in Ankara.
   latitude: { title: { tr: 'Enlem', en: 'Latitude' }, unit: '°', min: -90, max: 90, start: 39.9251, step: 0.0001 },

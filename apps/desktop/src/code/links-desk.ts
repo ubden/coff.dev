@@ -107,6 +107,8 @@ function look(place: Place): Desk | undefined {
       if (button.pulled) spot[button.high ? 'down' : 'up'] = true;
     }
     for (const id of ids) follow(spot, circuit.at(place.board, id), place.board.uid, circuit);
+    // Where the chip cannot measure, 0 and 1 are left.
+    if (!board.chip.pins.get(n)?.analog) for (const h of spot.hangs) if (h.does[0] === 'analog' && h.does[1] === 'sense') h.does = ['sense'];
     desk.spots.set(n, spot);
   }
   return desk;
@@ -230,6 +232,14 @@ function hangs(c: Contact, k: Known, job: string, circuit: Circuit): Hang | unde
   if (item.category === 'semiconductor') return undefined;
 
   if (has('ANALOG OUT')) return made(['analog']);
+  // A contact that shaking or tilting closes is a button for the program. Light on a phototransistor pulls its leg the same way, and that leg can be measured too.
+  if ((as === 'felt-contact' || as === 'phototransistor') && pin.kind === 'passive') {
+    const across = item.pins.find((p) => p.id !== pin.id && jobOf(item, p.id));
+    const to = across && circuit.at(placed, across.id);
+    const low = !to || !reaches(to, 'rails');
+    return made(as === 'felt-contact' ? ['button', 'sense'] : ['analog', 'sense'], low);
+  }
+  if (job === 'heat-diode.cathode') return made(['analog']);
   // The two contacts of an encoder on a module have their resistors with them.
   if (as === 'encoder' && /\.[ab]$/.test(job) && item.pins.some((p) => p.kind === 'supply')) return made(['sense'], true);
   const touching = (item.contacts ?? []).some(([a, b]) => legsJoined(item, a).includes(pin.id) || legsJoined(item, b).includes(pin.id));

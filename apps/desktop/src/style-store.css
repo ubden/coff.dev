@@ -26,3 +26,7 @@
 .stored > .note .button { margin-left: auto; }
 .now .stored dl { margin-top: 0; }
 .stored dd { min-width: 0; overflow-wrap: anywhere; }
+
+/* Cards and key rings beside a reader: their names are longer than those of keys. */
+.remote.two { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 320px; }
+.remote.two .press { padding: 7px 6px; font-size: 13px; line-height: 1.25; }

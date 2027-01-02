@@ -33,7 +33,8 @@ export function settingsOf(item: Item, props: Placed['props'], lang: Lang): stri
     const value = propOf(item, props, name);
     // Bridges for the address matter only where somebody changed them, and there the number says it all.
     if (name === 'address' && p.type === 'choice') return value === p.default ? [] : `${lang === 'tr' ? 'adres' : 'address'} ${value}`;
-    if (p.type === 'choice') return p.options.find((o) => o.value === value)?.label[lang].toLocaleLowerCase(lang) ?? [];
+    // In the middle of a line a word begins small. Names and units stay as they are: 500 mA, A0.
+    if (p.type === 'choice') return p.options.find((o) => o.value === value)?.label[lang].replace(/^\p{Lu}(?=\p{Ll})/u, (c) => c.toLocaleLowerCase(lang)) ?? [];
     if (p.type === 'text') return [];
     return p.unit === 'Ω' ? ohmText(Number(value), lang) : `${figure(Number(value), lang)} ${p.unit}`;
   });

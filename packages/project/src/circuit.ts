@@ -1,4 +1,4 @@
-import { jobOf, limitOf, propOf, shuntsOf, sliderOf, type Item, type Pin } from '@coff/catalog';
+import { jobOf, limitOf, propOf, shuntsOf, slidersOf, type Item, type Led, type Pin } from '@coff/catalog';
 import { buildNets, type Contact, type Net, type Nets } from './nets.ts';
 import type { Items, Placed, Project } from './project.ts';
 
@@ -58,25 +58,28 @@ export const isDiode = (item: Item): boolean => item.category === 'semiconductor
 export const diodesOf = (item: Item): [string, string][] => item.diodes ?? (isDiode(item) ? [['A', 'K']] : []);
 /** Light in it carries a signal from one side to the other, which opens like a transistor. Its `contacts` are the collector and the emitter of each channel. */
 export const isCoupler = (item: Item): boolean => !!item.leds && !!item.contacts?.every(([c]) => item.pins.find((p) => p.id === c)?.functions?.includes('SINK'));
-/** Plus and minus leg of every light in the item. */
-export const ledsOf = (item: Item): [string, string][] => item.leds ?? (item.category === 'led' ? [['A', 'K']] : []);
+/** Plus and minus leg of every light in the item, and its name if it has one. */
+export const ledsOf = (item: Item): Led[] => item.leds ?? (item.category === 'led' ? [['A', 'K']] : []);
 
 /** The pins that stand for a light: its own legs, or the pin in front of the resistor that it has on the item. */
-export const legsOf = (item: Item, light: readonly string[]): string[] =>
-  light.flatMap((id) => (id.startsWith('.') ? (item.resistors ?? []).flatMap(([a, b]) => (a === id ? [b] : b === id ? [a] : [])) : [id])).filter((id) => !id.startsWith('.'));
+export const legsOf = (item: Item, light: Led | readonly [string]): string[] =>
+  light.slice(0, 2).flatMap((id) => id ?? []).flatMap((id) => (id.startsWith('.') ? (item.resistors ?? []).flatMap(([a, b]) => (a === id ? [b] : b === id ? [a] : [])) : [id])).filter((id) => !id.startsWith('.'));
 
-/** Limit of one light: its own when the lights of the item differ, otherwise the one of the item. */
-export function ledLimit(item: Item, name: 'forwardVolts' | 'forwardMilliampsMax', placed: Placed, light: [string, string]): number | undefined {
-  const legs = legsOf(item, light);
-  const pin = item.pins.find((p) => legs.includes(p.id) && p.limits?.[name]);
+/** Limit of one light: its own when the lights of the item differ, otherwise the one of the item. Of two lights that stand the other way round between the same legs, each has the limits of its plus leg. */
+export function ledLimit(item: Item, name: 'forwardVolts' | 'forwardMilliampsMax' | 'pulseMilliampsMax', placed: Placed, light: Led): number | undefined {
+  const pin = legsOf(item, light).flatMap((id) => item.pins.find((p) => p.id === id && p.limits?.[name]) ?? [])[0];
   return limitOf(item, name, { ...placed, ...(pin ? { pin } : {}) })?.value;
 }
 
 /** Pins of a relay or an optocoupler that touch nothing else in the part, so the two sides are two circuits. */
 export function sideOf(c: Contact): string {
   const { works, pins } = c.item;
-  const light = Object.entries(works?.lights ?? {}).find(([pin, [back]]) => pin === c.pin.id || back === c.pin.id);
-  if (light) return `${c.placed.uid} ${light[0]}`;
+  if (works?.lights) {
+    const same = [c.pin.id, ...(c.item.joined?.find((group) => group.includes(c.pin.id)) ?? [])];
+    // Several lights with one way back are one circuit.
+    const light = Object.entries(works.lights).find(([pin, [back]]) => pin === c.pin.id || same.includes(back));
+    if (light) return `${c.placed.uid} ${light[1][0]}`;
+  }
   // A chip with switches inside has one ground for all of them. A module with a relay keeps its contact apart.
   if (works?.as === 'switches' && c.item.category !== 'chip') {
     const contact = jobOf(works, 'one').findIndex((pin, i) => pin === c.pin.id || jobOf(works, 'other')[i] === c.pin.id);
@@ -146,8 +149,9 @@ export class Circuit {
     const set = pin.adjustable;
     if (!set) return pin.volts;
     if ('prop' in set) {
-      const volts = propOf(item, placed.props, set.prop);
-      return typeof volts === 'number' ? volts : pin.volts;
+      const chosen = propOf(item, placed.props, set.prop);
+      // A jumper that is not put in gives nothing.
+      return chosen === '0' ? undefined : chosen === undefined ? pin.volts : Number(chosen);
     }
     const [out, middle] = [this.nets.of(placed.uid, pin.id), this.nets.of(placed.uid, set.pin)];
     const isGround = (n: Net | undefined) => !!n?.contacts.some((c) => c.pin.kind === 'ground' && givesPower(c.item));
@@ -167,7 +171,7 @@ export class Circuit {
 
   /** Address of a part on the I2C bus: chosen by its legs, by its setting, or the one it comes with. Undefined where nobody knows it. */
   addressOf(p: Placed, item: Item): string | undefined {
-    const { addresses, legs, leg } = item.i2c ?? {};
+    const { addresses, legs, leg, setting = 'address' } = item.i2c ?? {};
     // A leg that hangs loose counts as ground; most chips pull it down.
     if (addresses && legs) return addresses[legs.reduce((sum, id, i) => sum + (this.at(p, id)?.rails.length ? 2 ** i : 0), 0)];
     const joined = leg && this.at(p, leg.pin);
@@ -178,7 +182,7 @@ export class Circuit {
     }
     // The program of a chip of one's own chooses. With another setting nobody knows what it does.
     if (item.own) return Object.entries(p.props ?? {}).some(([id, v]) => /addr/i.test(id) && Number(v) !== item.own!.controls.find((c) => c.id === id)?.start) ? undefined : addresses?.[0];
-    return addresses && String(propOf(item, p.props, 'address') ?? addresses[0]);
+    return addresses && String(propOf(item, p.props, setting) ?? addresses[0]);
   }
 
   /** The battery whose plus holds the minus of this one. */
@@ -218,7 +222,7 @@ export class Circuit {
         } else from.ways.push({ id, uids: [placed.uid], to, kind, ohms, drop, forward, ...(again && { again }) });
       }
     };
-    for (const light of ledsOf(item)) join(...light, 'diode', 0, ledLimit(item, 'forwardVolts', placed, light) ?? 0);
+    for (const light of ledsOf(item)) join(light[0], light[1], 'diode', 0, ledLimit(item, 'forwardVolts', placed, light) ?? 0);
     for (const pair of diodesOf(item)) join(...pair, 'diode', 0, limitOf(item, 'forwardVolts', placed)?.value ?? 0, !!item.diodes);
     for (const [from, to, ohms] of item.resistors ?? []) join(from, to, 'resistor', ohms);
     const ohms = propOf(item, placed.props, 'ohms');
@@ -226,12 +230,17 @@ export class Circuit {
     // The current it measures goes through 0.1 Ω or less, as good as a wire.
     const shunts = shuntsOf(item.works);
     if (shunts.length) return shunts.forEach(([a, b]) => join(a, b, 'shunt'));
-    const slider = sliderOf(item.works);
-    if (slider) {
-      join(slider.slide, slider.high, 'knob', slider.ohms / 2);
-      join(slider.slide, slider.low, 'knob', slider.ohms / 2);
-      return join(slider.high, slider.low, 'track', slider.ohms);
+    // A fuse that is whole lets everything through.
+    if (item.works?.as === 'fuse') return join(first.id, second.id, 'shunt');
+    const sliders = slidersOf(item.works);
+    for (const { high, slide, low, ohms: all } of sliders) {
+      join(slide, high, 'knob', all / 2);
+      join(slide, low, 'knob', all / 2);
+      join(high, low, 'track', all);
     }
+    if (sliders.length) return;
+    // A switch that shaking or tilting closes joins its legs as one under a finger does.
+    if (item.works?.as === 'felt-contact') return join(jobOf(item.works, 'one')[0]!, jobOf(item.works, 'other')[0]!, 'contact');
     if (item.contacts) {
       const knob = typeof ohms === 'number';
       for (const [a, b] of item.contacts) join(a, b, knob ? 'knob' : 'contact', knob ? ohms / 2 : 0);

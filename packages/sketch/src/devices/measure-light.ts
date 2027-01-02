@@ -1,5 +1,6 @@
 import type { Site } from './device.ts';
 import { Registers } from './measure-registers.ts';
+import { FourEyes, Passing } from './more-gesture.ts';
 
 /** Rounds that a chip repeats by itself. A result counts from the end of a round on. */
 class Rounds {
@@ -167,13 +168,42 @@ const NEAR_COUNTS = 120;
 /** Seconds between two looks at how near something is, with few pulses. */
 const NEAR_TIME = 1e-3;
 
-/** The APDS-9960: how near something is, how bright it is and which color it has. */
+/** The APDS-9960: how near something is, how bright it is, which color it has, and which way a hand passes. */
 export class Apds9960 extends Registers {
   private readonly bright = new Rounds();
   private readonly near = new Rounds();
+  private readonly hand = new Passing(this.site);
+  private readonly eyes = new FourEyes(this.memory, this.hand, (at) => this.comesBack(at));
+  /** Second of the next look at the alarm pin. */
+  private due = 0;
 
   override start(): void {
     this.fresh({ 0x81: 0xff, 0x83: 0xff, 0x8d: 0x40, 0x8e: 0x40, 0x90: 0x01, 0x92: 0xab, 0xa6: 0x40 });
+    this.hand.forget();
+    this.eyes.empty(this.site.now());
+    this.tell();
+  }
+
+  override feel(): void {
+    this.eyes.look(this.site.now());
+    this.hand.feel();
+  }
+  /** The alarm pin is 0 while one of the switched on alarms has something to say. */
+  override act(): void {
+    if (this.job('out') === undefined || !(this.memory[0x80]! & 0x70) || this.site.now() < this.due) return;
+    this.due = this.site.now() + 1e-3;
+    if (this.memory[0x80]! & 0x20) this.measureNear();
+    if (this.memory[0x80]! & 0x10) this.measureLight();
+    this.tell();
+  }
+  private tell(): void {
+    const pin = this.job('out');
+    if (pin === undefined) return;
+    const { memory } = this;
+    this.eyes.look(this.site.now());
+    const news = ((memory[0x93]! & memory[0x80]! & 0x30) !== 0) || ((memory[0xab]! & 2) !== 0 && this.eyes.ready);
+    // A resistor on the module makes the 1.
+    this.site.drive(pin, news ? 'low' : undefined);
   }
 
   private get steps(): number {
@@ -192,17 +222,22 @@ export class Apds9960 extends Registers {
     if (all < memory[0x84]! + 256 * memory[0x85]! || all > memory[0x86]! + 256 * memory[0x87]!) memory[0x93]! |= 0x10;
   }
 
-  private measureNear(): void {
+  /** The number for how near something is at this second. */
+  private comesBack(at: number): number {
     const { memory } = this;
-    if ((memory[0x80]! & 5) !== 5 || !this.near.over(this.site.now(), NEAR_TIME)) return;
     const pulses = (memory[0x8e]! & 63) + 1;
     const length = 4 << (memory[0x8e]! >> 6);
     const gain = 1 << ((memory[0x8f]! >> 2) & 3);
     const current = 1 / (1 << (memory[0x8f]! >> 6));
     const boost = [1, 1.5, 2, 3][(memory[0x90]! >> 4) & 3]!;
     // Twice as far, a quarter of the light comes back.
-    const back = (NEAR_COUNTS * (10 / this.site.sense('centimetres')) ** 2 * ((pulses * length) / 64) * gain * current * boost) / 4;
-    memory[0x9c] = Math.min(255, Math.round(back));
+    const back = (NEAR_COUNTS * (10 / this.hand.distance(at)) ** 2 * ((pulses * length) / 64) * gain * current * boost) / 4;
+    return Math.min(255, Math.round(back));
+  }
+  private measureNear(): void {
+    const { memory } = this;
+    if ((memory[0x80]! & 5) !== 5 || !this.near.over(this.site.now(), NEAR_TIME)) return;
+    memory[0x9c] = this.comesBack(this.site.now());
     memory[0x93]! |= 2;
     if (memory[0x9c]! < memory[0x89]! || memory[0x9c]! > memory[0x8b]!) memory[0x93]! |= 0x20;
   }
@@ -211,10 +246,17 @@ export class Apds9960 extends Registers {
     const { memory } = this;
     if (at === 0xe5 || at === 0xe7) memory[0x93]! &= ~0x60;
     if (at === 0xe6 || at === 0xe7) memory[0x93]! &= ~0x90;
-    if (at >= 0xe4 || at === 0x92 || at === 0x93 || (at >= 0x94 && at <= 0x9c)) return;
+    if (at >= 0xe4) this.tell();
+    if (at >= 0xe4 || at === 0xae || at === 0xaf || at === 0x92 || at === 0x93 || (at >= 0x94 && at <= 0x9c)) return;
     const before = memory[at]!;
-    memory[at] = byte;
     const now = this.site.now();
+    if (at === 0x80 || (at >= 0xa0 && at <= 0xab)) this.eyes.look(now);
+    memory[at] = byte;
+    // This bit throws away what is stored, and goes back by itself.
+    if (at === 0xab && byte & 4) {
+      this.eyes.empty(now);
+      memory[at]! &= ~4;
+    }
     if (at === 0x80) {
       if ((byte & 3) !== (before & 3)) this.bright.start(now);
       if ((byte & 5) !== (before & 5)) this.near.start(now);
@@ -223,10 +265,22 @@ export class Apds9960 extends Registers {
     if (at === 0x81) this.bright.start(now);
   }
 
+  /** The numbers of the eyes come round and round, as many as the program asks for. */
+  protected override next(at: number): number {
+    return at === 0xff ? 0xfc : super.next(at);
+  }
   protected override read(at: number): number {
     if (at === 0x93 || at === 0x9c) this.measureNear();
     if (at >= 0x93 && at <= 0x9b) this.measureLight();
-    const byte = this.memory[at]!;
+    if (at === 0xab || at === 0xae || at === 0xaf || at === 0x93 || at >= 0xfc) this.eyes.look(this.site.now());
+    if (at >= 0xfc) {
+      const count = this.eyes.take(at & 3);
+      if (at === 0xff) this.tell();
+      return count;
+    }
+    if (at === 0xae) return this.eyes.sets.length;
+    if (at === 0xaf) return Number(this.eyes.ready) | (Number(this.eyes.full) << 1);
+    const byte = this.memory[at]! | (at === 0x93 && this.eyes.ready ? 4 : 0);
     // Reading a result makes it old.
     if (at === 0x9c) this.memory[0x93]! &= ~2;
     if (at === 0x94) this.memory[0x93]! &= ~1;

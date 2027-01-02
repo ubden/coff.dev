@@ -360,12 +360,12 @@ export function DeskScreen() {
     pick(t);
   };
   /** A hand on a button, a knob or a display while the power is on. */
-  const hold: typeof holding = (uid, grip, at, keep) => {
+  const hold: typeof holding = (uid, grip, at, keep, finger) => {
     setTip(null);
     // Nothing can be changed in what is over. The part is picked, so that its values can be read.
     if (film) return setPicked({ type: 'item', uid }), { move: () => undefined, up: () => undefined };
     if (!metering && window.innerWidth > 820) setPicked({ type: 'item', uid });
-    return holding(uid, grip, at, keep);
+    return holding(uid, grip, at, keep, finger);
   };
 
   const save = () => {

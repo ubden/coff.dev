@@ -74,6 +74,7 @@ const TOLD: Record<string, { left?: number[]; fresh?: string[]; problem?: string
   'blind-that-feels-a-hand': { fresh: ['too-many-volts'] },
   'board-that-minds-another': { fresh: ['too-many-volts'] },
   'boat-by-radio': { fresh: ['too-many-volts', 'too-many-volts'] },
+  'clock-from-bare-chips': { fresh: ['bus-volts'] },
   'coil-winder': { fresh: ['too-many-volts'] },
   'compass-held-crooked': { fresh: ['bus-volts'] },
   'feeder-that-never-feeds-twice': { fresh: ['bus-volts'] },
@@ -103,6 +104,7 @@ const TOLD: Record<string, { left?: number[]; fresh?: string[]; problem?: string
   'letters-are-numbers': { left: [18] },
   'six-lights-three-pins': { left: [20] },
   'conduct-with-four-lights': { left: [32] },
+  'word-cards': { left: [6] },
 };
 
 /** What a board of 3.3 V says about signals, lines and lights that were made for 5 V. */

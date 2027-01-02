@@ -506,6 +506,7 @@
   {
    "hold": {
     "pir": {
+     "warm": true,
      "sense": {
       "motion": 0
      }

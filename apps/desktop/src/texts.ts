@@ -218,6 +218,10 @@ export const T = {
   resistance: t('Direnci', 'Its resistance'),
   lamp: t('Işık', 'Light'),
   lampOn: t('yanıyor', 'on'),
+  lampsOn: t('Yanan ışık', 'Lights that are on'),
+  lampMost: t('En parlağından geçen', 'Through the brightest one'),
+  lampRed: t('Kırmızı ışık', 'Red light'),
+  lampGreen: t('Yeşil ışık', 'Green light'),
   lampDim: t('çok sönük', 'very dim'),
   lampOff: t('sönük', 'off'),
   motor: t('Motor', 'Motor'),
@@ -417,6 +421,7 @@ export const GRIPS: Record<Grip['does'], [Text, Text?]> = {
 export const BURNT = {
   light: t('Yandı: içinden {1} mA geçti, en çok {2} mA dayanır. Artık akım geçirmez. Önüne direnç koy, sonra yenisini tak.', 'Burnt out: {1} mA flowed through it, it survives {2} mA. No current gets through any more. Put a resistor in front of it, then put in a new one.'),
   heat: t('Yandı: {1} W ısındı, en çok {2} W dayanır. Artık akım geçirmez.', 'Burnt out: it had to take {1} W and survives {2} W. No current gets through any more.'),
+  blown: t('Sigorta attı: teli {1} mA ile eridi, bu sigorta {2} mA içindir. Artık akım geçirmez. Önce nedenini gider, sonra yenisini tak.', 'The fuse has blown: its wire melted at {1} mA, this one is made for {2} mA. No current gets through any more. First remove the cause, then put in a new one.'),
   again: t('Yenisini tak', 'Put in a new one'),
   hint: t('Gerçekte bu birkaç saniye ile birkaç dakika sürer, burada hızlıdır.', 'In reality this takes seconds or minutes, here it is quick.'),
 };

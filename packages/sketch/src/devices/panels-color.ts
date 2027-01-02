@@ -4,7 +4,7 @@ import { Bits } from './glow-screen.ts';
 import { Panel } from './tft-panel.ts';
 
 /** What differs between the chips and the glass on them, in the same words as in tft-panel.ts. */
-interface Glass {
+export interface Glass {
   wide: number;
   tall: number;
   right: boolean;
@@ -20,9 +20,13 @@ interface Glass {
 const GLASSES: Record<string, Readonly<Glass>> = {
   gc9a01: { wide: 240, tall: 240, right: true, bottom: false, bgr: true, ips: true },
   ili9488: { wide: 320, tall: 480, right: true, bottom: false, bgr: true, ips: false },
+  // Its memory lies, as the glass does. The picture of the program stands on it without any turning.
+  ili9342: { wide: 320, tall: 240, right: false, bottom: false, bgr: true, ips: true },
   st7735: { wide: 128, tall: 160, right: true, bottom: true, bgr: false, ips: false },
   // Two pins of the chip tell it which glass it drives. With this one it walks through 132 x 132 places.
   'st7735 128x128': { wide: 132, tall: 132, right: true, bottom: true, bgr: true, ips: false, left: 2, top: 3 },
+  // The newer glass of the smallest size.
+  'st7735 80x160 ips': { wide: 132, tall: 162, right: true, bottom: true, bgr: true, ips: true },
   st7789: { wide: 240, tall: 320, right: false, bottom: false, bgr: false, ips: true },
   // The square glass hangs at the first line, the others in the middle.
   'st7789 240x240': { wide: 240, tall: 320, right: false, bottom: false, bgr: false, ips: true, top: 0 },
@@ -39,38 +43,48 @@ export const known = (site: Site): Site => Object.create(site, { item: { value: 
  */
 export class WidePanel extends Panel {
   private readonly wires = new Bits();
-  private readonly pane: Glass;
-  private readonly born: Readonly<Glass>;
+  private pane!: Glass;
+  private born!: Readonly<Glass>;
   /** The picture of the whole memory, and what the glass shows of it. */
-  private readonly whole: Canvas;
-  private readonly picked: Canvas;
-  private readonly corner: number;
+  private whole!: Canvas;
+  private picked!: Canvas;
+  private corner = 0;
   /** First column on a round glass, for each row. */
   private readonly rim: number[] | undefined;
   private cut = -1;
-  private last = 0;
+  /** The last command. */
+  protected last = 0;
   private count = 0;
   /** The ILI9488 is set to three bits for a color, two of them in each byte. */
   private pairs = false;
 
-  constructor(site: Site) {
+  /** `own`: its place in the memory, for a class that knows more than the table. */
+  constructor(site: Site, own?: Readonly<Glass>) {
     super(known(site));
-    const kind = site.item.works!.as;
+    const { as: kind, glass: sort } = site.item.works!;
     const screen = itemScreens(site.item)[0];
-    const first = GLASSES[`${kind} ${screen?.pixels.join('x')}`] ?? GLASSES[kind]!;
+    const name = `${kind} ${screen?.pixels.join('x')}`;
+    Object.assign(this, { site, kind });
+    this.fit(own ?? GLASSES[`${name} ${sort}`] ?? GLASSES[name] ?? GLASSES[kind]!);
+    const { width: w, height: h } = this.picked;
+    const r = w / 2;
+    if (screen?.round) this.rim = Array.from({ length: h }, (_, y) => Math.ceil(r - 0.5 - Math.sqrt(Math.max(0, r * r - (y + 0.5 - r) ** 2))));
+  }
+
+  /** Lays a memory of this size behind the glass. */
+  protected fit(first: Readonly<Glass>): void {
     const glass = { ...first };
     const { wide, tall } = glass;
-    const [w, h] = screen?.pixels ?? [wide, tall];
+    const [w, h] = itemScreens(this.site.item)[0]?.pixels ?? [wide, tall];
     const whole = new Canvas(wide, tall);
-    Object.assign(this, { site, kind, glass, size: [wide, tall], ram: new Uint32Array(wide * tall), canvas: whole, dots: new Uint32Array(whole.pixels.buffer) });
+    Object.assign(this, { glass, size: [wide, tall], ram: new Uint32Array(wide * tall), canvas: whole, dots: new Uint32Array(whole.pixels.buffer) });
     this.born = first;
     this.pane = glass;
     this.whole = whole;
     const { left = (wide - w) >> 1, top = (tall - h) >> 1 } = glass;
     this.corner = top * wide + left;
     this.picked = w === wide && h === tall ? whole : new Canvas(w, h);
-    const r = w / 2;
-    if (screen?.round) this.rim = Array.from({ length: h }, (_, y) => Math.ceil(r - 0.5 - Math.sqrt(Math.max(0, r * r - (y + 0.5 - r) ** 2))));
+    this.cut = -1;
   }
 
   /** Programs may also move the wires one by one. */

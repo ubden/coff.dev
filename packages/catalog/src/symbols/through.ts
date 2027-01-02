@@ -193,16 +193,22 @@ export const trimmer = define<{ w?: number; h?: number; tone?: string; turn?: nu
   },
 });
 
-/** Cap that joins neighbouring pins of a header, lying left to right. */
-export const jumper = define<{ ways?: number; pitch?: number; tone?: string }>({
+/**
+ * Cap that joins neighbouring pins of a header, lying left to right. Where a setting moves it, `set` is that setting and
+ * `places` says for each of its choices by how many pins it is pushed along the row. Pushed past the end it hangs on one pin.
+ */
+type Cap = { ways?: number; pitch?: number; tone?: string; set?: string; places?: Record<string, number> };
+const pushed = (p: Cap): number => (p.places?.[p.set ?? ''] ?? 0) * (p.pitch ?? 2.54);
+export const jumper = define<Cap>({
   size: (p) => [(p.ways ?? 2) * (p.pitch ?? 2.54), 2.5],
   draw: (pen, p) => {
     const w = (p.ways ?? 2) * (p.pitch ?? 2.54);
-    pen.shadow(-w / 2, -1.25, w, 2.5, 0.3, 6);
-    pen.block(-w / 2, -1.25, w, 2.5, p.tone ?? '#22262a', { r: 0.35, depth: 0.2 });
-    pen.rect(-w * 0.3, -0.5, w * 0.6, 1, { r: 0.3, fill: '#0c0e10' });
+    const x = pushed(p) - w / 2;
+    pen.shadow(x, -1.25, w, 2.5, 0.3, 6);
+    pen.block(x, -1.25, w, 2.5, p.tone ?? '#22262a', { r: 0.35, depth: 0.2 });
+    pen.rect(x + w * 0.2, -0.5, w * 0.6, 1, { r: 0.3, fill: '#0c0e10' });
   },
-  solids: (p) => [{ body: 'box', at: [0, 0], size: [(p.ways ?? 2) * (p.pitch ?? 2.54), 2.5], z: [2.5, 8.5], material: paint(p.tone ?? '#22262a'), radius: 0.3 }],
+  solids: (p) => [{ body: 'box', at: [pushed(p), 0], size: [(p.ways ?? 2) * (p.pitch ?? 2.54), 2.5], z: [2.5, 8.5], material: paint(p.tone ?? '#22262a'), radius: 0.3 }],
 });
 
 /** Finned cooler from above, fins run from top to bottom. */
@@ -301,9 +307,10 @@ const RED = '#ff3b2e';
  * Digits made of seven bars, dark until something lights them. `points: false` leaves out the dot behind each digit.
  * `by`: what lights the bars. "pin": the legs a to g and DP of a single digit. "light": the chip on the part, which
  * calls them "0a" to "3g", "0dp" and "colon". With a `name`, for a part with several of them, they are "name:0a".
- * `segments`: 14 for digits that also show letters.
+ * Lights that the circuit computes can have these names as well, see `leds` of an item. `colon`: two names when its
+ * upper and its lower dot have legs of their own. `segments`: 14 for digits that also show letters.
  */
-export const digits = define<{ count: number; w: number; h: number; digit: [w: number, h: number]; pitch: number; segments?: 14; colon?: boolean; points?: boolean; tone?: string; off?: string; height?: number; by?: 'pin' | 'light'; name?: string; color?: string }>({
+export const digits = define<{ count: number; w: number; h: number; digit: [w: number, h: number]; pitch: number; segments?: 14; colon?: boolean | [upper: string, lower: string]; points?: boolean; tone?: string; off?: string; height?: number; by?: 'pin' | 'light'; name?: string; color?: string }>({
   size: (p) => [p.w, p.h],
   draw: (pen, p) => {
     pen.shadow(-p.w / 2, -p.h / 2, p.w, p.h, 0.3, p.height ?? 7);
@@ -329,7 +336,7 @@ export const digits = define<{ count: number; w: number; h: number; digit: [w: n
       for (const [name, [from, to]] of Object.entries(all)) list.push({ at: [from[0] + dx, from[1]], to: [to[0] + dx, to[1]], r: t / 2, color, signal: p.by === 'pin' ? `pin:${name}` : `light:${own}${i}${name}` });
       if (p.points !== false) list.push({ at: [dot[0] + dx, dot[1]], r: t * 0.5, color, signal: p.by === 'pin' ? 'pin:DP' : `light:${own}${i}dp` });
     }
-    if (p.colon) for (const at of colon(p.digit[1])) list.push({ at, r: t / 2, color, signal: 'light:colon' });
+    if (p.colon) colon(p.digit[1]).forEach((at, i) => list.push({ at, r: t / 2, color, signal: `light:${own}${Array.isArray(p.colon) ? p.colon[i] : 'colon'}` }));
     return list;
   },
 });

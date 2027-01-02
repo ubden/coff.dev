@@ -2,7 +2,7 @@ import type { Item } from '@coff/catalog';
 import { describe, expect, it } from 'vitest';
 import { Bench, type CardFile, type Project } from '@coff/project';
 import { load } from '../../project/test/desk.ts';
-import type { Memory24lc256 } from '../src/devices/store-eeprom.ts';
+import type { Memory24 } from '../src/devices/store-eeprom.ts';
 import { flashOf, keepStored, storedIn, type Files } from '../src/devices/store-files.ts';
 import { build, Rig } from '../src/index.ts';
 import { Trial } from './show.ts';
@@ -393,7 +393,7 @@ void loop() {}`;
     const other = new Trial({ u: UNO, m: MEMORY }, legs.map((w) => (w === 'm:A1 m:VSS' ? 'm:A1 m:VCC' : w)), plain('0x52', 'delay(5);', BYTES)).run(0.3);
     expect(other.text).toBe('00 42 43');
     t.board.reset();
-    expect((t.run(0.01).rig.wiring.device('m') as Memory24lc256).cells[100]).toBe(42);
+    expect((t.run(0.01).rig.wiring.device('m') as Memory24).cells[100]).toBe(42);
   });
 
   it('begins a page again at its end, and takes 5 ms to store it', () => {
@@ -411,7 +411,7 @@ void loop() {}`;
     expect(fast.text).toBe('02 255 255');
     const locked = new Trial({ u: UNO, m: MEMORY }, [...legs.slice(0, 7), 'm:WP m:VCC'], plain('0x50', 'delay(5);', BYTES)).run(0.3);
     expect(locked.text).toBe('00 255 255');
-    expect(fast.notes).toEqual(['The memory chip does not answer while it stores what was written last. Wait after each write: delay(5);']);
+    expect(fast.notes).toEqual(['The memory chip does not answer while it stores what was written last. Wait 5 milliseconds after each write.']);
     expect(locked.notes).toEqual(['The memory chip does not store what is written, because its leg WP is at VCC. Connect WP to GND to write.']);
   });
 
@@ -444,7 +444,7 @@ void loop() {}`).run(1);
       for (byte at = 1; at < 127; at++) { Wire.beginTransmission(at); if (Wire.endTransmission() == 0) { Serial.print(at, HEX); Serial.print(' '); } } ${BYTES}`)).run(0.5);
     // It has 4096 places, so that the place 32767 is the last one again.
     expect(t.text).toBe('57 68 00 42 43');
-    expect(storedIn(t.rig.wiring.device('m')!)!.cells![4095]).toBe(43);
+    expect(storedIn(t.rig.wiring.device('m/1')!)!.cells![4095]).toBe(43);
   });
 });
 

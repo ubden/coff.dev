@@ -1,0 +1,46 @@
+{
+  "format": 1,
+  "id": "microchip/mcp3202-ci-p",
+  "kind": "part",
+  "brand": "Microchip",
+  "name": "MCP3202-CI/P",
+  "title": {"tr": "İki analog giriş çipi (MCP3202)", "en": "Chip with two analog inputs (MCP3202)"},
+  "category": "chip",
+  "summary": {"tr": "Analog pini olmayan ya da yetmeyen kartlara iki ölçüm girişi ekleyen küçük çip. Gerilimi 0 ile 4095 arasında bir sayıya çevirir ve SPI ile karta gönderir. Kendi beslemesini üst sınır sayar.", "en": "A small chip that adds two measuring inputs to boards with no or too few analog pins. It turns a voltage into a number from 0 to 4095 and sends it to the board over SPI. Its own supply is the top of the range."},
+  "aliases": ["MCP3202", "ADC", "analog dijital çevirici", "analog to digital", "12 bit", "SPI", "analog giriş", "analog input", "DIP-8"],
+  "size": [8.42, 10.16],
+  "pins": [
+    {"id": "CS", "label": "CS/SHDN", "at": [0.4, 1.27], "kind": "input", "style": "lead", "side": "left", "functions": ["SPI CS"], "notes": [{"level": "info", "text": {"tr": "Çipi seçen pin. 0 olunca ölçüm başlar; iki ölçüm arasında 1 olmalı.", "en": "The pin that selects the chip. At 0 a measurement starts; between two measurements it must be 1."}, "source": "datasheet"}]},
+    {"id": "CH0", "at": [0.4, 3.81], "kind": "input", "style": "lead", "side": "left", "optional": true, "notes": [{"level": "info", "text": {"tr": "Ölçüm girişi. Gerilim 0 V ile VDD arasında olmalı. CH1 de aynıdır.", "en": "A measuring input. The voltage must be between 0 V and VDD. CH1 is the same."}, "source": "datasheet"}]},
+    {"id": "CH1", "at": [0.4, 6.35], "kind": "input", "style": "lead", "side": "left", "optional": true},
+    {"id": "VSS", "at": [0.4, 8.89], "kind": "ground", "style": "lead", "side": "left", "functions": ["GND"]},
+    {"id": "DIN", "at": [8.02, 8.89], "kind": "input", "style": "lead", "side": "right", "functions": ["SPI MOSI"], "notes": [{"level": "info", "text": {"tr": "Karttan gelen veri. Hangi girişin ölçüleceği buradan söylenir. Kartın MOSI pinine gider.", "en": "Data from the board. It tells the chip which input to measure. It goes to the MOSI pin of the board."}, "source": "datasheet"}]},
+    {"id": "DOUT", "at": [8.02, 6.35], "kind": "output", "style": "lead", "side": "right", "functions": ["SPI MISO"], "notes": [{"level": "info", "text": {"tr": "Ölçüm sonucu buradan çıkar. Kartın MISO pinine gider.", "en": "The result comes out here. It goes to the MISO pin of the board."}, "source": "datasheet"}]},
+    {"id": "CLK", "at": [8.02, 3.81], "kind": "input", "style": "lead", "side": "right", "functions": ["SPI SCK"], "notes": [{"level": "caution", "text": {"tr": "Saat hızı sınırlıdır: 5 V'ta en çok 1,8 MHz, 2,7 V'ta 0,9 MHz.", "en": "The clock speed is limited: 1.8 MHz at most at 5 V, 0.9 MHz at 2.7 V."}, "source": "datasheet"}]},
+    {"id": "VDD", "label": "VDD/VREF", "at": [8.02, 1.27], "kind": "supply", "style": "lead", "side": "right", "functions": ["3.3 V", "5 V"], "notes": [{"level": "caution", "text": {"tr": "Kartın sinyal gerilimiyle besle: 5 V'luk kartta 5 V, 3,3 V'luk kartta 3,3 V. Ölçümün üst ucu da bu gerilimdir; o oynarsa ölçüm de oynar.", "en": "Feed it with the signal voltage of the board: 5 V on a 5 V board, 3.3 V on a 3.3 V board. This voltage is the top of the range too; when it moves, the result moves."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "dip", "id": "chip", "at": [4.21, 5.08], "pins": 8, "text": ["MCP3202"], "title": {"tr": "Çip", "en": "Chip"}, "info": {"tr": "Yarım ay çentik üstteyken 1 numaralı bacak sol üsttedir. CH0 ve CH1 ölçer; sağdaki bacaklar karta gider.", "en": "With the half-moon notch at the top, leg 1 is at the top left. CH0 and CH1 measure; the legs on the right go to the board."}}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 2.7, "source": "datasheet", "where": "page 3, Electrical Characteristics, operating voltage VDD, min"},
+    "supplyVoltsMax": {"value": 5.5, "source": "datasheet", "where": "page 3, Electrical Characteristics, operating voltage VDD, max", "when": {"tr": "Çalışma aralığının üst ucu. 7 V'un üstü çipi bozabilir.", "en": "The top end of the working range. More than 7 V can destroy the chip."}},
+    "supplyMilliamps": {"value": 0.55, "source": "datasheet", "where": "page 3, Electrical Characteristics, operating current IDD max 550 µA at 5 V", "when": {"tr": "5 V ile ölçüm yaparken en çok.", "en": "At most, while it measures at 5 V."}},
+    "inputHighVoltsMin": {"value": 3.5, "ofSupply": 0.7, "source": "datasheet", "where": "page 2, Electrical Characteristics, high level input voltage 0.7 VDD", "when": {"tr": "VDD 5 V iken. VDD 3,3 V ise 2,31 V yeter.", "en": "With VDD at 5 V. With VDD at 3.3 V 2.31 V is enough."}},
+    "ioVoltsMax": {"value": 5, "ofSupply": 1, "source": "datasheet", "where": "page 2, Absolute Maximum Ratings, all inputs and outputs -0.6 V to VDD + 0.6 V, taken without the 0.6 V", "when": {"tr": "VDD 5 V iken. Hiçbir bacağa VDD'den fazlasını verme; 3,3 V ile beslerken sınır 3,3 V'tur.", "en": "With VDD at 5 V. Never give a leg more than VDD; when it is fed with 3.3 V the limit is 3.3 V."}},
+    "adcVoltsMax": {"value": 5, "source": "datasheet", "where": "page 2, analog inputs: input voltage range for CH0 or CH1 in single-ended mode VSS to VDD", "when": {"tr": "VDD 5 V iken. Ölçebildiği en yüksek gerilim kendi beslemesidir.", "en": "With VDD at 5 V. The highest voltage it can measure is its own supply."}}
+  },
+  "works": {"as": "mcp3202", "pins": {"select": "CS", "in": ["CH0", "CH1"]}, "source": "datasheet", "where": "chapter 5.0 Serial communications and figure 6-1, with the two bits that choose the input in table 5-1"},
+  "guide": [
+    {"text": {"tr": "VDD'yi kartın sinyal gerilimine (3,3 V'luk kartta 3V3, 5 V'luk kartta 5V), VSS'yi GND'ye bağla. İkisinin arasına, çipe yakın 1 µF koy.", "en": "Connect VDD to the signal voltage of the board (3V3 on a 3.3 V board, 5V on a 5 V board) and VSS to GND. Put 1 µF between them close to the chip."}, "pins": ["VDD", "VSS"]},
+    {"text": {"tr": "SPI kablolarını bağla: CLK → SCK, DOUT → MISO, DIN → MOSI, CS/SHDN → kartın seçtiğin bir dijital pini.", "en": "Connect the SPI wires: CLK → SCK, DOUT → MISO, DIN → MOSI, CS/SHDN → a digital pin of your choice."}, "pins": ["CLK", "DOUT", "DIN", "CS"]},
+    {"text": {"tr": "Denemek için bir potansiyometre bağla: iki dış bacağı VDD ve GND'ye, orta bacağı CH0'a.", "en": "To try it connect a potentiometer: its two outer legs to VDD and GND, the middle leg to CH0."}, "pins": ["CH0", "VDD", "VSS"]},
+    {"text": {"tr": "Elle okumak için CS 0 iken önce 1, sonra 0xA0 (CH0) ya da 0xE0 (CH1), sonra 0 gönder. Gelen son iki baytın alttaki on iki biti ölçümdür. MCP3208 için yazılmış program bu çipte çalışmaz.", "en": "To read it by hand send 1, then 0xA0 (CH0) or 0xE0 (CH1), then 0 while CS is 0. The lower twelve bits of the last two bytes that come back are the result. A program for the MCP3208 does not work with this chip."}},
+    {"text": {"tr": "Gerilimi hesapla: okunan sayı × VDD ÷ 4096. VDD 5 V iken 2048 okursan gerilim 2,5 V'tur.", "en": "Work out the voltage: number × VDD ÷ 4096. With VDD at 5 V a reading of 2048 means 2.5 V."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "MCP3202 2.7V dual channel 12-bit A/D converter with SPI serial interface datasheet, Microchip (DS21034F)", "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/21034F.pdf", "accessed": "2027-01-02"}
+  ],
+  "drawingSource": "Microchip datasheet DS21034F: page 1 (package types, PDIP with 8 legs). Two rows 7.62 mm apart, legs 2.54 mm apart. Drawn from scratch.",
+  "review": {"state": "checked", "date": "2027-01-02", "open": "The lowest voltage read as 1 and the highest pin voltage follow VDD. Measuring one input against the other works in the simulation too; errors of the chip itself are left out."}
+}

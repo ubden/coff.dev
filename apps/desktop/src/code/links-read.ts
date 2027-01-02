@@ -234,6 +234,7 @@ const DRIVERS: [RegExp, RegExp][] = [
   [/^(?:LiquidCrystal_I2C|I2cLcd)/, /^(?:hd44780-i2c|pcf8574)$/],
   [/^Adafruit_PWMServoDriver/, /^pca9685$/],
   [/^Adafruit_SHT31/, /^sht3x$/],
+  [/^MD_(?:Parola|MAX72XX)/, /^max7219$/],
 ];
 /** Does an object of this class work with this part? */
 export const speaksTo = (by: string, item: Item): boolean => {

@@ -54,7 +54,7 @@ void loop() { uint16_t x, y; if (tft.getTouch(&x, &y)) { Serial.print("T"); whil
   });
 });
 describe('initR', () => {
-  it.each([['generic/st7735-tft-144', 'INITR_144GREENTAB'], ['adafruit/st7735-tft-144', 'INITR_144GREENTAB'], ['adafruit/st7735-tft-096', 'INITR_MINI160x80']])('%s', (part, option) => {
+  it.each([['generic/st7735-tft-144', 'INITR_144GREENTAB'], ['adafruit/st7735-tft-144', 'INITR_144GREENTAB'], ['adafruit/st7735-tft-096', 'INITR_MINI160x80_PLUGIN'], ['generic/st7735-ips-096', 'INITR_MINI160x80_PLUGIN']])('%s', (part, option) => {
     for (const r of [0, 1, 2, 3]) {
       const t = (o: string) => new Trial({ u: E, d: part }, wiresOf(part), `
 #include <Adafruit_GFX.h>

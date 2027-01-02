@@ -25,11 +25,13 @@ const MOST_SHOWN = 512;
 /** The files on a memory card or in a board, the bytes of a memory chip and the values that a program keeps. */
 export function Files({ run, uid }: { run: Run; uid: string }) {
   const card = run.slot(uid);
-  const thing = run.device(uid) ?? run.controller(uid);
+  const inside = [...run.chipsOf(uid), run.controller(uid)].filter((thing) => thing !== undefined);
   return (
     <>
       {card && <Stored run={run} uid={uid} thing={card} title={STORE.onCard} />}
-      {thing && <Stored run={run} uid={uid} thing={thing} title={card ? STORE.inBoard : STORE.files} />}
+      {inside.map((thing, i) => (
+        <Stored key={i} run={run} uid={uid} thing={thing} title={card ? STORE.inBoard : STORE.files} />
+      ))}
     </>
   );
 }
@@ -39,6 +41,8 @@ function Stored({ run, uid, thing, title }: { run: Run; uid: string; thing: Para
   const stored = storedIn(thing);
   if (!stored) return null;
   const { files, cells, values } = stored;
+  // A reader shows what is on the card that lies there.
+  const card = 'site' in thing && thing.site.item.works?.as === 'mfrc522';
   return (
     <>
       {files && <FileList title={title} files={files} act={(what) => run.act(what)} />}
@@ -46,10 +50,10 @@ function Stored({ run, uid, thing, title }: { run: Run; uid: string; thing: Para
       {cells && (
         <div className="stored">
           <header>
-            <strong>{text(STORE.memory)}</strong>
+            <strong>{text(card ? STORE.card : STORE.memory)}</strong>
           </header>
           <Bytes bytes={cells} />
-          <p className="quiet">{text(STORE.memoryHint)}</p>
+          <p className="quiet">{text(card ? STORE.cardHint : STORE.memoryHint)}</p>
         </div>
       )}
       {values && (

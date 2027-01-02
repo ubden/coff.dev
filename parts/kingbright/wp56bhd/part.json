@@ -1,0 +1,43 @@
+{
+  "format": 1,
+  "id": "kingbright/wp56bhd",
+  "kind": "part",
+  "brand": "Kingbright",
+  "name": "WP56BHD",
+  "title": {"tr": "Kendi yanıp sönen kırmızı LED, 5 mm (WP56BHD)", "en": "Red LED that blinks by itself, 5 mm (WP56BHD)"},
+  "category": "led",
+  "summary": {"tr": "İçinde küçük bir çip olan kırmızı LED. Pile bağlaman yeter: programsız ve dirençsiz, saniyede iki üç kez yanıp söner. Gerilim yükseldikçe daha yavaş yanıp söner.", "en": "A red LED with a small chip inside. A battery is enough: without a program and without a resistor it blinks two or three times a second. The higher the voltage, the slower it blinks."},
+  "aliases": ["yanıp sönen LED", "blinking LED", "flashing LED", "flaşörlü LED", "flaşör", "blink", "WP56BHD", "L-56BHD", "5 mm", "kırmızı", "red", "ışık", "light"],
+  "size": [5.8, 12],
+  "pins": [
+    {"id": "A", "label": "+", "at": [1.63, 11.7], "kind": "supply", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Artı bacak. LED yeniyken uzun olan budur. 3,5 ile 14 V arasında bir gerilim ister.", "en": "The plus leg. On a new LED it is the longer one. It wants a voltage between 3.5 and 14 V."}, "source": "datasheet"}, {"level": "caution", "text": {"tr": "Yanarken 5 V'ta 22 mA, 14 V'ta 44 mA çeker. Bu, çoğu kartın bir pininden çok alır: kendisini 5V'tan besle ya da bir transistörle aç.", "en": "While it shines it takes 22 mA at 5 V and 44 mA at 14 V. That is too much for a pin of most boards: feed it from 5V or switch it with a transistor."}, "source": "datasheet"}]},
+    {"id": "K", "label": "−", "at": [4.17, 11.7], "kind": "ground", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Eksi bacak. LED yeniyken kısa olan budur ve gövdenin düz kenarı bu taraftadır.", "en": "The minus leg. On a new LED it is the shorter one, and the flat edge of the body is on this side."}, "source": "datasheet"}, {"level": "danger", "text": {"tr": "Ters bağlama. Çip ters yönde yalnız yarım volta dayanır.", "en": "Never connect it the wrong way round. Backwards the chip survives only half a volt."}, "source": "datasheet"}]}
+  ],
+  "leds": [["A", "K"]],
+  "works": {"as": "flasher", "blinks": {"hertz": [[3.5, 3], [14, 1.5]], "milliamps": [[3.5, 8], [5, 22], [14, 44]]}, "source": "datasheet", "where": "page 2, Electrical / Optical characteristics, forward current at 3.5 V and 5 V, supply current at 14 V; page 3, curve of the blink frequency over the forward voltage"},
+  "drawing": [
+    {"use": "leg", "at": [1.63, 4.4], "to": [-0.75, 2.4]},
+    {"use": "leg", "at": [0.88, 6.8], "to": [0, 1.8]},
+    {"use": "leg", "at": [0.88, 8.6], "to": [0.75, 1.1]},
+    {"use": "leg", "at": [1.63, 9.7], "to": [0, 2]},
+    {"use": "leg", "at": [4.17, 4.4], "to": [0, 7.3]},
+    {"use": "led", "id": "lens", "at": [2.9, 2.9], "color": "red", "title": {"tr": "Işık veren gövde", "en": "Lamp body"}, "info": {"tr": "İçeri bakarsan kırmızı ışığın yanında küçük, koyu bir kare görürsün: ışığı açıp kapatan çip odur.", "en": "Look inside and you see a small dark square next to the red light: the chip that switches the light on and off."}}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 3.5, "source": "datasheet", "where": "page 1, Features, operation voltage", "when": {"tr": "Bunun altında yanıp söneceği söylenmez. 3,3 V'luk bir pin az gelir.", "en": "Below this the maker does not promise that it blinks. A pin with 3.3 V is too little."}},
+    "supplyVoltsMax": {"value": 14, "source": "datasheet", "where": "page 2, Absolute maximum ratings, forward voltage", "when": {"tr": "Kesin üst sınırdır, 25 °C'de.", "en": "The absolute upper edge at 25 °C."}},
+    "supplyMilliamps": {"value": 22, "source": "datasheet", "where": "page 2, Electrical / Optical characteristics, forward current at 5 V, typical", "when": {"tr": "5 V'ta yanarken, tipik değer.", "en": "While it shines at 5 V, typical."}},
+    "supplyMilliampsPeak": {"value": 44, "source": "datasheet", "where": "page 2, Electrical / Optical characteristics, supply current at 14 V", "when": {"tr": "14 V'ta yanarken.", "en": "While it shines at 14 V."}}
+  },
+  "guide": [
+    {"text": {"tr": "Uzun bacak artı, kısa bacak eksidir. Doğrudan 5V ile GND arasına bağla: direnci çip yerine getirir.", "en": "The long leg is plus, the short leg is minus. Connect it straight between 5V and GND: the chip does the work of the resistor."}, "pins": ["A", "K"]},
+    {"text": {"tr": "5 V'ta saniyede yaklaşık 2,8 kez, 9 V'luk pilde 2,2 kez yanıp söner. İki tanesi aynı hızda gitmez, zamanla birbirinden ayrılır.", "en": "At 5 V it blinks about 2.8 times a second, on a 9 V battery 2.2 times. Two of them never keep the same pace and drift apart."}, "pins": ["A", "K"]},
+    {"text": {"tr": "analogWrite ile kısma. Gerilim saniyede yüzlerce kez kesilince çip hep baştan başlar.", "en": "Do not dim it with analogWrite. When its voltage is cut hundreds of times a second the chip starts anew every time."}, "pins": ["A", "K"]},
+    {"text": {"tr": "Üretici ışığın ne kadar yanık, ne kadar sönük kaldığını söylemez. Burada ikisi eşit sayılır.", "en": "The maker does not say how long it stays lit and how long it stays dark. Here both are taken as equal."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "WP56BHD T-1 3/4 (5 mm) blinking LED lamp datasheet, Kingbright (DSAF2693, Rev. V.9B, 13 March 2018)", "url": "https://www.kingbrightusa.com/images/catalog/SPEC/WP56BHD.pdf", "accessed": "2027-01-02"}
+  ],
+  "drawingSource": "Kingbright datasheet, page 1: lens 5 mm, ring 5.9 mm (drawn 5.8 mm), 8.6 mm long, legs 2.54 mm apart, the cathode is the shorter leg. The legs are drawn shorter than they are; the kink stands for the longer leg. Drawn from scratch.",
+  "review": {"state": "checked", "date": "2027-01-02", "open": "The sheet does not say how long the light stays on in each period; half of it is taken. Below 3.5 V the current is drawn down to nothing at 2 V, which is general knowledge about red LEDs. That two of them drift apart and that the chip starts anew with PWM follow from how such a chip works; the simulator lets equal ones keep the same pace."}
+}

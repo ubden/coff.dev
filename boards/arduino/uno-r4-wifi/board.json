@@ -51,6 +51,7 @@
     {"id": "GND4", "label": "GND", "at": [22.72, 50.8], "kind": "ground", "style": "socket", "side": "bottom", "optional": true},
     {"id": "VRTC", "at": [25.26, 50.8], "kind": "supply", "style": "socket", "side": "bottom", "volts": 3, "functions": ["1.6-3.3 V"], "optional": true, "ownSupply": true, "limits": {"supplyVoltsMin": {"value": 1.6, "source": "vrtc", "where": "VRTC pin"}, "supplyVoltsMax": {"value": 3.3, "source": "vrtc", "where": "VRTC pin"}}, "notes": [{"level": "danger", "text": {"tr": "Kart kapalıyken çipin içindeki saat çalışmaya devam etsin istersen buraya küçük bir pil bağlarsın. En çok 3,3 V ver, 5 V bağlama.", "en": "To keep the clock inside the chip running while the board is off, connect a small battery here. Give 3.3 V at most, never 5 V."}, "source": "vrtc"}]}
   ],
+  "internal": ["P003", "P004", "P011", "P012", "P013", "P015", "P204", "P205", "P206", "P212", "P213"],
   "joined": [
     ["GND1", "GND2", "GND3", "GND4", "QWIIC_GND"],
     ["5V", "IOREF"],
@@ -275,8 +276,8 @@
     {"use": "led-chip", "id": "led-rx", "at": [28.82, 19.05], "color": "yellow", "size": "0603", "title": {"tr": "RX ışığı", "en": "RX light"}, "info": {"tr": "Bilgisayardan karta USB üzerinden veri gelirken yanıp söner.", "en": "Blinks while the board gets data from the computer over USB."}},
     {"use": "led-chip", "id": "led-on", "at": [67.3, 13.79], "rot": -45, "color": "green", "size": "0603", "light": "power", "title": {"tr": "Güç ışığı", "en": "Power light"}, "info": {"tr": "Karta güç gelince yanar.", "en": "Lights up when the board has power."}},
     {"use": "chip", "id": "mcu", "at": [55.15, 17.49], "w": 10, "h": 10, "text": ["RA4M1"], "textSize": 1.5, "sides": [16, 16], "pitch": 0.5, "lead": "gull", "height": 1.4, "title": {"tr": "Ana çip (Renesas RA4M1)", "en": "Main chip (Renesas RA4M1)"}, "info": {"tr": "Kartın beyni: yüklediğin program bunun içinde çalışır. Eski Uno'nun çipinden hızlıdır (48 MHz) ve belleği çok daha büyüktür, ama pinlerinden daha az akım verir.", "en": "The brain of the board: your program runs in here. It is faster than the chip of the older Uno (48 MHz) and has far more memory, but its pins give less current."}},
-    {"use": "silk-path", "id": "led-matrix", "at": [48.36, 34.16], "d": "M-13 -8.8H13V8.8H-13z", "w": 26, "h": 17.6, "fill": true, "color": "#15284a", "title": {"tr": "LED matrisi (12x8)", "en": "LED matrix (12x8)"}, "info": {"tr": "96 kırmızı ışık: yazı, simge ve küçük animasyonlar gösterir. Programda Arduino_LED_Matrix kütüphanesiyle kullanılır, pinlerin hiçbirini harcamaz.", "en": "96 red lights that show text, symbols and small animations. The program uses them through the Arduino_LED_Matrix library, and they take none of the pins."}},
-    {"use": "light-field", "at": [48.36, 34.16], "cols": 12, "rows": 8, "pitch": [2.1, 2.1], "led": [1.6, 0.8], "turn": -45, "off": "#e9e2d0"},
+    {"use": "silk-path", "at": [48.36, 34.16], "d": "M-13 -8.8H13V8.8H-13z", "w": 26, "h": 17.6, "fill": true, "color": "#15284a"},
+    {"use": "light-field", "id": "led-matrix", "at": [48.36, 34.16], "cols": 12, "rows": 8, "pitch": [2.1, 2.1], "led": [1.6, 0.8], "turn": -45, "off": "#e9e2d0", "lit": "#ff3b2e", "title": {"tr": "LED matrisi (12x8)", "en": "LED matrix (12x8)"}, "info": {"tr": "96 kırmızı ışık: yazı, simge ve küçük animasyonlar gösterir. Programda Arduino_LED_Matrix kütüphanesiyle kullanılır, pinlerin hiçbirini harcamaz.", "en": "96 red lights that show text, symbols and small animations. The program uses them through the Arduino_LED_Matrix library, and they take none of the pins."}},
     {"use": "sot23", "at": [65.67, 33.31], "rot": 90, "pins": 3},
     {"use": "sot23", "at": [69.07, 33.31], "rot": 90, "pins": 3},
     {"use": "pads", "at": [65.7, 38.99], "cols": 1, "rows": 4, "pitch": [1, 1], "size": [1.2, 0.55], "tone": "tin"},
@@ -312,6 +313,9 @@
     {"what": "bluetooth-le", "source": "datasheet", "where": "Section 6: Bluetooth 5 LE support"},
     {"what": "usb-c", "source": "datasheet", "where": "Section 7, USB Connector"},
     {"what": "display", "source": "datasheet", "where": "Section 8, LED Matrix: 12 x 8 red lights"}
+  ],
+  "aboard": [
+    {"title": {"tr": "Karttaki LED matrisi", "en": "The LED matrix on the board"}, "legs": {"P003": "P003", "P004": "P004", "P011": "P011", "P012": "P012", "P013": "P013", "P015": "P015", "P204": "P204", "P205": "P205", "P206": "P206", "P212": "P212", "P213": "P213"}, "works": {"as": "board-matrix", "pins": {"lines": ["P003", "P004", "P011", "P012", "P013", "P015", "P204", "P205", "P206", "P212", "P213"]}, "source": "datasheet", "where": "Section 8, LED Matrix: 12x8 red LEDs, charlieplexing, pins P003, P004, P011, P012, P013, P015, P204, P205, P206, P212, P213"}, "screen": "led-matrix"}
   ],
   "guide": [
     {"text": {"tr": "Bu kartın pinleri zayıftır: bir pinden en çok 8 mA geçebilir. LED için 1 kΩ direnç kullan, o zaman içinden yaklaşık 3 mA geçer. Röle, motor ya da LED şeridini doğrudan pine bağlama, araya transistör ya da sürücü koy.", "en": "The pins of this board are weak: 8 mA at most for one pin. Use a 1 kΩ resistor for an LED, about 3 mA then flow. Do not connect a relay, a motor or an LED strip straight to a pin, put a transistor or a driver in between."}},

@@ -1,110 +1,7 @@
 import { Device, type Port } from './device.ts';
+import { Card, crcA, TAGS } from './tag.ts';
 
-/** Checksum of ISO 14443-3 type A, the low byte first. */
-export function crcA(bytes: ArrayLike<number>, from = 0x6363): [low: number, high: number] {
-  let crc = from;
-  for (const byte of Array.from(bytes)) {
-    crc ^= byte;
-    for (let i = 0; i < 8; i++) crc = crc & 1 ? (crc >> 1) ^ 0x8408 : crc >> 1;
-  }
-  return [crc & 255, crc >> 8];
-}
-
-/** What a card sends back, and how many bits of the last byte count (0: all of them). */
-interface Answer {
-  bytes: number[];
-  bits: number;
-}
-const whole = (bytes: number[]): Answer => ({ bytes, bits: 0 });
-const signed = (bytes: number[]): Answer => whole([...bytes, ...crcA(bytes)]);
-/** Four bits: 0xA says yes, 0x4 says "this is not allowed now". */
-const YES: Answer = { bytes: [0x0a], bits: 4 };
-const NO: Answer = { bytes: [0x04], bits: 4 };
-
-const FREE = [255, 255, 255, 255, 255, 255];
-
-/** A MIFARE Classic card with 1 KB: 16 sectors of 4 blocks of 16 bytes. The last block of a sector holds its keys. */
-class Card {
-  static readonly ID = [0xde, 0xad, 0xbe, 0xef];
-  readonly blocks = Array.from({ length: 64 }, (_, i) => {
-    if (i === 0) return [...Card.ID, Card.check, 0x08, 0x04, 0x00, ...new Array<number>(8).fill(0)];
-    return i % 4 === 3 ? [...FREE, 0xff, 0x07, 0x80, 0x69, ...FREE] : new Array<number>(16).fill(0);
-  });
-  private state: 'idle' | 'ready' | 'active' | 'halted' = 'idle';
-  private sector = -1;
-  private writes: number | undefined;
-
-  static get check(): number {
-    return Card.ID.reduce((sum, b) => sum ^ b, 0);
-  }
-
-  /** The field of the reader is gone, and the card with it. */
-  sleep(): void {
-    Object.assign(this, { state: 'idle', sector: -1, writes: undefined });
-  }
-
-  /** Something it did not expect sends it back to the start, without an answer. */
-  private lost(): undefined {
-    this.sleep();
-    return undefined;
-  }
-
-  /** `short`: only seven bits were sent. */
-  hear(bytes: readonly number[], short: boolean): Answer | undefined {
-    const [first, second] = bytes;
-    if (short) {
-      const calls = first === 0x52 || (first === 0x26 && this.state !== 'halted');
-      if (!calls || this.state === 'ready' || this.state === 'active') return this.state === 'halted' ? undefined : this.lost();
-      this.state = 'ready';
-      return whole([0x04, 0x00]);
-    }
-    if (this.state === 'ready' && first === 0x93) {
-      if (second === 0x20) return whole([...Card.ID, Card.check]);
-      if (second !== 0x70 || ![...Card.ID, Card.check].every((b, i) => bytes[2 + i] === b)) return this.lost();
-      this.state = 'active';
-      return signed([0x08]);
-    }
-    if (this.state !== 'active') return this.state === 'halted' ? undefined : this.lost();
-    const body = bytes.slice(0, -2);
-    if (crcA(body).some((b, i) => bytes[body.length + i] !== b)) return this.lost();
-    if (this.writes !== undefined) {
-      const block = this.writes;
-      this.writes = undefined;
-      if (body.length !== 16) return this.lost();
-      this.blocks[block] = [...body];
-      return YES;
-    }
-    if (first === 0x50) {
-      this.sleep();
-      this.state = 'halted';
-      return undefined;
-    }
-    const block = second ?? 0;
-    if (first === 0x30 || first === 0xa0) {
-      if (block > 63 || Math.floor(block / 4) !== this.sector) return NO;
-      if (first === 0xa0) {
-        // The first block comes from the factory and stays as it is.
-        if (block === 0) return NO;
-        this.writes = block;
-        return YES;
-      }
-      const data = [...this.blocks[block]!];
-      // The first key never leaves the card.
-      if (block % 4 === 3) data.fill(0, 0, 6);
-      return signed(data);
-    }
-    return this.lost();
-  }
-
-  /** Opens a sector with one of its two keys. */
-  open(second: boolean, block: number, key: readonly number[], id: readonly number[]): boolean {
-    const lock = this.blocks[block | 3];
-    const right = this.state === 'active' && lock !== undefined && key.every((b, i) => lock[(second ? 10 : 0) + i] === b) && id.every((b, i) => b === Card.ID[i]);
-    this.sector = right ? Math.floor(block / 4) : -1;
-    if (!right) this.sleep();
-    return right;
-  }
-}
+export { crcA };
 
 // Registers of the chip
 const COMMAND = 0x01;
@@ -131,11 +28,11 @@ const BIT = 128 / 13.56e6;
 /** Seconds between a question and the answer of a card. */
 const PAUSE = 91e-6;
 
-/** The card reader chip MFRC522 and the card that may lie on it. */
+/** The card reader chip MFRC522 and the cards that a person lays on it. */
 export class Mfrc522 extends Device {
   private readonly memory = new Uint8Array(64);
   private queue: number[] = [];
-  private readonly card = new Card();
+  private cards: readonly Card[] = TAGS.map((id) => new Card(id));
   /** Address of the exchange that runs, or undefined before its first byte. */
   private order: number | undefined;
   /** What will have happened at a moment that is still to come. */
@@ -151,11 +48,31 @@ export class Mfrc522 extends Device {
     this.queue = [];
     this.order = undefined;
     this.due = undefined;
-    this.card.sleep();
+    this.dark();
+  }
+
+  /** The card that lies on it. */
+  private get card(): Card | undefined {
+    return this.cards[this.site.sense('card') - 1];
+  }
+  /** Without the field no card has power. */
+  private dark(but?: Card): void {
+    for (const card of this.cards) if (card !== but) card.sleep();
+  }
+
+  /** What is on the card there, for the screen. */
+  get cells(): Uint8Array | undefined {
+    return this.card?.cells;
+  }
+  /** Cards keep what was written on them. */
+  override resume(before: Device): void {
+    this.cards = (before as Mfrc522).cards;
+    this.dark();
   }
 
   override feel(): void {
-    if (!this.site.sense('card')) this.card.sleep();
+    this.dark(this.card);
+    this.advice = undefined;
   }
 
   override edge(pin: string, high: boolean): void {
@@ -215,8 +132,7 @@ export class Mfrc522 extends Device {
       if (byte & 0x80 && (memory[COMMAND]! & 15) === 0x0c) this.send();
     } else if (place !== ERROR && place !== 0x07 && place !== 0x37 && place !== CRC_HIGH && place !== CRC_HIGH + 1) {
       memory[place] = byte;
-      // Without the field a card has no power.
-      if (place === ANTENNA && !(byte & 3)) this.card.sleep();
+      if (place === ANTENNA && !(byte & 3)) this.dark();
     }
   }
 
@@ -258,8 +174,16 @@ export class Mfrc522 extends Device {
     return (((memory[TIMER + 2]! << 8) | memory[TIMER + 3]!) + 1) * ((2 * scale + 1) / 13.56e6);
   }
 
-  private get present(): boolean {
-    return (this.memory[ANTENNA]! & 3) !== 0 && this.site.sense('card') > 0;
+  /** The card that hears the reader now. */
+  private get near(): Card | undefined {
+    return this.memory[ANTENNA]! & 3 ? this.card : undefined;
+  }
+
+  /** What the card has to say to the person. */
+  private heed(card: Card | undefined): void {
+    if (!card?.advice) return;
+    this.advice = card.advice;
+    card.advice = undefined;
   }
 
   /** Nobody answers. Only the timer says so. */
@@ -276,7 +200,9 @@ export class Mfrc522 extends Device {
     this.queue = [];
     memory[IRQ]! |= 0x40;
     const sent = this.site.now() + (bytes.length * 9 - (last ? 8 - last : 0) + 2) * BIT;
-    const answer = this.present ? this.card.hear(bytes, last === 7 && bytes.length === 1) : undefined;
+    const card = this.near;
+    const answer = card?.hear(bytes, last === 7 && bytes.length === 1);
+    this.heed(card);
     if (!answer) return this.silence(sent);
     this.due = {
       at: sent + PAUSE + (answer.bytes.length * 9 + 2) * BIT,
@@ -295,7 +221,9 @@ export class Mfrc522 extends Device {
     if (this.queue.length < 12) return;
     const [way, block, ...rest] = this.queue.splice(0, 12) as [number, number, ...number[]];
     const now = this.site.now();
-    if (!this.present || !this.card.open(way === 0x61, block, rest.slice(0, 6), rest.slice(6))) return this.silence(now);
+    const card = this.near;
+    if (!card?.open(way === 0x61, block, rest.slice(0, 6), rest.slice(6))) return this.silence(now);
+    this.heed(card);
     // Three messages go back and forth, about 20 bytes.
     this.due = {
       at: now + 180 * BIT + 3 * PAUSE,

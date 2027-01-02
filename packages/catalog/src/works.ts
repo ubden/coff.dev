@@ -1,4 +1,5 @@
 import type { SenseName } from './senses.ts';
+import { checkMore, type Cell, type Closes, type Hears, type Warms } from './works-more.ts';
 
 /**
  * How a chip works while it has power. The behaviour itself is written once for each name; an item says
@@ -37,7 +38,7 @@ export interface Works {
   volts?: number;
   /** For "current-sensor": the share of the supply that its output moves for each ampere. */
   perAmp?: number;
-  /** For "current-sensor" the resistance on the way of the current, for "signal" the one at its output. */
+  /** For "current-sensor" the resistance on the way of the current, for "signal" the one at its output, for "pull-downs" the one in front of each input (2700 without it). */
   ohms?: number;
   /** Share of the supply at which an input turns to 1 and back to 0, or fixed volts. Without it both are at half the supply. */
   levels?: { up: number; down: number; of?: 'supply' | 'volts' };
@@ -74,19 +75,55 @@ export interface Works {
    * after which it has tripped with them, and the watts that keep it hot after that.
    */
   trips?: { holds: number; at: number; fast: [amps: number, seconds: number]; watts: number };
+  /**
+   * For a "fuse" with a wire that melts: from how many times its rated current on it does so. It stays open then until
+   * somebody puts in a new one. `fuseMilliamps`, `meltEnergy` and `coldOhms` are among its limits.
+   */
+  melts?: number;
+  /**
+   * For "eeprom": how many bytes it holds, how many of them go into one page, and how long storing a page takes at most.
+   * `addresses`: how many addresses in a row it answers at, for the small ones up to 2048 bytes. Each of them shows the next
+   * 256 bytes, and then it starts again from the first. An "fram" needs only the bytes.
+   */
+  stores?: { bytes: number; page?: number; milliseconds?: number; addresses?: number };
+  /** For "sensor": what it does until it is warm, see `Warms`. */
+  warms?: Warms;
+  /** For "ranger": the shortest pulse it understands and what it says at the ends of its range. */
+  hears?: Hears;
+  /** For "felt-contact": what closes it. */
+  closes?: Closes;
+  /** For "gas-cell": its resistance. `ohms` is the one of its heater. */
+  cell?: Cell;
+  /** For "heat-diode": volts for each kelvin. */
+  perKelvin?: number;
+  /** For "ir-receiver": the carrier it is made for, 38,000 without it. For "crystal": how often it swings in a second. */
+  hertz?: number;
+  /** For "ir-receiver": it also answers to light that never pauses. Most of them take that for a lamp and ignore it. */
+  steady?: true;
+  /** For "phototransistor" and "photodiode": microamperes for each milliwatt on a square centimetre, from the infrared lights on the same desk. */
+  sees?: number;
+  /** For `shift-out`: `clear` empties the outputs at once too, and not only the row behind them. */
+  wipes?: true;
+  /** For "mcp4131": the number of steps from one end to the other, 128 without it. */
+  taps?: number;
   /** For "solenoid": the voltage at which its rod starts to move, and the one that still holds it after that. */
   pulls?: { at: number; holds: number };
-  /** For "photodiode" and "solar": microamperes that light makes, at some values of `lux`. Flat outside. */
+  /** For "flasher": how often it blinks in a second and the milliamps while it shines, both at some voltages between its legs. */
+  blinks?: { hertz: [volts: number, hertz: number][]; milliamps: [volts: number, milliamps: number][] };
+  /** For "photodiode", "phototransistor" and "solar": microamperes that light makes, at some values of `lux`. Flat outside. */
   light?: [lux: number, microamps: number][];
   /** For "step-driver": the parts of a step by the number at `size`: [1, 2, 4, 8, …]. */
   sizes?: number[];
   /**
    * Inputs that are the small light of an optocoupler, each with the pin at which its current comes out again and the
-   * ohms in front of the light. They are measured against that pin and touch nothing else in the part.
+   * ohms in front of the light, 0 for one of its `leds`. They are measured against that pin and touch nothing else in the part.
+   * The current of an input that is one of `inverts` comes in at `back` and goes out at the input: 0 makes the light shine.
    */
   lights?: Record<string, [back: string, ohms: number]>;
   /** For "step-driver": the amperes to which the small knob on the board sets the current of a coil. */
   amps?: number;
+  /** For "st7735" with 80x160 dots: the newer glass, which wants the command for inverting, has blue where the older one has red, and begins at another place. */
+  glass?: 'ips';
   /** Id of an entry in sources. */
   source: string;
   /** Page, table or section in that source. */
@@ -132,6 +169,8 @@ export interface Gives {
   lasts?: number;
   /** For two pairs in `at`: the output jumps to the second value when it is reached and stays there until the first one is, as a switch for magnets does. */
   snaps?: true;
+  /** With `snaps`: values below zero do the same as those above, as with a switch that answers to both poles. */
+  both?: true;
 }
 
 export interface Turns {
@@ -200,6 +239,10 @@ export const WORKS = {
   amplifiers: { plus: 'many', minus: 'many', out: 'many', reference: 'some' },
   /** Lets just as much through from `cathode` to `anode` as it takes to hold `volts` at `reference`: TL431. */
   shunt: { cathode: 'one', anode: 'one', reference: 'one' },
+  /** The same for a voltage that grows with the temperature, see `perKelvin`: LM335. A resistor has to feed it. */
+  'heat-diode': { cathode: 'one', anode: 'one' },
+  /** Swings `hertz` times in a second for a chip that asks for it. It carries no steady current. */
+  crystal: { a: 'one', b: 'one' },
   /** Pulls its output to ground while the input is 1, with a diode to `common`: ULN2003. */
   'pull-downs': { in: 'many', out: 'many', common: 'maybe' },
   /** Connects its output to `power` while the input is 1, with a diode to ground: UDN2981. */
@@ -224,8 +267,9 @@ export const WORKS = {
   /**
    * Relays on a board, one for each `select`: `common` rests at `rest`, also without power, and goes to `way` while the
    * signal is 1. Each coil that pulls takes its share of `supplyMilliamps`. `drive` gives the resistance of the contacts.
+   * `power`: the pin that feeds the coils, on a board where a jumper parts it from the supply of the inputs.
    */
-  relays: { select: 'many', common: 'many', rest: 'many', way: 'many' },
+  relays: { select: 'many', common: 'many', rest: 'many', way: 'many', power: 'maybe' },
   /** Something on the board that a transistor gives the supply to while `in` is 1, for example a buzzer with a signal pin. Only then it takes its current. */
   switched: { in: 'one' },
   /** Joins `one` with `other` while `on` is 1, for example CD4066. `drive` gives the resistance. */
@@ -248,10 +292,12 @@ export const WORKS = {
   servo: { signal: 'one' },
   /** Turns without end, as fast as the length of the pulses says, see `turns` and `draws`. */
   'servo-endless': { signal: 'one' },
-  /** A fuse that recovers: its own current warms it until hardly anything gets through, see `trips`. Cold it has the `ohms` of its props. */
+  /** A fuse: its own current warms it until hardly anything gets through and it recovers, see `trips`, or until it melts, see `melts`. Cold it has the `ohms` of its props or of `works`. */
   fuse: { one: 'one', other: 'one' },
   /** A coil that moves a rod of iron, see `pulls`. Its wire has the limit `coilOhms`; shapes with `moves` go with the rod. */
   solenoid: { one: 'one', other: 'one' },
+  /** An LED that blinks by itself, see `blinks`. Its legs are a supply and a ground, because the chip in it is fed by them. */
+  flasher: {},
   /** The coils in the order of the steps. With `common` they share one leg, otherwise each coil has two ends one after the other. */
   stepper: { coils: 'many', common: 'maybe' },
   /** A motor that runs as long as there is a voltage, see `spins`. The current it takes comes from its limits. `in`: a transistor on the board gives it that voltage only while this is 1. */
@@ -260,6 +306,12 @@ export const WORKS = {
   laser: { plus: 'one', minus: 'one' },
   /** Lets a current through from its cathode to its anode that grows with the light, see `light`. */
   photodiode: { anode: 'one', cathode: 'one' },
+  /** The same with a transistor: a current from `collector` to `emitter` that grows with the light, and none the other way. */
+  phototransistor: { collector: 'one', emitter: 'one' },
+  /** A contact that something around it moves, without any supply, see `closes`: a spring that shakes, a ball that rolls. */
+  'felt-contact': { one: 'one', other: 'one' },
+  /** A gas sensor without a board: a heater between the two pins of `heat`, and a resistor between `one` and `other` that gas makes smaller, see `cell`. */
+  'gas-cell': { heat: 'many', one: 'many', other: 'many' },
   /** Makes a current out of light, see `light`. `volts`: what it reaches in its brightest light when nothing is connected. */
   solar: { plus: 'one', minus: 'one' },
   /**
@@ -287,8 +339,9 @@ export const DEVICES = {
   hd44780: { select: 'one', write: 'maybe', enable: 'one', data: 'many', contrast: 'maybe', light: 'maybe' },
   /** The same with a small chip behind it that turns I2C into those pins. */
   'hd44780-i2c': {},
-  tm1637: { clock: 'one', data: 'one' },
-  max7219: { data: 'one', clock: 'one', select: 'one', next: 'maybe', nextClock: 'maybe', nextSelect: 'maybe' },
+  /** The loose chips of these two: `segments` are the legs of the lights, the one of bit 0 first, `digits` the common legs, and the resistor at `current` sets how much flows. */
+  tm1637: { clock: 'one', data: 'one', segments: 'some', digits: 'some' },
+  max7219: { data: 'one', clock: 'one', select: 'one', next: 'maybe', nextClock: 'maybe', nextSelect: 'maybe', segments: 'some', digits: 'some', current: 'maybe' },
   /** Lights in a row, each with a chip of its own. */
   ws2812: { data: 'one', next: 'maybe' },
   st7735: { command: 'one', select: 'maybe', reset: 'maybe', light: 'maybe' },
@@ -307,7 +360,7 @@ export const DEVICES = {
   as5600: { out: 'maybe' },
   vl53l0x: {},
   tcs34725: {},
-  apds9960: {},
+  apds9960: { out: 'maybe' },
   max30102: {},
   ads1115: { in: 'many', alert: 'maybe' },
   ina219: { plus: 'one', minus: 'one' },
@@ -320,6 +373,8 @@ export const DEVICES = {
   'ir-receiver': { out: 'one' },
   // Memories and chips with more pins
   '24lc256': { protect: 'maybe' },
+  /** Any other memory chip of this family, see `stores`. */
+  eeprom: { protect: 'maybe' },
   mcp23017: { out: 'many', reset: 'maybe' },
   pcf8574: { out: 'many' },
   /** The slots of some boards have only the lines of SD_MMC, with none to select the card. */
@@ -383,8 +438,13 @@ export const DEVICES = {
   'tf-luna': { mode: 'maybe', out: 'maybe' },
   paj7620: { out: 'maybe' },
   mpr121: { in: 'many', out: 'maybe' },
+  /** Touch pads that answer over a clock and a data wire of their own. `out`: the pins that show the first eight pads directly. */
+  ttp229: { clock: 'one', data: 'one', out: 'some' },
+  cap1188: { in: 'many', out: 'some', alert: 'maybe', reset: 'maybe' },
   // More lights and displays
   ht16k33: {},
+  /** Lights in rows and columns on a board. Its own chip lights one after the other through these `lines`, between two of them each time. */
+  'board-matrix': { lines: 'some' },
   tm1638: { clock: 'one', data: 'one', select: 'one' },
   /** Lights in a row with a clock of their own. */
   apa102: { data: 'one', clock: 'one', next: 'maybe', nextClock: 'maybe' },
@@ -395,13 +455,18 @@ export const DEVICES = {
   ssd1351: { command: 'one', select: 'maybe', reset: 'maybe' },
   gc9a01: { command: 'one', select: 'maybe', reset: 'maybe', light: 'maybe' },
   ili9488: { command: 'one', select: 'maybe', reset: 'maybe', light: 'maybe', touchSelect: 'maybe', touchIrq: 'maybe' },
+  ili9342: { command: 'one', select: 'maybe', reset: 'maybe', light: 'maybe' },
+  gc9107: { command: 'one', select: 'maybe', reset: 'maybe', light: 'maybe' },
+  /** An ST7789 that gets eight bits at once over `data`, lowest first, each time `write` goes up. */
+  'st7789-eight': { command: 'one', write: 'one', read: 'maybe', data: 'many', select: 'maybe', reset: 'maybe', light: 'maybe' },
   /** Electronic paper of other sizes. */
   ssd1680: { command: 'one', select: 'maybe', reset: 'maybe', busy: 'maybe' },
   'ssd1680-red': { command: 'one', select: 'maybe', reset: 'maybe', busy: 'maybe' },
   // Clocks, volts and pins
-  ds1307: { out: 'maybe' },
+  /** A loose chip names the legs of its `crystal` and of its `battery`; a module has both on board. */
+  ds1307: { out: 'maybe', crystal: 'some', battery: 'maybe' },
   pcf8523: { out: 'maybe' },
-  pcf8563: { out: 'maybe' },
+  pcf8563: { out: 'maybe', crystal: 'some' },
   mcp4725: { out: 'one' },
   mcp4728: { out: 'many' },
   pcf8591: { in: 'many', out: 'one', reference: 'maybe' },
@@ -415,9 +480,16 @@ export const DEVICES = {
   /** One wire pair goes on to up to eight others. `data` and `clock` are the pins of the others, side by side. */
   tca9548a: { data: 'many', clock: 'many', reset: 'maybe' },
   /** A resistor with a sliding contact that a program moves. */
-  mcp4131: { select: 'one', high: 'one', slide: 'one', low: 'one' },
+  /** One sliding contact or two. `off` at 0 lets go of the end `high`, `reset` at 0 puts them into the middle. */
+  mcp4131: { select: 'one', high: 'many', slide: 'many', low: 'many', off: 'maybe', reset: 'maybe' },
   x9c103: { select: 'one', step: 'one', direction: 'one', high: 'one', slide: 'one', low: 'one' },
   ad9833: { select: 'one', out: 'one' },
+  /** Acceleration and turning. On a board its X points to the right and its Y to the upper edge of the display. */
+  mpu6886: {},
+  /** Only for `aboard`: a speaker or a buzzer that the pin `in` moves through an amplifier or a transistor of the board. */
+  'pin-speaker': { in: 'one' },
+  /** Only for `aboard`: a microphone that sends single bits. */
+  'bit-microphone': { clock: 'one', data: 'one' },
   w25q: { select: 'one', protect: 'maybe', hold: 'maybe' },
   fram: { protect: 'maybe' },
   // On a board, see `aboard`
@@ -425,10 +497,12 @@ export const DEVICES = {
   lsm303agr: { out: 'maybe' },
   /** Lights in rows and columns without a chip: one shines while its row is 1 and its column 0. */
   'light-grid': { rows: 'many', columns: 'many' },
-  /** A small speaker with what it needs to be driven by a pin. */
-  'pin-speaker': { in: 'one' },
   /** A microphone that hears while `power` is 1. */
   'pin-microphone': { power: 'maybe', out: 'one' },
+  'fram-spi': { select: 'one', protect: 'maybe', hold: 'maybe' },
+  /** Two inputs that are measured against the supply, with 10 bits and with 12. */
+  mcp3002: { select: 'one', in: 'many' },
+  mcp3202: { select: 'one', in: 'many' },
 } as const satisfies Record<string, Record<string, Job>>;
 
 export type DeviceName = keyof typeof DEVICES;
@@ -446,11 +520,11 @@ export function shuntsOf(works: Works | undefined): [plus: string, minus: string
   return jobOf(works, 'plus').map((pin, i) => [pin, others[i]!, works.ohms ?? 0.1]);
 }
 
-/** The resistor whose sliding contact a program moves, with the ohms between its ends. */
-export function sliderOf(works: Works | undefined): { high: string; slide: string; low: string; ohms: number } | undefined {
-  if (!works || !SLIDERS.has(works.as)) return undefined;
-  const [high, slide, low] = ['high', 'slide', 'low'].map((job) => jobOf(works, job)[0]!) as [string, string, string];
-  return { high, slide, low, ohms: works.ohms! };
+/** The resistors whose sliding contacts a program moves, with the ohms between their ends. */
+export function slidersOf(works: Works | undefined): { high: string; slide: string; low: string; ohms: number }[] {
+  if (!works || !SLIDERS.has(works.as)) return [];
+  const [highs, lows] = [jobOf(works, 'high'), jobOf(works, 'low')];
+  return jobOf(works, 'slide').map((slide, i) => ({ high: highs[i]!, slide, low: lows[i]!, ohms: works.ohms! }));
 }
 
 /** The part understands messages. */
@@ -467,7 +541,7 @@ export function checkWorks(works: Works, pins: ReadonlySet<string>, senses: Read
   const all: Record<string, Record<string, Job>> = { ...WORKS, ...DEVICES };
   const jobs = Object.hasOwn(all, works.as) ? all[works.as] : undefined;
   if (!jobs) return bad(`unknown behaviour "${works.as}"`);
-  for (const key of Object.keys(works)) if (!['as', 'pins', 'gates', 'inverts', 'frees', 'waits', 'counts', 'places', 'tails', 'until', 'gain', 'both', 'reach', 'volts', 'perAmp', 'ohms', 'levels', 'open', 'drive', 'gives', 'lamp', 'turns', 'spins', 'draws', 'trips', 'pulls', 'steps', 'light', 'sizes', 'amps', 'lights', 'source', 'where'].includes(key)) bad(`unknown field "${key}"`);
+  for (const key of Object.keys(works)) if (!['as', 'pins', 'gates', 'inverts', 'frees', 'waits', 'counts', 'places', 'tails', 'until', 'gain', 'both', 'reach', 'volts', 'perAmp', 'ohms', 'levels', 'open', 'drive', 'gives', 'lamp', 'turns', 'spins', 'draws', 'trips', 'melts', 'stores', 'pulls', 'blinks', 'steps', 'light', 'sizes', 'amps', 'glass', 'lights', 'warms', 'hears', 'closes', 'cell', 'perKelvin', 'hertz', 'steady', 'sees', 'taps', 'wipes', 'source', 'where'].includes(key)) bad(`unknown field "${key}"`);
   for (const job of Object.keys(works.pins ?? {})) if (!Object.hasOwn(jobs, job)) bad(`"${works.as}" has no pin for "${job}"`);
   for (const [job, count] of Object.entries(jobs)) {
     const list = jobOf(works, job);
@@ -504,7 +578,7 @@ export function checkWorks(works: Works, pins: ReadonlySet<string>, senses: Read
   if (jobOf(works, 'reference').length && works.as === 'amplifiers' && !works.gain) bad('"reference" needs a "gain"');
   if ((works.as === 'current-sensor') !== !!works.perAmp) bad('"perAmp" belongs to the behaviour "current-sensor"');
   const resists = ['current-sensor', 'signal', 'load-cell'].includes(works.as) || SLIDERS.has(works.as) || MEASURED.has(works.as);
-  if (resists ? !(works.ohms! > 0) && works.as !== 'ina219' : works.ohms !== undefined) bad('"ohms" belongs to parts that measure a current, to signal generators and to resistors with a sliding contact');
+  if (resists ? !(works.ohms! > 0) && works.as !== 'ina219' : works.ohms !== undefined && !['pull-downs', 'gas-cell'].includes(works.as)) bad('"ohms" belongs to parts that measure a current, to signal generators, to resistors with a sliding contact, to "pull-downs" and to "gas-cell"');
   if (['shunt', 'signal', 'solar'].includes(works.as) !== !!works.volts) bad('"volts" belongs to the behaviours "shunt", "signal" and "solar"');
   if (works.tails && !['digit-driver', 'digit-counter'].includes(works.as)) bad('"tails" belongs to a digit');
   if (works.levels) {
@@ -512,6 +586,7 @@ export function checkWorks(works: Works, pins: ReadonlySet<string>, senses: Read
     if (!(up > 0) || !(down > 0) || down > up || (of !== 'volts' && up >= 1)) bad('"levels" needs "up" and a smaller "down"');
   }
   for (const id of works.open ?? []) if (!pins.has(id)) bad(`pin "${id}" does not exist`);
+  if (works.glass !== undefined && (works.glass !== 'ips' || works.as !== 'st7735')) bad('"glass" is "ips" and belongs to "st7735"');
   if (NEEDS_DRIVE.has(works.as) && !works.drive?.length) bad('"drive" is missing');
   if (['sensor', 'load-cell'].includes(works.as) !== !!works.gives) bad('"gives" belongs to the behaviours "sensor" and "load-cell"');
   if (works.lamp && (works.as !== 'sensor' || works.lamp.length !== 2 || works.lamp.some((id) => !pins.has(id)))) bad('"lamp" belongs to a "sensor" and names two pins');
@@ -520,12 +595,13 @@ export function checkWorks(works: Works, pins: ReadonlySet<string>, senses: Read
   for (const [out, g] of Object.entries(works.gives ?? {})) {
     if (!pins.has(out)) bad(`pin "${out}" does not exist`);
     if (!senses.has(g.of)) bad(`"${out}" shows "${g.of}", which is not in "senses"`);
-    for (const key of Object.keys(g)) if (!['of', 'at', 'share', 'below', 'ohms', 'sinks', 'holds', 'rests', 'swings', 'lasts', 'snaps'].includes(key)) bad(`unknown field "${key}" at "${out}"`);
+    for (const key of Object.keys(g)) if (!['of', 'at', 'share', 'below', 'ohms', 'sinks', 'holds', 'rests', 'swings', 'lasts', 'snaps', 'both'].includes(key)) bad(`unknown field "${key}" at "${out}"`);
     if (!(g.ohms > 0)) bad(`"${out}" needs the resistance of the output`);
     for (const key of ['below', 'sinks', 'holds', 'rests', 'swings', 'lasts'] as const) if (g[key] !== undefined && !(g[key] > 0)) bad(`"${key}" at "${out}" has to be larger than 0`);
     if ((g.rests && !g.holds) || (g.swings && g.holds)) bad(`"${out}" cannot do both: "rests" goes with "holds", and "swings" stands alone`);
     if (g.lasts && !(g.lasts * g.swings! < 1)) bad(`"lasts" at "${out}" goes with "swings" and is shorter than one of them`);
     if (g.snaps && (g.at?.length !== 2 || g.holds || g.swings)) bad(`"snaps" at "${out}" needs two pairs and stands alone`);
+    if (g.both && !g.snaps) bad(`"both" at "${out}" goes with "snaps"`);
     if (!(g.at?.length >= 2) || g.at.some(([x, v], i) => !(v >= 0) || (g.share && v > 1) || (i > 0 && x <= g.at[i - 1]![0]))) bad(`"${out}" needs two pairs or more with rising values`);
   }
   const endless = works.as === 'servo-endless';
@@ -543,16 +619,20 @@ export function checkWorks(works: Works, pins: ReadonlySet<string>, senses: Read
     if ((!works.spins && !endless) || jobOf(works, 'in').length || !senses.has('load')) bad('"draws" belongs to a "servo-endless" or a "motor" without a transistor in front of it, and needs "load" in "senses"');
     if (!(at > 0) || !(free > 0) || !(held > free) || !(torque > 0)) bad('"draws" needs a voltage "at", and "held" above "free"');
   }
-  if ((works.as === 'fuse') !== !!works.trips) bad('"trips" belongs to the behaviour "fuse"');
+  if (works.as === 'fuse' ? !works.trips === !works.melts : works.trips || works.melts) bad('a "fuse" needs either "trips" or "melts", and nothing else has them');
+  if (works.melts && !(works.melts > 1 && works.melts < 4)) bad('"melts" is how many times the rated current, between 1 and 4');
+  checkMore(works, senses, bad);
   if (works.trips) {
     const { holds, at, fast, watts } = works.trips;
     if (!(holds > 0) || !(at > holds) || !(fast?.[0] > at) || !(fast[1] > 0) || !(watts > 0)) bad('"trips" needs rising amperes "holds", "at" and "fast", and "watts"');
   }
   if ((works.as === 'solenoid') !== !!works.pulls) bad('"pulls" belongs to the behaviour "solenoid"');
   if (works.pulls && !(works.pulls.holds > 0 && works.pulls.at > works.pulls.holds)) bad('"pulls" needs the volts "at" which the rod moves, and fewer that "holds" it');
-  if (['photodiode', 'solar'].includes(works.as) !== !!works.light) bad('"light" belongs to the behaviours "photodiode" and "solar"');
+  if ((works.as === 'flasher') !== !!works.blinks) bad('"blinks" belongs to the behaviour "flasher"');
+  if (works.blinks && ![works.blinks.hertz, works.blinks.milliamps].every((p) => p?.length > 1 && p.every(([volts, n], i) => volts > 0 && n > 0 && volts > (p[i - 1]?.[0] ?? 0)))) bad('"blinks" needs "hertz" and "milliamps" at two rising voltages or more');
+  if (['photodiode', 'phototransistor', 'solar'].includes(works.as) !== !!(works.light ?? works.sees)) bad('"light" belongs to the behaviours "photodiode", "phototransistor" and "solar"');
   if (works.light && (works.light.length < 2 || !rises(works.light) || !senses.has('lux'))) bad('"light" needs two rising pairs or more, and "lux" in "senses"');
-  for (const [pin, light] of Object.entries(works.lights ?? {})) if (!pins.has(pin) || !Array.isArray(light) || !pins.has(light[0]) || light[0] === pin || !(light[1] > 0)) bad(`"lights" needs two pins and ohms at "${pin}"`);
+  for (const [pin, light] of Object.entries(works.lights ?? {})) if (!pins.has(pin) || !Array.isArray(light) || !pins.has(light[0]) || light[0] === pin || !(light[1] >= 0)) bad(`"lights" needs two pins and ohms at "${pin}"`);
   if (works.amps !== undefined && (works.as !== 'step-driver' || !(works.amps > 0))) bad('"amps" is the current of a "step-driver"');
   const outputs = new Set([...OUTPUTS.flatMap((job) => jobOf(works, job)), ...Object.keys(works.gates ?? {})]);
   if (works.drive?.length && works.drive.every((d) => d.pins)) bad('"drive" needs an entry without "pins" for the other outputs');
@@ -620,6 +700,7 @@ const SIDE_BY_SIDE: Partial<Record<WorksName, string[]>> = {
   comparators: ['plus', 'minus', 'out'],
   amplifiers: ['plus', 'minus', 'out', 'reference'],
   ina3221: ['plus', 'minus'],
+  mcp4131: ['high', 'slide', 'low'],
   tca9548a: ['data', 'clock'],
   changeovers: ['select', 'common', 'rest', 'way'],
   relays: ['select', 'common', 'rest', 'way'],

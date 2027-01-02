@@ -52,14 +52,15 @@
     "as": "st7735",
     "pins": {"command": "DC", "select": "CS", "reset": "RES", "light": "BLK"},
     "open": ["BLK"],
+    "glass": "ips",
     "source": "sch",
     "where": "Circuit diagram: connector with SCL, SDA, RES, DC, CS and BLK; R3 to 3.3 V keeps the backlight on while BLK is open"
   },
   "guide": [
     {"text": {"tr": "GND pinini GND pinine, VCC pinini 3,3 V pinine bağla. BLK boş kalabilir, arka ışık yine yanar.", "en": "Connect GND to GND and VCC to 3.3 V. BLK can stay open, the backlight is on anyway."}, "pins": ["GND", "VCC", "BLK"]},
     {"text": {"tr": "SCL pinini kartın SCK pinine, SDA pinini MOSI pinine bağla: ESP32'de 18 ve 23. CS, DC ve RES için üç boş dijital pin seç.", "en": "Connect SCL to SCK and SDA to MOSI of the board: 18 and 23 on an ESP32. Choose three free digital pins for CS, DC and RES."}, "pins": ["SCL", "SDA", "CS", "DC", "RES"]},
-    {"text": {"tr": "Programda Adafruit ST7735 kütüphanesini kullan: tft.initR(INITR_MINI160x80); ile başlat, yazı uzun kenar boyunca, pinler yukarıdayken düz dursun diye tft.setRotation(3); ekle.", "en": "Use the library Adafruit ST7735: start with tft.initR(INITR_MINI160x80); and add tft.setRotation(3); so that the text runs along the long side and stands upright with the pins at the top."}},
-    {"text": {"tr": "Bu boyda iki çeşit cam satılır. Gerçek ekranında renkler ters çıkar ya da resim bir iki nokta kayarsa INITR_MINI160x80_PLUGIN seçeneğini dene.", "en": "Two kinds of glass are sold in this size. If your real display shows reversed colours or a picture shifted by a dot or two, try the option INITR_MINI160x80_PLUGIN."}},
+    {"text": {"tr": "Programda Adafruit ST7735 kütüphanesini kullan: tft.initR(INITR_MINI160x80_PLUGIN); ile başlat, yazı uzun kenar boyunca, pinler yukarıdayken düz dursun diye tft.setRotation(3); ekle.", "en": "Use the library Adafruit ST7735: start with tft.initR(INITR_MINI160x80_PLUGIN); and add tft.setRotation(3); so that the text runs along the long side and stands upright with the pins at the top."}},
+    {"text": {"tr": "Bu boyda iki çeşit cam satılır. Gerçek ekranında renkler ters çıkar ya da resim bir iki nokta kayarsa INITR_MINI160x80 seçeneğini dene. TFT_eSPI için User_Setup.h dosyasına ST7735_GREENTAB160x80 yazılır.", "en": "Two kinds of glass are sold in this size. If your real display shows reversed colours or a picture shifted by a dot or two, try the option INITR_MINI160x80. For TFT_eSPI write ST7735_GREENTAB160x80 into User_Setup.h."}},
     {"text": {"tr": "Uno gibi 5 V ile çalışan kartta bütün sinyal hatlarına seviye çevirici koy. ESP32 ve Pico gibi 3,3 V kartlar doğrudan bağlanır.", "en": "On a 5 V board such as an Uno put a level shifter on all signal lines. 3.3 V boards such as ESP32 and Pico connect directly."}, "pins": ["SCL", "SDA", "RES", "DC", "CS"]}
   ],
   "sources": [
@@ -72,7 +73,7 @@
   "drawingSource": "Board 30 x 24.04 mm, holes, pins and glass: size drawing of the maker. That drawing shows the lit area at the left of the glass, the photo on the same page shows it at the right, with the flexible strip at the left; the photo was followed. Drawn from scratch.",
   "review": {
     "state": "checked",
-    "date": "2027-01-01",
-    "open": "Whether this glass needs INITR_MINI160x80 or the PLUGIN option is not written on the maker page; the simulated one wants INITR_MINI160x80. The current is worked out from the power, not measured."
+    "date": "2027-01-02",
+    "open": "The maker page does not say which option of initR the glass needs. Its glass is of the IPS kind, and the other 80 x 160 glass of that kind here, on the Waveshare RP2040-LCD-0.96, starts at column 26 and line 1 and needs the command for inverting, as INITR_MINI160x80_PLUGIN sets it; the simulated one is the same. The current is worked out from the power, not measured."
   }
 }

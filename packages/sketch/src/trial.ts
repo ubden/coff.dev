@@ -1,7 +1,8 @@
 import { limitOf, type Item } from '@coff/catalog';
-import { Batteries, Bench, Called, giveUps, isFlat, isPulse, lasts, ledsOf, legsOf, lessonProject, overloadText, pinKey, readSpice, Supply, waveOf, type Bluetooth, type Check, type End, type Hands, type Items, type Lesson, type Picture, type Range, type Solved, type Visit, type Wave } from '@coff/project';
+import { Batteries, Bench, Called, giveUps, isFlat, isPulse, lasts, ledsOf, legsOf, lessonProject, litFrom, overloadText, pinKey, readLight, readSpice, Supply, waveOf, type Bluetooth, type Check, type End, type Hands, type Items, type Lesson, type Picture, type Range, type Solved, type Visit, type Wave } from '@coff/project';
 import type { Char } from './ble.ts';
 import { bytesOf, Handset, numberOf, textOf } from './ble-phone.ts';
+import { Hd44780 } from './devices/text.ts';
 import type { Program } from './engine.ts';
 import { fromBytes, toBytes } from './lex.ts';
 import { FastLines } from './fast-lines.ts';
@@ -11,11 +12,11 @@ import { Watch } from './net-watch.ts';
 import { withChips } from './own/item.ts';
 import { readOff } from './read-off.ts';
 import { build, Rig } from './rig.ts';
+import { asText, mixed, reads, sameRows, shownOn } from './shown.ts';
 import { Tap } from './tap.ts';
 
 /** The mean of this many seconds is what somebody sees and what a meter shows. */
 const BLINK_OF_AN_EYE = 0.02;
-const LIT_AMPS = 2e-4;
 /** Seconds a phone needs to join a network, and those between two looks at a page that comes in. */
 const JOINING = 0.5;
 const COMES_IN = 0.01;
@@ -242,10 +243,11 @@ export class Trial {
       for (const [key, n] of c.notes) once(`${name(c.uid)}, ${n.file ? `${n.file} ` : ''}satır ${n.line}: ${n.text.tr}`, `${name(c.uid)}, ${n.file ? `${n.file} ` : ''}line ${n.line}: ${n.text.en}`, undefined, FACTS.has(key) ? this.facts : this.problems);
     }
     for (const chip of this.rig.wiring.chips()) for (const { tr, en } of chip.troubles) once(`${name(chip.site.uid)}: ${tr}`, `${name(chip.site.uid)}: ${en}`);
-    for (const { uid } of this.lesson.project.items) {
-      const { advice } = this.rig.wiring.device(uid) ?? {};
-      if (advice) once(`${name(uid)}: ${advice.tr}`, `${name(uid)}: ${advice.en}`);
-    }
+    for (const { uid } of this.lesson.project.items)
+      for (const chip of this.rig.wiring.team(uid)) {
+        const { advice } = this.rig.wiring.device(chip) ?? {};
+        if (advice) once(`${name(uid)}: ${advice.tr}`, `${name(uid)}: ${advice.en}`);
+      }
   }
 
   /** The phone joins a network and opens a page there. Gives the answer, once it is all there. */
@@ -468,7 +470,9 @@ export class Trial {
     for (const [all, there] of [[check.shows, true], [check.hides, false]] as const)
       for (const [uid, words] of Object.entries(all ?? {})) {
         const letters = wiring.device(uidOf(uid))?.written();
+        const device = wiring.device(uidOf(uid));
         if (!letters) bad(t(`${uid} üstünde yazı yok`, `${uid} shows no letters`));
+        else if (there && device instanceof Hd44780 && !device.clear) bad(t(`${uid} üstündeki yazı görünmüyor, kontrast ayarlı değil`, `the text on ${uid} cannot be seen, its contrast is not set`));
         else
           for (const w of list(words)) {
             if (letters.some((l) => l.includes(w)) === there) continue;
@@ -476,6 +480,7 @@ export class Trial {
             bad(there ? t(`"${w}" ${uid} üstünde yazmıyor: ${on}`, `"${w}" does not stand on ${uid}: ${on}`) : t(`"${w}" ${uid} üstünde hâlâ yazıyor: ${on}`, `"${w}" still stands on ${uid}: ${on}`));
           }
       }
+    for (const [name, want] of Object.entries(check.shown ?? {})) this.shown(name, want, seen, bad);
     for (const [uid, range] of Object.entries(check.drawn ?? {})) within(t(`${uid} üstündeki çizim`, `the picture on ${uid}`), drawnOn(wiring.picture(uidOf(uid))), range, '%');
     const changed = new Map((check.changed ?? []).map((name) => [uidOf(name), name]));
     for (const { uid } of this.lesson.project.items) {
@@ -516,6 +521,19 @@ export class Trial {
     return hand === 'high' || hand === 'up' ? logic : 0;
   }
 
+  /** Digits, or the picture on a field of lights. */
+  private shown(name: string, want: string | string[], seen: Solved, bad: (what: string) => void): void {
+    const t = this.say;
+    const [uid] = this.partOf(name);
+    const placed = this.lesson.project.items.find((i) => i.uid === uid);
+    const item = this.items.get(placed?.item ?? '');
+    const is = placed && item && shownOn(this.rig, placed, item, seen);
+    if (typeof want === 'string' ? !is?.digits : !is?.rows) return bad(typeof want === 'string' ? t(`${name} üstünde rakam yok`, `${name} has no digits`) : t(`${name} bir ışık matrisi değil`, `${name} is no field of lights`));
+    if (typeof want === 'string') {
+      if (!reads(is!, want)) bad(t(`${name} "${asText(is!)}" gösteriyor, "${want}" olmalı`, `${name} shows "${asText(is!)}", not "${want}"`));
+    } else if (!sameRows(is!.rows!, want)) bad(t(`${name} başka bir resim gösteriyor: ${JSON.stringify(is!.rows)}`, `${name} shows another picture: ${JSON.stringify(is!.rows)}`));
+  }
+
   private light(name: string, want: boolean | string, seen: Solved, bad: (what: string) => void): void {
     const t = this.say;
     // The lights of a strip have numbers, and so do pins.
@@ -526,16 +544,17 @@ export class Trial {
     const device = light ? this.rig.wiring.device(uid) : undefined;
     const asleep = device ? undefined : this.rig.wiring.part(uid);
     const glow = device?.light(light) ?? device?.light(rest) ?? (light && (asleep?.light(light) ?? asleep?.light(rest)) ? { level: 0 } : undefined);
-    const amps = glow ? undefined : seen.light(uid, rest || anodeOf(item, seen, uid) || 'A');
+    const through = glow ? undefined : readLight((key) => seen.light(uid, key), rest || (seen.light(uid, 'A') === undefined ? '' : 'A')) ?? readLight((key) => seen.light(uid, key), anodeOf(item, seen, uid) ?? 'A');
+    const amps = through?.amps;
     const lamps = glow || amps !== undefined || !placed || !item ? undefined : lampsOn(this.rig, placed, item, seen);
     if (lamps && lamps.size > 1 && !rest) return bad(t(`${name} üstünde birkaç ışık var, birini seç: ${[...lamps.keys()].map((pin) => `${name}.${pin}`).join(', ')}`, `${name} has several lights, name one of them: ${[...lamps.keys()].map((pin) => `${name}.${pin}`).join(', ')}`));
     const lamp = lamps?.get(rest || [...lamps.keys()][0]!);
     if (!glow && amps === undefined && lamp === undefined) return bad(t(`${name} bir ışık değil`, `${name} is no light`));
-    const on = lamp ?? (glow ? glow.level > 0.01 : amps! > LIT_AMPS);
+    const on = lamp ?? (glow ? glow.level > 0.01 : amps! > litFrom(item));
     if (typeof want === 'boolean') {
       if (on !== want) bad(on ? t(`${name} yanıyor`, `${name} is on`) : t(`${name} sönük`, `${name} is off`));
     } else {
-      const [is, goal] = [glow?.color ?? -1, Number.parseInt(want.slice(1), 16)];
+      const [is, goal] = [glow?.color ?? (through?.parts ? mixed(through.parts) : -1), Number.parseInt(want.slice(1), 16)];
       const far = Math.max(...[16, 8, 0].map((s) => Math.abs(((is >> s) & 255) - ((goal >> s) & 255))));
       if (is < 0 || !on || far > 60) {
         const color = is < 0 || !on ? undefined : `#${is.toString(16).padStart(6, '0')}`;

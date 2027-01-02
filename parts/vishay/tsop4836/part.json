@@ -34,14 +34,13 @@
     "supplyMilliamps": {"value": 0.45, "source": "datasheet", "where": "page 3, supply current in the dark at 3.3 V, max; also typical in bright sunlight", "when": {"tr": "Karanlıkta ve 3,3 V ile en çok; parlak güneşte tipik olarak.", "en": "At most in the dark with 3.3 V; typical in bright sunlight."}},
     "ioMilliampsMax": {"value": 5, "source": "datasheet", "where": "page 2, Absolute Maximum Ratings, output current", "when": {"tr": "Kesin üst sınırdır. OUT yalnız sinyal içindir; LED ya da röle bağlama.", "en": "The absolute upper edge. OUT is for signals only; do not connect an LED or a relay to it."}}
   },
-  "senses": [
-    {"id": "remote"}
-  ],
+  "senses": [{"id": "remote"}, {"id": "covered"}, {"id": "away"}],
   "works": {
     "as": "ir-receiver",
     "pins": {"out": "OUT"},
     "source": "datasheet",
-    "where": "Page 1, block diagram: 30 kΩ to VS and a transistor to GND"
+    "where": "Page 1, block diagram: 30 kΩ to VS and a transistor to GND; page 2, parts table: 36 kHz",
+    "hertz": 36000
   },
   "guide": [
     {"text": {"tr": "Merceği kendine çevir. Soldaki bacak OUT, ortadaki GND, sağdaki VS'dir.", "en": "Turn the lens towards you. The left leg is OUT, the middle one GND, the right one VS."}, "pins": ["OUT", "GND", "VS"]},
@@ -56,6 +55,6 @@
   "review": {
     "state": "checked",
     "date": "2027-01-01",
-    "open": "This program does not tell 36 kHz from 38 kHz, so every remote control works with it here. At 5 % beside its frequency a receiver keeps about 0.7 of its sensitivity (figure 5). The sheet recommends the TSOP4436 for RC-5 and RC-6 in new designs and calls this type legacy. Remotes in kits: general experience."
+    "open": "The remote control of the program works with it as well. At 5 % beside its frequency a receiver keeps about 0.7 of its sensitivity (figure 5). The sheet recommends the TSOP4436 for RC-5 and RC-6 in new designs and calls this type legacy. Remotes in kits: general experience."
   }
 }

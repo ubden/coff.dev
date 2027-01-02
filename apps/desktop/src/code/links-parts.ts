@@ -1,7 +1,8 @@
-import { fold, type Item, type Text } from '@coff/catalog';
+import { chipsBeside, fold, type Item, type Text } from '@coff/catalog';
 import { fitPart, type End } from '@coff/project';
 import { LIST, MORE } from '../texts-links-code.ts';
 import { addBlock, blocksFor, isHere, partsFor, slotsOf } from './blocks.ts';
+import { chipsOn, keyName, wordsFor } from './links-aboard.ts';
 import { kitFor } from './links-acts.ts';
 import { endsOf, freeFor, jobOf, onBus, pinName, plainly, shortName, type Desk, type Does, type Hang, type Spot } from './links-desk.ts';
 import { hereAt, type Here } from './links-here.ts';
@@ -26,19 +27,30 @@ function partsOn(desk: Desk): Part[] {
       part.on.push({ spot, hang });
       parts.set(placed.uid, part);
     }
-  return [...parts.values()].filter((p) => p.item.kind !== 'board');
+  return [...parts.values()].filter((p) => p.item.kind !== 'board').flatMap((p) => [p, ...besides(desk, p)]);
 }
 
-/** Lights and buttons of the board itself. */
+/** The further chips of a part, such as the memory beside a clock: each has a line and a library of its own. */
+function besides(desk: Desk, part: Part): Part[] {
+  if (!part.bus) return [];
+  return chipsBeside(part.item).flatMap((item, i) => {
+    const address = item.i2c && Number(desk.circuit.addressOf(part.placed, item) ?? NaN);
+    const [tr, en] = [item.title!.tr, item.title!.en].map((text) => text.replace(/ \([^)]*\)$/, ''));
+    return address ? [{ ...part, uid: `${part.uid} ${i + 2}`, item, name: { tr: tr!, en: en! }, bus: { ...part.bus!, item, address } }] : [];
+  });
+}
+
+/** Lights, buttons and chips of the board itself. */
 function ownParts(desk: Desk): Part[] {
   if (desk.board.chip.family === 'microbit') return partsAboard(desk);
   const { board, item } = desk.place;
-  return [...desk.spots.values()].flatMap((spot) => {
+  return [...chipsOn(desk), ...[...desk.spots.values()].flatMap((spot): Part[] => {
     if (spot.hangs.length || (!spot.light && !spot.button)) return [];
     const own = spot.light ? (spot.light.color ? 'color' : 'light') : 'button';
     const hang: Hang = { placed: board, item: { ...item, category: own === 'button' ? 'switch' : 'led' } as Item, pin: spot.pin, job: '', does: own === 'light' ? ['light'] : own === 'color' ? ['pixels'] : ['button'], low: spot.light ? spot.light.low : !spot.button!.high };
-    return [{ uid: `${board.uid} ${spot.n}`, placed: board, item, name: own === 'light' ? LIST.boardLight : own === 'color' ? LIST.boardColor : LIST.boardButton, on: [{ spot, hang }], own }];
-  });
+    return [{ uid: `${board.uid} ${spot.n}`, placed: board, item, name: own === 'light' ? LIST.boardLight : own === 'color' ? LIST.boardColor : keyName(desk, spot), on: [{ spot, hang }], own }];
+    // The keys stand last, A before B and not by their pins.
+  }).sort((a, b) => Number(a.own === 'button') - Number(b.own === 'button') || (a.own === 'button' ? a.name.en.localeCompare(b.name.en, 'en', { numeric: true }) : 0))];
 }
 
 /** What the pins of a part would do if they had a wire. */
@@ -48,7 +60,7 @@ function wouldDo(item: Item): { pin: string; does: Does; low: boolean }[] {
     const legs = item.leds ?? [['A', 'K']];
     return item.pins.length > 4 ? [] : [...new Set(legs.map(([a]) => a))].map((pin) => ({ pin, does: 'light' as const, low: false }));
   }
-  if (category === 'switch' && !item.works) return /keypad|dip|toggle|slide/.test(item.id) ? [] : item.pins.slice(0, 1).map((p) => ({ pin: p.id, does: 'button' as const, low: true }));
+  if (category === 'switch' && (!item.works || item.works.as === 'felt-contact')) return /keypad|dip|toggle|slide/.test(item.id) ? [] : item.pins.slice(0, 1).map((p) => ({ pin: p.id, does: 'button' as const, low: true }));
   if (category === 'sound') return item.pins.filter((p) => p.kind === 'supply' || p.id === '+').slice(0, 1).map((p) => ({ pin: p.id, does: 'sound' as const, low: false }));
   if (category === 'passive') return item.props?.['ohms'] && item.contacts ? [{ pin: item.pins[1]!.id, does: 'analog', low: false }] : [];
   if (['breadboard', 'power', 'semiconductor', 'motor'].includes(category) && !item.works?.as.startsWith('servo')) return [];
@@ -99,7 +111,7 @@ function near(part: Part, query: string): number {
   const handles = [part.name.tr, part.name.en].map((n) => fold(handleOf(n)));
   if (handles.includes(q)) return 3;
   if (handles.some((h) => h.startsWith(q))) return 2;
-  const all = part.own === 'aboard' ? [part.name.tr, part.name.en, part.key!].map(fold) : part.own ? ['led', 'isik', 'light', 'dugme', 'button', 'boot', 'kart', 'board'].filter((w) => (part.own === 'button' ? !/led|isik|light/.test(w) : !/dugme|button|boot/.test(w))) : namesOf(part.item, part.placed);
+  const all = part.own === 'chip' ? [...wordsFor(part), 'kart', 'board'] : part.own === 'aboard' ? [part.name.tr, part.name.en, part.key!].map(fold) : part.own ? ['led', 'isik', 'light', 'dugme', 'button', 'boot', 'kart', 'board'].filter((w) => (part.own === 'button' ? !/led|isik|light/.test(w) : !/dugme|button|boot/.test(w))) : namesOf(part.item, part.placed);
   return q.split('-').every((w) => all.some((a) => a.startsWith(w)) || handles.some((h) => h.split('-').some((x) => x.startsWith(w)))) ? 2 : 0;
 }
 
@@ -115,7 +127,7 @@ const showsOf = (desk: Desk, part: Part): End[] => part.on.flatMap(({ spot }) =>
 export function partOffers(desk: Desk, read: Read, here: Here, lang: 'tr' | 'en', blocks: readonly Block[]): Offer[] {
   const wired = partsOn(desk);
   const loose = looseParts(desk, new Set(wired.flatMap((p) => [p.uid, ...p.on.map((x) => x.hang.placed.uid)])), read.pins.used);
-  const all: (Part & { wires?: [string, string][]; ends?: End[] })[] = [...wired, ...loose, ...ownParts(desk)];
+  const all: (Part & { wires?: [string, string][]; ends?: End[] })[] = [...wired, ...loose, ...ownParts(desk).filter((p) => p.own !== 'chip' || !read.python || kitFor(p, read, lang))];
   const rated = all.map((part) => ({ part, near: near(part, here.query) })).filter((x) => x.near);
   const best = Math.max(0, ...rated.map((x) => x.near));
   const close = rated.filter((x) => (best === 3 ? x.near === 3 : true)).map((x) => x.part);
@@ -132,7 +144,7 @@ export function partOffers(desk: Desk, read: Read, here: Here, lang: 'tr' | 'en'
     };
   });
   // Ready blocks look for their pins themselves. With several parts of this name they would stand there once for each.
-  const found = close.filter((p) => !p.own);
+  const found = close.filter((p) => !p.own || p.own === 'chip');
   const alone = here.command && found.length === 1 ? found[0] : undefined;
   const rows = close.flatMap((part): Offer[] => {
     const kit = kitFor(part, read, lang);
@@ -147,7 +159,7 @@ export function partOffers(desk: Desk, read: Read, here: Here, lang: 'tr' | 'en'
     const offers = acts.map((a) => row(a, a.value ?? telling(a.code!, acts.flatMap((o) => (o !== a && o.code ? [o.code] : [])))));
     if (!here.command || !kit) offers.push(...part.on.slice(0, 8).map(({ spot, hang }): Offer => {
       const word = read.pins.names.find((n) => n.pin === spot.n)?.name ?? spot.word;
-      const its = part.own ? undefined : pinName(hang);
+      const its = part.own && part.own !== 'chip' ? undefined : pinName(hang);
       return { label: word, detail: its ? LIST.itsPin(its) : LIST.onPin(spot.word), shows, group, apply: (_, from, to) => ({ changes: [{ from, to, insert: word }], cursor: from + word.length }) };
     }));
     if (kit && here.command && adds.length) offers.push({ ...row({ say: LIST.onlyReady, code: '' }, first([missing.top, missing.setup, missing.below].find(Boolean) ?? adds[0]!)) });
@@ -250,11 +262,13 @@ function lacking(kit: Kit, read: Read): Pieces {
     if (ready && !/\.setTextColor\(\w+\);/.test(l)) return false;
     const [, callee, pin] = /^(\w+(?:\.\w+)?)\(([^,)]*)/.exec(l) ?? [];
     if (!callee) return !!l;
+    if (callee === 'delay') return true;
     if (callee === 'pinMode') return !read.pins.asks.some((a) => a.by === 'pinMode' && a.pins.some((p) => p.pin === numberOf(read, pin!, kit.top)));
     if (callee === 'digitalWrite') return !read.pins.asks.some((a) => a.by === 'digitalWrite' && a.pins.some((p) => p.pin === numberOf(read, pin!, kit.top)));
     return !new RegExp(`\\b${callee.replace('.', '\\s*\\.\\s*')}\\s*\\(`).test(bare);
   }).join('\n');
   if (setup) out.setup = setup;
+  if (kit.loop && !new RegExp(`\\b${/^\w+\.\w+/.exec(kit.loop)![0].replace('.', '\\s*\\.\\s*')}\\s*\\(`).test(bare)) out.loop = kit.loop;
   if (include.length && (!read.python || out.top || out.below)) out.include = include;
   return out;
 }
@@ -329,9 +343,11 @@ function compose(source: string, from: number, to: number, place: Place, missing
   const read = readOf(blank, place)!;
   const bare = mask(blank, python);
   const step = stepOf(blank, python);
-  const pieces: Pieces = { ...missing };
+  // What has to run in every round stands in front of a command. For a value in the middle of one it goes to the start of the loop.
+  const { loop: round, ...others } = missing;
+  const pieces: Pieces = { ...others, ...(!command && round && { loop: round }) };
   if (act.include && python) pieces.include = [...(pieces.include ?? []), ...act.include.filter((m) => !hasModule(bare, m))];
-  const way = { python, pins: new Map<string, string>(), names: python ? {} : read.desk.board.names, isPin: (name: string) => soundsLikePin(name) || read.pins.names.some((n) => n.name === name), own: [], first: false };
+  const way = { python, pins: new Map<string, string>(), names: python ? {} : read.desk.board.names, isPin: (name: string) => soundsLikePin(name) || read.pins.names.some((n) => n.name === name), own: [], first: !!round };
   const close = closing(bare, step, python);
   // What belongs behind the last function closes them.
   const woven = (p: Pieces) => (Object.values(p).some((v) => v?.length) ? weave(blank + close, p, way).changes.flatMap((c) => (c.to <= blank.length ? c : c.insert.trim() ? { from: Math.min(c.from, blank.length), to: blank.length, insert: close + c.insert } : [])) : []);
@@ -339,7 +355,7 @@ function compose(source: string, from: number, to: number, place: Place, missing
   const start = source.lastIndexOf('\n', from - 1) + 1;
   const indent = /^[^\S\n]*/.exec(source.slice(start, from))![0];
   const steps = (code: string) => code.replaceAll(python ? '    ' : '  ', step).split('\n');
-  const body = !command ? act.value! : act.code === '' ? '' : line(act, python);
+  const body = !command ? act.value! : act.code === '' ? (round ?? '') : `${round ? `${round}\n` : ''}${line(act, python)}`;
   const inBody = [...read.pins.bodies].find(([, [a, b]]) => from > a && from <= b)?.[0];
 
   // Between the functions of a sketch nothing can run: the lines go into the loop.

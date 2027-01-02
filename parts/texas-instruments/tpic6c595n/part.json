@@ -40,12 +40,12 @@
     "switchMilliampsMax": {"value": 100, "source": "datasheet", "where": "page 4, Absolute Maximum Ratings, continuous drain current, each output, all outputs on, 25 °C", "when": {"tr": "Çıkış başına, sekizi birden açıkken ve 25 °C'de kesin üst sınırdır. Sürekli kullanımda daha az geçir.", "en": "The absolute upper edge for each output with all eight on and at 25 °C. Pass less in steady use."}}
   },
   "works": {
-    "as": "shift-out",
+    "as": "shift-out", "wipes": true,
     "pins": {"data": "SER IN", "clock": "SRCK", "latch": "RCK", "clear": "CLR", "off": "G", "out": ["DRAIN0", "DRAIN1", "DRAIN2", "DRAIN3", "DRAIN4", "DRAIN5", "DRAIN6", "DRAIN7"], "next": "SER OUT"},
     "inverts": ["DRAIN0", "DRAIN1", "DRAIN2", "DRAIN3", "DRAIN4", "DRAIN5", "DRAIN6", "DRAIN7"],
     "drive": [{"supply": 4.5, "low": [[0.325, 50], [0.68, 100]]}, {"supply": 4.5, "pins": ["SER OUT"], "high": [[0.01, 0.02], [0.3, 4]], "low": [[0.005, 0.02], [0.3, 4]]}],
     "source": "datasheet",
-    "where": "Page 1 (description) and the logic diagram in section 8.2; page 5, on-state resistance, typical: 6.5 Ω at 50 mA, 6.8 Ω at 100 mA; output voltages of SER OUT, typical"
+    "where": "Page 1 (description) and the logic diagram in section 8.2; page 5, on-state resistance, typical: 6.5 Ω at 50 mA, 6.8 Ω at 100 mA; output voltages of SER OUT, typical; page 11, diagram, and page 12, text: CLR clears both registers at once"
   },
   "guide": [
     {"text": {"tr": "VCC'yi kartın 5V pinine, GND'yi GND pinine bağla. Aralarına, çipe yakın 100 nF koy.", "en": "Connect VCC to the 5V pin of the board and GND to GND. Put 100 nF between them close to the chip."}, "pins": ["VCC", "GND"]},
@@ -61,6 +61,6 @@
   "review": {
     "state": "checked",
     "date": "2027-01-01",
-    "open": "A foot note ties the 100 mA to short pulses, page 1 calls them continuous and is followed. CLR clears both registers (diagram on page 11, text on page 12), so the outputs go off at once; the calculation keeps them until the next RCK. At 85 °C about 90 mA cause a drop of 0.5 V (page 5)."
+    "open": "A foot note ties the 100 mA to short pulses, page 1 calls them continuous and is followed. At 85 °C about 90 mA cause a drop of 0.5 V (page 5)."
   }
 }

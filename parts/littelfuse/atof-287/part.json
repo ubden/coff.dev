@@ -1,0 +1,39 @@
+{
+  "format": 1,
+  "id": "littelfuse/atof-287",
+  "kind": "part",
+  "category": "passive",
+  "brand": "Littelfuse",
+  "name": "ATOF 287",
+  "title": {"tr": "Bıçak sigorta (araba sigortası)", "en": "Blade fuse (car fuse)"},
+  "summary": {"tr": "Arabalardaki renkli sigorta. Rengi kaç amper taşıdığını söyler. 12 V aküyle çalışan LED şerit, motor ve pompa gibi işlerde aküden çıkan artı kabloya takılır. Saydam gövdesinden içindeki metalin kopup kopmadığı görünür.", "en": "The coloured fuse found in cars. Its colour tells how many amperes it carries. Use it in the plus cable right at a 12 V battery when you feed LED strips, motors or pumps. Through its clear body you can see whether the metal inside is broken."},
+  "aliases": ["bıçak sigorta", "araba sigortası", "oto sigorta", "ATO", "ATC", "ATOF", "blade fuse", "car fuse", "sigorta", "fuse", "12V", "akü", "FKS", "0287"],
+  "size": [19.1, 18.8],
+  "props": {
+    "amps": {"type": "choice", "label": {"tr": "Anma akımı", "en": "Rated current"}, "default": "5", "options": [{"value": "1", "label": {"tr": "1 A", "en": "1 A"}}, {"value": "2", "label": {"tr": "2 A", "en": "2 A"}}, {"value": "3", "label": {"tr": "3 A", "en": "3 A"}}, {"value": "4", "label": {"tr": "4 A", "en": "4 A"}}, {"value": "5", "label": {"tr": "5 A", "en": "5 A"}}, {"value": "7.5", "label": {"tr": "7,5 A", "en": "7.5 A"}}, {"value": "10", "label": {"tr": "10 A", "en": "10 A"}}, {"value": "15", "label": {"tr": "15 A", "en": "15 A"}}, {"value": "20", "label": {"tr": "20 A", "en": "20 A"}}, {"value": "25", "label": {"tr": "25 A", "en": "25 A"}}, {"value": "30", "label": {"tr": "30 A", "en": "30 A"}}, {"value": "35", "label": {"tr": "35 A", "en": "35 A"}}, {"value": "40", "label": {"tr": "40 A", "en": "40 A"}}]}
+  },
+  "pins": [
+    {"id": "1", "at": [4.9, 18], "kind": "passive", "style": "flat", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Yönü yoktur. Bıçaklar kablolu bir yuvaya girer, breadboard'a sığmaz.", "en": "It has no direction. The blades go into a holder with cables, they do not fit a breadboard."}, "source": "datasheet"}]},
+    {"id": "2", "at": [14.2, 18], "kind": "passive", "style": "flat", "side": "bottom"}
+  ],
+  "drawing": [
+    {"use": "blade-fuse", "id": "body", "at": [9.55, 9.4], "amps": "$amps", "title": {"tr": "Sigortanın gövdesi", "en": "Body of the fuse"}, "info": {"tr": "Renkler her markada aynıdır: 5 A açık kahve, 10 A kırmızı, 15 A mavi, 20 A sarı, 30 A yeşil. Ortadaki metal şerit koptuysa sigorta atmıştır.", "en": "The colours are the same for all brands: 5 A tan, 10 A red, 15 A blue, 20 A yellow, 30 A green. If the metal strip in the middle is broken, the fuse has blown."}}
+  ],
+  "limits": {
+    "fuseMilliamps": {"value": 5000, "by": {"prop": "amps", "values": {"1": 1000, "2": 2000, "3": 3000, "4": 4000, "5": 5000, "10": 10000, "15": 15000, "20": 20000, "25": 25000, "30": 30000, "35": 35000, "40": 40000, "7.5": 7500}}, "source": "datasheet", "where": "Ratings, ampere rating", "when": {"tr": "Bunu hep taşır. Devrenin normal akımı bunun en çok dörtte üçü olsun.", "en": "It always carries this. Let the usual current of the circuit be three quarters of it at most."}},
+    "coldOhms": {"value": 0.01785, "by": {"prop": "amps", "values": {"1": 0.123, "2": 0.0535, "3": 0.0311, "4": 0.0228, "5": 0.01785, "10": 0.0077, "15": 0.0048, "20": 0.00338, "25": 0.00252, "30": 0.00197, "35": 0.00161, "40": 0.00144, "7.5": 0.01091}}, "source": "datasheet", "where": "Ratings, nominal cold resistance"},
+    "meltEnergy": {"value": 26, "by": {"prop": "amps", "values": {"1": 0.4, "2": 1.4, "3": 7.4, "4": 14, "5": 26, "10": 115, "15": 340, "20": 520, "25": 1000, "30": 1500, "35": 2300, "40": 3300, "7.5": 60}}, "source": "datasheet", "where": "Ratings, nominal melting I²t", "when": {"tr": "Ortalama değer.", "en": "A mean value."}},
+    "voltsMax": {"value": 32, "source": "datasheet", "where": "Specifications, voltage rating 32 VDC", "when": {"tr": "12 V ve 24 V aküler için. Prizde kullanılmaz.", "en": "For batteries with 12 V and 24 V. Not for the mains."}}
+  },
+  "works": {"as": "fuse", "pins": {"one": "1", "other": "2"}, "melts": 1.2, "source": "datasheet", "where": "Time-current characteristics: 110 % at least 100 hours, 135 % 0.75 to 600 s, 200 % 0.15 to 5 s, 350 % 0.08 to 0.5 s (3 to 40 A). Between them the simulator counts with the typical I²t and lets the metal melt from 1.2 times the rated current on"},
+  "guide": [
+    {"text": {"tr": "Sigortayı akünün artı ucuna en yakın yere koy. Kısa devre kabloda olsa bile akım kesilir.", "en": "Put the fuse as near as possible to the plus of the battery. Then it also helps when the short circuit is in the cable."}, "pins": ["1", "2"]},
+    {"text": {"tr": "Değeri kabloya göre seç: sigorta, kablonun dayandığı akımdan küçük olmalı.", "en": "Choose the value by the cable: the fuse must be smaller than the current the cable can carry."}},
+    {"text": {"tr": "Attıysa önce nedenini bul: kısa devre ya da sıkışmış motor. Sonra gücü kes ve aynı değerde yenisini tak. Büyük sigorta ya da tel takma.", "en": "If it has blown, find the reason first: a short circuit or a stuck motor. Then switch off the power and put in a new one of the same value. Never a bigger one and never a piece of wire."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "ATOF Blade Fuses, rated 32 V, Littelfuse (revised 08/18/2022)", "url": "https://static.chipdip.ru/lib/614/DOC034614307.pdf", "accessed": "2027-01-02"}
+  ],
+  "drawingSource": "Dimensions on page 2: 19.1 x 18.8 x 5.1 mm, blades 6.5 mm long, 14.5 mm over both, 4.1 mm between them; colours from the table on the same page. Drawn from scratch, without the name of the maker.",
+  "review": {"state": "checked", "date": "2027-01-02", "open": "From which current on it melts in the end is our assumption between 110 % (holds) and 135 % (opens). For 350 % our time lies just below the smallest one of the table. The holder with its cables is not an item of its own."}
+}

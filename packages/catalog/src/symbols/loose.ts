@@ -491,7 +491,7 @@ export const ldr = define<{ d?: number }>({
 });
 
 /** Solderless breadboard body. The contacts come from the pin list. `trench`: how long the gutter is when it does not reach the ends. */
-export const breadboard = define<{ w: number; h: number; gutter: number; trench?: number; tall?: number; rails: { y: number; plus: boolean }[]; from: number; to: number }>({
+export const breadboard = define<{ w: number; h: number; gutter: number; trench?: number; tall?: number; rails: { y: number; plus: boolean }[]; from: number; to: number; /** Millimetres that the printed lines leave out in the middle, where the power lines are cut. */ cut?: number }>({
   size: (p) => [p.w, p.h],
   draw: (pen, p) => {
     pen.shadow(-p.w / 2, -p.h / 2, p.w, p.h, 1, 8);
@@ -499,7 +499,8 @@ export const breadboard = define<{ w: number; h: number; gutter: number; trench?
     const trench = p.trench ?? p.w - 1.2;
     pen.rect(-trench / 2, p.gutter - 1.5, trench, 3, { r: 0.3, fill: { linear: [0, p.gutter - 1.5, 0, p.gutter + 1.5], stops: [[0, '#bdbab2'], [0.3, '#d6d3cb'], [1, '#e8e6df']] } });
     for (const r of p.rails) {
-      pen.line([[p.from, r.y], [p.to, r.y]], r.plus ? '#d8402f' : '#2d63c8', 0.35, 0.85);
+      const middle = (p.from + p.to) / 2;
+      for (const [from, to] of p.cut ? [[p.from, middle - p.cut / 2], [middle + p.cut / 2, p.to]] : [[p.from, p.to]]) pen.line([[from!, r.y], [to!, r.y]], r.plus ? '#d8402f' : '#2d63c8', 0.35, 0.85);
       pen.text(p.from - 2.2, r.y, r.plus ? '+' : '−', { size: 2.6, color: r.plus ? '#d8402f' : '#2d63c8', weight: 700 });
       pen.text(p.to + 2.2, r.y, r.plus ? '+' : '−', { size: 2.6, color: r.plus ? '#d8402f' : '#2d63c8', weight: 700 });
     }

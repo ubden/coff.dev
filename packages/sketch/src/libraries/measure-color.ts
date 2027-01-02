@@ -2,6 +2,7 @@ import { after, takes } from '../core.ts';
 import type { Library } from '../library.ts';
 import type { Machine, Ref } from '../machine.ts';
 import { enumOf, Link, put } from './measure-link.ts';
+import { adafruitGesture } from './more-gesture.ts';
 import type { TwoWire } from './wire.ts';
 
 /** Words with the low byte first, as these two chips store them. */
@@ -152,6 +153,9 @@ class Near extends Link {
     this.change(m, 0x8f, 3, gain);
     this.clear(m);
     this.write(m, 0x80, 0);
+    // Movements: from this nearness on, four sets before it says something, gain 4, ten pulses of 32 µs.
+    this.write(m, 0xa0, 50, 0, 0x40, 0x40);
+    this.write(m, 0xa6, 0xc9);
     return after(m, 10_000, () => {
       this.write(m, 0x80, 1);
       m.time += 10_000;
@@ -176,6 +180,9 @@ ${enumOf('apds9960AGain_t', names('AGAIN', '1X 4X 16X 64X'))}
 ${enumOf('apds9960PGain_t', names('PGAIN', '1X 2X 4X 8X'))}
 ${enumOf('apds9960PPulseLen_t', names('PPULSELEN', '4US 8US 16US 32US'))}
 ${enumOf('apds9960LedDrive_t', names('LEDDRIVE', '100MA 50MA 25MA 12MA'))}
+enum { APDS9960_DIMENSIONS_ALL = 0, APDS9960_DIMENSIONS_UP_DOWM, APDS9960_GESTURE_DIMENSIONS_LEFT_RIGHT };
+enum { APDS9960_GFIFO_1 = 0, APDS9960_GFIFO_4, APDS9960_GFIFO_8, APDS9960_GFIFO_16 };
+enum { APDS9960_GGAIN_1 = 0, APDS9960_GGAIN_2, APDS9960_GGAIN_4, APDS9960_GGAIN_8 };
 ${enumOf('apds9960LedBoost_t', names('LEDBOOST', '100PCNT 150PCNT 200PCNT 300PCNT'))}`,
   classes: {
     Adafruit_APDS9960: {
@@ -207,12 +214,26 @@ ${enumOf('apds9960LedBoost_t', names('LEDBOOST', '100PCNT 150PCNT 200PCNT 300PCN
           d.change(m, 0x8c, 0xf0, Math.min(7, times) << 4);
         },
         'bool getProximityInterrupt()': flag(0x93, 0x20),
-        'void enableGesture(bool on = true)': turn(0x80, 0x40),
+        'void enableGesture(bool on = true)': (m: Machine, d: Near, on: number) => {
+          if (!on) d.change(m, 0xab, 1, 0);
+          d.change(m, 0x80, 0x40, on ? 0x40 : 0);
+        },
+        'void setGestureDimensions(uint8_t dims)': (m: Machine, d: Near, dims: number) => void d.change(m, 0xaa, 3, dims),
+        'void setGestureFIFOThreshold(uint8_t sets)': (m: Machine, d: Near, sets: number) => void d.change(m, 0xa2, 0xc0, sets << 6),
+        'void setGestureGain(uint8_t gain)': (m: Machine, d: Near, gain: number) => void d.change(m, 0xa3, 0x60, gain << 5),
+        'void setGestureProximityThreshold(uint8_t near)': (m: Machine, d: Near, near: number) => void d.write(m, 0xa0, near),
+        'void setGestureOffset(uint8_t up, uint8_t down, uint8_t left, uint8_t right)': (m: Machine, d: Near, up: number, down: number, left: number, right: number) => {
+          d.write(m, 0xa4, up, down);
+          d.write(m, 0xa7, left);
+          d.write(m, 0xa9, right);
+        },
         'bool gestureValid()': flag(0xaf, 1),
         'uint8_t readGesture()': (m: Machine, d: Near) => {
-          m.world.note('apds gesture', 'Bu sensörde el hareketleri burada gösterilemiyor, readGesture() hep 0 verir. Yakınlık ve renk çalışır.', 'Gestures cannot be played here, so readGesture() always gives 0. Distance and color work.');
-          d.byte(m, 0xaf);
-          return 0;
+          const on = d.byte(m, 0x80);
+          // The chip looks for a hand with its nearness sensor, so that one has to run as well.
+          if (!(on & 0x40)) m.world.note('apds gesture', 'Hareketler kapalı. setup içinde enableGesture(true); yaz.', 'Gestures are off. Write enableGesture(true); in setup.');
+          else if (!(on & 4)) m.world.note('apds gesture', 'Çip eli yakınlık sensörüyle fark eder, o ise kapalı. setup içinde enableProximity(true); da yaz.', 'The chip notices a hand with its proximity sensor, and that one is off. Write enableProximity(true); in setup as well.');
+          return adafruitGesture(m, d);
         },
         'void resetCounts()': () => 0,
         'void enableColor(bool on = true)': turn(0x80, 2),

@@ -105,7 +105,10 @@ const EACH = 2;
 /** How long a pin stays at `level`. -2: it never got there, -1: it never left. */
 export function* pulseOf(m: Runner, n: number, level: number, timeout: number): Steps<number> {
   const is = (want: number) => () => (m.world.level(n) === want ? true : undefined);
-  if ((yield* wait(m.time + timeout, is(level), EACH)) !== true) return -2;
+  if ((yield* wait(m.time + timeout, is(level), EACH)) !== true) {
+    m.world.bus.silent?.(n);
+    return -2;
+  }
   const from = m.time;
   if ((yield* wait(m.time + timeout, is(1 - level), EACH)) !== true) return -1;
   return Math.round(m.time - from);

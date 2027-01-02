@@ -1,14 +1,16 @@
 import type { Item } from '@coff/catalog';
 import type { Overload } from '@coff/project';
 
-/** Small parts that break open when they get too hot. Boards, motors and modules only warn. */
-export const canBurn = (item: Item): boolean => item.kind === 'part' && !item.works && ['led', 'passive', 'semiconductor'].includes(item.category);
+/** Small parts that break open when they get too hot, and fuses, which are there for it. Boards, motors and modules only warn. */
+export const canBurn = (item: Item): boolean => item.works?.melts !== undefined || (item.kind === 'part' && !item.works && ['led', 'passive', 'semiconductor'].includes(item.category));
 
 /**
  * Seconds until a part breaks. No datasheet tells that number: it takes a real one seconds or minutes, and here it is
  * quick enough to be watched. A little too much is survived, as in reality.
  */
 export function lifeOf({ kind, value, max }: Overload): number | undefined {
+  // The time that a fuse takes is known and already over.
+  if (kind === 'blown') return 1e-9;
   const times = value / max;
   if (kind === 'light' && times > 1.3) return Math.max(0.6, 2.5 / (times - 1));
   if (kind === 'heat' && times > 1.6) return Math.max(1, 5 / (times - 1));

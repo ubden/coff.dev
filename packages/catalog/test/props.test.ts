@@ -15,7 +15,7 @@ describe('settings of an item', () => {
   it('uses what was chosen', () => expect(allProps(item, { color: 'blue', ohms: 47 })).toEqual({ color: 'blue', ohms: 47, word: 'coffcoff', name: 'Ev' }));
   it('falls back to the default when a file holds something else', () => {
     for (const color of ['pink', 5, null]) expect(propOf(item, { color } as never, 'color'), String(color)).toBe('red');
-    for (const ohms of ['4k7', 0, 5000, Number.NaN, null]) expect(propOf(item, { ohms } as never, 'ohms'), String(ohms)).toBe(220);
+    for (const ohms of ['4k7', Number.NaN, null]) expect(propOf(item, { ohms } as never, 'ohms'), String(ohms)).toBe(220);
   });
   it('takes a text that fits, counted in bytes', () => {
     const word = (value: unknown) => propOf(item, { word: value } as never, 'word');

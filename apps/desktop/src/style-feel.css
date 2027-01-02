@@ -1,0 +1,8 @@
+/* The fields of a sensor that several fingers can touch. */
+.fields { max-width: 340px; }
+.fields .remote { grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: none; }
+.fields p { margin: 6px 0 0; color: var(--soft); font-size: 13px; line-height: 1.4; }
+.fields > .chip { display: block; width: fit-content; margin-top: 8px; }
+
+.warm-up { margin-bottom: 12px; }
+.warm-up .chip { display: block; margin-top: 6px; }

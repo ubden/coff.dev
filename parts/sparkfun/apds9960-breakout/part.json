@@ -69,13 +69,13 @@
     "ioVoltsMax": {"value": 3.8, "source": "datasheet", "where": "Absolute maximum ratings, input voltage range, max", "when": {"tr": "Çipin bozulmadan dayandığı en üst uç. Normalde 3,3 V sinyal ver.", "en": "The very edge the chip survives. Normally give it 3.3 V signals."}}
   },
   "i2c": {"addresses": ["0x39"], "ohms": 10000, "source": "product"},
-  "senses": [{"id": "centimetres", "max": 20, "start": 10, "source": "guide"}, {"id": "lux"}, {"id": "red"}, {"id": "green"}, {"id": "blue"}],
-  "works": {"as": "apds9960", "source": "datasheet", "where": "Register set and proximity characteristics"},
+  "senses": [{"id": "centimetres", "max": 20, "start": 10, "source": "guide"}, {"id": "lux"}, {"id": "red"}, {"id": "green"}, {"id": "blue"}, {"id": "gesture", "max": 6, "source": "datasheet"}],
+  "works": {"as": "apds9960", "pins": {"out": "INT"}, "source": "datasheet", "where": "Register set, gesture engine with Figure 11 for the directions, and proximity characteristics"},
   "guide": [
     {"text": {"tr": "VCC pinini 3,3 V pinine, GND pinini GND pinine bağla. VL boş kalır.", "en": "Connect VCC to 3.3 V and GND to GND. VL stays open."}, "pins": ["VCC", "GND", "VL"]},
     {"text": {"tr": "SDA ve SCL pinlerini kartın aynı adlı pinlerine bağla. ESP32 ve Pico gibi 3,3 V kartlar doğrudan bağlanır, Uno gibi 5 V kartta araya seviye çevirici koy.", "en": "Connect SDA and SCL to the pins with the same names on the board. 3.3 V boards such as ESP32 and Pico connect directly; on a 5 V board such as an Uno put a level shifter in between."}, "pins": ["SDA", "SCL"]},
     {"text": {"tr": "INT pinini kesme (interrupt) alabilen bir dijital pine bağla. Sensör yeni hareketi buradan haber verir.", "en": "Connect INT to a digital pin that can take an interrupt. The sensor reports a new movement there."}, "pins": ["INT"]},
-    {"text": {"tr": "Elini sensörün 10 ile 20 cm üstünde, yandan başlayıp öteki yana doğru geçir. Çok hızlı geçersen hareketi göremez.", "en": "Move your hand from one side to the other, 10 to 20 cm above the sensor. If you move too fast it misses the movement."}},
+    {"text": {"tr": "Elini sensörün 10 ile 20 cm üstünde, yandan başlayıp öteki yana doğru geçir. Çok hızlı geçersen hareketi göremez. SparkFun_APDS9960 kütüphanesinde apds.init(); ve apds.enableGestureSensor(true); yaz. INT 0 olunca apds.readGesture() DIR_UP, DIR_LEFT gibi bir sonuç verir.", "en": "Move your hand from one side to the other, 10 to 20 cm above the sensor. If you move too fast it misses the movement. With the library SparkFun_APDS9960 write apds.init(); and apds.enableGestureSensor(true); When INT goes to 0, apds.readGesture() gives DIR_UP, DIR_LEFT and so on."}},
     {"text": {"tr": "Adres hep 0x39'dur ve değiştirilemez, bu yüzden aynı I2C hattına iki tane doğrudan takılmaz.", "en": "The address is always 0x39 and cannot be changed, so two of them cannot share the same I2C lines directly."}, "pins": ["SDA", "SCL"]}
   ],
   "sources": [

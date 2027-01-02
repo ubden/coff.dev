@@ -3,7 +3,7 @@ import { fileOf, lineIn } from './files.ts';
 import type { Lexed, Token } from './lex.ts';
 import { spread, type Pack } from './packs.ts';
 import { fail, SketchError, type Problem, type Spot } from './problem.ts';
-import { BOOL, basicTypes, isChars, isNum, isWhole, line, methodsOf, ownName, sizeOf, spaceOf, spacesOf, typeName, VOID, type Arg, type Decl, type Expr, type Fn, type Lib, type Num, type Param, type Sizes, type Stmt, type Struct, type Template, type Type, type Veil } from './types.ts';
+import { BOOL, basicTypes, CORE_FIELD, coreOf, isChars, isNum, isWhole, line, methodsOf, ownName, sizeOf, spaceOf, spacesOf, typeName, VOID, type Arg, type Decl, type Expr, type Fn, type Lib, type Num, type Param, type Sizes, type Stmt, type Struct, type Template, type Type, type Veil } from './types.ts';
 import type { Joined, Unit } from './units.ts';
 
 /** A place where a name is written down for the first time in a file. */
@@ -122,7 +122,7 @@ const BUILT_IN = new Set(['void', 'bool', 'char', 'short', 'int', 'long', 'float
 const MOST = 500;
 
 /** Reads the words of a program. `libs` are the classes that its libraries bring, `before` is what they bring in C++, `homes` says which library has which name. */
-export function parse(lexed: Lexed | Joined, sizes: Sizes, libs: Iterable<string>, before?: Lexed, homes: Map<string, Home[]> = new Map()): Program {
+export function parse(lexed: Lexed | Joined, sizes: Sizes, libs: Iterable<string>, before?: Lexed, homes: Map<string, Home[]> = new Map(), bases: ReadonlySet<string> = new Set()): Program {
   const { units, names: fileNames, foreign } = 'units' in lexed ? lexed : { units: [], names: [''], foreign: Infinity };
   /** Several units: what one of them has for itself gets its number in front, `@1::speed`. */
   const split = units.length > 1;
@@ -1061,6 +1061,11 @@ export function parse(lexed: Lexed | Joined, sizes: Sizes, libs: Iterable<string
       const known = at.kind !== 'name' || is('::', 1) || !!typeAt();
       const type = known ? base().type : undefined;
       if (!type) return fail(at, `"${at.text}" adında bir sınıf burada yok. Kendi sınıflarını, Print ve Stream sınıflarını temel alabilirsin; kütüphanelerin öteki sınıfları henüz olmuyor.`, `There is no class "${at.text}" here. You can build on classes of your own, on Print and on Stream; other classes of the libraries do not work for that yet.`);
+      if (type.k === 'lib' && bases.has(type.name) && !all.length && !is(',')) {
+        // `class LGFX : public lgfx::LGFX_Device`: it has such an object as its first field, and the functions of that one for its own.
+        [me.fields, me.from] = [[{ name: CORE_FIELD, type }], 1];
+        return;
+      }
       if (type.k === 'lib') fail(at, `Bir sınıfı kütüphanenin "${type.name}" sınıfı üzerine kurmak burada henüz çalışmıyor. Print ve Stream olur.`, `Building a class on "${type.name}" of a library does not work here yet. Print and Stream do.`);
       if (type.k !== 'struct') return fail(at, `"${at.text}" bir sınıf değil.`, `"${at.text}" is not a class.`);
       if (!program.structs.includes(type)) fail(at, `"${type.name}" henüz tanımlanmadı.`, `"${type.name}" is not described yet.`);
@@ -1292,7 +1297,7 @@ export function parse(lexed: Lexed | Joined, sizes: Sizes, libs: Iterable<string
         const t = cur();
         const below_ = of && !of.fields.some((f) => f.name === t.text) ? typeAt() : undefined;
         const kin = below_ ? typeHere(below_) : undefined;
-        const name = kin?.k === 'struct' ? kin.name : nameToken(['bir alan', 'field']).text;
+        const name = kin?.k === 'struct' ? kin.name : kin && of && typeName(kin) === typeName(coreOf(of) ?? VOID) ? CORE_FIELD : nameToken(['bir alan', 'field']).text;
         const round = is('(');
         if (!round && !is('{')) want('(');
         take();
@@ -1467,6 +1472,14 @@ export function parse(lexed: Lexed | Joined, sizes: Sizes, libs: Iterable<string
         const of = unary();
         if (t.text === '-' && of.k === 'num' && of.value !== 0) return { ...of, value: -of.value, at: t };
         return { k: 'unary', op: t.text, of, at: t };
+      }
+      if (t.text === '(' && /^(typeof|__typeof__|decltype)$/.test(peek().text) && is('(', 2)) {
+        // `(typeof(data))malloc(20)`: the type of something else, which does not run.
+        i += 3;
+        const like = expression();
+        want(')');
+        want(')');
+        return { k: 'cast', to: { k: 'auto' }, like, args: [unary()], at: t };
       }
       if (t.text === '(' && castAhead()) {
         take();
@@ -1708,6 +1721,12 @@ export function parse(lexed: Lexed | Joined, sizes: Sizes, libs: Iterable<string
           if (is('<')) i += closing(0) + 1;
         }
         return primary();
+      }
+      // `textdatum_t::top_left` after `typedef lgfx::textdatum_t textdatum_t;`: an enum with a second name.
+      const value = own?.type && isNum(own.type) && own.type.own && is('::', own.count) ? `${own.type.own}::${peek(own.count + 1).text}` : '';
+      if (program.names.has(value)) {
+        i += own!.count + 2;
+        return { k: 'name', name: value, at: t };
       }
       // `Ring<int, 8>::size`
       const far = own?.shape && is('::', own.count) ? typeHere(own) : undefined;

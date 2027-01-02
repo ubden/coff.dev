@@ -89,8 +89,13 @@
     {"what": "battery-charger", "source": "schematic", "where": "U5, TP4057, charges the 200 mAh battery inside"}
   ],
   "aboard": [
-    {"title": {"tr": "Karttaki renkli ekran", "en": "The colour display on the board"}, "legs": {"SCK": "GPIO13", "MOSI": "GPIO15", "CS": "GPIO5", "DC": "GPIO14", "RST": "GPIO12", "BL": "GPIO27"}, "works": {"as": "st7789", "pins": {"command": "DC", "select": "CS", "reset": "RST", "light": "BL"}, "source": "schematic", "where": "LCD: SCK G13, MOSI G15, CS G5, DC G14, RST G12, BL G27"}, "screen": "screen"}
+    {"title": {"tr": "Karttaki renkli ekran", "en": "The colour display on the board"}, "legs": {"SCK": "GPIO13", "MOSI": "GPIO15", "CS": "GPIO5", "DC": "GPIO14", "RST": "GPIO12", "BL": "GPIO27"}, "works": {"as": "st7789", "pins": {"command": "DC", "select": "CS", "reset": "RST", "light": "BL"}, "source": "schematic", "where": "LCD: SCK G13, MOSI G15, CS G5, DC G14, RST G12, BL G27"}, "screen": "screen"},
+    {"title": {"tr": "Karttaki hareket sensörü", "en": "The motion sensor on the board"}, "legs": {"SDA": "GPIO21", "SCL": "GPIO22"}, "works": {"as": "mpu6886", "source": "mpu", "where": "Registers 0x19 to 0x1C, 0x3A to 0x48, 0x6B and 0x75, which gives 0x19; counts for g, degrees per second and degrees in tables 1 to 3. The direction of X and Y: the picture IMU orientation of axes on the page of the board"}, "i2c": {"addresses": ["0x68"], "source": "docs", "where": "PinMap: IMU MPU6886, SCL G22, SDA G21"}},
+    {"title": {"tr": "Karttaki saat çipi", "en": "The clock chip on the board"}, "legs": {"SDA": "GPIO21", "SCL": "GPIO22"}, "works": {"as": "pcf8563", "source": "rtc", "where": "Registers 0x00 to 0x0F"}, "i2c": {"addresses": ["0x51"], "source": "docs", "where": "PinMap: BM8563, SCL G22, SDA G21"}},
+    {"title": {"tr": "Karttaki buzzer", "en": "The buzzer on the board"}, "legs": {"IN": "GPIO2"}, "works": {"as": "pin-speaker", "pins": {"in": "IN"}, "source": "docs", "where": "PinMap: Passive Buzzer, G2"}},
+    {"title": {"tr": "Karttaki mikrofon", "en": "The microphone on the board"}, "legs": {"CLK": "GPIO0", "DATA": "GPIO34"}, "works": {"as": "bit-microphone", "pins": {"clock": "CLK", "data": "DATA"}, "source": "docs", "where": "PinMap: MIC SPM1423, CLK G0, DATA G34"}}
   ],
+  "senses": [{"id": "roll"}, {"id": "pitch"}, {"id": "spin"}, {"id": "celsius"}, {"id": "shaking"}, {"id": "falling"}, {"id": "loudness"}],
   "guide": [
     {"text": {"tr": "Arduino IDE'de \"M5StickCPlus2\" kartını seç, Kütüphane Yöneticisi'nden M5Unified'ı kur ve USB-C kablosunu tak. Port görünmezse CH9102 sürücüsünü kur.", "en": "Choose the board \"M5StickCPlus2\" in the Arduino IDE, install M5Unified from the Library Manager and plug in the USB-C cable. If no port shows up, install the driver for the CH9102."}},
     {"text": {"tr": "setup içinde M5.begin() yaz: ekranı hazırlar ve kartı pille açık tutar. Kütüphane kullanmıyorsan pinMode(4, OUTPUT) ve digitalWrite(4, HIGH) ile başla.", "en": "Write M5.begin() in setup: it prepares the display and keeps the board on from its battery. Without the library begin with pinMode(4, OUTPUT) and digitalWrite(4, HIGH)."}},
@@ -99,6 +104,8 @@
     {"text": {"tr": "LED için üst kenardaki G26'dan 330 Ω dirence, oradan LED'in uzun bacağına, kısa bacağından GND'ye git.", "en": "For an LED go from G26 in the top edge to a 330 Ω resistor, on to the long leg of the LED and from its short leg to GND."}, "pins": ["GPIO26", "GND1"]}
   ],
   "sources": [
+    {"id": "mpu", "title": "MPU-6886 Datasheet, document DS-000193, revision 1.1, TDK InvenSense (copy at M5Stack)", "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/datasheet/core/MPU-6886-000193%2Bv1.1_GHIC_en.pdf", "accessed": "2027-01-02"},
+    {"id": "rtc", "title": "BM8563 datasheet V1.1, Belling (copy at M5Stack)", "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/datasheet/core/BM8563_V1.1_cn.pdf", "accessed": "2027-01-02"},
     {"id": "arduino-core", "title": "Arduino core for the ESP32, esp32-hal-ledc.c (default of analogWrite), Espressif", "url": "https://github.com/espressif/arduino-esp32/blob/master/cores/esp32/esp32-hal-ledc.c", "accessed": "2026-12-31"},
     {"id": "usb", "title": "Universal Serial Bus Specification, Revision 2.0, USB Implementers Forum", "url": "https://www.usb.org/document-library/usb-20-specification", "accessed": "2026-12-31"},
     {"id": "pico", "title": "ESP32-PICO Series Datasheet v1.5, Espressif", "url": "https://www.espressif.com/sites/default/files/documentation/esp32-pico-v3-02_datasheet_en.pdf", "accessed": "2026-12-31"},
@@ -112,7 +119,7 @@
   "drawingSource": "Case, window of the display, buttons, holes and Grove plug: M5Stack's model size drawing on the product page. Lit area: worked out from 1.14 inch and 135 x 240 square dots. Pin order: pin map and photo of the back. Front view; the holes in the top edge and the Grove plug are shown with thin lines. The button carries its letter instead of the maker's sign. Drawn from scratch.",
   "review": {
     "state": "checked",
-    "date": "2026-12-31",
+    "date": "2027-01-02",
     "open": "The place of the red and infrared light follows the arrows in M5Stack's picture and is approximate. GPIO36 and GPIO25 share one hole; it is listed as GPIO25. No current is stated for the 3V3 and 5V holes; the value is that of a computer's USB port."
   }
 }

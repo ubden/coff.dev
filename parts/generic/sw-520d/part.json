@@ -13,7 +13,6 @@
     {"id": "1", "at": [1.48, 23.7], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "İki bacak aynıdır, hangisinin nereye gittiği fark etmez.", "en": "Both legs are the same, it does not matter which goes where."}, "source": "proto"}]},
     {"id": "2", "at": [4.02, 23.7], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "caution", "text": {"tr": "Bilye sallanırken sıçrar ve kontak çok kısa süre açılır. Satıcının ölçümünde sıçrama yaklaşık 66 ms sürmüş; programda 100 ms bekleyip yeniden oku.", "en": "The ball jumps when it is shaken and the contact opens for a very short time. In a measurement of the shop it bounced for about 66 ms; wait 100 ms in the program and read again."}, "source": "proto"}, {"level": "danger", "text": {"tr": "En çok 20 V ve 30 mA içindir. Prizdeki elektriği bununla açıp kapatma, bu program da prizle ilgili değildir.", "en": "It is made for 20 V and 30 mA at most. Never switch mains electricity with it; this program is not about the mains."}, "source": "proto"}]}
   ],
-  "contacts": [["1", "2"]],
   "drawing": [
     {"use": "leg", "at": [1.48, 13], "to": [0, 10.7], "width": 0.5},
     {"use": "leg", "at": [4.02, 13], "to": [0, 10.7], "width": 0.5},
@@ -24,10 +23,12 @@
     "switchVoltsMax": {"value": 20, "source": "proto", "where": "Technical specifications, maximum ratings 20V", "when": {"tr": "Kesin üst sınırdır. Kartın 3,3 V ya da 5 V gerilimiyle kullan.", "en": "The absolute upper edge. Use it with the 3.3 V or 5 V of your board."}},
     "switchMilliampsMax": {"value": 30, "source": "proto", "where": "Technical specifications, maximum ratings 30mA", "when": {"tr": "Kesin üst sınırdır. Bir LED olur, motor ya da röle olmaz.", "en": "The absolute upper edge. An LED is fine, a motor or a relay is not."}}
   },
+  "senses": [{"id": "roll"}],
+  "works": {"as": "felt-contact", "pins": {"one": "1", "other": "2"}, "closes": {"of": "roll", "from": -45, "to": 45}, "source": "proto", "where": "Description: closed while the legs point down, open from about 45 degrees on. 0 degrees is the switch standing upright"},
   "guide": [
     {"text": {"tr": "Bir bacağını GND'ye, öbürünü bir dijital pine bağla.", "en": "Connect one leg to GND and the other to a digital pin."}, "pins": ["1", "2"]},
     {"text": {"tr": "Programda pini INPUT_PULLUP yap. Dikken 0, eğilince 1 okursun.", "en": "Set the pin to INPUT_PULLUP in the program. You read 0 while it stands upright and 1 when it is tilted."}},
-    {"text": {"tr": "Burada üstüne tıklamak onu dik tutmak demektir: kontak kapanır.", "en": "Here a click on it means holding it upright: the contact closes."}},
+    {"text": {"tr": "Burada anahtarı seç ve eğimini kaydır: 45 dereceye kadar kontak kapalıdır, daha çok yatınca açılır.", "en": "Here select the switch and move its tilt: up to 45 degrees the contact is closed, and it opens when it leans further."}},
     {"text": {"tr": "Yaklaşık 45 derecenin yakınında kararsızdır. Projede ya açıkça dik ya da açıkça yatık dursun.", "en": "Near about 45 degrees it cannot decide. In your project let it be clearly upright or clearly lying."}}
   ],
   "sources": [
@@ -38,6 +39,6 @@
   "review": {
     "state": "checked",
     "date": "2027-01-01",
-    "open": "Shops name different angles for this switch: about 45 degrees here, 15 degrees elsewhere. No sheet of the maker could be opened. The switch is opened and closed by a click, it does not follow the angle of the part."
+    "open": "Shops name different angles for this switch: about 45 degrees here, 15 degrees elsewhere. No sheet of the maker could be opened. How the ball jumps while it rolls is not calculated, and neither is a tilt to the front or the back."
   }
 }

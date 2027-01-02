@@ -1,0 +1,301 @@
+{
+ "id": "yes-no-light",
+ "order": 929,
+ "minutes": 20,
+ "topic": "light",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Üç saniyeyi hisset",
+  "en": "Feel three seconds"
+ },
+ "summary": {
+  "tr": "Düğmeyi üç saniye basılı tut, saate bakma. İki bacaklı tek LED yeşille evet, kırmızıyla hayır der.",
+  "en": "Hold the button for three seconds without a clock. One LED with two legs says yes in green and no in red."
+ },
+ "project": {
+  "format": 1,
+  "name": "Feel three seconds",
+  "items": [
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     102.73,
+     36.78
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 330
+    }
+   },
+   {
+    "uid": "led",
+    "item": "kingbright/wp57egw",
+    "at": [
+     111.82,
+     17.76
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "button",
+    "item": "generic/push-button-6mm",
+    "at": [
+     135.75,
+     22.49
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "uno",
+     "D10"
+    ],
+    "to": [
+     "bb",
+     "a5"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "uno",
+     "D9"
+    ],
+    "to": [
+     "bb",
+     "a10"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "uno",
+     "D2"
+    ],
+    "to": [
+     "bb",
+     "a18"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "a20"
+    ],
+    "to": [
+     "bb",
+     "L-17"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "uno",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "LED iki pinin arasında",
+    "en": "The LED sits between two pins"
+   },
+   "text": {
+    "tr": "Bu LED'in hiçbir bacağı GND'ye gitmez. 2 numaralı uzun bacak D9'a, 1 numaralı kısa bacak dirençten geçip D10'a bağlanır.",
+    "en": "No leg of this LED goes to GND. The long leg 2 goes to D9, the short leg 1 through the resistor to D10."
+   },
+   "pins": [
+    [
+     "led",
+     "1"
+    ],
+    [
+     "led",
+     "2"
+    ],
+    [
+     "r1",
+     "1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Renk akımın yönüdür",
+    "en": "The colour is the direction"
+   },
+   "text": {
+    "tr": "İçinde ters yönde duran iki ışık var. D9 1, D10 0 iken akım bir yöne gider ve kırmızı yanar. İkisini yer değiştirirsen akım döner, yeşil yanar.",
+    "en": "Inside there are two lights that stand the other way round from each other. With D9 at 1 and D10 at 0 the current flows one way and the LED is red. Swap the two and the current turns round: green."
+   },
+   "pins": [
+    [
+     "uno",
+     "D9"
+    ],
+    [
+     "uno",
+     "D10"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Tek direnç yeter",
+    "en": "One resistor is enough"
+   },
+   "text": {
+    "tr": "Aynı anda yalnız bir renk yanabilir, akım hep aynı dirençten geçer. 330 Ω ile yaklaşık 8 mA olur.",
+    "en": "Only one colour can be on at a time, and its current always flows through the same resistor. With 330 Ω it is about 8 mA."
+   },
+   "pins": [
+    [
+     "r1",
+     "2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Oyna",
+    "en": "Play"
+   },
+   "text": {
+    "tr": "Düğmeye bas, içinden üçe kadar say, bırak. Sen basarken program rengi çok hızlı değiştirir ve göz iki rengi karışmış görür. Üç saniyeye 0,3 saniyeden çok yaklaştıysan yeşil yanar.",
+    "en": "Press the button, count to three in your head, let go. While you hold it the program swaps the colours very fast and the eye sees them mixed. If you came closer than 0.3 seconds to three, it turns green."
+   },
+   "pins": [
+    [
+     "button",
+     "1"
+    ],
+    [
+     "uno",
+     "D2"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "const int RED_SIDE = 9;\nconst int GREEN_SIDE = 10;\nconst int BUTTON = 2;\nconst long GOAL = 3000;   // milisaniye\nconst long NEAR = 300;\n\nvoid glow(int red, int green) {\n  digitalWrite(RED_SIDE, red);\n  digitalWrite(GREEN_SIDE, green);\n}\n\nvoid setup() {\n  pinMode(RED_SIDE, OUTPUT);\n  pinMode(GREEN_SIDE, OUTPUT);\n  pinMode(BUTTON, INPUT_PULLUP);\n  Serial.begin(9600);\n}\n\nvoid loop() {\n  if (digitalRead(BUTTON) == HIGH) return;\n\n  unsigned long start = millis();\n  while (digitalRead(BUTTON) == LOW) {\n    glow(HIGH, LOW);   // bir kırmızı, bir yeşil: göz karışımını görür\n    delay(5);\n    glow(LOW, HIGH);\n    delay(5);\n  }\n\n  long held = millis() - start;\n  Serial.print(held);\n  Serial.println(\" ms\");\n  if (abs(held - GOAL) <= NEAR) glow(LOW, HIGH);\n  else glow(HIGH, LOW);\n  delay(1500);\n  glow(LOW, LOW);      // iki uç aynı: akım yok\n}\n",
+  "en": "const int RED_SIDE = 9;\nconst int GREEN_SIDE = 10;\nconst int BUTTON = 2;\nconst long GOAL = 3000;   // milliseconds\nconst long NEAR = 300;\n\nvoid glow(int red, int green) {\n  digitalWrite(RED_SIDE, red);\n  digitalWrite(GREEN_SIDE, green);\n}\n\nvoid setup() {\n  pinMode(RED_SIDE, OUTPUT);\n  pinMode(GREEN_SIDE, OUTPUT);\n  pinMode(BUTTON, INPUT_PULLUP);\n  Serial.begin(9600);\n}\n\nvoid loop() {\n  if (digitalRead(BUTTON) == HIGH) return;\n\n  unsigned long start = millis();\n  while (digitalRead(BUTTON) == LOW) {\n    glow(HIGH, LOW);   // now red, now green: the eye sees the mix\n    delay(5);\n    glow(LOW, HIGH);\n    delay(5);\n  }\n\n  long held = millis() - start;\n  Serial.print(held);\n  Serial.println(\" ms\");\n  if (abs(held - GOAL) <= NEAR) glow(LOW, HIGH);\n  else glow(HIGH, LOW);\n  delay(1500);\n  glow(LOW, LOW);      // both ends the same: no current\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "LED'i ters takarsan ne olur?",
+    "en": "What happens if you put the LED in the other way round?"
+   },
+   "answer": {
+    "tr": "Bozulmaz, yalnız renkler yer değiştirir: evet kırmızı, hayır yeşil olur. Programda 9 ile 10'u değiştirince düzelir.",
+    "en": "Nothing breaks, only the colours change places: yes is red and no is green. Swap 9 and 10 in the program and it is right again."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.3,
+   "lit": {
+    "led.R": false,
+    "led.G": false
+   }
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 1,
+   "lit": {
+    "led.R": true,
+    "led.G": true
+   }
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 0.3,
+   "lit": {
+    "led.R": true,
+    "led.G": false
+   },
+   "milliamps": {
+    "uno.D9": [
+     -9,
+     -7
+    ]
+   }
+  },
+  {
+   "run": 1.5,
+   "lit": {
+    "led.R": false,
+    "led.G": false
+   }
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 3.1
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 0.3,
+   "lit": {
+    "led.R": false,
+    "led.G": true
+   },
+   "milliamps": {
+    "uno.D10": [
+     -9,
+     -7
+    ]
+   }
+  }
+ ]
+}

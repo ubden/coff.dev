@@ -49,13 +49,13 @@
     "logicVolts": {"value": 3.3, "source": "pinouts", "where": "MISO / SO: 3.3V logic out (but can be read by 5V logic)", "when": {"tr": "SO pininin verdiği sinyal.", "en": "The signal that the SO pin gives."}},
     "ioVoltsMax": {"value": 5, "source": "pinouts", "where": "Pinouts: use 3-5V logic level", "when": {"tr": "Kartın giriş pinleri. Seviye çevirici ekran için gerilimi indirir.", "en": "The input pins of the board. The level shifter lowers the voltage for the display."}}
   },
-  "works": {"as": "st7735", "pins": {"command": "DC", "select": "TFT_CS", "reset": "RST", "light": "BL"}, "open": ["BL"], "source": "pinouts", "where": "Display pins; Lite / BL: by default pulled high (backlight on)"},
+  "works": {"as": "st7735", "pins": {"command": "DC", "select": "TFT_CS", "reset": "RST", "light": "BL"}, "open": ["BL"], "glass": "ips", "source": "pinouts", "where": "Display pins; Lite / BL: by default pulled high (backlight on)"},
   "guide": [
     {"text": {"tr": "Vin pinini Uno'da 5 V'a, ESP32 ya da Pico'da 3,3 V'a, GND pinini GND'ye bağla.", "en": "Connect Vin to 5 V on an Uno, or to 3.3 V on an ESP32 or a Pico, and GND to GND."}, "pins": ["VIN", "GND"]},
     {"text": {"tr": "SCK ve MOSI pinlerini kartının SPI pinlerine bağla: Uno'da 13 ve 11, ESP32'de 18 ve 23.", "en": "Connect SCK and MOSI to the SPI pins of your board: 13 and 11 on an Uno, 18 and 23 on an ESP32."}, "pins": ["SCK", "MOSI"]},
     {"text": {"tr": "CS, RST ve DC pinlerini üç boş dijital pine bağla ve numaralarını programa yaz.", "en": "Connect CS, RST and DC to three free digital pins and write their numbers in the program."}, "pins": ["TFT_CS", "RST", "DC"]},
-    {"text": {"tr": "Buradaki ekran eski camlıdır. Programda Adafruit_ST7735 kütüphanesinde onu tft.initR(INITR_MINI160x80); ile başlat, yatay yazmak için tft.setRotation(3); ekle.", "en": "In the program start the screen with tft.initR(INITR_MINI160x80); from the library Adafruit_ST7735 and add tft.setRotation(3); to write along the long side."}},
-    {"text": {"tr": "27 Ocak 2023'ten sonra satılan kartlarda yeni cam vardır. Gerçek kartında resim kayar ve renkler ters çıkarsa tft.initR(INITR_MINI160x80_PLUGIN); yaz.", "en": "Boards sold since 27 January 2023 have a newer glass. If on your real board the picture is shifted and the colours are reversed, write tft.initR(INITR_MINI160x80_PLUGIN);"}}
+    {"text": {"tr": "Programda Adafruit_ST7735 kütüphanesinde ekranı tft.initR(INITR_MINI160x80_PLUGIN); ile başlat, yatay yazmak için tft.setRotation(3); ekle.", "en": "In the program start the screen with tft.initR(INITR_MINI160x80_PLUGIN); from the library Adafruit_ST7735 and add tft.setRotation(3); to write along the long side."}},
+    {"text": {"tr": "27 Ocak 2023'ten önce satılan kartlarda eski cam vardır. Gerçek kartında resim kayar ve renkler ters çıkarsa tft.initR(INITR_MINI160x80); yaz.", "en": "Boards sold before 27 January 2023 have an older glass. If on your real board the picture is shifted and the colours are reversed, write tft.initR(INITR_MINI160x80);"}}
   ],
   "sources": [
     {"id": "product", "title": "Adafruit 0.96\" 160x80 Color TFT Display w/ MicroSD Card Breakout, product 3533, Adafruit", "url": "https://www.adafruit.com/product/3533", "accessed": "2026-12-30"},
@@ -63,5 +63,5 @@
     {"id": "design", "title": "Adafruit 0.96 160x80 TFT Display Breakout PCB (open Eagle design files), Adafruit", "url": "https://github.com/adafruit/Adafruit-0.96-160x80-TFT-Display-Breakout-PCB", "accessed": "2026-12-30"}
   ],
   "drawingSource": "Board, holes, pins and glass: read from the open Eagle file of the maker. Picture worked out from the 0.96 inch diagonal. Colours: photo in the same place. The card slot is on the back. Drawn from scratch, without the logo.",
-  "review": {"state": "checked", "date": "2026-12-31", "open": "Two kinds of glass were sold on this board. The older one, for INITR_MINI160x80, is calculated here; boards sold since 27 January 2023 have the newer one. The pages give no supply current. The card slot is not calculated."}
+  "review": {"state": "checked", "date": "2027-01-02", "open": "Two kinds of glass were sold on this board. The one on sale since 27 January 2023 (revision history of the product page) is calculated here, for INITR_MINI160x80_PLUGIN; older boards need INITR_MINI160x80. The pages give no supply current. The card slot is not calculated."}
 }

@@ -43,7 +43,8 @@
     "supplyVoltsMin": {"value": 6, "source": "product", "where": "Specs, minimum operating voltage 6 V for small loads, up to around 6.2 V at 5 A output", "when": {"tr": "Küçük yükler için. 5 A çekerken yaklaşık 6,2 V gerekir.", "en": "For small loads. At 5 A about 6.2 V is needed."}},
     "supplyVoltsMax": {"value": 38, "source": "product", "where": "Specs, maximum operating voltage 38 V", "when": {"tr": "Üst sınır. 24 V'luk bir kaynak rahatça altında kalır.", "en": "The upper edge. A 24 V supply stays well below it."}},
     "dropoutVolts": {"value": 0.7, "source": "product", "where": "Description, Connections: dropout voltage from around 700 mV to around 1.5 V, depending on the load", "when": {"tr": "Küçük yükler için. Yük büyüdükçe 1,5 V'a kadar çıkar.", "en": "For small loads. It rises to about 1.5 V with the load."}},
-    "railMilliampsMax": {"value": 5000, "source": "product", "where": "Specs, continuous output current 5 A, typical, limited by heat", "when": {"tr": "Genelde. Kutunun içinde ya da yüksek giriş geriliminde daha az, çünkü modül ısınır. Parmağını yakacak kadar sıcak olabilir.", "en": "As a rule. Less inside a box or with a high input voltage, because the module heats up. It can get hot enough to burn your finger."}}
+    "railMilliampsMax": {"value": 5000, "source": "product", "where": "Specs, continuous output current 5 A, typical, limited by heat", "when": {"tr": "Genelde. Kutunun içinde ya da yüksek giriş geriliminde daha az, çünkü modül ısınır. Parmağını yakacak kadar sıcak olabilir.", "en": "As a rule. Less inside a box or with a high input voltage, because the module heats up. It can get hot enough to burn your finger."}},
+    "efficiencyPercent": {"value": 90, "source": "product", "where": "Description: typical efficiency 85 to 95 %", "when": {"tr": "Sayfa %85 ile %95 arasını yazar, bu değer ortasıdır. Çok küçük akımda verim düşer.", "en": "The page names 85 to 95 %, this value is the middle. With a very small current it is less."}}
   },
   "guide": [
     {"text": {"tr": "Kabloları ya da verilen pinleri deliklere lehimle. Büyük akım için kalın kablo kullan.", "en": "Solder wires or the supplied pins into the holes. Use thick wires for a large current."}},
@@ -57,5 +58,5 @@
     {"id": "dim", "title": "D24V50F5 dimension drawing, Pololu", "url": "https://www.pololu.com/file/0J1436/d24v50f5-step-down-voltage-regulator-dimensions.pdf", "accessed": "2026-12-30"}
   ],
   "drawingSource": "Board 17.8 x 20.3 mm, holes and pins: dimension drawing. Places of the coil and of the capacitors and the print: photos on the product page. Drawn from scratch.",
-  "review": {"state": "checked", "date": "2026-12-30", "open": "The page names two values for full load: an input of about 6.2 V in the specs and a drop-out of about 1.5 V in the text. The calculation treats it like a linear regulator, so the input current it shows is higher than the real one, and a 0 at EN does not switch the output off there."}
+  "review": {"state": "checked", "date": "2027-01-02", "open": "The page names two values for full load: an input of about 6.2 V in the specs and a drop-out of about 1.5 V in the text. The calculation uses one efficiency for every load."}
 }

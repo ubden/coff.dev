@@ -1,4 +1,4 @@
-import { itemScreens, type Item } from '@coff/catalog';
+import { itemScreens, tabOf } from '@coff/catalog';
 import { listed, takes } from '../core.ts';
 import type { Functions, Library } from '../library.ts';
 import { Ref, type Machine } from '../machine.ts';
@@ -23,6 +23,8 @@ const BGR = 0x08;
 class Display extends ColorGfx {
   readonly cable: Cable;
   readonly kind: Kind;
+  /** The library swaps the two commands for inverting on glass that wants one of them from the start. */
+  flipped = false;
   private size: [number, number];
   private turns: Turn[] = [];
   private left = 0;
@@ -112,9 +114,6 @@ class Display extends ColorGfx {
 /** Kinds of the display with this chip, by the color of the tab on its film. */
 const TABS = { INITR_GREENTAB: 0, INITR_REDTAB: 1, INITR_BLACKTAB: 2, INITR_18GREENTAB: 0, INITR_18REDTAB: 1, INITR_18BLACKTAB: 2, INITR_144GREENTAB: 1, INITR_MINI160x80: 4, INITR_HALLOWING: 5, INITR_MINI160x80_PLUGIN: 6 };
 
-/** The option for the glass of a part. */
-const tabOf = (glass: Item | undefined): string | undefined => (glass?.works?.as === 'st7735' ? ({ '128x128': 'INITR_144GREENTAB', '80x160': 'INITR_MINI160x80' }[itemScreens(glass)[0]?.pixels.join('x') ?? ''] ?? 'INITR_BLACKTAB') : undefined);
-
 function initR(m: Machine, d: Display, tab: number): void {
   // Green: the picture begins a little inside the memory. The small one lies in the middle of it.
   const [left, top] = tab === 0 ? [2, 1] : tab === 1 || tab === 5 ? [2, 3] : tab === 4 || tab === 6 ? [tab === 4 ? 24 : 26, tab === 4 ? 0 : 1] : [0, 0];
@@ -123,7 +122,8 @@ function initR(m: Machine, d: Display, tab: number): void {
   const far = size[1] === 128 ? 1 : top;
   const order = tab === 2 || tab === 4 ? 0 : BGR;
   d.start(m, size, [[MX | MY | order, left, top], [MY | MV | order, top, left], [order, left, far], [MX | MV | order, far, left]], 0);
-  if (tab === 6) d.order(m, 0x21);
+  d.flipped = tab === 6;
+  if (d.flipped) d.order(m, 0x21);
   if (tab === 5) d.turn(m, 2);
   const glass = d.cable.screens(m)[0]?.site.item;
   const fits = tabOf(glass);
@@ -168,7 +168,7 @@ const color = (m: Machine, d: Display, c: number, count: number) => {
 const methods: Functions = {
   ...drawing,
   'void setRotation(uint8_t rotation)': (m: Machine, d: Display, r: number) => d.turn(m, r),
-  'void invertDisplay(bool on)': (m: Machine, d: Display, on: number) => d.order(m, on ? 0x21 : 0x20),
+  'void invertDisplay(bool on)': (m: Machine, d: Display, on: number) => d.order(m, !!on !== d.flipped ? 0x21 : 0x20),
   'uint16_t color565(uint8_t red, uint8_t green, uint8_t blue)': (m: Machine, _d: Display, r: number, g: number, b: number) => (takes(m, 1), color565(r, g, b)),
   'uint16_t color565(uint32_t rgb)': (m: Machine, _d: Display, c: number) => (takes(m, 1), color565(c >>> 16, (c >>> 8) & 255, c & 255)),
   'void startWrite()': (m: Machine) => takes(m, 1),

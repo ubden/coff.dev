@@ -14,6 +14,8 @@ node tools/check-items.ts --svg out <part of the folder name>     then open out/
 node tools/check-links.ts <part of the folder name>             asks whether its sources are still there
 ```
 
+Lines that begin with `hint:` are no mistakes yet. They name a library that the simulator does not know, or GND pins of a chip that nothing joins: look into the sheet and settle it.
+
 ## Rules
 
 1. **Every number has a source.** Read the maker's datasheet or manual and write its address, the day you read it, and the page, table or section. A number without a source stays out; a gap is better than a guess.
@@ -39,19 +41,22 @@ node tools/check-links.ts <part of the folder name>             asks whether its
 - `functions`: the rules understand `I2C SDA`, `I2C SCL`, `SPI MOSI`, `SPI MISO`, `SPI SCK`, `SPI CS`, `UART TX`, `UART RX`, `PWM`, `ANALOG OUT` (sensor output that must be measured), and every name that starts with `ADC` (board pin that can measure). They must be written exactly like this and stand on the pins the board uses for them by default. Other names, such as `I2C1 SDA`, are only shown.
 - Words for the legs of transistors and drivers: `BASE` (needs a current, so a resistor), `GATE` (needs a voltage, see the limit `turnOnVolts`), `SINK` (connects the load to ground when it is on: collector of an NPN, drain of an N-channel MOSFET, open output of a driver). An open output never pushes a wire up, so it needs a pull-up resistor; the rules say so when a board pin reads it without one. The legs themselves are `passive`; the outputs of a driver chip are `output` and `optional`.
 - The legs of an item of the category `led` are called `A` (plus) and `K` (minus); the rules find the direction of the light by these names. Diodes (category `semiconductor`) use the same two names. The first leg of a capacitor with a plus side is `+`, the second `-`; capacitors without one use `1` and `2`. The category of all capacitors is `passive`.
-- `limits`: a limit that holds for this pin only, for example 50 mA for the 3.3 V pin while the 5 V pin gives 500 mA. It wins over the limit of the whole item. Allowed are `railMilliampsMax`, `logicVolts`, `outputVoltsMax`, `ioVoltsMax`, `inputHighVoltsMin`, `ioMilliampsSafe`, `ioMilliampsUp`, `ioMilliampsMax`, `pwmHertz`, `forwardVolts` and `forwardMilliampsMax`. Give a sensor with `ANALOG OUT` its `outputVoltsMax` when it stays below the supply voltage; without it the rules expect the full supply voltage on the wire.
-- `adjustable`: a `rail` whose voltage the user sets. `{"prop": "volts"}` names a setting with a number, for a module with a screw. With `"most": "milliamps"` a second setting holds the milliamperes that it never gives more of, as a bench supply does: it lowers its voltage at the limit instead of being shorted. `{"pin": "ADJ", "volts": 1.25}` is a regulator with two resistors: the rules find them in the circuit and work out the voltage.
+- `limits`: a limit that holds for this pin only, for example 50 mA for the 3.3 V pin while the 5 V pin gives 500 mA. It wins over the limit of the whole item. Allowed are `railMilliampsMax`, `logicVolts`, `outputVoltsMax`, `ioVoltsMax`, `inputHighVoltsMin`, `ioMilliampsSafe`, `ioMilliampsUp`, `ioMilliampsMax`, `pwmHertz`, `forwardVolts`, `forwardMilliampsMax` and `pulseMilliampsMax`. Give a sensor with `ANALOG OUT` its `outputVoltsMax` when it stays below the supply voltage; without it the rules expect the full supply voltage on the wire.
+- `adjustable`: a `rail` whose voltage the user sets. `{"prop": "volts"}` names a setting with a number, for a module with a screw, or a choice of volts such as `"5"` and `"3.3"` for a jumper that sits in one of a few places; `"0"` gives nothing. With `"most": "milliamps"` a second setting holds the milliamperes that it never gives more of, as a bench supply does: it lowers its voltage at the limit instead of being shorted. `{"pin": "ADJ", "volts": 1.25}` is a regulator with two resistors: the rules find them in the circuit and work out the voltage.
 - `converts`: a `rail` behind a coil that is switched on and off. `"down"` gives less than comes in and takes less current than it gives; `"up"` gives more and takes more. A regulator without it (7805, LM317) turns what is too much into heat, so the same current goes in and out.
 - `enable`: on a `rail`, the name of the `control` pin that switches it off while it is at 0. With nothing on that pin the `rail` works.
 - `switched`: on a `rail` of a board that the program switches, for example `{"by": "GPIO39", "at": 1}`: there is power only while that pin of the chip is at 1. The pin stands in `pins` or in `internal`. Until the program sets it the `rail` is off; `"starts": true` says that it is on.
 - `ownSupply`: a `supply` pin that must not be fed from the board, for example the motor supply of a driver.
 - `optional`: a pin that usually stays free, for example the second bus of a sensor or a board pin that is wired to the board's own memory. Every other input of a CMOS chip (`inputHighVoltsMin` with `ofSupply`) needs a wire, or the rules warn. The app does not suggest a wire for it and does not count it as a free pin.
 - `notes`: things a beginner would trip over. `danger` can damage something, `caution` causes wrong behaviour, `info` is good to know.
-- `joined`: pins that are the same wire inside the item, for example all GND pins.
+- `joined`: pins that are the same wire inside the item, for example all GND pins. Look for it in the sheet: some chips have several GND pins that have to be joined outside.
+- `bridges`: pins that a jumper cap, a solder bridge or a switch on the item joins while a setting has a certain value, `[{"prop": "jumper", "at": "on", "pins": ["VCC", "JD-VCC"]}]`. Draw the cap with the symbol `jumper`; its `set` names the setting, and `places` says for each value by how many pins it is pushed along the row.
+- `cut`: on a `supply` pin, a switch on the item itself: `{"prop": "button", "at": "off"}` lets nothing in while the setting has this value.
 - `contacts`: pairs of pins that a button, switch or knob connects. A button has one pair, `[["1", "3"]]`; a switch with three legs has two, the common leg first: `[["2", "1"], ["2", "3"]]`. A potentiometer gives its wiper and both ends in the same way. Every part of the category `switch` needs it; the wiring check looks through these pairs. If none of the pins in the pairs is a supply or ground, as in a relay or an optocoupler, the check treats them as a circuit of their own. A relay names the contact that is closed at rest first.
 - `closedAtRest`: the places in `contacts` that are closed while nobody touches the button and open while it is held, `[0]` for an emergency stop or a door contact. A switch with two ways does not need it.
 - `varies`: a part with two legs whose resistance follows light, heat or something else: what changes it, and the resistance at two or more steps from one end to the other. With power on, the user moves between them. For light a step can name its `lux`, so that a robot sees a lamp.
 - `leds`: lights inside the item, plus leg first, for example `[["R", "K"], ["G", "K"], ["B", "K"]]`. The check looks for a resistor in the way of each one. If the colours differ, give the pins their own `forwardVolts` and `forwardMilliampsMax`. A plain LED with the legs `A` and `K` needs no entry.
+  Lights that share both legs with others, as in a display with several digits or a matrix, need a name as third entry: `["a", "DIG2", "1a"]`. It is the name that the drawing uses after `light:`: digits count from 0 at the left, so `0a` to `3g`, `0dp` and `colon`, or `colon1` and `colon2` where its dots take turns; the dots of a matrix are `row,column` from the top left, `0,0` to `7,7`. Lights of two colours in one place end with `:R`, `:G` or `:B`, and the two of an LED with two legs are `R` and `G`, one in each direction: `[["2", "1", "R"], ["1", "2", "G"]]`. The circuit works out each light between its two legs, and what a person sees is the mean over time. Limits stand at the plus leg of a light.
 - `diodes`: diodes inside the item, anode first, for example the four of a bridge, `[["AC1", "+"], ["AC2", "+"], ["-", "AC1"], ["-", "AC2"]]`, or the two of a `BAV99`. They share `forwardVolts` and `forwardMilliampsMax`, which holds for each leg that has only one of them, and in a bridge for the whole. A plain diode with the legs `A` and `K` needs no entry.
 - `resistors`: resistors on the item, each between two of its pins or places inside, `[["G", ".g", 220]]`. A place inside has a name that begins with a point, and `leds`, `diodes` and `contacts` can use it too: `"leds": [[".g", "GND"]]` is the lamp behind that resistor. In the drawing and in the limits such a lamp goes by the pin in front of its resistor, `"light": "light:G"`.
 - `i2c`: the addresses a part can have, the one it is delivered with first. If legs choose the address by being on plus or on ground, list them in `legs`, the one that counts 1 first, and give all addresses in counting order. If one pin tells more things apart, or its own resistor holds it at 1, use `leg` with an address for each thing it can be joined to: `{"pin": "ADDR", "ground": "0x48", "plus": "0x49", "sda": "0x4a", "scl": "0x4b"}`. `"bare": true` marks a part without resistors from SDA and SCL to plus; the check then asks for them. `"ohms": 4700` says how large the resistors are that a part brings along; they decide how fast the lines climb on the oscilloscope. Where nothing is said, 10 kΩ is taken.
@@ -77,6 +82,10 @@ Some chips are strong towards GND and weak towards plus. `ioMilliampsSafe` then 
 
 `pwmHertz` is the speed of PWM on a board when a program sets nothing else. Pins with another speed get their own.
 
+A `rail` behind a coil (`converts`) gives the limit `efficiencyPercent` of what it takes, and the current it takes follows from that and from both voltages. Read the number from the curve that is closest to the usual voltages of the module, and say in `when` which curve it was. Without it nothing is lost.
+
+A setting with a number takes the nearest value it knows when a file asks for less or more than `min` and `max`.
+
 Boards also name the speed and memory of their main chip: `clockMegahertz`, `flashKilobytes` (memory for the program), `ramKilobytes` and, where there is a chip for it, `psramKilobytes`. Use the memory that belongs to the board as it is sold: a separate memory chip counts when programs are stored in it. 1 MB is 1024 KB. When a board is sold with different sizes, write the smallest one and name the others in `when`.
 
 `ioMilliampsTotal` is what all outputs may give together. With power on, the app adds up the pins of a board; at a chip it looks at the current through the supply and ground legs.
@@ -88,6 +97,7 @@ With these limits the circuit calculation follows the real part. All of them are
 | Limit | Meaning | Without it |
 | --- | --- | --- |
 | `forwardMilliamps` | the current at which `forwardVolts` was measured, for LEDs, diodes and the light of an optocoupler | LED: `forwardVolts` belongs to a small current. Diode: `forwardMilliampsMax` |
+| `pulseMilliampsMax` | what an LED survives while it is on for a tenth of the time at most, as in a display whose digits take turns; needs `forwardMilliampsMax` beside it | the app only looks at the mean |
 | `zenerMilliamps` | the test current of `zenerVolts` | 5 mA |
 | `zenerOhms` | the dynamic resistance at that current; it says how far the voltage falls with less current | 6 Ω |
 | `currentGain` | how many times the base current can flow from C to E | 100 |
@@ -130,12 +140,13 @@ A `text` has at most `most` bytes, and `least` bytes or none at all; with `least
 }
 ```
 
-- `as`: one of the behaviours in [works.ts](../packages/catalog/src/works.ts), with a sentence about each: `gates`, `timer`, `ring-counter`, `counter`, `shift-out`, `shift-in`, `decoder`, `data-selector`, `digit-driver`, `digit-counter`, `flip-flops`, `jk-flip-flops`, `latches`, `one-shots`, `comparators`, `amplifiers`, `shunt`, `current-sensor`, `load-cell`, `pull-downs`, `pull-ups`, `half-bridges`, `h-bridges`, `thyristor`, `selector`, `changeovers`, `relays`, `switches`, `switched`, `sensor`, `ranger`, `servo`, `motor`, `laser`, `stepper`, `step-driver`, `photodiode`, `solar`, `encoder`, `level-shifter` and `signal`.
+- `as`: one of the behaviours in [works.ts](../packages/catalog/src/works.ts), with a sentence about each: `gates`, `timer`, `ring-counter`, `counter`, `shift-out`, `shift-in`, `decoder`, `data-selector`, `digit-driver`, `digit-counter`, `flip-flops`, `jk-flip-flops`, `latches`, `one-shots`, `comparators`, `amplifiers`, `shunt`, `current-sensor`, `load-cell`, `pull-downs`, `pull-ups`, `half-bridges`, `h-bridges`, `thyristor`, `selector`, `changeovers`, `relays`, `switches`, `switched`, `sensor`, `ranger`, `servo`, `motor`, `laser`, `stepper`, `step-driver`, `photodiode`, `phototransistor`, `solar`, `encoder`, `level-shifter`, `flasher`, `felt-contact`, `gas-cell`, `heat-diode`, `ir-receiver`, `crystal` and `signal`.
 - `pins`: which pin does which job, one name or a list. The jobs of each behaviour are in the same file. Lists that belong together stand in the same order: the first input belongs to the first output.
 - `drive`: how strong the outputs are. Each pair is the voltage that the output loses and the current in mA that flows then, both rising. `high` counts from the supply down, `low` from ground up. In the example a pin that is 1 loses 0.2 V at 4 mA, so 4.3 V are left of 4.5 V. Take the typical values of the datasheet, not the guaranteed ones: the app shows what usually happens. Give several supplies when the datasheet has them; the app works out the ones in between. A first pair with 0 mA says that nothing flows below that voltage. An entry with `pins` holds only for the outputs it names, for example `{"supply": 4.5, "pins": ["SER OUT"], "high": [[0.3, 4]], "low": [[0.3, 4]]}`: use it when some outputs are stronger or weaker than the others. For `switches`, `selector`, `changeovers` and `relays` the first pair with a current gives the resistance of the closed contact; it is worked out for the supply the chip gets.
 - `levels`: when an input changes to 1 (`up`) and back to 0 (`down`), as a share of the supply or, with `"of": "volts"`, in volts. Needed for Schmitt triggers and for inputs that do not follow the supply. Without it an input changes at half the supply.
 - `open`: inputs that something on the module holds at 1 while no wire is connected, for example a jumper. The inputs of old TTL chips such as the 74LS00 belong here too.
-- `lights`: inputs that are the small light of an optocoupler, each with the pin at which its current comes out again and the ohms in front of the light, for example `{"PUL+": ["PUL-", 330]}`. Such an input is measured against that pin and needs no common ground.
+- `lights`: inputs that are the small light of an optocoupler, each with the pin at which its current comes out again and the ohms in front of the light, for example `{"PUL+": ["PUL-", 330]}`. Such an input is measured against that pin and needs no common ground. With 0 ohms the light is one of the `leds` of the item, and the resistor is a part of its own. An input that is also in `inverts` lights up at 0, and the pin beside it is its plus, as on most relay boards.
+- `relays` can name the pin that feeds the coils in `power`, such as `JD-VCC`. Without it the coils hang on the supply of the item.
 - `inverts`: pins that work the other way round. The behaviour says for each job whether it works at 1 or at 0; list an input here when the chip does the opposite, for example a counter that counts when its clock falls, or a `load` that works at 0. An output in the list shows the opposite.
 - `frees`: outputs that let go while an input is 1, for example `{"1OE": ["1Y1", "1Y2"]}`. An enable pin that works at 0, as most do, needs nothing more: at 1 the outputs let go. One that lets go at 0 also belongs in `inverts`.
 - `gates` also goes with the other chips that switch. A name with a dot in front is a wire inside the chip, and `pins` can use it: `"gates": {".reset": ["and", "R1", "R2"]}` with `"pins": {"clear": ".reset"}`. Each wire comes before the line that uses it.
@@ -145,15 +156,26 @@ A `text` has at most `most` bytes, and `least` bytes or none at all; with `least
 - `tails`, `until`, `gain` and `volts`: for digits with tails at 6 and 9, for the share of the supply at which the pulse of `one-shots` ends, for `amplifiers` with a fixed amplification and for the voltage that a `shunt` holds.
 
 - `gives`: for a `sensor`, what each output does for each value of the surroundings, for example 10 mV for each degree. Points in between are worked out.
-- Next to the values an output in `gives` can have `sinks` (resistance while it pulls to ground), `holds` and `rests` (seconds that it stays at its largest value, then seconds in which it notices nothing) `swings` (times a second that it goes up to its value and down by the same amount on the other side of its first one, as the signal of a microphone) and `snaps` (it jumps between two values and keeps the one it has in between). `below` is the voltage that always stays between the output and the supply.
+- Next to the values an output in `gives` can have `sinks` (resistance while it pulls to ground), `holds` and `rests` (seconds that it stays at its largest value, then seconds in which it notices nothing) `swings` (times a second that it goes up to its value and down by the same amount on the other side of its first one, as the signal of a microphone) and `snaps` (it jumps between two values and keeps the one it has in between; with `both` a value below zero does the same as one above, as in a magnet switch that answers to either pole). `below` is the voltage that always stays between the output and the supply.
+- `warms`: for a `sensor`, what it does in the first `seconds` after its power came on. With `feels` it starts at that value and sinks to the real one, as a gas sensor does; with `stirs` it reports something at those seconds although nothing is there, as a motion sensor does. The app says how long that goes on and has a button to skip it; a check of a lesson skips it with `"warm": true`.
+- `hears`: for a `ranger`, the microseconds that the `pulse` at its trigger has to last, the milliseconds that `echo` stays 1 when nothing comes back (`lost`), the centimetres that something too `near` gives, and the ones from which on it is too `far`.
+- `closes`: for a `felt-contact`, a switch that something around it moves and that needs no supply: `{"of": "shaking", "from": 1, "to": 1, "swings": 20, "lasts": 0.002}` touches twenty times a second for 2 ms while it is shaken, and a tilt switch is closed `from` one angle `to` another. `rests` is for a contact that is closed at rest.
+- `cell`: for a `gas-cell`, a gas sensor without a board: its resistance in `kiloohms` at some values of `of`, the `volts` of its heater for which that holds, the `seconds` it takes to get warm, and with `cleans` the higher voltage that cleans it. `ohms` is the heater.
+- `perKelvin`: for a `heat-diode` such as the LM335, volts for each kelvin. A resistor has to feed it.
+- `light` and `sees`: for a `phototransistor` or a `photodiode`, microamperes at some values of lux, and microamperes for each mW/cm² of the infrared LEDs on the same desk. One with a black case only has `sees`.
+- `hertz`: the carrier of an `ir-receiver`, 38,000 without it, or the beat of a `crystal`. `steady` belongs to a receiver that also answers to light without pauses.
+- `wipes`: for a `shift-out` whose `clear` empties the outputs at once too.
 - `lamp`: for a `sensor` that looks at a light of its own, plus and minus of that light. Without power it sees nothing, as if it felt its largest value.
 - A `load-cell` also has `gives`, for its pin `up`: how far that comes above `down`, as a share of the supply. `ohms` is the resistance from `plus` to `minus`. An `hx711` names the pins for the cell in `excite` and `cell`.
 - `turns`: for motors, how far and how fast they turn, and which pulse means which angle. A `servo-endless` takes `pulse` as full speed one way and the other, `still` as the microseconds around the middle that leave it standing, and `speed` at the voltage `at` of its `draws`.
 - `trips`: for a `fuse` that recovers, the amperes that it always `holds`, those `at` which it always trips, `fast` as amperes and the seconds after which it has tripped with them, and the `watts` that keep it hot then. It needs the setting `ohms` for its resistance when cold.
+- `melts`: for a `fuse` with a wire, from how many times its rated current on the wire melts. Nothing flows then until somebody puts in a new one. Its limits `fuseMilliamps`, `meltEnergy` (the I²t of the sheet) and `coldOhms` say when that happens; they usually follow the setting with the rated current.
+- `stores`: for an `eeprom`, its `bytes`, the bytes of a `page`, the `milliseconds` that storing a page takes, and `addresses` for small ones that answer at several addresses in a row, one for each 256 bytes. An `fram` and an `fram-spi` only need the `bytes`, because they store without a pause.
 - `pulls`: for a `solenoid`, the volts `at` which its rod starts to move and the ones that still `holds` it. Its wire has the limit `coilOhms`. Shapes with `moves` go with the rod.
 - `spins`: for a `motor`, turns a minute without a load at some voltages. The first pair has 0 turns and is the voltage at which the motor just stands still. A motor on a module whose signal pin switches it through a transistor names that pin in `pins` as `in`.
 - `draws`: for a `motor` without anything else inside, its current in milliamperes at the voltage `at`: `free` when it turns without a load, `held` when its shaft cannot turn. From these two the motor takes much current when it starts and little when it runs, slows down under a load, and brakes when its two wires touch each other. Such a motor needs the sense `load` in `senses`. `torque` is what holds its shaft at that voltage, in newton-millimetres (1 kg·cm is 98); a robot uses it to work out how much its weight, a slope or a wall slows its wheels down.
 - `steps`: for a `motor` with an encoder on its back, how often its two outputs change together while the shaft turns once. The outputs are the pins `a` and `b` in `pins`; `a` changes first when the motor turns the way it does with plus at `plus`.
+- `blinks`: for a `flasher`, an LED that blinks by itself: how often in a second (`hertz`) and how many `milliamps` while it shines, each at two voltages or more. Its plus leg is a `supply` and the other one a `ground`, because the chip in it is fed by them.
 - `light`: for a `photodiode` or a `solar` panel, microamperes at some values of lux. A panel also has `volts`: what it reaches in its brightest light when nothing is connected.
 - `sizes` and `amps`: for a `step-driver`, the parts of a step for each setting of its pins, and the current that the knob on the board is set to.
 
@@ -162,6 +184,26 @@ A new behaviour is a function in [chips.ts](../packages/project/src/chips.ts) or
 ### Parts that understand messages
 
 Displays, digital sensors and other parts with I2C, SPI or a protocol of their own have the name of their chip as behaviour: `"as": "ssd1306"`. The names are in the list `DEVICES` in the same file. Their pins need the right `functions`, such as `I2C SDA` or `SPI SCK`, because the app follows the wires from there to the board. An `ssd1306` or `sh1106` listens to I2C; with `"pins": {"command": "DC", "select": "CS", "reset": "RES"}` and the functions of SPI it listens to SPI instead.
+
+- `glass`: `"ips"` for an `st7735` whose glass is of the IPS kind: its memory is counted from another place, it needs the command for inverting, and red and blue change places.
+- `taps`: for the resistors with a sliding contact that a program moves (`mcp4131`), 128 or 256 steps. Two of them in one chip stand as lists in `high`, `slide` and `low`.
+- A loose clock chip (`ds1307`, `pcf8563`) names the two legs of its `crystal` and, if it has one, the leg of its `battery`. Without a `crystal` between them it stands still, without a battery it forgets the time with the power. A module that has both on board names neither.
+- `st7789-eight` is an `st7789` that gets eight bits at once. Its `pins` name `write` and `data`, the lowest bit first; `read` may stay out.
+- A `max7219` or a `tm1637` without lights of its own names the legs that lead to them: `segments`, the one of bit 0 first, and `digits`. Then it lights what hangs there one digit after the other, in the circuit and at the speed of the real chip. `current` is the leg whose resistor sets how much flows.
+
+A part with more than one chip tells of the first one in `works` and of the others in `also`. Each has its own name, behaviour and, over I2C, its own address:
+
+```json
+"works": {"as": "ds3231", "source": "datasheet"},
+"i2c": {"addresses": ["0x68"], "source": "datasheet"},
+"also": [{
+  "title": {"tr": "Saat modülünün belleği", "en": "Memory of the clock module"},
+  "works": {"as": "eeprom", "stores": {"bytes": 4096, "page": 32, "milliseconds": 10}, "source": "memory"},
+  "i2c": {"addresses": ["0x57", "0x56"], "setting": "memory", "source": "schematic"}
+}]
+```
+
+All of them use the pins of the part. `setting` names the setting that holds the address where it is not called `address`; `i2c` of the part itself can use it too. Without a setting the first address counts.
 
 A chip that is soldered on a board stands in `aboard`, for example the display of a board:
 
@@ -177,8 +219,9 @@ A chip that is soldered on a board stands in `aboard`, for example the display o
 ```
 
 - `legs` names the legs of the chip and the pin of the board behind each. That pin stands in `pins` or in `internal`. `SDA`, `SCL`, `SCK`, `MOSI`, `MISO` and `CS` also tell what the leg is for; with `T_` in front they belong to the touch chip of a display.
-- Three kinds need neither I2C nor SPI, only pins: `light-grid` for bare LEDs in rows and columns, `pin-speaker` and `pin-microphone`. `"lights"` is the `id` of the `light-field` that a `light-grid` lights. [BBC micro:bit V2](../boards/bbc/microbit-v2/board.json) has all of them.
+- Some need neither I2C nor SPI, only pins: `light-grid` for bare LEDs in rows and columns, `pin-speaker` for a speaker or a buzzer (`legs` has `IN`), `pin-microphone`, and `bit-microphone` with its two wires `CLK` and `DATA`. `"lights"` is the `id` of the `light-field` that a `light-grid` lights. [BBC micro:bit V2](../boards/bbc/microbit-v2/board.json) has the first three.
 - `screen` is the `id` of the display in `drawing`. `turned` is 90, 180 or 270 when the glass lies turned on the board: so far clockwise from the place in which the chip shows an upright picture.
+- `board-matrix` stands for lights in rows and columns on the board itself, as on the Arduino UNO R4 WiFi. `lines` are the pins of the chip between which they lie, and `screen` is the `id` of a `light-field` in `drawing`.
 - `switched`: the chip has power only while this pin of the board is at `at`. Until the program sets the pin there is none; `"starts": true` belongs to boards where a resistor or the start-up code of the core sees to it.
 
 The slot for a memory card on a board is such a chip too:
@@ -230,6 +273,12 @@ What the bytes mean is written once for each chip, in [packages/sketch/src/devic
 "senses": [{"id": "celsius", "min": -40, "max": 80, "source": "datasheet"}, {"id": "humidity"}]
 ```
 
+`covered` and `away` are for parts that wait for infrared light: something stands in front of them, and the sending LED is so many metres away. `pads`, `fields` and `keys` can be held with several fingers.
+
+An infrared LED says in `infrared` how strong its light is: `{"milliwatts": 72, "at": 100, "source": "datasheet"}` are 72 mW/sr at 100 mA. Receivers and phototransistors on the same desk see it, also when another board sends.
+
+A board can have `senses` too, for the chips in its `aboard`: with `roll`, `pitch` and the others of a motion chip a person holds and turns the board.
+
 The names, units and usual ranges are in [senses.ts](../packages/catalog/src/senses.ts). Give `min` and `max` only where the part has another range than usual, with the source for it.
 
 ## Features
@@ -245,11 +294,16 @@ The names, units and usual ranges are in [senses.ts](../packages/catalog/src/sen
 
 A radio counts only when the board as it is sold can use it.
 
+## Breadboards
+
+A breadboard has the category `breadboard` and a pin for each hole. Every group in `joined` is one piece of metal, so a power line that ends in the middle is two groups; the warnings then say which two holes to join. The symbol `breadboard` draws its printed lines with a gap of `cut` millimetres there. Parts stand in holes of the style `contact`, and in `hole` on boards for soldering.
+
 ## Drawing
 
-`drawing` is a list of symbols, first is lowest. `use` names the symbol, `at` is the middle of it, `rot` turns it clockwise in degrees. The symbols and their parameters are in [board.ts](../packages/catalog/src/symbols/board.ts) (things soldered on a board), [loose.ts](../packages/catalog/src/symbols/loose.ts) (loose parts and bigger bodies) and [through.ts](../packages/catalog/src/symbols/through.ts) (chips with two rows of legs, transistors, diodes, wires, number displays, keypads) and [sockets.ts](../packages/catalog/src/symbols/sockets.ts) (USB-A, HDMI, network, audio and card sockets, flat cable clamps, cameras, antennas, light fields); the JSON name of each is in [index.ts](../packages/catalog/src/symbols/index.ts).
+`drawing` is a list of symbols, first is lowest. `use` names the symbol, `at` is the middle of it, `rot` turns it clockwise in degrees. The symbols and their parameters are in [board.ts](../packages/catalog/src/symbols/board.ts) (things soldered on a board), [loose.ts](../packages/catalog/src/symbols/loose.ts) (loose parts and bigger bodies), [through.ts](../packages/catalog/src/symbols/through.ts) (chips with two rows of legs, transistors, diodes, wires, number displays, keypads), [sockets.ts](../packages/catalog/src/symbols/sockets.ts) (USB-A, HDMI, network, audio and card sockets, flat cable clamps, cameras, antennas, light fields) and [fuses.ts](../packages/catalog/src/symbols/fuses.ts) (fuses that show their rated current); the JSON name of each is in [index.ts](../packages/catalog/src/symbols/index.ts).
 
 - A `screen` with `"round": true` is a circle with the width `w`, as on the small displays for watches. `colors` on one of the kind `oled` gives its dots another colour than white, from the top with the number of rows: `[["#ffd84a", 16], ["#5cb8ff", 48]]` is the one with a yellow line over a blue field.
+- `pcb.color` is the lacquer of the board; `tan` is a bare one without any.
 - Pads and printed pin names are drawn automatically from `pins`. `pcb.pinText` sets letter size and distance; `max` is the room for a name.
 - Give a symbol an `id`, `title` and `info` when it is worth clicking: main chip, regulator, connector, button, light. The info text says what it does in one to three sentences.
 - `"$name"` takes the value from `props`, for example the colour of an LED.

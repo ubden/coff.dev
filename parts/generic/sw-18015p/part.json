@@ -1,0 +1,43 @@
+{
+  "format": 1,
+  "id": "generic/sw-18015p",
+  "kind": "part",
+  "brand": "Generic",
+  "name": "SW-18015P vibration switch",
+  "title": {"tr": "Titreşim anahtarı, yaylı (SW-18015P)", "en": "Vibration switch with a spring (SW-18015P)"},
+  "category": "switch",
+  "summary": {"tr": "İçinde ince bir yay olan küçük tüp. Sarsılınca yay ortadaki çubuğa değer ve iki bacak bir an birleşir, sonra yine ayrılır. Bu an yalnız yaklaşık 2 milisaniye sürer; programda kesme (interrupt) kullanmazsan kaçırırsın.", "en": "A small tube with a thin spring inside. When it is shaken the spring touches the rod in the middle, and the two legs are joined for a moment and then parted again. That moment lasts only about 2 milliseconds; a program without an interrupt misses it."},
+  "aliases": ["SW-18015P", "SW18015P", "SW-18010P", "SW-18020P", "vibration switch", "vibration sensor", "titreşim sensörü", "sarsıntı", "darbe", "shake", "knock", "spring switch", "yaylı anahtar", "KY-002"],
+  "size": [4.6, 19.3],
+  "pins": [
+    {"id": "1", "at": [1.03, 19], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Kalın bacak: ortadaki çubuk. Hangi bacağın nereye gittiği fark etmez.", "en": "The thick leg: the rod in the middle. It does not matter which leg goes where."}, "source": "datasheet"}]},
+    {"id": "2", "at": [3.57, 19], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "caution", "text": {"tr": "İnce bacak: yayın ucu. Saç teli kadar incedir, bükerken kırma.", "en": "The thin leg: the end of the spring. It is as thin as a hair, do not break it when you bend it."}, "source": "datasheet"}, {"level": "danger", "text": {"tr": "12 V ve 50 mA'in altında kullan. Prizdeki elektriği bununla açıp kapatma.", "en": "Use it below 12 V and 50 mA. Never switch mains electricity with it."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "leg", "at": [2, 10.8], "to": [-0.97, 2.4], "width": 0.6},
+    {"use": "leg", "at": [1.03, 13.2], "to": [0, 5.8], "width": 0.6},
+    {"use": "leg", "at": [2.75, 10.8], "to": [0.82, 2.4], "width": 0.2},
+    {"use": "leg", "at": [3.57, 13.2], "to": [0, 5.8], "width": 0.2},
+    {"use": "barrel", "id": "body", "at": [2.3, 5.5], "d": 4.6, "length": 11, "tone": "#17191c", "material": "plastic-black", "title": {"tr": "Yaylı tüp", "en": "Tube with a spring"}, "info": {"tr": "Ortada ince bir çubuk, çevresinde ona değmeyen gevşek bir yay vardır. Sarsılınca yay sallanır ve çubuğa kısa kısa değer. Hangi yönden sarsıldığı fark etmez.", "en": "In the middle is a thin rod, and around it a loose spring that does not touch it. When it is shaken the spring swings and touches the rod for short moments. The direction does not matter."}},
+    {"use": "silk-text", "at": [2.3, 5.5], "text": "SW-18015P", "size": 1.5, "weight": 600, "rot": -90, "color": "#dfe3e6"}
+  ],
+  "limits": {
+    "switchVoltsMax": {"value": 12, "source": "datasheet", "where": "page 8-2, Electrical characteristics, voltage < 12 V", "when": {"tr": "Bunun altında kal. Kartın 3,3 V ya da 5 V gerilimiyle kullan.", "en": "Stay below this. Use it with the 3.3 V or 5 V of your board."}},
+    "switchMilliampsMax": {"value": 50, "source": "datasheet", "where": "page 8-2, Electrical characteristics, current < 50 mA", "when": {"tr": "Bunun altında kal. Motor ya da röle bağlama.", "en": "Stay below this. Do not connect a motor or a relay."}}
+  },
+  "senses": [
+    {"id": "shaking"}
+  ],
+  "works": {"as": "felt-contact", "pins": {"one": "1", "other": "2"}, "closes": {"of": "shaking", "from": 1, "to": 1, "swings": 20, "lasts": 0.002}, "source": "datasheet", "where": "Page 8-1: open at rest, joined for a moment when it is shaken, in any direction; page 8-2: conductive time 2 ms. That it touches twenty times a second while it is shaken is assumed"},
+  "guide": [
+    {"text": {"tr": "Bir bacağını GND'ye, öbürünü kartın kesme yakalayabilen bir pinine bağla: Uno'da 2 ya da 3.", "en": "Connect one leg to GND and the other to a pin of the board that can catch interrupts: 2 or 3 on an Uno."}, "pins": ["1", "2"]},
+    {"text": {"tr": "Programda pini INPUT_PULLUP yap ve attachInterrupt ile FALLING olayını yakala. loop içinde digitalRead ile bakarsan 2 milisaniyelik değmelerin çoğunu kaçırırsın.", "en": "Set the pin to INPUT_PULLUP in the program and catch FALLING with attachInterrupt. With digitalRead in loop you miss most of the touches, which last 2 milliseconds."}},
+    {"text": {"tr": "Tek bir vuruş birçok kez değdirir. İlkinden sonra 200 milisaniye ötekileri sayma.", "en": "One knock makes it touch many times. Do not count the others for 200 milliseconds after the first one."}},
+    {"text": {"tr": "Burada anahtarı seç ve sallanmayı aç. Ne kadar güçlü sallandığını ölçmez.", "en": "Here select the switch and turn the shaking on. It does not measure how strong the shaking is."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "Vibration sensor switch SW-18015P/20P, product specification, Bai Ling Electronics (18 February 2011, copy at a shop)", "url": "https://cdn.shopify.com/s/files/1/0672/9409/files/vibratio-sensor-datasheet.pdf", "accessed": "2027-01-02"}
+  ],
+  "drawingSource": "Specification of Bai Ling, page 8-3: 4.6 mm thick, 11 mm long, legs of 8 mm, one 0.6 mm and one 0.15 mm thick; photo on page 8-1. The real legs are 0.3 to 1 mm apart; they are drawn bent to 2.54 mm for a breadboard, and the thin one a little thicker so that it can be seen. Drawn from scratch.",
+  "review": {"state": "checked", "date": "2027-01-02", "open": "The SW-18010P of other kits is built the same way; no sheet of its maker could be opened. How many times a second the spring touches is not in the sheet. Closed it may have up to 30 Ω (page 8-2); here it has almost none."}
+}

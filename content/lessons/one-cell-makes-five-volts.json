@@ -228,8 +228,8 @@
     "en": "The board that steps up"
    },
    "text": {
-    "tr": "U1V11F5 içindeki bobini hızla doldurup boşaltır ve çıkışında 5 V yapar. LED'den (5 − 3,2) V / 470 Ω = 3,8 mA geçer, pil ise 14 mA verir.",
-    "en": "The U1V11F5 quickly fills and empties its coil and makes 5 V at its output. (5 − 3.2) V / 470 Ω = 3.8 mA flow through the LED, while the cell gives 14 mA."
+    "tr": "U1V11F5 içindeki bobini hızla doldurup boşaltır ve çıkışında 5 V yapar. LED'den (5 − 3,2) V / 470 Ω = 3,8 mA geçer, pil ise 16 mA verir.",
+    "en": "The U1V11F5 quickly fills and empties its coil and makes 5 V at its output. (5 − 3.2) V / 470 Ω = 3.8 mA flow through the LED, while the cell gives 16 mA."
    },
    "pins": [
     [
@@ -252,8 +252,8 @@
     "en": "Ring the buzzer"
    },
    "text": {
-    "tr": "Düğmeye basınca zil 30 mA alır. Çıkışın gücü 5 V × 34 mA = 0,17 W olur. Pil bunu 1,5 V ile vermek zorunda: 0,17 W / 1,5 V = 113 mA. Kart da kendine biraz harcar, toplam 126 mA eder.",
-    "en": "Press the button and the buzzer takes 30 mA. The output then gives 5 V × 34 mA = 0.17 W. The cell has to deliver that with 1.5 V: 0.17 W / 1.5 V = 113 mA. The board uses a little for itself, which makes 126 mA."
+    "tr": "Düğmeye basınca zil 30 mA alır. Çıkışın gücü 5 V × 34 mA = 0,17 W olur. Pil bunu 1,5 V ile vermek zorunda: 0,17 W / 1,5 V = 113 mA. Kart aldığının beşte birini ısıya çevirir, toplam 142 mA eder.",
+    "en": "Press the button and the buzzer takes 30 mA. The output then gives 5 V × 34 mA = 0.17 W. The cell has to deliver that with 1.5 V: 0.17 W / 1.5 V = 113 mA. The board turns a fifth of what it takes into heat, which makes 142 mA."
    },
    "pins": [
     [
@@ -305,8 +305,8 @@
    },
    "milliamps": {
     "battery.+": [
-     -16,
-     -12
+     -18,
+     -13
     ],
     "light.A": [
      3.5,
@@ -337,8 +337,8 @@
    },
    "milliamps": {
     "battery.+": [
-     -135,
-     -118
+     -150,
+     -125
     ]
    },
    "sounds": {
@@ -358,8 +358,8 @@
    },
    "milliamps": {
     "battery.+": [
-     -16,
-     -12
+     -18,
+     -13
     ]
    }
   }

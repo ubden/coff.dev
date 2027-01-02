@@ -1,7 +1,11 @@
-import type { Item } from '@coff/catalog';
 import { Device } from './device.ts';
+import { turnsOf } from './more-gesture.ts';
 
-/** Bits for movements to the left, right, down and up over the chip, then nearer, away, clockwise and the other way. */
+/**
+ * Bits for movements to the left, right, down and up over the chip, then nearer, away, clockwise and the other way. The
+ * window of the light is at its left then. So says the sheet V1.2, and it fits the directions that are printed on the
+ * module of DFRobot, with the library for it. V1.5 gives the four bits other names for the same picture.
+ */
 const [LEFT, RIGHT, DOWN, UP] = [1, 2, 4, 8];
 /** What a hand does over the part, in the order of the sense: each movement a quarter turn further than the one before. */
 const TURNS = [UP, RIGHT, DOWN, LEFT];
@@ -10,15 +14,9 @@ const WAVES = 3;
 /** Volts that the chip gets. */
 const SUPPLY = 3.3;
 
-/** Quarter turns by which the chip sits turned on its board, as it is drawn there. */
-function turned(item: Item): number {
-  for (const shape of item.drawing) if ('id' in shape && shape.id === 'sensor' && 'rot' in shape) return (((shape.rot ?? 0) / 90) % 4 + 4) % 4;
-  return 0;
-}
-
 /**
  * Sees which way a hand moves: PAJ7620U2. A light that nobody can see shines on the hand and a tiny camera
- * looks at it. Which way is up depends on how the chip sits on the board. Left out: following a finger
+ * looks at it. Which way is up depends on how the chip sits on the board and how the board lies on the desk. Left out: following a finger
  * (cursor mode), feeling only that something is near, and what it knows about the size of the hand.
  */
 export class Paj7620 extends Device {
@@ -80,7 +78,7 @@ export class Paj7620 extends Device {
   /** The bit for a movement, by how the chip sits and which way round it takes the picture. */
   private seen(hand: number): number {
     // Nearer, away, clockwise and the other way round look the same however the chip sits.
-    let bit = hand > 4 ? 1 << (hand - 1) : TURNS[(([0, 2, 3, 1][hand - 1] as number) - turned(this.site.item) + 4) % 4]!;
+    let bit = hand > 4 ? 1 << (hand - 1) : TURNS[(([0, 2, 3, 1][hand - 1] as number) - turnsOf(this.site) + 4) % 4]!;
     const mirror = this.books[1]![0x04]! & 3;
     const swap = (a: number, b: number) => void (bit = bit === a ? b : bit === b ? a : bit);
     if (mirror & 1) swap(DOWN, UP);

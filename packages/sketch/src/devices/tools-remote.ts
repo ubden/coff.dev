@@ -1,4 +1,5 @@
 import type { PinHand } from '@coff/project';
+import { Unheard } from './more-light.ts';
 import { Device } from './device.ts';
 
 /** Commands of the small remote control with 21 buttons that comes with most kits, in the order of its buttons. */
@@ -23,14 +24,21 @@ const UNIT = 562.5e-6;
 /** So long before its start a repetition is made ready. */
 const EARLY = 3e-3;
 
-/** A message of the remote control. */
+/** A message of the remote control, or one that came as light from a part on the desk. */
 export interface Frame {
   /** Seconds at which it begins and ends. */
   from: number;
   to: number;
-  command: number;
-  /** The button is still held down: the remote control only says "the same again". */
-  repeat: boolean;
+  /** Light on, light off, light on and so on, in microseconds. */
+  times: readonly number[];
+}
+
+/** What the remote control sends for one of its buttons. While it stays down it only says "the same again". */
+function timesOf(command: number, repeat: boolean): number[] {
+  const units = [16, repeat ? 4 : 8];
+  // The address of this remote control is 0. Every byte comes once more with its bits turned round, and the lowest bit is the first.
+  if (!repeat) for (const byte of [0, 255, command, command ^ 255]) for (let bit = 0; bit < 8; bit++) units.push(1, (byte >> bit) & 1 ? 3 : 1);
+  return [...units, 1].map((n) => n * UNIT * 1e6);
 }
 
 /** A receiver for remote controls. The person holds a button down, the messages follow by themselves. */
@@ -39,6 +47,7 @@ export class IrReceiver extends Device {
   private shown = '';
   /** Messages that the button that is held down has sent. */
   private sent = 0;
+  private readonly flashes = new Unheard(this);
 
   override start(): void {
     this.presses = [];
@@ -47,6 +56,7 @@ export class IrReceiver extends Device {
 
   /** While the button stays down, one message comes after the other. */
   override act(): void {
+    this.flashes.look(this.presses.length > 0);
     const last = this.presses.at(-1);
     if (last?.to !== Infinity || this.out === undefined) return;
     const after = last.from + this.sent * PERIOD - this.site.now();
@@ -57,17 +67,12 @@ export class IrReceiver extends Device {
 
   /** What programs see that look at the pulses themselves: the leg is 0 as long as light comes in. */
   private pulses(command: number, repeat: boolean, after: number): [number, PinHand][] {
-    const steps: [number, PinHand][] = [];
     let at = after;
-    const pulse = (light: number, dark: number) => {
-      steps.push([at, 'low'], [at + light * UNIT, 'up']);
-      at += (light + dark) * UNIT;
-    };
-    pulse(16, repeat ? 4 : 8);
-    // The address of this remote control is 0. Every byte comes once more with its bits turned round, and the lowest bit is the first.
-    if (!repeat) for (const byte of [0, 255, command, command ^ 255]) for (let bit = 0; bit < 8; bit++) pulse(1, (byte >> bit) & 1 ? 3 : 1);
-    pulse(1, 0);
-    return steps;
+    return timesOf(command, repeat).map((micros, i) => {
+      const from = at;
+      at += micros / 1e6;
+      return [from, i % 2 ? 'up' : 'low'] as [number, PinHand];
+    }).concat([[at, 'up']]);
   }
 
   /** The leg with the signal. */
@@ -75,9 +80,9 @@ export class IrReceiver extends Device {
     return this.job('out');
   }
 
-  /** The button that the person holds, 0 for none. */
+  /** The button that the person holds, 0 for none. With something in front of the part nothing of it arrives. */
   private get button(): number {
-    return Math.round(this.site.sense('remote'));
+    return this.site.sense('covered') > 0 ? 0 : Math.round(this.site.sense('remote'));
   }
 
   override feel(): void {
@@ -103,16 +108,21 @@ export class IrReceiver extends Device {
 
   /** The first message that begins after one moment and is over at another. */
   heard(after: number, until: number): Frame | undefined {
+    const [pressed, seen] = [this.sentBy(after, until), this.flashes.seen(after, until)];
+    return pressed && seen ? (seen.from < pressed.from ? seen : pressed) : (pressed ?? seen);
+  }
+  /** One that the remote control in the hand of the person sent. */
+  private sentBy(after: number, until: number): Frame | undefined {
     for (const press of this.presses) {
       const command = BUTTONS[press.button]!;
       if (press.from >= after) {
         // A message that has begun is sent to its end.
         const to = press.from + MESSAGE;
-        return to <= until ? { from: press.from, to, command, repeat: false } : undefined;
+        return to <= until ? { from: press.from, to, times: timesOf(command, false) } : undefined;
       }
       const from = press.from + Math.ceil((after - press.from) / PERIOD - 1e-9) * PERIOD;
       if (from >= press.to) continue;
-      return from + AGAIN <= until ? { from, to: from + AGAIN, command, repeat: true } : undefined;
+      return from + AGAIN <= until ? { from, to: from + AGAIN, times: timesOf(command, true) } : undefined;
     }
     return undefined;
   }

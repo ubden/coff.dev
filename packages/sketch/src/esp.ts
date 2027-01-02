@@ -7,10 +7,11 @@ import type { Functions, Library } from './library.ts';
 import type { Chip, Machine } from './machine.ts';
 import { EXTRA_MEMORY, extraFree, extraSize } from './psram.ts';
 import { wake, wokenBy } from './sleep.ts';
+import { HEAP, HEAP_NAMES } from './esp-heap.ts';
 import { TIMER_CLASSES, TIMERS } from './esp-timers.ts';
 
 /** What may wake a chip that sleeps. */
-interface Alarm {
+export interface Alarm {
   microseconds?: number;
   /** One pin and the value it has to have, or many of which one has to be 1, or all 0. */
   pin?: { n: number; level: number };
@@ -31,7 +32,7 @@ const CAUSES = { PIN: 2, PINS: 3, TIMER: 4, FINGER: 5 };
 /** Microseconds from the end of the sleep to setup(): the program comes out of its memory again. Measured by others: hackaday.io/project/174898/log/183782 */
 const START = 180_000;
 /** Stops the program until something wakes the chip up. After a deep sleep it starts from the beginning. */
-function sleep(m: Machine, a: Alarm, deep: boolean): number {
+export function sleep(m: Machine, a: Alarm, deep: boolean): number {
   const due = a.microseconds === undefined ? Infinity : m.time + a.microseconds;
   if (due === Infinity && !a.pin && !a.pins && a.finger === undefined) m.world.note('no alarm', 'Kartı uyandıracak bir şey ayarlanmadı: reset düğmesine basılana kadar uyur. Önce esp_sleep_enable_timer_wakeup(mikrosaniye); yaz.', 'Nothing will wake the board up: it sleeps until somebody presses the reset button. Write esp_sleep_enable_timer_wakeup(microseconds); first.');
   if (deep) {
@@ -181,6 +182,7 @@ export const ESP32: Library = {
     'void esp_restart()': (m: Machine) => m.world.restart(),
     ...SLEEP,
     ...TIMERS,
+    ...HEAP,
     'bool setCpuFrequencyMhz(uint32_t megahertz)': setSpeed,
     'uint32_t getCpuFrequencyMhz()': speed,
     ...EXTRA_MEMORY,
@@ -239,6 +241,7 @@ export const ESP32: Library = {
     ESP_EXT1_WAKEUP_ANY_HIGH: 1,
     portMUX_INITIALIZER_UNLOCKED: 0,
     ...LEDC_NAMES,
+    ...HEAP_NAMES,
     ...RMT.constants,
   },
   code: RMT.code + 'typedef int esp_sleep_wakeup_cause_t; typedef int esp_sleep_source_t; typedef int gpio_num_t; typedef unsigned long TickType_t; typedef int portMUX_TYPE;',

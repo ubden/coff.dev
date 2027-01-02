@@ -1,0 +1,53 @@
+{
+  "format": 1,
+  "id": "schurter/ogn",
+  "kind": "part",
+  "category": "passive",
+  "brand": "Schurter",
+  "name": "OGN 0031.8201",
+  "title": {"tr": "Sigorta yuvası ve 5x20 mm cam sigorta", "en": "Fuse holder with a 5x20 mm glass fuse"},
+  "summary": {"tr": "Yaylı iki tırnak cam sigortayı tutar. Sigorta atınca lehim gerekmez: gücü kes, eskisini çıkar, aynı değerde yenisini bas. Cihazların içinde ve güç kartlarında bu yuva kullanılır.", "en": "Two springy clips hold a glass fuse. When the fuse has blown nothing has to be soldered: switch off the power, pull out the old one and press in a new one of the same value. This holder sits in many devices and on power boards."},
+  "aliases": ["sigorta yuvası", "sigorta tutucu", "fuse holder", "fuse clip", "fuse block", "sigorta", "cam sigorta", "fuse", "5x20", "0031.8201", "217"],
+  "size": [25, 9.6],
+  "props": {
+    "amps": {"type": "choice", "label": {"tr": "Anma akımı", "en": "Rated current"}, "default": "1", "options": [{"value": "0.1", "label": {"tr": "100 mA", "en": "100 mA"}}, {"value": "0.125", "label": {"tr": "125 mA", "en": "125 mA"}}, {"value": "0.16", "label": {"tr": "160 mA", "en": "160 mA"}}, {"value": "0.2", "label": {"tr": "200 mA", "en": "200 mA"}}, {"value": "0.25", "label": {"tr": "250 mA", "en": "250 mA"}}, {"value": "0.315", "label": {"tr": "315 mA", "en": "315 mA"}}, {"value": "0.4", "label": {"tr": "400 mA", "en": "400 mA"}}, {"value": "0.5", "label": {"tr": "500 mA", "en": "500 mA"}}, {"value": "0.63", "label": {"tr": "630 mA", "en": "630 mA"}}, {"value": "0.8", "label": {"tr": "800 mA", "en": "800 mA"}}, {"value": "1", "label": {"tr": "1 A", "en": "1 A"}}, {"value": "1.25", "label": {"tr": "1,25 A", "en": "1.25 A"}}, {"value": "1.6", "label": {"tr": "1,6 A", "en": "1.6 A"}}, {"value": "2", "label": {"tr": "2 A", "en": "2 A"}}, {"value": "2.5", "label": {"tr": "2,5 A", "en": "2.5 A"}}, {"value": "3.15", "label": {"tr": "3,15 A", "en": "3.15 A"}}, {"value": "4", "label": {"tr": "4 A", "en": "4 A"}}, {"value": "5", "label": {"tr": "5 A", "en": "5 A"}}, {"value": "6.3", "label": {"tr": "6,3 A", "en": "6.3 A"}}]}
+  },
+  "pins": [
+    {"id": "1", "at": [1.25, 4.8], "kind": "passive", "style": "lead", "side": "left", "notes": [{"level": "info", "text": {"tr": "Yönü yoktur, iki ucu aynıdır.", "en": "It has no direction, both ends are the same."}, "source": "holder"}]},
+    {"id": "2", "at": [23.75, 4.8], "kind": "passive", "style": "lead", "side": "right"}
+  ],
+  "drawing": [
+    {"use": "leg", "at": [0.5, 4.8], "to": [2.2, 0], "width": 1.1},
+    {"use": "leg", "at": [24.5, 4.8], "to": [-2.2, 0], "width": 1.1},
+    {"use": "block", "at": [12.5, 4.8], "w": 22.1, "h": 9.6, "tone": "#1b1d20", "r": 0.5, "height": 3},
+    {"use": "block", "at": [12.5, 4.8], "w": 8.6, "h": 6.4, "tone": "#121416", "r": 0.4, "height": 3.05},
+    {"use": "glass-fuse", "id": "fuse", "at": [12.5, 4.8], "amps": "$amps", "w": 20, "h": 5, "title": {"tr": "Cam sigorta", "en": "Glass fuse"}, "info": {"tr": "Ölçüsü 5 x 20 mm'dir ve çıkarılabilir. Atınca içindeki tel kopar.", "en": "It measures 5 x 20 mm and can be taken out. When it blows, the wire inside breaks."}},
+    {"use": "block", "at": [4.2, 1.15], "w": 4.6, "h": 1.1, "tone": "#c9ced2", "r": 0.2, "height": 8, "material": "metal"},
+    {"use": "block", "at": [4.2, 8.45], "w": 4.6, "h": 1.1, "tone": "#c9ced2", "r": 0.2, "height": 8, "material": "metal"},
+    {"use": "block", "at": [20.8, 1.15], "w": 4.6, "h": 1.1, "tone": "#c9ced2", "r": 0.2, "height": 8, "material": "metal"},
+    {"use": "block", "at": [20.8, 8.45], "w": 4.6, "h": 1.1, "tone": "#c9ced2", "r": 0.2, "height": 8, "material": "metal"},
+    {"use": "block", "at": [4.2, 0.45], "w": 6, "h": 0.9, "tone": "#1b1d20", "r": 0.3, "height": 11.5},
+    {"use": "block", "at": [4.2, 9.15], "w": 6, "h": 0.9, "tone": "#1b1d20", "r": 0.3, "height": 11.5},
+    {"use": "block", "at": [20.8, 0.45], "w": 6, "h": 0.9, "tone": "#1b1d20", "r": 0.3, "height": 11.5},
+    {"use": "block", "at": [20.8, 9.15], "w": 6, "h": 0.9, "tone": "#1b1d20", "r": 0.3, "height": 11.5}
+  ],
+  "limits": {
+    "fuseMilliamps": {"value": 1000, "by": {"prop": "amps", "values": {"1": 1000, "2": 2000, "4": 4000, "5": 5000, "0.1": 100, "0.125": 125, "0.16": 160, "0.2": 200, "0.25": 250, "0.315": 315, "0.4": 400, "0.5": 500, "0.63": 630, "0.8": 800, "1.25": 1250, "1.6": 1600, "2.5": 2500, "3.15": 3150, "6.3": 6300}}, "source": "datasheet", "where": "Ordering information of the 217 series, ampere rating", "when": {"tr": "Bunu hep taşır. Devrenin normal akımı bunun en çok dörtte üçü olsun.", "en": "It always carries this. Let the usual current of the circuit be three quarters of it at most."}},
+    "coldOhms": {"value": 0.101, "by": {"prop": "amps", "values": {"1": 0.101, "2": 0.045, "4": 0.021, "5": 0.018, "0.1": 5.105, "0.125": 3.685, "0.16": 2.535, "0.2": 1.655, "0.25": 1.185, "0.315": 0.815, "0.4": 0.282, "0.5": 0.215, "0.63": 0.173, "0.8": 0.139, "1.25": 0.075, "1.6": 0.051, "2.5": 0.038, "3.15": 0.027, "6.3": 0.0148}}, "source": "datasheet", "where": "Ordering information of the 217 series, nominal cold resistance; plus 5 mΩ of the holder"},
+    "meltEnergy": {"value": 1.07, "by": {"prop": "amps", "values": {"1": 1.07, "2": 5.88, "4": 30, "5": 43.9, "0.1": 0.0034, "0.125": 0.0049, "0.16": 0.011, "0.2": 0.025, "0.25": 0.043, "0.315": 0.11, "0.4": 0.13, "0.5": 0.225, "0.63": 0.42, "0.8": 0.87, "1.25": 2.29, "1.6": 4.74, "2.5": 9.72, "3.15": 18.2, "6.3": 64.2}}, "source": "datasheet", "where": "Ordering information of the 217 series, nominal melting I²t", "when": {"tr": "Ortalama değer.", "en": "A mean value."}},
+    "voltsMax": {"value": 250, "source": "holder", "where": "Technical data, rated voltage 250 V", "when": {"tr": "Yuvanın ve sigortanın sınırı. Evdeki prizle deney yapma.", "en": "The edge of the holder and of the fuse. Never experiment with the mains at home."}}
+  },
+  "works": {"as": "fuse", "pins": {"one": "1", "other": "2"}, "melts": 1.9, "source": "datasheet", "where": "Opening times of the table: 150 % at least 60 minutes, 210 % at most 30 minutes, 275 % 0.05 to 2 s, 400 % 0.01 to 0.3 s, 1000 % at most 0.02 s (0.125 to 6.3 A). Between them the simulator counts with the melting I²t and lets the wire melt from 1.9 times the rated current on"},
+  "guide": [
+    {"text": {"tr": "Sigortayı gücün artı yolunun en başına koy: pilin artısı, sigorta, sonra devrenin geri kalanı.", "en": "Put the fuse at the very beginning of the plus side: plus of the battery, fuse, then the rest of the circuit."}, "pins": ["1", "2"]},
+    {"text": {"tr": "Devrenin normal akımını bul ve biraz üstündeki değeri seç. 300 mA çeken devreye 500 mA uygundur.", "en": "Find the usual current of your circuit and choose the next value above it. For a circuit that takes 300 mA, 500 mA fits."}},
+    {"text": {"tr": "Attıysa önce nedenini bul: kısa devre ya da sıkışmış motor. Sonra gücü kes ve aynı değerde yenisini tak. Büyük sigorta ya da tel takma.", "en": "If it has blown, find the reason first: a short circuit or a stuck motor. Then switch off the power and put in a new one of the same value. Never a bigger one and never a piece of wire."}},
+    {"text": {"tr": "Yuvanın kendisi en çok 10 A taşır. Bacakları breadboard'a oturmaz, kabloyla bağla ya da lehimle.", "en": "The holder itself carries 10 A at most. Its legs do not fit a breadboard: use wires or solder it."}}
+  ],
+  "sources": [
+    {"id": "holder", "title": "Fuseholder, open design, type OGN for 5 x 20 mm, Schurter (data sheet, page 169)", "url": "https://sy-dep-epc-lpc.web.cern.ch/components/datasheets/epc-lpc%20(converters)/OGN%20-%20Fuseholder%20-%20SCHURTER.pdf", "accessed": "2027-01-02"},
+    {"id": "datasheet", "title": "5 x 20 mm Fast-Acting Fuse 217/227 Series, Littelfuse (data book, page 294)", "url": "https://mouser.com/datasheet/2/240/227-1317328.pdf", "accessed": "2027-01-02"}
+  ],
+  "drawingSource": "Dimension drawing of the holder: pins 22.5 mm apart, 9.6 mm wide, walls 11.5 mm high, hole in the middle; the fuse is 5 x 20 mm. The springs are simplified. Drawn from scratch.",
+  "review": {"state": "checked", "date": "2027-01-02", "open": "The holder is sold without a fuse; the values are those of a fast one of the 217 series by Littelfuse. The sheet of the holder names 5 mΩ without saying whether it is the largest value."}
+}

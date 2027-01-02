@@ -18,6 +18,8 @@ export interface Setup {
   steps: readonly (readonly number[])[];
   /** Three bytes for each color. */
   wide: boolean;
+  /** The name of the chip in User_Setup.h, where it is not its own. */
+  driver?: string;
   /** Lines for User_Setup.h that belong to this glass. The pins are not among them. */
   lines: readonly string[];
 }
@@ -37,17 +39,19 @@ const ST89: Record<string, Four<Place>> = {
 };
 const ZERO = same(0, 0);
 
-/** `kind`: the chip as its part names it. `size`: columns and rows of its glass, or what the program asked for. */
-export function setupOf(kind: string, size: readonly [number, number]): Setup {
+/** `kind`: the chip as its part names it. `size`: columns and rows of its glass, or what the program asked for. `glass`: which sort of glass its part names. */
+export function setupOf(kind: string, size: readonly [number, number], glass?: string): Setup {
   const name = size.join('x');
   const measures = [`#define TFT_WIDTH ${size[0]}`, `#define TFT_HEIGHT ${size[1]}`];
   const plain = { size, starts: ZERO, wide: false };
   if (kind === 'st7789')
-    return { ...plain, walk: [0, MX | MV, MX | MY, MV | MY], starts: ST89[name] ?? ZERO, steps: [[0x3a, 0x55], [0x21]], lines: [...measures, '#define TFT_RGB_ORDER TFT_RGB'] };
+    // The library sets its register 0xC0 in a way that turns the order of the colors round.
+    return { ...plain, walk: plus([0, MX | MV, MX | MY, MV | MY], BGR), starts: ST89[name] ?? ZERO, steps: [[0x3a, 0x55], [0xc0, 0x0c], [0x21]], lines: [...measures, '#define TFT_RGB_ORDER TFT_BGR'] };
   if (kind === 'st7735') {
     // The film on the glass once had a tab of another color for each kind of glass.
     const small = name === '80x160';
     const square = name === '128x128';
+    if (small && glass === 'ips') return { ...plain, walk: plus(ST35_WALK, BGR), starts: same(26, 1), steps: [[0x3a, 0x05], [0x21]], lines: ['#define ST7735_GREENTAB160x80', ...measures] };
     return {
       ...plain,
       walk: square ? plus(ST35_WALK, BGR) : ST35_WALK,
@@ -56,6 +60,8 @@ export function setupOf(kind: string, size: readonly [number, number]): Setup {
       lines: [`#define ST7735_${small ? 'REDTAB160x80' : square ? 'GREENTAB3' : 'BLACKTAB'}`, ...measures, ...(small ? ['#define TFT_RGB_ORDER TFT_RGB'] : [])],
     };
   }
+  // The library has no name for this one: it is the ILI9341 with the setting for this maker, which turns the picture.
+  if (kind === 'ili9342') return { ...plain, size: [240, 320], walk: [MY | MV | BGR, BGR, MV | MX | BGR, MX | MY | BGR], steps: [[0x3a, 0x55], [0x21]], driver: 'ILI9341', lines: ['#define M5STACK', '#define TFT_INVERSION_ON'] };
   if (kind === 'gc9a01') return { ...plain, walk: [BGR, MX | MV | BGR, MX | MY | BGR, MV | MY | BGR], steps: [[0xb6, 0x00, 0x20], [0x3a, 0x05], [0x21]], lines: [] };
   if (kind === 'ili9488') return { ...plain, walk: ILI_WALK, steps: [[0x3a, 0x66], [0x20]], wide: true, lines: [] };
   return { ...plain, walk: ILI_WALK, steps: [[0x3a, 0x55], [0x20]], lines: [] };

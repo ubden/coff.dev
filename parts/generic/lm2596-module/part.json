@@ -67,7 +67,8 @@
     "supplyVoltsMin": {"value": 4.5, "source": "module2", "where": "Specification, voltage input 4.5-30V", "when": {"tr": "Ayrıca giriş, çıkıştan en az 1,5 V yüksek olmalı: 5 V çıkış için en az 6,5 V.", "en": "The input must also be at least 1.5 V above the output: at least 6.5 V for an output of 5 V."}},
     "supplyVoltsMax": {"value": 30, "source": "module2", "where": "Specification, voltage input 4.5-30V", "when": {"tr": "Bu modülün üst sınırı. Çipin kendi sınırı daha yüksektir, sen modülünkine uy.", "en": "The upper edge of this module. The limit of the chip itself is higher; keep to the one of the module."}},
     "dropoutVolts": {"value": 1.5, "source": "module", "where": "Features, input voltage must be higher than the voltage output by 1.5 V or more"},
-    "railMilliampsMax": {"value": 2000, "source": "module", "where": "Features, output current: rated current 2 A, maximum 3 A (heat sink required)", "when": {"tr": "Sürekli kullanım için. Soğutucuyla en çok 3 A.", "en": "For continuous use. With a heat sink 3 A at most."}}
+    "railMilliampsMax": {"value": 2000, "source": "module", "where": "Features, output current: rated current 2 A, maximum 3 A (heat sink required)", "when": {"tr": "Sürekli kullanım için. Soğutucuyla en çok 3 A.", "en": "For continuous use. With a heat sink 3 A at most."}},
+    "efficiencyPercent": {"value": 80, "source": "chip", "where": "Electrical characteristics, LM2596-5.0, efficiency at VIN 12 V and 3 A: 80 %; 73 % for 3.3 V, 90 % for 12 V from 25 V", "when": {"tr": "5 V çıkışta. 3,3 V çıkışta %73, 12 V çıkışta %90 kadardır.", "en": "At 5 V out. About 73 % at 3.3 V and 90 % at 12 V."}}
   },
   "guide": [
     {"text": {"tr": "Kaynağın artısını IN+, eksisini IN− deliğine bağla. OUT tarafına henüz hiçbir şey bağlama.", "en": "Connect the plus of the supply to IN+ and its minus to IN−. Do not connect anything to the OUT side yet."}, "pins": ["IN+", "IN-"]},
@@ -82,5 +83,5 @@
     {"id": "chip", "title": "LM2596 SIMPLE SWITCHER Power Converter 150-kHz 3-A Step-Down Voltage Regulator datasheet, Texas Instruments", "url": "https://www.ti.com/lit/ds/symlink/lm2596.pdf", "accessed": "2026-12-30"}
   ],
   "drawingSource": "Board 43 x 21 mm, places of the pads, holes and parts, direction of the capacitors and of the diode: layout and photo on pages 2 and 3 of the HTC data sheet. Colours: judged from the same photo. Drawn from scratch.",
-  "review": {"state": "checked", "date": "2026-12-30", "open": "Two data sheets differ (HTC: 4 V to 35 V in, up to 30 V out; ME085: 4.5 V to 30 V in, up to 26 V out); the narrower values are used. No source says in which direction the screw raises the voltage. The 5 V of the setting is only a starting value."}
+  "review": {"state": "checked", "date": "2027-01-02", "open": "Two data sheets differ (HTC: 4 V to 35 V in, up to 30 V out; ME085: 4.5 V to 30 V in, up to 26 V out); the narrower values are used. No source says in which direction the screw raises the voltage. The 5 V of the setting is only a starting value."}
 }

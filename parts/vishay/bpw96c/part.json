@@ -1,0 +1,47 @@
+{
+  "format": 1,
+  "id": "vishay/bpw96c",
+  "kind": "part",
+  "brand": "Vishay",
+  "name": "BPW96C",
+  "title": {"tr": "Saydam fototransistör, 5 mm (BPW96C)", "en": "Clear phototransistor, 5 mm (BPW96C)"},
+  "category": "sensor",
+  "summary": {"tr": "Saydam bir LED'e benzeyen, çok duyarlı ışık sensörü. Görünen ışığı da kızılötesi ışığı da görür ve aynı ışıkta 3 mm'lik BPW85A'dan yaklaşık beş kat çok akım geçirir. Dar bir yöne bakar.", "en": "A very sensitive light sensor that looks like a clear LED. It sees visible light as well as infrared and passes about five times the current of the 3 mm BPW85A in the same light. It looks in a narrow direction."},
+  "aliases": ["BPW96", "BPW96B", "fototransistör", "phototransistor", "foto transistör", "ışık sensörü", "light sensor", "ışık kapısı", "light barrier", "PT334-6C", "SFH313", "kızılötesi", "infrared", "5 mm"],
+  "size": [5.8, 12],
+  "pins": [
+    {"id": "E", "at": [1.63, 11.7], "kind": "passive", "style": "lead", "side": "bottom", "functions": ["EMITTER"], "notes": [{"level": "caution", "text": {"tr": "LED'in tersine burada uzun bacak eksi taraftır. GND'ye ya da GND'ye giden dirence bağlanır.", "en": "Other than with an LED the long leg is the minus side here. It goes to GND, or to the resistor that leads to GND."}, "source": "datasheet"}]},
+    {"id": "C", "at": [4.17, 11.7], "kind": "passive", "style": "lead", "side": "bottom", "functions": ["COLLECTOR"], "notes": [{"level": "info", "text": {"tr": "Kısa bacak artı taraftır ve gövdenin düz kenarı buradadır. Bir dirençle kartın sinyal gerilimine bağlanır, kartın pini de buraya gelir.", "en": "The short leg is the plus side, and the flat edge of the body is here. It goes to the signal voltage of the board through a resistor, and the pin of the board comes here too."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "leg", "at": [1.63, 4.4], "to": [0, 7.3]},
+    {"use": "leg", "at": [4.17, 4.4], "to": [0, 7.3]},
+    {"use": "silk-path", "at": [2.9, 2.9], "w": 5.8, "h": 5.8, "d": "M2.55 -1.38A2.9 2.9 0 1 0 2.55 1.38z", "fill": true, "color": "#cfd6da"},
+    {"use": "disc", "id": "lens", "at": [2.9, 2.9], "d": 5, "tone": "#e6ecee", "height": 8.6, "title": {"tr": "Saydam gövde", "en": "Clear body"}, "info": {"tr": "Yuvarlak uç ışığı içteki küçük silisyum parçasının üstüne toplar. 20 derece yana dönünce yarısını görür. Gövdenin düz kenarı kollektör bacağını (C) gösterir.", "en": "The round end gathers the light onto the small piece of silicon inside. Turned aside by 20 degrees it sees half of it. The flat edge of the body shows the collector leg (C)."}},
+    {"use": "silk-path", "at": [2.9, 2.9], "w": 2, "h": 2, "d": "M-0.45 -0.45h0.9v0.9h-0.9z", "fill": true, "color": "#3f4b62"},
+    {"use": "silk-path", "at": [2.9, 2.9], "w": 4, "h": 4, "width": 0.34, "color": "#ffffff", "d": "M-1.5 -0.88A1.75 1.75 0 0 1 -0.15 -1.75"}
+  ],
+  "limits": {
+    "switchVoltsMax": {"value": 70, "source": "datasheet", "where": "page 1, Absolute Maximum Ratings, collector emitter voltage", "when": {"tr": "Kesin üst sınırdır, çalışma değeri değildir.", "en": "The absolute upper edge, not a working value."}},
+    "switchMilliampsMax": {"value": 50, "source": "datasheet", "where": "page 1, Absolute Maximum Ratings, collector current", "when": {"tr": "Kesin üst sınırdır. Direnç, akımı bunun çok altında tutar.", "en": "The absolute upper edge. The resistor keeps the current far below it."}},
+    "reverseVoltsMax": {"value": 5, "source": "datasheet", "where": "page 1, Absolute Maximum Ratings, emitter collector voltage", "when": {"tr": "Ters bağlanırsa dayandığı kesin üst sınır. Ters bağlı parça ışığı görmez.", "en": "The absolute upper edge it survives when connected backwards. Backwards it does not see light."}}
+  },
+  "senses": [
+    {"id": "lux", "max": 5000, "min": 1, "source": "sfh309"},
+    {"id": "covered"},
+    {"id": "away"}
+  ],
+  "works": {"as": "phototransistor", "pins": {"collector": "C", "emitter": "E"}, "light": [[1, 12.8], [1000, 12800]], "sees": 8000, "source": "datasheet", "where": "Page 2, collector light current of the BPW96C: 8 mA at 1 mW/cm² of 950 nm and 5 V, typical; page 3, Fig. 3: straight from 0.01 to 1 mW/cm². For lux the sheet has no value: the SFH 309 (pages 5 and 6), a part of the same kind, gives with 1000 lx of a light bulb about as much as with 1.6 mW/cm², which makes 12.8 mA here"},
+  "guide": [
+    {"text": {"tr": "Uzun bacağı (E) GND'ye bağla.", "en": "Connect the long leg (E) to GND."}, "pins": ["E"]},
+    {"text": {"tr": "Kısa bacağı (C) 10 kΩ ile kartın sinyal gerilimine bağla ve aynı noktayı kartın bir pinine götür. Işık görünce gerilim düşer.", "en": "Connect the short leg (C) to the signal voltage of the board through 10 kΩ and lead the same point to a pin of the board. The voltage falls when it sees light."}, "pins": ["C"]},
+    {"text": {"tr": "Bu parça çok duyarlıdır: oda ışığında bile 1 kΩ'da yaklaşık 4 V düşer. Aydınlık yeri ölçmek için 100 Ω ile başla, karanlık yer için 10 kΩ kullan.", "en": "This part is very sensitive: even in the light of a room about 4 V drop across 1 kΩ. Start with 100 Ω to measure bright places, and use 10 kΩ for dark ones."}, "pins": ["C"]},
+    {"text": {"tr": "Işık kapısı için tam karşısına bir kızılötesi LED koy ve onu 220 Ω ile yak. Burada masadaki uzaklık sayılır; araya bir şey koymak için sensörü seç ve “Önünde bir şey var” seçeneğini aç.", "en": "For a light barrier put an infrared LED right across and light it through 220 Ω. Here the distance on the desk counts; to put something in between select the sensor and switch on “Something is in front of it”."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "BPW96B, BPW96C silicon NPN phototransistor data sheet, Vishay (document 81532, Rev. 1.8, 23 August 2011)", "url": "https://www.vishay.com/docs/81532/bpw96.pdf", "accessed": "2027-01-02"},
+    {"id": "sfh309", "title": "SFH 309 phototransistor data sheet, ams-OSRAM (version 1.5, 28 November 2025)", "url": "https://mouser.com/datasheet/3/5912/1/SFH_309_EN.pdf", "accessed": "2027-01-02"}
+  ],
+  "drawingSource": "Vishay data sheet 81532, page 4: body 5 mm, ring 5.75 mm, 8.6 mm high, legs 2.54 mm apart; the leg that is longer by 1.5 mm is the emitter, and the flat edge is at the collector. The legs are drawn shorter than on a new part. Drawn from scratch.",
+  "review": {"state": "checked", "date": "2027-01-02", "open": "The current at a lux value is worked out from a part of another maker and from the light of a bulb, which has much infrared. Under a white LED lamp a real one gives clearly less. Above 1000 lx the current stays at 12.8 mA, the sheet shows no curve there. The direction of the light is not counted."}
+}

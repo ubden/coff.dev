@@ -11,6 +11,8 @@ const PCB: Record<PcbColor, string> = {
   white: '#e9ebec',
   purple: '#4b2a73',
   teal: '#00808a',
+  // Bare board without lacquer.
+  tan: '#bda86c',
 };
 
 /** The everyday name when there is one, else the model name. */

@@ -1,4 +1,4 @@
-import { limitOf, type Item, type Pin, type Point } from '@coff/catalog';
+import { limitOf, propOf, type Item, type Pin, type Point } from '@coff/catalog';
 import { buttonsOf } from './grips.ts';
 import { buildNets, type Contact } from './nets.ts';
 import { deskBox, freshId, GRID, pluggedHoles, round, toDesk, type End, type Items, type Placed, type Project, type Turn, type Wire, type WireColor } from './project.ts';
@@ -183,6 +183,16 @@ export function swapBoard(project: Project, items: Items, uid: string, to: Item,
   }
   // Motors and sensors on one line: the wires of those that also run on less voltage move to the weaker supply.
   const calmed = new Map<string, 'from' | 'to'>();
+  /** This pin and those that it is one with inside of its part, also through a jumper that is on. */
+  const oneInside = (item: Item, placed: Placed, pin: Pin): Pin[] => {
+    const groups = [...(item.joined ?? []), ...(item.bridges ?? []).filter((b) => propOf(item, placed.props, b.prop) === b.at).map((b) => b.pins)];
+    const ids = new Set([pin.id]);
+    for (let old = 0; old !== ids.size; ) {
+      old = ids.size;
+      for (const g of groups) if (g.some((id) => ids.has(id))) for (const id of g) ids.add(id);
+    }
+    return item.pins.filter((p) => ids.has(p.id));
+  };
   const weak = rails.filter((r) => r.volts === own).sort((a, b) => odd(a) - odd(b))[0];
   for (const p of feeds) {
     const now = to.pins.find((r) => r.id === fixed.get(p.id));
@@ -197,7 +207,7 @@ export function swapBoard(project: Project, items: Items, uid: string, to: Item,
         // A pin without another wire is in no net any more.
         const lone = others.find((o) => o.placed.uid === w[back][0]);
         const pin = lone?.item.pins.find((x) => x.id === w[back][1]);
-        const behind = parts(away?.contacts ?? (lone && pin ? [{ ...lone, pin }] : []));
+        const behind = parts(away?.contacts ?? (lone && pin ? oneInside(lone.item, lone.placed, pin).map((p) => ({ ...lone, pin: p })) : []));
         if (behind.length && behind.every(calm)) calmed.set(w.id, side);
       }
     }

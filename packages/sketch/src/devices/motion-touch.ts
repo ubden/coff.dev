@@ -61,7 +61,7 @@ export class Mpr121 extends Registers {
     return time ? amps * 2 ** (time - 2) : 0;
   }
   private measure(pad: number): number {
-    const picofarads = PAD + (this.site.sense('pads') === pad + 1 ? FINGER : 0);
+    const picofarads = PAD + (this.site.fingers('pads').includes(pad + 1) ? FINGER : 0);
     // It cannot charge a pad higher than its supply.
     return Math.round(1024 * Math.min(SUPPLY - 0.7, this.charge(pad) / picofarads) / SUPPLY);
   }

@@ -1,6 +1,6 @@
 import type { Text } from '@coff/catalog';
 import { BusChip } from './bus-chip.ts';
-import { Device, type Site } from './device.ts';
+import type { Device, Site } from './device.ts';
 
 /** A number from 0 to 99 the way a clock chip keeps it: a hexadecimal digit for each decimal one. */
 const toBcd = (n: number): number => Math.floor(n / 10) * 16 + (n % 10);
@@ -11,6 +11,21 @@ const DAY = 86_400;
 const FIRST = Date.UTC(2000, 0, 1) / 1000;
 /** So little is lost when seconds are added up. */
 const TINY = 1e-6;
+/** Hertz of the crystal that all of them count. */
+const BEAT = 32768;
+/** Volts of a coin cell that still keeps the time: the lower end of the range for VBAT of a DS1307. */
+const ALIVE = 2;
+/** What a loose chip says that stands still because of its crystal. */
+const mute = ([a, b]: readonly string[], hertz: number | undefined): Text =>
+  hertz === undefined
+    ? {
+        tr: `Saat ilerlemiyor, çünkü saniyeleri kristal sayar ve ${a} ile ${b} arasında kristal yok. Oraya 32,768 kHz'lik bir saat kristali tak. Hazır modüllerde kristal kartın üstündedir.`,
+        en: `The clock does not go on, because a crystal counts its seconds and there is none between ${a} and ${b}. Plug in a watch crystal of 32.768 kHz there. Ready-made modules have the crystal on the board.`,
+      }
+    : {
+        tr: `Saat ilerlemiyor, çünkü ${a} ile ${b} arasındaki kristal ona uymuyor. Çip yalnız 32,768 kHz'lik saat kristaliyle çalışır.`,
+        en: `The clock does not go on, because the crystal between ${a} and ${b} does not fit. The chip only works with a watch crystal of 32.768 kHz.`,
+      };
 
 /** A moment as people write it. The day of the week counts from 0, and the program decides what 0 means. */
 interface Moment {
@@ -42,13 +57,28 @@ abstract class ClockChip extends BusChip {
   private at = 0;
   /** Number of the first day in the week. */
   private first = 0;
-  /** It stands still. */
+  /** The program has stopped it. */
   protected still = false;
   protected used = false;
+  /** Why its crystal does not swing. A module has the right one on board. */
+  protected mute: Text | undefined;
+  protected get stands(): boolean {
+    return this.still || this.mute !== undefined;
+  }
+  /** Looks for the crystal at the legs of a loose chip. */
+  protected look(): void {
+    const ends = this.jobs('crystal');
+    const hertz = ends.length ? this.site.crystal?.(ends[0]!, ends[1]!) : BEAT;
+    const why = hertz === BEAT ? undefined : mute(ends, hertz);
+    if (why?.en === this.mute?.en) return;
+    this.seconds = this.now;
+    this.at = this.site.now();
+    this.mute = why;
+  }
 
   /** The seconds that count now. */
   protected get now(): number {
-    return this.still ? this.seconds : this.seconds + Math.floor(this.site.now() - this.at + TINY);
+    return this.stands ? this.seconds : this.seconds + Math.floor(this.site.now() - this.at + TINY);
   }
   /** Second at which the clock goes on to the next one, as the desk counts. */
   protected get beat(): number {
@@ -63,7 +93,7 @@ abstract class ClockChip extends BusChip {
   /** Sets the time. Only new seconds start the current second again. */
   protected place(t: Moment, again: boolean): void {
     const now = this.site.now();
-    const part = again || this.still ? 0 : (now - this.at + TINY) % 1;
+    const part = again || this.stands ? 0 : (now - this.at + TINY) % 1;
     this.seconds = Math.max(0, Date.UTC(2000 + t.year, Math.max(1, t.month) - 1, Math.max(1, t.date), t.hour, t.minute, t.second) / 1000 - FIRST);
     this.at = now - part;
     this.first = (((t.day - Math.floor(this.seconds / DAY)) % 7) + 7) % 7;
@@ -143,19 +173,28 @@ export class Ds1307 extends ClockChip {
     super.start();
     this.pointer = 0;
     this.asked = undefined;
-    if (this.used) return;
+    // Without a coin cell it has forgotten everything while the supply was off.
+    if (this.used && this.cell >= ALIVE) return;
     this.used = true;
+    this.twelve = false;
+    this.memory.fill(0);
     // As it comes from the shop the clock stands still until a program sets the time.
     this.still = true;
     this.place({ second: 0, minute: 0, hour: 0, day: 0, date: 1, month: 1, year: 0 }, true);
     this.memory[CONTROL] = 0x03;
   }
 
+  /** Volts of its coin cell. A module comes with one. */
+  private get cell(): number {
+    const pin = this.job('battery');
+    return pin === undefined ? COIN : (this.site.volts(pin) ?? 0);
+  }
+
   protected override get busy(): boolean {
-    const low = this.supply < 1.25 * COIN;
+    const low = this.supply < 1.25 * this.cell;
     // Many programs look once whether it stands still and then set it. Only those that go on reading get the advice.
     const idle = this.still && this.asked !== undefined && this.site.now() - this.asked > 1;
-    this.advice = low ? { tr: 'DS1307 cevap vermiyor, çünkü 5 V ister. VCC ucunu kartın 5 V pinine bağla.', en: 'The DS1307 does not answer because it needs 5 V. Connect VCC to the 5 V pin of the board.' } : idle ? UNSET : undefined;
+    this.advice = low ? { tr: 'DS1307 cevap vermiyor, çünkü 5 V ister. VCC ucunu kartın 5 V pinine bağla.', en: 'The DS1307 does not answer because it needs 5 V. Connect VCC to the 5 V pin of the board.' } : idle ? UNSET : this.still ? undefined : this.mute;
     return low;
   }
 
@@ -167,6 +206,7 @@ export class Ds1307 extends ClockChip {
   }
 
   override feel(): void {
+    this.look();
     this.show();
   }
 
@@ -220,77 +260,8 @@ export class Ds1307 extends ClockChip {
     const pin = this.job('out');
     if (pin === undefined) return;
     const setting = this.memory[CONTROL]!;
-    if (setting & 0x10 && !this.still) this.set(pin, { hertz: WAVES[setting & 3]!, duty: 0.5 });
+    if (setting & 0x10 && !this.stands) this.set(pin, { hertz: WAVES[setting & 3]!, duty: 0.5 });
     else this.set(pin, setting & 0x80 || setting & 0x10 ? undefined : 'low');
-  }
-}
-
-/** The memory 24C32 next to a clock: 4096 bytes in pages of 32. */
-class Memory24c32 extends Device {
-  readonly cells = new Uint8Array(4096).fill(255);
-  private pointer = 0;
-  /** Second at which the last page is stored. */
-  private ready = 0;
-  /** The clock of the whole module, which the desk may have moved by now. */
-  private readonly now: () => number;
-
-  constructor(site: Site, now: () => number) {
-    super(site);
-    this.now = now;
-  }
-
-  override start(): void {
-    this.pointer = 0;
-    this.ready = 0;
-  }
-  get busy(): boolean {
-    return this.now() < this.ready;
-  }
-  override receive(bytes: readonly number[]): boolean {
-    if (bytes.length < 2) return true;
-    this.pointer = (bytes[0]! * 256 + bytes[1]!) % this.cells.length;
-    const page = this.pointer - (this.pointer % 32);
-    for (const byte of bytes.slice(2)) {
-      this.cells[this.pointer] = byte;
-      // Behind the last place of a page comes its first one again.
-      this.pointer = page + ((this.pointer + 1) % 32);
-    }
-    if (bytes.length > 2) this.ready = this.now() + 10e-3;
-    return true;
-  }
-  override request(count: number): number[] {
-    return Array.from({ length: count }, () => {
-      const byte = this.cells[this.pointer]!;
-      this.pointer = (this.pointer + 1) % this.cells.length;
-      return byte;
-    });
-  }
-}
-
-/** Address of the memory chip on the usual module: all its three legs for the address are at ground. */
-const MEMORY = 0x50;
-
-/** A part with the clock DS1307. The usual module carries a memory chip too, and then the catalogue names both chips. */
-export class Ds1307Module extends Ds1307 {
-  private readonly chip: Memory24c32 | undefined;
-  readonly cells: Uint8Array | undefined;
-
-  constructor(site: Site) {
-    super(site);
-    this.chip = site.item.chip?.includes('24C32') ? new Memory24c32(site, () => this.site.now()) : undefined;
-    this.cells = this.chip?.cells;
-  }
-
-  override start(): void {
-    super.start();
-    this.chip?.start();
-  }
-
-  override beside(address: number): Device | undefined {
-    if (!this.chip || address !== MEMORY) return undefined;
-    if (!this.chip.busy) return this.chip;
-    this.advice = { tr: 'Bellek çipi son yazılanı saklarken cevap vermez. Her yazmadan sonra bekle: delay(10);', en: 'The memory chip does not answer while it stores what was written last. Wait after each write: delay(10);' };
-    return undefined;
   }
 }
 
@@ -349,9 +320,11 @@ abstract class PcfClock extends ClockChip {
   }
 
   override feel(): void {
+    this.look();
     this.act();
   }
   override act(): void {
+    this.advice = this.mute;
     this.catchUp();
     this.show();
   }
@@ -597,7 +570,10 @@ const PCF8563_WAVES = [32768, 1024, 32, 1];
 export class Pcf8563 extends PcfClock {
   private readonly timer = new Countdown();
   private hundred = 0;
-  protected readonly lives = true;
+  /** A loose chip, which wants a crystal, has no coin cell either: without its supply it forgets. */
+  protected get lives(): boolean {
+    return !this.jobs('crystal').length;
+  }
 
   constructor(site: Site) {
     super(site, { size: 16, time: 2, alarm: 0x09 });
@@ -606,8 +582,12 @@ export class Pcf8563 extends PcfClock {
   override start(): void {
     super.start();
     this.pointer = 0;
-    if (this.used) return;
-    this.used = true;
+    if (this.used && this.lives) return;
+    this.used = this.doubt = true;
+    this.hundred = 0;
+    this.timer.stop();
+    this.halt(false);
+    this.memory.fill(0);
     this.memory[0] = 0x08;
     this.memory.set([0x80, 0x80, 0x80, 0x80, 0x80, 0x03], 0x09);
     this.place({ second: 0, minute: 0, hour: 0, day: 6, date: 1, month: 1, year: 0 }, true);
@@ -627,7 +607,7 @@ export class Pcf8563 extends PcfClock {
     else memory[place] = byte;
     if (place === 0) this.halt((byte & 0x20) !== 0);
     if (place === 0x0e || place === 0x0f) {
-      if (memory[0x0e]! & 0x80) this.timer.begin(this.site.now(), memory[0x0f]!, STEPS[memory[0x0e]! & 3]!);
+      if (memory[0x0e]! & 0x80 && !this.mute) this.timer.begin(this.site.now(), memory[0x0f]!, STEPS[memory[0x0e]! & 3]!);
       else this.timer.stop();
     }
   }
@@ -653,7 +633,7 @@ export class Pcf8563 extends PcfClock {
     const out = this.job('out');
     const wave = memory[0x0d]!;
     const hertz = wave & 0x80 ? PCF8563_WAVES[wave & 3]! : 0;
-    if (out !== undefined) this.set(out, hertz && (!this.still || hertz === 32768) ? { hertz, duty: 0.5 } : undefined);
+    if (out !== undefined) this.set(out, hertz && !this.mute && (!this.still || hertz === BEAT) ? { hertz, duty: 0.5 } : undefined);
     const message = this.site.item.pins.find((p) => p.kind === 'output' && p.id !== out && p.id.includes('INT'))?.id;
     if (message === undefined) return;
     const flags = memory[1]!;

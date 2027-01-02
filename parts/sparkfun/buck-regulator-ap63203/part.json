@@ -57,7 +57,8 @@
     "supplyVoltsMin": {"value": 3.8, "source": "product", "where": "Features: VIN 3.8V to 32V", "when": {"tr": "VIN için, alt sınır.", "en": "For VIN, the lower edge."}},
     "supplyVoltsMax": {"value": 32, "source": "product", "where": "Features: VIN 3.8V to 32V", "when": {"tr": "VIN için, üst sınır.", "en": "For VIN, the upper edge."}},
     "dropoutVolts": {"value": 0.5, "source": "product", "where": "Features: VIN 3.8V to 32V, VOUT 3.3V, so at least 0.5 V more at the input", "when": {"tr": "Girişin çıkıştan en az bu kadar büyük olması gerekir.", "en": "The input has to be larger than the output by at least this much."}},
-    "railMilliampsMax": {"value": 2000, "source": "product", "where": "Features: up to 2A continuous output current", "when": {"tr": "3V3 için, en çok. Uzun süre 2 A çekersen arkadaki bakır alana soğutucu yapıştır.", "en": "For 3V3, at most. For a long time at 2 A stick a heat sink on the copper area on the back."}}
+    "railMilliampsMax": {"value": 2000, "source": "product", "where": "Features: up to 2A continuous output current", "when": {"tr": "3V3 için, en çok. Uzun süre 2 A çekersen arkadaki bakır alana soğutucu yapıştır.", "en": "For 3V3, at most. For a long time at 2 A stick a heat sink on the copper area on the back."}},
+    "efficiencyPercent": {"value": 90, "source": "datasheet", "where": "Figure 4, 12 V in and 3.3 V out: 88 % at 0.1 A, 93 % at 0.6 A, 88 % at 2 A", "when": {"tr": "12 V girişte. 24 V girişte 5 puan daha azdır.", "en": "At 12 V in. At 24 V in it is 5 points less."}}
   },
   "guide": [
     {"text": {"tr": "Pilin ya da adaptörün artısını VIN'e, eksisini GND'ye bağla; vidalı klemensi ya da pin sırasını kullanabilirsin.", "en": "Connect the plus of a battery or adapter to VIN and its minus to GND; use either the screw terminal or the pin row."}, "pins": ["VIN", "GND"]},
@@ -74,7 +75,7 @@
   "drawingSource": "Board size, holes, pins, terminal and parts: read from the open Eagle file of the maker, print as on the picture of the shop. Drawn from scratch, without the logo.",
   "review": {
     "state": "checked",
-    "date": "2026-12-31",
+    "date": "2027-01-02",
     "open": "The calculation takes 90 % as the share of the power that comes out. The empty holes of the barrel jack are drawn as rings only."
   }
 }

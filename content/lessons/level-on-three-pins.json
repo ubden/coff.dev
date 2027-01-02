@@ -1,0 +1,526 @@
+{
+ "id": "level-on-three-pins",
+ "order": 930,
+ "minutes": 40,
+ "topic": "light",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Üç pinli seviye göstergesi",
+  "en": "A level meter on three pins"
+ },
+ "summary": {
+  "tr": "Düğmeyi çevirdikçe altı LED'lik sütun uzar. Hepsini yalnız üç pin yönetir.",
+  "en": "Turn the knob and a bar of six LEDs grows. Only three pins run them all."
+ },
+ "project": {
+  "format": 1,
+  "name": "A level meter on three pins",
+  "items": [
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     102.73,
+     36.78
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 100
+    }
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     105.27,
+     31.7
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 100
+    }
+   },
+   {
+    "uid": "r3",
+    "item": "generic/resistor",
+    "at": [
+     145.91,
+     34.24
+    ],
+    "rot": 180,
+    "props": {
+     "ohms": 100
+    }
+   },
+   {
+    "uid": "led1",
+    "item": "generic/led-5mm",
+    "at": [
+     111.86,
+     18.76
+    ],
+    "rot": 0,
+    "props": {
+     "color": "green"
+    }
+   },
+   {
+    "uid": "led2",
+    "item": "generic/led-5mm",
+    "at": [
+     119.48,
+     18.76
+    ],
+    "rot": 0,
+    "props": {
+     "color": "green"
+    }
+   },
+   {
+    "uid": "led3",
+    "item": "generic/led-5mm",
+    "at": [
+     127.1,
+     18.76
+    ],
+    "rot": 0,
+    "props": {
+     "color": "yellow"
+    }
+   },
+   {
+    "uid": "led4",
+    "item": "generic/led-5mm",
+    "at": [
+     134.72,
+     18.76
+    ],
+    "rot": 0,
+    "props": {
+     "color": "yellow"
+    }
+   },
+   {
+    "uid": "led5",
+    "item": "generic/led-5mm",
+    "at": [
+     142.34,
+     18.76
+    ],
+    "rot": 0,
+    "props": {
+     "color": "red"
+    }
+   },
+   {
+    "uid": "led6",
+    "item": "generic/led-5mm",
+    "at": [
+     149.96,
+     18.76
+    ],
+    "rot": 0,
+    "props": {
+     "color": "red"
+    }
+   },
+   {
+    "uid": "pot",
+    "item": "generic/potentiometer",
+    "at": [
+     158.59,
+     17.16
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "uno",
+     "D9"
+    ],
+    "to": [
+     "bb",
+     "a5"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "uno",
+     "D10"
+    ],
+    "to": [
+     "bb",
+     "a6"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "uno",
+     "D11"
+    ],
+    "to": [
+     "bb",
+     "a26"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "a9"
+    ],
+    "to": [
+     "bb",
+     "a13"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "b13"
+    ],
+    "to": [
+     "bb",
+     "b21"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "a21"
+    ],
+    "to": [
+     "bb",
+     "a25"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "c10"
+    ],
+    "to": [
+     "bb",
+     "c12"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "d12"
+    ],
+    "to": [
+     "bb",
+     "d15"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "c15"
+    ],
+    "to": [
+     "bb",
+     "c19"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "a16"
+    ],
+    "to": [
+     "bb",
+     "a18"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "d18"
+    ],
+    "to": [
+     "bb",
+     "d22"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "b22"
+    ],
+    "to": [
+     "bb",
+     "b24"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "uno",
+     "A0"
+    ],
+    "to": [
+     "bb",
+     "a29"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "a28"
+    ],
+    "to": [
+     "bb",
+     "L-23"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "bb",
+     "a30"
+    ],
+    "to": [
+     "bb",
+     "L+25"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "uno",
+     "5V"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "uno",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "İki pinin arasına iki LED",
+    "en": "Two LEDs between two pins"
+   },
+   "text": {
+    "tr": "Her pin çiftinin arasında ters yönde duran iki LED var. Üç pinden üç çift çıkar, bu da altı LED eder. Turuncu, mavi ve mor kablolar üç pinin hatlarıdır.",
+    "en": "Between each pair of pins there are two LEDs, each the other way round. Three pins make three pairs, and that makes six LEDs. The orange, blue and purple wires are the lines of the three pins."
+   },
+   "pins": [
+    [
+     "led1",
+     "A"
+    ],
+    [
+     "led1",
+     "K"
+    ],
+    [
+     "led2",
+     "A"
+    ],
+    [
+     "led2",
+     "K"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Üçüncü pini bırak",
+    "en": "Let go of the third pin"
+   },
+   "text": {
+    "tr": "Birinci LED için D9 1, D10 0 olur. D11 ise INPUT yapılır: ne artı ne eksi, sanki kablosu çıkmış gibi. Böylece ona bağlı LED'lerden akım geçmez.",
+    "en": "For the first LED D9 is 1 and D10 is 0. D11 becomes an INPUT: neither plus nor minus, as if its wire were pulled out. So no current flows through the LEDs that hang on it."
+   },
+   "pins": [
+    [
+     "uno",
+     "D9"
+    ],
+    [
+     "uno",
+     "D10"
+    ],
+    [
+     "uno",
+     "D11"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Dirençler",
+    "en": "The resistors"
+   },
+   "text": {
+    "tr": "Her pinin önünde 100 Ω var. Akım hep iki dirençten geçer, toplam 200 Ω. Bir LED'den yaklaşık 12 mA geçer.",
+    "en": "There is 100 Ω in front of each pin. The current always flows through two of them, 200 Ω in all. About 12 mA flows through an LED."
+   },
+   "pins": [
+    [
+     "r1",
+     "1"
+    ],
+    [
+     "r2",
+     "1"
+    ],
+    [
+     "r3",
+     "1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Sırayla yak",
+    "en": "One at a time"
+   },
+   "text": {
+    "tr": "Bu bağlantıda aynı anda yalnız bir LED yanabilir. Program altısını saniyede 80 kez dolaşır, göz de hepsini birden görür. Düğme kaç tanesinin yanacağını seçer.",
+    "en": "With these wires only one LED can be on at a time. The program goes through all six 80 times a second, and the eye sees them together. The knob chooses how many of them light up."
+   },
+   "pins": [
+    [
+     "pot",
+     "2"
+    ],
+    [
+     "uno",
+     "A0"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "// Pinlerin adı kablolarının rengi\nconst int ORANGE = 9;\nconst int BLUE = 10;\nconst int PURPLE = 11;\n\n// Her LED için artı ve eksi olacak pin\nconst int PLUS[]  = {ORANGE, BLUE,   BLUE,   PURPLE, ORANGE, PURPLE};\nconst int MINUS[] = {BLUE,   ORANGE, PURPLE, BLUE,   PURPLE, ORANGE};\n\nvoid flash(int plus, int minus) {\n  pinMode(plus, OUTPUT);\n  pinMode(minus, OUTPUT);\n  digitalWrite(plus, HIGH);\n  digitalWrite(minus, LOW);\n  delay(2);\n  digitalWrite(plus, LOW);\n  pinMode(plus, INPUT);    // iki pini de bırak\n  pinMode(minus, INPUT);\n}\n\nvoid setup() {\n}\n\nvoid loop() {\n  int level = analogRead(A0) * 7L / 1024;   // 0 ile 6 arası\n  for (int n = 0; n < 6; n++) {\n    if (n < level) flash(PLUS[n], MINUS[n]);\n    else delay(2);         // karanlık kalanın da sırası var\n  }\n}\n",
+  "en": "// The pins are called by the colours of their wires\nconst int ORANGE = 9;\nconst int BLUE = 10;\nconst int PURPLE = 11;\n\n// For each LED the pin that is plus and the one that is minus\nconst int PLUS[]  = {ORANGE, BLUE,   BLUE,   PURPLE, ORANGE, PURPLE};\nconst int MINUS[] = {BLUE,   ORANGE, PURPLE, BLUE,   PURPLE, ORANGE};\n\nvoid flash(int plus, int minus) {\n  pinMode(plus, OUTPUT);\n  pinMode(minus, OUTPUT);\n  digitalWrite(plus, HIGH);\n  digitalWrite(minus, LOW);\n  delay(2);\n  digitalWrite(plus, LOW);\n  pinMode(plus, INPUT);    // let go of both pins\n  pinMode(minus, INPUT);\n}\n\nvoid setup() {\n}\n\nvoid loop() {\n  int level = analogRead(A0) * 7L / 1024;   // from 0 to 6\n  for (int n = 0; n < 6; n++) {\n    if (n < level) flash(PLUS[n], MINUS[n]);\n    else delay(2);         // a dark one has its turn too\n  }\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Dört pinle kaç LED yakabilirsin?",
+    "en": "How many LEDs can you light with four pins?"
+   },
+   "answer": {
+    "tr": "On iki. Dört pinden altı çift çıkar, her çiftin arasına iki LED girer. Her LED daha kısa süre yanacağı için ışıklar biraz sönükleşir.",
+    "en": "Twelve. Four pins make six pairs, and two LEDs fit between each pair. Each of them is on for a shorter time, so they look a little dimmer."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "pot": {
+     "turned": 0
+    }
+   },
+   "run": 0.2,
+   "lit": {
+    "led1": false,
+    "led2": false,
+    "led3": false,
+    "led4": false,
+    "led5": false,
+    "led6": false
+   }
+  },
+  {
+   "hold": {
+    "pot": {
+     "turned": 0.5
+    }
+   },
+   "run": 0.2,
+   "lit": {
+    "led1": true,
+    "led2": true,
+    "led3": true,
+    "led4": false,
+    "led5": false,
+    "led6": false
+   }
+  },
+  {
+   "hold": {
+    "pot": {
+     "turned": 1
+    }
+   },
+   "run": 0.2,
+   "lit": {
+    "led1": true,
+    "led2": true,
+    "led3": true,
+    "led4": true,
+    "led5": true,
+    "led6": true
+   }
+  }
+ ]
+}

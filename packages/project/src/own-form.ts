@@ -39,7 +39,7 @@ export function chipName(name: string, taken: Iterable<string> = []): string {
   for (let i = 2; ; i++) if (!used.has(`${plain}-${i}`)) return `${plain}-${i}`;
 }
 
-const COLORS = ['black', 'blue', 'green', 'red', 'white', 'purple', 'teal'] as const;
+const COLORS = ['black', 'blue', 'green', 'red', 'white', 'purple', 'teal', 'tan'] as const;
 const LOOKS = ['board', 'dip', 'picture'] as const;
 const SIDES = ['left', 'right', 'top', 'bottom'] as const;
 

@@ -1,0 +1,53 @@
+{
+  "format": 1,
+  "id": "generic/mq-9-sensor",
+  "kind": "part",
+  "brand": "Generic",
+  "name": "MQ-9 gas sensor",
+  "title": {"tr": "CO ve metan algılayıcı, kartsız (MQ-9)", "en": "Sensor for CO and methane without a board (MQ-9)"},
+  "category": "sensor",
+  "summary": {"tr": "MQ-9'un modülsüz hali, altı bacaklı. Isıtıcısı 1,4 V'tayken karbonmonoksiti, 5 V'tayken metanı ölçer; bunu ancak ısıtıcıyı kendin yönetirsen yapabilirsin. Yalnız öğrenmek içindir: evde belgeli bir alarm kullan.", "en": "The MQ-9 without a module, with six legs. With 1.4 V at its heater it measures carbon monoxide, with 5 V methane; you can only do that when you control the heater yourself. It is only for learning: at home use a certified alarm."},
+  "aliases": ["MQ-9", "MQ9", "MQ-9B", "carbon monoxide", "karbonmonoksit", "CO", "metan", "methane", "LPG", "gaz sensörü", "gas sensor", "heater", "ısıtıcı"],
+  "size": [23.5, 18],
+  "pins": [
+    {"id": "A1", "label": "A", "at": [0.3, 3.92], "kind": "passive", "style": "lead", "side": "left", "notes": [{"level": "info", "text": {"tr": "Algılayıcının bir ucu, 5 V'a bağlanır. İki A bacağı içeride birdir, biri yeter.", "en": "One end of the sensing part, it goes to 5 V. The two legs A are one inside, one of them is enough."}, "source": "hanwei"}]},
+    {"id": "H1", "label": "H", "at": [0.3, 9], "kind": "passive", "style": "lead", "side": "left", "functions": ["HEATER"], "notes": [{"level": "danger", "text": {"tr": "Isıtıcının bir ucu. 5 V'ta yaklaşık 170 mA çeker; kartın pinine bağlama, pin bozulur. Araya transistör koy.", "en": "One end of the heater. At 5 V it takes about 170 mA; do not connect it to a pin of the board, the pin would break. Put a transistor in between."}, "source": "manual"}]},
+    {"id": "A2", "label": "A", "at": [0.3, 14.08], "kind": "passive", "style": "lead", "side": "left", "optional": true, "notes": [{"level": "info", "text": {"tr": "A1 ile aynı uçtur, boş kalabilir.", "en": "The same end as A1, it can stay free."}, "source": "hanwei"}]},
+    {"id": "B1", "label": "B", "at": [23.2, 3.92], "kind": "passive", "style": "lead", "side": "right", "notes": [{"level": "info", "text": {"tr": "Algılayıcının öteki ucu. Buradan 10 kΩ ile GND'ye gidilir ve gerilim burada ölçülür. İki B bacağı içeride birdir.", "en": "The other end of the sensing part. From here 10 kΩ lead to GND, and the voltage is measured here. The two legs B are one inside."}, "source": "hanwei"}]},
+    {"id": "H2", "label": "H", "at": [23.2, 9], "kind": "passive", "style": "lead", "side": "right", "functions": ["HEATER"], "notes": [{"level": "info", "text": {"tr": "Isıtıcının öteki ucu. İki uç aynıdır, yönü yoktur.", "en": "The other end of the heater. Both ends are the same, there is no direction."}, "source": "manual"}]},
+    {"id": "B2", "label": "B", "at": [23.2, 14.08], "kind": "passive", "style": "lead", "side": "right", "optional": true, "notes": [{"level": "info", "text": {"tr": "B1 ile aynı uçtur, boş kalabilir.", "en": "The same end as B1, it can stay free."}, "source": "hanwei"}]}
+  ],
+  "drawing": [
+    {"use": "leg", "at": [3.8, 3.92], "to": [-3.5, 0], "width": 0.9},
+    {"use": "leg", "at": [3.8, 9], "to": [-3.5, 0], "width": 0.9},
+    {"use": "leg", "at": [3.8, 14.08], "to": [-3.5, 0], "width": 0.9},
+    {"use": "leg", "at": [19.7, 3.92], "to": [3.5, 0], "width": 0.9},
+    {"use": "leg", "at": [19.7, 9], "to": [3.5, 0], "width": 0.9},
+    {"use": "leg", "at": [19.7, 14.08], "to": [3.5, 0], "width": 0.9},
+    {"use": "disc", "at": [11.75, 9], "d": 18, "tone": "#c9cdd0", "height": 7, "material": "metal"},
+    {"use": "can", "id": "sensor", "at": [11.75, 9], "d": 14.6, "height": 16.5, "mesh": true, "title": {"tr": "MQ-9 algılayıcı", "en": "MQ-9 sensor"}, "info": {"tr": "Çelik kafesin içinde ısıtılan kalay oksit vardır. Gaz gelince direnci düşer. Çalışırken ısınması normaldir, dokunma.", "en": "Inside the steel mesh there is heated tin oxide. Its resistance falls when gas arrives. It is normal that it gets warm while working; do not touch it."}},
+    {"use": "disc", "at": [11.75, 9], "d": 12.7, "tone": "#7f858b", "height": 16.55, "material": "steel"},
+    {"use": "silk-path", "at": [11.75, 9], "w": 13.8, "h": 13.8, "width": 0.2, "color": "#c6cbcf", "d": "M-5.6 -2.54V2.54M-2.54 -5.6H2.54M-4.9 -3.72V3.72M-3.72 -4.9H3.72M-4.2 -4.49V4.49M-4.49 -4.2H4.49M-3.5 -5.06V5.06M-5.06 -3.5H5.06M-2.8 -5.48V5.48M-5.48 -2.8H5.48M-2.1 -5.78V5.78M-5.78 -2.1H5.78M-1.4 -5.99V5.99M-5.99 -1.4H5.99M-0.7 -6.11V6.11M-6.11 -0.7H6.11M0 -6.15V6.15M-6.15 0H6.15M0.7 -6.11V6.11M-6.11 0.7H6.11M1.4 -5.99V5.99M-5.99 1.4H5.99M2.1 -5.78V5.78M-5.78 2.1H5.78M2.8 -5.48V5.48M-5.48 2.8H5.48M3.5 -5.06V5.06M-5.06 3.5H5.06M4.2 -4.49V4.49M-4.49 4.2H4.49M4.9 -3.72V3.72M-3.72 4.9H3.72M5.6 -2.54V2.54M-2.54 5.6H2.54"}
+  ],
+  "limits": {
+    "voltsMax": {"value": 10, "source": "manual", "where": "Table 1, loop voltage up to 10 V DC", "when": {"tr": "A ile B arasında. Isıtıcı (H) için değil: o en çok 5,1 V ister.", "en": "Between A and B. Not for the heater (H): that one wants 5.1 V at most."}},
+    "coilOhms": {"value": 29, "source": "manual", "where": "Table 1, heater resistance 29 Ω ± 3 Ω at room temperature; the Hanwei sheet names 33 Ω ± 5 %", "when": {"tr": "Isıtıcının (H) direnci. 5 V'ta 172 mA eder.", "en": "The resistance of the heater (H). That makes 172 mA at 5 V."}}
+  },
+  "senses": [
+    {"id": "gas", "start": 10}
+  ],
+  "works": {"as": "gas-cell", "pins": {"heat": ["H1", "H2"], "one": ["A1", "A2"], "other": ["B1", "B2"]}, "ohms": 29, "cell": {"of": "gas", "kiloohms": [[10, 54.6], [50, 4.35], [100, 2.42], [150, 1.56], [200, 1.03], [300, 0.7], [500, 0.46]], "volts": 1.4, "cleans": [5, 8], "seconds": 12}, "source": "manual", "where": "Fig. 5, voltage at 4.7 kΩ in CO of 50 to 500 ppm, worked over to kiloohms with Rs = RL (Vc / V - 1); Fig. 6 for clean air. Heater: table 1. The 1.4 V and the times of 60 s and 90 s: Hanwei sheet, page 1. The 8 kΩ at 5 V and the 12 s for warming and cooling are examples, no sheet has them"},
+  "guide": [
+    {"text": {"tr": "A1'i 5 V'a bağla. B1'den 10 kΩ ile GND'ye git ve B1'i kartın analog pinine de bağla. ESP32 ya da Pico'da gerilimi iki dirençle böl.", "en": "Connect A1 to 5 V. Lead B1 to GND through 10 kΩ and connect B1 to an analog pin of the board too. On an ESP32 or a Pico divide the voltage with two resistors."}, "pins": ["A1", "B1"]},
+    {"text": {"tr": "Isıtıcı için H1'i 5 V'a, H2'yi bir transistörün (örneğin IRLZ44N) D bacağına bağla; S bacağı GND'ye, G bacağı PWM pinine gider.", "en": "For the heater connect H1 to 5 V and H2 to leg D of a transistor (an IRLZ44N for example); leg S goes to GND and leg G to a PWM pin."}, "pins": ["H1", "H2"]},
+    {"text": {"tr": "60 saniye analogWrite(pin, 255) ver, sonra 90 saniye analogWrite(pin, 20). Saniyede yüzlerce kez açılıp kapanan 5 V, yüzde 8 açık kalınca 1,4 V kadar ısıtır.", "en": "Give analogWrite(pin, 255) for 60 seconds, then analogWrite(pin, 20) for 90 seconds. 5 V that is switched hundreds of times a second warms as much as 1.4 V when it is on for 8 percent of the time."}},
+    {"text": {"tr": "CO'yu yalnız 90 saniyelik soğuk bölümün sonunda oku. 5 V'taki bölüm algılayıcıyı temizler; gerçek parçada o bölümün sonundaki sayı metan gibi yanıcı gazları gösterir, burada ise yalnız CO hesaplanır.", "en": "Read the CO only at the end of the cooler 90 seconds. The part with 5 V cleans the sensor; on the real part the number at its end tells of burning gases such as methane, but here only CO is calculated."}},
+    {"text": {"tr": "CO üretmeye çalışma: kapalı yerde ateş yakmak ya da motor çalıştırmak öldürebilir. Burada gaz kaydırıcısıyla denemek yeter.", "en": "Do not try to make CO: a fire or a running engine in a closed room can kill. Trying it here with the gas slider is enough."}}
+  ],
+  "sources": [
+    {"id": "manual", "title": "MQ-9B Semiconductor Sensor for Carbon Monoxide, manual version 1.4, Zhengzhou Winsen Electronics Technology (copy at SparkFun)", "url": "https://cdn.sparkfun.com/assets/d/f/5/e/2/MQ-9B_Ver1.4__-_Manual.pdf", "accessed": "2027-01-02"},
+    {"id": "hanwei", "title": "MQ-9 gas sensor technical data, Hanwei Electronics (copy at Seeed Studio)", "url": "https://files.seeedstudio.com/wiki/Grove-Gas_Sensor-MQ9/res/MQ-9.pdf", "accessed": "2027-01-02"}
+  ],
+  "drawingSource": "Hanwei sheet, page 2, first drawing: ring 19 mm, 23 mm high with the legs, six legs of 1 mm on a circle of 9.5 mm, 45 degrees apart. The mesh is 14.6 mm wide as on the finished MQ-9 module. The legs of the real part point down and are about 8 mm long; they are drawn bent outwards to the holes of a breadboard and longer. Drawn from scratch.",
+  "review": {"state": "checked", "date": "2027-01-02", "open": "The maker wants a new sensor to run for 48 hours before it is used. What it shows with 5 V at the heater, and how fast it warms and cools, is in no sheet; the values here are examples that only show that one has to wait. Only the curve for carbon monoxide is calculated. The sheets name 1.4 V (Hanwei) and 1.5 V (Winsen) for the cool phase, both ± 0.1 V. Plastic caps are usual as well."}
+}

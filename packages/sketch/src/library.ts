@@ -1,4 +1,4 @@
-import type { Chip, Native } from './machine.ts';
+import type { Chip, Machine, Native } from './machine.ts';
 import { ANY, FLASH, STRING, type Type } from './types.ts';
 
 /** Functions by how they are written: `int analogRead(uint8_t pin)`. */
@@ -10,7 +10,11 @@ export interface LibClass {
   /** Among them operators: `DateTime operator+(TimeSpan span)`. */
   methods: Functions;
   /** Values that a program reads without brackets: `uint16_t command`. They cannot be set. */
-  fields?: Record<string, (self: never) => unknown>;
+  fields?: Record<string, (self: never, m: Machine) => unknown>;
+  /** More general classes of the same library: where one of them is asked for, an object of this one will do. */
+  is?: readonly string[];
+  /** Programs build classes of their own on it. Nothing of the library calls a function that such a class writes anew. */
+  base?: true;
 }
 
 /** What a header brings. */
@@ -35,8 +39,8 @@ export interface Library {
   instead?: Partial<Record<Chip['family'], string>>;
   /** The same for single boards, by a macro of theirs. It comes before the family. The own name of the header: this board has it. */
   insteadOn?: Record<string, string>;
-  /** Why a board cannot use it, by the macros of the board. */
-  lacks?: (macros: Record<string, string>) => { tr: string; en: string } | undefined;
+  /** Why a board cannot use it, by the macros of the board. `before`: the headers that stand above it. */
+  lacks?: (macros: Record<string, string>, before?: ReadonlySet<string>) => { tr: string; en: string } | undefined;
   /** For the core of a board: names that bring a header along, because `Arduino.h` includes it there. */
   homes?: Record<string, string>;
 }

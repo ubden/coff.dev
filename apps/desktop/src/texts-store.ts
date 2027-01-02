@@ -21,6 +21,8 @@ export const STORE = {
   many: t('Yalnız ilk 200 dosya görünüyor.', 'Only the first 200 files are shown.'),
   noText: t('Bu dosya yazı değil. İlk baytları:', 'This file is not a text. Its first bytes:'),
   memory: t('Bellekteki baytlar', 'Bytes in the memory'),
+  card: t('Karttaki baytlar', 'Bytes on the card'),
+  cardHint: t('Her blok 16 bayttır, yani iki satır. Blok 0 kartın numarasıyla başlar, 3. blok o bölümün anahtarlarını tutar.', 'Each block has 16 bytes, which are two lines. Block 0 begins with the number of the card, block 3 holds the keys of that part.'),
   memoryHint: t('Hiç yazılmamış yerlerde FF durur.', 'A place that was never written holds FF.'),
   showMore: t('Daha çok göster', 'Show more'),
   moreBytes: t('Yalnız ilk 512 bayt görünüyor.', 'Only the first 512 bytes are shown.'),

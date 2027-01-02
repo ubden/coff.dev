@@ -1,0 +1,188 @@
+{
+ "id": "heart-on-the-board",
+ "order": 931,
+ "minutes": 15,
+ "topic": "displays",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Karttaki kalp",
+  "en": "A heart on the board"
+ },
+ "summary": {
+  "tr": "Uno R4 WiFi'nin kendi üstündeki 96 ışıkta bir kalp atar. Düğmeye basınca hızlanır.",
+  "en": "A heart beats on the 96 lights that the Uno R4 WiFi carries itself. A button makes it race."
+ },
+ "project": {
+  "format": 1,
+  "name": "A heart on the board",
+  "items": [
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r4-wifi",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "button",
+    "item": "generic/push-button-6mm",
+    "at": [
+     120.51,
+     22.49
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "uno",
+     "D2"
+    ],
+    "to": [
+     "bb",
+     "a12"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "a14"
+    ],
+    "to": [
+     "bb",
+     "L-11"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "uno",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Işıklar zaten kartta",
+    "en": "The lights are already there"
+   },
+   "text": {
+    "tr": "Uno R4 WiFi'nin üstünde 8 satır ve 12 sütun küçük kırmızı LED var. Kablo istemezler, Arduino_LED_Matrix.h kütüphanesi kart paketiyle birlikte gelir.",
+    "en": "The Uno R4 WiFi carries small red LEDs in 8 rows and 12 columns. They need no wires, and the library Arduino_LED_Matrix.h comes with the package of the board."
+   }
+  },
+  {
+   "title": {
+    "tr": "Resmi 1 ile çiz",
+    "en": "Draw with ones"
+   },
+   "text": {
+    "tr": "Programdaki her sayı bir ışıktır: 1 yanar, 0 söner. Sayıları kareli kâğıt gibi kullan, kalbin yerine kendi resmini yaz.",
+    "en": "Each number in the program is a light: 1 is on, 0 is off. Use them like squared paper and write a picture of your own in place of the heart."
+   }
+  },
+  {
+   "title": {
+    "tr": "Düğmeyi bağla",
+    "en": "Connect the button"
+   },
+   "text": {
+    "tr": "Düğme D2 ile GND arasındadır. Basılı tutunca iki atış arasındaki bekleme 0,7 saniyeden 0,2 saniyeye iner.",
+    "en": "The button sits between D2 and GND. While you hold it, the rest between two beats shrinks from 0.7 to 0.2 seconds."
+   },
+   "pins": [
+    [
+     "button",
+     "1"
+    ],
+    [
+     "uno",
+     "D2"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include \"Arduino_LED_Matrix.h\"\n\nArduinoLEDMatrix matrix;\n\nbyte big[8][12] = {\n  {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},\n  {0, 0, 0, 1, 1, 0, 1, 1, 0, 0, 0, 0},\n  {0, 0, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0},\n  {0, 0, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0},\n  {0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0},\n  {0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0},\n  {0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0},\n  {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}\n};\nbyte little[8][12] = {\n  {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},\n  {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},\n  {0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0},\n  {0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0},\n  {0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0},\n  {0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0},\n  {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},\n  {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}\n};\n\nint beats = 0;\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(2, INPUT_PULLUP);\n  matrix.begin();\n}\n\nvoid loop() {\n  matrix.renderBitmap(big, 8, 12);\n  delay(150);\n  matrix.renderBitmap(little, 8, 12);\n  delay(digitalRead(2) == LOW ? 200 : 700);  // düğme basılıyken az bekle\n  beats++;\n  Serial.print(\"Atış: \");\n  Serial.println(beats);\n}\n",
+  "en": "#include \"Arduino_LED_Matrix.h\"\n\nArduinoLEDMatrix matrix;\n\nbyte big[8][12] = {\n  {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},\n  {0, 0, 0, 1, 1, 0, 1, 1, 0, 0, 0, 0},\n  {0, 0, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0},\n  {0, 0, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0},\n  {0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0},\n  {0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0},\n  {0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0},\n  {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}\n};\nbyte little[8][12] = {\n  {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},\n  {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},\n  {0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0},\n  {0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0},\n  {0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0},\n  {0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0},\n  {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},\n  {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}\n};\n\nint beats = 0;\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(2, INPUT_PULLUP);\n  matrix.begin();\n}\n\nvoid loop() {\n  matrix.renderBitmap(big, 8, 12);\n  delay(150);\n  matrix.renderBitmap(little, 8, 12);\n  delay(digitalRead(2) == LOW ? 200 : 700);  // a short rest while the button is pressed\n  beats++;\n  Serial.print(\"Beats: \");\n  Serial.println(beats);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Kalp dursun istersen ne yaparsın?",
+    "en": "What do you do to make the heart stand still?"
+   },
+   "answer": {
+    "tr": "loop içindekileri silip setup'ın sonuna matrix.renderBitmap(big, 8, 12); yazarsın. Kütüphane son resmi göstermeye kendi devam eder.",
+    "en": "Empty the loop and write matrix.renderBitmap(big, 8, 12); at the end of setup. The library goes on showing the last picture by itself."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.1,
+   "shown": {
+    "uno": [
+     "............",
+     "...##.##....",
+     "..#######...",
+     "..#######...",
+     "...#####....",
+     "....###.....",
+     ".....#......",
+     "............"
+    ]
+   }
+  },
+  {
+   "run": 0.3,
+   "shown": {
+    "uno": [
+     "............",
+     "............",
+     "....#.#.....",
+     "...#####....",
+     "....###.....",
+     ".....#......",
+     "............",
+     "............"
+    ]
+   }
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 3,
+   "said": "Beats: 8",
+   "unsaid": "Beats: 9"
+  }
+ ]
+}

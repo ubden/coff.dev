@@ -328,8 +328,8 @@
     "en": "Try it at high speed"
    },
    "text": {
-    "tr": "SPEED 300 iken bir saniye 5 dakika sayılır. Sensöre tıkla ve gazı 100 yap: depo saniyede %20 dolar, 5 saniyede alarm çalar. Gazı geri al: alarm hemen susmaz, çünkü kan da hemen temizlenmez.",
-    "en": "With SPEED 300 one second counts as 5 minutes. Click the sensor and set the gas to 100: the tank fills by 20 % a second and the alarm sounds after 5 seconds. Take the gas away: the alarm does not stop at once, because the blood is not clean at once either."
+    "tr": "SPEED 300 iken bir saniye 5 dakika sayılır. Sensöre tıkla, ısınmasını atla ve gazı 100 yap: depo saniyede %20 dolar, 5 saniyede alarm çalar. Gazı geri al: alarm hemen susmaz, çünkü kan da hemen temizlenmez.",
+    "en": "With SPEED 300 one second counts as 5 minutes. Click the sensor, skip its warm-up and set the gas to 100: the tank fills by 20 % a second and the alarm sounds after 5 seconds. Take the gas away: the alarm does not stop at once, because the blood is not clean at once either."
    },
    "pins": [
     [
@@ -389,6 +389,11 @@
  ],
  "check": [
   {
+   "hold": {
+    "sensor": {
+     "warm": true
+    }
+   },
    "run": 1.5,
    "shows": {
     "lcd": [

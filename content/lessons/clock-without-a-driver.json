@@ -1,0 +1,619 @@
+{
+ "id": "clock-without-a-driver",
+ "order": 927,
+ "minutes": 60,
+ "topic": "displays",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Sürücüsüz saat",
+  "en": "A clock without a driver"
+ },
+ "summary": {
+  "tr": "Dört haneli saat göstergesi doğrudan kartın pinlerinde. İki düğmeyle saati ayarla.",
+  "en": "A clock display with four digits right on the pins of the board. Two buttons set the time."
+ },
+ "project": {
+  "format": 1,
+  "name": "A clock without a driver",
+  "items": [
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "ra",
+    "item": "generic/resistor",
+    "at": [
+     90.03,
+     26.62
+    ],
+    "rot": 270,
+    "props": {
+     "ohms": 1500
+    }
+   },
+   {
+    "uid": "rb",
+    "item": "generic/resistor",
+    "at": [
+     95.11,
+     26.62
+    ],
+    "rot": 270,
+    "props": {
+     "ohms": 1500
+    }
+   },
+   {
+    "uid": "rc",
+    "item": "generic/resistor",
+    "at": [
+     100.19,
+     26.62
+    ],
+    "rot": 270,
+    "props": {
+     "ohms": 1500
+    }
+   },
+   {
+    "uid": "rd",
+    "item": "generic/resistor",
+    "at": [
+     105.27,
+     26.62
+    ],
+    "rot": 270,
+    "props": {
+     "ohms": 1500
+    }
+   },
+   {
+    "uid": "re",
+    "item": "generic/resistor",
+    "at": [
+     110.35,
+     26.62
+    ],
+    "rot": 270,
+    "props": {
+     "ohms": 1500
+    }
+   },
+   {
+    "uid": "rf",
+    "item": "generic/resistor",
+    "at": [
+     115.43,
+     26.62
+    ],
+    "rot": 270,
+    "props": {
+     "ohms": 1500
+    }
+   },
+   {
+    "uid": "rg",
+    "item": "generic/resistor",
+    "at": [
+     120.51,
+     26.62
+    ],
+    "rot": 270,
+    "props": {
+     "ohms": 1500
+    }
+   },
+   {
+    "uid": "rdp",
+    "item": "generic/resistor",
+    "at": [
+     125.59,
+     26.62
+    ],
+    "rot": 270,
+    "props": {
+     "ohms": 1500
+    }
+   },
+   {
+    "uid": "hour",
+    "item": "generic/push-button-6mm",
+    "at": [
+     140.83,
+     22.49
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "minute",
+    "item": "generic/push-button-6mm",
+    "at": [
+     156.07,
+     22.49
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "clock",
+    "item": "kingbright/cc56-21",
+    "at": [
+     112.85,
+     -45.5
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "uno",
+     "D2"
+    ],
+    "to": [
+     "bb",
+     "a2"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "uno",
+     "D3"
+    ],
+    "to": [
+     "bb",
+     "a4"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "uno",
+     "D4"
+    ],
+    "to": [
+     "bb",
+     "a6"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "uno",
+     "D5"
+    ],
+    "to": [
+     "bb",
+     "a8"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "uno",
+     "D6"
+    ],
+    "to": [
+     "bb",
+     "a10"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "uno",
+     "D7"
+    ],
+    "to": [
+     "bb",
+     "a12"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "uno",
+     "D8"
+    ],
+    "to": [
+     "bb",
+     "a14"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "uno",
+     "D9"
+    ],
+    "to": [
+     "bb",
+     "a16"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "j2"
+    ],
+    "to": [
+     "clock",
+     "a"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "j4"
+    ],
+    "to": [
+     "clock",
+     "b"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "j6"
+    ],
+    "to": [
+     "clock",
+     "c"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "j8"
+    ],
+    "to": [
+     "clock",
+     "d"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "j10"
+    ],
+    "to": [
+     "clock",
+     "e"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "j12"
+    ],
+    "to": [
+     "clock",
+     "f"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "bb",
+     "j14"
+    ],
+    "to": [
+     "clock",
+     "g"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "bb",
+     "j16"
+    ],
+    "to": [
+     "clock",
+     "DP"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "uno",
+     "D10"
+    ],
+    "to": [
+     "clock",
+     "DIG1"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w18",
+    "from": [
+     "uno",
+     "D11"
+    ],
+    "to": [
+     "clock",
+     "DIG2"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w19",
+    "from": [
+     "uno",
+     "D12"
+    ],
+    "to": [
+     "clock",
+     "DIG3"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w20",
+    "from": [
+     "uno",
+     "D13"
+    ],
+    "to": [
+     "clock",
+     "DIG4"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w21",
+    "from": [
+     "uno",
+     "A0"
+    ],
+    "to": [
+     "bb",
+     "a20"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w22",
+    "from": [
+     "uno",
+     "A1"
+    ],
+    "to": [
+     "bb",
+     "a26"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w23",
+    "from": [
+     "bb",
+     "a22"
+    ],
+    "to": [
+     "bb",
+     "L-18"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w24",
+    "from": [
+     "bb",
+     "a28"
+    ],
+    "to": [
+     "bb",
+     "L-23"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w25",
+    "from": [
+     "uno",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Saat göstergesini tak",
+    "en": "Put in the clock display"
+   },
+   "text": {
+    "tr": "Dört rakamın aynı harfli çubukları içeride birleşir. Bu yüzden 30 ışık için 12 bacak yeter. Ortadaki iki nokta DP bacağındadır: üsttekinin ortak ucu DIG3, alttakinin ortak ucu DIG4.",
+    "en": "Inside, the bars with the same letter are joined, so 12 legs are enough for 30 lights. The two dots in the middle hang on leg DP: the common end of one is DIG3, that of the other DIG4."
+   },
+   "pins": [
+    [
+     "clock",
+     "DP"
+    ],
+    [
+     "clock",
+     "DIG3"
+    ],
+    [
+     "clock",
+     "DIG4"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Sekiz direnç",
+    "en": "Eight resistors"
+   },
+   "text": {
+    "tr": "Her harfin ve DP'nin önünde 1,5 kΩ var. Bir çubuktan 2 mA geçer. Sekizi birden yanınca DIG ucuna bağlı pine 16 mA akar; Uno'nun pini 20 mA'e kadar rahattır.",
+    "en": "There is 1.5 kΩ in front of each letter and of DP. Each bar gets 2 mA. When all eight are on, 16 mA flows into the pin at the DIG leg, and a pin of the Uno is fine with up to 20 mA."
+   },
+   "pins": [
+    [
+     "clock",
+     "DIG1"
+    ],
+    [
+     "uno",
+     "D10"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "SevSeg rakamları gezer",
+    "en": "SevSeg goes round the digits"
+   },
+   "text": {
+    "tr": "SevSeg kütüphanesi (Dean Reading) her refreshDisplay() satırında sıradaki çubuklara geçer. Bu satır çok sık çalışmalıdır. Programa delay(500) yazarsan rakamlar tek tek yanıp söner.",
+    "en": "The library SevSeg by Dean Reading goes on to the next bars at each refreshDisplay(). That line has to run very often. Write delay(500) into the program and the digits blink one by one."
+   }
+  },
+  {
+   "title": {
+    "tr": "Saati ayarla",
+    "en": "Set the time"
+   },
+   "text": {
+    "tr": "Soldaki düğme saati, sağdaki dakikayı bir artırır. İki nokta her saniye yanıp söner, böylece saatin yürüdüğünü görürsün.",
+    "en": "The left button adds an hour, the right one a minute. The two dots blink every second, so you can see that the clock is going."
+   },
+   "pins": [
+    [
+     "hour",
+     "1"
+    ],
+    [
+     "minute",
+     "1"
+    ],
+    [
+     "uno",
+     "A0"
+    ],
+    [
+     "uno",
+     "A1"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <SevSeg.h>\n\nSevSeg display;\nbyte ends[] = {10, 11, 12, 13};            // dört rakamın ortak ucu\nbyte bars[] = {2, 3, 4, 5, 6, 7, 8, 9};    // a b c d e f g ve iki nokta\n\nconst int HOUR_BUTTON = A0;\nconst int MINUTE_BUTTON = A1;\n\nlong seconds = 12 * 3600L + 34 * 60 + 56;  // 12:34:56\nunsigned long last = 0;\nint before = 0;\n\nvoid setup() {\n  pinMode(HOUR_BUTTON, INPUT_PULLUP);\n  pinMode(MINUTE_BUTTON, INPUT_PULLUP);\n  display.begin(COMMON_CATHODE, 4, ends, bars, true);  // true: dirençler harflerin önünde\n}\n\nvoid loop() {\n  if (millis() - last >= 1000) {\n    last += 1000;\n    seconds++;\n  }\n\n  int pressed = digitalRead(HOUR_BUTTON) == LOW ? 60 : digitalRead(MINUTE_BUTTON) == LOW ? 1 : 0;\n  if (pressed != before) {\n    before = pressed;\n    seconds += pressed * 60L;\n  }\n  seconds %= 24 * 3600L;\n\n  int hours = seconds / 3600;\n  int minutes = seconds / 60 % 60;\n  char text[8];\n  // Yazılan her nokta iki noktadan birini yakar.\n  if (millis() - last < 500) sprintf(text, \"%02d%d.%d.\", hours, minutes / 10, minutes % 10);\n  else sprintf(text, \"%02d%02d\", hours, minutes);\n  display.setChars(text);\n  display.refreshDisplay();                // sıradaki rakama geç, hiç bekletme\n}\n",
+  "en": "#include <SevSeg.h>\n\nSevSeg display;\nbyte ends[] = {10, 11, 12, 13};            // common ends of the four digits\nbyte bars[] = {2, 3, 4, 5, 6, 7, 8, 9};    // a b c d e f g and the colon\n\nconst int HOUR_BUTTON = A0;\nconst int MINUTE_BUTTON = A1;\n\nlong seconds = 12 * 3600L + 34 * 60 + 56;  // 12:34:56\nunsigned long last = 0;\nint before = 0;\n\nvoid setup() {\n  pinMode(HOUR_BUTTON, INPUT_PULLUP);\n  pinMode(MINUTE_BUTTON, INPUT_PULLUP);\n  display.begin(COMMON_CATHODE, 4, ends, bars, true);  // true: the resistors are in front of the letters\n}\n\nvoid loop() {\n  if (millis() - last >= 1000) {\n    last += 1000;\n    seconds++;\n  }\n\n  int pressed = digitalRead(HOUR_BUTTON) == LOW ? 60 : digitalRead(MINUTE_BUTTON) == LOW ? 1 : 0;\n  if (pressed != before) {\n    before = pressed;\n    seconds += pressed * 60L;\n  }\n  seconds %= 24 * 3600L;\n\n  int hours = seconds / 3600;\n  int minutes = seconds / 60 % 60;\n  char text[8];\n  // Each point that is written lights one of the two dots.\n  if (millis() - last < 500) sprintf(text, \"%02d%d.%d.\", hours, minutes / 10, minutes % 10);\n  else sprintf(text, \"%02d%02d\", hours, minutes);\n  display.setChars(text);\n  display.refreshDisplay();                // go on to the next digit, never keep it waiting\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "On iki saatlik saat nasıl yapılır?",
+    "en": "How do you turn it into a 12 hour clock?"
+   },
+   "answer": {
+    "tr": "Göstermeden önce saati (hours + 11) % 12 + 1 ile değiştir: 0 yerine 12, 13 yerine 1 yazar.",
+    "en": "Change the hours before they are shown with (hours + 11) % 12 + 1: that writes 12 in place of 0 and 1 in place of 13."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.3,
+   "shown": {
+    "clock": "12:34"
+   }
+  },
+  {
+   "run": 0.4,
+   "shown": {
+    "clock": "1234"
+   }
+  },
+  {
+   "hold": {
+    "minute": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.4,
+   "shown": {
+    "clock": "12:35"
+   }
+  },
+  {
+   "hold": {
+    "minute": {}
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "hour": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1,
+   "shown": {
+    "clock": "13:35"
+   }
+  },
+  {
+   "hold": {
+    "hour": {}
+   },
+   "run": 3.1,
+   "shown": {
+    "clock": "13:36"
+   }
+  }
+ ]
+}

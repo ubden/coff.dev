@@ -10,9 +10,9 @@
   "aliases": ["DS1307", "DS1307+", "DS1307N", "RTC", "gerçek zamanlı saat", "real-time clock", "saat", "tarih", "clock", "calendar", "I2C", "Dallas", "Maxim", "DIP-8"],
   "size": [8.42, 10.16],
   "pins": [
-    {"id": "X1", "at": [0.4, 1.27], "kind": "passive", "style": "lead", "side": "left", "functions": ["32.768 kHz crystal"], "optional": true, "notes": [{"level": "caution", "text": {"tr": "Buraya 32,768 kHz'lik bir saat kristali gelir. Kristal 12,5 pF yük için olmalı; 16 MHz'lik kristal uymaz. Bu program kristalsiz de sayar, gerçek çip ise kristalsiz ilerlemez.", "en": "A watch crystal of 32.768 kHz goes here. It has to be one for a load of 12.5 pF; a 16 MHz crystal does not fit. This program counts without the crystal too, but a real chip stands still without one."}, "source": "datasheet"}]},
+    {"id": "X1", "at": [0.4, 1.27], "kind": "passive", "style": "lead", "side": "left", "functions": ["32.768 kHz crystal"], "optional": true, "notes": [{"level": "caution", "text": {"tr": "Buraya 32,768 kHz'lik bir saat kristali gelir. Kristal 12,5 pF yük için olmalı; 16 MHz'lik kristal uymaz. Kristal yoksa saat ilerlemez.", "en": "A watch crystal of 32.768 kHz goes here. It has to be one for a load of 12.5 pF; a 16 MHz crystal does not fit. Without the crystal the clock stands still."}, "source": "datasheet"}]},
     {"id": "X2", "at": [0.4, 3.81], "kind": "passive", "style": "lead", "side": "left", "functions": ["32.768 kHz crystal"], "optional": true, "notes": [{"level": "info", "text": {"tr": "Kristalin öbür bacağı. Kristali çipin dibine tak; uzun kabloda saat hızlı gidebilir.", "en": "The other leg of the crystal. Plug the crystal in right next to the chip; with long wires the clock may run fast."}, "source": "datasheet"}]},
-    {"id": "VBAT", "at": [0.4, 6.35], "kind": "passive", "style": "lead", "side": "left", "functions": ["3 V battery"], "optional": true, "notes": [{"level": "info", "text": {"tr": "3 V'luk düğme pilin artısı, CR2032 uygundur. 2 V ile 3,5 V arası olmalı; 5 V bağlama. Elektrik kesilince saat bu pille çalışır. Pil takmayacaksan bu bacağı GND'ye bağla. Bu programda pil hep takılı ve dolu sayılır.", "en": "The plus of a 3 V coin cell, a CR2032 fits. It has to be between 2 V and 3.5 V; do not connect 5 V. The clock lives from it while the supply is off. Without a battery connect this leg to GND. In this program the battery always counts as present and full."}, "source": "datasheet"}]},
+    {"id": "VBAT", "at": [0.4, 6.35], "kind": "passive", "style": "lead", "side": "left", "functions": ["3 V battery"], "optional": true, "notes": [{"level": "info", "text": {"tr": "3 V'luk düğme pilin artısı, CR2032 uygundur. 2 V ile 3,5 V arası olmalı; 5 V bağlama. Elektrik kesilince saat bu pille çalışır. Pil takmayacaksan bu bacağı GND'ye bağla; o zaman elektrik kesilince saati unutur.", "en": "The plus of a 3 V coin cell, a CR2032 fits. It has to be between 2 V and 3.5 V; do not connect 5 V. The clock lives from it while the supply is off. Without a battery connect this leg to GND; then it forgets the time when the supply goes off."}, "source": "datasheet"}]},
     {"id": "GND", "at": [0.4, 8.89], "kind": "ground", "style": "lead", "side": "left"},
     {"id": "SDA", "at": [8.02, 8.89], "kind": "io", "style": "lead", "side": "right", "functions": ["I2C SDA"], "limits": {"inputHighVoltsMin": {"value": 2.2, "source": "datasheet", "where": "page 2, Recommended DC Operating Conditions, logic 1, VIH min", "when": {"tr": "Bu yüzden 3,3 V'luk bir kartın sinyalini de tanır.", "en": "That is why it also understands the signal of a 3.3 V board."}}}, "notes": [{"level": "caution", "text": {"tr": "I2C veri hattı. Bu hatla VCC arasında bir direnç olmalı. Bağlı başka modülde yoksa 4,7 kΩ ekle.", "en": "The I2C data line. There must be a resistor between this line and VCC. If no other module on the line has one add 4.7 kΩ."}, "source": "datasheet"}]},
     {"id": "SCL", "at": [8.02, 6.35], "kind": "input", "style": "lead", "side": "right", "functions": ["I2C SCL"], "limits": {"inputHighVoltsMin": {"value": 2.2, "source": "datasheet", "where": "page 2, Recommended DC Operating Conditions, logic 1, VIH min", "when": {"tr": "Bu yüzden 3,3 V'luk bir kartın sinyalini de tanır.", "en": "That is why it also understands the signal of a 3.3 V board."}}}, "notes": [{"level": "info", "text": {"tr": "I2C saat hattı. Bu hatla VCC arasına da 4,7 kΩ gelir.", "en": "The I2C clock line. 4.7 kΩ between this line and VCC belong here too."}, "source": "datasheet"}]},
@@ -30,7 +30,7 @@
   "i2c": {"addresses": ["0x68"], "bare": true, "source": "datasheet"},
   "works": {
     "as": "ds1307",
-    "pins": {"out": "SQW"},
+    "pins": {"out": "SQW", "crystal": ["X1", "X2"], "battery": "VBAT"},
     "source": "datasheet",
     "where": "Page 7, RTC and RAM address map; page 8, timekeeper registers; page 9, control register; pages 10 to 13, I2C data bus"
   },
@@ -47,6 +47,6 @@
   "review": {
     "state": "checked",
     "date": "2027-01-01",
-    "open": "The maker's own sheet did not open; the copy of 2008 agrees with a later one of 3/15 in all values used here. The calculation runs without crystal and takes the battery as present. One or two minutes in a month is judged from usual crystals (20 to 50 millionths). The 4.7 kΩ and 100 nF are common practice."
+    "open": "The maker's own sheet did not open; the copy of 2008 agrees with a later one of 3/15 in all values used here. The battery does not get empty here. One or two minutes in a month is judged from usual crystals (20 to 50 millionths). The 4.7 kΩ and 100 nF are common practice."
   }
 }

@@ -66,7 +66,7 @@ The steps follow each other, and the circuit goes on running between them:
 | Field | Meaning |
 |---|---|
 | `name` | What the step is called in the report |
-| `hold` | What hands do from now on: `true` presses a button, `false` lets it go, `0` to `1` turns a knob, `{ "celsius": 30 }` changes what is around a sensor or moves the slider of a chip of your own, `{ "pressed": ["RESET"] }` holds a button of a board, `{ "touched": ["GPIO4"] }` puts a finger on a pin, `{ "stopped": true }`, `{ "paused": true }` and `{ "unplugged": true }` do that to one board while the others go on |
+| `hold` | What hands do from now on: `true` presses a button, `false` lets it go, `0` to `1` turns a knob, `{ "celsius": 30 }` changes what is around a sensor or moves the slider of a chip of your own, `{ "pressed": ["RESET"] }` holds a button of a board, `{ "touched": ["GPIO4"] }` puts a finger on a pin, `{ "fingers": [1, 3] }` holds two pads of a touch module, `{ "warm": true }` skips the time that a gas or motion sensor needs to warm up, `{ "stopped": true }`, `{ "paused": true }` and `{ "unplugged": true }` do that to one board while the others go on |
 | `clock` | The time that the internet and satellites tell, `"2026-10-25T06:59:50Z"`, in the first step |
 | `send` | Typed into the serial window |
 | `run` | Seconds that go by, 60 at most in a step |
@@ -81,6 +81,7 @@ The steps follow each other, and the circuit goes on running between them:
 | `degrees`, `rpm`, `sounds` | `{ "motor": [least, most] }`. `sounds` is in hertz; `false` stands for silence |
 | `pulled` | `{ "relay": true }`: the coil of a relay or a solenoid pulls |
 | `shows`, `hides` | Text on a display for letters; text that must not stand there |
+| `shown` | `{ "clock": "12:34", "matrix": ["..##..", ".#..#."] }`: digits made of bars, or the rows of a field of lights from the top, `#` for lit and `.` for dark |
 | `drawn`, `changed` | `{ "oled": [5, 40] }`: percent of the dots that are not the ground; displays with another picture than before |
 | `visit`, `page` | `{ "address": "http://192.168.1.100/" }`: a phone opens this address, and `page` stands in the answer. It is in the WiFi at home, or in the network of the first router on the desk, unless `network` and `password` name one that a board opened; `method` and `body` send a form |
 | `packets` | `"DNS"`, `"HTTP Asks for /led"`: packets that went over the WiFi since the last step, by their kind or by words as the [Network window](network.md) shows them |

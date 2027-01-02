@@ -360,8 +360,8 @@
     "en": "Go up, come down"
    },
    "text": {
-    "tr": "Alttaki sensörde harekete bas: ışıklar soldan sağa yanar. İkisi de 8 saniye boyunca kimseyi görmezse aynı sırayla söner. Sonra üsttekiyle başla: bu kez sağdan sola yanar.",
-    "en": "Give the lower sensor some movement: the lights come on from left to right. When both have seen nobody for 8 seconds, they go out in the same order. Then start at the top and they run from right to left."
+    "tr": "Sensörler açılınca 15 saniye ısınır, sensörü seçip bunu atlayabilirsin. Alttaki sensörde harekete bas: ışıklar soldan sağa yanar. İkisi de 8 saniye boyunca kimseyi görmezse aynı sırayla söner. Sonra üsttekiyle başla: bu kez sağdan sola yanar.",
+    "en": "The sensors need 15 seconds to warm up; select one to skip that. Give the lower sensor some movement: the lights come on from left to right. When both have seen nobody for 8 seconds, they go out in the same order. Then start at the top and they run from right to left."
    },
    "pins": [
     [
@@ -395,11 +395,13 @@
   {
    "hold": {
     "low": {
+     "warm": true,
      "sense": {
       "motion": 0
      }
     },
     "high": {
+     "warm": true,
      "sense": {
       "motion": 0
      }

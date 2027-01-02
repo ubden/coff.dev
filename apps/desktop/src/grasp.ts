@@ -1,13 +1,15 @@
-import { KNOB_DEGREES, type Item, type Point, type SenseName } from '@coff/catalog';
+import { KNOB_DEGREES, SENSES, type Item, type SenseKind, type Point, type SenseName } from '@coff/catalog';
 import type { DeskEvents, Held } from '@coff/canvas';
 import { onGrip, pressed, type AllHands, type Grip, type Hands, type Items } from '@coff/project';
-import { withContact, withHands, withPressed, withTouched } from './power.ts';
+import { fieldsOf, withContact, withField, withHands, withPressed, withTouched } from './power.ts';
 import type { Run } from './run.ts';
 
 /** From one notch of an encoder to the next: 20 of them are a full turn. */
 export const NOTCH_DEGREES = 18;
 /** Milliseconds a button stays down at least. A quick click would be over before a slow program looks at it. */
 const LEAST = 90;
+/** A finger that rests on a field of a touch sensor for so many milliseconds stays there, because a touch screen has no Shift key. */
+export const LASTING = 700;
 /** A stick or a knob that stands still this long under the finger is pressed. */
 const REST = 400;
 
@@ -22,6 +24,8 @@ interface Grasped {
   at: Point;
   /** What it presses should stay down when the hand is gone. */
   keep: boolean;
+  /** It is a finger on a touch screen. */
+  finger?: boolean | undefined;
   hands: AllHands;
   setHands: SetHands;
 }
@@ -29,10 +33,10 @@ interface Grasped {
 /** What the desk calls when a hand takes hold of something. */
 export const holdWith =
   (run: Run | null, items: Items, hands: AllHands, setHands: SetHands): NonNullable<DeskEvents['hold']> =>
-  (uid, grip, at, keep) => {
+  (uid, grip, at, keep, finger) => {
     const placed = run?.project.items.find((i) => i.uid === uid);
     const item = placed && items.get(placed.item);
-    return run && item ? grasp({ run, uid, item, grip, at, keep, hands, setHands }) : NOTHING;
+    return run && item ? grasp({ run, uid, item, grip, at, keep, finger, hands, setHands }) : NOTHING;
   };
 
 const NOTHING: Held = { move: () => undefined, up: () => undefined };
@@ -43,13 +47,13 @@ const clamp = (v: number, least: number, most: number): number => Math.max(least
 const way = (degrees: number): number => ((((degrees + 180) % 360) + 360) % 360) - 180;
 
 /** A hand on a button, a knob, a stick or a display in the drawing. */
-export function grasp({ run, uid, item, grip, at, keep, hands, setHands }: Grasped): Held {
+export function grasp({ run, uid, item, grip, at, keep, finger, hands, setHands }: Grasped): Held {
   const mine = hands.get(uid);
   const change = (next: (mine: Hands | undefined) => Partial<Hands>) => setHands((all) => withHands(all, uid, next(all.get(uid))));
   const senses = (values: Partial<Record<SenseName, number>>) => change((h) => ({ sense: { ...h?.sense, ...values } }));
 
   /** Down now, up when the hand lets go. With `keep`, or while the time stands still, it stays; the next click frees it. */
-  const press = (was: boolean, set: (down: boolean) => void): Held => {
+  const press = (was: boolean, set: (down: boolean) => void, lasts = Infinity): Held => {
     const since = performance.now();
     if (was) {
       set(false);
@@ -57,7 +61,13 @@ export function grasp({ run, uid, item, grip, at, keep, hands, setHands }: Grasp
     }
     set(true);
     if (keep || run.paused) return NOTHING;
-    return { move: () => undefined, up: () => void setTimeout(() => set(false), LEAST - (performance.now() - since)) };
+    return {
+      move: () => undefined,
+      up: () => {
+        const held = performance.now() - since;
+        if (held < lasts) setTimeout(() => set(false), LEAST - held);
+      },
+    };
   };
   const contact = (i: number) => press(!!mine?.closed?.includes(i), (down) => setHands((all) => withContact(all, uid, i, down)));
   /** The button under a stick or a knob: a click presses it, and so does a hand that does not move. */
@@ -89,6 +99,8 @@ export function grasp({ run, uid, item, grip, at, keep, hands, setHands }: Grasp
       return NOTHING;
     case 'feel': {
       const level = grip.level ?? 1;
+      const kind: SenseKind = SENSES[grip.sense!];
+      if (kind.several) return press(fieldsOf(mine, grip.sense!).includes(level), (down) => setHands((all) => withField(all, uid, grip.sense!, level, down)), finger ? LASTING : Infinity);
       return press(mine?.sense?.[grip.sense!] === level, (down) => senses({ [grip.sense!]: down ? level : 0 }));
     }
     case 'reset':

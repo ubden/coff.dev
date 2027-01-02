@@ -35,7 +35,8 @@
   "limits": {
     "supplyVoltsMin": {"value": 2.7, "source": "product", "where": "Features and specifications, minimum start-up voltage 2.7 V, afterwards down to 1.3 V", "when": {"tr": "Çalışmaya başlamak için. Sonra 1,3 V'a kadar sürdürür.", "en": "To start. Afterwards it goes on down to 1.3 V."}},
     "supplyVoltsMax": {"value": 16, "source": "product", "where": "Features and specifications, input voltage 1.3 V to 16 V; a higher input than output passes through", "when": {"tr": "Modül için üst sınır. 5 V'tan sonrası çıkışa geçer, bu yüzden 5 V'un altında kal.", "en": "The upper edge for the module. Anything above 5 V reaches the output, so stay below 5 V."}},
-    "railMilliampsMax": {"value": 1100, "source": "product", "where": "Maximum continuous output current, graph, curve for 5 V: about 1.1 A at 3.7 V input, 0.7 A at 2.7 V", "when": {"tr": "Girişte 3,7 V varken, uzun süre, yaklaşık. 2,7 V'ta yaklaşık 700 mA.", "en": "With 3.7 V at the input, for a long time, about. With 2.7 V about 700 mA."}}
+    "railMilliampsMax": {"value": 1100, "source": "product", "where": "Maximum continuous output current, graph, curve for 5 V: about 1.1 A at 3.7 V input, 0.7 A at 2.7 V", "when": {"tr": "Girişte 3,7 V varken, uzun süre, yaklaşık. 2,7 V'ta yaklaşık 700 mA.", "en": "With 3.7 V at the input, for a long time, about. With 2.7 V about 700 mA."}},
+    "efficiencyPercent": {"value": 90, "source": "product", "where": "Description: typical efficiency 85 to 95 %", "when": {"tr": "Sayfa %85 ile %95 arasını yazar, bu değer ortasıdır. Çok küçük akımda verim düşer.", "en": "The page names 85 to 95 %, this value is the middle. With a very small current it is less."}}
   },
   "guide": [
     {"text": {"tr": "Lityum pilin artısını VIN'e, eksisini GND'ye bağla. Ters bağlama, koruma yoktur.", "en": "Connect the plus of the lithium cell to VIN and the minus to GND. Do not swap them, there is no protection."}, "pins": ["VIN", "GND"]},
@@ -51,7 +52,7 @@
   "drawingSource": "Board 0.32 x 0.515 inch, holes and the places of all parts: Pololu dimension diagram. Colours: photos on the product page. Drawn from scratch, without the logo; the names of the pins are printed on the underside.",
   "review": {
     "state": "checked",
-    "date": "2027-01-01",
+    "date": "2027-01-02",
     "open": "The calculation knows one lowest voltage only, so it already stops somewhat below 2.7 V, while the real module goes on to 1.3 V once it runs. The largest output current is read off a graph and falls with the voltage of the battery; the calculation warns only above 1.1 A."
   }
 }

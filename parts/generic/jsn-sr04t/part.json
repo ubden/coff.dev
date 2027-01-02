@@ -96,15 +96,14 @@
     "supplyVoltsMax": {"value": 5.5, "source": "proto", "where": "Technical specifications, operating ratings 3.0 - 5.5 V (5 V recommended)", "when": {"tr": "Çalışma aralığının üst ucu.", "en": "Upper end of the working range."}},
     "supplyMilliamps": {"value": 30, "source": "proto", "where": "Technical specifications, 5 mA static, 30 mA during measurement", "when": {"tr": "Ölçüm yaparken. Beklerken 5 mA.", "en": "While it measures. 5 mA while it waits."}}
   },
-  "senses": [
-    {"id": "centimetres", "min": 23, "max": 600, "source": "proto"}
-  ],
+  "senses": [{"id": "centimetres", "min": 2, "max": 700, "source": "proto"}],
   "works": {
     "as": "ranger",
     "pins": {"trigger": "Trig", "echo": "Echo"},
     "levels": {"up": 2, "down": 0.8, "of": "volts"},
     "source": "proto",
-    "where": "Mode 0, the way it is shipped: a pulse on Trig starts a measurement, Echo is high as long as the sound is under way. The level of Trig is not given: 2 V and 0.8 V as for the HC-SR04"
+    "where": "Mode 0, the way it is shipped: a pulse on Trig starts a measurement, Echo is high as long as the sound is under way. The level of Trig is not given: 2 V and 0.8 V as for the HC-SR04; at least 20 µs on Trig; range 23 to 600 cm, nearer than that it cannot tell",
+    "hears": {"pulse": 20, "near": 23, "far": 600}
   },
   "guide": [
     {"text": {"tr": "5V pinini kartın 5 V pinine, GND'yi GND'ye bağla.", "en": "Connect 5V to the 5 V pin of the board and GND to GND."}, "pins": ["5V", "GND"]},
@@ -120,6 +119,6 @@
   "review": {
     "state": "checked",
     "date": "2027-01-01",
-    "open": "Versions 1 and 2 have other parts and some have another pin order. The program also answers to a trigger of 10 µs, a real one may not. The logic levels of Trig are not given in the source."
+    "open": "Versions 1 and 2 have other parts and some have another pin order. A trigger shorter than 20 µs starts nothing here, a real one sometimes answers all the same. What it reports for something nearer than 23 cm is not in the source; here it is 23 cm. The logic levels of Trig are not given in the source."
   }
 }

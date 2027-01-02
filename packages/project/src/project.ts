@@ -192,7 +192,8 @@ const indexes = new WeakMap<Item, HoleIndex | null>();
 function holeIndex(item: Item): HoleIndex | null {
   const known = indexes.get(item);
   if (known !== undefined) return known;
-  const holes = item.pins.filter((p) => p.style === 'contact');
+  // A breadboard for soldering has holes instead of contacts.
+  const holes = item.pins.filter((p) => p.style === 'contact' || (p.style === 'hole' && item.category === 'breadboard'));
   if (!holes.length) {
     indexes.set(item, null);
     return null;

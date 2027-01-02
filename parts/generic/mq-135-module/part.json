@@ -48,7 +48,8 @@
     "as": "sensor",
     "gives": {"DO": {"of": "gas", "at": [[99, 1], [100, 0]], "share": true, "ohms": 10000, "sinks": 38}, "AO": {"of": "gas", "at": [[10, 0.026], [100, 0.064], [200, 0.089], [500, 0.129], [1000, 0.171]], "share": true, "ohms": 1000}},
     "source": "manual",
-    "where": "Sensor characteristic curves on page 3: Rs/R0 in ammonia 0.7 at 10 ppm, 0.27 at 100, 0.19 at 200, 0.125 at 500, 0.09 at 1000 ppm; R0 from 0.4 V in clean air over 4.7 kΩ. Worked over to the 1 kΩ load of the module (marked 102, circuit in the Handson document). DO has 10 kΩ to plus; its 38 Ω while on are assumed for the LM393, as in the other modules with this chip"
+    "where": "Sensor characteristic curves on page 3: Rs/R0 in ammonia 0.7 at 10 ppm, 0.27 at 100, 0.19 at 200, 0.125 at 500, 0.09 at 1000 ppm; R0 from 0.4 V in clean air over 4.7 kΩ. Worked over to the 1 kΩ load of the module (marked 102, circuit in the Handson document). DO has 10 kΩ to plus; its 38 Ω while on are assumed for the LM393, as in the other modules with this chip; time to warm up: see \"warm\" in the sources",
+    "warms": {"seconds": 180, "feels": 1000}
   },
   "guide": [
     {"text": {"tr": "VCC pinini kartın 5 V pinine, GND pinini GND'ye bağla. Pin adları kartın öteki yüzünde yazar.", "en": "Connect VCC to the 5 V pin of the board and GND to GND. The names of the pins are printed on the other side."}, "pins": ["VCC", "GND"]},
@@ -61,12 +62,13 @@
     {"id": "manual", "title": "MQ-135 Air Quality Gas Sensor Module, datasheet with the table and curves of the sensor manual, Universal-Solder", "url": "https://www.universal-solder.ca/datasheets/26166_MQ-135_Air_Quality_Gas_Sensor.pdf", "accessed": "2027-01-01"},
     {"id": "handson", "title": "MQ-3 Alcohol Sensor Module, user guide with the circuit and the measures of the FC-22 board, Handson Technology", "url": "https://www.handsontec.com/dataspecs/sensor/MQ3-Alcohol%20sensor.pdf", "accessed": "2027-01-01"},
     {"id": "wiki", "title": "MQ-135 Air Quality Sensor, LCKFB module manual", "url": "https://wiki.lckfb.com/en/coloreasyduino/module/sensor/mq-135-sensor.html", "accessed": "2027-01-01"},
-    {"id": "hanwei", "title": "MQ-135 Gas Sensor, technical data, Hanwei Electronics (older sheet, copy)", "url": "https://cdn.shopify.com/s/files/1/2132/9029/files/MQ-135.pdf", "accessed": "2027-01-01"}
+    {"id": "hanwei", "title": "MQ-135 Gas Sensor, technical data, Hanwei Electronics (older sheet, copy)", "url": "https://cdn.shopify.com/s/files/1/2132/9029/files/MQ-135.pdf", "accessed": "2027-01-01"},
+    {"id": "warm", "title": "MQ2 Gas Sensor Module, data sheet, Handson Technology (the note in its sketch: 2 to 5 minutes after power up)", "url": "https://handsontec.com/dataspecs/sensor/MQ2-Gas%20Sensor.pdf", "accessed": "2027-01-02"}
   ],
   "drawingSource": "Board 32 x 20 mm, hole distances 27 x 15 mm and the order of the pins: drawing in the Handson document. Diameter of the sensor 19 mm: figure 1 in the manual of the sensor. All modules of this series use the same FC-22 board, so places of the pins and the solder joints are those of the finished MQ-2 module. Drawn from the side of the sensor, so left and right are swapped compared with the side that carries the names, the adjuster and the lights. Drawn from scratch.",
   "review": {
     "state": "checked",
     "date": "2027-01-01",
-    "open": "The older Hanwei sheet names CO₂ and shows a curve for it, the newer one does not. Points for ammonia come from Fig. 3 and the clean air voltage, so they are rougher than those of the other MQ modules. Modules with another load resistor give other voltages."
+    "open": "The older Hanwei sheet names CO₂ and shows a curve for it, the newer one does not. Points for ammonia come from Fig. 3 and the clean air voltage, so they are rougher than those of the other MQ modules. Modules with another load resistor give other voltages. No document shows how the value falls after switching on. Three minutes are used, quick at the beginning and slower later, because Handson names 2 to 5 minutes for the sister module MQ-2."
   }
 }

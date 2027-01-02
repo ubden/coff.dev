@@ -135,6 +135,9 @@
     {"what": "display", "source": "wiki", "where": "Features: 0.96-inch 160×80 pixels IPS LCD display"},
     {"what": "battery-charger", "source": "schematic", "where": "U6: ETA6096, R22 160k = 1A"}
   ],
+  "aboard": [
+    {"title": {"tr": "Karttaki renkli ekran", "en": "The colour display on the board"}, "legs": {"SCK": "GP10", "MOSI": "GP11", "CS": "GP9", "DC": "GP8", "RST": "GP12", "BL": "GP25"}, "works": {"as": "st7735", "pins": {"command": "DC", "select": "CS", "reset": "RST", "light": "BL"}, "glass": "ips", "source": "core", "where": "PIN_LCD_SCLK 10, PIN_LCD_MOSI 11, PIN_LCD_CS 9, PIN_LCD_DC 8, PIN_LCD_RST 12, PIN_LCD_BL 25"}, "screen": "screen", "turned": 180}
+  ],
   "guide": [
     {"text": {"tr": "Arduino IDE'de Pico kartlarının paketini (earlephilhower) kur ve Waveshare RP2040 LCD 0.96 kartını seç.", "en": "In the Arduino IDE install the package for the Pico boards (earlephilhower) and choose the board Waveshare RP2040 LCD 0.96."}},
     {"text": {"tr": "İlk deneme olarak ekrana yazı yaz: Adafruit ST7735 kütüphanesini kur, programda önce SPI1.setSCK(10) ve SPI1.setTX(11) yaz. Arka ışık için GP25'i HIGH yap.", "en": "As a first try write on the display: install the library Adafruit ST7735 and first write SPI1.setSCK(10) and SPI1.setTX(11) in the program. Set GP25 to HIGH for the backlight."}},
@@ -156,7 +159,7 @@
   "drawingSource": "Outline, display and battery socket: dimension picture in the Waveshare Wiki (21.00 x 51.00 mm, display 13.50 x 28.00 mm). Buttons, texts and colours: measured in the photos of the maker. Lit area: worked out from 0.96 inch and 160 x 80 square dots. The back with the RP2040 is not shown. Drawn from scratch, without the logo.",
   "review": {
     "state": "checked",
-    "date": "2026-12-31",
+    "date": "2027-01-02",
     "open": "The driver chip ST7735S is taken from the datasheet that the maker links; the schematic does not name it. The maker gives no lower and upper voltage for VSYS and no current for 3V3; the USB port sets the limit used here. The exact place of the lit area is estimated."
   }
 }

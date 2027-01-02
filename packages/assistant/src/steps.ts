@@ -55,6 +55,7 @@ const WORDS: Record<string, { fits: (v: unknown) => boolean; names: Names; as: [
   sounds: { fits: (v) => v === false || range(v), names: 'part', as: ['false ya da [en az, en çok]', 'false or [least, most]'] },
   shows: { fits: texts, names: 'part', as: ['bir yazı ya da yazı listesi', 'a text or a list of texts'] },
   hides: { fits: texts, names: 'part', as: ['bir yazı ya da yazı listesi', 'a text or a list of texts'] },
+  shown: { fits: texts, names: 'part', as: ['"12:34" gibi bir yazı ya da ["#..#", ".##."] gibi satırlar', 'a text such as "12:34", or rows such as ["#..#", ".##."]'] },
   drawn: { fits: range, names: 'part', as: ['[en az, en çok]', '[least, most]'] },
   noted: { fits: texts, names: 'none', as: ['bir yazı ya da yazı listesi', 'a text or a list of texts'] },
   visit: { fits: isVisit, names: 'none', as: ['{"address": "http://192.168.1.100/"} gibi bir nesne. Kartın kendi ağı için "network" ve "password", form için "method" ve "body" eklenir. "network" yazıp "address" yazmazsan telefon yalnız ağa girer', 'an object such as {"address": "http://192.168.1.100/"}. Add "network" and "password" for a network of the board, "method" and "body" for a form. With "network" and no "address" the phone only joins'] },

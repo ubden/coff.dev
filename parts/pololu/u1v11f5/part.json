@@ -44,7 +44,8 @@
   "limits": {
     "supplyVoltsMin": {"value": 0.5, "source": "product", "where": "Features, input voltage 0.5 V to 5.5 V", "when": {"tr": "Çalışmaya başlamak için. Başladıktan sonra pil 0,3 V'a düşene kadar sürer.", "en": "To start working. Once it runs it goes on until the battery is down to 0.3 V."}},
     "supplyVoltsMax": {"value": 5.5, "source": "product", "where": "Features, input voltage 0.5 V to 5.5 V", "when": {"tr": "Üst sınır. Dört AA pil bunu geçer.", "en": "The upper edge. Four AA cells are above it."}},
-    "railMilliampsMax": {"value": 800, "source": "product", "where": "Typical efficiency and output current, graph for the U1V11F5: the curve for 3.3 V at the input ends at about 800 mA, for 2.4 V at about 550 mA, for 1.5 V at about 280 mA", "when": {"tr": "Girişte 3,3 V varken, yaklaşık. 2,4 V'ta yaklaşık 550 mA, tek AA pille yaklaşık 280 mA.", "en": "With 3.3 V at the input, about. With 2.4 V about 550 mA, with a single AA cell about 280 mA."}}
+    "railMilliampsMax": {"value": 800, "source": "product", "where": "Typical efficiency and output current, graph for the U1V11F5: the curve for 3.3 V at the input ends at about 800 mA, for 2.4 V at about 550 mA, for 1.5 V at about 280 mA", "when": {"tr": "Girişte 3,3 V varken, yaklaşık. 2,4 V'ta yaklaşık 550 mA, tek AA pille yaklaşık 280 mA.", "en": "With 3.3 V at the input, about. With 2.4 V about 550 mA, with a single AA cell about 280 mA."}},
+    "efficiencyPercent": {"value": 80, "source": "product", "where": "Description: typical efficiency 70 to 90 %", "when": {"tr": "Sayfa %70 ile %90 arasını yazar, bu değer ortasıdır. Çok küçük akımda verim düşer.", "en": "The page names 70 to 90 %, this value is the middle. With a very small current it is less."}}
   },
   "guide": [
     {"text": {"tr": "İki AA pilin artısını VIN'e, eksisini GND'ye bağla. Ters bağlama, koruma yoktur.", "en": "Connect the plus of two AA cells to VIN and the minus to GND. Do not swap them, there is no protection."}, "pins": ["VIN", "GND"]},
@@ -60,7 +61,7 @@
   "drawingSource": "Board 0.45 x 0.6 inch, holes and the places of all parts: Pololu dimension diagram. Colours: photos on the product page. The bare pads are for parts of the adjustable sister board, their places are read off the photo. Drawn from scratch, without the logo; the names of the pins are printed on the underside.",
   "review": {
     "state": "checked",
-    "date": "2027-01-01",
+    "date": "2027-01-02",
     "open": "In the calculation SHDN does nothing: there a step-up that is off still lets its input through, while this board cuts it. The largest output current is read off a graph and falls with the voltage of the battery; the calculation warns only above 800 mA."
   }
 }

@@ -17,7 +17,7 @@ function hand(of: Item, which: (g: Grip) => boolean = () => true, run = { paused
     get now() {
       return hands.get('x') ?? {};
     },
-    hold: (at = grip.at, keep = false) => grasp({ run, uid: 'x', item: of, grip, at, keep, hands, setHands: (change) => void (hands = change(hands)) }),
+    hold: (at = grip.at, keep = false, finger = false) => grasp({ run, uid: 'x', item: of, grip, at, keep, finger, hands, setHands: (change) => void (hands = change(hands)) }),
   };
 }
 
@@ -44,6 +44,33 @@ describe('hands in the drawing', () => {
     h.hold().up();
     vi.advanceTimersByTime(500);
     expect(h.now.closed).toEqual([]);
+  });
+
+  it('keeps several fingers on a touch pad: with Shift, or after a lasting touch on a screen', () => {
+    const pad = (n: number) => (g: Grip) => g.does === 'feel' && g.level === n;
+    const keypad = item('parts/generic/ttp229-touch-keypad/part.json');
+    let hands: AllHands = new Map();
+    const hold = (n: number, keep = false, finger = false) => grasp({ run: { paused: false, reset: vi.fn() }, uid: 'x', item: keypad, grip: itemGrips(keypad).find(pad(n))!, at: [0, 0], keep, finger, hands, setHands: (change) => void (hands = change(hands)) });
+    const fingers = () => hands.get('x')?.fingers;
+    hold(3, true).up();
+    const second = hold(7);
+    expect(fingers()).toEqual([3, 7]);
+    second.up();
+    vi.advanceTimersByTime(200);
+    expect(fingers()).toEqual([3]);
+    expect(hands.get('x')?.sense).toEqual({ fields: 3 });
+    // A finger that rests stays, a mouse button that is held does not.
+    for (const finger of [true, false]) {
+      const long = hold(9, false, finger);
+      vi.advanceTimersByTime(900);
+      long.up();
+      vi.advanceTimersByTime(200);
+      expect(fingers()).toEqual(finger ? [3, 9] : [3]);
+      if (finger) hold(9).up();
+    }
+    hold(3).up();
+    expect(fingers()).toEqual([]);
+    expect(hands.get('x')?.sense).toEqual({ fields: 0 });
   });
 
   it('leaves a button down while the time stands still', () => {

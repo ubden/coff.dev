@@ -431,7 +431,8 @@ export function write(m: Machine, n: number, v: number): void {
   if (k.mode.get(n) === 'out') return m.world.drive(n, v ? 'high' : 'low');
   if (k.mode.get(n) === 'drain') return m.world.drive(n, v ? undefined : 'low');
   // Without pinMode a 1 only switches the weak resistor on. The light glows a little, and everybody wonders why.
-  m.world.note(`mode ${n}`, `pinMode(${n}, OUTPUT); yazılmadığı için ${n} numaralı pin çıkış değil.`, `Pin ${n} is no output because pinMode(${n}, OUTPUT); is missing.`);
+  // A 0 on a pin that the program has made an input lets go of it on purpose, as lights that share their pins need it.
+  if (v || k.mode.get(n) !== 'in') m.world.note(`mode ${n}`, `pinMode(${n}, OUTPUT); yazılmadığı için ${n} numaralı pin çıkış değil.`, `Pin ${n} is no output because pinMode(${n}, OUTPUT); is missing.`);
   if (m.world.chip.family === 'avr' && k.mode.get(n) !== 'up') m.world.drive(n, v ? 'up' : undefined);
 }
 
@@ -642,8 +643,9 @@ function pulseIn(m: Machine, n: number, level: number, timeout: number): number 
   const want = level ? 1 : 0;
   /** 0: waits for the last pulse to end, 1: waits for the start, 2: measures. */
   let [stage, from] = [m.world.level(n) === want ? 0 : 1, 0];
+  const until = m.time + timeout;
   m.wait = {
-    until: m.time + timeout,
+    until,
     each: m.world.chip.kind === 'avr' ? 4 : 2,
     late: 0,
     test: () => {
@@ -651,6 +653,7 @@ function pulseIn(m: Machine, n: number, level: number, timeout: number): number 
       if (stage === 0 && now !== want) stage = 1;
       else if (stage === 1 && now === want) [stage, from] = [2, m.time];
       else if (stage === 2 && now !== want) return Math.round(m.time - from);
+      if (m.time >= until) m.world.bus.silent?.(n);
       return undefined;
     },
   };

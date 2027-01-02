@@ -30,6 +30,7 @@
     "forwardMilliampsMax": {"value": 100, "source": "datasheet", "where": "page 1, Absolute Maximum Ratings, forward current", "when": {"tr": "Sürekli yanarken kesin üst sınırdır, çalışma değeri değildir.", "en": "The absolute upper edge while it is on all the time, not a working value."}},
     "reverseVoltsMax": {"value": 5, "source": "datasheet", "where": "page 1, Absolute Maximum Ratings, reverse voltage", "when": {"tr": "Kesin üst sınırdır. Üretici ters yönde çalıştırılmasını istemiyor.", "en": "The absolute upper edge. The maker does not want it to run backwards."}}
   },
+  "infrared": {"milliwatts": 600, "at": 100, "source": "datasheet", "where": "page 2, Basic Characteristics, radiant intensity at IF = 100 mA, typical 600 mW/sr"},
   "guide": [
     {"text": {"tr": "Uzun bacak artı, kısa bacak eksidir. Bacaklar kesilmişse gövdenin düz kenarına bak: eksi bacak o taraftadır.", "en": "The long leg is plus, the short leg is minus. If the legs have been cut, look for the flat edge of the body: the minus leg is on that side."}, "pins": ["A", "K"]},
     {"text": {"tr": "Bağlantı: 5V → 100 Ω → uzun bacak, kısa bacak → 2N2222A'nın C'si, E → GND, kartın pini → 1 kΩ → B. LED'den yaklaşık 35 mA geçer.", "en": "Wiring: 5V → 100 Ω → long leg, short leg → C of a 2N2222A, E → GND, board pin → 1 kΩ → B. About 35 mA flow through the LED."}, "pins": ["A", "K"]},

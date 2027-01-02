@@ -56,20 +56,19 @@
     "supplyVoltsMax": {"value": 5, "source": "product", "where": "Back of the board: Logic/Power 3~5VDC", "when": {"tr": "Kart için çalışma aralığının üst ucu. Gözün kendisi 5,5 V'a kadar çalışır.", "en": "Upper end of the working range of the board. The eye itself works up to 5.5 V."}},
     "supplyMilliamps": {"value": 0.35, "source": "datasheet", "where": "Electrical and optical characteristics, supply current at 3.3 V in the dark, typical", "when": {"tr": "Yalnız göz, karanlıkta. İki küçük ışığın akımı bunun içinde değildir.", "en": "The eye alone, in the dark. The current of the two small lights is not included."}}
   },
-  "senses": [
-    {"id": "remote"}
-  ],
+  "senses": [{"id": "remote"}, {"id": "covered"}, {"id": "away"}],
   "works": {
     "as": "ir-receiver",
     "pins": {"out": "SIG"},
     "source": "datasheet",
-    "where": "page 1: active low output in response to infrared bursts at 940 nm with the carrier frequency; TSSP77038 is the 38 kHz part"
+    "where": "page 1: active low output in response to infrared bursts at 940 nm with the carrier frequency, for light barriers; TSSP77038 is the 38 kHz part",
+    "steady": true
   },
   "guide": [
     {"text": {"tr": "Kırmızı teli Uno'da 5 V'a, ESP32 ya da Pico'da 3,3 V'a, siyah teli GND'ye, beyaz teli bir dijital pine bağla.", "en": "Connect the red wire to 5 V on an Uno or to 3.3 V on an ESP32 or a Pico, the black wire to GND and the white wire to a digital pin."}, "pins": ["V+", "GND", "SIG"]},
     {"text": {"tr": "Işın için karşıya dirençli bir kızılötesi LED koy ve onu 38 kHz ile sür, örneğin Uno'da tone(pin, 38000). Pin 0 okunuyorsa ışın geliyor, 1 okunuyorsa araya bir şey girmiştir.", "en": "For a beam put an infrared LED with its resistor opposite and drive it with 38 kHz, on an Uno for example with tone(pin, 38000). If the pin reads 0 the beam arrives, if it reads 1 something is in between."}, "pins": ["SIG"]},
     {"text": {"tr": "Kumanda denemek istersen IRremote kütüphanesinde IrReceiver.begin(2); yaz; parantezdeki sayı beyaz telin pinidir. Anlamsız kodlar çıkarsa bu, gözün süzgeçsiz olmasındandır.", "en": "To try a remote write IrReceiver.begin(2); with the library IRremote; the number in brackets is the pin of the white wire. Codes without a meaning come from the missing filter."}},
-    {"text": {"tr": "Bu laboratuvarda göze gelen tek ışık kumandanınkidir; karşısına konan LED'in ışığı hesaplanmaz.", "en": "In this lab the only light that reaches the eye is that of the remote; the light of an LED put opposite is not calculated."}}
+    {"text": {"tr": "Masadaki kızılötesi LED'ler ona bakıyor sayılır. Işının önüne bir şey koymak için parçaya tıkla ve önünü kapat.", "en": "The infrared LEDs on the desk count as if they pointed at it. To put something into the beam click the part and cover it."}}
   ],
   "sources": [
     {"id": "product", "title": "Adafruit TSSP77038 38KHz Infrared IR Demodulator Breakout, STEMMA JST PH 2mm, product 5940, Adafruit", "url": "https://www.adafruit.com/product/5940", "accessed": "2027-01-01"},
@@ -81,6 +80,6 @@
   "review": {
     "state": "checked",
     "date": "2027-01-01",
-    "open": "The false pulses of the missing filter and the light of a sending LED are not calculated; only the remote of the laboratory reaches the eye. The place of the three contacts in the plug comes from the board file."
+    "open": "The false pulses of the missing filter are not calculated. A light barrier needs light without a pause, so the output stays at 0 as long as the light comes. The place of the three contacts in the plug comes from the board file."
   }
 }

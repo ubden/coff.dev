@@ -43,7 +43,7 @@ Coff.dev yeni sürümü kendi bulur, neyin değiştiğini gösterir ve sen istey
 <td width="50%"><img src="docs/images/conveyor.tr.webp" alt="Renkli küpleri kutulara ayıran konveyör"><br><b>Renkleri ayıran konveyör</b><br>Renk sensörü her küpe bakar, servolar kutusuna iter.</td>
 </tr>
 <tr>
-<td width="50%"><img src="docs/images/kits.tr.webp" alt="Kitler ve parçaları"><br><b>Kitler ve örnekler</b><br>İlk ışıktan yürüyen robota, 17 kitte 865 örnek.</td>
+<td width="50%"><img src="docs/images/kits.tr.webp" alt="Kitler ve parçaları"><br><b>Kitler ve örnekler</b><br>İlk ışıktan yürüyen robota, 17 kitte 889 örnek.</td>
 <td width="50%"><img src="docs/images/parts.tr.webp" alt="Katalogdaki kartlar"><br><b>Kartlar ve parçalar</b><br>Her biri sınırlarıyla ve değerlerin kaynağıyla.</td>
 </tr>
 </table>
@@ -78,7 +78,7 @@ Coff.dev yeni sürümü kendi bulur, neyin değiştiğini gösterir ve sen istey
 ## Neler yapar
 
 **Kur**
-- **213 kart ve 1647 parça**, hepsi gerçek ürün: Arduino, ESP32, Raspberry Pi, Pico, STM32, Teensy, micro:bit, Deneyap Kart, XIAO ve başkaları. Her pin ve entegre tıklanır, kendini anlatır. Sınırlar kaynağıyla yazar; doğrulanmayan değer "bilinmiyor" görünür.
+- **213 kart ve 1720 parça**, hepsi gerçek ürün: Arduino, ESP32, Raspberry Pi, Pico, STM32, Teensy, micro:bit, Deneyap Kart, XIAO ve başkaları. Her pin ve entegre tıklanır, kendini anlatır. Sınırlar kaynağıyla yazar; doğrulanmayan değer "bilinmiyor" görünür.
 - **Tek adımda başka kart.** Arduino'nun yerine ESP32 koy: kablolar aynı işi yapan pinlere geçer, program uyar, yeni kart istiyorsa 5 V'luk sinyale iki direnç eklenir.
 - **Derli toplu kablolar.** İster sarksınlar, ister düz çizgilerle parçaların çevresinden dolaşıp yan yana dursunlar. Bir çizgiyi ya da köşeyi istediğin yere çek.
 - **Hatalar sen kablo çekerken bulunur:** kısa devre, 3,3 V pine 5 V, unutulan direnç ya da GND, fazla akım.
@@ -93,6 +93,10 @@ Coff.dev yeni sürümü kendi bulur, neyin değiştiğini gösterir ve sen istey
 - **Yalnız bir kart.** Masada birkaç kart varken birini durdur, beklet, yeniden başlat ya da USB kablosunu çek; ötekiler çalışmayı sürdürür.
 - **Kartın ayarları** Arduino programındaki gibi: ESP32 ailesi, ESP8266, Pico, STM32 ve Teensy için saat hızı, flash, bölüm tablosu, ek bellek, USB ve daha fazlası. Programın EEPROM'a, Preferences'a, dosyalara ya da karta yazdıkları istersen projede kalır.
 - **Ekranlar, sensörler ve motorlar** bilinen kütüphaneleriyle karşılık verir. Kaydırıcıyla sensörü ısıt, ekrana dokun, kumandaya bas.
+- **Ekranı, düğmesi ya da sensörü üstünde olan kartlar,** örneğin M5Stack ve LILYGO kartları. Ekranları yanar, kutudaki düğmelere basarsın, kartı eğer ve sallarsın. M5Unified, LovyanGFX, TFT_eSPI, Arduino_GFX ve Adafruit kütüphaneleri bu ekranlara çizer.
+- **Satır satır yanan ışıklar.** Rakamları, LED matrislerini ve iki renkli LED'leri kendi programınla, bir 74HC595 ile ya da yalın bir MAX7219 ile yakarsın. Hızlı tararsan görüntü durur, yavaş tararsan titrer; gözün ne görürse o.
+- **İki çipli kartlar, sigortalar ve RFID kartları.** Bir sensör kartındaki ya da saat modülündeki iki çip de yanıt verir, her biri kendi kütüphanesiyle. Sigorta fazla akımda erir, yenisini sen takarsın. Kart okuyucuya kart ve anahtarlık koyarsın; programın yazdığını saklarlar.
+- **Parçalar huylarıyla.** Gaz sensörü dakikalarca ısınır, istersen beklemeyi atlarsın. Bir karttaki kızılötesi LED öteki kartın alıcısına ulaşır. Dokunma klavyesinde birkaç alanı birden tutar, hareket sensörünün üstünde elini sallarsın. Çıplak saat çipi, kristali takılana kadar durur.
 - **Kendi çiplerin.** Katalogda olmayan bir sensörü ya da çipi yaz: pinleri, sürgüleri ve C ile kısa bir program. Öteki parçalar gibi bağlanır ve denetlenir, projeyle birlikte gider. Wokwi için yazılmış [çipler](docs/custom-chips.md) de açılır.
 - **Robotlar:** tekerlekli, paletli, direksiyonlu ve yana da giden arabalar, iki, dört, altı ve sekiz bacaklılar, robot kolu, el, konveyör bandı, taretler, çizim makinesi ve dron; duvarlı, çizgili, lambalı, tozlu ve tepeli yerlerde.
 - **Kendi zeminin.** Duvar, rampa, tepe, lamba ve çizgiyi fareyle ya da klavyeyle çiz; halı, kum, buz ve su yay; pisti bir resimden al; zeminini dosya olarak kaydedip başkalarına ver.
@@ -144,7 +148,7 @@ Coff.dev yeni sürümü kendi bulur, neyin değiştiğini gösterir ve sen istey
 - MicroPython, 1.25 sürümü gibi davranır, 1.26'daki `machine.I2CTarget` da vardır; ESP32, ESP8266 ya da Pico çipi taşıyan kartlarda çalışır. BBC micro:bit V2'de ise kartın kendi MicroPython'u çalışır, `from microbit import *` ile: [neler çalışır, neler farklı](docs/microbit.md).
 - Pico'da DMA MicroPython'da çalışır, Arduino C++'ta henüz çalışmaz. ESP32'de çekirdeğin kendi fonksiyonları (`rmtWrite`, `ledcAttach`) çalışır. [ESP-IDF sürücülerinden](docs/esp-idf.md) (İngilizce) pin, PWM, analog giriş, I2C, seri hat ve ses için olanlar da çalışır; `driver/rmt_tx.h`, `driver/mcpwm.h`, `driver/spi_master.h` ve ESP-IDF'nin WiFi'ı henüz yoktur.
 - Büyük Raspberry Pi kartları (1'den 5'e ve Zero ailesi) bizim yazdığımız bir Python 3 çalıştırır; pinler için bilinen kütüphaneler içindedir. Arkasında Linux yoktur: `pip`, `subprocess`, kamera, NumPy, pandas ve OpenCV çalışmaz. Uzun hesaplar gerçek karttakinden yaklaşık 10 ile 100 kat uzun sürer.
-- 1647 parçanın 1127 tanesinde çip, sensör ya da motor işini yapar. Henüz yapmayanları ekran yazar.
+- 1720 parçanın 1176 tanesinde çip, sensör ya da motor işini yapar. Henüz yapmayanları ekran yazar.
 - Kütüphaneleri, asıllarının herkese açık fonksiyonlarına bakarak biz yazdık. Az kullanılan bir fonksiyon eksik olabilir. Kendi eklediğin kütüphaneler olduğu gibi okunur; assembler içerenler ve bir sınıfını hazır bir kütüphanenin `Print` ya da `Stream` dışındaki bir sınıfı üzerine kuranlar henüz çalışmaz. Program dosyayı ve satırı söyler.
 - Bluetooth Low Energy kartlar arasında ve telefonla çalışır, ama eşleşme (PIN, şifreleme) olmadan. Öteki üreticilerin nRF52 kartlarında ve micro:bit'te henüz yok.
 - Dijital seste (I2S) devre her anın sesini tek bir ton olarak hesaplar; örneklerin kendisini yalnız bilgisayarının hoparlörü çalar. Mikrofon, sürgüyle ayarladığın yükseklikte 500 Hz'lik bir ton duyar.

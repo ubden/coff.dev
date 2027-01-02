@@ -59,14 +59,14 @@ A list of moments, one after the other, without switching off in between. Each o
 
 | Field | Meaning |
 |---|---|
-| `hold` | Hands on parts: `closed` contacts of a button or switch, a knob or the light on a light sensor as `turned` from 0 to 1, what there is around a sensor as `sense`, a `finger` on a display, `pressed` buttons of a board by their pin, or `RESET`, and `touched` pins of a board that feel a finger. A board by itself can be `stopped`, `paused` or `unplugged` (`true`) while all others go on. `{}` lets go |
+| `hold` | Hands on parts: `closed` contacts of a button or switch, a knob or the light on a light sensor as `turned` from 0 to 1, what there is around a sensor as `sense` (`{ "card": 2 }` lays the second card on a reader, `0` takes it away), a `finger` on a display, `pressed` buttons of a board by their pin, or `RESET`, `touched` pins of a board that feel a finger, `fingers` for all pads of a touch module that are held at once (`[1, 3]`, counted from 1), and `warm` (`true`) for a sensor that somebody does not want to wait for. A board by itself can be `stopped`, `paused` or `unplugged` (`true`) while all others go on. `{}` lets go |
 | `clock` | The time that the internet and satellites tell, `"2026-10-25T06:59:50Z"`, in the first check. Without it every check starts on 14 March 2027 at 9:30 in Greenwich. `__DATE__` and `__TIME__` of the programs are that moment too |
 | `send` | A line for the serial window. Enter is pressed at the end by itself; `\n` inside of it makes two lines |
 | `run` | Seconds until the look, 60 at most |
 | `until` | Texts that end the wait as soon as the program has printed them in this order. `run` is then the longest time to wait |
 | `said`, `unsaid` | The program printed these texts since the last look, in this order; it printed none of those. Texts are the English ones |
 | `typed`, `pointer` | What a board that is a [keyboard or a mouse](keyboard.md) did to the computer: a text stands on its page, or a key such as `"Ctrl+C"` or `"Volume up"` was pressed since the last look; `{ "x": [700, 760], "left": [1, 1] }` with `x`, `y`, `left`, `right`, `middle` and `wheel`, on a screen of 1280 x 720 dots |
-| `lit` | `true`, `false` or a color such as `"#ff0000"`. An LED goes by its part, `led`; one of several by its name too, `rgb.R` or `strip.0`. A light on a module or a board that follows a pin goes by that pin: `relay.IN1`, `uno.D13`. The lights of a [micro:bit](microbit.md) go by row and column: `board.0,4` |
+| `lit` | `true`, `false` or a color such as `"#ff0000"`. An LED goes by its part, `led`; one of several by its name too, `rgb.R`, `strip.0`, `digits.0a` or `matrix.3,5`. A light on a module or a board that follows a pin goes by that pin: `relay.IN1`, `uno.D13`. The lights of a [micro:bit](microbit.md) go by row and column: `board.0,4` |
 | `volts`, `milliamps` | At a pin, as `[from, to]`. The mean of the last 20 ms |
 | `hertz` | How often the voltage at a pin goes up and down |
 | `reads` | What can be read off the edges at a pin of a fast line, as with an oscilloscope: `{ "uno.A4": "START 0x27 W ACK" }`, or several texts in this order. I2C and SPI at the data line, serial lines at TX, one-wire, DHT and NeoPixel lines at the pin of the board, digital sound (I2S) at its data line: `"L 1200 R -350"`. Only the last messages are kept |
@@ -76,6 +76,7 @@ A list of moments, one after the other, without switching off in between. Each o
 | `pulled` | `true` while the coil of a relay or a solenoid pulls, `false` after it has let go |
 | `sounds` | The tone of a buzzer or speaker in Hz as `[from, to]`, or `false` |
 | `shows`, `hides` | Texts on a display for letters; texts that do not stand there any more, or not yet |
+| `shown` | Digits made of bars, `{ "clock": "12:34" }` with a space for a dark digit, a point where one is lit and a colon when both of its dots are, or the picture on a field of lights, its rows from the top: `{ "matrix": ["..##..", ".#..#."] }`. `#` is lit, `.` is dark, and where a light can have several colors `R`, `G`, `Y` and so on ask for one. It is what an eye sees: the mean of the last 20 ms |
 | `drawn`, `changed` | Percent of the dots of any other display that are not the ground; displays with another picture than at the last look |
 | `visit`, `page` | The phone opens an address, `{ "address": "http://192.168.4.1/", "network": "Lamp", "password": "12345678" }`, and `page` stands in the answer. Without `network` it is in the WiFi at home, or in the network of the first router on the desk. `method` and `body` send a form. With a `network` and no `address` the phone only joins it |
 | `packets` | What went over the WiFi since the last look: a kind such as `"DNS"`, or words as the [Network window](network.md) shows them, `"HTTP Asks for /led"` |

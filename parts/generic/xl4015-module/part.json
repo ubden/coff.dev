@@ -60,7 +60,8 @@
     "supplyVoltsMin": {"value": 8, "source": "module", "where": "page 1, input voltage 8 V to 36 V", "when": {"tr": "Ayrıca giriş, çıkıştan en az 1,5 V yüksek olmalı.", "en": "The input must also be at least 1.5 V above the output."}},
     "supplyVoltsMax": {"value": 32, "source": "module", "where": "page 3, functional diagram, input voltage 8 to 32 V DC", "when": {"tr": "Üst sınır. Aynı belgenin yazısı 36 V der, küçük olan alındı.", "en": "The upper edge. The text of the same sheet says 36 V; the smaller value is used."}},
     "dropoutVolts": {"value": 1.5, "source": "tomson", "where": "Usage Notes, the input must be at least 1.5 V above the output"},
-    "railMilliampsMax": {"value": 3000, "source": "tomson", "where": "Usage Notes, add a heat sink when the output is above 3 A", "when": {"tr": "Sürekli ve soğutucusuz. Soğutucuyla en çok 5 A.", "en": "Continuous, without a heat sink. With a heat sink 5 A at most."}}
+    "railMilliampsMax": {"value": 3000, "source": "tomson", "where": "Usage Notes, add a heat sink when the output is above 3 A", "when": {"tr": "Sürekli ve soğutucusuz. Soğutucuyla en çok 5 A.", "en": "Continuous, without a heat sink. With a heat sink 5 A at most."}},
+    "efficiencyPercent": {"value": 87, "source": "chip", "where": "Electrical characteristics, efficiency 87 % at 12 V in, 5 V and 5 A out; 93 % at 24 V in, 12 V and 4 A out", "when": {"tr": "12 V’tan 5 V ve 5 A yaparken. 24 V’tan 12 V yaparken %93.", "en": "From 12 V to 5 V with 5 A. From 24 V to 12 V it is 93 %."}}
   },
   "guide": [
     {"text": {"tr": "12 V adaptörün artısını soldaki üst vidaya (IN+), eksisini alttakine (IN−) bağla. OUT tarafı boş kalsın.", "en": "Connect the plus of the 12 V adapter to the upper left screw (IN+) and its minus to the lower one (IN−). Leave the OUT side empty."}, "pins": ["IN+", "IN-"]},
@@ -76,5 +77,5 @@
     {"id": "tomson", "title": "XL4015 5A DC-DC Adjustable Step Down Power Supply Module, product page, Tomson Electronics", "url": "https://tomsonelectronics.com/collections/dc-dc-converters/products/xl4015-5a-dc-dc-adjustable-step-down-power-supply-module", "accessed": "2026-12-30"}
   ],
   "drawingSource": "Board 51 x 26.3 mm: page 1 of the Handson sheet. Places of the screws, parts and lights and what they mean: picture and table on page 3. The letters V and A next to the blue parts are added. Drawn from scratch.",
-  "review": {"state": "checked", "date": "2026-12-30", "open": "The sheet names 36 V in its table and 32 V in its picture as largest input; the lower one is used, so the output ends at about 30 V. The 3 A without a heat sink, the 1.5 V and the measuring resistor come from pages about similar boards. The calculation knows neither the current screw nor that resistor."}
+  "review": {"state": "checked", "date": "2027-01-02", "open": "The sheet names 36 V in its table and 32 V in its picture as largest input; the lower one is used, so the output ends at about 30 V. The 3 A without a heat sink, the 1.5 V and the measuring resistor come from pages about similar boards. The calculation knows neither the current screw nor that resistor."}
 }

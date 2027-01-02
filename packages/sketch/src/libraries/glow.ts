@@ -7,6 +7,7 @@ import { SH1107, SSD1327 } from './glow-oled.ts';
 import { PCD8544 } from './glow-pcd8544.ts';
 import { TM1638, TM1638PLUS } from './glow-tm1638.ts';
 import { SH1106 } from './oled.ts';
+import { R4_MATRIX } from './r4-matrix.ts';
 
 export const GLOW: Record<string, Library> = {
   'Adafruit_DotStar.h': DOTSTAR,
@@ -19,4 +20,5 @@ export const GLOW: Record<string, Library> = {
   'MD_Parola.h': MD_PAROLA,
   'TM1638plus.h': TM1638PLUS,
   'TM1638.h': TM1638,
+  ...R4_MATRIX,
 };

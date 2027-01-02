@@ -1,4 +1,4 @@
-import { Ds1307Module, Pcf8523, Pcf8563 } from './bus-clock.ts';
+import { Ds1307, Pcf8523, Pcf8563 } from './bus-clock.ts';
 import { Ina226, Ina260, Ina3221 } from './bus-current.ts';
 import { Fram, W25q } from './bus-memory.ts';
 import { Mcp23008, Mcp23s17, Tca9548a } from './bus-pins.ts';
@@ -9,7 +9,7 @@ import type { Kinds } from './device.ts';
 
 /** Clocks, volts and numbers, current, more pins and memories, each by its name in `works.as`. */
 export const BUS: Kinds = {
-  ds1307: Ds1307Module,
+  ds1307: Ds1307,
   pcf8523: Pcf8523,
   pcf8563: Pcf8563,
   mcp4725: Mcp4725,

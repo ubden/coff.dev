@@ -41,6 +41,7 @@ export { emptyIn, fillIn, keepsWhat, savedBy, type Saved } from './devices/store
 export { choose, chosen, optionsOf, type BoardOption } from './options.ts';
 export { PARTITIONS_FILE, readPartitions, type Partition } from './partitions.ts';
 export { Disk as CardDisk, keepStored, lay, storedIn, type Files as StoredFiles } from './devices/store-files.ts';
+export { asText, lightsInFields, shownOn, type Shown } from './shown.ts';
 export * from './trial.ts';
 export * from './words.ts';
 export { isApp } from './idf/app.ts';

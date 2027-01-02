@@ -19,7 +19,7 @@ export function chipsAboard(board: Item): readonly OnBoard[] {
 
 function itemOf(board: Item, chip: Aboard): Item {
   const pin = (id: string, kind: Pin['kind'], functions?: string[]): Pin => ({ id, kind, at: [0, 0], ...(functions && { functions }) });
-  const screen = board.drawing.find((s) => s.use === 'screen' && s.id === chip.screen);
+  const screen = board.drawing.find((s) => (s.use === 'screen' || s.use === 'light-field') && s.id === chip.screen);
   const [wide, tall] = (screen as { pixels?: [number, number] } | undefined)?.pixels ?? [0, 0];
   const lies = chip.turned === 90 || chip.turned === 270;
   return {

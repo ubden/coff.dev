@@ -1,0 +1,80 @@
+{
+  "format": 1,
+  "id": "sparkfun/ccs811-bme280-qwiic",
+  "kind": "part",
+  "brand": "SparkFun",
+  "name": "SparkFun Environmental Combo Breakout - CCS811/BME280 (Qwiic)",
+  "title": {"tr": "Hava kalitesi ve hava durumu sensörü, CCS811'li (SparkFun)", "en": "Air quality and weather sensor with CCS811 (SparkFun)"},
+  "category": "sensor",
+  "summary": {"tr": "Bir kartta iki çip vardır. CCS811 havadaki buharları ölçer ve bundan bir karbondioksit değeri tahmin eder. BME280 sıcaklığı, nemi ve basıncı ölçer. İki çip aynı iki teli kullanır, adresleri farklıdır.", "en": "Two chips on one board. The CCS811 measures vapours and guesses a carbon dioxide value from them. The BME280 measures temperature, humidity and pressure. Both chips use the same two wires and have different addresses."},
+  "chip": "CCS811",
+  "aliases": ["SEN-14348", "14348", "BME280", "CCS811", "TVOC", "eCO2", "nem", "sıcaklık", "basınç", "hava kalitesi", "air quality", "humidity", "temperature", "pressure", "weather", "Qwiic", "I2C", "0x5b", "0x77"],
+  "size": [25.4, 25.4],
+  "pcb": {"outline": {"shape": "rect"}, "color": "red", "pinText": null},
+  "props": {
+    "address": {"type": "choice", "label": {"tr": "CCS811 adres köprüsü (ADR1)", "en": "Address bridge of the CCS811 (ADR1)"}, "default": "0x5b", "options": [{"value": "0x5b", "label": {"tr": "Açık (0x5B)", "en": "Open (0x5B)"}}, {"value": "0x5a", "label": {"tr": "Lehimli (0x5A)", "en": "Soldered (0x5A)"}}]},
+    "weather": {"type": "choice", "label": {"tr": "BME280 adres köprüsü (ADR2)", "en": "Address bridge of the BME280 (ADR2)"}, "default": "0x77", "options": [{"value": "0x77", "label": {"tr": "Açık (0x77)", "en": "Open (0x77)"}}, {"value": "0x76", "label": {"tr": "Lehimli (0x76)", "en": "Soldered (0x76)"}}]}
+  },
+  "pins": [
+    {"id": "RST", "label": "!RST", "at": [5.08, 24.13], "kind": "input", "side": "bottom", "optional": true, "functions": ["RESET"], "notes": [{"level": "info", "text": {"tr": "GND'ye bağlı kaldıkça CCS811 cevap vermez, bırakınca baştan başlar. 4,7 kΩ direnci onu 3,3 V'ta tutar, çoğu projede boş kalır.", "en": "While it is at GND the CCS811 gives no answer; released, it starts again. A 4.7 kΩ resistor holds it at 3.3 V, in most projects it stays open."}, "source": "design"}]},
+    {"id": "INT", "label": "!INT", "at": [7.62, 24.13], "kind": "output", "side": "bottom", "optional": true, "functions": ["INT"], "notes": [{"level": "info", "text": {"tr": "CCS811 yeni bir değer hazır olunca burayı 0 yapabilir. Bunu önce programda açman gerekir.", "en": "The CCS811 can pull this to 0 when a new value is ready. The program has to switch this on first."}, "source": "hookup"}]},
+    {"id": "WAK", "label": "!WAK", "at": [10.16, 24.13], "kind": "passive", "side": "bottom", "optional": true, "functions": ["WAKE"], "notes": [{"level": "info", "text": {"tr": "Boş bırak. 100 kΩ direnç burayı GND'ye bağlar, çünkü CCS811 yalnız burası 0 iken dinler.", "en": "Leave it open. A 100 kΩ resistor ties it to GND, because the CCS811 only listens while this is 0."}, "source": "design"}]},
+    {"id": "SCL", "at": [12.7, 24.13], "kind": "input", "side": "bottom", "functions": ["I2C SCL"], "notes": [{"level": "caution", "text": {"tr": "Kartının SCL pinine bağlanır. 4,7 kΩ direnci kartın üstünde hazırdır. Uno gibi 5 V ile çalışan bir kartta araya seviye çevirici koy.", "en": "Goes to the SCL pin of your board. Its 4.7 kΩ resistor is already on the board. With a 5 V board such as the Uno put a level shifter in between."}, "source": "hookup"}]},
+    {"id": "SDA", "at": [15.24, 24.13], "kind": "io", "side": "bottom", "functions": ["I2C SDA"], "notes": [{"level": "caution", "text": {"tr": "Kartının SDA pinine bağlanır. 4,7 kΩ direnci kartın üstünde hazırdır. Uno gibi 5 V ile çalışan bir kartta araya seviye çevirici koy.", "en": "Goes to the SDA pin of your board. Its 4.7 kΩ resistor is already on the board. With a 5 V board such as the Uno put a level shifter in between."}, "source": "hookup"}]},
+    {"id": "3V3", "at": [17.78, 24.13], "kind": "supply", "side": "bottom", "functions": ["3.3 V"], "notes": [{"level": "danger", "text": {"tr": "Yalnız 3,3 V. Arduino Uno'da 5 V pinine değil, 3.3V yazan pine bağla.", "en": "Only 3.3 V. On an Arduino Uno use the pin marked 3.3V, not 5V."}, "source": "hookup"}]},
+    {"id": "GND", "at": [20.32, 24.13], "kind": "ground", "side": "bottom", "functions": ["GND"]}
+  ],
+  "drawing": [
+    {"use": "mounting-hole", "at": [2.54, 2.54], "d": 3.3},
+    {"use": "mounting-hole", "at": [22.86, 2.54], "d": 3.3},
+    {"use": "block", "id": "sensor", "at": [10.16, 12.7], "w": 2.7, "h": 4, "tone": "#3f4347", "r": 0.1, "height": 1.1, "title": {"tr": "CCS811 çipi", "en": "CCS811 chip"}, "info": {"tr": "İçindeki sıcak metal oksit katmanına buhar değince katmanın direnci değişir. Açıklığını kapatma, ıslatma ve üstüne sprey sıkma.", "en": "When vapour touches the hot metal oxide layer inside, the resistance of the layer changes. Do not cover the opening, keep it dry and do not spray at it."}},
+    {"use": "shield", "id": "weather", "w": 2.5, "h": 2.5, "height": 0.93, "title": {"tr": "BME280 çipi", "en": "BME280 chip"}, "info": {"tr": "Metal kapaktaki küçük delikten hava girer. Sıcaklığı, nemi ve hava basıncını bu çip ölçer. Kendi I2C adresi vardır.", "en": "Air enters through the tiny hole in the metal lid. This chip measures temperature, humidity and air pressure. It has an I2C address of its own."}, "at": [16.51, 12.7]},
+    {"use": "passive", "kind": "r", "size": "0603", "at": [12.2, 16.6], "rot": 90, "id": "pull-ups", "title": {"tr": "Hazır dirençler", "en": "Resistors on board"}, "info": {"tr": "SDA ve SCL hatlarının 4,7 kΩ dirençleri. Bu yüzden ayrıca direnç takman gerekmez.", "en": "The 4.7 kΩ resistors of the lines SDA and SCL. That is why you need not add any."}},
+    {"use": "passive", "kind": "r", "size": "0603", "at": [13.9, 16.6], "rot": 90},
+    {"use": "passive", "kind": "r", "size": "0603", "at": [8.2, 16.6], "rot": 90},
+    {"use": "passive", "kind": "r", "size": "0603", "at": [9.9, 16.6], "rot": 90},
+    {"use": "passive", "kind": "c", "size": "0603", "at": [10.16, 9.1]},
+    {"use": "passive", "kind": "c", "size": "0603", "at": [16.51, 9.9]},
+    {"use": "passive", "kind": "c", "size": "0603", "at": [16.51, 15.6]},
+    {"use": "plug", "id": "qwiic-left", "at": [2.6, 12.7], "rot": 90, "w": 6, "h": 4.25, "ways": 4, "tone": "#17191c", "height": 2.9, "title": {"tr": "Qwiic girişi", "en": "Qwiic port"}, "info": {"tr": "Lehimsiz bağlantı için. Kablosu sırasıyla GND, 3,3 V, SDA ve SCL hatlarını taşır: siyah, kırmızı, mavi, sarı. Pinlerle aynı hatlardır.", "en": "For connecting without soldering. Its cable carries GND, 3.3 V, SDA and SCL in this order: black, red, blue, yellow. They are the same lines as the pins."}},
+    {"use": "plug", "id": "qwiic-right", "at": [22.8, 12.7], "rot": -90, "w": 6, "h": 4.25, "ways": 4, "tone": "#17191c", "height": 2.9, "title": {"tr": "Qwiic girişi", "en": "Qwiic port"}, "info": {"tr": "Soldaki girişle aynıdır. Buraya ikinci bir I2C parçası takabilirsin.", "en": "The same as the port on the left. You can plug a second I2C part in here."}},
+    {"use": "silk-text", "at": [12.7, 1.5], "text": "Environmental", "size": 1.05, "weight": 700},
+    {"use": "silk-text", "at": [12.7, 3], "text": "Combo", "size": 1.05, "weight": 700},
+    {"use": "silk-text", "at": [10.16, 7.4], "text": "CCS811", "size": 0.95, "weight": 700},
+    {"use": "silk-text", "at": [16.5, 7.4], "text": "BME280", "size": 0.95, "weight": 700},
+    {"use": "silk-text", "at": [5.08, 21.3], "rot": -90, "text": "!RST", "size": 1, "weight": 700},
+    {"use": "silk-text", "at": [7.62, 21.3], "rot": -90, "text": "!INT", "size": 1, "weight": 700},
+    {"use": "silk-text", "at": [10.16, 21.3], "rot": -90, "text": "!WAK", "size": 1, "weight": 700},
+    {"use": "silk-text", "at": [12.7, 21.3], "rot": -90, "text": "SCL", "size": 1, "weight": 700},
+    {"use": "silk-text", "at": [15.24, 21.3], "rot": -90, "text": "SDA", "size": 1, "weight": 700},
+    {"use": "silk-text", "at": [17.78, 21.3], "rot": -90, "text": "3.3V", "size": 1, "weight": 700},
+    {"use": "silk-text", "at": [20.32, 21.3], "rot": -90, "text": "GND", "size": 1, "weight": 700}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 3.3, "source": "hookup", "where": "Hardware overview, Power: the board runs on 3.3 V", "when": {"tr": "Kart 3,3 V için yapılmıştır.", "en": "The board is made for 3.3 V."}},
+    "supplyVoltsMax": {"value": 3.6, "source": "ccs", "where": "Figure 5 Absolute maximum ratings, supply voltage 1.8 to 3.6 V", "when": {"tr": "Kesin sınır. Kartta regülatör yoktur, 5 V verme.", "en": "Absolute limit. There is no regulator, never give it 5 V."}},
+    "supplyMilliamps": {"value": 13, "source": "hookup", "where": "Hardware overview, Power: 12 mA for the CCS811 and 1 mA for the BME280", "when": {"tr": "İki çip birlikte, ölçerken.", "en": "Both chips together, while they measure."}},
+    "ioVoltsMax": {"value": 3.6, "source": "ccs", "where": "Figure 5 Absolute maximum ratings, supply voltage at most 3.6 V; the lines hang on the 3.3 V of the board", "when": {"tr": "Sinyal gerilimi 3V3 pinindeki gerilimi geçmemeli.", "en": "The signals should not go above the voltage at 3V3."}}
+  },
+  "i2c": {"addresses": ["0x5b", "0x5a"], "source": "hookup"},
+  "senses": [{"id": "gas", "start": 10}, {"id": "celsius"}, {"id": "humidity"}, {"id": "hectopascal"}],
+  "works": {"as": "ccs811", "pins": {"reset": "RST", "out": "INT"}, "source": "ccs", "where": "Application register overview and bootloader register overview, register descriptions from STATUS (0x00) to APP_START (0xF4), limits of eCO2 and TVOC in section ALG_RESULT_DATA"},
+  "also": [
+    {"title": {"tr": "BME280 (sıcaklık, nem, basınç)", "en": "BME280 (temperature, humidity, pressure)"}, "works": {"as": "bme280", "source": "bme", "where": "Section 5 Global memory map and register description, section 4.2.3 Compensation formulas"}, "i2c": {"addresses": ["0x77", "0x76"], "setting": "weather", "source": "hookup"}}
+  ],
+  "guide": [
+    {"text": {"tr": "3V3 pinini kartının 3,3 V pinine, GND pinini GND pinine bağla. Uno'da da 3.3V yazan pini kullan.", "en": "Connect 3V3 to the 3.3 V pin of your board and GND to GND. On an Uno use the pin marked 3.3V as well."}, "pins": ["3V3", "GND"]},
+    {"text": {"tr": "SDA ve SCL pinlerini kartının aynı adlı pinlerine bağla. Öbür üç pin boş kalabilir.", "en": "Connect SDA and SCL to the pins with the same names on your board. The other three pins can stay open."}, "pins": ["SDA", "SCL"]},
+    {"text": {"tr": "Programda iki çipi ayrı ayrı başlat: CCS811 için adres 0x5B, BME280 için 0x77.", "en": "Start the two chips one by one in the program: the address is 0x5B for the CCS811 and 0x77 for the BME280."}},
+    {"text": {"tr": "CCS811 kendi ısıttığı havayı da BME280'e verir. Bu yüzden sıcaklık odadakinden birkaç derece yüksek çıkabilir.", "en": "The CCS811 also warms the air for the BME280. That is why the temperature can come out a few degrees above that of the room."}},
+    {"text": {"tr": "Bu sensör öğrenmek içindir. Gaz kaçağına ya da dumana karşı can güvenliği için onaylı bir alarm cihazı kullan.", "en": "This sensor is for learning. To protect people from leaking gas or smoke use an approved alarm."}}
+  ],
+  "sources": [
+    {"id": "hookup", "title": "CCS811/BME280 (Qwiic) Environmental Combo Breakout Hookup Guide, SparkFun (copy at DigiKey)", "url": "https://www.digikey.com/en/maker/projects/ccs811bme280-qwiic-environmental-combo-breakout-hookup-guide/93694176db544b0ea441ed491893a2ce", "accessed": "2027-01-02"},
+    {"id": "design", "title": "Qwiic BME280 CCS811 Combo (open Eagle design files), SparkFun", "url": "https://github.com/sparkfun/Qwiic_BME280_CCS811_Combo", "accessed": "2027-01-02"},
+    {"id": "ccs", "title": "CCS811 Ultra-Low Power Digital Gas Sensor for Monitoring Indoor Air Quality, datasheet v1-00, ams (copy at SparkFun)", "url": "https://cdn.sparkfun.com/assets/learn_tutorials/1/4/3/CCS811_Datasheet-DS000459.pdf", "accessed": "2027-01-02"},
+    {"id": "bme", "title": "BME280 Combined humidity and pressure sensor data sheet, BST-BME280-DS002, Bosch Sensortec", "url": "https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bme280-ds002.pdf", "accessed": "2027-01-02"}
+  ],
+  "drawingSource": "Board size, holes, pins, chips and plugs: read from the open Eagle file of the maker. The small resistors and capacitors stand about where they are. Drawn from scratch, without the logo.",
+  "review": {"state": "checked", "date": "2027-01-02", "open": "The heat of the CCS811 does not reach the BME280 here; both measure what the sliders say. No document gives the vapours for a gas slider in ppm, so the way from the slider to ppb is our own. The warm-up of 20 minutes is left out."}
+}

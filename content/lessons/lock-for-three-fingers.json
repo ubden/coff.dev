@@ -1,0 +1,415 @@
+{
+ "id": "lock-for-three-fingers",
+ "order": 934,
+ "minutes": 30,
+ "topic": "sensors",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Üç parmaklı kilit",
+  "en": "A lock for three fingers"
+ },
+ "summary": {
+  "tr": "Gizli üç alana aynı anda dokunan açar; tek tek deneyen hiçbir şey bulamaz.",
+  "en": "It opens for three fingers on three secret fields at the same moment; trying one field after the other tells a thief nothing."
+ },
+ "project": {
+  "format": 1,
+  "name": "A lock for three fingers",
+  "items": [
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "pad",
+    "item": "generic/ttp229-touch-keypad",
+    "at": [
+     12.815,
+     78.34
+    ],
+    "rot": 0,
+    "props": {
+     "fields": "16",
+     "touches": "many"
+    }
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     97.65,
+     36.78
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 220
+    }
+   },
+   {
+    "uid": "red",
+    "item": "generic/led-5mm",
+    "at": [
+     106.78,
+     18.76
+    ],
+    "rot": 0,
+    "props": {
+     "color": "red"
+    }
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     115.43,
+     36.78
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 220
+    }
+   },
+   {
+    "uid": "green",
+    "item": "generic/led-5mm",
+    "at": [
+     124.56,
+     18.76
+    ],
+    "rot": 0,
+    "props": {
+     "color": "green"
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "uno",
+     "5V"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "uno",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "uno",
+     "GND3"
+    ],
+    "to": [
+     "pad",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "L+3"
+    ],
+    "to": [
+     "pad",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "uno",
+     "A2"
+    ],
+    "to": [
+     "pad",
+     "SCL"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "uno",
+     "A3"
+    ],
+    "to": [
+     "pad",
+     "SDO"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "uno",
+     "D8"
+    ],
+    "to": [
+     "bb",
+     "a3"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "a8"
+    ],
+    "to": [
+     "bb",
+     "L-6"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "uno",
+     "D9"
+    ],
+    "to": [
+     "bb",
+     "a10"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "a15"
+    ],
+    "to": [
+     "bb",
+     "L-12"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Klavyeyi ayarla",
+    "en": "Set up the keypad"
+   },
+   "text": {
+    "tr": "Karttaki TP2 ile TP3 ve TP4 köprülerini lehimle: birincisi sekiz alan yerine on altısını açar, öteki ikisi birden çok parmağa izin verir. Burada aynı şeyi klavyenin ayarları yapar. Çip bu köprülere yalnız elektrik gelirken bakar.",
+    "en": "Solder the jumpers TP2, TP3 and TP4 on the board: the first one gives sixteen fields in place of eight, the other two allow more than one finger. Here the settings of the keypad do the same. The chip only looks at these jumpers when its power comes on."
+   },
+   "pins": [
+    [
+     "pad",
+     "VCC"
+    ],
+    [
+     "pad",
+     "GND"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "İki kabloyu bağla",
+    "en": "Connect two wires"
+   },
+   "text": {
+    "tr": "On altı alan iki kabloya sığar: kart SCL'yi her indirdiğinde çip SDO'da sıradaki alanı söyler. Dokunulan alanda SDO 0 V olur.",
+    "en": "Sixteen fields fit into two wires: each time the board pulls SCL down the chip tells the next field on SDO. SDO is at 0 V for a field that is touched."
+   },
+   "pins": [
+    [
+     "pad",
+     "SCL"
+    ],
+    [
+     "pad",
+     "SDO"
+    ],
+    [
+     "uno",
+     "A2"
+    ],
+    [
+     "uno",
+     "A3"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Işıkları ekle",
+    "en": "Add the lights"
+   },
+   "text": {
+    "tr": "Kırmızı LED kilitli, yeşil LED açık demek. 220 Ω dirençler akımı sınırlar.",
+    "en": "The red LED says locked, the green one says open. The 220 Ω resistors limit the current."
+   },
+   "pins": [
+    [
+     "red",
+     "A"
+    ],
+    [
+     "green",
+     "A"
+    ],
+    [
+     "uno",
+     "D8"
+    ],
+    [
+     "uno",
+     "D9"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Üç alana birden dokun",
+    "en": "Touch three fields at once"
+   },
+   "text": {
+    "tr": "Farede Shift tuşunu basılı tutup 2, 7 ve 12'ye tıkla; dokunmatik ekranda parmağını her birinde biraz uzun tut. Kilit ancak üçü birden tamamsa açılır, fazladan bir parmak onu yine kapatır.",
+    "en": "Hold the Shift key and click 2, 7 and 12 with the mouse; on a touch screen rest your finger on each a little longer. The lock only opens when all three are there, and one finger too many closes it again."
+   },
+   "pins": [
+    [
+     "pad",
+     "SDO"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "const int CLOCK_PIN = A2;\nconst int DATA_PIN = A3;\nconst int RED_PIN = 8;\nconst int GREEN_PIN = 9;\n\nconst unsigned int SECRET = bit(2 - 1) | bit(7 - 1) | bit(12 - 1);   // gizli alanlar: 2, 7 ve 12\n\nunsigned int readFields() {          // her alan bir bit\n  unsigned int fields = 0;\n  for (int i = 0; i < 16; i++) {\n    digitalWrite(CLOCK_PIN, LOW);\n    delayMicroseconds(10);\n    if (digitalRead(DATA_PIN) == LOW) bitSet(fields, i);\n    digitalWrite(CLOCK_PIN, HIGH);\n    delayMicroseconds(10);\n  }\n  return fields;\n}\n\nvoid setup() {\n  pinMode(CLOCK_PIN, OUTPUT);\n  digitalWrite(CLOCK_PIN, HIGH);\n  pinMode(DATA_PIN, INPUT);\n  pinMode(RED_PIN, OUTPUT);\n  pinMode(GREEN_PIN, OUTPUT);\n  delay(500);                        // çip önce parmaksız hâlini öğrenir\n}\n\nvoid loop() {\n  bool open = readFields() == SECRET;\n  digitalWrite(GREEN_PIN, open);\n  digitalWrite(RED_PIN, !open);\n  delay(40);                         // çip 32 ms'de bir ölçer\n}\n",
+  "en": "const int CLOCK_PIN = A2;\nconst int DATA_PIN = A3;\nconst int RED_PIN = 8;\nconst int GREEN_PIN = 9;\n\nconst unsigned int SECRET = bit(2 - 1) | bit(7 - 1) | bit(12 - 1);   // the secret fields: 2, 7 and 12\n\nunsigned int readFields() {          // one bit for each field\n  unsigned int fields = 0;\n  for (int i = 0; i < 16; i++) {\n    digitalWrite(CLOCK_PIN, LOW);\n    delayMicroseconds(10);\n    if (digitalRead(DATA_PIN) == LOW) bitSet(fields, i);\n    digitalWrite(CLOCK_PIN, HIGH);\n    delayMicroseconds(10);\n  }\n  return fields;\n}\n\nvoid setup() {\n  pinMode(CLOCK_PIN, OUTPUT);\n  digitalWrite(CLOCK_PIN, HIGH);\n  pinMode(DATA_PIN, INPUT);\n  pinMode(RED_PIN, OUTPUT);\n  pinMode(GREEN_PIN, OUTPUT);\n  delay(500);                        // the chip first learns how it feels without a finger\n}\n\nvoid loop() {\n  bool open = readFields() == SECRET;\n  digitalWrite(GREEN_PIN, open);\n  digitalWrite(RED_PIN, !open);\n  delay(40);                         // the chip measures every 32 ms\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "On altı alandan üçünü seçmenin kaç yolu var?",
+    "en": "In how many ways can you pick three of sixteen fields?"
+   },
+   "answer": {
+    "tr": "560. Bir hırsız her birini iki saniyede denese on dokuz dakikada bulur. Dört parmak 1820 yol verir.",
+    "en": "560. A thief who tries one every two seconds is through in nineteen minutes. Four fingers give 1820 ways."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.8,
+   "lit": {
+    "red": true,
+    "green": false
+   }
+  },
+  {
+   "hold": {
+    "pad": {
+     "fingers": [
+      2
+     ]
+    }
+   },
+   "run": 0.3,
+   "lit": {
+    "red": true,
+    "green": false
+   }
+  },
+  {
+   "hold": {
+    "pad": {
+     "fingers": [
+      2,
+      7
+     ]
+    }
+   },
+   "run": 0.3,
+   "lit": {
+    "red": true,
+    "green": false
+   }
+  },
+  {
+   "hold": {
+    "pad": {
+     "fingers": [
+      2,
+      7,
+      12
+     ]
+    }
+   },
+   "run": 0.3,
+   "lit": {
+    "red": false,
+    "green": true
+   }
+  },
+  {
+   "hold": {
+    "pad": {
+     "fingers": [
+      2,
+      7,
+      12,
+      13
+     ]
+    }
+   },
+   "run": 0.3,
+   "lit": {
+    "red": true,
+    "green": false
+   }
+  },
+  {
+   "hold": {
+    "pad": {
+     "fingers": []
+    }
+   },
+   "run": 0.3,
+   "lit": {
+    "red": true,
+    "green": false
+   }
+  }
+ ]
+}

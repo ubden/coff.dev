@@ -48,7 +48,8 @@
     "as": "sensor",
     "gives": {"DO": {"of": "gas", "at": [[99, 1], [100, 0]], "share": true, "ohms": 10000, "sinks": 38}, "AO": {"of": "gas", "at": [[10, 0.018], [50, 0.187], [100, 0.292], [150, 0.39], [200, 0.492], [300, 0.587], [500, 0.683]], "share": true, "ohms": 1000}},
     "source": "manual",
-    "where": "Fig. 5, voltage in CO of 50 to 500 ppm with the heating cycle of the maker, read from the curve. The maker measures with a 4.7 kΩ load, the module has 1 kΩ (marked 102, circuit in the Handson document), so the points were worked over with Rs = RL (Vc / V - 1). Clean air 0.4 V at 4.7 kΩ: Fig. 6. DO has 10 kΩ to plus; its 38 Ω while on are assumed for the LM393, as in the other modules with this chip"
+    "where": "Fig. 5, voltage in CO of 50 to 500 ppm with the heating cycle of the maker, read from the curve. The maker measures with a 4.7 kΩ load, the module has 1 kΩ (marked 102, circuit in the Handson document), so the points were worked over with Rs = RL (Vc / V - 1). Clean air 0.4 V at 4.7 kΩ: Fig. 6. DO has 10 kΩ to plus; its 38 Ω while on are assumed for the LM393, as in the other modules with this chip; time to warm up: see \"warm\" in the sources",
+    "warms": {"seconds": 180, "feels": 300}
   },
   "guide": [
     {"text": {"tr": "VCC pinini kartın 5 V pinine, GND pinini GND'ye bağla. Pin adları kartın öteki yüzünde yazar.", "en": "Connect VCC to the 5 V pin of the board and GND to GND. The names of the pins are printed on the other side."}, "pins": ["VCC", "GND"]},
@@ -60,12 +61,13 @@
   "sources": [
     {"id": "manual", "title": "MQ-7 Semiconductor Sensor for Carbon Monoxide, manual version 1.3, Zhengzhou Winsen Electronics Technology (copy at SparkFun)", "url": "https://cdn.sparkfun.com/datasheets/Sensors/Biometric/MQ-7%20Ver1.3%20-%20Manual.pdf", "accessed": "2027-01-01"},
     {"id": "handson", "title": "MQ-3 Alcohol Sensor Module, user guide with the circuit and the measures of the FC-22 board, Handson Technology", "url": "https://www.handsontec.com/dataspecs/sensor/MQ3-Alcohol%20sensor.pdf", "accessed": "2027-01-01"},
-    {"id": "wiki", "title": "MQ-7 Carbon Monoxide Gas Sensor, LCKFB module manual", "url": "https://wiki.lckfb.com/en/coloreasyduino/module/sensor/mq-7-sensor.html", "accessed": "2027-01-01"}
+    {"id": "wiki", "title": "MQ-7 Carbon Monoxide Gas Sensor, LCKFB module manual", "url": "https://wiki.lckfb.com/en/coloreasyduino/module/sensor/mq-7-sensor.html", "accessed": "2027-01-01"},
+    {"id": "warm", "title": "MQ2 Gas Sensor Module, data sheet, Handson Technology (the note in its sketch: 2 to 5 minutes after power up)", "url": "https://handsontec.com/dataspecs/sensor/MQ2-Gas%20Sensor.pdf", "accessed": "2027-01-02"}
   ],
   "drawingSource": "Board 32 x 20 mm, hole distances 27 x 15 mm and the order of the pins: drawing in the Handson document. Diameter of the sensor 19 mm: figure 1 in the manual of the sensor. All modules of this series use the same FC-22 board, so places of the pins and the solder joints are those of the finished MQ-2 module. Drawn from the side of the sensor, so left and right are swapped compared with the side that carries the names, the adjuster and the lights. Drawn from scratch.",
   "review": {
     "state": "checked",
     "date": "2027-01-01",
-    "open": "The curve holds for the heating cycle of the maker, which the module cannot do. What it gives with 5 V all the time is in no document that was opened. Modules with another load resistor than 1 kΩ give other voltages. The manual names a plastic cap, the usual steel one is drawn."
+    "open": "The curve holds for the heating cycle of the maker, which the module cannot do. What it gives with 5 V all the time is in no document that was opened. Modules with another load resistor than 1 kΩ give other voltages. The manual names a plastic cap, the usual steel one is drawn. No document shows how the value falls after switching on. Three minutes are used, quick at the beginning and slower later, because Handson names 2 to 5 minutes for the sister module MQ-2."
   }
 }

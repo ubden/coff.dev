@@ -11,11 +11,14 @@ import { Mpr121 } from './motion-touch.ts';
 import { Lis3dh } from './motion-lis3dh.ts';
 import { Lsm303agr } from './motion-lsm303agr.ts';
 import { Lsm6ds3 } from './motion-lsm6ds3.ts';
+import { BitMicrophone, Mpu6886 } from './motion-mpu6886.ts';
 import { Mpu9250 } from './motion-mpu9250.ts';
 
 /** Movement, direction, distance and fingers. */
 export const MOTION: Kinds = {
   adxl345: Adxl345,
+  mpu6886: Mpu6886,
+  'bit-microphone': BitMicrophone,
   mpu9250: Mpu9250,
   bmi160: Bmi160,
   bno055: Bno055,

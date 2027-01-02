@@ -1,4 +1,5 @@
 import type { PinHand } from '@coff/project';
+import type { Contact } from './device.ts';
 import { LeggedChip } from './store-chip.ts';
 
 /** Registers of the MCP23017 as they lie one behind the other: each is there twice, for the pins A and B. */
@@ -12,6 +13,7 @@ const SIDES = [0, 1] as const;
 /** The MCP23017: sixteen more pins over two wires. */
 export class Mcp23017 extends LeggedChip {
   protected readonly share = 0.8;
+  override readonly leads = true;
   private readonly registers = new Uint8Array(COUNT);
   private place = 0;
   /** The pins as they were at the last look, for messages about a change. */
@@ -53,7 +55,8 @@ export class Mcp23017 extends LeggedChip {
   private get setting(): number {
     return this.registers[SETTING]!;
   }
-  private pin = (side: 0 | 1, i: number): string => `GP${'AB'[side]}${i}`;
+  private readonly legs = this.jobs('out');
+  private pin = (side: 0 | 1, i: number): string => this.legs[side * 8 + i]!;
 
   /** What the pins of one side are: an output as it was set, an input as the volts say. */
   private levels(side: 0 | 1): number {
@@ -169,6 +172,11 @@ export class Mcp23017 extends LeggedChip {
 export class Pcf8574 extends LeggedChip {
   protected readonly share = 0.7;
   protected readonly busy = false;
+  override readonly leads = true;
+  private readonly pins = this.jobs('out');
+  /** Behind these there is a transistor, which pulls its pin to ground while the bit is 1. */
+  private readonly turned = this.pins.map((pin) => !!this.site.item.works?.inverts?.includes(pin));
+  private readonly calls = this.site.item.pins.some((p) => p.id === 'INT');
   private latch = 255;
   /** The pins as the program saw them last. */
   private seen = 255;
@@ -186,20 +194,30 @@ export class Pcf8574 extends LeggedChip {
     this.show();
   }
   override act(): void {
-    this.show();
+    if (this.calls) this.show();
+  }
+
+  /** What hangs on its pin number 0 to 7. */
+  behind(pin: number): readonly Contact[] {
+    return this.site.others(this.pins[pin]!);
   }
 
   private get levels(): number {
     let all = 0;
-    for (const i of BITS) if ((this.latch >> i) & 1) all |= (this.bit(`P${i}`) ?? (this.site.volts(`P${i}`) === undefined ? 1 : (this.last >> i) & 1)) << i;
+    for (const i of BITS) if ((this.latch >> i) & 1) all |= (this.turned[i] ? 1 : (this.bit(this.pins[i]!) ?? (this.site.volts(this.pins[i]!) === undefined ? 1 : (this.last >> i) & 1))) << i;
     return (this.last = all);
   }
 
   override receive(bytes: readonly number[]): boolean {
-    this.latch = bytes.at(-1)!;
-    this.show();
-    this.seen = this.levels;
-    this.show();
+    // Every byte of a message shows, one after the other.
+    for (const byte of bytes) {
+      this.latch = byte;
+      this.show();
+    }
+    if (this.calls) {
+      this.seen = this.levels;
+      this.show();
+    }
     return true;
   }
   override request(count: number): number[] {
@@ -210,9 +228,13 @@ export class Pcf8574 extends LeggedChip {
 
   private show(): void {
     const { volts } = this;
-    for (const i of BITS) this.set(`P${i}`, (this.latch >> i) & 1 ? 'up' : 'low', volts);
+    for (const i of BITS) {
+      const one = (this.latch >> i) & 1;
+      if (this.turned[i]) this.set(this.pins[i]!, one ? 'low' : undefined, volts);
+      else this.set(this.pins[i]!, one ? 'up' : 'low', volts);
+    }
     // The message ends when the pins are again as the program knows them, or when it looks.
-    this.set('INT', this.levels === this.seen ? undefined : 'low', volts);
+    if (this.calls) this.set('INT', this.levels === this.seen ? undefined : 'low', volts);
   }
   private set(pin: string, hand: PinHand | undefined, volts: number): void {
     const now = `${hand as string | undefined} ${volts.toFixed(2)}`;

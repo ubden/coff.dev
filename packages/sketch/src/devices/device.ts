@@ -1,6 +1,6 @@
 import type { DeviceName, Item, Pin, PropValues, SenseName, Text } from '@coff/catalog';
 import { jobOf } from '@coff/catalog';
-import type { OwnPins, Picture, PinHand, Sound, Swing } from '@coff/project';
+import type { Eye, Frame, OwnPins, Picture, PinHand, Sound, Swing } from '@coff/project';
 import type { Talk } from '../talk.ts';
 
 /** A pin of a part that understands messages. */
@@ -20,6 +20,10 @@ export interface Site {
   world(): number;
   /** What the person set around it. */
   sense(id: SenseName): number;
+  /** All the buttons or pads of a sense that are held at once, by their numbers. */
+  fingers(id: SenseName): readonly number[];
+  /** Quarter turns to the right by which the part lies turned on the desk. */
+  turns(): number;
   /** Where a finger presses on its display: 0 to 1 from the left and from the top. */
   finger(): readonly [x: number, y: number] | undefined;
   /** Current it takes from its supply from now on, in amperes. Without this it is the usual one of the catalogue. */
@@ -32,12 +36,14 @@ export interface Site {
   drive(pin: string, hand: PinHand | undefined, volts?: number): void;
   /** For a chip on a board: volts that it gives to a pin and that change all the time. */
   gives?(pin: string, volts: () => number): void;
-  /** Moves the sliding contact of its resistor: 0 at the end `low`, 1 at the end `high`. */
-  slide(share: number): void;
+  /** Moves the sliding contact of its resistor: 0 at the end `low`, 1 at the end `high`. `which`: of the second one, from 1. */
+  slide(share: number, which?: number): void;
   /** One of its outputs makes waves from now on, with this many ohms behind it. Undefined: it stops. */
   swing(pin: string, wave: (Swing & { ohms: number }) | undefined): void;
   /** One of its outputs goes through these steps by itself, each so many seconds from now. Undefined: it stops. */
   play(pin: string, steps: readonly (readonly [after: number, hand: PinHand | undefined])[] | undefined): void;
+  /** What the lights show that hang on its legs. Gives the milliamperes it sends through one of them, undefined as long as nobody knows. */
+  scan?(frame: Frame): number | undefined;
   /** Pins of other parts on the same wire. */
   others(pin: string): readonly Contact[];
   /** Sends bytes over a serial line. They leave one after the other, starting now or at the second `at`. */
@@ -46,6 +52,10 @@ export interface Site {
   own?(): OwnPins | undefined;
   /** The circuit comes up to the moment of the program that talks. */
   catchUp?(): void;
+  /** What a receiver for remote controls has seen of the infrared lights on the desk. */
+  eye?(): Pick<Eye, 'marks' | 'weak' | 'endless' | 'plain'> | undefined;
+  /** Hertz of the crystal between two of its pins. Undefined: there is none. */
+  crystal?(a: string, b: string): number | undefined;
   /** Every part of this kind on the desk that has power, wherever it lies. For parts that talk by radio. */
   near<T extends Device>(kind: abstract new (...values: never[]) => T): T[];
 }
@@ -113,6 +123,9 @@ export abstract class Device {
   get ownAddress(): number | undefined {
     return undefined;
   }
+
+  /** Its outputs are more pins for a program: what it does with them reaches other parts at once. */
+  readonly leads: boolean = false;
 
   /** Another chip on the same part that answers at this address, such as the memory next to a clock. */
   beside(_address: number): Device | undefined {

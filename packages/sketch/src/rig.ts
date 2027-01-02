@@ -85,6 +85,9 @@ const THIN = 2e-5;
 /** Microseconds a program may be ahead of the circuit when it reads a pin. Where nothing moves in the circuit, there is nothing to miss. */
 const AHEAD = 12;
 const CALM = 1000;
+/** The dice of a board. */
+const TOP = 2147483647;
+const next = (seed: number): number => (seed * 48271) % TOP;
 /** Characters of the serial monitor that are kept. */
 const ROOM = 60_000;
 
@@ -132,6 +135,8 @@ export class Controller implements World {
   private readonly last = new Map<number, 0 | 1>();
   calm = false;
   private seed = 1;
+  /** Of the hum on loose pins. How often they are looked at must not change the numbers that a program draws. */
+  private hum = 1;
 
   constructor(rig: Rig, uid: string, item: Item, program: Program) {
     this.rig = rig;
@@ -281,7 +286,9 @@ export class Controller implements World {
   }
 
   run(until: number, work: number): void {
+    this.rig.wiring.running.add(this.uid);
     this.machine.run((until - this.start) * 1e6, work);
+    this.rig.wiring.running.delete(this.uid);
     if (!this.again) return;
     this.reset();
     if (this.why.length) this.note(...this.why);
@@ -311,8 +318,11 @@ export class Controller implements World {
       for (const id of this.late) bench.drive(this.uid, id, this.hands.get(id));
       this.late.clear();
     }
-    const more = this.start + time / 1e6 - bench.time;
-    if (more > 1e-9) bench.run(more);
+    const to = this.start + time / 1e6;
+    if (to - bench.time < 1e-9) return;
+    // Nobody can change a pin in the past, so the other boards come up to this moment first. With work beside a program the steps are thin anyway.
+    if (this.rig.controllers.length > 1 && !this.rig.controllers.some((c) => c.beside)) this.rig.wiring.even(this.uid, to);
+    if (to - bench.time > 1e-9) bench.run(to - bench.time);
   }
 
   /** Pins that only lead to lights which take their bits one by one. The circuit does not have to work out each of these. */
@@ -366,12 +376,15 @@ export class Controller implements World {
     this.rig.changes++;
   }
 
+  /** No other board can change the pin in between. */
+  private alone = (ids: readonly string[]): boolean => this.rig.controllers.length < 2 || !ids.some((id) => this.rig.bench.shared(this.uid, id));
+
   volts(pin: number): number | undefined {
     this.used.add(pin);
     const { bench } = this.rig;
     const ids = this.board.ids.get(pin);
     if (!ids || !this.board.ground) return undefined;
-    if (this.beside ? !this.beside.busy : this.start + this.machine.time / 1e6 - bench.time > (bench.still ? CALM : AHEAD) * 1e-6) this.sync(this.machine.time);
+    if (this.beside ? !this.beside.busy : this.start + this.machine.time / 1e6 - bench.time > (bench.still && this.alone(ids) ? CALM : AHEAD) * 1e-6) this.sync(this.machine.time);
     const held = this.rig.wiring.holds(this.uid, ids);
     if (held === 'low' || held === 'high') return held === 'low' ? 0 : this.chip.volts;
     if (isFlat(held)) return held.volts;
@@ -400,10 +413,11 @@ export class Controller implements World {
     const v = this.volts(pin);
     let now: 0 | 1;
     // Nothing holds the pin: it follows the hum of the mains, and what it reads means nothing.
-    if (v === undefined) now = Math.sin(this.machine.time * 3.14159e-4 + pin) + 0.8 * (this.chance() - 0.5) > 0 ? 1 : 0;
+    if (v === undefined) now = Math.sin(this.machine.time * 3.14159e-4 + pin) + 0.8 * ((this.hum = next(this.hum)) / TOP - 0.5) > 0 ? 1 : 0;
     else now = v >= this.board.high ? 1 : v <= this.board.low ? 0 : (this.last.get(pin) ?? (v > (this.board.high + this.board.low) / 2 ? 1 : 0));
     this.last.set(pin, now);
-    this.calm = v !== undefined && this.rig.bench.still && !isPulse(this.hands.get(this.board.ids.get(pin)![0]!));
+    const ids = this.board.ids.get(pin)!;
+    this.calm = v !== undefined && this.rig.bench.still && this.alone(ids) && !isPulse(this.hands.get(ids[0]!));
     return now;
   }
 
@@ -425,8 +439,7 @@ export class Controller implements World {
 
   chance(): number {
     // The same start gives the same course, so that a strange moment can be seen again.
-    this.seed = (this.seed * 48271) % 2147483647;
-    return this.seed / 2147483647;
+    return (this.seed = next(this.seed)) / TOP;
   }
 
   touched(pin: number): boolean {

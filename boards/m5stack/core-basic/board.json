@@ -217,6 +217,10 @@
     {"what": "sd-card", "source": "schematic", "where": "Page 3, U8 TFcard"},
     {"what": "battery-charger", "source": "schematic", "where": "Page 2, U5 IP5306_I2C with battery socket J1"}
   ],
+  "aboard": [
+    {"title": {"tr": "Karttaki renkli ekran", "en": "The colour display on the board"}, "legs": {"SCK": "GPIO18", "MOSI": "GPIO23", "CS": "GPIO14", "DC": "GPIO27", "RST": "GPIO33", "BL": "GPIO32"}, "works": {"as": "ili9342", "pins": {"command": "DC", "select": "CS", "reset": "RST", "light": "BL"}, "source": "docs", "where": "PinMap, LCD Screen: ILI9342C, MOSI G23, CLK G18, CS G14, DC G27, RST G33, BL G32"}, "screen": "screen"},
+    {"title": {"tr": "Karttaki hoparlör", "en": "The speaker on the board"}, "legs": {"IN": "GPIO25"}, "works": {"as": "pin-speaker", "pins": {"in": "IN"}, "source": "docs", "where": "PinMap, Buttons & Speaker: Speaker Pin G25"}}
+  ],
   "guide": [
     {"text": {"tr": "USB kablosunu tak. Arduino IDE'de M5Core kartını seç, M5Unified ve M5GFX kitaplıklarını kur.", "en": "Plug in the USB cable. In the Arduino IDE choose the board M5Core and install the libraries M5Unified and M5GFX."}},
     {"text": {"tr": "İlk programın için kablo gerekmez: M5.begin(), sonra M5.Display.print(\"Merhaba\") yaz. Düğmelere M5.BtnA, M5.BtnB, M5.BtnC adıyla ulaşırsın.", "en": "Your first program needs no wires: write M5.begin(), then M5.Display.print(\"Hello\"). The buttons are called M5.BtnA, M5.BtnB and M5.BtnC."}},
@@ -241,5 +245,5 @@
     {"id": "usb", "title": "Universal Serial Bus Specification, Revision 2.0, USB Implementers Forum", "url": "https://www.usb.org/document-library/usb-20-specification", "accessed": "2026-12-30"}
   ],
   "drawingSource": "Case, display, buttons, ports and pin rows: measured in the model size drawing of M5Stack. Order and colours of the pin names: product picture of the back. The pin rows sit low in the four sides and their coloured label is on the back; both are drawn folded out around the case so that they can be seen. The case itself is 54 x 54 mm. Drawn from scratch, without the logo.",
-  "review": {"state": "checked", "date": "2026-12-30", "open": "M5Stack does not write which button is which; A, B, C from left to right is assumed. The label names two pins DA and two AD on the left side; their order is taken from the numbers on the right side. No current is stated for the 3V3 and 5V pins; the value is that of a computer's USB port."}
+  "review": {"state": "checked", "date": "2027-01-02", "open": "M5Stack does not write which button is which; A, B, C from left to right is assumed. The label names two pins DA and two AD on the left side; their order is taken from the numbers on the right side. No current is stated for the 3V3 and 5V pins; the value is that of a computer's USB port."}
 }
