@@ -1,6 +1,6 @@
 import { takes } from '../core.ts';
 import type { LibClass, Library } from '../library.ts';
-import { FnRef, Ref, type Machine } from '../machine.ts';
+import { type Chip, FnRef, Ref, type Machine } from '../machine.ts';
 import { extraFree } from '../psram.ts';
 import { readSamples, sampleBytes, SoundIn, SoundOut, writeSamples, type SoundShape } from '../sound.ts';
 import { isNum, type Type } from '../types.ts';
@@ -518,6 +518,8 @@ const PICO: Library = {
 
 // PDM.h
 
+const listed = (all: readonly number[], or: string): string => `${all.slice(0, -1).join(', ')} ${or} ${all.at(-1)}`;
+
 /** The microphone on a board of Arduino. The chip fills one of two memories while the program reads the other. */
 class BoardMic {
   private into: SoundIn | undefined;
@@ -526,20 +528,26 @@ class BoardMic {
   /** Bytes of the full memory that the program has not read yet. */
   private full: Uint8Array = new Uint8Array(0);
   private readonly caller = new Caller();
+  /** Pins that the program chose itself. */
+  private own: NonNullable<Chip['mic']> | undefined;
 
   begin(m: Machine, sides: number, rate: number): number {
     takes(m, 0, 1000);
-    const { mic, family } = m.world.chip;
+    const { family } = m.world.chip;
+    const mic = this.own ?? m.world.chip.mic;
     this.end();
     if (!mic) {
       m.world.note('sound no mic', 'Bu kartta PDM mikrofonu yok: PDM.begin() 0 verir. Nano 33 BLE Sense ya da Nano RP2040 Connect seç.', 'This board has no PDM microphone: PDM.begin() gives 0. Choose a Nano 33 BLE Sense or a Nano RP2040 Connect.');
       return 0;
     }
     if (sides !== 1 && sides !== 2) return 0;
-    if (family !== 'rp2040' && rate !== 16_000 && rate !== 41_667) {
-      m.world.note('sound rate', `Bu kartın mikrofonu saniyede yalnız 16000 ya da 41667 örnek verir, program ise ${rate} istedi: PDM.begin() 0 verir.`, `The microphone of this board only gives 16000 or 41667 samples a second, but the program asked for ${rate}: PDM.begin() gives 0.`);
+    // The package of Adafruit, which Seeed uses too, knows more speeds than that of Arduino.
+    const rates = !this.own && mic.power === undefined ? [16_000, 41_667] : [16_000, 20_000, 25_000, 31_250, 33_333, 40_000, 41_667, 50_000, 62_500];
+    if (family !== 'rp2040' && !rates.includes(rate)) {
+      m.world.note('sound rate', `Bu kartın mikrofonu saniyede yalnız ${listed(rates, 'ya da')} örnek verir, program ise ${rate} istedi: PDM.begin() 0 verir.`, `The microphone of this board only gives ${listed(rates, 'or')} samples a second, but the program asked for ${rate}: PDM.begin() gives 0.`);
       return 0;
     }
+    if (mic.power !== undefined) m.world.drive(mic.power, 'high');
     this.into = new SoundIn(m.world.bus, note(m), mic, { rate, bits: 16, sides: sides === 2 ? 2 : 1 }, (2 * this.size) / 2 / sides, second(m));
     return 1;
   }
@@ -547,6 +555,7 @@ class BoardMic {
     this.into = undefined;
     this.full = new Uint8Array(0);
   }
+  plug = (data: number, clock: number, power: number): void => void (this.own = { clock, in: data, power: power < 0 ? undefined : power });
   /** Whether a memory has just become full. What nobody read from the one before is lost. */
   private turn(m: Machine): boolean {
     const { into, size, gain } = this;
@@ -580,6 +589,7 @@ const PDM: Library = {
       methods: {
         'int begin(int channels, int rate)': (m: Machine, p: BoardMic, sides: number, rate: number) => p.begin(m, sides, rate),
         'void end()': (_m: Machine, p: BoardMic) => p.end(),
+        'void setPins(int data, int clock, int power)': (_m: Machine, p: BoardMic, data: number, clock: number, power: number) => p.plug(data, clock, power),
         'int available()': (m: Machine, p: BoardMic) => p.available(m),
         'int read(any buffer, size_t size)': (m: Machine, p: BoardMic, to: unknown, t: Type, count: number) => {
           const bytes = p.read(m, count);

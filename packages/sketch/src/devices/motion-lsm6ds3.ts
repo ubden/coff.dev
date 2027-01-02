@@ -40,7 +40,8 @@ export class Lsm6ds3 extends Lean {
 
   override start(): void {
     this.settle();
-    const { chip = '' } = this.site.item;
+    // One that is soldered on a board has its name in the title.
+    const { name, chip = name } = this.site.item;
     this.kind = /TR-C/i.test(chip) ? 'c' : /DSO/i.test(chip) ? 'x' : 'old';
     this.reset();
     this.advice = undefined;

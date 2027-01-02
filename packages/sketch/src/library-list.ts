@@ -135,6 +135,7 @@ const ARDUINO: Record<LibraryKind, Row[]> = {
     ['STM32duino LSM303AGR', 'LSM303AGR_ACC_Sensor.h LSM303AGR_MAG_Sensor.h', 'LSM303AGR ile ivme ve pusula. BBC micro:bit üstünde bu çip var, ona Wire1 ile ulaşılır', 'Acceleration and compass with an LSM303AGR. The BBC micro:bit has this chip, and Wire1 leads to it'],
     ['Adafruit LSM6DS', 'Adafruit_LSM6DSOX.h Adafruit_LSM6DS3TRC.h Adafruit_LSM6DS3.h Adafruit_LSM6DS33.h Adafruit_LSM6DS.h', 'LSM6DS ailesiyle ivme ve dönme hızı', 'Acceleration and rotation with the LSM6DS family'],
     ['SparkFun LSM6DS3', 'SparkFunLSM6DS3.h', 'LSM6DS3 ile ivme ve dönme hızı', 'Acceleration and rotation with an LSM6DS3'],
+    ['Seeed Arduino LSM6DS3', 'LSM6DS3.h', 'XIAO nRF52840 Sense\'in ve Seeed modüllerinin hareket sensörü', 'The motion sensor of the XIAO nRF52840 Sense and of modules by Seeed'],
     ['SparkFun LSM6DSO', 'SparkFunLSM6DSO.h', 'LSM6DSO ile ivme ve dönme hızı', 'Acceleration and rotation with an LSM6DSO'],
     ['DFRobot_BMI160', 'DFRobot_BMI160.h', 'BMI160 ile ivme ve dönme hızı', 'Acceleration and rotation with a BMI160'],
     ['BMI160Gen', 'BMI160Gen.h', 'BMI160 için başka bir kütüphane', 'Another library for the BMI160'],
@@ -273,7 +274,7 @@ const ARDUINO: Record<LibraryKind, Row[]> = {
     ['ESP_I2S', 'ESP_I2S.h', 'I2S ile sayısal ses: yükselteç ve mikrofon', 'Digital sound over I2S: amplifiers and microphones', ['esp32']],
     ['driver/i2s', 'driver/i2s.h', 'I2S için eski sürücü; internetteki örneklerin çoğu bunu kullanır', 'The older driver for I2S, which most examples on the web use', ['esp32']],
     ['I2S', 'I2S.h', "Pico'da I2S ile sayısal ses", 'Digital sound over I2S on a Pico', ['rp2040']],
-    ['PDM', 'PDM.h', 'Nano 33 BLE Sense ve Nano RP2040 Connect kartlarındaki mikrofon', 'The microphone on the Nano 33 BLE Sense and the Nano RP2040 Connect', ['rp2040', 'other']],
+    ['PDM', 'PDM.h', 'Nano 33 BLE Sense, Nano RP2040 Connect ve XIAO nRF52840 Sense kartlarındaki mikrofon', 'The microphone on the Nano 33 BLE Sense, the Nano RP2040 Connect and the XIAO nRF52840 Sense', ['rp2040', 'other']],
   ],
   net: [
     ['WiFi', 'WiFi.h WiFiClient.h WiFiClientSecure.h WiFiUdp.h IPAddress.h', 'ESP32 ve Pico W ile WiFi', 'WiFi with an ESP32 or Pico W', ['esp32', 'rp2040']],

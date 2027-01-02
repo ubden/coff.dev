@@ -75,7 +75,7 @@ describe('the board itself behind @', () => {
   it('names every chip that the catalogue has on the board', () => {
     for (const board of BOARDS) {
       const labels = behind(desk(board, {}, []), EMPTY).offers.map((o) => `${o.label} ${o.group?.en}`.toLowerCase().replace(/-/g, ' ')).join('|');
-      for (const { title } of chipsAboard(itemOf(board))) expect(labels, board).toContain(title.en.replace('The ', '').toLowerCase());
+      for (const { title } of chipsAboard(itemOf(board))) expect(labels, board).toContain(title.en.replace('The ', '').replace(/[-()\s]+/g, ' ').trim().toLowerCase());
     }
   });
 
@@ -344,5 +344,20 @@ it('reads the light sensor of a FeatherS3 by the number of its pin', () => {
   t.rig.bench.setHands(new Map([['board', { sense: { lux: 100 } }]]));
   t.rig.run(0.4);
   expect(Math.abs(Number(t.text().split('\n').at(-2)) - 1861)).toBeLessThan(30);
+  expect(t.notes()).toEqual([]);
+});
+
+it.each([
+  ['@Motion-sensor', 'read the acceleration', 'z', { roll: 180 }, -1],
+  ['@Motion-sensor', 'read how fast it turns', 'z', { spin: 90 }, 90],
+  ['@Motion-sensor', 'read the temperature', 'temperature', { celsius: 30 }, 30],
+] as const)('gives the motion sensor of the XIAO Sense its power: %s, %s', (words, say, name, sense, value) => {
+  const place = desk('seeed/xiao-nrf52840-sense', {}, []);
+  const source = of('seeed/xiao-nrf52840-sense', words, say, 'void setup() {\n  Serial.begin(115200);\n}\n\nvoid loop() {\n  @\n}\n');
+  expect(source).toContain('LSM6DS3 motion(I2C_MODE, 0x6A);');
+  const t = run(place, source.replace(/\n\}\n$/, `\n  Serial.println(${name});\n}\n`), 0.1);
+  t.rig.bench.setHands(new Map([['board', { sense }]]));
+  t.rig.run(0.4);
+  expect(Math.abs(Number(t.text().split('\n').at(-2)) - value)).toBeLessThan(0.5);
   expect(t.notes()).toEqual([]);
 });

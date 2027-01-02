@@ -47,7 +47,7 @@ Coff.dev yeni sürümü kendi bulur, neyin değiştiğini gösterir ve sen istey
 <td width="50%"><img src="docs/images/conveyor.tr.webp" alt="Renkli küpleri kutulara ayıran konveyör"><br><b>Renkleri ayıran konveyör</b><br>Renk sensörü her küpe bakar, servolar kutusuna iter.</td>
 </tr>
 <tr>
-<td width="50%"><img src="docs/images/kits.tr.webp" alt="Kitler ve parçaları"><br><b>Kitler ve örnekler</b><br>İlk ışıktan yürüyen robota, 17 kitte 908 örnek.</td>
+<td width="50%"><img src="docs/images/kits.tr.webp" alt="Kitler ve parçaları"><br><b>Kitler ve örnekler</b><br>İlk ışıktan yürüyen robota, 17 kitte 909 örnek.</td>
 <td width="50%"><img src="docs/images/parts.tr.webp" alt="Katalogdaki kartlar"><br><b>Kartlar ve parçalar</b><br>Her biri sınırlarıyla ve değerlerin kaynağıyla.</td>
 </tr>
 </table>
@@ -158,7 +158,7 @@ Coff.dev yeni sürümü kendi bulur, neyin değiştiğini gösterir ve sen istey
 - Pico'da DMA MicroPython'da çalışır, Arduino C++'ta henüz çalışmaz. ESP32'de çekirdeğin kendi fonksiyonları (`rmtWrite`, `ledcAttach`) çalışır. [ESP-IDF sürücülerinden](docs/esp-idf.md) (İngilizce) pin, PWM, motor, analog giriş ve çıkış, I2C, SPI, seri hat, darbe, dokunma, ekran, ses, WiFi ve dosyalar için olanlar da çalışır; LVGL, CAN ve çip uyurken çalışan küçük işlemci (ULP) yoktur.
 - Büyük Raspberry Pi kartları (1'den 5'e ve Zero ailesi) bizim yazdığımız bir Python 3 çalıştırır; pinler için bilinen kütüphaneler içindedir. Arkasında Linux yoktur: `pip`, `subprocess`, kamera, NumPy, pandas ve OpenCV çalışmaz. Uzun hesaplar gerçek karttakinden yaklaşık 10 ile 100 kat uzun sürer.
 - 1720 parçanın 1176 tanesinde çip, sensör ya da motor işini yapar; bunların arkasında 173 ayrı davranış var. 1499 parça üreticisinin adını taşır, ötekiler markasız satılır. Henüz yapmayanları ekran yazar.
-- 213 kartın 30 tanesinde kartın üstündeki bir şey burada henüz çalışmaz: Ethernet, Zigbee, hareket sensörü ya da hoparlör. Ne olduğu kartın sayfasında yazar.
+- 213 kartın 27 tanesinde kartın üstündeki bir şey burada henüz çalışmaz: Ethernet, Zigbee, hareket sensörü ya da hoparlör. Ne olduğu kartın sayfasında yazar.
 - Kütüphaneleri, asıllarının herkese açık fonksiyonlarına bakarak biz yazdık. Az kullanılan bir fonksiyon eksik olabilir. Kendi eklediğin kütüphaneler olduğu gibi okunur; assembler içerenler ve bir sınıfını hazır bir kütüphanenin `Print` ya da `Stream` dışındaki bir sınıfı üzerine kuranlar henüz çalışmaz. Program dosyayı ve satırı söyler.
 - Bluetooth Low Energy kartlar arasında ve telefonla çalışır, ama eşleşme (PIN, şifreleme) olmadan. Öteki üreticilerin nRF52 kartlarında ve micro:bit'te henüz yok.
 - Dijital seste (I2S) devre her anın sesini tek bir ton olarak hesaplar; örneklerin kendisini yalnız bilgisayarının hoparlörü çalar. Mikrofon, sürgüyle ayarladığın yükseklikte 500 Hz'lik bir ton duyar.

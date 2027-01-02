@@ -120,3 +120,33 @@ it('measures the light in the room with the sensor on a FeatherS3', () => {
   expect(at(1000)).toBeGreaterThan(2700);
   expect(t.notes).toEqual([]);
 });
+
+describe('The XIAO nRF52840 Sense', () => {
+  const on = (head: string, setup: string, loop: string): Trial => new Trial({ u: 'seeed/xiao-nrf52840-sense' }, [], `${head}\nvoid setup() { Serial.begin(115200); ${setup} }\nvoid loop() { ${loop} }`);
+  const last = (t: Trial): string => t.text.split('\n').at(-2)!.trim();
+
+  it('feels how it lies, with the library of Seeed', () => {
+    const t = on('#include "LSM6DS3.h"\n#include "Wire.h"\nLSM6DS3 myIMU(I2C_MODE, 0x6A);', 'Serial.println(myIMU.begin());', 'Serial.print(myIMU.readFloatAccelZ(), 1); Serial.print(" "); Serial.print(myIMU.readFloatAccelX(), 1); Serial.print(" "); Serial.print(myIMU.readFloatGyroZ(), 0); Serial.print(" "); Serial.println(myIMU.readTempC(), 0); delay(100);').run(0.5);
+    expect(t.text.split('\n')[0]!.trim()).toBe('0');
+    expect(last(t)).toBe('1.0 0.0 0 22');
+    t.hold('u', { sense: { roll: 180, spin: 90 } }).run(0.5);
+    expect(last(t)).toMatch(/^-1\.0 -?0\.0 90 22$/);
+    expect(t.notes).toEqual([]);
+  });
+  it('has no motion sensor before its pin gives it power', () => {
+    const ask = 'Wire1.beginTransmission(0x6A); Serial.println(Wire1.endTransmission()); delay(100);';
+    expect(last(on('#include <Wire.h>', 'Wire1.begin();', ask).run(0.3))).toBe('2');
+    expect(last(on('#include <Wire.h>', 'pinMode(PIN_LSM6DS3TR_C_POWER, OUTPUT); digitalWrite(PIN_LSM6DS3TR_C_POWER, HIGH); delay(10); Wire1.begin();', ask).run(0.3))).toBe('0');
+  });
+  it('hears with PDM.h', () => {
+    const t = on('#include <PDM.h>\nshort samples[256];\nvolatile int got = 0;\nvoid come() { int n = PDM.available(); PDM.read(samples, n); got = n / 2; }', 'PDM.onReceive(come); Serial.println(PDM.begin(1, 16000));', 'if (got) { int top = 0; for (int i = 0; i < got; i++) if (abs(samples[i]) > top) top = abs(samples[i]); got = 0; Serial.println(top); }');
+    t.hold('u', { sense: { loudness: 40 } }).run(0.3);
+    const quiet = Number(last(t));
+    t.hold('u', { sense: { loudness: 80 } }).run(0.3);
+    expect(t.text.split('\n')[0]!.trim()).toBe('1');
+    expect(quiet).toBeGreaterThan(0);
+    // 40 dB more are a hundred times as much
+    expect(Number(last(t)) / quiet).toBeGreaterThan(50);
+    expect(t.notes).toEqual([]);
+  });
+});

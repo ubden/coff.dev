@@ -4,7 +4,7 @@ import { ACTS, LIST } from '../texts-links-code.ts';
 import { HELLO, inked, lettersFor, painted } from './links-chips.ts';
 import { jobOf, type Desk, type Does, type Hang, type Spot } from './links-desk.ts';
 import { constantFor } from './links-read.ts';
-import { playground } from './links-playground.ts';
+import { playground, xiao } from './links-playground.ts';
 import { SLOTS } from './links-slots.ts';
 import { hex, wire, type Act, type Kit, type Maker, type Names, type Part } from './links-kit.ts';
 import { mask } from './weave.ts';
@@ -312,7 +312,7 @@ const MOVES: Record<string, Maker> = { 'h-bridges': motors, 'half-bridges': moto
 const OTHERS: Record<string, Maker> = { ...SLOTS, xpt2046: touch, 'board-matrix': lamps, ssd1306: oled, sh1106: oled };
 /** A chip on the board, with the library that fits this board. */
 export const aboard: Maker = (part, names) => {
-  const own = m5(part, names) ?? playground(part, names) ?? (part.own === 'chip' ? MOVES[kindOf(part)]?.(part, names) : undefined);
+  const own = m5(part, names) ?? playground(part, names) ?? xiao(part, names) ?? (part.own === 'chip' ? MOVES[kindOf(part)]?.(part, names) : undefined);
   if (own || part.own !== 'chip' || names.read.python) return own;
   return (OTHERS[kindOf(part)] ?? color)(part, names);
 };

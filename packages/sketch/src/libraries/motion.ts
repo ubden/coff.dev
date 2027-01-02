@@ -11,7 +11,7 @@ import { ADAFRUIT_MPR121 } from './motion-touch.ts';
 import { ADAFRUIT_LIS3DH } from './motion-lis3dh.ts';
 import { ADAFRUIT_LSM6DS, ADAFRUIT_LSM6DS3, ADAFRUIT_LSM6DS33, ADAFRUIT_LSM6DS3TRC, ADAFRUIT_LSM6DSOX } from './motion-lsm6ds.ts';
 import { ASUKIAAA, HIDEAKITAI } from './motion-mpu9250.ts';
-import { SPARKFUN_LIS3DH, SPARKFUN_LSM6DS3, SPARKFUN_LSM6DSO } from './motion-sparkfun.ts';
+import { SEEED_LSM6DS3, SPARKFUN_LIS3DH, SPARKFUN_LSM6DS3, SPARKFUN_LSM6DSO } from './motion-sparkfun.ts';
 
 /** Movement, direction, distance and fingers. */
 export const MOTION: Record<string, Library> = {
@@ -29,6 +29,7 @@ export const MOTION: Record<string, Library> = {
   'Adafruit_LIS3DH.h': ADAFRUIT_LIS3DH,
   'SparkFunLIS3DH.h': SPARKFUN_LIS3DH,
   'SparkFunLSM6DS3.h': SPARKFUN_LSM6DS3,
+  'LSM6DS3.h': SEEED_LSM6DS3,
   'SparkFunLSM6DSO.h': SPARKFUN_LSM6DSO,
   'Adafruit_LSM6DS.h': ADAFRUIT_LSM6DS,
   'Adafruit_LSM6DS3TRC.h': ADAFRUIT_LSM6DS3TRC,

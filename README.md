@@ -47,7 +47,7 @@ Coff.dev looks for new versions by itself, shows what is new and installs them w
 <td width="50%"><img src="docs/images/conveyor.webp" alt="A conveyor belt sorts coloured cubes into boxes"><br><b>A conveyor that sorts by colour</b><br>A colour sensor looks at each cube, servos push it into its box.</td>
 </tr>
 <tr>
-<td width="50%"><img src="docs/images/kits.webp" alt="Kits with their parts"><br><b>Kits and examples</b><br>908 examples in 17 kits, from the first light to a robot that walks.</td>
+<td width="50%"><img src="docs/images/kits.webp" alt="Kits with their parts"><br><b>Kits and examples</b><br>909 examples in 17 kits, from the first light to a robot that walks.</td>
 <td width="50%"><img src="docs/images/parts.webp" alt="Boards of the catalogue"><br><b>Boards and parts</b><br>Each with its limits, and where the values come from.</td>
 </tr>
 </table>
@@ -158,7 +158,7 @@ Coff.dev looks for new versions by itself, shows what is new and installs them w
 - On the Pico, DMA works in MicroPython but not in Arduino C++ yet. On the ESP32 the functions of the core (`rmtWrite`, `ledcAttach`) work, and of the [drivers of ESP-IDF](docs/esp-idf.md) those for pins, PWM, motors, analog inputs and outputs, I2C, SPI, serial lines, pulses, touch, displays, sound, WiFi and files. LVGL, CAN and the small processor for deep sleep (ULP) are not there.
 - The large boards of Raspberry Pi (1 to 5 and the Zero family) run a Python 3 of our own with the usual libraries for pins. There is no Linux behind it: no `pip`, no `subprocess`, no camera, no NumPy, pandas or OpenCV. Long calculations take about 10 to 100 times longer than on the real board.
 - 1176 of the 1720 parts have a chip, sensor or motor that does its work, with 173 different behaviours. 1499 parts carry the name of their maker, the others are sold without one. The screen names the parts that do not yet.
-- On 30 of the 213 boards something that sits on them does not work here yet: Ethernet, Zigbee, a motion sensor or a speaker. The page of the board says what.
+- On 27 of the 213 boards something that sits on them does not work here yet: Ethernet, Zigbee, a motion sensor or a speaker. The page of the board says what.
 - The libraries are written by us after the public functions of the originals. A function that is rarely used can be missing. Libraries that you add yourself are read as they are; those with assembler, or with classes built on a class of a built-in library other than `Print` and `Stream`, do not work yet, and the program names the file and the line.
 - Bluetooth Low Energy works between boards and with a phone, but without pairing (PIN, encryption). nRF52 boards of other makers and the micro:bit do not have it yet.
 - With digital sound (I2S) the circuit takes each moment as one single tone; only the speakers of your computer play the samples themselves. A microphone hears a tone of 500 Hz, as loud as you set it with the slider.

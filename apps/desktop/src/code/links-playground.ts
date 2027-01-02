@@ -2,7 +2,7 @@ import { ACTS } from '../texts-links-code.ts';
 import type { Act, Maker } from './links-kit.ts';
 import { mask } from './weave.ts';
 
-/** The Circuit Playground boards: one library knows everything that sits on them. */
+/** Boards whose makers have a library for what sits on them. On the Circuit Playground boards one knows everything. */
 
 const BOARDS = /^adafruit\/circuit-playground-(?:express|bluefruit)$/;
 const HEADER = /\bAdafruit_Circuit_?Playground\.h\b/;
@@ -37,4 +37,19 @@ export const playground: Maker = (part, names) => {
     return [];
   })();
   return acts.length ? { include: there ? [] : ['Adafruit_CircuitPlayground.h'], object: { name: IT, of: 'Adafruit_CircuitPlayground', there }, setup: `${IT}.begin();`, acts } : undefined;
+};
+
+/** The motion chip on the XIAO nRF52840 Sense: the library of Seeed knows its wires and gives it power. */
+export const xiao: Maker = (part, names) => {
+  const { python, desk } = names.read;
+  if (python || desk.place.item.id !== 'seeed/xiao-nrf52840-sense' || part.own !== 'chip' || part.item.works?.as !== 'lsm6ds3') return undefined;
+  const it = names.object('LSM6DS3', 'motion');
+  const three = (what: string): string => ['x', 'y', 'z'].map((a) => `float ${names.local(a)} = ${it.name}.readFloat${what}${a.toUpperCase()}();`).join('\n');
+  return {
+    include: ['LSM6DS3.h'],
+    object: it,
+    top: `LSM6DS3 ${it.name}(I2C_MODE, 0x6A);`,
+    setup: `${it.name}.begin();`,
+    acts: [{ say: ACTS.motion, code: three('Accel') }, { say: ACTS.spin, code: three('Gyro') }, { say: ACTS.temperature, value: `${it.name}.readTempC()`, into: ['float', names.local('temperature')] }],
+  };
 };

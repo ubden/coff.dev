@@ -57,7 +57,7 @@ const INSIDE: Record<string, Record<string, number>> = {
   'raspberry-pi/pico-w': { WL_GPIO0: 64 },
   'raspberry-pi/pico-2-w': { WL_GPIO0: 64 },
   'seeed/xiao-nrf52840': { 'P0.26': 11, 'P0.30': 13, 'P0.06': 12 },
-  'seeed/xiao-nrf52840-sense': { 'P0.26': 11, 'P0.30': 13, 'P0.06': 12 },
+  'seeed/xiao-nrf52840-sense': { 'P0.26': 11, 'P0.30': 13, 'P0.06': 12, 'P1.08': 15, 'P0.27': 16, 'P0.07': 17, 'P0.11': 18, 'P1.10': 19, 'P1.00': 20, 'P0.16': 21 },
   'seeed/xiao-ra4m1': { P011: 19, P112: 20, P500: 21, P201: 26 },
   'seeed/xiao-samd21': { PA17: 13, PA18: 12, PA19: 11 },
   'generic/maple-mini': { PB1: 33 },
@@ -732,9 +732,10 @@ const CARD_LINES: Record<string, NonNullable<Chip['slot']>> = {
 function outside(item: Item, numbers: ReadonlyMap<string, number>): Pick<Chip, 'camera' | 'sdmmc' | 'slot' | 'mic'> {
   const ear = item.aboard?.find((c) => c.works.as === 'i2s-mic');
   const [clock, line] = ['clock', 'data'].map((job) => numbers.get(ear?.legs[ear.works.pins?.[job] as string] ?? ''));
+  const power = numbers.get(ear?.switched?.by ?? '');
   const sdmmc = SLOTS[item.id] ?? (item.chip && modelOf(item.chip) === 'esp32' ? CLASSIC : undefined);
   const { sensor, pins, lamp, socket } = item.camera ?? {};
-  return { ...(clock !== undefined && line !== undefined && { mic: { clock, in: line } }), ...(sdmmc && { sdmmc }), ...(CARD_LINES[item.id] && { slot: CARD_LINES[item.id]! }), ...(sensor && pins && { camera: { sensor, pins, lamp: lamp === undefined ? undefined : numbers.get(lamp), ...(socket && { socket }) } }) };
+  return { ...(clock !== undefined && line !== undefined && { mic: { clock, in: line, power } }), ...(sdmmc && { sdmmc }), ...(CARD_LINES[item.id] && { slot: CARD_LINES[item.id]! }), ...(sensor && pins && { camera: { sensor, pins, lamp: lamp === undefined ? undefined : numbers.get(lamp), ...(socket && { socket }) } }) };
 }
 
 /** The board as its programs see it. Undefined when it does not run sketches. `language`: the pins have other numbers in MicroPython on a few boards. */

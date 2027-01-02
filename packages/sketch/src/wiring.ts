@@ -1384,7 +1384,9 @@ export class Lines implements Bus {
     const feeds = this.wiring.feeds(uid);
     if (feeds) {
       const one = feeds.at ? 'HIGH' : 'LOW';
-      return this.note(key, `${tr} cevap vermiyor, çünkü elektriği kapalı: onu ${feeds.by} pini ${one} iken alır. Programın başında ${feeds.by} pinini OUTPUT yapıp ${one} ver.`, `${en} does not answer because its power is off: it gets it while pin ${feeds.by} is ${one}. Make ${feeds.by} an OUTPUT at the start of the program and set it ${one}.`);
+      // P1.08 is a name for the chip, no program can write it.
+      const pin = /^P\d\.\d\d$/.test(feeds.by) ? (this.board.numbers.get(feeds.by) ?? feeds.by) : feeds.by;
+      return this.note(key, `${tr} cevap vermiyor, çünkü elektriği kapalı: onu ${pin} pini ${one} iken alır. Programın başında ${pin} pinini OUTPUT yapıp ${one} ver.`, `${en} does not answer because its power is off: it gets it while pin ${pin} is ${one}. Make pin ${pin} an OUTPUT at the start of the program and set it ${one}.`);
     }
     const asleep = item.pins.flatMap((p) => (p.kind === 'supply' ? [this.wiring.bench.asleep(uid, p.id)] : [])).find((x) => x);
     const lacks = this.wiring.lacks(uid);

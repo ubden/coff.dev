@@ -1,9 +1,10 @@
+import { after } from '../core.ts';
 import type { Library } from '../library.ts';
 import type { Machine, Ref } from '../machine.ts';
 import { lowOf } from './motion-adxl345.ts';
 import { Way } from './motion-link.ts';
 import { SPI_OBJECT, type Spi } from './spi.ts';
-import type { TwoWire } from './wire.ts';
+import { TwoWire } from './wire.ts';
 
 /** The way to the chip in the classes below. */
 const BUS: NonNullable<Library['classes']> = {
@@ -20,6 +21,13 @@ const BUS: NonNullable<Library['classes']> = {
         if (name === a || name === b) return 0;
         if (!d.lost) d.stranger(m, a === 0x33 ? 'LIS3DH' : a === 0x6c ? 'LSM6DSOX' : 'LSM6DS3');
         return 1;
+      },
+      // On the XIAO nRF52840 Sense the chip sits on wires of its own, and pin 15 gives it power.
+      'void inside()': (m: Machine, d: Way) => {
+        if (m.world.chip.pins.get(15)?.id !== 'P1.08') return undefined;
+        d.use(new TwoWire(1));
+        m.world.drive(15, 'high');
+        return after(m, 10_000, () => undefined);
       },
       'void over(TwoWire& wire)': (_m: Machine, d: Way, wire: Ref) => d.use(wire.at[wire.i] as TwoWire),
       'void over(uint8_t select)': (_m: Machine, d: Way, select: number) => void (d.four = { spi: SPI_OBJECT as Spi, select }),
@@ -228,6 +236,15 @@ private:
     ...Object.fromEntries(['POWER_DOWN', '13Hz', '26Hz', '52Hz', '104Hz', '208Hz', '416Hz', '833Hz', '1660Hz', '3330Hz', '6660Hz'].flatMap((name, i) => [[`LSM6DS3_ACC_GYRO_ODR_XL_${name}`, i << 4], [`LSM6DS3_ACC_GYRO_ODR_G_${name}`, i << 4]])),
   },
   needs: ['Wire.h', 'SPI.h'],
+};
+
+/** LSM6DS3.h of Seeed, which grew out of the one of SparkFun: another address, the newer chip with its finer thermometer, and the one on the XIAO Sense. */
+export const SEEED_LSM6DS3: Library = {
+  ...SPARKFUN_LSM6DS3,
+  code: SPARKFUN_LSM6DS3.code!
+    .replace('LSM6DS3(uint8_t busType = 0, uint8_t inputArg = 0x6B)', 'LSM6DS3(uint8_t busType = 0, uint8_t inputArg = 0x6A)')
+    .replace('status_t beginCore() { return', 'status_t beginCore() { _bus.inside(); return')
+    .replace('readRawTemp() / 16.0', 'readRawTemp() / (_bus.get(0x0F) == 0x69 ? 16.0 : 256.0)'),
 };
 
 /** SparkFunLSM6DSO.h. Left out: the memory for many values, counting steps and taps. */

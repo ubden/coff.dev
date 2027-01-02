@@ -1,0 +1,163 @@
+{
+ "id": "a-quarter-turn-with-closed-eyes",
+ "order": 1317,
+ "minutes": 20,
+ "topic": "sensors",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Gözün kapalı çeyrek dön",
+  "en": "A quarter turn with closed eyes"
+ },
+ "summary": {
+  "tr": "Gözünü kapat, tam 90 derece dönmeye çalış: kart kaç derece döndüğünü ölçer, 5 derece içinde kalırsan yeşil yanar.",
+  "en": "Shut your eyes and try to turn by exactly 90 degrees: the board measures your turn and glows green if you are within 5 degrees."
+ },
+ "project": {
+  "format": 1,
+  "name": "A quarter turn with closed eyes",
+  "items": [
+   {
+    "uid": "board",
+    "item": "seeed/xiao-nrf52840-sense",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": []
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Kartı hazırla",
+    "en": "Get the board ready"
+   },
+   "text": {
+    "tr": "Kart parmak ucu kadardır ve hareket sensörü metal kapağının altındadır, kablo gerekmez. Programı yükle, kartı düz bir kitabın üstüne yapıştır ve kitabı iki elinle yatay tut.",
+    "en": "The board is as small as a fingertip, and its motion sensor sits under the metal lid, so there is nothing to wire. Load the program, tape the board flat onto a book and hold the book level in both hands."
+   }
+  },
+  {
+   "title": {
+    "tr": "Önce kıpırdama",
+    "en": "Hold still first"
+   },
+   "text": {
+    "tr": "Açılışta bir saniye hareketsiz dur, mavi yanana kadar bekle. Sensör dururken de küçük bir hız bildirir. Program bunu sıfır noktası sayar ve her ölçümden çıkarır.",
+    "en": "After the start hold still for a second, until the light turns blue. Even at rest the sensor reports a small speed. The program takes that as zero and subtracts it from every reading."
+   }
+  },
+  {
+   "title": {
+    "tr": "Dön ve dur",
+    "en": "Turn and stop"
+   },
+   "text": {
+    "tr": "Gözünü kapat, çeyrek dön ve dur. Yarım saniye sonra yeşil, 85 ile 95 derece arasında kaldığını söyler; kırmızı, ıskaladığını. Kaç derece döndüğün seri ekranda yazar.",
+    "en": "Shut your eyes, turn by a quarter and stop. Half a second later green says that you made between 85 and 95 degrees, red that you missed. The serial window tells how many degrees it was."
+   }
+  },
+  {
+   "title": {
+    "tr": "Hızdan açıya",
+    "en": "From speed to angle"
+   },
+   "text": {
+    "tr": "Sensör açıyı değil hızı bilir: saniyede 90 derece hızla bir saniye dönersen 90 derece dönmüşsündür. Program hızı geçen süreyle çarpar ve hepsini toplar. Küçük hatalar da toplanır; bu yüzden her dönüş sıfırdan başlar.",
+    "en": "The sensor knows speed, not angle: one second at 90 degrees a second makes 90 degrees. The program multiplies the speed by the time that has passed and adds it all up. Small errors add up too, so every turn starts from zero."
+   }
+  }
+ ],
+ "code": {
+  "tr": "#include <LSM6DS3.h>\n\nLSM6DS3 sensor(I2C_MODE, 0x6A);       // kartın içinde, kablosu hazır\n\nconst float STILL = 6;                // bundan yavaşı duruyor sayılır, derece/saniye\nconst unsigned long REST = 500;       // ms\nconst float GOAL = 90;\nconst float ALLOWED = 5;\n\nfloat zero = 0;\nfloat angle = 0;\nbool turning = false;\nunsigned long lastMove = 0;\nunsigned long before;\n\nvoid light(int pin) {                 // ışıklar LOW ile yanar\n  digitalWrite(LED_RED, pin != LED_RED);\n  digitalWrite(LED_GREEN, pin != LED_GREEN);\n  digitalWrite(LED_BLUE, pin != LED_BLUE);\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(LED_RED, OUTPUT);\n  pinMode(LED_GREEN, OUTPUT);\n  pinMode(LED_BLUE, OUTPUT);\n  light(-1);\n\n  sensor.begin();\n  delay(200);\n  for (int i = 0; i < 100; i++) {\n    zero += sensor.readFloatGyroZ() / 100;\n    delay(5);\n  }\n  light(LED_BLUE);\n  before = micros();\n}\n\nvoid loop() {\n  float speed = sensor.readFloatGyroZ() - zero;\n  unsigned long now = micros();\n  float seconds = (now - before) / 1000000.0;\n  before = now;\n\n  if (abs(speed) > STILL) {\n    if (!turning) {\n      turning = true;\n      angle = 0;\n      light(-1);\n    }\n    angle += speed * seconds;\n    lastMove = millis();\n  } else if (turning && millis() - lastMove > REST) {\n    turning = false;\n    Serial.print(\"Döndüğün açı: \");\n    Serial.println(abs(angle), 0);\n    light(abs(abs(angle) - GOAL) <= ALLOWED ? LED_GREEN : LED_RED);\n  }\n  delay(5);\n}\n",
+  "en": "#include <LSM6DS3.h>\n\nLSM6DS3 sensor(I2C_MODE, 0x6A);       // inside the board, already wired\n\nconst float STILL = 6;                // slower than this counts as standing, degrees a second\nconst unsigned long REST = 500;       // ms\nconst float GOAL = 90;\nconst float ALLOWED = 5;\n\nfloat zero = 0;\nfloat angle = 0;\nbool turning = false;\nunsigned long lastMove = 0;\nunsigned long before;\n\nvoid light(int pin) {                 // these lights glow on LOW\n  digitalWrite(LED_RED, pin != LED_RED);\n  digitalWrite(LED_GREEN, pin != LED_GREEN);\n  digitalWrite(LED_BLUE, pin != LED_BLUE);\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(LED_RED, OUTPUT);\n  pinMode(LED_GREEN, OUTPUT);\n  pinMode(LED_BLUE, OUTPUT);\n  light(-1);\n\n  sensor.begin();\n  delay(200);\n  for (int i = 0; i < 100; i++) {\n    zero += sensor.readFloatGyroZ() / 100;\n    delay(5);\n  }\n  light(LED_BLUE);\n  before = micros();\n}\n\nvoid loop() {\n  float speed = sensor.readFloatGyroZ() - zero;\n  unsigned long now = micros();\n  float seconds = (now - before) / 1000000.0;\n  before = now;\n\n  if (abs(speed) > STILL) {\n    if (!turning) {\n      turning = true;\n      angle = 0;\n      light(-1);\n    }\n    angle += speed * seconds;\n    lastMove = millis();\n  } else if (turning && millis() - lastMove > REST) {\n    turning = false;\n    Serial.print(\"You turned by \");\n    Serial.println(abs(angle), 0);\n    light(abs(abs(angle) - GOAL) <= ALLOWED ? LED_GREEN : LED_RED);\n  }\n  delay(5);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Kitabı eğik tutarsam ne olur?",
+    "en": "What if I hold the book at a slant?"
+   },
+   "answer": {
+    "tr": "Sensör yalnız kendi düşey ekseni çevresindeki dönüşü sayar. Kitap 30 derece eğikse yaklaşık 90 yerine 78 derece görür, çünkü dönüşün bir bölümü öteki iki eksene düşer.",
+    "en": "The sensor only counts turning around its own upright axis. If the book leans by 30 degrees, it sees about 78 degrees instead of 90, because a part of the turn goes to the other two axes."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "board": {
+     "sense": {
+      "spin": 0
+     }
+    }
+   },
+   "run": 1,
+   "lit": {
+    "board.P0.06": true,
+    "board.P0.30": false,
+    "board.P0.26": false
+   }
+  },
+  {
+   "hold": {
+    "board": {
+     "sense": {
+      "spin": 90
+     }
+    }
+   },
+   "run": 1,
+   "lit": {
+    "board.P0.06": false,
+    "board.P0.30": false
+   }
+  },
+  {
+   "hold": {
+    "board": {
+     "sense": {
+      "spin": 0
+     }
+    }
+   },
+   "run": 0.8,
+   "said": "You turned by 90",
+   "lit": {
+    "board.P0.30": true,
+    "board.P0.26": false
+   }
+  },
+  {
+   "hold": {
+    "board": {
+     "sense": {
+      "spin": -120
+     }
+    }
+   },
+   "run": 0.6,
+   "lit": {
+    "board.P0.30": false
+   }
+  },
+  {
+   "hold": {
+    "board": {
+     "sense": {
+      "spin": 0
+     }
+    }
+   },
+   "run": 0.8,
+   "said": "You turned by 72",
+   "lit": {
+    "board.P0.26": true,
+    "board.P0.30": false
+   }
+  }
+ ]
+}

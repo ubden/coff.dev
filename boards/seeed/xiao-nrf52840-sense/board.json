@@ -26,7 +26,12 @@
     {"id": "D8", "at": [16.51, 17.06], "kind": "io", "style": "castellated", "side": "right", "functions": ["P1.13", "PWM", "SPI SCK"]},
     {"id": "D7", "at": [16.51, 19.6], "kind": "io", "style": "castellated", "side": "right", "functions": ["P1.12", "PWM", "UART RX", "SPI CS"], "notes": [{"level": "info", "text": {"tr": "Arduino'da SS adı da bu pini gösterir. Seri hattı ve SPI'yı birlikte kullanacaksan CS için başka bir pin seç.", "en": "In Arduino the name SS also means this pin. If you use the serial line and SPI together, choose another pin for CS."}, "source": "core"}]}
   ],
-  "internal": ["P0.26", "P0.30", "P0.06"],
+  "internal": ["P0.26", "P0.30", "P0.06", "P1.08", "P0.07", "P0.27", "P0.11", "P1.10", "P1.00", "P0.16"],
+  "senses": [{"id": "roll"}, {"id": "pitch"}, {"id": "spin"}, {"id": "celsius"}, {"id": "shaking"}, {"id": "falling"}, {"id": "loudness"}],
+  "aboard": [
+    {"title": {"tr": "Karttaki hareket sensörü (LSM6DS3TR-C)", "en": "The motion sensor on the board (LSM6DS3TR-C)"}, "legs": {"SDA": "P0.07", "SCL": "P0.27", "INT1": "P0.11"}, "works": {"as": "lsm6ds3", "pins": {"out": ["INT1"]}, "source": "design", "where": "U4 in the schematic, powered by P1.08 (6D_PWR); the variant calls its wires Wire1"}, "i2c": {"addresses": ["0x6a"], "source": "imu"}, "switched": {"by": "P1.08", "at": 1}},
+    {"title": {"tr": "Karttaki mikrofon", "en": "The microphone on the board"}, "legs": {"CLK": "P1.00", "DATA": "P0.16"}, "works": {"as": "i2s-mic", "pins": {"clock": "CLK", "data": "DATA"}, "source": "core", "where": "PDM Interfaces: PIN_PDM_PWR 19, PIN_PDM_CLK 20 and PIN_PDM_DIN 21, which the pin map joins to P1.10, P1.00 and P0.16"}, "switched": {"by": "P1.10", "at": 1}}
+  ],
   "drawing": [
     {"use": "silk-text", "at": [3.17, 6.5], "rot": 270, "text": "RST", "size": 1.1, "weight": 700},
     {"use": "pads", "at": [3.17, 3.41], "cols": 2, "rows": 2, "pitch": [0.75, 2.62], "size": [0.5, 0.66], "tone": "gold"},
@@ -53,7 +58,7 @@
     {"use": "pads", "at": [8.69, 21.38], "cols": 1, "rows": 2, "pitch": [1, 0.94], "size": [0.7, 0.65], "tone": "tin"},
     {"use": "chip-antenna", "id": "antenna", "at": [7.09, 21.38], "w": 2.7, "h": 1.6, "tone": "#2a5fa8", "height": 1.04, "title": {"tr": "Anten", "en": "Antenna"}, "info": {"tr": "Bluetooth bu küçük mavi parçadan yayın yapar. Üstünü metalle ya da elinle kapatırsan mesafe kısalır.", "en": "Bluetooth sends and receives through this small blue part. Covering it with metal or with your hand shortens the range."}},
     {"use": "passive", "kind": "c", "size": "0201", "at": [10.67, 19.79]},
-    {"use": "block", "id": "microphone", "at": [13.46, 20.94], "w": 3.5, "h": 2.65, "tone": "#1c1e21", "r": 0.12, "height": 0.94, "title": {"tr": "Mikrofon", "en": "Microphone"}, "info": {"tr": "Sesi küçük delikten duyar; deliği kapatma. Programda Seeed Arduino Mic kütüphanesiyle okunur, dışarıdaki pinleri kullanmaz.", "en": "It hears through the small hole; do not cover it. Programs read it with the Seeed Arduino Mic library, and it uses none of the pins on the edge."}},
+    {"use": "block", "id": "microphone", "at": [13.46, 20.94], "w": 3.5, "h": 2.65, "tone": "#1c1e21", "r": 0.12, "height": 0.94, "title": {"tr": "Mikrofon", "en": "Microphone"}, "info": {"tr": "Sesi küçük delikten duyar; deliği kapatma. Programda PDM kütüphanesiyle okunur, dışarıdaki pinleri kullanmaz.", "en": "It hears through the small hole; do not cover it. Programs read it with the library PDM, and it uses none of the pins on the edge."}},
     {"use": "disc", "at": [14.5, 20.75], "d": 0.75, "tone": "#8d8672", "height": 0.96, "material": "metal"},
     {"use": "disc", "at": [14.5, 20.75], "d": 0.36, "tone": "#08090a", "height": 0.98},
     {"use": "silk-text", "at": [12.8, 20.95], "rot": 180, "text": "MIC", "size": 0.8, "weight": 600, "color": "#5d646c"}
