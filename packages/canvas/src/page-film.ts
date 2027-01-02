@@ -143,7 +143,7 @@ export const FILM_SCRIPT = `
 
     const set = (e, on) => { if (e.shown !== on) e.style.display = (e.shown = on) ? '' : 'none'; };
     const lights = all('[data-on]').map((e) => ({ e, uid: e.dataset.on, name: e.dataset.name, low: 'low' in e.dataset, fed: 'fed' in e.dataset, own: e.getAttribute('color') }));
-    const moves = all('[data-move]').map((e) => ({ e, uid: e.dataset.move, spot: e.dataset.spot.split(' ').map((n) => (isNaN(n) ? n : Number(n))) }));
+    const moves = all('[data-move]').map((e) => ({ e, uid: e.dataset.move, spot: e.dataset.spot.split(' ').map((n) => (/^[a-z]/i.test(n) ? n : Number(n))) }));
     const screens = all('[data-screen]').map((e) => ({ e, uid: e.dataset.screen, shot: -1 }));
     const flows = all('[data-flow]').map((e) => ({ e, id: e.dataset.flow })), burnt = all('[data-burnt]'), texts = all('[data-said]');
     const show = () => {
