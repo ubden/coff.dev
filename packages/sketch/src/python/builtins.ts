@@ -41,6 +41,20 @@ function* next(it: Value): Steps {
   return yield new Resume(it);
 }
 
+/** What a board says when somebody asks for help at its prompt. */
+const HELP = `Welcome to MicroPython on a board in Coff.dev!
+
+Type a line of Python and the board does it at once:
+  from machine import Pin
+  led = Pin(2, Pin.OUT)
+  led.on()
+
+  help('modules')   the modules you can import
+  help(led)         what a thing can do
+  Ctrl+C            stops the program
+  Ctrl+D            starts it again
+`;
+
 const isA = (cls: Class, of: Value, asks = 'issubclass'): boolean => {
   if (of instanceof Class) return cls.is(of);
   return of instanceof Tuple ? of.items.some((c) => isA(cls, c, asks)) : raise(TYPE_ERROR, `${asks}() arg 2 must be a class or a tuple of classes`);
@@ -223,6 +237,17 @@ const table: Table = {
   'setattr(object, name, value, /)': (m: Runner, o: Value, name: Value, v: Value) => m.setAttr(o, text(name), v),
   'delattr(object, name, /)': (m: Runner, o: Value, name: Value) => m.delAttr(o, text(name)),
   'dir(object=..., /)': (m: Runner, v: Value) => names(m, v === MISSING ? m.here : v).sort(),
+  'help(object=..., /)': (m: Runner, v: Value) => {
+    if (v === MISSING) return m.print(HELP);
+    if (v === 'modules') {
+      const all = [...m.libraries.keys()].sort();
+      const rows = Math.ceil(all.length / 4);
+      for (let i = 0; i < rows; i++) m.print(`${[0, 1, 2, 3].map((k) => (all[i + k * rows] ?? '').padEnd(18)).join('').trimEnd()}\n`);
+      return m.print('Plus any modules on the filesystem\n');
+    }
+    m.print(`object ${repr(v)} is of type ${typeOf(v).name}\n`);
+    for (const name of names(m, v).sort()) if (!name.startsWith('__')) m.print(`  ${name} -- ${repr(m.attr(v, name))}\n`);
+  },
   'globals()': (m: Runner) => m.look(m.here, '__dict__'),
   'locals()': (m: Runner) => m.look(m.here, '__dict__'),
   *'exec(source, globals=None, locals=None, /)'(m: Runner, source: Value, globals: Value): Steps {

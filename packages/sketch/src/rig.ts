@@ -212,6 +212,12 @@ export class Controller implements World {
 
   /** A line the person sends over the serial line. */
   send(words: string, end = '\n'): void {
+    const { problem } = this;
+    if (problem && this.machine.wake?.()) {
+      // What went wrong stays in the list, and the time in which the board did nothing does not count.
+      this.notes.set('ended', problem);
+      this.start = Math.max(this.start, this.rig.bench.time - this.time);
+    }
     // 64 bytes fit into the board. What comes on top is lost.
     for (const c of this.across(toBytes(`${words}${end}`), this.window, this.rate)) if (this.inbox.length < (this.chip.kind === 'avr' ? 64 : 256)) this.inbox.push(c.charCodeAt(0));
   }

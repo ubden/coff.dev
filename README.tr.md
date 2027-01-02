@@ -82,7 +82,7 @@ Coff.dev yeni sürümü kendi bulur, neyin değiştiğini gösterir ve sen istey
 - **Hatalar sen kablo çekerken bulunur:** kısa devre, 3,3 V pine 5 V, unutulan direnç ya da GND, fazla akım.
 
 **Çalıştır**
-- **Arduino ve MicroPython** programları devrede çalışır. Yazarken öneri gelir, istersen satır satır ilerlersin, hatalar sade sözlerle anlatılır.
+- **Arduino ve MicroPython** programları devrede çalışır. Yazarken öneri gelir, istersen satır satır ilerlersin, hatalar sade sözlerle anlatılır. MicroPython'un komut satırı (`>>>`) da var: Ctrl+C ile programı durdurup karta değişkenlerinde ne olduğunu sorabilirsin.
 - **Birkaç dosyalı programlar.** Sekmeli Arduino programları, başlık ve `.cpp` dosyaları, kendi modüllerinle MicroPython. Hazır gelmeyen bir kütüphane `.zip` ya da klasör olarak eklenir.
 - **Raspberry Pi'de Python 3,** Pi 1'den Pi 5'e ve Zero ailesinde: `gpiozero`, `RPi.GPIO`, I2C, SPI ve seri hat, Adafruit kütüphaneleriyle sensörler ve ekranlar, dosyalar, iş parçacıkları, asyncio ve Flask ile küçük web sayfaları.
 - **Gerçek sayılar.** Bütün devrenin gerilim ve akımları hesaplanır. Zamanı bin kat yavaşlat, kondansatörün dolmasını izle.

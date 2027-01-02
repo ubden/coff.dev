@@ -198,7 +198,7 @@ register('micropython', {
   ...same,
   'opt_level(level=None, /)': (_: Runner, v: Value) => (v === null ? 0 : null),
   'alloc_emergency_exception_buf(size, /)': () => null,
-  'kbd_intr(chr, /)': () => null,
+  'kbd_intr(chr, /)': (m: Runner, c: Value) => void (m.breaksAt = int(c)),
   'heap_lock()': () => null,
   'heap_unlock()': () => 0,
   'stack_use()': () => 400,

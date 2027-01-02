@@ -26,6 +26,8 @@ export interface Engine {
   spot(): { line: number; col: number; length: number };
   /** Does nothing more, because the board is about to start again. */
   rest(): void;
+  /** After a mistake that ended the program, the board may still answer to what is typed. True: it does so now. */
+  wake?(): boolean;
 }
 
 /** A program that was read and can be started as often as one likes. */

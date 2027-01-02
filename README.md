@@ -82,7 +82,7 @@ Coff.dev looks for new versions by itself, shows what is new and installs them w
 - **Mistakes are found while you wire:** short circuits, 5 V on a 3.3 V pin, a forgotten resistor or GND, too much current.
 
 **Run**
-- **Arduino and MicroPython** programs run in the circuit, with suggestions while you write, line by line if you like, and mistakes explained in plain words.
+- **Arduino and MicroPython** programs run in the circuit, with suggestions while you write, line by line if you like, and mistakes explained in plain words. MicroPython has its prompt (`>>>`) too: stop the program with Ctrl+C and ask the board what is in its variables.
 - **Programs of several files.** Sketches with tabs, headers and `.cpp` files, MicroPython with modules of your own. A library that is not built in is added as a `.zip` or a folder.
 - **Python 3 on a Raspberry Pi,** from the Pi 1 to the Pi 5 and the Zero family: `gpiozero`, `RPi.GPIO`, I2C, SPI and serial lines, sensors and displays with the libraries of Adafruit, files, threads, asyncio and small web pages with Flask.
 - **Real numbers.** Voltages and currents of the whole circuit are worked out. Slow the time down a thousand times and watch a capacitor fill.

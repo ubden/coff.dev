@@ -387,6 +387,7 @@ function BoardCode({ project, items, placed, item, run, only, onOnly, blocks, on
         halted={halted}
         language={language}
         terminal={linux}
+        run={run ?? undefined}
         dock={{
           side,
           onSide: setSide,
@@ -457,7 +458,7 @@ interface Dock {
 }
 
 /** What the program writes, what it is told, and the values of its variables. */
-export function Monitor({ controller, project, items, variables, halted = false, language = 'arduino', terminal = runsLinux(controller?.item), dock }: { controller: Controller | undefined; project: Project; items: Items; variables?: Loaded | undefined; halted?: boolean; language?: Language; /** A Raspberry Pi has a terminal, not a serial line to the computer. */ terminal?: boolean; dock?: Dock }) {
+export function Monitor({ controller, project, items, variables, halted = false, language = 'arduino', terminal = runsLinux(controller?.item), run, dock }: { controller: Controller | undefined; run?: Run | undefined; project: Project; items: Items; variables?: Loaded | undefined; halted?: boolean; language?: Language; /** A Raspberry Pi has a terminal, not a serial line to the computer. */ terminal?: boolean; dock?: Dock }) {
   const text = useText();
   const room = useRoom();
   const folded = !!dock && room.folded;
@@ -476,6 +477,7 @@ export function Monitor({ controller, project, items, variables, halted = false,
   const lines = sentLines(controller);
   const line = lines.find((l) => l.pin === pin);
   const words = line ? asText(line.bytes) : (controller?.text ?? '');
+  const python = language === 'python' && !terminal;
   const names = useMemo(() => namesOf(project, items, text), [project, items, text]);
   const list = variables?.program?.values(controller?.machine, halted) ?? [];
   useEffect(() => {
@@ -532,7 +534,7 @@ export function Monitor({ controller, project, items, variables, halted = false,
           >
             {words || <em>{text(line ? S.silent : language === 'python' ? T.monitorEmptyPython : T.monitorEmpty)}</em>}
           </pre>
-          {line ? <LineWords line={line} names={names} /> : controller && <SerialSend controller={controller} terminal={terminal} />}
+          {line ? <LineWords line={line} names={names} /> : controller && <SerialSend controller={controller} run={run} terminal={terminal} python={python} waits={python && (!!controller.problem || words.endsWith('>>> '))} />}
         </>
       )}
     </div>

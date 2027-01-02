@@ -113,6 +113,8 @@ const table: Table = {
 for (const [k, v] of attrs(table, false)) BUILTINS_3.set(k, v);
 // Python 3 lost it.
 BUILTINS_3.set('execfile', undefined);
+// That of Python 3 opens the pages of its manual.
+BUILTINS_3.set('help', undefined);
 
 /** Classes that are made in more ways here: `int("ff", base=16)`, `str(b, encoding="utf-8")`, `bytes("a", "latin-1")`. */
 function wider(cls: Class, order: readonly string[], go?: (args: Value[]) => Value | undefined): void {

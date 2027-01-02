@@ -199,6 +199,8 @@ const CHIPS: Record<string, Chip> = {
   // A Raspberry Pi is faster still, 10 to 100 times an RP2040. A loop that never sleeps would hold up the whole desk then. Calls are counted one by one there.
   linux: { slow: 0.2, heap: 67_108_864, stack: Infinity },
 };
+/** The letters that a terminal sends for these keys. */
+const [CTRL_B, CTRL_C, CTRL_D] = [2, 3, 4];
 /** So many functions of Python 3 may call each other: `sys.getrecursionlimit()`. */
 const DEEP = 1000;
 export const chipOf = (model: string, family: string): Chip => CHIPS[Object.keys(CHIPS).filter((k) => model.startsWith(k)).sort((a, b) => b.length - a.length)[0] ?? family] ?? CHIPS['rp2040']!;
@@ -230,6 +232,12 @@ export class Runner implements Engine {
   readonly three: boolean;
   /** What a program for Python 3 wants to happen when somebody presses Ctrl+C, instead of a KeyboardInterrupt. */
   onBreak: Value;
+  /** The letter that stops the program: that of Ctrl+C. -1: none does, as `micropython.kbd_intr` says. */
+  breaksAt = CTRL_C;
+  /** The board waits at its prompt, where Ctrl+C only takes back the line. */
+  private prompts = false;
+  /** A mistake has ended the program, and the prompt waits behind it. */
+  private fell = false;
   /** The global names of the program. */
   readonly main = new Module('__main__');
   readonly modules = new Map<string, Module>([['__main__', this.main]]);
@@ -333,9 +341,11 @@ export class Runner implements Engine {
     } catch (e) {
       if (!(e instanceof Raised)) throw e;
       if (this.three) return yield* this.finish(e.exc);
-      if (!e.exc.cls.is(V.SYSTEM_EXIT)) {
+      if (e.exc.cls.is(V.KEYBOARD_INTERRUPT)) this.print(this.traceback(e.exc) + this.banner());
+      else if (!e.exc.cls.is(V.SYSTEM_EXIT)) {
         this.crash(e.exc);
-        return yield new Wait(Infinity);
+        this.fell = true;
+        yield new Wait(Infinity, () => (this.fell ? undefined : null));
       }
     }
     if (this.three) return yield* this.finish();
@@ -351,13 +361,23 @@ export class Runner implements Engine {
     this.stopAll();
     return yield new Wait(Infinity);
   }
-  /** The computer goes on without the program. Somebody pressed Ctrl+C, or `pkill` did it. */
+  /** Somebody types, although a mistake has ended the program. Its variables are still there. */
+  wake(): boolean {
+    if (!this.fell) return false;
+    this.fell = false;
+    this.problem = undefined;
+    return true;
+  }
+  /** Goes on without the program. Somebody pressed Ctrl+C, or `pkill` did it. */
   private broken(): boolean {
     const { inbox } = this.world;
-    const i = this.three && !this.over ? inbox.indexOf(3) : -1;
+    // Before its first line there is nothing to stop yet.
+    const i = this.over || this.prompts || !this.time ? -1 : inbox.indexOf(this.breaksAt);
     if (i < 0) return false;
-    inbox.splice(0, i + 1);
-    this.world.print('^C');
+    if (this.three) {
+      inbox.splice(0, i + 1);
+      this.world.print('^C');
+    } else inbox.splice(i, 1);
     if (this.onBreak) {
       this.interrupt(this.onBreak, 2, null);
       return false;
@@ -372,12 +392,28 @@ export class Runner implements Engine {
   private *prompt(): Steps {
     let lines = '';
     for (;;) {
-      const line = (yield* got(this.readLine(lines ? '... ' : '>>> '))) as string;
-      if (lines ? line !== '' : /:\s*(#.*)?$|^\s*@/.test(line)) {
+      this.prompts = true;
+      const line = yield* got(this.readLine(lines ? '... ' : '>>> ', true));
+      this.prompts = false;
+      if (typeof line !== 'string') {
+        // A key instead of a line.
+        if (line === CTRL_D && !lines) {
+          this.print('\nMPY: soft reboot\n');
+          this.world.restart();
+          this.rest();
+          return yield new Wait(Infinity);
+        }
+        if (line === CTRL_B) this.print(`\n${this.banner()}`);
+        else this.print('\n');
+        if (line !== CTRL_D) {
+          lines = '';
+          continue;
+        }
+      } else if (lines ? line !== '' : /:\s*(#.*)?$|^\s*@/.test(line)) {
         lines += `${line}\n`;
         continue;
       }
-      const source = lines || line;
+      const source = lines || (line as string);
       lines = '';
       try {
         yield* call(new Fn(this.read(source, '<stdin>', true), this.main));
@@ -388,8 +424,14 @@ export class Runner implements Engine {
     }
   }
 
-  /** Reads what the person types, up to the end of the line, and shows it as it comes. */
-  readLine(words: string): Value {
+  /** The first words of a board that waits for lines. */
+  private banner(): string {
+    const [, , , version, board] = (this.now(this.libraries.get('os')!.open(this).get('uname')!) as Tuple).items;
+    return `MicroPython ${str(version)}; ${str(board)}\nType "help()" for more information.\n`;
+  }
+
+  /** Reads what the person types, up to the end of the line, and shows it as it comes. With `keys` it gives back the letter of Ctrl+B, C or D, pressed instead of a line. */
+  readLine(words: string, keys = false): Value {
     this.print(words);
     const m = this;
     return new Later(
@@ -399,7 +441,8 @@ export class Runner implements Engine {
           const c = Number(yield new Wait(Infinity, () => m.world.inbox.shift()));
           m.time += 20;
           if (c === 10 || c === 13) break;
-          if (c === 4 && !typed.length) raise(V.EOF_ERROR, ...(m.three ? ['EOF when reading a line'] : []));
+          if (keys && (c === CTRL_C || ((c === CTRL_B || c === CTRL_D) && !typed.length))) return c;
+          if (c === CTRL_D && !typed.length) raise(V.EOF_ERROR, ...(m.three ? ['EOF when reading a line'] : []));
           if (c === 8 || c === 127) {
             if (typed.length) m.world.print('\b \b');
             // A letter such as ş has two bytes.
@@ -533,7 +576,7 @@ export class Runner implements Engine {
         this.raised(e);
       }
     }
-    if (this.three && this.world.inbox.length && this.broken()) return;
+    if (this.world.inbox.length && this.broken()) return;
     if (!this.asked.length || this.masked) return;
     // Interrupts belong to the main strand.
     if (this.strand) this.turnTo(this.strands[0]!);

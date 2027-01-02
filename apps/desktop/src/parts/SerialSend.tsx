@@ -2,6 +2,7 @@ import '../style-serial.css';
 import { Lines, type Controller, type Sent } from '@coff/sketch';
 import { useState } from 'react';
 import { SPEEDS } from '../link.ts';
+import type { Run } from '../run.ts';
 import { hex, wordsOf } from '../signal.ts';
 import { useText } from '../store.ts';
 import { S } from '../texts-serial.ts';
@@ -12,8 +13,12 @@ import { Icon } from './Icon.tsx';
 /** What can follow a line, with the names that every serial monitor uses. */
 const ENDS = { '': '', LF: '\n', CR: '\r', 'CR LF': '\r\n' } as const;
 type EndName = keyof typeof ENDS;
-/** What Ctrl+C sends in a terminal. */
+/** What Ctrl+C sends in a terminal, and Ctrl+D. */
 const BREAK = '\x03';
+const AGAIN = '\x04';
+/** The last lines that were sent, for the arrow keys. */
+const sent: string[] = [];
+const KEPT = 50;
 /** The last choice holds for every board, as in the program from Arduino. */
 let usual: EndName = 'LF';
 
@@ -56,10 +61,21 @@ export function LineWords({ line: { pin, to, baud }, names }: { line: Sent; name
   );
 }
 
-/** Writes to the program: the line, what ends it, and the speed of the monitor. */
-export function SerialSend({ controller, terminal = false }: { controller: Controller; terminal?: boolean }) {
+/**
+ * Writes to the program: the line, what ends it, and the speed of the monitor.
+ * `python`: the board has a prompt of its own. `waits`: that prompt waits for a line now.
+ */
+export function SerialSend({ controller, run, terminal = false, python = false, waits = false }: { controller: Controller; run?: Run | undefined; terminal?: boolean; python?: boolean; waits?: boolean }) {
   const text = useText();
   const [line, setLine] = useState('');
+  /** Place in `sent` that the arrow keys have reached, counted from the newest. */
+  const [back, setBack] = useState(0);
+  // A board that stood still because of a mistake goes on with what comes now.
+  const tell = (words: string, ending: string) => (run ? run.act(() => controller.send(words, ending)) : controller.send(words, ending));
+  const look = (to: number) => {
+    setBack(to);
+    setLine(to ? sent[sent.length - to]! : '');
+  };
   const [end, setEnd] = useState(usual);
   const [, chosen] = useState(0);
   // A board with USB of its own has no speed there: the number in Serial.begin means nothing.
@@ -68,8 +84,10 @@ export function SerialSend({ controller, terminal = false }: { controller: Contr
     <form
       onSubmit={(e) => {
         e.preventDefault();
-        controller.send(line, terminal ? '\n' : ENDS[end]);
-        setLine('');
+        tell(line, terminal ? '\n' : ENDS[end]);
+        if (line && sent.at(-1) !== line) sent.push(line);
+        if (sent.length > KEPT) sent.shift();
+        look(0);
       }}
     >
       {rate !== undefined && window !== undefined && window !== rate && (
@@ -81,16 +99,20 @@ export function SerialSend({ controller, terminal = false }: { controller: Contr
       <input
         value={line}
         aria-label={text(T.monitorSend)}
-        placeholder={text(T.monitorSend)}
+        placeholder={text(waits ? S.prompt : T.monitorSend)}
         onChange={(e) => setLine(e.target.value)}
         onKeyDown={(e) => {
+          const { selectionStart, selectionEnd } = e.currentTarget;
+          const to = e.key === 'ArrowUp' ? Math.min(sent.length, back + 1) : e.key === 'ArrowDown' ? Math.max(0, back - 1) : back;
+          if (to !== back) look(to);
           // With words marked it copies them, as everywhere.
-          if (!terminal || !e.ctrlKey || e.key !== 'c' || e.currentTarget.selectionStart !== e.currentTarget.selectionEnd) return;
+          else if ((terminal || python) && e.ctrlKey && e.key === 'c' && selectionStart === selectionEnd) tell(BREAK, '');
+          else if (python && e.ctrlKey && e.key === 'd' && !line) tell(AGAIN, '');
+          else return;
           e.preventDefault();
-          controller.send(BREAK, '');
         }}
       />
-      {terminal && <Button label="Ctrl+C" title={text(S.break)} onClick={() => controller.send(BREAK, '')} />}
+      {(terminal || python) && <Button label="Ctrl+C" title={text(python ? S.breakPython : S.break)} onClick={() => tell(BREAK, '')} />}
       {!terminal && (
         <span className="serial-how">
           <select aria-label={text(S.end)} title={text(S.end)} value={end} onChange={(e) => setEnd((usual = e.target.value as EndName))}>
