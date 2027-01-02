@@ -310,14 +310,14 @@ export function keepStored(from: Rig, to: Rig): void {
   const kept = new Set(
     to.bench.project.items.flatMap((p) => {
       const was = p.keeps && savedBy(from, p.uid);
-      if (!p.keeps || (was && was.over && sameCard(was.stored ?? was.kept, was.stored ? p.stored : p.kept))) return [];
+      if (!p.keeps || (was && was.over && sameCard(was.kept, p.kept) && (!was.stored || sameCard(was.stored, p.stored)))) return [];
       return [p.uid];
     }),
   );
   for (const p of to.bench.project.items) if (p.keeps && !kept.has(p.uid)) to.stocked.add(p.uid);
   for (const { device } of to.wiring.all()) {
     const old = before.get(device.site.uid);
-    if (kept.has(device.site.uid) || !old || old.site.item.id !== device.site.item.id) continue;
+    if (kept.has(to.wiring.homeOf(device.site.uid)) || !old || old.site.item.id !== device.site.item.id) continue;
     const now = device as Device & { files?: Files; cells?: Uint8Array };
     if (old.cells) now.cells?.set(old.cells);
     if (old.files) now.files = old.files;

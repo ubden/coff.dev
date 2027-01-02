@@ -31,10 +31,12 @@ export function KeepSwitch({ placed, item, run }: { placed: Placed; item: Item; 
   const [gone, setGone] = useState<ReturnType<typeof emptyKept>>();
   const what = keepsWhat(item);
   if (!what) return null;
-  const files = (what === 'card' ? placed.stored : placed.kept) ?? [];
+  const card = placed.stored ?? [];
+  // The card in the slot of a board stands below what the board itself keeps.
+  const files = what === 'card' ? card : [...(placed.kept ?? []), ...(what === 'board' ? card : [])];
   const over = placed.keeps && run ? (run.saved(placed.uid)?.over ?? 0) : 0;
   const say = (f: CardFile) => {
-    const words = nameOfKept(f);
+    const words = what === 'board' && card.includes(f) ? { tr: D.names.card.tr.replace('{}', f.name), en: D.names.card.en.replace('{}', f.name) } : nameOfKept(f);
     return typeof words === 'string' ? words : text(words);
   };
   return (

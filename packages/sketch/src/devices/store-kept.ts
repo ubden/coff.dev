@@ -59,14 +59,24 @@ const filed = (files: Loose[], key: 'kept' | 'stored'): Saved => {
   return { ...(fit.length || key === 'stored' ? { [key]: fit } : {}), over };
 };
 
+const onCard = (files: Disk): Saved => filed(files.list().map(({ path }) => ({ name: fromBytes(path.slice(1)), data: files.read(path)! })), 'stored');
+
+/** The files of the memory card in the slot of a board. */
+function cardIn(rig: Rig, uid: string): Disk | undefined {
+  const files: unknown = rig.wiring.slot(uid)?.files;
+  return files instanceof Disk ? files : undefined;
+}
+
 /** What this part or this board has saved by now. Undefined: nothing of it lasts. */
 export function savedBy(rig: Rig, uid: string): Saved | undefined {
   const device = rig.wiring.part(uid) as (Device & { files?: unknown; cells?: Uint8Array; save?: () => ClockState | undefined }) | undefined;
-  if (!device) return savedOnBoard(rig, uid);
-  if (device.files instanceof Disk) {
-    const { files } = device;
-    return filed(files.list().map(({ path }) => ({ name: fromBytes(path.slice(1)), data: files.read(path)! })), 'stored');
+  if (!device) {
+    const [own, files] = [savedOnBoard(rig, uid), cardIn(rig, uid)];
+    if (!own || !files) return own;
+    const card = onCard(files);
+    return { ...own, ...card, over: own.over + card.over };
   }
+  if (device.files instanceof Disk) return onCard(device.files);
   const out: Loose[] = [];
   const state = device.save?.();
   if (state) out.push({ name: 'clock.json', data: words(JSON.stringify({ ...state, at: Math.floor(rig.wiring.clock()) })) });
@@ -152,6 +162,7 @@ export function emptyIn(rig: Rig, uid: string): void {
   const device = rig.wiring.part(uid) as (Device & { files?: unknown; cells?: Uint8Array; forget?(): void }) | undefined;
   if (!device) {
     wipe(rig.net, uid);
+    cardIn(rig, uid)?.clear();
     rig.controllers.find((c) => c.uid === uid)?.reset();
     return;
   }
@@ -162,18 +173,20 @@ export function emptyIn(rig: Rig, uid: string): void {
   device.version++;
 }
 
-/** Puts that back after all. */
-export function fillIn(rig: Rig, uid: string, files: readonly CardFile[]): void {
+/** Puts that back after all: what it kept in its own memory, and the files of its card. */
+export function fillIn(rig: Rig, uid: string, { kept = [], stored = [] }: Pick<Saved, 'kept' | 'stored'>): void {
   emptyIn(rig, uid);
   const device = rig.wiring.part(uid);
   if (!device) {
     const board = rig.controllers.find((c) => c.uid === uid);
     if (!board) return;
-    stockBoard(board, files);
+    stockBoard(board, kept);
+    const slot = rig.wiring.slot(uid);
+    if (slot) stock(slot, stored);
     board.reset();
     return;
   }
-  stock(device, files);
-  stockPart(device, files, rig.wiring.clock());
+  stock(device, stored);
+  stockPart(device, kept, rig.wiring.clock());
   device.version++;
 }

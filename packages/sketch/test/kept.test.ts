@@ -122,6 +122,27 @@ describe('what a program saves', () => {
     expect(d.project.items[1]!.stored).toEqual([{ name: 'log.txt', text: 'day day day ' }]);
   });
 
+  it('stays in the board and on the card in its slot', () => {
+    const d = new Days({ u: 'olimex/esp32-evb' }, []);
+    const both = once('#include "SD_MMC.h"\n#include <Preferences.h>\nPreferences p;', 'SD_MMC.begin(); File f = SD_MMC.open("/log.txt", FILE_APPEND); f.print("day "); f.close(); f = SD_MMC.open("/log.txt"); p.begin("own"); p.putInt("n", p.getInt("n") + 1); Serial.printf("%d %d", (int)f.size(), p.getInt("n")); f.close();');
+    expect([d.day(both), d.day(both), d.day(both)]).toEqual(['4 1', '8 2', '12 3']);
+    const { kept, stored } = d.project.items[0]!;
+    expect(stored).toEqual([{ name: 'log.txt', text: 'day day day ' }]);
+    expect(kept!.map((f) => f.name)).toEqual(['values.json']);
+    d.day(both, undefined, {
+      then: (rig) => {
+        const saved = savedBy(rig, 'u')!;
+        emptyIn(rig, 'u');
+        expect(savedBy(rig, 'u')).toEqual({ stored: [], over: 0 });
+        fillIn(rig, 'u', saved);
+        expect(savedBy(rig, 'u')).toEqual(saved);
+      },
+    });
+    // Without the switch the card is as the person left it.
+    const off = new Days({ u: 'olimex/esp32-evb' }, [], []);
+    expect([off.day(both), off.day(both)]).toEqual(['4 1', '4 1']);
+  });
+
   it('can be thrown away', () => {
     const d = new Days({ u: UNO, c: 'generic/ds3231-zs-042' }, ['u:5V c:VCC', 'u:GND1 c:GND', 'u:SDA c:SDA', 'u:SCL c:SCL'], ['u', 'c']);
     d.day(once('#include <EEPROM.h>\n#include <RTClib.h>\nRTC_DS3231 rtc;', 'EEPROM.write(0, 1); rtc.begin(); rtc.adjust(DateTime(2030, 5, 1, 10, 0, 0));'), undefined, {
@@ -140,13 +161,14 @@ describe('what a program saves', () => {
     d.day(once('#include <EEPROM.h>\n#include <RTClib.h>\n#include <SD.h>\nRTC_DS3231 rtc;', 'if (EEPROM.read(0) == 255) EEPROM.write(0, 7); rtc.begin(); if (rtc.lostPower()) rtc.adjust(DateTime(2030, 5, 1, 10, 0, 0)); SD.begin(10); if (!SD.exists("a.txt")) { File f = SD.open("a.txt", FILE_WRITE); f.print("mine"); f.close(); }'), undefined, {
       then: (rig) => {
         for (const uid of ['u', 'c', 's']) {
-          const { kept, stored } = savedBy(rig, uid)!;
+          const saved = savedBy(rig, uid)!;
+          const { kept, stored } = saved;
           const lot = (stored ?? kept)!;
           expect(lot).toHaveLength(1);
           emptyIn(rig, uid);
           // A clock begins to count anew at once.
           expect(savedBy(rig, uid)![stored ? 'stored' : 'kept'] ?? []).not.toEqual(lot);
-          fillIn(rig, uid, lot);
+          fillIn(rig, uid, saved);
           expect(savedBy(rig, uid)![stored ? 'stored' : 'kept']).toEqual(lot);
         }
       },

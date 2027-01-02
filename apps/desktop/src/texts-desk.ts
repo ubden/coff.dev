@@ -27,7 +27,7 @@ export const D = {
   joinedAlready: t('Bu iki pin zaten bir kabloyla bağlı.', 'A wire joins these two pins already.'),
   // What stays
   keep: t('Programın kaydettikleri kalsın', 'Keep what the program saves'),
-  keepBoard: t('Programın kartın kendi belleğine yazdıkları (EEPROM, Preferences ya da dosyalar) projeye yazılır. Projeyi kapatıp açınca yerlerinde durur.', 'What the program writes into the memory of the board (EEPROM, Preferences or files) goes into the project. It is there again after you close and open it.'),
+  keepBoard: t('Programın kartın kendi belleğine yazdıkları (EEPROM, Preferences ya da dosyalar) ve yuvasındaki hafıza kartına yazdıkları projeye yazılır. Projeyi kapatıp açınca yerlerinde durur.', 'What the program writes into the memory of the board (EEPROM, Preferences or files) and onto a card in its slot goes into the project. It is there again after you close and open it.'),
   keepCard: t('Programın karta yazdığı dosyalar projeye yazılır. Projeyi kapatıp açınca kartta durur.', 'The files that the program writes onto the card go into the project. They are on the card again after you close and open it.'),
   keepMemory: t('Çipteki baytlar projeye yazılır. Projeyi kapatıp açınca yerlerinde durur.', 'The bytes in the chip go into the project. They are there again after you close and open it.'),
   keepClock: t('Saatin pili varmış gibi olur: proje kapalıyken de saat ilerler.', 'As if the clock had its battery: it goes on while the project is closed.'),
@@ -43,6 +43,7 @@ export const D = {
     memory: t('Çipin bellek parçası {}', 'Piece {} of the chip'),
     flash: t('Flash parçası {}', 'Piece {} of the flash'),
     clock: t('Saatin ayarı', 'Setting of the clock'),
+    card: t('Hafıza kartında {}', '{} on the memory card'),
   },
   // Options
   options: t('Kartın ayarları', 'Options of the board'),

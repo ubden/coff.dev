@@ -1,5 +1,5 @@
 import { KNOB_DEGREES, type Item, type Point, type SenseName } from '@coff/catalog';
-import { Batteries, Bench, boardOfCable, giveUps, isKnob, meanOf, pinKey, Supply, takenBy, type AllHands, type CardFile, type Feed, type End, type Hands, type Fan, type Items, type NoSweep, type Ohms, type Overload, type PinSource, type PinState, type Project, type Solved, type Spread, type Sweep, type Trace } from '@coff/project';
+import { Batteries, Bench, boardOfCable, giveUps, isKnob, meanOf, pinKey, Supply, takenBy, type AllHands, type Feed, type End, type Hands, type Fan, type Items, type NoSweep, type Ohms, type Overload, type PinSource, type PinState, type Project, type Solved, type Spread, type Sweep, type Trace } from '@coff/project';
 import { fitRobot, Life, LOOK, placeFor, SceneLife, type Pose, type Reading } from '@coff/robot';
 import { build, emptyIn, FastLines, fillIn, keepStored, languageOf, Rig, runsSketches, savedBy, Tap, type Built, type Controller, type Device, type Language, type Message, type Photo, type More, type Net, type Saved, type Talk } from '@coff/sketch';
 import { pulledOut, withAlone, type Alone } from './boards-alone.ts';
@@ -300,8 +300,8 @@ export class Run {
   }
 
   /** Puts it back. */
-  giveBack(uid: string, files: readonly CardFile[]): void {
-    this.act(() => fillIn(this.rig, uid, files));
+  giveBack(uid: string, lot: Pick<Saved, 'kept' | 'stored'>): void {
+    this.act(() => fillIn(this.rig, uid, lot));
   }
 
   /** Takes over what changed on the desk or under the hands. */

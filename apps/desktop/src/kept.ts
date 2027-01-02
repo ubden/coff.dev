@@ -48,6 +48,6 @@ export function emptyKept(run: Run | null, uid: string): Lot {
 
 /** Takes the emptying back. */
 export function fillKept(run: Run | null, uid: string, lot: Lot): void {
-  run?.giveBack(uid, lot.stored ?? lot.kept ?? []);
+  run?.giveBack(uid, lot);
   withLot(uid, lot);
 }

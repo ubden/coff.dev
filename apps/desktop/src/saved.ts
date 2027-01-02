@@ -24,12 +24,13 @@ export function withSaved(project: Project, savedBy: (uid: string) => Saved | un
   const items = project.items.map((placed): Placed => {
     const saved = placed.keeps && savedBy(placed.uid);
     if (!saved) return placed;
-    // A card has its files where a person can put some of their own.
-    const key = saved.stored ? 'stored' : 'kept';
-    if (sameFiles(placed[key], saved[key])) return placed;
+    // A card has its files where a person can put some of their own. A board may have both: its own memory and a card in its slot.
+    const isNew = { kept: !sameFiles(placed.kept, saved.kept), stored: !!saved.stored && !sameFiles(placed.stored, saved.stored) };
+    if (!isNew.kept && !isNew.stored) return placed;
     other = true;
-    const { [key]: _, ...rest } = placed;
-    return saved[key]?.length || key === 'stored' ? { ...rest, [key]: saved[key]! } : rest;
+    const { kept, stored, ...rest } = placed;
+    const [own, card] = [isNew.kept ? saved.kept : kept, isNew.stored ? saved.stored : stored];
+    return { ...rest, ...(own?.length && { kept: own }), ...(card && { stored: card }) };
   });
   return other ? { ...project, items } : project;
 }

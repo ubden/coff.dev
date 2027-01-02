@@ -74,6 +74,17 @@ describe('what boards saved', () => {
     expect(withSaved(next, () => ({ kept: [], over: 0 })).items[0]).not.toHaveProperty('kept');
   });
 
+  it('takes the memory of a board and the card in its slot one by one', () => {
+    const [own, card] = [[{ name: 'values.json', text: '{}' }], [{ name: 'log.txt', text: 'x' }]];
+    const both = withSaved(keeps, () => ({ kept: own, stored: card, over: 0 }));
+    expect(both.items[0]).toMatchObject({ kept: own, stored: card });
+    const emptied = withSaved(both, () => ({ stored: [], over: 0 })).items[0]!;
+    expect(emptied.stored).toEqual([]);
+    expect(emptied).not.toHaveProperty('kept');
+    // A board without a slot says nothing about a card.
+    expect(withSaved(both, () => ({ kept: own, over: 0 }))).toBe(both);
+  });
+
   it('takes a clock that only went on for the same', () => {
     const one = withSaved(keeps, () => ({ kept: clock(1000, 5000), over: 0 }));
     expect(withSaved(one, () => ({ kept: clock(1060, 5060), over: 0 }))).toBe(one);
