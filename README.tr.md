@@ -189,7 +189,7 @@ Sonra yazdığı adresi aç. Kendi penceresinde açılan program için [docs/rel
 | `packages/board-link/` | [Gerçek kartlarla](docs/real-board.md) konuşur: üzerindekini okur, program yazar (İngilizce) |
 | `packages/cli/` | [Komut satırı](docs/command-line.md) ve yapay zekâ yardımcıları için sunucu |
 | `packages/canvas/`, `packages/world3d/` | Çizim olarak ve 3D masa, robotun yürüdüğü yer, gündelik yerler |
-| `firmware/` | Gerçek kartın pinlerini gösterenler: bir Arduino kütüphanesi ve Raspberry Pi için bir Python dosyası |
+| `firmware/` | Gerçek kartın pinlerini gösterenler: bir Arduino kütüphanesi, [MicroPython](firmware/coff-link-micropython/README.md) ve Raspberry Pi için birer Python dosyası |
 | `boards/`, `parts/` | Her ürün için bir klasör: değerler, kaynaklar, çizim |
 | `content/` | Örnekler, hazır bloklar, kitler, arıza sözlüğü |
 | `docs/` | [Parça](docs/item-format.md), [örnek](docs/lesson-format.md) ve [hazır blok](docs/block-format.md) dosyası nasıl yazılır, [kendi çipin](docs/custom-chips.md) nasıl yapılır, [üretici modeli](docs/spice-models.md) nasıl açılır, devre [ne kadar doğru](docs/accuracy.md) hesaplanır, [makine kodu](docs/machine-code.md), [ESP-IDF](docs/esp-idf.md) programları ve [micro:bit'in Python'u](docs/microbit.md) nasıl çalışır, [yapay zekâ](docs/assistant.md) nasıl ayarlanır ya da kilitlenir, program [gerçek karta](docs/real-board.md) nasıl yüklenir, [ağ](docs/network.md) neler yapar, [sürüm](docs/releasing.md) nasıl çıkar (İngilizce) |

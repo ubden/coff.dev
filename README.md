@@ -189,7 +189,7 @@ Then open the address it shows. For the program in its own window see [docs/rele
 | `packages/board-link/` | Speaks with [real boards](docs/real-board.md): reads what is on them and writes programs |
 | `packages/cli/` | The [command line](docs/command-line.md) and the server for assistants |
 | `packages/canvas/`, `packages/world3d/` | The desk as a drawing and in 3D, the floor of the robot, everyday places |
-| `firmware/` | What shows the pins of a real board: an Arduino library, and a Python file for the Raspberry Pi |
+| `firmware/` | What shows the pins of a real board: an Arduino library, and a Python file each for [MicroPython](firmware/coff-link-micropython/README.md) and the Raspberry Pi |
 | `boards/`, `parts/` | One folder per product: values, sources, drawing |
 | `content/` | Examples, ready blocks, kits, fault dictionary |
 | `docs/` | How [items](docs/item-format.md), [examples](docs/lesson-format.md) and [ready blocks](docs/block-format.md) are written, how a [chip of your own](docs/custom-chips.md) is made and the [model of a maker](docs/spice-models.md) is opened, [how exact](docs/accuracy.md) the circuit is, how [machine code](docs/machine-code.md), programs for [ESP-IDF](docs/esp-idf.md) and the Python of the [micro:bit](docs/microbit.md) run, how the [assistant](docs/assistant.md) is set up or locked, how a program gets onto a [real board](docs/real-board.md), what the [network](docs/network.md) can do, how a [version](docs/releasing.md) is released |

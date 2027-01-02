@@ -13,6 +13,8 @@ export interface PlayedPythonWith extends Faults {
   locked?: boolean;
   /** Bytes that raw paste mode takes at once. */
   window?: number;
+  /** What a program says that does not end by itself. Undefined: this one ends. */
+  endless?: (code: string) => string | undefined;
 }
 
 /** What a program prints, and its error. */
@@ -146,9 +148,10 @@ export class PlayedPython extends PlayedBoard {
 
   private work(code: string): void {
     this.ran.push(code);
-    if (code.startsWith('while True:')) {
+    const goes = this.with.endless?.(code) ?? (code.startsWith('while True:') ? 'round\r\n' : undefined);
+    if (goes !== undefined) {
       [this.mode, this.stops] = ['busy', 0];
-      return this.say('round\r\n');
+      return this.say(goes);
     }
     const { out, error } = this.with.locked && /'[wa]b'/.test(code) ? { out: '', error: 'Traceback (most recent call last):\r\n  File "<stdin>", line 1, in <module>\r\nOSError: [Errno 30] Read-only filesystem\r\n' } : this.exec(code);
     this.say(out.replaceAll(/\r?\n/g, '\r\n'));

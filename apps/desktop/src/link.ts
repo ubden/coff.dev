@@ -1,4 +1,4 @@
-import { itemLights, limitOf, type Item, type Pin } from '@coff/catalog';
+import { itemLights, limitOf, type Item, type Pin, type Text } from '@coff/catalog';
 import { Bench, buildNets, isPulse, type AllHands, type Items, type Nets, type PinHand, type PinSource, type PinState, type Project, type Pulse, type Solved, withoutItems } from '@coff/project';
 import { boardOf } from '@coff/sketch';
 import type { Signals } from '@coff/board-link';
@@ -18,6 +18,7 @@ const USUAL = [115200, 9600, 57600, 74880, 38400, 19200, 230400, 250000, 460800,
 
 const START = 0x02;
 const NEWLINE = 0x0a;
+const RETURN = 0x0d;
 const STAR = 0x2a;
 /** Bytes of the longest frame, without the first and the last one. */
 const MOST = 60;
@@ -86,7 +87,9 @@ export class FrameReader {
         if (this.frame?.length) this.broken++;
         this.frame = [];
       } else if (!this.frame) {
-        if (!after || b !== NEWLINE) this.plain.push(b);
+        // Some boards put this sign before each end of a line.
+        if (after && b === RETURN) this.ended = true;
+        else if (!after || b !== NEWLINE) this.plain.push(b);
       } else if (!this.frame.length && (b < 0x31 || b > 0x39)) {
         // The program wrote this byte itself.
         this.frame = null;
@@ -260,13 +263,49 @@ export const CORE_NAMES: Record<string, readonly string[]> = {
   NUCLEO_F411RE: ['stmicroelectronics/nucleo-f411re'],
   BLUEPILL_F103C8: ['generic/blue-pill-f103c8'],
   BLACKPILL_F411CE: ['weact/black-pill-f411ce'],
+  // MicroPython names boards in its own way. What it calls a module can be any board with that chip.
+  'Generic ESP32 module': ['espressif/esp32-devkitc-v4', 'doit/esp32-devkit-v1'],
+  'Generic ESP32S2 module': ['espressif/esp32-s2-saola-1', 'espressif/esp32-s2-devkitm-1'],
+  'Generic ESP32S3 module': ['espressif/esp32-s3-devkitc-1', 'espressif/esp32-s3-devkitm-1'],
+  'ESP32C3 module': ['espressif/esp32-c3-devkitm-1', 'generic/esp32-c3-supermini'],
+  'ESP32C6 module': ['espressif/esp32-c6-devkitc-1'],
+  'ESP module': ['nodemcu/devkit-v1', 'wemos/d1-mini'],
+  'Arduino Nano ESP32': ['arduino/nano-esp32'],
+  LOLIN_C3_MINI: ['wemos/c3-mini'],
+  LOLIN_S2_MINI: ['wemos/s2-mini'],
+  LOLIN_S2_PICO: ['wemos/s2-pico'],
+  'M5Stack ATOM': ['m5stack/atom-lite'],
+  'M5Stack AtomS3 Lite': ['m5stack/atoms3-lite'],
+  'Olimex ESP32 ETH': ['olimex/esp32-evb', 'olimex/esp32-poe'],
+  FeatherS3: ['unexpected-maker/feathers3'],
+  ProS3: ['unexpected-maker/pros3'],
+  TinyS3: ['unexpected-maker/tinys3'],
+  'Adafruit Feather RP2040': ['adafruit/feather-rp2040'],
+  'Adafruit ItsyBitsy RP2040': ['adafruit/itsybitsy-rp2040'],
+  'Adafruit QT Py RP2040': ['adafruit/qt-py-rp2040'],
+  'Arduino Nano RP2040 Connect': ['arduino/nano-rp2040-connect'],
+  'Pimoroni Pico LiPo': ['pimoroni/pico-lipo'],
+  'Pimoroni Tiny 2040': ['pimoroni/tiny-2040'],
+  'Raspberry Pi Pico': ['raspberry-pi/pico'],
+  'Raspberry Pi Pico W': ['raspberry-pi/pico-w'],
+  'Raspberry Pi Pico2': ['raspberry-pi/pico-2'],
+  'Raspberry Pi Pico 2 W': ['raspberry-pi/pico-2-w'],
+  'SparkFun Pro Micro RP2040': ['sparkfun/pro-micro-rp2040'],
+  'SparkFun Thing Plus RP2040': ['sparkfun/thing-plus-rp2040'],
+  'W5500-EVB-Pico': ['wiznet/w5500-evb-pico'],
 };
+
+/** What MicroPython adds to the name of a board: how much memory it has. */
+const extras = (name: string): string => name.replace(/ with (?:Octal-)?SPIRAM$| \d+MB$/, '');
 
 /**
  * Boards of the catalogue that this can be, the usual one first. Our own simulated boards say the name of the catalogue.
  * A name comes from outside and may be anything, also `constructor`.
  */
-export const boardsNamed = (name: string): readonly string[] => (Object.hasOwn(CORE_NAMES, name) ? CORE_NAMES[name]! : name.includes('/') ? [name] : []);
+export function boardsNamed(name: string): readonly string[] {
+  const said = extras(name);
+  return Object.hasOwn(CORE_NAMES, said) ? CORE_NAMES[said]! : name.includes('/') ? [name] : [];
+}
 
 const plainName = (chip: string): string => chip.toLowerCase().replace(/[^a-z0-9]/g, '');
 
@@ -517,14 +556,15 @@ function handOf({ letter, value }: PinWord, item: Item, id: string): PinHand | u
 
 // ---- The line ----
 
-/** Why a port did not open. `cancelled`: the person closed the list of ports. `busy`: another program uses it. `rights`: the computer keeps it for itself. */
-export type OpenTrouble = 'cancelled' | 'busy' | 'blocked' | 'rights';
+/** Why a port did not open. `cancelled`: the person closed the list of ports. `busy`: another program uses it. `rights`: the computer keeps it for itself. `board`: the port is open, but the board does not do what is asked; the words say what is wrong. */
+export type OpenTrouble = 'cancelled' | 'busy' | 'blocked' | 'rights' | 'board';
 
 export class LineError extends Error {
   readonly why: OpenTrouble;
-  constructor(why: OpenTrouble) {
+  readonly words: readonly Text[];
+  constructor(why: OpenTrouble, words: readonly Text[] = []) {
     super(why);
-    this.why = why;
+    [this.why, this.words] = [why, words];
   }
 }
 
@@ -532,6 +572,9 @@ export class LineError extends Error {
 export interface Transport {
   /** There is no cable: no speed to choose, and only the pins come over it. */
   readonly air?: true;
+  /** The board has MicroPython, which has one speed. `empty`: and no program. */
+  readonly python?: true;
+  readonly empty?: boolean;
   /** Lets the person choose where there is a choice. `gone` is called when the line ends by itself. */
   open(heard: (bytes: Uint8Array) => void, gone: () => void, speed: number): Promise<void>;
   /** Goes on at another speed. The person does not have to choose again. */
@@ -734,6 +777,8 @@ export class Link {
   phase: 'off' | 'opening' | 'waiting' | 'on' = 'off';
   /** Why it is off. `gone`: the cable is out. */
   trouble: OpenTrouble | 'gone' | undefined;
+  /** What a board said that did not want to, for the trouble `board`. */
+  words: readonly Text[] = [];
   reason: Reason | undefined;
   /** The board said something, but not lately. */
   silent = false;
@@ -744,6 +789,9 @@ export class Link {
   seeking = false;
   /** The board came over the network, not over the cable. */
   air = false;
+  /** The board has MicroPython. `empty`: and no main.py. */
+  python = false;
+  empty = false;
   /** The board on the desk that the person chose. */
   chosen: string | undefined;
   /** Another number after each change. */
@@ -775,7 +823,7 @@ export class Link {
   async connect(transport: Transport, speed = BAUD): Promise<void> {
     if (this.phase !== 'off') return;
     this.speed = speed;
-    this.air = !!transport.air;
+    [this.air, this.python, this.empty, this.words] = [!!transport.air, !!transport.python, false, []];
     [this.phase, this.trouble, this.reason, this.silent, this.chosen, this.board] = ['opening', undefined, undefined, false, undefined, new RealBoard()];
     this.tell();
     this.transport = transport;
@@ -791,12 +839,13 @@ export class Link {
     } catch (e) {
       this.transport = undefined;
       this.phase = 'off';
-      this.trouble = e instanceof LineError ? e.why : 'blocked';
+      [this.trouble, this.words] = e instanceof LineError ? [e.why, e.words] : ['blocked', []];
       return this.tell();
     }
     // The cable may be out again already.
     if (this.transport !== transport) return;
     this.phase = 'waiting';
+    this.empty = !!transport.empty;
     this.since = this.asked = this.now();
     this.timer = setInterval(() => this.look(), LOOK);
     this.look();

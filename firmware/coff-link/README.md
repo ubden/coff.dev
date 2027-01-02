@@ -58,6 +58,7 @@ The board writes its address to the serial monitor. In the installed Coff.dev op
 - The password is never sent, but the states of the pins are not encrypted. Use it in your own network, and do not open port 2633 to the internet.
 - What your program writes with `Serial.print` stays on the USB cable.
 - For a Raspberry Pi there is [one Python file](https://github.com/ubden/coff.dev/tree/main/firmware/coff-link-pi) that does the same.
+- A board with MicroPython needs neither this library nor a line in its program: [read here](https://github.com/ubden/coff.dev/tree/main/firmware/coff-link-micropython).
 
 ## What your board can tell
 

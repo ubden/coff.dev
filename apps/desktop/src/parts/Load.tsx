@@ -142,7 +142,7 @@ export function LoadWindow({ wish, onClose }: { wish: Wish; onClose: () => void 
   const live = () => {
     // The desk needs the port that this window may hold.
     box.current?.close();
-    void watchLive(mine?.uid, item?.id);
+    void watchLive(mine?.uid, item?.id, loading.kind === 'python');
   };
   const locked = !!job && !loading.running;
   useEffect(() => {

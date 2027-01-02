@@ -1,6 +1,6 @@
 import { itemsTarget, uidsOf, type Desk, type Probe, type Target } from '@coff/canvas';
 import type { Point } from '@coff/catalog';
-import { beside, bringChips, feedOf, freshId, joinWires, keyName, moveItems, nameOf, onlyItems, painted, snap, tellStep, turnItems, WIRE_COLORS, withCopy, withLanguage, withoutItems, writeProject, type AllHands, type End, type Grip, type Placed } from '@coff/project';
+import { beside, bringChips, feedOf, freshId, joinWires, keyName, languageOf, moveItems, nameOf, onlyItems, painted, snap, tellStep, turnItems, WIRE_COLORS, withCopy, withLanguage, withoutItems, writeProject, type AllHands, type End, type Grip, type Placed } from '@coff/project';
 import { fitRobot, placeSuiting } from '@coff/robot';
 import { runsLinux, withChips } from '@coff/sketch';
 import type { Ground, Taken, World } from '@coff/world3d';
@@ -128,7 +128,8 @@ export function DeskScreen() {
   /** Somebody asked for power, and nothing on the desk gives any. */
   const [without, setWithout] = useState(false);
   /** The steps to connect a real board. */
-  const [linking, setLinking] = useState(false);
+  /** The steps to a real board are open, perhaps for one with MicroPython. */
+  const [linking, setLinking] = useState<boolean | 'python'>(false);
   /** The left column holds the parts or the program. */
   const [side, setSide] = useState<'parts' | 'program' | null>(() => {
     const { side: last } = panelsNow();
@@ -175,7 +176,10 @@ export function DeskScreen() {
     if (board) setSwapping(board.uid);
   }, [id]);
   useEffect(() => {
-    const show = () => takeLive() && setLinking(true);
+    const show = () => {
+      const how = takeLive();
+      if (how) setLinking(how);
+    };
     show();
     return onLive(show);
   }, [id]);
@@ -719,7 +723,7 @@ export function DeskScreen() {
             }}
           />
         )}
-        {linking && <LinkDialog usual={speedIn(project)} pi={project.items.some((i) => runsLinux(items.get(i.item)))} servo={project.items.some((i) => items.get(i.item)?.works?.as.startsWith('servo'))} onClose={() => setLinking(false)} />}
+        {linking && <LinkDialog usual={speedIn(project)} inPython={linking === 'python' || project.items.some((i) => languageOf(items.get(i.item), i.language) === 'python' && !runsLinux(items.get(i.item)))} pi={project.items.some((i) => runsLinux(items.get(i.item)))} servo={project.items.some((i) => items.get(i.item)?.works?.as.startsWith('servo'))} onClose={() => setLinking(false)} />}
         <Inspector project={project} items={items} picked={current} onPick={pick} onPoint={setPointed} onWire={(e) => (setView('flat'), setWireFrom(e))} onSwap={setSwapping} onNew={fitSoon} power={power} linked={linked.open}>
           {driving && robot && <RobotPanel {...robot} onPick={(uid) => setPicked({ type: 'item', uid })} onLeave={leaveRobot} />}
           {own && <OwnWorldPanel {...own} id={id} real={linked.open} onLeave={() => (fit ? setDrive({ world: undefined }) : leaveRobot())} />}

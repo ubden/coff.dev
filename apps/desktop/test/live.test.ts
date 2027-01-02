@@ -32,7 +32,7 @@ it('opens a new desk with another board, or without one', async () => {
 });
 
 it('tells a desk that is open already, and leaves out the steps for a board on the line', async () => {
-  const seen: boolean[] = [];
+  const seen: (boolean | 'python')[] = [];
   const quiet = onLive(() => seen.push(takeLive()));
   await watchLive('b', 'arduino/uno-r3');
   link.phase = 'on';
@@ -40,4 +40,9 @@ it('tells a desk that is open already, and leaves out the steps for a board on t
   quiet();
   await watchLive('b', 'arduino/uno-r3');
   expect(seen).toEqual([true, false]);
+});
+
+it('remembers that the real board has MicroPython', async () => {
+  await watchLive(undefined, 'raspberry-pi/pico', true);
+  expect([takeLive(), takeLive()]).toEqual(['python', false]);
 });

@@ -6,7 +6,7 @@ The window "Load onto the real board" writes a program to the board that is plug
 
 Nothing is written to a board before you press a button that says so. Looking at a board starts it again, so be ready for that if it drives a motor or a relay.
 
-The button "Watch its pins live on the desk" leads to another window: there the desk shows what the lights, buttons and voltages of the plugged board really do. Your program needs [a small library](../firmware/coff-link/README.md) for it.
+The button "Watch its pins live on the desk" leads to another window: there the desk shows what the lights, buttons and voltages of the plugged board really do. An Arduino program needs [a small library](../firmware/coff-link/README.md) for it. [A board with MicroPython](../firmware/coff-link-micropython/README.md) needs nothing: its program stays as it is.
 
 ## What works with which board
 

@@ -1,7 +1,8 @@
 import type { Text } from '@coff/catalog';
 import { zip, type Items, type Project } from '@coff/project';
-import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from 'react';
 import { entries, type Entry } from 'virtual:catalogue';
+import { PortCable } from '../board/places.ts';
 import { boardsNamed, browserSerial, libraryFiles, link, LinkSource, matches, SPEEDS, sureMatch, UsbTransport, type Match } from '../link.ts';
 import { listPorts, portName, PortTransport, usualPort, type Port } from '../ports.ts';
 import { handOver } from '../save.ts';
@@ -131,10 +132,29 @@ function usePorts(look: boolean): Port[] | undefined {
   return ports;
 }
 
-/** Three steps from a board in a box to a board in the drawing. `usual`: the speed in the program on the desk. `pi`: one of the boards there is a Raspberry Pi. */
-export function LinkDialog({ usual, pi, servo, onClose }: { usual: number; pi: boolean; servo: boolean; onClose: () => void }) {
+/** Only for whoever needs it: it brings all that is known about MicroPython boards along. */
+const python = () => import('../link-python.ts');
+
+function Step({ title, children }: { title: Text; children: ReactNode }) {
+  const text = useText();
+  return (
+    <li>
+      <div>
+        <h3>{text(title)}</h3>
+        {children}
+      </div>
+    </li>
+  );
+}
+
+/**
+ * The steps from a board in a box to a board in the drawing. `usual`: the speed in the program on the desk. `inPython`: that program is for MicroPython.
+ * `pi`: one of the boards there is a Raspberry Pi.
+ */
+export function LinkDialog({ usual, inPython, pi, servo, onClose }: { usual: number; inPython: boolean; pi: boolean; servo: boolean; onClose: () => void }) {
   const text = useText();
   const [speed, setSpeed] = useState(usual);
+  const [py, setPy] = useState(inPython);
   const box = useRef<HTMLDialogElement>(null);
   useSyncExternalStore(link.subscribe, () => `${link.phase} ${link.trouble}`);
   const { phase, trouble } = link;
@@ -146,6 +166,8 @@ export function LinkDialog({ usual, pi, servo, onClose }: { usual: number; pi: b
   const wasOpen = useRef(open);
 
   useEffect(() => box.current?.showModal(), []);
+  // A browser shows its list of ports only shortly after a click, so this has to be there before.
+  useEffect(() => void (py && python()), [py]);
   // The panel under the drawing goes on from here.
   useEffect(() => {
     if (open && !wasOpen.current) box.current?.close();
@@ -153,6 +175,12 @@ export function LinkDialog({ usual, pi, servo, onClose }: { usual: number; pi: b
   }, [open]);
 
   const lines = LINES.map(([words, ours]) => [words.replace('{}', text(LINK.codeOwn)), ours] as const);
+  const connect = async () => {
+    if (py) {
+      const { PythonTransport } = await python();
+      await link.connect(new PythonTransport(installed() ? new PortCable(port) : new UsbTransport(serial!)));
+    } else await link.connect(installed() ? new PortTransport(port) : new UsbTransport(serial!), speed);
+  };
   const save = () => handOver(new Blob([zip(libraryFiles())], { type: 'application/zip' }), 'CoffLink.zip');
   return (
     <dialog ref={box} className="sheet link-dialog" aria-label={text(LINK.title)} onClose={onClose} onClick={(e) => e.target === box.current && box.current.close()}>
@@ -162,25 +190,42 @@ export function LinkDialog({ usual, pi, servo, onClose }: { usual: number; pi: b
           <Button look="plain" icon="close" label={text(T.close)} onClick={() => box.current?.close()} />
         </header>
         <p className="link-intro">
-          {text(LINK.intro)} <strong>{text(LINK.onlyWords)}</strong>
+          {text(LINK.intro)} {!py && <strong>{text(LINK.onlyWords)}</strong>}
         </p>
         {pi && <Remark look="caution" icon="warn" words={LINK.notPi} />}
         <p className="note">
           <Icon name="info" />
           <span>{text(LINK.untried)}</span>
         </p>
-        <ol className="link-steps">
-          <li>
-            <div>
-              <h3>{text(LINK.fileTitle)}</h3>
+        <div className="link-kind">
+          <span>{text(LINK.kind)}</span>
+          <div className="switch" role="group" aria-label={text(LINK.kind)}>
+            {[false, true].map((kind) => (
+              <button key={String(kind)} type="button" aria-pressed={py === kind} disabled={phase !== 'off'} onClick={() => setPy(kind)}>
+                {text(kind ? LINK.kindPython : LINK.kindArduino)}
+              </button>
+            ))}
+          </div>
+        </div>
+        {py ? (
+          <ol className="link-steps">
+            <Step title={LINK.pythonCode}>
+              <p>{text(LINK.pythonCodeText)}</p>
+              <p className="quiet">{text(LINK.pythonBoards)}</p>
+            </Step>
+            <Step title={LINK.portTitle}>
+              <p>{text(installed() ? LINK.pythonPortChoose : LINK.pythonPort)}</p>
+              <Remark look="caution" icon="warn" words={LINK.pythonStart} />
+            </Step>
+          </ol>
+        ) : (
+          <ol className="link-steps">
+            <Step title={LINK.fileTitle}>
               <Button icon="save" label={text(LINK.fileSave)} onClick={save} />
               <p>{text(LINK.fileText)}</p>
               <kbd>{text(LINK.fileMenu)}</kbd>
-            </div>
-          </li>
-          <li>
-            <div>
-              <h3>{text(LINK.codeTitle)}</h3>
+            </Step>
+            <Step title={LINK.codeTitle}>
               <p>{text(LINK.codeText)}</p>
               <div className="link-code">
                 <pre tabIndex={0}>
@@ -194,16 +239,13 @@ export function LinkDialog({ usual, pi, servo, onClose }: { usual: number; pi: b
               </div>
               <p className="quiet">{text(LINK.codeWait)}</p>
               {servo && <p className="quiet">{text(LINK.codeServo)}</p>}
-            </div>
-          </li>
-          <li>
-            <div>
-              <h3>{text(LINK.portTitle)}</h3>
+            </Step>
+            <Step title={LINK.portTitle}>
               <p>{text(installed() ? LINK.portChoose : LINK.portText)}</p>
               <Remark look="caution" icon="warn" words={LINK.portStart} />
-            </div>
-          </li>
-        </ol>
+            </Step>
+          </ol>
+        )}
         {/* Always in sight: whoever comes back only needs this. */}
         <footer className="link-go">
           {!serial && !installed() ? (
@@ -212,7 +254,7 @@ export function LinkDialog({ usual, pi, servo, onClose }: { usual: number; pi: b
             <Remark look="good" icon="good" words={LINK.already} />
           ) : (
             <>
-              {trouble && <Remark look="danger" icon="danger" words={LINK[trouble]} alert />}
+              {trouble && <Remark look="danger" icon="danger" words={trouble === 'board' && link.words.length ? sentences(link.words) : LINK[trouble]} alert />}
               {ports && !ports.some((p) => p.usb) && <Remark look="caution" icon="warn" words={LINK.portNone} />}
               <div className="link-connect">
                 {ports && ports.length > 0 && (
@@ -228,13 +270,19 @@ export function LinkDialog({ usual, pi, servo, onClose }: { usual: number; pi: b
                     </select>
                   </label>
                 )}
-                {installed() ? (
-                  <Button look="main" icon="plug" label={text(phase === 'opening' ? LINK.opening : LINK.connect)} disabled={!port || phase === 'opening'} onClick={() => void link.connect(new PortTransport(port), speed)} />
-                ) : (
-                  <Button look="main" icon="plug" label={text(phase === 'opening' ? LINK.choosing : LINK.connect)} disabled={phase === 'opening'} onClick={() => void link.connect(new UsbTransport(serial!), speed)} />
+                <Button
+                  look="main"
+                  icon="plug"
+                  label={text(phase !== 'opening' ? LINK.connect : installed() || py ? LINK.opening : LINK.choosing)}
+                  disabled={(installed() && !port) || phase === 'opening'}
+                  onClick={() => void connect()}
+                />
+                {!py && (
+                  <>
+                    <Speed now={speed} onChoose={setSpeed} />
+                    <span className="quiet">{text(LINK.speedHint)}</span>
+                  </>
                 )}
-                <Speed now={speed} onChoose={setSpeed} />
-                <span className="quiet">{text(LINK.speedHint)}</span>
               </div>
             </>
           )}
@@ -243,6 +291,8 @@ export function LinkDialog({ usual, pi, servo, onClose }: { usual: number; pi: b
     </dialog>
   );
 }
+
+const sentences = (words: readonly Text[]): Text => ({ tr: words.map((w) => w.tr).join(' '), en: words.map((w) => w.en).join(' ') });
 
 function Remark({ look, icon, words, alert }: { look: 'caution' | 'danger' | 'good'; icon: IconName; words: Text; alert?: boolean }) {
   const text = useText();
@@ -288,7 +338,8 @@ export function LinkPane({ id, linked, onSteps, onTake }: { id: string; linked: 
           )
         ) : (
           <>
-            {silent && <Remark look="caution" icon="warn" words={link.air ? LINK.silentAir : LINK.silentText} />}
+            {silent && <Remark look="caution" icon="warn" words={link.air ? LINK.silentAir : link.python ? LINK.pythonSilent : LINK.silentText} />}
+            {link.empty && <Remark look="caution" icon="warn" words={LINK.pythonEmpty} />}
             <Which id={id} boards={boards} match={match} onTake={onTake} />
             {match && <p className="measured">{text(LINK.measured)}</p>}
           </>
@@ -346,7 +397,7 @@ function Written({ words }: { words: string }) {
     <div className="monitor">
       <header>
         <strong>{text(LINK.monitor)}</strong>
-        <Speed now={link.speed} onChoose={(speed) => void link.setSpeed(speed)} />
+        {!link.python && <Speed now={link.speed} onChoose={(speed) => void link.setSpeed(speed)} />}
         {words && <Button look="plain" icon="trash" label={text(T.monitorClear)} onClick={() => link.clear()} />}
       </header>
       <pre

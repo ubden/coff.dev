@@ -12,6 +12,8 @@ const PIECE = 512;
 /** So many files are listed, and so deep. A memory card can hold more than anybody wants to see. */
 const MOST = 400;
 const DEEP = 8;
+/** So many signs of what a program writes are kept while somebody hears them anyway. It may run for days. */
+const KEPT = 200_000;
 
 /** What came out of a piece of Python. */
 export interface Ran {
@@ -197,6 +199,7 @@ export class PythonBoard {
         if (i < piece.length && piece[i] !== KEY.run) continue;
         const words = decoder.decode(piece.subarray(from, i), { stream: i === piece.length });
         parts[n] += words;
+        if (heard && parts[n]!.length > 2 * KEPT) parts[n] = parts[n]!.slice(-KEPT);
         if (!n && words) heard?.(words);
         from = i + 1;
         if (i < piece.length) n++;

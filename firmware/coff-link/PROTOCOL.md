@@ -48,7 +48,7 @@ Sent when the program starts, about every 10 seconds, and when the computer asks
 | `l` | Version of the library. It is in the first frame of a hello. |
 | `n` | How pins are numbered in all frames, see below. |
 | `v` | Volts of a 1 in thousandths, for example `5000`. Left out when the library does not know. |
-| `b` | Name of the board in its Arduino core, for example `AVR_UNO`. |
+| `b` | Name of the board in its Arduino core, for example `AVR_UNO`, or as MicroPython calls it, for example `Raspberry Pi Pico`. |
 | `c` | Name of the chip. |
 | `p` | Pins that are looked at: numbers and ranges such as `2-13,18`. May come in several frames. |
 | `e` | Without a value. This was the last frame of the hello. |
@@ -102,6 +102,10 @@ The computer sends the three bytes `STX ? LF`. The board answers with a hello an
 The library only looks at the first byte that waits. When it is not `STX`, it belongs to the program and stays there. A question can therefore get stuck behind a text that the program never reads. For this reason the hello also comes without asking.
 
 A program that reads everything itself can catch the question before the library does. Send it only when no hello came on its own.
+
+## With MicroPython
+
+[`coff_link.py`](../coff-link-micropython) sends the same frames over the USB cable, from a timer beside the program of the person. The computer puts it onto the board through the raw mode of MicroPython, so it does not ask who is there. Pins always have the numbers of the chip. Where the text output of a board turns `LF` into `CR LF`, the end of a frame has both.
 
 ## Over WiFi
 
