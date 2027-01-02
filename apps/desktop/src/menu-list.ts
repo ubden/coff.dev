@@ -3,6 +3,7 @@ import { C } from './texts-chat.ts';
 import { CODE } from './texts-code.ts';
 import { FILES } from './texts-files.ts';
 import { FILM } from './texts-films.ts';
+import { GHOST } from './texts-ghost.ts';
 import { LINK } from './texts-link.ts';
 import { LOAD } from './texts-load.ts';
 import { M } from './texts-menu.ts';
@@ -83,7 +84,7 @@ export const MENUS: readonly Menu[] = [
       [code('program.run', T.programRun, 'Mod+Enter'), code('program.stop', T.programStop), code('program.pause', M.pause), code('program.step', T.programStep)],
       [desk('program.all', M.runAll), desk('program.none', M.stopAll)],
       [code('program.file', M.newFile), code('program.tree', M.tree), code('program.split', M.split), code('program.libraries', FILES.libraries), code('program.blocks', CODE.blocks)],
-      [code('program.search', CODE.search, 'Mod+F'), code('program.find', FILES.findAll), code('program.copy', T.copyCode), code('program.options', M.options)],
+      [code('program.next', GHOST.menu, 'Alt+Enter'), code('program.search', CODE.search, 'Mod+F'), code('program.find', FILES.findAll), code('program.copy', T.copyCode), code('program.options', M.options)],
     ],
   },
   {

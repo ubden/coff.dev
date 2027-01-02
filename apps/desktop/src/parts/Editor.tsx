@@ -12,6 +12,7 @@ import { offersAt, pinAt } from '../code/links.ts';
 import { pinOfPort } from '../code/asm-pins.ts';
 import type { Block, Edit, Place } from '../code/types.ts';
 import { wholeOf } from '../code/whole.ts';
+import { ghostWriter } from '../assistant/finish.ts';
 import { useBlocks } from '../content.ts';
 import { allFiles, moreOf } from '../program.ts';
 import { say, useApp } from '../store.ts';
@@ -31,6 +32,8 @@ export interface EditorHandle {
   undo: () => void;
   redo: () => void;
   search: () => void;
+  /** Asks the assistant for the next words at the cursor. */
+  next: () => void;
   /** The last steps in words, so many in each direction. */
   told: (most?: number) => { past: Text[]; future: Text[] };
 }
@@ -120,6 +123,7 @@ export default function Editor(props: Props) {
       says: (why) => say(why),
       steps: (undo, redo) => now().onSteps(undo, redo),
       busy: (line) => now().onBusy(line),
+      ghost: ghostWriter(() => now().place),
     };
     const made = openEditor(host.current!, wants);
     pen.current = made;
@@ -143,6 +147,7 @@ export default function Editor(props: Props) {
     undo: () => pen.current?.undo(),
     redo: () => pen.current?.redo(),
     search: () => pen.current?.search(),
+    next: () => pen.current?.next(),
     told: (most) => (pen.current ? textSteps(pen.current.view.state, most) : { past: [], future: [] }),
   }));
 

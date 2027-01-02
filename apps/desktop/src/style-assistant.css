@@ -36,6 +36,7 @@
 .assistant-picks { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
 .assistant-part { margin-top: 32px; }
 .assistant-part h3 { margin: 16px 0 8px; }
+.assistant-part p + .switch { margin-top: 12px; }
 .assistant-part .switch + .quiet, .assistant-model .quiet { margin-top: 8px; font-size: 14.5px; }
 .assistant-out { display: inline-flex; align-items: center; gap: 6px; margin-top: 8px; }
 .assistant-out .icon { flex: none; }

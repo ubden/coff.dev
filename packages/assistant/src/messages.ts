@@ -76,6 +76,8 @@ export interface Said {
   system: string;
   tools: readonly Declared[];
   messages: readonly Message[];
+  /** No second question follows this one, so nobody has to keep it at hand for that. */
+  once?: boolean;
 }
 
 /** Tokens: read anew, read from the cache of the service, and written. */

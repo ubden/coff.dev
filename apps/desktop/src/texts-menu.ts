@@ -121,6 +121,7 @@ export const ALSO: Record<string, string> = {
   'tools.link': 'usb gerçek kart real board seri serial',
   'program.libraries': 'add library ekle install',
   'program.options': 'flash psram partition cdc işlemci hız clock seçenek bellek memory settings',
+  'program.next': 'öneri yapay zekâ tamamla devam ai suggestion complete copilot grey',
   'program.search': 'bul find replace değiştir',
   'help.faults': 'bozuk çalışmıyor arıza hata problem broken error',
   'tools.calc': 'direnç resistor ohm led pil battery calculator hesap',

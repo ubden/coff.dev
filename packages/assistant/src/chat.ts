@@ -109,7 +109,8 @@ export const chat: Way = {
     stream: true,
     stream_options: { include_usage: true },
     messages: [{ role: 'system', content: system }, ...write(messages)],
-    tools: tools.map(({ name, description, inputSchema }) => ({ type: 'function', function: { name, description, parameters: inputSchema } })),
+    // Some of these programs refuse an empty list.
+    ...(tools.length && { tools: tools.map(({ name, description, inputSchema }) => ({ type: 'function', function: { name, description, parameters: inputSchema } })) }),
   }),
   read,
   trouble(status, { type, code, message }) {

@@ -19,7 +19,8 @@ const load = async () => {
   return { ...assistant, desk };
 };
 
-const reach = async (): Promise<Reach> => {
+/** Whom to ask, and with which key. */
+export const reach = async (): Promise<Reach> => {
   const { FIRST_MODEL, Trouble } = await load();
   // Asked before every question, whatever this window has in its memory.
   lock.look();

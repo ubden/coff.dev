@@ -17,6 +17,7 @@ import { completion, shownBy, type Helper } from './cm-complete.ts';
 import { icon } from './cm-dom.ts';
 import { difference, valueAt } from './cm-edit.ts';
 import type { Finding } from './cm-findings.ts';
+import { askGhost, ghost, type GhostWriter } from './cm-ghost.ts';
 import { keep, keptAs } from './cm-kept.ts';
 import { labels, setLabels, type Label } from './cm-labels.ts';
 import { calmDown, findings, margin, marks, setFindings, setHere, setStops, stopLines, talk } from './cm-marks.ts';
@@ -61,6 +62,8 @@ export interface Wants {
   says: (why: Text) => void;
   /** Can be undone, can be done again. */
   steps: (undo: boolean, redo: boolean) => void;
+  /** A model that writes on behind the cursor. */
+  ghost: GhostWriter;
   /** The line that is being written. Its mistakes are told when the person stops. */
   busy: (line: number | undefined) => void;
 }
@@ -88,6 +91,8 @@ export interface Pen {
   undo: () => void;
   redo: () => void;
   search: () => void;
+  /** Asks a model for the next words at the cursor. */
+  next: () => void;
   close: () => void;
 }
 
@@ -166,6 +171,7 @@ function extensions(w: Wants, helper: Helper, repair: (edit: Edit) => void): Ext
     EditorView.cursorScrollMargin.of({ x: 24, y: 44 }),
     talk.of({ text, repair, shows: (f) => w.shows(f?.shows ?? []) }),
     labels(text, w.shows),
+    ghost(w.ghost),
     own ? [] : [completion(helper), tips(helper)],
     searching(text),
     Prec.high(
@@ -315,6 +321,7 @@ export function openEditor(parent: HTMLElement, w: Wants): Pen {
     undo: () => (undo(view), view.focus()),
     redo: () => (redo(view), view.focus()),
     search: () => void openSearchPanel(view),
+    next: () => (view.focus(), void askGhost(view)),
     close: () => {
       flush();
       w.busy(undefined);

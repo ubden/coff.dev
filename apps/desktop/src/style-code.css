@@ -66,6 +66,10 @@
 .cm-fold.open { opacity: 0; transition: opacity .12s; }
 .cm-gutters:hover .cm-fold.open { opacity: 1; }
 .cm-fold:hover { color: var(--text); }
+.cm-ghost { color: var(--hint); white-space: pre-wrap; font-style: italic; cursor: pointer; }
+.cm-ghost.wait { cursor: default; animation: ghost-wait 1.2s ease-in-out infinite alternate; }
+@keyframes ghost-wait { from { opacity: .35; } }
+@media (prefers-reduced-motion: reduce) { .cm-ghost.wait { animation: none; } }
 .code-pane .editor .cm-foldPlaceholder { padding: 0 6px; border: 1px solid var(--edge-strong); border-radius: 5px; background: var(--raised); color: var(--soft); }
 .code-pane .editor .cm-activeLine { background: color-mix(in srgb, var(--raised) 60%, transparent); }
 .code-pane .editor .cm-editor:not(.cm-focused) .cm-activeLine { background: none; }

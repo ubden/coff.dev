@@ -36,9 +36,23 @@ The conversation is in the memory of the window only. It is gone when the page i
 
 How long the model may think is a setting for Claude and OpenAI only. Programs on your own computer have no common word for it, so they are not asked.
 
+## Suggestions while you write a program
+
+The model can write on in the program: what it would write next stands in grey behind the cursor. That is off until you switch it on under "Suggestions while you write a program" on the page of the assistant.
+
+| Setting | When the model is asked |
+|---|---|
+| Off | Never |
+| With Alt+Enter | When you press the keys, or choose "Write on from here" in the menu "Program" |
+| By itself | Also when you stop writing for a moment at the end of a line |
+
+Tab takes all of it, Ctrl+Right (⌘+Right on a Mac) only the next word, Esc closes it. A click or a tap takes it too. While you type the same letters it stays, with another one it goes. Nothing of it is in your program before you take it, and one step of undo takes it away again.
+
+Each suggestion is a question of its own: up to 12,000 letters before the cursor and 3,000 after it, and the circuit in words. It does not know the conversation or the other files of the program. With a key each of them costs money, so "With Alt+Enter" is the one to begin with. After a failure the model is not asked by itself for a minute. The model thinks as little as it can, whatever the setting says; a small one on your computer is often the quickest.
+
 ## What leaves the computer
 
-With a key: your question, the circuit on the desk, the programs in it with all of their files, your own chips, what the serial window shows, and the pictures you attach. Programs go as they are, so a WiFi password in one of them goes too. They go when you ask something, straight from your computer to the service. Coff.dev has no server in between.
+With a key: your question, the circuit on the desk, the programs in it with all of their files, your own chips, what the serial window shows, and the pictures you attach. Programs go as they are, so a WiFi password in one of them goes too. They go when you ask something or a [suggestion](#suggestions-while-you-write-a-program) is fetched, straight from your computer to the service. Coff.dev has no server in between.
 
 With a model that runs on your computer nothing leaves it. **Ollama also offers models that run on its own servers**: once you signed in there, they answer at the same address as the others, and everything above goes to Ollama. Their names end in `cloud`, for example `gemma4:cloud`. The page says so when you choose one, and never chooses one by itself while there is another. `OLLAMA_NO_CLOUD=1` switches them off in Ollama.
 
@@ -143,6 +157,7 @@ Everything that talks to a model is in `packages/assistant`. It has no window an
 | `client.ts` | `ask` asks a model once and streams the answer, `models` lists what a service has |
 | `claude.ts`, `openai.ts`, `chat.ts` | The three protocols: how to ask, how to read the answer, what an error means |
 | `conversation.ts` | `Conversation`: asks, runs the tools that the model wants, and goes on until the answer is complete |
+| `finish.ts` | The question for the next words of a program, and what of the answer can be put in |
 | `desk.ts` | The tools for the circuit on the desk |
 | `roles.ts` | What each role is told, and which tools it has |
 | `clash.ts` | `guard`: refuses a change that would overwrite what the person changed after the model last saw it |

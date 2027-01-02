@@ -15,6 +15,7 @@ export { guard } from './clash.ts';
 export * from './hands.ts';
 export * from './steps.ts';
 export * from './find.ts';
+export * from './finish.ts';
 export * from './specs.ts';
 export * from './tell.ts';
 export * from './work.ts';

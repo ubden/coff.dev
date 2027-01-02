@@ -2,10 +2,12 @@ import type { Model, TroubleKind, Trouble as WentWrong } from '@coff/assistant';
 import type { Text } from '@coff/catalog';
 import { useEffect, useRef, useState } from 'react';
 import { chat, useMissing } from '../assistant/chat-desk.ts';
-import { EFFORTS, inCloud, ROLES, isPaid, settings, type Service } from '../assistant/settings.ts';
+import { EFFORTS, inCloud, isHere, isPaid, leaves, ROLES, settings, WRITES, type Service } from '../assistant/settings.ts';
 import { useSettings } from '../assistant/use.ts';
+import { MOD } from '../files.ts';
 import { go, useText } from '../store.ts';
 import { A } from '../texts-assistant.ts';
+import { GHOST } from '../texts-ghost.ts';
 import { Button, CopyButton } from './Button.tsx';
 import { Icon } from './Icon.tsx';
 
@@ -116,6 +118,32 @@ export function Behaviour() {
           <p className="quiet">{text(A.effortPaid)}</p>
         </>
       )}
+    </section>
+  );
+}
+
+const NAMES: Partial<Record<Service, string>> = { claude: 'Claude', openai: 'OpenAI' };
+
+/** Grey words behind the cursor while somebody writes a program. Each of them is a question, so it says where that goes. */
+export function Writing() {
+  const text = useText();
+  const now = useSettings();
+  const { write, service, address, model } = now;
+  const away = leaves(now);
+  const to = NAMES[service] ?? (away && isHere(address[service]) ? 'Ollama Cloud' : URL.canParse(address[service]) ? new URL(address[service]).host : '');
+  const note = !away ? GHOST.stays : { tr: (isPaid(service) ? GHOST.goesPaid : GHOST.goes).tr.replace('{}', to), en: (isPaid(service) ? GHOST.goesPaid : GHOST.goes).en.replace('{}', to) };
+  return (
+    <section className="assistant-part">
+      <h2 id="assistant-write">{text(GHOST.title)}</h2>
+      <p>{text(GHOST.text).replace('{}', MOD)}</p>
+      <div className="switch" role="group" aria-labelledby="assistant-write">
+        {WRITES.map((w) => (
+          <button key={w} type="button" aria-pressed={write === w} onClick={() => settings.change({ write: w })}>
+            {text(GHOST[w])}
+          </button>
+        ))}
+      </div>
+      {(isPaid(service) || model[service]) && address[service] && <p className="quiet">{text(note)}</p>}
     </section>
   );
 }

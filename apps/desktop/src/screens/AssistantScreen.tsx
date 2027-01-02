@@ -5,7 +5,7 @@ import { useKeys, useLock, useSettings } from '../assistant/use.ts';
 import { KeyWay } from '../parts/AssistantKey.tsx';
 import { LocalWay } from '../parts/AssistantLocal.tsx';
 import { Closed, LockBox } from '../parts/AssistantLock.tsx';
-import { Behaviour } from '../parts/AssistantModels.tsx';
+import { Behaviour, Writing } from '../parts/AssistantModels.tsx';
 import { ProgramWay } from '../parts/AssistantProgram.tsx';
 import { Icon, type IconName } from '../parts/Icon.tsx';
 import { useText } from '../store.ts';
@@ -95,7 +95,12 @@ function Ways() {
       </div>
       <div className="assistant-way">
         {way === 'key' ? <KeyWay /> : way === 'local' ? <LocalWay /> : <ProgramWay />}
-        {way !== 'program' && <Behaviour />}
+        {way !== 'program' && (
+          <>
+            <Behaviour />
+            <Writing />
+          </>
+        )}
       </div>
     </>
   );

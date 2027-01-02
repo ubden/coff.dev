@@ -9,6 +9,9 @@ export const EFFORTS: readonly Effort[] = ['low', 'medium', 'high'];
 /** In the order in which they are offered. */
 export const ROLES: readonly Role[] = ['find', 'build', 'teach', 'load', 'ask'];
 export const WAYS: readonly Way[] = ['key', 'local', 'program'];
+/** When the model writes on in a program: never, when somebody presses the keys for it, or also by itself after a pause. */
+export type Writes = 'off' | 'key' | 'pause';
+export const WRITES: readonly Writes[] = ['off', 'key', 'pause'];
 
 export interface AssistantSettings {
   /** Off until somebody switches it on. Ask `isOpen` of lock.ts and not this: a school can lock it. */
@@ -24,6 +27,8 @@ export interface AssistantSettings {
   effort: Effort;
   /** The role a new chat begins with. */
   role: Role;
+  /** Grey words behind the cursor, see finish.ts. Off until somebody wants them, because each costs money or time. */
+  write: Writes;
 }
 
 /** Programs that run a model on this computer, with the address they have when nobody changed it. */
@@ -42,6 +47,7 @@ export const USUAL: AssistantSettings = {
   model: { claude: '', openai: '', local: '', other: '' },
   effort: 'medium',
   role: 'find',
+  write: 'off',
 };
 
 /** Services that bill the person and need a key. For `other` a key is possible, but not needed. */
@@ -94,6 +100,7 @@ export function readSettings(stored: unknown): AssistantSettings {
     model: { claude: model('claude'), openai: model('openai'), local: model('local'), other: model('other') },
     effort: oneOf(EFFORTS, s.effort, USUAL.effort),
     role: oneOf(ROLES, s.role, USUAL.role),
+    write: oneOf(WRITES, s.write, USUAL.write),
   };
 }
 

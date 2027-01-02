@@ -4,6 +4,7 @@ import { kindOf, mainOf, nameOf, type End, type Items, type Placed, type Project
 import { boardOf, build, isApp, languageOf, LIBRARY_FOLDER, lineOf, optionsOf, placed as placeOf, runsLinux, runsSketches, speaksChip, writtenPin, type Controller, type Language } from '@coff/sketch';
 import { lazy, Suspense, useCallback, useEffect, useImperativeHandle, useMemo, useRef, useState, type ReactNode, type Ref } from 'react';
 import { aboutProgram } from '../assistant/asks.ts';
+import { useNoNext } from '../assistant/use-writes.ts';
 import { COMMANDS } from '../commands.ts';
 import { lineAt, startOfLine } from '../code/cm-edit.ts';
 import type { Finding } from '../code/cm-findings.ts';
@@ -366,6 +367,7 @@ function BoardCode({ project, items, placed, item, run, only, onOnly, blocks, on
     return told && { tr: `${T[what].tr}: ${told.tr}`, en: `${T[what].en}: ${told.en}` };
   };
   const program = useApp((s) => s.history.program);
+  const noNext = useNoNext();
   useOffers('code', {
     ...(inText && {
       'edit.undo': { run: () => acting()?.undo(), not: !can.undo && M.noUndo, label: words('undo') },
@@ -381,6 +383,7 @@ function BoardCode({ project, items, placed, item, run, only, onOnly, blocks, on
     'program.split': { run: () => split(two ? 'none' : others[0]), on: two, not: !others.length && TREE.needsTwo },
     'program.libraries': { run: () => (editor.current?.flush(), setShelf(true)) },
     'program.blocks': { run: () => onBlocks(!blocks), on: blocks, not: linux && M.noPiece },
+    'program.next': { run: () => acting()?.next(), not: noNext },
     'program.search': { run: () => acting()?.search() },
     'program.find': { run: () => tabs.current?.find(), not: !names.length && TREE.needsTwo },
     'program.copy': { run: () => void navigator.clipboard.writeText(acting()?.flush() ?? value).then(() => say(T.copied), () => say(filledWith(M.noCopy, { tr: MOD, en: MOD }))) },

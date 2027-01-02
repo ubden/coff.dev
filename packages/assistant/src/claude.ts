@@ -135,7 +135,7 @@ export const claude: Way = {
     // The key is the person's own and stays on this computer, so asking from a page is all right.
     'anthropic-dangerous-direct-browser-access': 'true',
   }),
-  body: ({ model, effort }, { system, tools, messages }) => ({
+  body: ({ model, effort }, { system, tools, messages, once }) => ({
     model,
     max_tokens: LONGEST,
     stream: true,
@@ -144,8 +144,8 @@ export const claude: Way = {
     // A question that the model may not answer goes to another one instead of failing.
     fallbacks: 'default',
     // The first mark moves with the end of the conversation, the second one keeps the part that never changes.
-    cache_control: { type: 'ephemeral' },
-    system: [{ type: 'text', text: system, cache_control: { type: 'ephemeral' } }],
+    ...(!once && { cache_control: { type: 'ephemeral' } }),
+    system: [{ type: 'text', text: system, ...(!once && { cache_control: { type: 'ephemeral' } }) }],
     tools: tools.map(({ name, description, inputSchema }) => ({ name, description, input_schema: inputSchema, eager_input_streaming: true })),
     messages: messages.map(write).filter((m) => m.content.length),
   }),

@@ -25,7 +25,7 @@
 - 759 örnek ve 17 kit: ekranlar, robotlar, taret, konveyör, WiFi.
 - Masaya modem koy, kendi WiFi ağını kur. Ağ penceresinde her paketi oku ve Wireshark için kaydet. Yolu açarsan programın gerçek internete çıkar; kurulan program kartının sayfasını kendi tarayıcında gösterir, evindeki WLED, Tasmota ve ESPHome cihazlarını da okur. Gerçek cihazlarla henüz denenmedi.
 - Devreleri terminalde ya da GitHub’da çalıştırıp sına. Claude Code ya da Codex de Coff.dev ile devre kurup çalıştırabilir.
-- İstersen masanın yanında bir yapay zekâ: devre kurar, hatayı bulur, alıştırma verir. Kendi anahtarınla ya da bilgisayarındaki bir modelle çalışır; sen açana kadar kapalıdır. Henüz gerçek hizmetlerle denenmedi.
+- İstersen masanın yanında bir yapay zekâ: devre kurar, hatayı bulur, alıştırma verir, program yazarken devamını gri yazıyla önerir. Kendi anahtarınla ya da bilgisayarındaki bir modelle çalışır; sen açana kadar kapalıdır. Henüz gerçek hizmetlerle denenmedi.
 - Kendi kartını USB ile bağla, yazdıklarını terminalde oku. Henüz gerçek kartta denenmedi.
 - Programını gerçek kartına yükle: MicroPython dosyaları doğrudan, Arduino programı Arduino IDE’nin derlediği dosyayla. Uno, Nano, Mega, Leonardo, ESP32, ESP8266, Pico ve micro:bit. Karttaki programın yedeği alınabilir. Henüz gerçek kartta denenmedi.
 - Uno, Nano, Mega, Leonardo ve Digispark derlenmiş programları (`.hex`, `.elf`) ve assembly programlarını komut komut çalıştırır. Yazmaçlara, belleğe ve yığına bak, istediğin komutta dur.
@@ -56,7 +56,7 @@
 - 759 examples and 17 kits: displays, robots, a turret, a conveyor belt, WiFi.
 - Put a router on the desk and build a WiFi network of your own. Read every packet in the Network window and save them for Wireshark. If you open the way, your program reaches the real internet; the installed program also shows the page of a board in your own browser and reads devices with WLED, Tasmota and ESPHome at home. This has not been tried with real devices yet.
 - Run and test circuits in a terminal or on GitHub. Claude Code or Codex can build and run circuits with Coff.dev too.
-- An assistant beside the desk if you want one: it builds circuits, finds faults and gives exercises. It works with your own key or with a model on your computer, and it is off until you switch it on. It has not been tried with the real services yet.
+- An assistant beside the desk if you want one: it builds circuits, finds faults, gives exercises and suggests in grey how your program goes on. It works with your own key or with a model on your computer, and it is off until you switch it on. It has not been tried with the real services yet.
 - Connect your own board with USB and read what it writes. This has not been tried with a real board yet.
 - Load your program onto your real board: MicroPython files directly, an Arduino program with the file that the Arduino IDE builds. Uno, Nano, Mega, Leonardo, ESP32, ESP8266, Pico and micro:bit. What is on the board can be kept as a copy. This has not been tried with a real board yet.
 - Uno, Nano, Mega, Leonardo and Digispark run compiled programs (`.hex`, `.elf`) and programs in assembly, instruction by instruction. Look into the registers, the memory and the stack, and stop at any instruction.
