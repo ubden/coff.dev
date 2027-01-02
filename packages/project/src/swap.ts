@@ -169,7 +169,9 @@ export function swapBoard(project: Project, items: Items, uid: string, to: Item,
     if (p.kind === 'rail') return to.pins.find((r) => r.kind === 'rail' && r.volts === volts);
     const [least, most] = [to.limits.supplyVoltsMin?.value, to.limits.supplyVoltsMax?.value];
     const pin = to.pins.find((r) => r.kind === 'supply' && !/^(VBAT|VRTC)/.test(r.id));
-    return pin && least !== undefined && most !== undefined && volts >= least - 0.05 && volts <= most + 0.05 ? pin : undefined;
+    if (pin && least !== undefined && most !== undefined && volts >= least - 0.05 && volts <= most + 0.05) return pin;
+    // Many boards take 5 V from outside at the pin that gives them away, and have no other way in.
+    return to.pins.find((r) => r.kind === 'rail' && r.volts === volts && volts > (own ?? volts));
   };
   const fixed = new Map<string, string>(presses);
   const lost: LostPin[] = [];

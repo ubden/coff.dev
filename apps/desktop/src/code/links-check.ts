@@ -1,5 +1,5 @@
 import { fold, type Pin, type Text } from '@coff/catalog';
-import type { End } from '@coff/project';
+import type { End, Placed } from '@coff/project';
 import type { Ask, Called } from '@coff/sketch';
 import { CHECK } from '../texts-links-code.ts';
 import { able, DRIVEN, endsOf, forMemory, freeFor, HEARD, hangName, hangText, onBus, pinName, plainly, shortName, spotText, type Desk, type Hang, type Spot } from './links-desk.ts';
@@ -203,6 +203,8 @@ function places(read: Read, at: At): void {
     if (use.asks.some((a) => /randomSeed\s*\(\s*$/.test(source.slice(0, a.at)))) return [];
     if (wants.every((w) => !w.does.length && !w.job)) return [];
     if (!spot.hangs.length) {
+      // A chip on the board itself is joined to it, like the slot for a memory card.
+      if (desk.place.item.aboard?.some((chip) => Object.values(chip.legs).some((pin) => spot.ids.includes(pin)))) return [];
       const name = nameOf(source, use);
       const other = name !== undefined && unused(read, wants, use).some(({ hang }) => speaksOf(name, hang));
       if (!other && ((spot.light && wants.some((w) => w.does.includes('light'))) || (spot.button && wants.some((w) => w.does.includes('button'))))) return [];
@@ -315,12 +317,16 @@ const named = (desk: Desk, h: Hang): Text => {
 /** A part of the right kind whose pin has no wire at all. */
 function loose(desk: Desk, wants: readonly Want[]): { name: Text; pin: Text; end: End } | undefined {
   // On another board the program says which pins it speaks with, and that is not known here.
-  for (const { placed, item } of desk.parts.filter((p) => p.item.kind !== 'board'))
+  const wired = (placed: Placed, pin: string) => (desk.circuit.at(placed, pin)?.real.length ?? 0) > 1;
+  for (const { placed, item } of desk.parts.filter((p) => p.item.kind !== 'board')) {
+    // A sensor that speaks over I2C already needs none of its wires for SPI.
+    const settled = item.pins.some((p) => plainly(item, p).includes('scl') && wired(placed, p.id));
     for (const pin of item.pins) {
       const hang: Hang = { placed, item, pin, job: item.works ? `${item.works.as}.${Object.entries(item.works.pins ?? {}).find(([, ids]) => [ids].flat().includes(pin.id))?.[0] ?? ''}` : '', does: plainly(item, pin), low: false };
-      if (!works(wants, hang) || (desk.circuit.at(placed, pin.id)?.real.length ?? 0) > 1) continue;
+      if (!works(wants, hang) || wired(placed, pin.id) || (settled && hang.does.some((d) => d === 'miso' || d === 'select'))) continue;
       return { name: desk.names.get(placed.uid) ?? shortName(item, placed), pin: pinName(hang) ?? { tr: pin.id, en: pin.id }, end: [placed.uid, pin.id] };
     }
+  }
   return undefined;
 }
 

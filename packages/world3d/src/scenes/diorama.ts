@@ -243,8 +243,9 @@ export class Diorama extends Stage {
     const bright = Math.max(0, Math.min(1, Math.log10(sky.lux + 1) / 5));
     const direct = sky.high > 0 ? { clear: 1, cloudy: 0.35, rain: 0.2 }[sky.weather] : 0;
     this.sun.intensity = 2.3 * direct * bright;
-    this.sky.intensity = 0.16 + 0.6 * bright ** 2;
-    this.scene.environmentIntensity = 0.07 + 0.5 * bright ** 1.6;
+    // At night there is still so much light that everything in the place can be told apart.
+    this.sky.intensity = 0.5 + 0.26 * bright ** 2;
+    this.scene.environmentIntensity = 0.17 + 0.4 * bright ** 1.6;
     if (Math.abs(sky.hour - this.sunAt) > 0.04 || Number.isNaN(this.sunAt)) {
       this.sunAt = sky.hour;
       const [w, d, h] = this.site!.size;

@@ -179,6 +179,9 @@ export function plainly(item: Item, pin: Pin): Does[] {
   if (job === 'ds18b20.data') return ['onewire'];
   if (job === 'ir-receiver.out') return ['ir', 'sense'];
   if (job === 'ws2812.data') return ['pixels', 'drive'];
+  // Lights with a clock line listen to SPI as well as to a library of their own.
+  if (job === 'apa102.data') return ['mosi', 'drive'];
+  if (job === 'apa102.clock') return ['sck', 'drive'];
   const bus: Does[] = [];
   if (has('I2C SDA')) bus.push('sda');
   if (has('I2C SCL')) bus.push('scl');
