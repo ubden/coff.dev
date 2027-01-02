@@ -67,7 +67,8 @@ export interface Works {
   draws?: { at: number; free: number; held: number; torque?: number };
   /**
    * For a "motor" with two sensors on its back, at the pins `a` and `b`: how often the two of them change together
-   * while the shaft turns once. `a` changes first when the motor turns the way it does with plus at `plus`.
+   * while the shaft turns once. `a` changes first when the motor turns the way it does with plus at `plus`. For a fan
+   * with a wire for its speed at the pin `tacho`: how often that wire changes in one turn. It only pulls to ground.
    */
   steps?: number;
   /**
@@ -301,7 +302,7 @@ export const WORKS = {
   /** The coils in the order of the steps. With `common` they share one leg, otherwise each coil has two ends one after the other. */
   stepper: { coils: 'many', common: 'maybe' },
   /** A motor that runs as long as there is a voltage, see `spins`. The current it takes comes from its limits. `in`: a transistor on the board gives it that voltage only while this is 1. */
-  motor: { plus: 'one', minus: 'one', in: 'maybe', a: 'maybe', b: 'maybe' },
+  motor: { plus: 'one', minus: 'one', in: 'maybe', a: 'maybe', b: 'maybe', tacho: 'maybe' },
   /** Sends a beam of light straight ahead as long as it has its voltage. */
   laser: { plus: 'one', minus: 'one' },
   /** Lets a current through from its cathode to its anode that grows with the light, see `light`. */
@@ -613,7 +614,8 @@ export function checkWorks(works: Works, pins: ReadonlySet<string>, senses: Read
   }
   if ((works.as === 'motor') !== !!works.spins) bad('"spins" belongs to the behaviour "motor"');
   if (works.spins && (works.spins.length < 2 || works.spins[0]![1] !== 0 || !rises(works.spins))) bad('"spins" needs two rising pairs or more, and the first one has 0 turns');
-  if (works.steps !== undefined ? !works.draws || !(works.steps > 0) || !jobOf(works, 'a').length || !jobOf(works, 'b').length : works.as === 'motor' && jobOf(works, 'a').length + jobOf(works, 'b').length) bad('"steps" belongs to a "motor" with "draws" and with pins for "a" and "b"');
+  const [back, tacho] = [jobOf(works, 'a').length + jobOf(works, 'b').length, jobOf(works, 'tacho').length];
+  if (works.steps !== undefined ? works.as !== 'motor' || !(works.steps > 0) || (tacho ? back : back !== 2 || !works.draws) : works.as === 'motor' && back + tacho) bad('"steps" belongs to a "motor" with "draws" and with pins for "a" and "b", or with one for "tacho"');
   if (works.draws) {
     const { at, free, held, torque = 1 } = works.draws;
     if ((!works.spins && !endless) || jobOf(works, 'in').length || !senses.has('load')) bad('"draws" belongs to a "servo-endless" or a "motor" without a transistor in front of it, and needs "load" in "senses"');

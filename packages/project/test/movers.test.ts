@@ -392,6 +392,25 @@ describe('motors that run', () => {
     });
   });
 
+  it('pulls the speed wire of a fan to ground twice in a turn', () => {
+    const fan = (...wires: string[]) => wire({ a: 'mean-well/gst25a12-p1j', u: uno, f: 'noctua/nf-a4x10-flx', r: ['generic/resistor', { ohms: 10000 }] }, ['a:- u:GND1', 'u:5V r:1', 'r:2 f:RPM', 'f:RPM u:D2', ...wires]);
+    const b = fan('a:+ f:VCC', 'a:- f:GND');
+    b.run(1);
+    let [falls, was] = [0, true];
+    for (let i = 0; i < 10_000; i++) {
+      b.run(1e-4);
+      const volts = b.probe('u', 'D2', 'GND1')!;
+      if (was && volts < 1) falls++;
+      if (volts < 1 || volts > 4) was = volts > 4;
+    }
+    expect(falls).toBeGreaterThan(146);
+    expect(falls).toBeLessThan(154);
+    // Without 12 V it stands still and lets go of the wire.
+    const off = fan('a:- f:GND');
+    off.run(0.5);
+    expect(off.probe('u', 'D2', 'GND1')).toBeCloseTo(5, 1);
+  });
+
   describe('gear motor with an encoder', () => {
     const three = { b: 'generic/battery-aa-4', c: 'generic/battery-aa-4', u: uno, m: 'pololu/4865-gearmotor-encoder' };
     const desk = (plus: string, minus: string, more = ['u:5V m:VCC']) => wire(three, ['b:- c:+', `b:+ ${plus}`, `c:- ${minus}`, 'u:GND1 m:GND', 'c:- u:GND2', 'm:A u:D2', 'm:B u:D3', ...more]);

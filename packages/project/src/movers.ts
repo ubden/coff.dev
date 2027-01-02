@@ -249,7 +249,7 @@ export function buildMover(kit: Kit): boolean {
         if (!rounds(now) && !rounds(to)) return;
         let next = coil && Math.abs(to - now) > 0.01 * draws!.at ? SOON : LOOK;
         if (steps && bit(0)) {
-          // The two sensors on its back see the next edge of the magnet when the shaft has come so far.
+          // The sensors on its back see the next edge of the magnet when the shaft has come so far.
           const [at, way] = [turns * steps, rounds(now) * steps];
           const left = way > 0 ? Math.floor(at + 1e-6) + 1 - at : at - Math.ceil(at - 1e-6) + 1;
           if (way) next = Math.min(next, Math.max(1e-6, (left * 60) / Math.abs(way)));
@@ -274,14 +274,17 @@ export function buildMover(kit: Kit): boolean {
         };
         socket.follow(() => void feel(place()[1]));
       }
-      chip.mark = () => (coil ? `${Math.round(coil.volts / grain)}${steps ? `.${seen}` : ''}` : '');
+      chip.mark = () => `${coil ? Math.round(coil.volts / grain) : ''}${steps ? `.${seen}` : ''}`;
       // The reader asks for the next look as long as it turns.
       chip.ring = () => {
         const [turns, now] = place();
         feel(now);
         if (steps) seen = ((Math.floor(turns * steps + 1e-3) % 4) + 4) % 4;
       };
-      if (steps) {
+      const tacho = list('tacho')[0];
+      // The wire for the speed of a fan only pulls to ground, every second time.
+      if (tacho) holds(tacho, 1e6, () => (bit(0) && seen % 2 ? 0 : undefined), 60);
+      else if (steps) {
         // 1 at A in the first half of a wave, at B a quarter later. Resistors on its board pull them up to its supply.
         holds(list('a')[0]!, 10_000, (supply) => (bit(0) ? (seen === 1 || seen === 2 ? supply : 0) : undefined), 30);
         holds(list('b')[0]!, 10_000, (supply) => (bit(0) ? (seen === 2 || seen === 3 ? supply : 0) : undefined), 30);
