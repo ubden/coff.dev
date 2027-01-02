@@ -786,6 +786,7 @@ export const CORE: Library = {
       return v;
     },
     'int digitalPinToInterrupt(uint8_t pin)': (m: Machine, n: number) => INTERRUPTS[m.world.chip.model]?.indexOf(n) ?? (m.world.chip.pins.has(n) ? n : -1),
+    'bool digitalPinHasPWM(uint8_t pin)': (m: Machine, n: number) => Number(!!m.world.chip.pins.get(n)?.pwm),
     'void attachInterrupt(int number, function run, int mode)': attachInterrupt,
     'void detachInterrupt(int number)': (m: Machine, n: number) => void memory(m).interrupts.delete(INTERRUPTS[m.world.chip.model]?.[n] ?? n),
     'void abort()': (m: Machine) => void (m.halted = true),

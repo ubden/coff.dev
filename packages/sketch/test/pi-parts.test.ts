@@ -113,6 +113,16 @@ print(sensor.temperature, sensor.humidity, 5 <= len(seen) <= 10)`).sense('d', { 
     expect(dht.lines).toEqual(['21.5 40.0 True']);
   });
 
+  it('share one wire, and all of them can be read at once', () => {
+    const three = { d: 'analog-devices/ds18b20', e: 'analog-devices/ds18b20', f: 'analog-devices/ds18b20' };
+    const wires = Object.keys(three).flatMap((n) => DS_WIRES.filter((w) => w.includes(' d:')).map((w) => w.replaceAll('d:', `${n}:`)));
+    const t = new Trial({ u: PI4, ...DS, ...three }, [...DS_WIRES, ...wires.filter((w) => !DS_WIRES.includes(w))], `from w1thermsensor import W1ThermSensor
+all = W1ThermSensor.get_available_sensors()
+print(len(all), sorted(s.get_temperature() for s in all))`);
+    for (const [n, c] of [['d', 20], ['e', 30], ['f', 40]] as const) t.sense(n, { celsius: c });
+    t.run(4);
+    expect(t.lines).toEqual(['3 [20.0, 30.0, 40.0]']);
+  });
   it('are read by w1thermsensor', () => {
     const t = new Trial({ u: PI4, ...DS }, DS_WIRES, `from w1thermsensor import W1ThermSensor, Unit
 s = W1ThermSensor()

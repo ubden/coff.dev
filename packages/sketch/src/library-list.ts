@@ -334,6 +334,7 @@ const PYTHON: Partial<Record<LibraryKind, Row[]>> = {
   ],
   radio: [
     ['aioble', 'aioble', 'Bluetooth LE: telefonla ve öteki kartlarla konuşur', 'Bluetooth LE, to a phone and to other boards', ['esp32', 'rp2040']],
+    ['espnow', 'espnow aioespnow', 'ESP32 ve ESP8266 kartları modemsiz, birbiriyle konuşur', 'ESP32 and ESP8266 boards talk to each other without a router', ['esp32', 'esp8266']],
     ['bluetooth', 'bluetooth ubluetooth', 'Bluetooth LE, en alt düzeydeki komutlarla', 'Bluetooth LE with its innermost commands', ['esp32', 'rp2040']],
   ],
   net: [
@@ -350,6 +351,8 @@ const PYTHON: Partial<Record<LibraryKind, Row[]>> = {
     ['random', 'random urandom', 'Rastgele sayılar', 'Random numbers'],
     ['math', 'math', 'Kök, sinüs ve benzeri işlemler', 'Roots, sines and the like'],
     ['struct', 'struct ustruct', 'Sayılar ile baytlar arasında çevirme', 'Turns numbers into bytes and back'],
+    ['hashlib', 'hashlib uhashlib', 'Verinin parmak izi: SHA-256, SHA-1', 'Fingerprint of data: SHA-256, SHA-1'],
+    ['cryptolib', 'cryptolib ucryptolib', 'AES ile şifreler ve şifreyi çözer', 'Encrypts and decrypts with AES', ['esp32', 'rp2040']],
     ['re', 're ure', 'Metinde kalıp arama', 'Finds patterns in text'],
     ['collections', 'collections ucollections heapq uheapq array uarray', 'Sıralar ve sıkı listeler', 'Queues and compact lists'],
     ['sys', 'sys gc micropython errno uerrno io uio select uselect binascii ubinascii', 'Dilin ve belleğin ayarları', 'Settings of the language and its memory'],
@@ -367,6 +370,7 @@ const LINUX: Partial<Record<LibraryKind, Row[]>> = {
   ],
   light: [
     ['Adafruit NeoPixel', 'neopixel', 'Her LED ayrı renk alan ışık şeridi ve halka (WS2812B)', 'Strips and rings where each LED has its own color (WS2812B)'],
+    ['Blinkt', 'blinkt', 'Pimoroni Blinkt: yan yana sekiz renkli ışık', 'Pimoroni Blinkt: eight colored lights in a row'],
     ['colorzero', 'colorzero colorsys', 'Renkleri adıyla kullanır ve karıştırır', 'Names colors and mixes them'],
   ],
   climate: [
@@ -376,7 +380,7 @@ const LINUX: Partial<Record<LibraryKind, Row[]>> = {
     ['w1thermsensor', 'w1thermsensor w1thermsensor.core w1thermsensor.sensors w1thermsensor.units w1thermsensor.errors', 'DS18B20 sıcaklık sensörü', 'DS18B20 temperature sensor'],
   ],
   distance: [['Adafruit HC-SR04', 'adafruit_hcsr04', 'HC-SR04 ile uzaklık', 'Distance with an HC-SR04']],
-  measure: [['Adafruit MCP3xxx', 'adafruit_mcp3xxx adafruit_mcp3xxx.mcp3008 adafruit_mcp3xxx.mcp3004 adafruit_mcp3xxx.mcp3002 adafruit_mcp3xxx.mcp3xxx adafruit_mcp3xxx.analog_in', 'MCP3008 ile analog giriş; Raspberry Pi kartlarında analog pin yoktur', 'Analog inputs with an MCP3008, because a Raspberry Pi has no analog pin']],
+  measure: [['Adafruit ADS1x15', 'adafruit_ads1x15 adafruit_ads1x15.ads1x15 adafruit_ads1x15.ads1115 adafruit_ads1x15.ads1015 adafruit_ads1x15.analog_in', "ADS1115 ile ince gerilim ölçümü, I2C'den", 'Fine measurements of voltage with an ADS1115, over I2C'], ['Adafruit MCP3xxx', 'adafruit_mcp3xxx adafruit_mcp3xxx.mcp3008 adafruit_mcp3xxx.mcp3004 adafruit_mcp3xxx.mcp3002 adafruit_mcp3xxx.mcp3xxx adafruit_mcp3xxx.analog_in', 'MCP3008 ile analog giriş; Raspberry Pi kartlarında analog pin yoktur', 'Analog inputs with an MCP3008, because a Raspberry Pi has no analog pin']],
   motor: [['Adafruit Motor', 'adafruit_motor adafruit_motor.servo', 'Servo motorlar', 'Servo motors']],
   time: [
     ['time', 'time', 'Bekleme ve süre ölçme', 'Waiting and measuring time'],
@@ -392,6 +396,7 @@ const LINUX: Partial<Record<LibraryKind, Row[]>> = {
     ['gpiozero', 'gpiozero gpiozero.tools gpiozero.tones gpiozero.exc gpiozero.pins gpiozero.pins.lgpio gpiozero.pins.rpigpio gpiozero.pins.native gpiozero.pins.pigpio gpiozero.pins.mock', 'Kısa ve kolay komutlar: LED, düğme, sensör, motor', 'Short and easy commands: LED, button, sensor, motor'],
     ['RPi.GPIO', 'RPi.GPIO RPi', 'Pinleri tek tek açar, kapatır ve okur', 'Switches and reads single pins'],
     ['smbus2', 'smbus2 smbus', 'I2C hattındaki çiplerle konuşur', 'Talks to chips on the I2C bus'],
+    ['Adafruit TCA9548A', 'adafruit_tca9548a', 'Aynı adresli I2C parçalarını ayrı hatlara ayırır', 'Gives I2C parts with the same address a bus each'],
     ['spidev', 'spidev', 'SPI hattındaki çiplerle konuşur', 'Talks to chips on the SPI bus'],
     ['pySerial', 'serial serial.serialutil serial.tools serial.tools.list_ports', 'Seri hat', 'Serial line'],
     ['Adafruit Blinka', 'board busio digitalio analogio pwmio microcontroller adafruit_bus_device adafruit_bus_device.i2c_device adafruit_bus_device.spi_device', 'CircuitPython komutlarıyla pinler, I2C ve SPI', 'Pins, I2C and SPI with the commands of CircuitPython'],

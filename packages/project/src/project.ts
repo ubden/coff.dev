@@ -122,18 +122,22 @@ function legsInto(item: Item): readonly Pin[] {
   const known = legs.get(item);
   if (known) return known;
   let all: readonly Pin[] = item.pins.filter(plugs);
-  if (item.kind === 'board')
+  if (item.kind === 'board') {
+    // Boards with bare holes come with two strips of legs to solder in.
+    const could = item.pins.filter((pin) => plugs(pin) || pin.style === 'hole');
     for (const way of [0, 1] as const) {
       const rows = new Map<number, Pin[]>();
-      for (const pin of all) rows.set(Math.round(pin.at[way] * 10), [...(rows.get(Math.round(pin.at[way] * 10)) ?? []), pin]);
-      const [one, two] = [...rows].sort((a, b) => b[1].length - a[1].length);
-      const gap = one && two ? Math.abs(one[0] - two[0]) / 10 : 0;
-      if (one && two && two[1].length >= 6 && gap > 7 && gap < 28) {
-        const both = new Set([...one[1], ...two[1]]);
-        all = all.filter((pin) => both.has(pin));
+      for (const pin of could) rows.set(Math.round(pin.at[way] * 10), [...(rows.get(Math.round(pin.at[way] * 10)) ?? []), pin]);
+      // Of two rows side by side on each edge the outer ones get the legs.
+      const long = [...rows].filter(([, pins]) => pins.length >= 6);
+      const pair = long.flatMap((one, i) => long.slice(i + 1).map((two) => ({ pins: [...one[1], ...two[1]], gap: Math.abs(one[0] - two[0]) / 10 }))).filter(({ gap }) => gap > 7 && gap < 28).sort((a, b) => b.pins.length - a.pins.length || b.gap - a.gap)[0];
+      if (pair) {
+        const both = new Set(pair.pins);
+        all = could.filter((pin) => both.has(pin));
         break;
       }
     }
+  }
   legs.set(item, all);
   return all;
 }

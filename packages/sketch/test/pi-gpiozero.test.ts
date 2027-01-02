@@ -176,6 +176,18 @@ test('counts the steps of a rotary encoder', () => {
   expect(t.lines).toEqual(['1 0.25', '2 0.5', '1 0.25', '0 0.0', '-1 -0.25']);
 });
 
+test('RotaryEncoder counts on while a function of the program is slow', () => {
+  const t = new Trial({ u: PI4, k: 'generic/rotary-encoder-ky-040' }, ['u:3V3_1 k:VCC', 'u:GND1 k:GND', 'u:GPIO21 k:CLK', 'u:GPIO20 k:DT'], `from gpiozero import RotaryEncoder
+from time import sleep
+e = RotaryEncoder(21, 20)
+e.when_rotated = lambda: sleep(0.15)
+sleep(1.5)
+print(e.steps)`);
+  t.run(0.3);
+  for (let n = 1; n <= 5; n++) t.sense('k', { notches: n }).run(0.1);
+  expect(t.run(2).lines).toEqual(['5']);
+});
+
 test('says what Python says, and what to do', () => {
   expect(fails('from gpiozero import LED\na = LED(17)\nb = LED(17)')).toMatchObject({ says: 'gpiozero.exc.GPIOPinInUse: pin GPIO17 is already in use by <gpiozero.LED object on pin GPIO17, active_high=True, is_active=False>', line: 3, en: expect.stringContaining('second object') });
   expect(fails('from gpiozero import LED\nLED(40)').says).toBe('gpiozero.exc.PinInvalidPin: 40 is not a valid pin name');

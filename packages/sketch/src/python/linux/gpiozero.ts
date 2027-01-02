@@ -1594,17 +1594,15 @@ class RotaryEncoder(EventsMixin, CompositeDevice):
         self._quarter = 0
         self._turned = {'any': Event(), 'cw': Event(), 'ccw': Event()}
         super().__init__(a=InputDevice(a, pull_up=True, pin_factory=pin_factory), b=InputDevice(b, pull_up=True, pin_factory=pin_factory), _order=('a', 'b'), pin_factory=pin_factory)
-        self._edge = self._both()
-        for d in self:
-            d._pin.listen(self._moved, bounce_time)
+        self._edge = self._all[0]._read() * 2 + self._all[1]._read()
+        for d, bit in zip(self, (2, 1)):
+            d._pin.listen(self._watch(bit), bounce_time)
         self._fire_events(monotonic(), self.is_active)
-    def _both(self):
-        return self._all[0]._read() * 2 + self._all[1]._read()
-    def _moved(self, ticks, state):
-        if self.closed:
-            return
-        now = self._both()
-        if now == self._edge:
+    def _watch(self, bit):
+        # The level at the moment of the edge counts: a slow function of the program may have held this up.
+        return lambda ticks, state: self._moved(ticks, self._edge & ~bit if state else self._edge | bit)
+    def _moved(self, ticks, now):
+        if self.closed or now == self._edge:
             return
         # A step counts when both signals have gone through all four states.
         self._quarter += 1 if self._NEXT[self._edge] == now else -1 if self._NEXT[now] == self._edge else 0

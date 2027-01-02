@@ -988,7 +988,8 @@ export class Runner implements Engine {
     } else this.fill(fn, regs, self === undefined ? from.slice(at, at + count) : [self, ...from.slice(at, at + count)], named);
     for (const b of code.boxed) regs[b] = new Cell(regs[b]);
     for (let i = 0; i < fn.closure.length; i++) regs[code.free + i] = fn.closure[i];
-    this.used += 32 + 4 * code.slots;
+    // The variables of a plain call stand on the stack, or are given back when it ends. Those of a generator stay with it.
+    this.used += code.kind === 'generator' || code.kind === 'coroutine' ? 32 + 4 * code.slots : 16 * code.boxed.length;
     return f;
   }
 

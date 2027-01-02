@@ -76,6 +76,8 @@ export interface Code {
 /** What the program can reach outside of itself: the pins of its board and what is wired to them. */
 export interface World {
   readonly chip: Chip;
+  /** How often its program has started. */
+  readonly starts?: number;
   /** How deeply the chip sleeps now. What it takes from a battery depends on it. */
   nap?: 'idle' | 'light' | 'deep' | undefined;
   /** Lets the circuit catch up with the program, in microseconds since the power came on. */

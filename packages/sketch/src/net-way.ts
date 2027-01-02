@@ -317,3 +317,11 @@ export class Host {
     return [...(this.link ? [this.link.to] : []), ...(this.own ? [this.own] : [])];
   }
 }
+
+const waits = new WeakMap<Host, number>();
+/** How long a board looks for its network this time, 0 to 1. Every board draws the same row of numbers: those that start together get their addresses in their order on the desk. */
+export function patience(host: Host): number {
+  const next = ((waits.get(host) ?? 1) * 48271) % 2147483647;
+  waits.set(host, next);
+  return next / 2147483647;
+}

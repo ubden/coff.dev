@@ -23,6 +23,7 @@ import './buses.ts';
 import './serial.ts';
 import './blinka.ts';
 import './blinka-parts.ts';
+import './blinka-chips.ts';
 import './pil.ts';
 import './glass.ts';
 import './onewire.ts';

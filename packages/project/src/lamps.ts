@@ -35,10 +35,18 @@ export function needsPower(item: Item, signal: string): boolean {
   return pin?.kind === 'input' && (item.works?.pins?.common !== undefined || item.works?.as === 'switched' || item.works?.as === 'switches' || isRelay(item));
 }
 
+/** Below this brightness nobody sees a light. */
+const DIM = 0.07;
 /** What a light shows that follows `signal`, for example `pin-low:IN1`. Undefined while it is dark. */
 export function lampState(item: Item, signal: string | undefined, read: (name: string) => PinState | undefined): PinState | undefined {
   if (!signal) return undefined;
-  const state = read(signal.slice(signal.indexOf(':') + 1));
-  if (signal.startsWith('pin-low:') ? state?.on !== false : !state?.on) return undefined;
+  let state = read(signal.slice(signal.indexOf(':') + 1));
+  if (signal.startsWith('pin-low:')) {
+    if (!state || state.on === undefined) return undefined;
+    // While the pin is low the light shines. On a pin that switches fast that is the rest of the time.
+    const level = state.level === undefined ? Number(!state.on) : Math.sqrt(Math.max(0, 1 - state.level ** 2));
+    state = { ...state, on: level > DIM, level };
+  }
+  if (!state?.on) return undefined;
   return needsPower(item, signal) && read('power')?.on === false ? undefined : state;
 }

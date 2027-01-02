@@ -98,7 +98,9 @@ export const timerClass = (m: Runner | undefined): Class => TIMER[m ? familyOf(m
 
 /** What a board remembers while its program starts again. */
 interface Memory {
-  cause: 'power' | 'reset' | 'watchdog' | 'deep';
+  cause: 'power' | 'button' | 'reset' | 'watchdog' | 'deep';
+  /** The start of the program that this is about. */
+  start: number;
   /** What ended the last sleep: 2 and 3 a pin, 4 the clock, 5 a touch. */
   reason: number;
   /** Bytes that `RTC().memory(...)` keeps. */
@@ -110,7 +112,14 @@ const lasting = new WeakMap<World, Memory>();
 const stores = new Lasting<Memory['store']>();
 export function lastingOf(m: Runner): Memory {
   let l = lasting.get(m.world);
-  if (!l) lasting.set(m.world, (l = { cause: 'power', reason: 0, memory: new Uint8Array(), store: stores.of(m.world, () => new Map()) }));
+  const start = m.world.starts ?? 0;
+  if (!l) lasting.set(m.world, (l = { cause: 'power', start, reason: 0, memory: new Uint8Array(), store: stores.of(m.world, () => new Map()) }));
+  // Nobody asked for this start: the person pressed the button or gave the power back.
+  if (l.start < start) {
+    Object.assign(l, { cause: 'button', start, reason: 0 });
+    // Its button switches an ESP32 off for a moment, and the memory that stays awake forgets.
+    if (m.world.chip.family === 'esp32') l.memory = new Uint8Array();
+  }
   return l;
 }
 /** What wakes a sleeping ESP32 besides the clock, set in the module esp32. */
@@ -127,6 +136,7 @@ export const wakeOf = (m: Runner): Wake => m.keep('wake', () => ({ one: undefine
 export function restart(m: Runner, cause: Memory['cause'], ...why: Parameters<Runner['world']['restart']>): void {
   const l = lastingOf(m);
   l.cause = cause;
+  l.start = (m.world.starts ?? 0) + 1;
   if (cause !== 'deep') l.reason = 0;
   m.world.restart(...why);
   m.rest();

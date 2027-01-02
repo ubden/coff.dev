@@ -1233,6 +1233,21 @@ def weekday(year, month, day):
 def monthrange(year, month):
     days = (date(year + month // 12, month % 12 + 1, 1) - date(year, month, 1)).days
     return weekday(year, month, 1), days
+def leapdays(y1, y2):
+    return sum(isleap(y) for y in range(y1, y2))
+def monthcalendar(year, month):
+    first, days = monthrange(year, month)
+    cells = [0] * first + list(range(1, days + 1))
+    cells += [0] * (-len(cells) % 7)
+    return [cells[i:i + 7] for i in range(0, len(cells), 7)]
+def month(theyear, themonth, w=0, l=0):
+    w = max(2, w)
+    head = f'{month_name[themonth]} {theyear}'.center(7 * (w + 1) - 1).rstrip()
+    rows = [head, ' '.join(d[:w].center(w) for d in day_abbr).rstrip()]
+    rows += [' '.join((str(d) if d else '').rjust(w) for d in week).rstrip() for week in monthcalendar(theyear, themonth)]
+    return ('\\n' * max(1, l)).join(rows) + '\\n'
+def prmonth(theyear, themonth, w=0, l=0):
+    print(month(theyear, themonth, w, l), end='')
 def timegm(t):
     return (date(t[0], t[1], t[2]).toordinal() - 719163) * 86400 + t[3] * 3600 + t[4] * 60 + t[5]
 `);

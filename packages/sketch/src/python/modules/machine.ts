@@ -121,6 +121,7 @@ function cause(m: Runner): number {
   const c = CAUSES[family];
   switch (lastingOf(m).cause) {
     case 'power': return c.PWRON_RESET;
+    case 'button': return family === 'esp8266' ? CAUSES.esp8266.HARD_RESET : c.PWRON_RESET;
     case 'watchdog': return c.WDT_RESET;
     case 'deep': return CAUSES.esp32.DEEPSLEEP_RESET + (family === 'esp8266' ? 1 : 0);
     default: return family === 'rp2040' ? c.WDT_RESET : family === 'esp32' ? CAUSES.esp32.HARD_RESET : CAUSES.esp8266.SOFT_RESET;

@@ -157,6 +157,12 @@ export const ESP32: Library = {
       m.time += 40;
       return Math.round(Math.max(0, Math.min(chip.adcVolts, m.world.volts(pin) ?? 0.14)) * 1000);
     },
+    // The sensor inside of the chip. It feels the chip, not the room.
+    'float temperatureRead()': (m: Machine) => {
+      m.world.note('chip celsius', "temperatureRead() çipin içindeki sıcaklığı verir, odanınkini değil. Coff'ta hep yaklaşık 45 °C gösterir.", 'temperatureRead() gives the temperature inside the chip, not in the room. In Coff it always shows about 45 °C.');
+      m.time += 100;
+      return Math.fround(45 + 2 * (m.world.chance() - 0.5));
+    },
     // It goes to the first serial line, which the chip itself has opened with 115200 at the start.
     'int printf(text pattern, ...)': (m: Machine, pattern: string, ...values: unknown[]) => toConsole(m, format(m, pattern, values)),
     ...CONSOLE,

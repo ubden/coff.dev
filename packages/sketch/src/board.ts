@@ -763,7 +763,7 @@ function read(item: Item, python: boolean): Board | undefined {
 
   const words = (p: Pin) => [p.id, ...(p.functions ?? [])];
   // A level shifter sits behind some pins, so they are outputs, but a program knows them.
-  const io = item.pins.filter((p) => p.kind === 'io' || (p.kind === 'input' && p.functions?.length) || (p.kind === 'output' && words(p).some((w) => /^GP(IO)?\d+$/.test(w))));
+  const io = item.pins.filter((p) => p.kind === 'io' || (p.kind === 'input' && p.functions?.length) || (p.kind === 'output' && words(p).some((w) => /^(GP(IO)?\d+|P[A-H]\d+)$/.test(w))));
   const numbered = (p: Pin, way: RegExp): number | undefined => {
     for (const w of words(p)) {
       const m = way.exec(w);

@@ -597,9 +597,9 @@ describe('exceptions that nobody catches', () => {
   });
 
   it('says that a module does not work here yet', () => {
-    const f = fails('import espnow');
-    expect(f.last).toBe("ImportError: no module named 'espnow'");
-    expect(f.en).toBe('The module espnow does not work in Coff yet. A real board has it.');
+    const f = fails('import apa106');
+    expect(f.last).toBe("ImportError: no module named 'apa106'");
+    expect(f.en).toBe('The module apa106 does not work in Coff yet. A real board has it.');
   });
 
   it('goes on after an exception about memory that is caught', () => {

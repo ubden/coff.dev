@@ -155,6 +155,65 @@ print(chan.value, chan.voltage)`).hold('p', { turned: 0.5 }).run(0.3);
     expect(volts).toBeCloseTo(1.65, 1);
   });
 
+  const VOLTS = { a: 'generic/ads1115-module', p: 'generic/potentiometer' };
+  const VOLTS_WIRES = ['u:3V3_1 a:VDD', 'u:GND1 a:GND', 'u:GPIO2 a:SDA', 'u:GPIO3 a:SCL', 'u:3V3_2 p:3', 'u:GND2 p:1', 'p:2 a:A0'];
+
+  it('adafruit_ads1x15 reads volts, with the new names and the old ones', () => {
+    const half = (source: string) => {
+      const t = new Trial({ u: PI4, ...VOLTS }, VOLTS_WIRES, source).hold('p', { turned: 0.5 }).run(0.5);
+      return t.lines[0]!.split(' ').map(Number);
+    };
+    const now = half(`import board
+from adafruit_ads1x15 import ADS1115, AnalogIn, ads1x15
+ads = ADS1115(board.I2C())
+chan = AnalogIn(ads, ads1x15.Pin.A0)
+print(chan.value, chan.voltage, chan.convert_to_voltage(16384))`);
+    expect(now[0]).toBeCloseTo(13200, -3);
+    expect(now[1]).toBeCloseTo(1.65, 1);
+    expect(now[2]).toBeCloseTo(2.048, 3);
+    const before = half(`import board, busio
+import adafruit_ads1x15.ads1115 as ADS
+from adafruit_ads1x15.analog_in import AnalogIn
+ads = ADS.ADS1115(busio.I2C(board.SCL, board.SDA), gain=2)
+ads.data_rate = 860
+ads.mode = 0
+chan = AnalogIn(ads, ADS.P0)
+chan.value
+print(chan.value, chan.voltage, ads.gain)`);
+    expect(before[1]).toBeCloseTo(1.65, 1);
+    expect(before[2]).toBe(2);
+    expect(fails(`import board
+from adafruit_ads1x15 import ADS1115
+ADS1115(board.I2C(), gain=3)`, VOLTS, VOLTS_WIRES)).toMatchObject({ says: expect.stringContaining('ValueError: Gain must be one of') });
+  });
+
+  it('adafruit_tca9548a gives two sensors with the same address a bus each', () => {
+    const t = new Trial({ u: PI4, t: 'generic/tca9548a-module', a: 'generic/bme280-module', b: 'generic/bme280-module' }, ['u:3V3_1 t:VIN', 'u:GND1 t:GND', 'u:GPIO2 t:SDA', 'u:GPIO3 t:SCL', ...['a', 'b'].flatMap((c, i) => [`u:3V3_2 ${c}:VIN`, `u:GND2 ${c}:GND`, `t:SD${i} ${c}:SDA`, `t:SC${i} ${c}:SCL`])], `import board, adafruit_tca9548a
+from adafruit_bme280 import basic
+tca = adafruit_tca9548a.TCA9548A(board.I2C())
+both = [basic.Adafruit_BME280_I2C(tca[n], 0x76) for n in range(2)]
+print([round(s.temperature) for s in both], len(tca))
+tca[2].try_lock()
+print(tca[2].scan())
+tca[2].unlock()`).sense('a', { celsius: 12 }).sense('b', { celsius: 31 }).run(1);
+    expect(t.lines).toEqual(['[12, 31] 8', '[]']);
+  });
+
+  it('blinkt lights its eight dots and goes dark when the program ends', () => {
+    const on = (more: string) => {
+      const t = new Trial({ u: PI4, k: 'pimoroni/blinkt' }, ['u:5V_1 k:5V', 'u:GND1 k:GND', 'u:GPIO23 k:DAT', 'u:GPIO24 k:CLK'], `import blinkt
+blinkt.set_pixel(0, 255, 0, 0, 1.0)
+blinkt.set_pixel(7, 0, 0, 255)
+blinkt.show()
+print(blinkt.get_pixel(0), blinkt.get_pixel(7))
+${more}`).run(1);
+      expect(t.lines).toEqual(['(255, 0, 0, 1.0) (0, 0, 255, 0.226)']);
+      return [0, 1, 7].map((i) => (({ level, color = 0 }) => (level ? color.toString(16).padStart(6, '0') : ''))(t.light('k', String(i))!));
+    };
+    expect(on('blinkt.set_clear_on_exit(False)')).toEqual(['ff0000', '', '0000ff']);
+    expect(on('')).toEqual(['', '', '']);
+  });
+
   it('neopixel lights a ring, and says that it needs root', () => {
     const t = new Trial({ u: PI4, r: 'adafruit/neopixel-ring-12' }, ['u:5V_1 r:PWR', 'u:GND1 r:GND', 'u:GPIO18 r:IN'], 'import board, neopixel\npixels = neopixel.NeoPixel(board.D18, 12, brightness=0.5, auto_write=False)\npixels[0] = (255, 0, 0)\npixels[1] = 0x00FF00\npixels[2:4] = [(0, 0, 200)] * 2\npixels.show()\nprint(pixels[0], len(pixels))').run(0.2);
     expect(t.lines).toEqual(['[255, 0, 0] 12']);

@@ -22,7 +22,7 @@ const output = (m: Runner, p: Pin, high: boolean): Pin => {
 // ---- colour lights
 
 /** Where red, green, blue and white stand among the bytes of one light. */
-const ORDER = [1, 0, 2, 3] as const;
+const ORDER: readonly number[] = [1, 0, 2, 3];
 
 export class Strip extends Instance {
   readonly pin: Pin;
@@ -30,6 +30,8 @@ export class Strip extends Instance {
   readonly bpp: number;
   readonly slow: boolean;
   readonly buf: Bytes;
+  /** For lights that want their colours in another order: `np.ORDER = (0, 1, 2)`. */
+  order = ORDER;
   /** When a colour was set that has not been sent yet. */
   waiting: number | undefined;
   private done = -Infinity;
@@ -48,7 +50,7 @@ export class Strip extends Instance {
   }
   get(m: Runner, i: number): Value {
     const at = this.at(i);
-    return m.tuple(Array.from({ length: this.bpp }, (_, k) => this.buf.data[at + ORDER[k]!]!));
+    return m.tuple(Array.from({ length: this.bpp }, (_, k) => this.buf.data[at + this.order[k]!]!));
   }
   private color(m: Runner, v: Value): number[] {
     const list = m.items(v);
@@ -62,13 +64,13 @@ export class Strip extends Instance {
   }
   set(m: Runner, i: number, v: Value): void {
     const at = this.at(i);
-    this.color(m, v).forEach((c, k) => (this.buf.data[at + ORDER[k]!] = c));
+    this.color(m, v).forEach((c, k) => (this.buf.data[at + this.order[k]!] = c));
     m.took(20);
     this.later(m);
   }
   fill(m: Runner, v: Value): void {
     const c = this.color(m, v);
-    for (let i = 0; i < this.n; i++) c.forEach((x, k) => (this.buf.data[i * this.bpp + ORDER[k]!] = x));
+    for (let i = 0; i < this.n; i++) c.forEach((x, k) => (this.buf.data[i * this.bpp + this.order[k]!] = x));
     m.took(20 + this.n * this.bpp * 4);
     this.later(m);
   }
@@ -105,7 +107,14 @@ register('neopixel', {
     'NeoPixel(pin, n, bpp=3, timing=1)',
     (m: Runner, cls: Class, pin: Value, n: Value, bpp: Value, timing: Value) => new Strip(cls, output(m, pinObject(m, pin, (p) => `NeoPixel(Pin(${p}), ${Number(n)})`), false), int(n), int(bpp), !m.truth(timing) && typeof timing !== 'object'),
     {
-      ORDER: field((m) => m.tuple([...ORDER])),
+      ORDER: field(
+        (m, s: Strip) => m.tuple([...s.order]),
+        (m, s: Strip, v) => {
+          const all = (m.items(v) ?? raise(TYPE_ERROR, 'object is not a tuple or list')).map((x) => int(x));
+          if (all.length < s.bpp || all.slice(0, s.bpp).some((x) => x < 0 || x >= s.bpp)) hinted(VALUE_ERROR, `Sıra ${s.bpp} sayıdır: kırmızı, yeşil ve mavi bir ışığın kaçıncı baytında dursun, 0'dan sayarak. Örnek: (0, 1, 2)`, `The order has ${s.bpp} numbers: in which byte of a light red, green and blue stand, counted from 0. Example: (0, 1, 2)`, 'bad order');
+          s.order = all;
+        },
+      ),
       pin: field((_, s: Strip) => s.pin),
       ...STRIP,
     },

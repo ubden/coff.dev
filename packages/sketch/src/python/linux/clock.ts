@@ -14,7 +14,7 @@ export const LATE = 50;
 export const now = (m: Runner): number => m.clock + m.time / 1e6;
 
 /** Seconds that the clock on the wall is ahead of the world time at this moment. */
-const ahead = (seconds: number): number => -new Date(seconds * 1000).getTimezoneOffset() * 60;
+const ahead = (m: Runner | undefined, seconds: number): number => m?.world.net.ahead(seconds) ?? 0;
 /** `+03`, as Linux calls a zone without letters of its own. */
 const zoneName = (offset: number): string => {
   if (!offset) return 'UTC';
@@ -28,7 +28,7 @@ const parts = (seconds: number): Tuple => {
   const year = d.getUTCFullYear();
   return new Tuple([year, d.getUTCMonth() + 1, d.getUTCDate(), d.getUTCHours(), d.getUTCMinutes(), d.getUTCSeconds(), (d.getUTCDay() + 6) % 7, Math.floor((d.getTime() - Date.UTC(year, 0, 1)) / 86_400_000) + 1, 0], PARTS);
 };
-const local = (seconds: number): Tuple => parts(seconds + ahead(seconds));
+const local = (m: Runner, seconds: number): Tuple => parts(seconds + ahead(m, seconds));
 
 const two = (n: number, width = 2, fill = '0'): string => String(n).padStart(width, fill);
 /** Writes a moment after a pattern such as `%d.%m.%Y %H:%M`. `t`: the nine numbers of struct_time; `micro` and `offset` only for datetime. */
@@ -72,7 +72,7 @@ function read(words: string, pattern: string): (number | null)[] {
   return [y, mo, d, h, Number(got['M'] ?? 0), Number(got['S'] ?? 0), Number((got['f'] ?? '0').padEnd(6, '0')), offset];
 }
 const numbers = (m: Runner, v: Value): number[] => {
-  const t = v === null ? local(now(m)) : v;
+  const t = v === null ? local(m, now(m)) : v;
   return t instanceof Tuple && t.items.length >= 9 ? t.items.map(int) : raise(TYPE_ERROR, 'Tuple or struct_time argument required');
 };
 const seconds = (m: Runner, v: Value): number => (v === null ? now(m) : float(v));
@@ -83,7 +83,7 @@ const passed = (scale: number) => (m: Runner) => (scale === 1 ? new Float(m.time
 /** The time that the program itself has worked. Sleeping does not count, and Python needs about 0.02 s to start. */
 const worked = (scale: number) => (m: Runner) => ((us) => (scale === 1 ? new Float(us / 1e6) : whole(Math.floor(us * 1000))))(20_000 + m.time - m.keep('slept', () => ({ us: 0 })).us);
 computer('time', (m) => {
-  const offset = ahead(m ? now(m) : 0);
+  const offset = ahead(m, m ? now(m) : 0);
   return {
     struct_time: PARTS, tzname: new Tuple([zoneName(offset), zoneName(offset)]), timezone: -offset, altzone: -offset, daylight: 0,
     CLOCK_MONOTONIC: 1, CLOCK_REALTIME: 0,
@@ -99,20 +99,20 @@ computer('time', (m) => {
     'monotonic()': passed(1), 'perf_counter()': passed(1), 'process_time()': worked(1), 'thread_time()': worked(1),
     'monotonic_ns()': passed(1e9), 'perf_counter_ns()': passed(1e9), 'process_time_ns()': worked(1e9),
     'clock_gettime(clock, /)': (m: Runner, clock: Value) => new Float(clock === 0 ? now(m) : m.time / 1e6 + 30),
-    'localtime(seconds=None, /)': (m: Runner, v: Value) => local(seconds(m, v)),
+    'localtime(seconds=None, /)': (m: Runner, v: Value) => local(m, seconds(m, v)),
     'gmtime(seconds=None, /)': (m: Runner, v: Value) => parts(seconds(m, v)),
     'mktime(tuple, /)': (m: Runner, v: Value) => {
       const [y, mo, d, h, mi, s] = numbers(m, v) as [number, number, number, number, number, number];
       const t = Date.UTC(y, mo - 1, d, h, mi, s) / 1000;
-      return new Float(t - ahead(t));
+      return new Float(t - ahead(m, t));
     },
-    'strftime(format, tuple=None, /)': (m: Runner, f: Value, v: Value) => write(text(f), numbers(m, v), 0, ahead(now(m)), zoneName(ahead(now(m)))),
+    'strftime(format, tuple=None, /)': (m: Runner, f: Value, v: Value) => write(text(f), numbers(m, v), 0, ahead(m, now(m)), zoneName(ahead(m, now(m)))),
     "strptime(string, format='%a %b %d %H:%M:%S %Y', /)": (_: Runner, v: Value, f: Value) => {
       const [y, mo, d, h, mi, s] = read(text(v), text(f)) as number[] as [number, number, number, number, number, number];
       return new Tuple([...parts(Date.UTC(y, mo - 1, d, h, mi, s) / 1000).items.slice(0, 8), -1], PARTS);
     },
     'asctime(tuple=None, /)': (m: Runner, v: Value) => write('%c', numbers(m, v)),
-    'ctime(seconds=None, /)': (m: Runner, v: Value) => write('%c', local(seconds(m, v)).items as number[]),
+    'ctime(seconds=None, /)': (m: Runner, v: Value) => write('%c', local(m, seconds(m, v)).items as number[]),
   };
 });
 
@@ -130,7 +130,7 @@ computer('datetime', {
   '_date(n)': (_: Runner, n: Value) => ((d) => new Tuple([d.getUTCFullYear(), d.getUTCMonth() + 1, d.getUTCDate()]))(new Date((int(n) - ORDINAL) * DAY)),
   '_length(y, m)': (_: Runner, y: Value, mo: Value) => new Date(Date.UTC(2000 + (int(y) % 400), int(mo), 0)).getUTCDate(),
   '_now()': (m: Runner) => new Tuple([Math.floor(now(m)), Math.floor((now(m) % 1) * 1e6)]),
-  '_ahead(seconds)': (_: Runner, s: Value) => ahead(float(s)),
+  '_ahead(seconds)': (m: Runner, s: Value) => ahead(m, float(s)),
   '_zone(offset)': (_: Runner, s: Value) => zoneName(int(s)),
   '_write(pattern, date, time, micro, offset, zone)': (m: Runner, f: Value, date: Value, time: Value, micro: Value, offset: Value, zone: Value) => {
     const [y, mo, d] = m.items(date)!.map(int) as [number, number, number];

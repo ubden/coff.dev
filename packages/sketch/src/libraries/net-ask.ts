@@ -116,6 +116,8 @@ class Asker {
     const { host, port } = x.to ?? { host: this.address, port: 80 };
     const near = m.world.net.resolve(hostOf(m), host, clock(m));
     if (x.trouble === 'internet') noInternet(m, host);
+    // A board that is still looking for the network may be the one with this name.
+    else if (x.trouble === 'name' && m.world.net.boards.some((h) => h !== hostOf(m) && !h.link && !h.local)) return;
     else if (x.trouble === 'name') m.world.note(`name ${host}`, `"${host}" adında bir kart bu ağda yok. O kartın programında MDNS.begin var mı?`, `No board in this network is called "${host}". Does its program have MDNS.begin?`);
     else if (x.trouble === 'lost' || x.trouble === 'refused') explain(m, x.trouble, host, port);
     else if (near && hostOf(m).networks.some((n) => hostOf(m).at(n) === near)) m.world.note('self', 'Kart kendi kendine soru sordu. Soruyu sorarken cevap veremez, bu yüzden cevap hiç gelmedi.', 'The board asked itself. It cannot answer while it asks, so no answer came.');

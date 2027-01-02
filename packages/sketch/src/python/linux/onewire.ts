@@ -21,10 +21,12 @@ interface Wire {
   wire: OneWire;
   found: Map<string, number[]>;
   looked: number;
+  /** Until then Linux itself has the wire. */
+  free: number;
   /** Somebody measures. Only one thread at a time has the wire. */
   busy: boolean;
 }
-const wireOf = (m: Runner): Wire => m.keep('w1', () => ({ wire: new OneWire(PIN), found: new Map(), looked: -Infinity, busy: false }));
+const wireOf = (m: Runner): Wire => m.keep('w1', () => ({ wire: new OneWire(PIN), found: new Map(), looked: -Infinity, free: 0, busy: false }));
 /** `28-0000075a1b2c`: the family, then the number from its last byte to its first. */
 const idOf = (rom: readonly number[]): string => `${hex(rom[0]!)}-${rom.slice(1, 7).reverse().map(hex).join('')}`;
 const hex = (n: number): string => n.toString(16).padStart(2, '0');
@@ -45,14 +47,15 @@ function found(m: Runner): Map<string, number[]> {
   const [c, before] = [core(m), m.time];
   w.wire.restart(c);
   for (let rom = w.wire.search(c); rom; rom = w.wire.search(c)) w.found.set(idOf(rom), rom);
-  m.time = before;
+  [w.free, m.time] = [m.time, before];
   return w.found;
 }
 
 const [CONVERT, READ, WRITE] = [0x44, 0xbe, 0x4e];
 /** The nine bytes of a thermometer, or nothing when it does not answer. */
 function scratch(m: Runner, rom: readonly number[]): number[] | undefined {
-  const [{ wire }, c] = [wireOf(m), core(m)];
+  const [{ wire, free }, c] = [wireOf(m), core(m)];
+  m.time = Math.max(m.time, free);
   if (!wire.reset(c)) return undefined;
   wire.select(c, rom);
   wire.write(c, READ);
@@ -63,6 +66,7 @@ function* measure(m: Runner, rom: readonly number[]): Steps<number[] | undefined
   const w = wireOf(m);
   while (w.busy) yield* wait(Infinity, () => (w.busy ? undefined : true));
   w.busy = true;
+  if (m.time < w.free) yield* wait(w.free);
   try {
     const c = core(m);
     const bits = scratch(m, rom)?.[4] ?? 0x7f;
@@ -135,7 +139,8 @@ class UnsupportedSensorError(W1ThermSensorError):
 computer('w1thermsensor', {
   '_set(id, bits)': (m: Runner, id: Value, bits: Value) => {
     const rom = found(m).get(String(id));
-    const [{ wire }, c] = [wireOf(m), core(m)];
+    const [{ wire, free }, c] = [wireOf(m), core(m)];
+  m.time = Math.max(m.time, free);
     const b = rom && scratch(m, rom);
     if (!b) return;
     wire.reset(c);

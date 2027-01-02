@@ -42,8 +42,9 @@ export function powerSource(project: Project, items: Items, hands: AllHands, sol
     }
     const shown = mean.volts(uid, pin) ?? volts;
     // A pin that switches too fast to see is on, however low its mean is.
-    const on = isPulse(asked) && asked.hertz > FLICKERS ? asked.duty > 0 : isHigh(item, pin, volts);
-    return { on, volts: Math.abs(shown) < 5e-4 ? 0 : shown };
+    const fast = isPulse(asked) && asked.hertz > FLICKERS;
+    const on = fast ? asked.duty > 0 : isHigh(item, pin, volts);
+    return { on, ...(fast && { level: Math.sqrt(asked.duty) }), volts: Math.abs(shown) < 5e-4 ? 0 : shown };
   };
   return { kind: 'simulation', read, wire: (id) => (works ? mean.wire(id) : undefined), subscribe: () => () => undefined };
 }

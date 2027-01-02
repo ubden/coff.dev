@@ -5,7 +5,8 @@ import { data, decode, int, kind, MISSING, register, text, type Table } from '..
 import { wait, type Steps } from '../later.ts';
 import type { Runner } from '../runner.ts';
 import { Bytes, Class, hinted, Instance, OS_ERROR, raise, Tuple, TYPE_ERROR, VALUE_ERROR, type Value } from '../value.ts';
-import type { Refusal } from '../../net-way.ts';
+import { patience, type Refusal } from '../../net-way.ts';
+import { asleep, channels } from '../../libraries/radio-espnow.ts';
 import { at, host, needsRadio, netOf } from './air.ts';
 import { each, failed, familyOf, given, macOf } from './board.ts';
 
@@ -64,6 +65,7 @@ const radio = (m: Runner, cls: Class = WLAN[familyOf(m)]): Radio =>
     else [ap.name, ap.password, ap.security] = [`MicroPython-${mac.join('')}`, 'micropythoN', 4];
     // The ESP8266 has its radio on from the start.
     if (family === 'esp8266') r.sta.on = true;
+    else asleep.add(host(m));
     tellName(m, r.hostname);
     return r;
   });
@@ -89,6 +91,9 @@ function active(m: Runner, w: Wlan, v: Value): Value {
   if (on && !w.on) m.took(familyOf(m) === 'rp2040' ? 100_000 : 50_000);
   const was = w.on;
   w.on = on;
+  const { sta, ap } = radio(m);
+  if (sta.on || ap.on) asleep.delete(host(m));
+  else asleep.add(host(m));
   if (w.own) {
     if (on !== was) open(m, w);
   } else if (!on) netOf(m).parts(host(m));
@@ -112,7 +117,7 @@ function connect(m: Runner, w: Wlan, name: Value, key: Value): Value {
   net.tend(now);
   h.told = (how) => explainJoin(m.world, h, how, ssid);
   // Finding the network and getting an address takes between one and three seconds, as at home.
-  net.joins(h, ssid, password, now, 1 + 2 * m.world.chance());
+  net.joins(h, ssid, password, now, 1 + 2 * patience(h));
   return null;
 }
 
@@ -234,7 +239,7 @@ function config(m: Runner, w: Wlan, what: Value, named: Map<string, Value>): Val
       return new Bytes(Uint8Array.from(own));
     }
     if (k === 'ssid') return w.own ? w.name : fromBytes(host(m).wish?.name ?? '');
-    if (k === 'channel') return w.own ? w.channel : (host(m).link?.to.channel ?? 0);
+    if (k === 'channel') return w.own ? w.channel : (host(m).link?.to.channel ?? channels.get(host(m)) ?? 0);
     if (k === 'hostname') return r.hostname;
     if (k === 'security') return w.security ?? 0;
     if (k === 'hidden') return w.hidden;
@@ -253,7 +258,10 @@ function config(m: Runner, w: Wlan, what: Value, named: Map<string, Value>): Val
     if (k === 'ssid') own(), (w.name = word(v));
     else if (k === 'key') own(), (w.password = word(v));
     else if (k === 'security') own(), (w.security = int(v));
-    else if (k === 'channel') (changed = true), (w.channel = int(v));
+    else if (k === 'channel') {
+      [changed, w.channel] = [true, int(v)];
+      if (!w.own) channels.set(host(m), w.channel);
+    }
     else if (k === 'hidden') own(), (w.hidden = m.truth(v));
     else if (k === 'max_clients') own(), (w.most = int(v));
     else if (k === 'hostname') rename(m, r, text(v));

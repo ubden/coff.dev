@@ -135,8 +135,8 @@ export class Controller implements World {
     this.uid = uid;
     this.item = item;
     this.board = program.board ?? boardOf(item, program.language)!;
-    // Two of them with the same program play against each other and must not throw the same dice.
-    if (this.board.chip.family === 'microbit') this.seed += 7_368_787 * (rig.made++ % 290);
+    // Two boards with the same program must not throw the same dice.
+    this.seed += 7_368_787 * (rig.made++ % 290);
     this.chip = this.board.chip;
     this.program = program;
     this.net = rig.net;
@@ -145,6 +145,7 @@ export class Controller implements World {
     this.reset();
   }
 
+  starts = 0;
   /** The program starts again, as with the button on the board. */
   reset(): void {
     for (const n of this.board.ids.keys()) if (this.hands.size) this.drive(n, undefined);
@@ -157,6 +158,7 @@ export class Controller implements World {
     this.watching = this.again = false;
     this.nap = this.beside = undefined;
     this.leave();
+    this.starts++;
     this.machine = this.program.start(this);
     this.machine.stops = this.stops;
     this.start = this.rig.bench.time;
@@ -466,7 +468,8 @@ export class Rig {
   /** `clock`: seconds since 1970, where it is not the time of the computer. */
   constructor(bench: Bench, programs: ReadonlyMap<string, Program> = new Map(), clock?: () => number) {
     this.bench = bench;
-    if (clock) this.net.clock = clock;
+    // With a clock of its own everything is the same on every computer, wherever that stands.
+    if (clock) Object.assign(this.net, { clock, ahead: () => 0 });
     this.wiring = new Wiring(bench, () => this.controllers, () => this.net.clock());
     this.net.opening = (name, host) => this.controllers.some((c) => c.uid !== host.uid && /softAP|AP_IF|beginAP|autoConnect/.test(c.program.source) && c.program.source.includes(name));
     placeRouters(this.net, bench);

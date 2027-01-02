@@ -40,7 +40,7 @@ export interface TrialOptions {
 }
 
 /** Notes that only say how things are done here, by their name. The program is right. */
-const FACTS: ReadonlySet<string> = new Set(['time from', 'mqtt here', 'chip celsius', 'ota', 'espi setup', 'flash size', 'pigpio']);
+const FACTS: ReadonlySet<string> = new Set(['time from', 'mqtt here', 'chip celsius', 'ota', 'espi setup', 'flash size', 'pigpio', 'pil font']);
 
 /** The circuit of a lesson at work, with a pair of hands and eyes. */
 export class Trial {

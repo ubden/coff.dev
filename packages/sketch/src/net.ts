@@ -111,6 +111,8 @@ export class Net {
   readonly air = new Air();
   /** Seconds since 1970, as the clock of the computer has it. */
   clock: () => number = () => Date.now() / 1000;
+  /** Seconds that the clock on the wall is ahead of the world time at a moment. */
+  ahead: (seconds: number) => number = (seconds) => -new Date(seconds * 1000).getTimezoneOffset() * 60;
   /** Whether another board on the desk is about to open a network with this name. */
   opening: (name: string, host: Host) => boolean = () => false;
   /** Names from programs under which the network at home answers as well, and who asked for them. */

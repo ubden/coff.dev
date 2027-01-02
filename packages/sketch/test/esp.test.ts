@@ -1,4 +1,7 @@
 import { describe, expect, it } from 'vitest';
+import { Bench } from '@coff/project';
+import { build as desk } from '../../project/test/desk.ts';
+import { build, Rig } from '../src/index.ts';
 import { Trial } from './show.ts';
 
 const ESP = 'espressif/esp32-devkitc-v4';
@@ -128,5 +131,28 @@ void loop() {}`).run(0.2);
     const t = new Trial({ u: ESP }, wires, code('WiFi.begin("Coff-WiFi", "coffcoff"); delay(3000);')).run(3.5);
     expect(lines(t)).toEqual(['0', '1']);
     expect(t.notes.join()).toMatch(/GPIO4 cannot measure volts while WiFi is on/);
+  });
+});
+
+describe('small functions of the chip', () => {
+  it('temperatureRead gives the chip, not the room, and says so', () => {
+    const t = new Trial({ u: ESP }, [], 'void setup() { Serial.begin(115200); float c = temperatureRead(); Serial.println(c > 40 && c < 50); }\nvoid loop() {}').run(0.5);
+    expect(t.text).toContain('1');
+    expect(JSON.stringify(t.notes)).toContain('temperatureRead()');
+  });
+
+  it('digitalPinHasPWM knows the pins of a board', () => {
+    const t = new Trial({ u: 'arduino/uno-r3' }, [], 'void setup() { Serial.begin(9600); for (int i = 2; i < 14; i++) if (digitalPinHasPWM(i)) { Serial.print(i); Serial.print(" "); } Serial.println("end"); }\nvoid loop() {}').run(0.5);
+    expect(t.text).toContain('3 5 6 9 10 11 end');
+  });
+
+  it('two boards with the same program throw different dice', () => {
+    const { project, items } = desk({ u: 'arduino/uno-r3', v: 'arduino/uno-r3' }, []);
+    const { program } = build('void setup() { Serial.begin(9600); randomSeed(analogRead(A0)); for (int i = 0; i < 6; i++) { Serial.print(random(1, 7)); } }\nvoid loop() {}', items.get('arduino/uno-r3')!);
+    const rig = new Rig(new Bench(project, items), new Map([['u', program!], ['v', program!]]));
+    rig.run(0.5);
+    const [a, b] = rig.controllers.map((c) => c.text.trim());
+    expect(a).toMatch(/^[1-6]{6}$/);
+    expect(a).not.toBe(b);
   });
 });

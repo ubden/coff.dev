@@ -4,7 +4,7 @@ import { speed } from '../esp.ts';
 import type { Functions, LibClass, Library } from '../library.ts';
 import { FnRef, Ref, type Machine } from '../machine.ts';
 import { AccessPoint, type Host, type Standing } from '../net.ts';
-import type { Refusal } from '../net-way.ts';
+import { patience, type Refusal } from '../net-way.ts';
 import { chars, clock, hasWifi, hostOf, inNetwork, Ip, noInternet, poll, tell, until } from './net-base.ts';
 import { explainJoin, wayOut } from './net-why.ts';
 import { background, forget } from './tools-help.ts';
@@ -141,7 +141,7 @@ export function begin(m: Machine, name: string, password: string, bssid?: string
   [r.name, r.password] = [name, password];
   if (host.link && host.link.to.name === name && host.link.to.password === password && family(m) === 'esp8266') return STATUS.joined;
   host.told = (how) => heard(m, how);
-  net.joins(host, name, password, now, 1 + 2 * m.world.chance(), bssid === undefined ? undefined : net.points().find((p) => p.bssid === bssid));
+  net.joins(host, name, password, now, 1 + 2 * patience(host), bssid === undefined ? undefined : net.points().find((p) => p.bssid === bssid));
   if (fresh) happened(m, EVENT.start);
   keepLooking(m);
   // The cores of the other boards wait right here until it is decided.

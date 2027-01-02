@@ -30,3 +30,5 @@ import './web.ts';
 import './streams.ts';
 import './ble.ts';
 import './aioble.ts';
+import './espnow.ts';
+import './crypt.ts';

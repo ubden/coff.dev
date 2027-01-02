@@ -12,8 +12,8 @@ import { background } from './tools-help.ts';
 const { ESP_OK, ESP_ERR_ESPNOW_NOT_INIT, ESP_ERR_ESPNOW_ARG, ESP_ERR_ESPNOW_NO_MEM, ESP_ERR_ESPNOW_FULL, ESP_ERR_ESPNOW_NOT_FOUND, ESP_ERR_ESPNOW_INTERNAL, ESP_ERR_ESPNOW_EXIST, ESP_ERR_ESPNOW_CHAN, ESP_ERR_INVALID_ARG } = ERRORS;
 
 /** Bytes in one message at most, and boards that one board can know. */
-const [MOST, PEERS] = [250, 20];
-const EVERYBODY = 'FF:FF:FF:FF:FF:FF';
+export const [MOST, PEERS] = [250, 20];
+export const EVERYBODY = 'FF:FF:FF:FF:FF:FF';
 /** Channel of a board that is in no network. */
 const FIRST_CHANNEL = 1;
 /**
@@ -29,7 +29,7 @@ const QUEUE = 32;
 /** Strength in dBm at a hand's distance: sent with 20 dBm, and about 50 dB get lost between the antennas. */
 const RSSI = -30;
 
-interface Peer {
+export interface Peer {
   channel: number;
   /** The key, when the messages are locked. */
   key?: string | undefined;
@@ -41,12 +41,16 @@ interface Callback {
 }
 
 /** One board that uses ESP-NOW. */
-interface Station {
+export interface Station {
   m: Machine;
   mac: string;
   peers: Map<string, Peer>;
   heard?: Callback | undefined;
   sent?: Callback | undefined;
+  /** Takes what comes in, in a program in Python. */
+  take?: (from: string, bytes: readonly number[], rssi: number) => void;
+  /** Lets a program in Python know that something happens at this second. */
+  wake?: (at: number) => void;
   /** What happens at a later moment, in order. */
   later: { at: number; run: () => void }[];
   /** Moment at which its last message has left. */
@@ -55,7 +59,9 @@ interface Station {
 /** The network forgets a board when its program starts again, and with it what is kept here. */
 const stations = new WeakMap<Host, Station>();
 /** Channels that programs chose themselves. */
-const channels = new WeakMap<Host, number>();
+export const channels = new WeakMap<Host, number>();
+/** Boards with a program in Python that has not switched its radio on. */
+export const asleep = new WeakSet<Host>();
 
 /** The radio of a board, if its program has switched WiFi on. */
 const radioOf = (m: Machine): Host | undefined => m.world.net.boards.find((h) => h.uid === m.world.uid);
@@ -64,10 +70,10 @@ const stationOf = (m: Machine): Station | undefined => {
   const station = host && stations.get(host);
   return station?.m === m ? station : undefined;
 };
-const channelOf = (host: Host): number => host.link?.to.channel ?? host.own?.channel ?? channels.get(host) ?? FIRST_CHANNEL;
+export const channelOf = (host: Host): number => host.link?.to.channel ?? host.own?.channel ?? channels.get(host) ?? FIRST_CHANNEL;
 
 export const macBytes = (mac: string): number[] => mac.split(':').map((b) => parseInt(b, 16));
-const macText = (bytes: readonly number[]): string => bytes.map((b) => b.toString(16).toUpperCase().padStart(2, '0')).join(':');
+export const macText = (bytes: readonly number[]): string => bytes.map((b) => b.toString(16).toUpperCase().padStart(2, '0')).join(':');
 /** The ESP32 has a second address for the network that it opens itself: one higher. */
 export const ownPoint = (mac: string): string => macText(macBytes(mac).map((b, i) => (i === 5 ? (b + 1) & 255 : b)));
 
@@ -80,17 +86,26 @@ function init(m: Machine): number {
     return ESP_ERR_ESPNOW_INTERNAL;
   }
   if (stationOf(m)) return ESP_OK;
+  const station = enter(m, host);
+  background(m, () => pass(station));
+  return ESP_OK;
+}
+/** From now on a board can send and hear messages. */
+export function enter(m: Machine, host: Host): Station {
   const station: Station = { m, mac: host.mac, peers: new Map(), later: [], free: 0 };
   stations.set(host, station);
-  background(m, () => {
-    const { later } = station;
-    if (later.length) for (const now = clockOf(m.world); later.length && later[0]!.at <= now; ) later.shift()!.run();
-  });
-  return ESP_OK;
+  return station;
+}
+/** And from now on it cannot any more. */
+export const leave = (host: Host): boolean => stations.delete(host);
+/** Does what is due. */
+export function pass({ m, later }: Station): void {
+  if (later.length) for (const now = clockOf(m.world) + 1e-9; later.length && later[0]!.at <= now; ) later.shift()!.run();
 }
 const plan = (s: Station, at: number, run: () => void): void => {
   s.later.push({ at, run });
   s.later.sort((a, b) => a.at - b.at);
+  s.wake?.(at);
 };
 
 /** A program without esp_now_init gets this error from everything. */
@@ -115,7 +130,8 @@ function send(m: Machine, to: string | undefined, bytes: number[]): number {
   return sendTo(m, s, to, bytes);
 }
 
-function sendTo(m: Machine, s: Station, to: string, bytes: number[]): number {
+/** `told` hears whether somebody has confirmed it. */
+export function sendTo(m: Machine, s: Station, to: string, bytes: number[], told?: (done: boolean) => void): number {
   const peer = s.peers.get(to);
   // The ESP8266 also sends to boards that were not added.
   if (!peer && m.world.chip.family !== 'esp8266') {
@@ -136,13 +152,14 @@ function sendTo(m: Machine, s: Station, to: string, bytes: number[]): number {
     const end = start + airTime(bytes.length);
     s.free = Math.max(s.free, end + (all ? 0 : ANSWER));
     plan(s, end, () => {
-      const others = m.world.net.boards.filter((h) => h !== mine && channelOf(h) === channel && (all || h.mac === to || (h.own && ownPoint(h.mac) === to)));
+      const others = m.world.net.boards.filter((h) => h !== mine && !asleep.has(h) && channelOf(h) === channel && (all || h.mac === to || (h.own && ownPoint(h.mac) === to)));
       const done = all || others.length > 0;
       m.world.net.watch?.espNow({ mac: s.mac, uid: mine.uid, name: mine.name }, all ? undefined : { mac: to, uid: others[0]?.uid ?? '', name: others[0]?.name ?? to }, String.fromCharCode(...bytes), start);
       if (!done && n < TRIES) return attempt(n + 1, end + ANSWER);
       for (const h of others) arrive(h, s, to, bytes, end, peer?.key);
-      if (!done) explain(m, mine, to, channel);
+      if (!done) explain(m, mine, to, channel, !!s.take);
       plan(s, end + (all ? 0 : ANSWER), () => {
+        told?.(done);
         if (s.sent) m.call(s.sent.run, s.sent.modern ? new Ref([[new Ref(macBytes(to), 0), new Ref(macBytes(s.mac), 0)]], 0) : new Ref(macBytes(to), 0), done ? 0 : 1);
       });
     });
@@ -156,6 +173,7 @@ function arrive(host: Host, from: Station, to: string, bytes: readonly number[],
   const s = stations.get(host);
   if (!s || s.peers.get(from.mac)?.key !== key) return;
   plan(s, at, () => {
+    s.take?.(from.mac, bytes, RSSI);
     if (!s.heard) return;
     const info = () => new Ref([[new Ref(macBytes(from.mac), 0), new Ref(macBytes(to), 0), new Ref([[RSSI, channelOf(host)]], 0)]], 0);
     s.m.call(s.heard.run, s.heard.modern ? info() : new Ref(macBytes(from.mac), 0), new Ref([...bytes], 0), bytes.length);
@@ -163,8 +181,9 @@ function arrive(host: Host, from: Station, to: string, bytes: readonly number[],
 }
 
 /** Why nobody has confirmed a message. */
-function explain(m: Machine, mine: Host, to: string, channel: number): void {
-  const others = m.world.net.boards.filter((h) => h !== mine);
+function explain(m: Machine, mine: Host, to: string, channel: number, python: boolean): void {
+  const others = m.world.net.boards.filter((h) => h !== mine && !asleep.has(h));
+  const on = python ? 'sta = network.WLAN(network.STA_IF); sta.active(True)' : 'WiFi.mode(WIFI_STA);';
   const meant = others.find((h) => h.mac === to || ownPoint(h.mac) === to);
   if (meant) {
     const other = channelOf(meant);
@@ -174,8 +193,8 @@ function explain(m: Machine, mine: Host, to: string, channel: number): void {
   const list = others.map((h) => h.mac).join(', ');
   m.world.note(
     'espnow lost',
-    list ? `Mesajı kimse almadı: masada ${to} adresli bir kart yok. Öteki kartların adresi: ${list}. Bu adresi programa yaz.` : `Mesajı kimse almadı: masada telsizi açık başka bir kart yok. Öteki kartın programında da WiFi.mode(WIFI_STA); olmalı.`,
-    list ? `Nobody got the message: no board on the desk has the address ${to}. The other boards have: ${list}. Write this address into the program.` : `Nobody got the message: no other board on the desk has its radio on. The other program needs WiFi.mode(WIFI_STA); as well.`,
+    list ? `Mesajı kimse almadı: masada ${to} adresli bir kart yok. Öteki kartların adresi: ${list}. Bu adresi programa yaz.` : `Mesajı kimse almadı: masada telsizi açık başka bir kart yok. Öteki kartın programında da ${on} olmalı.`,
+    list ? `Nobody got the message: no board on the desk has the address ${to}. The other boards have: ${list}. Write this address into the program.` : `Nobody got the message: no other board on the desk has its radio on. The other program needs ${on} as well.`,
   );
 }
 

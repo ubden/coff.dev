@@ -4,8 +4,8 @@ import type { Machine, Native, World } from './machine.ts';
 interface Night {
   values: Map<number, unknown>;
   cause: number;
-  /** The program that woke up. */
-  knows?: Machine;
+  /** The start that it ends with. */
+  start: number;
 }
 const nights = new WeakMap<World, Night>();
 /** Variables of the running program that stay through the night. */
@@ -15,8 +15,7 @@ const staying = new WeakMap<Machine, Set<number>>();
 function lastNight(m: Machine): Night | undefined {
   const night = nights.get(m.world);
   if (!night) return undefined;
-  night.knows ??= m;
-  if (night.knows === m) return night;
+  if (night.start === (m.world.starts ?? 0)) return night;
   nights.delete(m.world);
   return undefined;
 }
@@ -35,6 +34,6 @@ export const wokenBy = (m: Machine): number => lastNight(m)?.cause ?? 0;
 
 /** The night is over: the program starts from the beginning. */
 export function wake(m: Machine, cause: number): void {
-  nights.set(m.world, { values: new Map([...(staying.get(m) ?? [])].map((place) => [place, m.globals[place]])), cause });
+  nights.set(m.world, { values: new Map([...(staying.get(m) ?? [])].map((place) => [place, m.globals[place]])), cause, start: (m.world.starts ?? 0) + 1 });
   m.world.restart();
 }

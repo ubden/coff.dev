@@ -8,7 +8,7 @@ export function lampsOn(rig: Rig, { uid, props }: Placed, item: Item, seen: Solv
   const read = (name: string): PinState | undefined => {
     if (name === 'power') return { on: isFed(item, uid, seen) };
     const hand = hands?.get(name);
-    if (isPulse(hand)) return { on: hand.duty > 0.01 };
+    if (isPulse(hand)) return { on: hand.duty > 0.01, level: Math.sqrt(hand.duty) };
     const volts = seen.volts(uid, name);
     if (volts !== undefined) return { on: isHigh(item, name, volts) };
     return hand === 'high' || hand === 'low' ? { on: hand === 'high' } : undefined;

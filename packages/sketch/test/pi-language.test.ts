@@ -332,7 +332,7 @@ describe('what is not there', () => {
     ['from gpiozero import LED\nLED(40)', /40/, '40'],
     ['import sqlite3', /Gerçek Raspberry Pi'de vardır/, 'sqlite3'],
     ['import xml.etree.ElementTree as ET', /xml modülü/, 'xml'],
-    ['import adafruit_ads1x15.ads1115 as ADS', /pip/, 'adafruit_ads1x15'],
+    ['import adafruit_tcs34725', /pip/, 'adafruit_tcs34725'],
     ['import I2C_LCD_driver', /pip/, 'from RPLCD.i2c import CharLCD'],
     ['from mfrc522 import SimpleMFRC522', /pip/, 'mfrc522'],
     ['import msvcrt', /Windows/, 'msvcrt'],
@@ -345,4 +345,11 @@ describe('what is not there', () => {
     expect(t.tr).toMatch(tr);
     expect(`${t.tr} ${t.en}`).toContain(word);
   });
+});
+
+test('calendar makes the sheet of a month', () => {
+  expect(prints('import calendar\nprint(calendar.monthcalendar(2027, 2))\nprint(calendar.leapdays(2000, 2029))\ncalendar.prmonth(2027, 3)')).toEqual([
+    '[[1, 2, 3, 4, 5, 6, 7], [8, 9, 10, 11, 12, 13, 14], [15, 16, 17, 18, 19, 20, 21], [22, 23, 24, 25, 26, 27, 28]]', '8',
+    '     March 2027', 'Mo Tu We Th Fr Sa Su', ' 1  2  3  4  5  6  7', ' 8  9 10 11 12 13 14', '15 16 17 18 19 20 21', '22 23 24 25 26 27 28', '29 30 31',
+  ]);
 });

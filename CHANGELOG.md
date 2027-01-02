@@ -7,7 +7,7 @@
 - Arduino ve MicroPython programları çizimin içinde çalışır; ışıklar, ekranlar, motorlar ve sensörler karşılık verir.
 - Kartın üstündeki ekranlar da çalışır: M5StickC, LilyGO T-Display, Heltec LoRa, Feather TFT, “sarı ekran” kartı, MacroPad. Kameraları ve hafıza kartı yuvaları da: çizilmiş bir sahneye, kendi resmine ya da bilgisayarın kamerasına bakarlar. Kameranın canlı yayını ekrandaki telefonda akar.
 - Raspberry Pi 1–5 ve Zero, Python 3 programı çalıştırır: `gpiozero`, `RPi.GPIO`, Flask ile küçük web sayfası. Gerçek Raspberry Pi’de henüz denenmedi.
-- Kartlar birbiriyle konuşur: I2C, SPI, seri hat ve Bluetooth LE. Ekrandaki telefon da kartını Bluetooth’la bulur.
+- Kartlar birbiriyle konuşur: I2C, SPI, seri hat, Bluetooth LE ve ESP-NOW. Ekrandaki telefon da kartını Bluetooth’la bulur.
 - Pico’nun PIO’su ve ESP32’nin RMT’si çalışır.
 - Dijital ses (I2S): MAX98357A’ya gönderilen sesi bilgisayarının hoparlöründen duyarsın, INMP441 ve kartların üstündeki mikrofonlar da çalışır. `ESP_I2S.h`, `driver/i2s.h`, Pico’nun `I2S.h`’si, `PDM.h` ve MicroPython’da `machine.I2S`.
 - BBC micro:bit V2 kendi MicroPython’uyla çalışır: `from microbit import *`, 25 ışık, düğmeler, hareket, pusula, mikrofon, hoparlör ve kartlar arası radyo.
@@ -37,7 +37,7 @@
 - Arduino and MicroPython programs run inside of the drawing, and lights, displays, motors and sensors answer.
 - Displays that are part of a board work too: M5StickC, LilyGO T-Display, Heltec LoRa, Feather TFT, the “cheap yellow display”, MacroPad. So do their cameras and card slots: a camera sees a drawn scene, your own picture or what the camera of the computer sees, and the phone on the screen shows its live pictures.
 - Raspberry Pi 1 to 5 and Zero run Python 3 programs: `gpiozero`, `RPi.GPIO`, a small web page with Flask. This has not been compared with a real Raspberry Pi yet.
-- Boards talk to each other over I2C, SPI, serial lines and Bluetooth LE. The phone on the screen finds your board over Bluetooth too.
+- Boards talk to each other over I2C, SPI, serial lines, Bluetooth LE and ESP-NOW. The phone on the screen finds your board over Bluetooth too.
 - The PIO of a Pico and the RMT of an ESP32 work.
 - Digital sound (I2S): you hear what a program sends to a MAX98357A on the speakers of your computer, and the INMP441 and the microphones on boards work too. With `ESP_I2S.h`, `driver/i2s.h`, the `I2S.h` of the Pico, `PDM.h`, and `machine.I2S` in MicroPython.
 - The BBC micro:bit V2 runs its own MicroPython: `from microbit import *`, the 25 lights, buttons, motion, compass, microphone, speaker and radio between boards.
