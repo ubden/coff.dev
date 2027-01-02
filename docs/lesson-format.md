@@ -69,7 +69,7 @@ A list of moments, one after the other, without switching off in between. Each o
 | `lit` | `true`, `false` or a color such as `"#ff0000"`. An LED goes by its part, `led`; one of several by its name too, `rgb.R` or `strip.0`. A light on a module or a board that follows a pin goes by that pin: `relay.IN1`, `uno.D13`. The lights of a [micro:bit](microbit.md) go by row and column: `board.0,4` |
 | `volts`, `milliamps` | At a pin, as `[from, to]`. The mean of the last 20 ms |
 | `hertz` | How often the voltage at a pin goes up and down |
-| `reads` | What can be read off the edges at a pin of a fast line, as with an oscilloscope: `{ "uno.A4": "START 0x27 W ACK" }`, or several texts in this order. I2C and SPI at the data line, serial lines at TX, one-wire and NeoPixel lines at the pin of the board. Only the last messages are kept |
+| `reads` | What can be read off the edges at a pin of a fast line, as with an oscilloscope: `{ "uno.A4": "START 0x27 W ACK" }`, or several texts in this order. I2C and SPI at the data line, serial lines at TX, one-wire, DHT and NeoPixel lines at the pin of the board. Only the last messages are kept |
 | `climbs` | Microseconds in which an I2C or one-wire line climbs from 30 to 70 percent of its height, as `[from, to]` |
 | `lasts` | Hours that a battery lasts with the mean current so far, until it is empty or the board gives up, as `[from, to]` |
 | `degrees`, `rpm` | How a servo or step motor stands, how fast a motor turns |

@@ -1,5 +1,5 @@
 import '../style-messages.css';
-import type { Items, Project } from '@coff/project';
+import { climateOf, type Items, type Project } from '@coff/project';
 import type { Message } from '@coff/sketch';
 import { useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { namesOf } from '../names.ts';
@@ -14,7 +14,7 @@ import { useNumber } from './numbers.ts';
 const ROWS = 150;
 const SHORT = 12;
 
-const LEGEND = { i2c: M.legendI2c, spi: M.legendSpi, uart: M.legendUart, onewire: M.legendOnewire, lights: M.legendLights } as const;
+const LEGEND = { i2c: M.legendI2c, spi: M.legendSpi, uart: M.legendUart, onewire: M.legendOnewire, dht: M.legendDht, lights: M.legendLights } as const;
 const legendOf = ({ bus, mode = 0 }: Message) => (bus === 'spi' && (mode === 1 || mode === 2) ? M.legendSpiDown : LEGEND[bus]);
 
 /** Everything the boards and parts tell each other, and one message bit by bit. */
@@ -51,9 +51,11 @@ export function Messages({ run, project, items }: { run: Run; project: Project; 
   const gist = (m: Message) => {
     if (m.bus === 'i2c' && m.answer !== 0) return <em className="bad">{text(m.answer === 2 ? M.nobody : M.refused)}</em>;
     // Over one wire the board writes first, and then it may read.
-    const bytes = m.bus === 'onewire' ? [...m.sent, ...m.back] : m.asks ? m.back : m.sent;
-    if (!m.count) return <em>{text(m.bus === 'onewire' ? (m.slots?.some(([what]) => what === 'alone') ? M.nobody : M.search) : M.probe)}</em>;
+    const bytes = m.bus === 'onewire' || m.bus === 'dht' ? [...m.sent, ...m.back] : m.asks ? m.back : m.sent;
+    if (!m.count) return <em>{text(m.bus === 'onewire' ? (m.slots?.some(([what]) => what === 'alone') ? M.nobody : M.search) : m.bus === 'dht' ? M.nobody : M.probe)}</em>;
     if (!bytes.length) return <em>{amount(m.count)}</em>;
+    const air = m.bus === 'dht' ? climateOf(bytes) : undefined;
+    if (air) return <>{`${number(air.celsius)} °C, ${text(M.percent).replace('{}', number(air.wet))}`}</>;
     const words = m.bus === 'uart' ? wordsOf(bytes) : undefined;
     if (words) return <q>{words.trim()}</q>;
     return (

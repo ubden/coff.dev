@@ -4,7 +4,7 @@ import { bitOf, busyIn, drawn, endOf, overAt, shaped, type Drawn, type Drive, ty
 import type { Message } from './tap.ts';
 
 /** What carries a message: volts go up through a resistor only, or through the pin itself. */
-const OPEN: Readonly<Record<string, true>> = { SDA: true, SCL: true, DQ: true };
+const OPEN: Readonly<Record<string, true>> = { SDA: true, SCL: true, DQ: true, DATA: true };
 /** Messages with less than this many bytes are drawn once and kept. */
 const SMALL = 64;
 /** Milliseconds after which the circuit is asked again how it holds a line. */
@@ -122,7 +122,7 @@ export class FastLines {
     const key = `${from} ${line} ${end.join(' ')} ${bus}`;
     const known = this.drives.get(key);
     const now = performance.now();
-    const rests = bus === 'i2c' || bus === 'onewire' || bus === 'uart';
+    const rests = bus === 'i2c' || bus === 'onewire' || bus === 'dht' || bus === 'uart';
     if (known && now - known.at < FRESH) return rests && idle !== undefined && idle > 1 && known.drive.high !== idle ? { ...known, drive: { ...known.drive, high: idle } } : known;
     const { bench, high: of } = this.desk();
     const pull = bench.pull(...end);

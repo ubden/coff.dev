@@ -46,6 +46,7 @@ function exchange(m: Machine, pin: number, type: number): number[] | undefined {
   const sensors = (n: number) => world.bus.at(n).flatMap((c) => (c.device instanceof Dht && c.device.data === c.pin ? [c.device] : []));
   const [sensor] = sensors(pin);
   const bytes = sensor?.request() ?? [];
+  world.bus.humid?.(pin, bytes, 55);
   if (sensor && small(type) !== (sensor.model === 'dht11')) {
     const name = sensor.model.toUpperCase();
     world.note('dht type', `Bağlı olan sensör ${name}, program ise ${small(type) ? 'DHT11' : 'DHT22'} yazıyor. Türü ${name} yap.`, `The sensor is a ${name}, but the program says ${small(type) ? 'DHT11' : 'DHT22'}. Change the type to ${name}.`);

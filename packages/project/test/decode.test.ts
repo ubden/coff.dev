@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { abreast, baudOf, cut, findIn, lanesToRows, lanesToVcd, overTrack, readI2c, readLights, readOneWire, readSerial, readSpi, readVcd, Strip, toVcd, trackOf, type Bit, type Lane, type Recording } from '../src/index.ts';
+import { abreast, baudOf, climateOf, cut, findIn, lanesToRows, lanesToVcd, overTrack, readDht, readI2c, readLights, readOneWire, readSerial, readSpi, readVcd, Strip, toVcd, trackOf, type Bit, type Lane, type Recording } from '../src/index.ts';
 
 /** Levels one after the other, each for the same time. */
 const lane = (levels: string, step = 1e-6): [number, Bit][] => Array.from(levels, (c, i): [number, Bit] => [i * step, c === 'x' ? 2 : (Number(c) as Bit)]).filter(([, l], i, all) => !i || all[i - 1]![1] !== l);
@@ -43,6 +43,20 @@ describe('reading the lines', () => {
     expect(readSerial(line)).toMatchObject([{ kind: 'data', value: 0x41, label: "'A'" }]);
     expect(readSerial(lane('111' + '0000000000' + '11', bit), { baud: 115_200 })).toMatchObject([{ kind: 'wrong', label: 'STOP?' }]);
     expect(readSerial([[0, 1]])).toEqual([]);
+  });
+  it('a DHT11 with its sum, and one with a wrong bit', () => {
+    const wire = (bytes: number[]): Lane => {
+      const line: [number, Bit][] = [[0, 1], [1e-3, 0], [0.021, 1], [0.021_03, 0], [0.021_11, 1]];
+      let at = 0.021_19;
+      for (const byte of bytes) for (let k = 7; k >= 0; k--) line.push([at, 0], [at + 50e-6, 1]), (at += ((byte >> k) & 1 ? 120 : 77) * 1e-6);
+      return [...line, [at, 0], [at + 50e-6, 1]];
+    };
+    expect(readDht(wire([48, 0, 24, 0, 72])).map((f) => f.label)).toEqual(['START', 'RESPONSE', '30', '00', '18', '00', '48']);
+    expect(readDht(wire([48, 0, 25, 0, 72])).at(-1)).toMatchObject({ kind: 'wrong', label: 'SUM?' });
+    expect(climateOf([48, 0, 24, 0, 72])).toEqual({ wet: 48, celsius: 24 });
+    expect(climateOf([48, 0, 25, 0, 72])).toBeUndefined();
+    // A DHT22 counts tenths, and its highest bit means minus: 65.2 % at -10.1 degrees.
+    expect(climateOf([0x02, 0x8c, 0x80, 0x65, 0x73])).toEqual({ wet: 65.2, celsius: -10.1 });
   });
   it('one-wire and lights with bits that nobody knows', () => {
     const wire = (...lows: number[]): Lane => [[0, 1], ...lows.flatMap((low, i): [number, Bit][] => [[(i + 1) * 1e-3, 0], [(i + 1) * 1e-3 + low * 1e-6, 1]])];

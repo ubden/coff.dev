@@ -137,7 +137,7 @@ export class Eye {
   usual(channels: Asked['channels']): number | undefined {
     const m = this.said(channels, this.source.time);
     if (!m) return undefined;
-    const bit = m.bus === 'lights' ? 1.25e-6 : m.slots ? 70e-6 : 1 / (m.hertz ?? 1e5);
+    const bit = m.bus === 'lights' ? 1.25e-6 : m.slots ? 70e-6 : m.bus === 'dht' ? 1e-4 : 1 / (m.hertz ?? 1e5);
     const bits = (m.count + (m.bus === 'i2c' ? 1 : 0)) * (m.bus === 'i2c' ? 9 : 10);
     return Math.max(8, Math.min(BITS, bits)) * bit * 1.2;
   }

@@ -391,6 +391,7 @@ class Climate extends Instance {
     const sensors = (n: number) => world.bus.at(n).flatMap((c) => (c.device instanceof Dht && c.device.data === c.pin ? [c.device] : []));
     const [sensor] = sensors(line.n);
     const bytes = sensor?.request() ?? [];
+    world.bus.humid?.(line.n, bytes, 200);
     yield* wait(m.time + 250_000);
     if (!sensor) {
       const own = unheard(world.bus.at(line.n), 'DHT');

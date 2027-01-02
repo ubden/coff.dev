@@ -75,7 +75,7 @@ The steps follow each other, and the circuit goes on running between them:
 | `typed`, `pointer` | What a board that is a [keyboard or a mouse](keyboard.md) did to the computer: `"Hello"` stands on its page, `"Ctrl+C"` or `"Volume up"` was pressed since the last step; `{ "x": [700, 760], "y": [350, 370], "left": [1, 1], "wheel": [0, 0] }` on a screen of 1280 x 720 dots |
 | `lit` | `{ "led": true, "strip.0": "#ff0000" }` |
 | `volts`, `milliamps`, `hertz` | `{ "uno.D9": [least, most] }` |
-| `reads` | `{ "uno.A4": "START 0x27 W ACK" }`: what can be read off the edges of an I2C, SPI, serial, one-wire or NeoPixel line |
+| `reads` | `{ "uno.A4": "START 0x27 W ACK" }`: what can be read off the edges of an I2C, SPI, serial, one-wire, DHT or NeoPixel line |
 | `climbs` | `{ "uno.A4": [least, most] }`: microseconds in which a line with a pull-up resistor climbs from 30 to 70 percent |
 | `lasts` | `{ "battery": [least, most] }`: hours that a battery lasts with the mean current so far |
 | `degrees`, `rpm`, `sounds` | `{ "motor": [least, most] }`. `sounds` is in hertz; `false` stands for silence |

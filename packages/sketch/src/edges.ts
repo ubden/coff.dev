@@ -34,9 +34,11 @@ export interface Drawn {
 const LIGHT = { bit: 1.25e-6, short: 0.4e-6, long: 0.8e-6 };
 /** One-wire, in seconds: the recommended times of Analog Devices (application note 126). */
 const WIRE = { reset: 480e-6, waits: 30e-6, presence: 120e-6, short: 6e-6, long: 60e-6, held: 30e-6, bit: 70e-6, whole: 960e-6 };
+/** DHT11 and DHT22, in seconds: the pause after the board has let go, both halves of the answer, the gap before each bit, and how long a 0 and a 1 last (data sheet). */
+export const DHT = { waits: 30e-6, begins: 80e-6, gap: 50e-6, lasts: [27e-6, 70e-6] } as const;
 /** I2C: the data line changes a little after the clock has gone down. */
 const HOLDS = 3e-7;
-const BITS = { i2c: 9, spi: 8, uart: 10, onewire: 8, lights: 8 } as const;
+const BITS = { i2c: 9, spi: 8, uart: 10, onewire: 8, dht: 8, lights: 8 } as const;
 
 export const hexOf = (n: number): string => n.toString(16).toUpperCase().padStart(2, '0');
 const letterOf = (byte: number): string => (byte > 32 && byte < 127 ? `'${String.fromCharCode(byte)}'` : hexOf(byte));
@@ -55,6 +57,7 @@ export function overAt(m: Message): number {
     const [what, at] = m.slots.at(-1) ?? ['write 1', m.at];
     return at + (what === 'reset' || what === 'alone' ? WIRE.whole : WIRE.bit);
   }
+  if (m.bus === 'dht') return m.back.reduce((at, byte) => bitsOf(byte).reduce<number>((t, b) => t + DHT.gap + DHT.lasts[b as 0 | 1], at), m.at + DHT.waits + (m.back.length ? 2 * DHT.begins + DHT.gap : 0));
   const bit = bitOf(m);
   const [first, at] = m.later?.at(-1) ?? [0, m.at + (m.bus === 'i2c' ? 10 * bit : 0)];
   return at + (countOf(m) - first) * bitsIn(m) * bit + (m.bus === 'i2c' ? bit : 0);
@@ -83,8 +86,9 @@ function runsOf(m: Message): [first: number, end: number, at: number][] {
 /** The pieces of time in which a message moves its lines. */
 export function busyIn(m: Message): [from: number, to: number][] {
   const each = bitsIn(m) * bitOf(m);
-  const runs = m.slots ? [] : runsOf(m).map(([first, end, at]): [number, number] => [at, at + (end - first) * each]);
-  const pieces: [number, number][] = m.bus === 'i2c' ? [[m.at, m.at + 10 * bitOf(m)], ...runs, [overAt(m) - bitOf(m), overAt(m)]] : m.slots ? [[m.at, overAt(m)]] : runs;
+  const whole = m.slots !== undefined || m.bus === 'dht';
+  const runs = whole ? [] : runsOf(m).map(([first, end, at]): [number, number] => [at, at + (end - first) * each]);
+  const pieces: [number, number][] = m.bus === 'i2c' ? [[m.at, m.at + 10 * bitOf(m)], ...runs, [overAt(m) - bitOf(m), overAt(m)]] : whole ? [[m.at, overAt(m)]] : runs;
   // What lies together is one piece.
   const all: [number, number][] = [];
   for (const [from, to] of pieces) {
@@ -113,7 +117,7 @@ function* bytesIn(m: Message, from: number, to: number): Generator<[byte: number
  */
 export function drawn(m: Message, from = -Infinity, to = Infinity, next?: Message, before?: Message): Drawn {
   const pen = new Pen();
-  const draw = { i2c, spi, uart, onewire, lights }[m.bus];
+  const draw = { i2c, spi, uart, onewire, dht, lights }[m.bus];
   draw(pen, m, from, to, before);
   return { from: m.at, to: endOf(m, next), lines: pen.lines, marks: pen.marks };
 }
@@ -237,6 +241,30 @@ function onewire(pen: Pen, { slots = [], at: begin }: Message, from: number, to:
     if (at + WIRE.bit >= from && first <= to) pen.mark(first, at + WIRE.bit, 'data', hexOf(byte));
     bits = byte = 0;
   }
+}
+
+/** The sensor answers with 80 µs low and 80 µs high. Then each bit begins with 50 µs low, and how long the line is high after that says what it is. The largest bit comes first. */
+function dht(pen: Pen, { at: begin, back }: Message): void {
+  pen.to('DATA', begin, 1);
+  if (!back.length) return;
+  let at = begin + DHT.waits;
+  pen.to('DATA', at, 0);
+  pen.to('DATA', at + DHT.begins, 1);
+  pen.mark(at, at + 2 * DHT.begins, 'answer', 'RESPONSE', true);
+  at += 2 * DHT.begins;
+  for (const byte of back) {
+    const first = at;
+    for (const b of bitsOf(byte)) {
+      const next = at + DHT.gap + DHT.lasts[b as 0 | 1];
+      pen.to('DATA', at, 0);
+      pen.to('DATA', at + DHT.gap, 1);
+      pen.mark(at, next, 'bit', String(b));
+      at = next;
+    }
+    pen.mark(first, at, 'data', hexOf(byte));
+  }
+  pen.to('DATA', at, 0);
+  pen.to('DATA', at + DHT.gap, 1);
 }
 
 /** Every bit begins with 1: a short while for a 0, a long one for a 1. The largest bit comes first. */

@@ -17,6 +17,7 @@ export const LOGIC = {
   spi: t('SPI', 'SPI'),
   uart: t('Seri', 'Serial'),
   onewire: t('Tek kablo', 'One-wire'),
+  dht: t('DHT11, DHT22', 'DHT11, DHT22'),
   lights: t('NeoPixel', 'NeoPixel'),
   none: t('yok', 'none'),
   mode: t('Mod', 'Mode'),

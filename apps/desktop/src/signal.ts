@@ -34,6 +34,7 @@ export function signalOf(m: Message): Signal {
   if (m.bus === 'i2c') return i2c(m);
   if (m.bus === 'spi') return spi(m);
   if (m.bus === 'onewire') return oneWire(m);
+  if (m.bus === 'dht') return dht(m);
   if (m.bus === 'lights') return lights(m);
   return uart(m);
 }
@@ -148,6 +149,34 @@ function oneWire({ slots = [], count }: Message): Signal {
   // Two or three bits alone: that is how a board asks which parts are there.
   if (bits) marks.push({ from: first, to: x, kind: 'data', label: String(bits) });
   return { lines: [{ name: 'DATA', steps: line.steps }], marks, wide: x + 1, more: Math.max(0, count - drawn) };
+}
+
+/** The long 0 of the board, the answer, and the bits of the sensor: how long the line is at 1 says what each one is. */
+function dht({ back }: Message): Signal {
+  const line = new Wire(1);
+  const marks: Signal['marks'] = [{ from: 0.5, to: 3.5, kind: 'edge', label: 'START' }];
+  line.to(0.5, 0);
+  line.to(3.5, 1);
+  let x = 4;
+  marks.push({ from: x, to: x + 2, kind: 'answer', label: back.length ? 'ACK' : 'NACK', good: back.length > 0 });
+  if (back.length) {
+    line.to(x, 0);
+    line.to(x + 1, 1);
+  }
+  x += 2;
+  for (const byte of back) {
+    marks.push({ from: x, to: x + 8, kind: 'data', label: hex(byte) });
+    for (const b of bitsOf(byte)) {
+      line.to(x, 0);
+      line.to(x + (b ? 0.35 : 0.65), 1);
+      x++;
+    }
+  }
+  if (back.length) {
+    line.to(x, 0);
+    line.to(x + 0.5, 1);
+  }
+  return { lines: [{ name: 'DATA', steps: line.steps }], marks, wide: x + 1, more: 0 };
 }
 
 /** Each bit begins with a 1. A long one is a 1, a short one is a 0. */

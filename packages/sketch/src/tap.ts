@@ -15,7 +15,7 @@ export interface Message {
   n: number;
   /** Second at which it began. */
   at: number;
-  bus: 'i2c' | 'spi' | 'uart' | 'onewire' | 'lights';
+  bus: 'i2c' | 'spi' | 'uart' | 'onewire' | 'dht' | 'lights';
   /** Who speaks: the board, or the part that sends over a serial line. */
   from: string;
   /** Pins of the speaker by what they carry, for example SDA: A4. */

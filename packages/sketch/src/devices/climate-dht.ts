@@ -1,4 +1,5 @@
 import type { PinHand } from '@coff/project';
+import { DHT } from '../edges.ts';
 import { Device, pinWith } from './device.ts';
 
 /** What each of the two sensors can do, from its data sheet. `start`: seconds the board has to hold the wire low. */
@@ -6,12 +7,6 @@ const KINDS = {
   dht11: { celsius: [0, 50], humidity: [20, 90], pause: 1, start: 18e-3 },
   dht22: { celsius: [-40, 80], humidity: [0, 100], pause: 2, start: 1e-3 },
 } as const;
-
-/** Seconds in its answer, from the data sheet: the pause before it, the start, the gap before each bit, and how long a 0 and a 1 last. */
-const WAITS = 30e-6;
-const BEGINS = 80e-6;
-const GAP = 50e-6;
-const LASTS = [27e-6, 70e-6] as const;
 
 const within = (value: number, [low, high]: readonly [number, number]): number => Math.max(low, Math.min(high, value));
 
@@ -42,14 +37,14 @@ export class Dht extends Device {
   /** The answer as it comes over the wire, for programs that measure the pulses themselves. */
   private speak(): void {
     const steps: [number, PinHand | undefined][] = [];
-    let at = WAITS;
+    let at: number = DHT.waits;
     const pulse = (low: number, high: number) => {
       steps.push([at, 'low'], [at + low, undefined]);
       at += low + high;
     };
-    pulse(BEGINS, BEGINS);
-    for (const byte of this.measure()) for (let bit = 7; bit >= 0; bit--) pulse(GAP, LASTS[((byte >> bit) & 1) as 0 | 1]);
-    pulse(GAP, 0);
+    pulse(DHT.begins, DHT.begins);
+    for (const byte of this.measure()) for (let bit = 7; bit >= 0; bit--) pulse(DHT.gap, DHT.lasts[((byte >> bit) & 1) as 0 | 1]);
+    pulse(DHT.gap, 0);
     this.site.play(this.data, steps);
   }
 

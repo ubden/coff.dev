@@ -2,6 +2,7 @@ import { chipsAboard, colorLight, limitOf, propOf, titleOf, type Item, type Prop
 import { isFlat, isPulse, nameOf, type Bench, type End, type OwnPins, type Picture, type PinHand, type Placed, type Swing } from '@coff/project';
 import type { Board } from './board.ts';
 import { Canvas, pinWith, type Contact, type Device, type Site } from './devices/device.ts';
+import { Dht } from './devices/climate-dht.ts';
 import { kindOf } from './devices/index.ts';
 import { OwnChip, sameInside, without } from './devices/own.ts';
 import { SdCard } from './devices/store-card.ts';
@@ -50,6 +51,8 @@ export interface Bus {
   stays?(): void;
   /** One-wire: a signal that began so many microseconds ago. */
   slot?(pin: number, what: Slot, lasts: number): void;
+  /** DHT11 and DHT22: the board let go of the line so many microseconds ago, and these bytes came back. None: nobody answered. */
+  humid?(pin: number, bytes: readonly number[], ago: number): void;
   /** Lights with a chip in each of them: the bytes go as long and short pulses, 800 000 in a second. */
   shines?(pin: number, bytes: ArrayLike<number>): void;
   /** I2C: another board can call this program from now on. Undefined: not any more. */
@@ -971,6 +974,12 @@ export class Lines implements Bus {
     if (!tap) return;
     const head = this.head('onewire', { DQ: pin }, [...new Set(this.reach(pin).filter((c) => c.pin === pinWith(c.device.site.item, '1-Wire')?.id).map((c) => c.device.site.uid))], undefined);
     tap.slot({ ...head, at: head.at - lasts / 1e6 }, what, lasts / 1e6);
+  }
+  humid(pin: number, bytes: readonly number[], ago: number): void {
+    const { tap } = this.wiring;
+    if (!tap) return;
+    const head = this.head('dht', { DATA: pin }, this.reach(pin).filter((c) => c.device instanceof Dht && c.device.data === c.pin).map((c) => c.device.site.uid), undefined);
+    tap.note({ ...head, at: head.at - ago / 1e6 }, [], bytes);
   }
   shines(pin: number, bytes: ArrayLike<number>): void {
     this.wiring.tap?.note(this.head('lights', { DIN: pin }, [...new Set(this.reach(pin).map((c) => c.device.site.uid))], 8e5), bytes);

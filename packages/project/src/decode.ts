@@ -5,7 +5,7 @@ export type Bit = 0 | 1 | 2;
 /** A line of a logic analyzer: from each moment on it is at this level. The first one says how it begins. */
 export type Lane = readonly (readonly [at: number, level: Bit])[];
 
-export const PROTOCOLS = ['i2c', 'spi', 'uart', 'onewire', 'lights'] as const;
+export const PROTOCOLS = ['i2c', 'spi', 'uart', 'onewire', 'dht', 'lights'] as const;
 export type Protocol = (typeof PROTOCOLS)[number];
 
 export interface Found {
@@ -213,6 +213,56 @@ export function readOneWire(line: Lane): Found[] {
     }
   }
   return found;
+}
+
+/**
+ * DHT11 and DHT22: the board holds the line low for a millisecond or longer, the sensor answers with 80 µs low and 80 µs
+ * high, and then come 40 bits. Each one begins with 50 µs low. High for 27 µs is a 0, for 70 µs a 1. The fifth byte is the sum of the others.
+ */
+export function readDht(line: Lane): Found[] {
+  const found: Found[] = [];
+  let bits: Bit[] = [];
+  let began = 0;
+  let bytes: (number | undefined)[] | undefined;
+  for (let i = 1; i < line.length && found.length < MOST; i++) {
+    const [at, level] = line[i]!;
+    if (level !== 0) continue;
+    const [up, down] = [line[i + 1]?.[0], line[i + 2]?.[0]];
+    if (up === undefined) break;
+    if (up - at >= 800e-6) {
+      found.push({ from: at, to: up, kind: 'edge', label: 'START' });
+      bytes = undefined;
+      continue;
+    }
+    if (down === undefined) break;
+    const [low, high] = [up - at, down - up];
+    if (low >= 65e-6 && high >= 60e-6) {
+      found.push({ from: at, to: down, kind: 'answer', label: 'RESPONSE', good: true });
+      [bits, bytes] = [[], []];
+      continue;
+    }
+    if (!bytes) continue;
+    if (!bits.length) began = at;
+    bits.push(line[i + 1]![1] === 2 ? 2 : high > 48e-6 ? 1 : 0);
+    if (bits.length < 8) continue;
+    const value = byteOf(bits);
+    const sum = bytes.length === 4 && !bytes.includes(undefined) ? bytes.reduce<number>((all, b) => all + b!, 0) & 255 : undefined;
+    const wrong = sum !== undefined && value !== undefined && value !== sum;
+    found.push({ from: began, to: down, kind: wrong ? 'wrong' : 'data', label: value === undefined ? '?' : wrong ? 'SUM?' : hexByte(value), ...(value !== undefined && { value }) });
+    bytes.push(value);
+    bits = [];
+    if (bytes.length === 5) bytes = undefined;
+  }
+  return found;
+}
+
+/** Percent and degrees in the bytes of a DHT. The first one of a DHT22 is 3 at most, since it counts tenths, and a DHT11 begins at 20 %. */
+export function climateOf(bytes: readonly number[]): { wet: number; celsius: number } | undefined {
+  if (bytes.length !== 5) return undefined;
+  const [a, b, c, d, sum] = bytes as [number, number, number, number, number];
+  if (((a + b + c + d) & 255) !== sum) return undefined;
+  if (a > 3) return { wet: a + b / 10, celsius: (c + (d & 15) / 10) * (d & 0x80 ? -1 : 1) };
+  return { wet: (a * 256 + b) / 10, celsius: (((c & 0x7f) * 256 + d) / 10) * (c & 0x80 ? -1 : 1) };
 }
 
 /** Data sheet of the WS2812B: 0.4 µs high is a 0, 0.8 µs a 1, and a pause of 50 µs or more ends the picture. */

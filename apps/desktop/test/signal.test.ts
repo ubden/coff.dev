@@ -69,6 +69,14 @@ describe('messages as they look on the wires', () => {
     expect(signalOf(message({ bus: 'onewire', count: 0, slots: [['alone', 0]] })).marks.at(-1)).toMatchObject({ label: 'NACK', good: false });
   });
 
+  it('a DHT: the long 0 of the board, the answer, and bits that are long or short at 1', () => {
+    const s = signalOf(message({ bus: 'dht', back: [0x01, 0xe0, 0x00, 0xeb, 0xcc], count: 5 }));
+    expect(s.marks.map((m) => m.label)).toEqual(['START', 'ACK', '01', 'E0', '00', 'EB', 'CC']);
+    const [data] = s.marks.filter((m) => m.kind === 'data');
+    expect(Array.from({ length: 16 }, (_, i) => at(s, 'DATA', data!.from + i + 0.5)).join('')).toBe('0000000111100000');
+    expect(signalOf(message({ bus: 'dht', count: 0 })).marks.at(-1)).toMatchObject({ label: 'NACK', good: false });
+  });
+
   it('lights: a long 1 is a 1, a short one is a 0', () => {
     const s = signalOf(message({ bus: 'lights', sent: [0x80, 0x01, 0xff] }));
     expect(Array.from({ length: 16 }, (_, i) => at(s, 'DIN', 1.5 + i)).join('')).toBe('1000000000000001');

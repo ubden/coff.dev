@@ -1,7 +1,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import type { Item, PropValues } from '@coff/catalog';
-import { baudOf, Bench, cut, measureOf, pinKey, readI2c, readLights, readOneWire, readSerial, readSpi, trackOf, voltsAt, type End, type Found, type Project } from '@coff/project';
+import { baudOf, Bench, climateOf, cut, measureOf, pinKey, readDht, readI2c, readLights, readOneWire, readSerial, readSpi, trackOf, voltsAt, type End, type Found, type Project } from '@coff/project';
 import { describe, expect, it } from 'vitest';
 import { build, drawn, FastLines, Format, Rig, shaped, Tap, type Message } from '../src/index.ts';
 
@@ -167,6 +167,37 @@ void loop() {}`;
     expect(found.slice(0, 2).map((f) => f.label)).toEqual(['RESET', 'PRESENCE']);
     // 85 °C stands in the sensor after the power came: 0x0550.
     expect(said(found)).toBe('+ CC BE 50 05');
+  });
+  const WET = { s: { item: 'generic/dht22-module', to: { '+': 'b.5V', '-': 'b.GND1', out: 'b.D2' } } };
+  it('a DHT22 that a library asks: the answer, 40 bits and their sum', () => {
+    const code = `#include <DHT.h>
+DHT dht(2, DHT22);
+void setup() { dht.begin(); dht.readTemperature(); }
+void loop() {}`;
+    const { track, tap } = scope({ b: { item: UNO, code }, ...WET }, [['b', 'D2']], 1.2);
+    expect(tap.messages).toHaveLength(1);
+    const { back } = tap.messages[0]!;
+    expect(tap.messages[0]).toMatchObject({ bus: 'dht', from: 'b', to: ['s'], pins: { DATA: 'D2' }, sent: [], count: 5 });
+    // The long 0 of the board is no message: the circuit itself shows it.
+    const found = readDht(track(0));
+    expect(found.slice(0, 2).map((f) => f.label)).toEqual(['START', 'RESPONSE']);
+    expect(found.slice(2).map((f) => f.value)).toEqual(back);
+    expect(climateOf(back)).toEqual({ wet: expect.any(Number), celsius: expect.any(Number) });
+  });
+  it('a DHT22 whose pulses the program measures by itself makes the same bits', () => {
+    const code = `void setup() {
+  Serial.begin(9600);
+  pinMode(2, OUTPUT); digitalWrite(2, LOW); delay(2);
+  pinMode(2, INPUT_PULLUP);
+  while (digitalRead(2)) {}
+  delay(10);
+}
+void loop() {}`;
+    const { track, tap } = scope({ b: { item: UNO, code }, ...WET }, [['b', 'D2']], 0.02);
+    expect(tap.messages).toHaveLength(0);
+    const found = readDht(track(0));
+    expect(found.slice(0, 2).map((f) => f.label)).toEqual(['START', 'RESPONSE']);
+    expect(climateOf(found.slice(2).map((f) => f.value!))).toBeDefined();
   });
   it('lights: 0.4 µs for a 0 and 0.8 µs for a 1', () => {
     const code = `#include <Adafruit_NeoPixel.h>
