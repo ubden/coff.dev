@@ -37,9 +37,12 @@ export const languageOf = (item: Pick<Item, 'kind' | 'chip'> | undefined, langua
 const TAKEN = /^(con|prn|aux|nul|com\d|lpt\d)(\.|$)/i;
 const PART = /^[\p{L}\p{N}_][\p{L}\p{M}\p{N}_.+()@ -]*$/u;
 
+/** Folders that tools make for themselves. Nothing in them belongs to a project. */
+export const MADE_BY_TOOLS = /^(node_modules|build|__pycache__)$/i;
+
 /** A name that every computer accepts and that stays inside of its folder. */
-export const isPath = (name: unknown): name is string =>
-  typeof name === 'string' && name.split('/').length <= FILE_ROOM.depth && name.split('/').every((p) => p.length <= FILE_ROOM.letters && PART.test(p) && !/[. ]$/.test(p) && !TAKEN.test(p));
+export const isPath = (name: unknown, depth: number = FILE_ROOM.depth): name is string =>
+  typeof name === 'string' && name.split('/').length <= depth && name.split('/').every((p) => p.length <= FILE_ROOM.letters && PART.test(p) && !/[. ]$/.test(p) && !TAKEN.test(p));
 
 export type FileKind = 'sketch' | 'source' | 'header' | 'python' | 'assembly' | 'other';
 export const kindOf = (name: string): FileKind => (/\.(ino|pde)$/i.test(name) ? 'sketch' : /\.(cpp|c)$/i.test(name) ? 'source' : /\.(h|hh|hpp|tpp|ipp)$/i.test(name) ? 'header' : /\.py$/i.test(name) ? 'python' : /\.(s|asm|inc)$/i.test(name) ? 'assembly' : 'other');
@@ -55,6 +58,8 @@ export function wrongName(name: string, language: string | undefined, others: re
   if (!name) return { tr: 'Dosyanın bir adı olmalı.', en: 'The file needs a name.' };
   if (name.split('/').some((p) => TAKEN.test(p))) return { tr: 'Windows bu adı kendine ayırır. Başka bir ad seç.', en: 'Windows keeps this name for itself. Choose another one.' };
   const parts = name.split('/');
+  const tools = parts.slice(0, -1).find((p) => MADE_BY_TOOLS.test(p));
+  if (tools) return { tr: `"${tools}" klasörünü başka araçlar kendileri için açar. Başka bir klasör adı seç.`, en: `Other tools make the folder "${tools}" for themselves. Choose another name for the folder.` };
   if (parts.length > FILE_ROOM.depth) return { tr: `En çok ${FILE_ROOM.depth - 1} klasör iç içe olabilir.`, en: `Folders can be at most ${FILE_ROOM.depth - 1} deep.` };
   if (parts.some((p) => p.length > FILE_ROOM.letters)) return { tr: `Bu ad çok uzun. En çok ${FILE_ROOM.letters} harf olabilir.`, en: `This name is too long. It can have up to ${FILE_ROOM.letters} letters.` };
   if (!isPath(name)) return { tr: 'Bu ad olmaz. Harf, rakam, nokta, alt çizgi ve kısa çizgi kullan. Ad harf, rakam ya da alt çizgiyle başlar.', en: 'This name does not work. Use letters, digits, points, underscores and dashes. It starts with a letter, a digit or an underscore.' };

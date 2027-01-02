@@ -128,6 +128,7 @@ Coff.dev looks for new versions by itself, shows what is new and installs them w
 - **Take it with you** as PNG, SVG, PDF or a page that opens in every browser, with the programs, a parts list and a wiring table. With a recording in it, the lights, displays and motors move in the page too.
 - **To and from other places.** Projects of Wokwi open with their programs, libraries and tests, and yours can be saved as one. A project on GitHub opens by its address. The files of a memory card stay with the project, or come and go as a card image (`.img`).
 - **A folder for git.** Save a project as [plain files](docs/project-format.md): the circuit, each program and each library for itself.
+- **In VS Code.** The [extension](docs/vscode.md) opens a circuit next to your program and lists the mistakes with the others.
 - **Without a window.** [Run and test circuits in a terminal or on GitHub](docs/command-line.md), or let Claude Code or Codex build and run them for you.
 
 <img src="docs/images/boards.webp" alt="40 of the boards in the catalogue">
@@ -172,6 +173,7 @@ Then open the address it shows. For the program in its own window see [docs/rele
 | Path | Contents |
 |---|---|
 | `apps/desktop/` | The interface, and in `src-tauri/` the window around it |
+| `apps/vscode/` | The [extension for VS Code](docs/vscode.md) |
 | `packages/catalog/` | Item format, drawing, checks for items, fault search |
 | `packages/project/` | Circuits: nets, wiring rules, power budget, examples, kits |
 | `packages/sketch/` | Arduino, MicroPython and Python 3 programs: reads them, runs them in the circuit |

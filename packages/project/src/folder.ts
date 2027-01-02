@@ -1,5 +1,5 @@
 import type { Item, Text } from '@coff/catalog';
-import { byFileName, FILE_ROOM, isPath, kindOf, languageOf, mainOf, withFiles, type OwnLibrary, type ProgramFile } from './files.ts';
+import { byFileName, FILE_ROOM, isPath, kindOf, languageOf, MADE_BY_TOOLS, mainOf, withFiles, type OwnLibrary, type ProgramFile } from './files.ts';
 import { BrokenChip, isChipName, type ChipFiles } from './own-form.ts';
 import { isModelChip } from './spice-item.ts';
 import { readProject, writeProject, type Placed, type Project } from './project.ts';
@@ -26,13 +26,26 @@ type CircuitFile = Omit<Project, 'items'> & { items: InFolder[]; saved?: string[
 export const plain = (name: string): string =>
   name.replace(/ı/g, 'i').normalize('NFD').replace(/\p{M}/gu, '').replace(/[^A-Za-z0-9_]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40).replace(/-+$/, '');
 
-/** Names of the folders for the programs of the boards, by uid. */
-export function programFolders(project: Project): Map<string, string> {
+/** Where the programs of a circuit lie, by the uid of the board. `main` is empty when there is none in the folder. */
+export type Places = ReadonlyMap<string, { folder: string; main: string; language?: Placed['language'] }>;
+
+/** Names of the folders for the programs of the boards, by uid. Those in `places` stay. `others`: names that lie there already and have nothing to do with the circuit. */
+export function programFolders(project: Project, places: Places = new Map(), others: readonly string[] = []): Map<string, string> {
   const out = new Map<string, string>();
-  const taken = new Set([LIBRARIES, CHIPS]);
-  for (const p of project.items) {
-    if (p.code === undefined && !p.files?.length) continue;
-    const name = plain(p.name ?? '') || plain(p.item.split('/').at(-1)!) || plain(p.uid) || 'board';
+  const taken = new Set([LIBRARIES, CHIPS, ...others.map((o) => o.toLowerCase())]);
+  const runs = project.items.filter((p) => p.code !== undefined || p.files?.length);
+  for (const { uid, language, files } of runs) {
+    const { folder: was, main } = places.get(uid) ?? {};
+    if (was === undefined || taken.has(was.toLowerCase())) continue;
+    // A Python program becomes a sketch. In its folder there is a file already that has the name of the new one.
+    if (!language && kindOf(main!) === 'python' && files?.some((f) => f.name.toLowerCase() === `${was}.ino`.toLowerCase())) continue;
+    taken.add(was.toLowerCase());
+    out.set(uid, was);
+  }
+  for (const p of runs) {
+    if (out.has(p.uid)) continue;
+    // Somebody may call a board "COM3" or "build", and no folder can have that name.
+    const name = [p.name ?? '', p.item.split('/').at(-1)!, p.uid].map(plain).find((n) => belongsToProject(`${n}/x`)) ?? 'board';
     let free = name;
     // The program gets the name of the folder, so no other file in it may have that.
     for (let n = 2; taken.has(free.toLowerCase()) || p.files?.some((f) => f.name.toLowerCase() === `${free}.ino`.toLowerCase()); n++) free = `${name}-${n}`;
@@ -42,10 +55,48 @@ export function programFolders(project: Project): Map<string, string> {
   return out;
 }
 
-/** All files of the folder, by their names. `itemOf` finds the items: a Raspberry Pi takes Python without saying so. */
-export function toFolder(project: Project, itemOf: (id: string) => Item | undefined = () => undefined): Map<string, string> {
+/** What belongs to a circuit that lies in a folder. Nothing when the text is no circuit right now. */
+export interface Around {
+  /** Folders of the programs. */
+  programs: string[];
+  /** All folders that belong to it, with everything below them. */
+  folders: string[];
+  /** Names that a file next to the circuit may have. */
+  beside: string[];
+  /** Files that were written with it the last time. */
+  saved: string[];
+}
+
+export function aroundCircuit(circuit: string): Around {
+  let items: { uid?: unknown; folder?: unknown; code?: unknown }[] = [];
+  let saved: unknown;
+  try {
+    const data = JSON.parse(circuit) as { items?: typeof items; saved?: unknown } | null;
+    if (!Array.isArray(data?.items)) return { programs: [], folders: [], beside: [], saved: [] };
+    items = data.items.filter((p) => typeof p === 'object' && p !== null);
+    saved = data.saved;
+  } catch {
+    return { programs: [], folders: [], beside: [], saved: [] };
+  }
+  const own = items.flatMap(({ folder }) => (isPath(folder) && !folder.includes('/') ? [folder] : []));
+  const lost = items.flatMap(({ uid, folder, code }) => (folder === undefined && code === undefined ? [`${uid as string}.ino`, `${uid as string}.py`] : []));
+  return { programs: [...new Set(own)], folders: [...new Set([...own, LIBRARIES, CHIPS])], beside: lost.filter((name) => isPath(name) && !name.includes('/')), saved: Array.isArray(saved) ? saved.filter((f) => belongsToProject(f)) : [] };
+}
+
+/** The name of the program of a board in its folder. */
+export function programName(p: Placed, folder: string, itemOf: (id: string) => Item | undefined, places: Places = new Map()): string {
+  const language = languageOf(itemOf(p.item), p.language);
+  if (language !== 'arduino') return mainOf(language);
+  const was = places.get(p.uid);
+  // Python for a board that this version does not know, and nobody said in which language the program is.
+  const kept = was?.folder === folder && (kindOf(was.main) === 'sketch' || (kindOf(was.main) === 'python' && was.language === p.language));
+  return kept && !p.files?.some((f) => f.name.toLowerCase() === was.main.toLowerCase()) ? was.main : `${folder}.ino`;
+}
+
+/** All files of the folder, by their names. `itemOf` finds the items: a Raspberry Pi takes Python without saying so. `places`: programs that lie somewhere already stay there. `others`: see `programFolders`. */
+export function toFolder(project: Project, itemOf: (id: string) => Item | undefined = () => undefined, places: Places = new Map(), others: readonly string[] = []): Map<string, string> {
   const files = new Map<string, string>();
-  const folders = programFolders(project);
+  const folders = programFolders(project, places, others);
   const { libraries = [], chips, ...rest } = project;
   const pictures = Object.fromEntries(Object.entries(chips ?? {}).flatMap(([name, { picture }]) => [[name, picture === undefined ? {} : { picture }]]));
   const items = project.items.map((p): InFolder => {
@@ -57,8 +108,7 @@ export function toFolder(project: Project, itemOf: (id: string) => Item | undefi
   for (const p of project.items) {
     const folder = folders.get(p.uid);
     if (folder === undefined) continue;
-    const language = languageOf(itemOf(p.item), p.language);
-    files.set(`${folder}/${language === 'arduino' ? `${folder}.ino` : mainOf(language)}`, p.code ?? '');
+    files.set(`${folder}/${programName(p, folder, itemOf, places)}`, p.code ?? '');
     for (const f of p.files ?? []) files.set(`${folder}/${f.name}`, f.text);
   }
   for (const l of libraries) for (const f of l.files) files.set(`${LIBRARIES}/${l.name}/${f.name}`, f.text);
@@ -74,12 +124,12 @@ export function toFolder(project: Project, itemOf: (id: string) => Item | undefi
 /** Files that an earlier save put into the folder and that do not belong to the project any more. `before`: the text of the circuit that lies there. */
 export function goneFiles(before: string, now: ReadonlyMap<string, string>): string[] {
   try {
-    const { saved, items } = JSON.parse(before) as { saved?: unknown; items?: { folder?: unknown }[] };
+    const { programs, saved } = aroundCircuit(before);
     // Many disks take Lamp.h and lamp.h for the same file.
     const kept = new Set([...now.keys()].map((f) => f.toLowerCase()));
     // A list from somebody else may name files that were never a part of the project.
-    const ours = new Set<unknown>([LIBRARIES, CHIPS, ...(items ?? []).map((p) => p?.folder)]);
-    return Array.isArray(saved) ? saved.filter((f): f is string => isPath(f) && f.includes('/') && ours.has(f.split('/')[0]) && !kept.has(f.toLowerCase())) : [];
+    const ours = (f: string) => programs.some((folder) => f.startsWith(`${folder}/`)) || /^libraries\/[^/]+\/./.test(f) || /^chips\/[^/]+\/(chip\.json|chip\.c|model\.lib)$/.test(f);
+    return saved.filter((f) => ours(f) && !kept.has(f.toLowerCase()));
   } catch {
     return [];
   }
@@ -88,8 +138,8 @@ export function goneFiles(before: string, now: ReadonlyMap<string, string>): str
 /** Is this the folder of a project, perhaps inside of another one? */
 export const isProjectFolder = (names: readonly string[]): boolean => names.some((n) => n === CIRCUIT_FILE || n.endsWith(`/${CIRCUIT_FILE}`));
 
-/** Which files of a folder or an archive are worth reading for a project. */
-export const belongsToProject = (name: string): boolean => isPath(name) && !/(^|\/)(node_modules|build|__pycache__)\//i.test(name);
+/** Which files of a folder or an archive are worth reading for a project. A file of a program may be as deep as any other, and its own folder stands in front of it. */
+export const belongsToProject = (name: unknown): name is string => isPath(name, FILE_ROOM.depth + 2) && !name.split('/').slice(0, -1).some((p) => MADE_BY_TOOLS.test(p));
 
 /** Those of the files that are text, and no longer than a program can be. */
 export const textsOf = (files: readonly Loose[]): ProgramFile[] =>
@@ -97,6 +147,34 @@ export const textsOf = (files: readonly Loose[]): ProgramFile[] =>
     const text = f.data.length <= FILE_ROOM.file * 3 ? textOf(f.data, kindOf(f.name) !== 'other' || f.name.endsWith('library.properties')) : undefined;
     return text === undefined || text.length > FILE_ROOM.file ? [] : [{ name: f.name, text: text.replace(/^\uFEFF/, '') }];
   });
+
+/** The program among the files of its folder. Somebody may have given the folder or the program another name since it was written. */
+function mainIn(folder: string, all: readonly ProgramFile[], language: Placed['language']): ProgramFile | undefined {
+  const sketches = all.filter((f) => kindOf(f.name) === 'sketch' && !f.name.includes('/')).sort(byFileName);
+  return (language ? undefined : (sketches.find((f) => f.name === `${folder}.ino`) ?? sketches[0])) ?? all.find((f) => f.name === mainOf(language ?? 'python'));
+}
+
+/** Where the programs of this circuit lie now. `files`: those of its folder, the circuit among them. */
+export const placesIn = (files: Named): Places => new Map([...programsIn(files)].map(([uid, { main, ...place }]) => [uid, { ...place, main: main ?? '' }]));
+
+/** Names of the programs that the circuit speaks of and that are not there. */
+export const lostPrograms = (files: Named): string[] => [...programsIn(files).values()].flatMap(({ folder, main, language }) => (main === undefined ? [`${folder}/${language ? mainOf(language) : `${folder}.ino`}`] : []));
+
+type Named = readonly (readonly [name: string, text: string])[];
+function programsIn(files: Named): Map<string, { folder: string; main: string | undefined; language: Placed['language'] }> {
+  const out: ReturnType<typeof programsIn> = new Map();
+  try {
+    const { items } = JSON.parse(files.find(([name]) => name === CIRCUIT_FILE)?.[1] ?? '') as CircuitFile;
+    for (const { uid, folder, language } of items) {
+      if (!isPath(folder) || folder.includes('/')) continue;
+      const main = mainIn(folder, files.flatMap(([name, text]) => (name.startsWith(`${folder}/`) ? [{ name: name.slice(folder.length + 1), text }] : [])), language);
+      out.set(uid, { folder, main: main?.name, language });
+    }
+  } catch {
+    // No circuit, no places.
+  }
+  return out;
+}
 
 /** Reads such a folder. Throws an Error when it has no circuit or something in it is broken. */
 export function fromFolder(loose: readonly Loose[], broken?: Text[]): Project {
@@ -115,10 +193,10 @@ export function fromFolder(loose: readonly Loose[], broken?: Text[]): Project {
     const { folder, ...placed } = p;
     if (!isPath(folder) || folder.includes('/')) throw new Error('structure');
     const all = below(folder);
-    const sketches = all.filter((f) => kindOf(f.name) === 'sketch' && !f.name.includes('/')).sort(byFileName);
-    // Somebody may have given the folder or its program another name since then.
-    const main = (p.language ? undefined : (sketches.find((f) => f.name === `${folder}.ino`) ?? sketches[0])) ?? all.find((f) => f.name === mainOf(p.language ?? 'python'));
-    return withFiles({ ...placed, code: main?.text ?? '' }, all.filter((f) => f !== main));
+    const main = mainIn(folder, all, p.language);
+    // Python that somebody wrote there by hand, without saying so in the circuit. A Raspberry Pi has no other language.
+    const python = !p.language && main && kindOf(main.name) === 'python' && !/^raspberry-pi\/(?!pico)/.test(p.item);
+    return withFiles({ ...placed, ...(python && { language: 'python' as const }), code: main?.text ?? '' }, all.filter((f) => f !== main));
   });
   const names = [...new Set(files.flatMap((f) => (f.name.startsWith(`${LIBRARIES}/`) && f.name.split('/').length > 2 ? [f.name.split('/')[1]!] : [])))].sort();
   const libraries = names.map((name): OwnLibrary => {

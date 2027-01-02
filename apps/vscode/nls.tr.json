@@ -1,0 +1,5 @@
+{
+  "description": "Arduino, ESP32, Pico, micro:bit ve Raspberry Pi ile devre çiz, programını kart olmadan üstünde çalıştır",
+  "new": "Yeni devre",
+  "inside": "Devrenin penceresine bırakılır"
+}

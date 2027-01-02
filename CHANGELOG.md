@@ -24,6 +24,7 @@
 - Çalışan devreyi kaydet, oynat, paylaştığın sayfanın içine koy. Hafıza kartındaki dosyalar projeyle birlikte gider.
 - 865 örnek ve 17 kit: ekranlar, robotlar, taret, konveyör, WiFi.
 - Masaya modem koy, kendi WiFi ağını kur. Ağ penceresinde her paketi oku ve Wireshark için kaydet. Yolu açarsan programın gerçek internete çıkar; kurulan program kartının sayfasını kendi tarayıcında gösterir, evindeki WLED, Tasmota ve ESPHome cihazlarını da okur. Gerçek cihazlarla henüz denenmedi.
+- VS Code eklentisi: devreyi programının yanında aç, `.ino` dosyanı VS Code’da yaz. Kablolarla uyuşmayan satırlar Sorunlar listesine düşer.
 - Devreleri terminalde ya da GitHub’da çalıştırıp sına. Claude Code ya da Codex de Coff.dev ile devre kurup çalıştırabilir.
 - İstersen masanın yanında bir yapay zekâ: devre kurar, hatayı bulur, alıştırma verir, program yazarken devamını gri yazıyla önerir. Kendi anahtarınla ya da bilgisayarındaki bir modelle çalışır; sen açana kadar kapalıdır. Henüz gerçek hizmetlerle denenmedi.
 - Kendi kartını USB ile bağla, yazdıklarını terminalde oku. Henüz gerçek kartta denenmedi.
@@ -55,6 +56,7 @@
 - Record the running circuit, play it back and put it into the page that you hand on. The files of a memory card travel with the project.
 - 865 examples and 17 kits: displays, robots, a turret, a conveyor belt, WiFi.
 - Put a router on the desk and build a WiFi network of your own. Read every packet in the Network window and save them for Wireshark. If you open the way, your program reaches the real internet; the installed program also shows the page of a board in your own browser and reads devices with WLED, Tasmota and ESPHome at home. This has not been tried with real devices yet.
+- An extension for VS Code: open the circuit beside your program and write the `.ino` in VS Code. Lines that do not fit the wires stand in the list of problems.
 - Run and test circuits in a terminal or on GitHub. Claude Code or Codex can build and run circuits with Coff.dev too.
 - An assistant beside the desk if you want one: it builds circuits, finds faults, gives exercises and suggests in grey how your program goes on. It works with your own key or with a model on your computer, and it is off until you switch it on. It has not been tried with the real services yet.
 - Connect your own board with USB and read what it writes. This has not been tried with a real board yet.

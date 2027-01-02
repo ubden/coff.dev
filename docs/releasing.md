@@ -19,6 +19,7 @@ Versions before 1.0.0 and versions with a `-` are previews. They go to the previ
 | `Coff.dev_…_x64-setup.exe` | Windows 10 and 11 |
 | `Coff.dev_…_aarch64.dmg`, `…_x64.dmg` | macOS 13.3 and newer, Apple and Intel chip |
 | `Coff.dev_…_amd64.AppImage`, `.deb`, `.rpm` | Linux with an x86-64 processor, Ubuntu 22.04 or a system as new |
+| `coff-dev-….vsix` | The [extension for VS Code](vscode.md) |
 | `Coff.dev.msix`, in the files of the workflow run | Microsoft Store |
 | `winget`, in the files of the workflow run | winget |
 

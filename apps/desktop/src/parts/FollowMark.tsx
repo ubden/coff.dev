@@ -1,9 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
 import { follow } from '../assistant/follow-desk.ts';
 import { useFollowing } from '../assistant/use.ts';
+import { useFile } from '../host/host-desk.ts';
+import { host } from '../host/host.ts';
 import { useApp, useText } from '../store.ts';
 import '../style-assistant.css';
 import { F, fill } from '../texts-follow.ts';
+import { HOST } from '../texts-host.ts';
+import { Astray } from './Astray.tsx';
 import { Button } from './Button.tsx';
 import { Icon } from './Icon.tsx';
 
@@ -14,6 +18,7 @@ const SAID = 4000;
 export function FollowMark({ onFilled }: { onFilled: () => void }) {
   const text = useText();
   const now = useFollowing();
+  const file = useFile();
   const count = useApp((s) => s.history.now.items.length);
   const [renewed, setRenewed] = useState(false);
   const before = useRef(count);
@@ -29,7 +34,7 @@ export function FollowMark({ onFilled }: { onFilled: () => void }) {
   }, [taken]);
   useEffect(() => void (before.current = count), [count]);
 
-  if (!now) return null;
+  if (!now) return host && (file === 'open' || file === 'none') ? <Astray onFilled={onFilled} /> : null;
   const { state } = now;
   // What was pressed is gone afterwards. The cursor stays in the head of the desk.
   const stop = () => {
@@ -40,14 +45,19 @@ export function FollowMark({ onFilled }: { onFilled: () => void }) {
     said.current?.focus();
     void what();
   };
-  const words = state !== 'calm' ? F[state] : renewed ? F.renewed : null;
+  // Inside of an editor the name stands over the window, and nobody wonders that the file goes on.
+  const words = state === 'broken' && now.lost ? fill(HOST.lost, now.lost.join(', ')) : state !== 'calm' ? F[state] : renewed && !host ? F.renewed : null;
   return (
-    <div className="follow">
-      <span className={`follow-name ${state === 'calm' ? '' : 'caution'}`} title={now.path ?? text(fill(F.mark, now.name))}>
-        <Icon name={state === 'calm' ? 'open' : 'warn'} />
-        <b>{now.name}</b>
-      </span>
-      <Button look="plain" icon="close" label={text(fill(F.unfollowNamed, now.name))} onClick={stop} />
+    <div className={host && !words ? undefined : 'follow'}>
+      {!host && (
+        <>
+          <span className={`follow-name ${state === 'calm' ? '' : 'caution'}`} title={now.path ?? text(fill(F.mark, now.name))}>
+            <Icon name={state === 'calm' ? 'open' : 'warn'} />
+            <b>{now.name}</b>
+          </span>
+          <Button look="plain" icon="close" label={text(fill(F.unfollowNamed, now.name))} onClick={stop} />
+        </>
+      )}
       {/* Always there, because a screen reader only speaks about what changes inside of it. */}
       <div ref={said} className={words ? 'follow-said' : ''} role="status" tabIndex={-1}>
         {words && <span>{text(words)}</span>}

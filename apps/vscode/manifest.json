@@ -1,0 +1,39 @@
+{
+  "name": "coff-dev",
+  "displayName": "Coff.dev",
+  "description": "%description%",
+  "publisher": "ubden",
+  "license": "MIT OR Apache-2.0",
+  "homepage": "https://github.com/ubden/coff.dev",
+  "repository": { "type": "git", "url": "https://github.com/ubden/coff.dev.git" },
+  "bugs": { "url": "https://github.com/ubden/coff.dev/issues" },
+  "engines": { "vscode": "^1.90.0" },
+  "categories": ["Education", "Visualization", "Testing", "Other"],
+  "keywords": ["arduino", "esp32", "raspberry pi pico", "micro:bit", "simulator"],
+  "icon": "icon.png",
+  "galleryBanner": { "color": "#14232a", "theme": "dark" },
+  "main": "./extension.cjs",
+  "browser": "./extension.cjs",
+  "extensionKind": ["ui", "workspace"],
+  "capabilities": { "untrustedWorkspaces": { "supported": true }, "virtualWorkspaces": true },
+  "contributes": {
+    "customEditors": [{ "viewType": "coff.circuit", "displayName": "Coff.dev", "selector": [{ "filenamePattern": "*.coff" }], "priority": "default" }],
+    "languages": [{ "id": "json", "extensions": [".coff"] }],
+    "commands": [
+      { "command": "coff.new", "title": "%new%", "category": "Coff.dev" },
+      { "command": "coff.inside", "title": "%inside%", "category": "Coff.dev" }
+    ],
+    "menus": {
+      "commandPalette": [{ "command": "coff.inside", "when": "false" }],
+      "explorer/context": [{ "command": "coff.new", "when": "explorerResourceIsFolder", "group": "2_workspace" }],
+      "file/newFile": [{ "command": "coff.new" }]
+    },
+    "keybindings": [
+      { "command": "coff.inside", "key": "ctrl+z", "mac": "cmd+z", "when": "activeCustomEditorId == 'coff.circuit' && !inputFocus && !sideBarFocus && !auxiliaryBarFocus && !panelFocus && !terminalFocus" },
+      { "command": "coff.inside", "key": "ctrl+shift+z", "mac": "cmd+shift+z", "when": "activeCustomEditorId == 'coff.circuit' && !inputFocus && !sideBarFocus && !auxiliaryBarFocus && !panelFocus && !terminalFocus" },
+      { "command": "coff.inside", "key": "ctrl+y", "mac": "cmd+y", "when": "activeCustomEditorId == 'coff.circuit' && !inputFocus && !sideBarFocus && !auxiliaryBarFocus && !panelFocus && !terminalFocus" },
+      { "command": "coff.inside", "key": "ctrl+a", "mac": "cmd+a", "when": "activeCustomEditorId == 'coff.circuit' && !inputFocus && !sideBarFocus && !auxiliaryBarFocus && !panelFocus && !terminalFocus" },
+      { "command": "coff.inside", "key": "ctrl+k", "mac": "cmd+k", "when": "activeCustomEditorId == 'coff.circuit' && !inputFocus && !sideBarFocus && !auxiliaryBarFocus && !panelFocus && !terminalFocus" }
+    ]
+  }
+}

@@ -22,8 +22,8 @@ export function crc32(bytes: Uint8Array): number {
   return ~sum >>> 0;
 }
 
-/** A ZIP file whose contents are not made smaller. */
-export function zip(files: ReadonlyMap<string, string | Uint8Array>, when = new Date()): Uint8Array<ArrayBuffer> {
+/** A ZIP file. Its contents are only made smaller when somebody brings `press`, which does it with raw deflate. */
+export function zip(files: ReadonlyMap<string, string | Uint8Array>, when = new Date(), press?: (bytes: Uint8Array) => Uint8Array): Uint8Array<ArrayBuffer> {
   const encoder = new TextEncoder();
   const time = (when.getHours() << 11) | (when.getMinutes() << 5) | (when.getSeconds() >> 1);
   const date = (Math.max(0, when.getFullYear() - 1980) << 9) | ((when.getMonth() + 1) << 5) | when.getDate();
@@ -50,10 +50,12 @@ export function zip(files: ReadonlyMap<string, string | Uint8Array>, when = new 
   };
   for (const [path, words] of files) {
     const [name, bytes] = [encoder.encode(path), typeof words === 'string' ? encoder.encode(words) : words];
-    // Version 2.0, names in UTF-8, stored as it is.
-    const about: [number, 2 | 4][] = [[20, 2], [0x800, 2], [0, 2], [time, 2], [date, 2], [crc32(bytes), 4], [bytes.length, 4], [bytes.length, 4], [name.length, 2], [0, 2]];
+    const small = press?.(bytes);
+    const kept = small && small.length < bytes.length ? small : bytes;
+    // Version 2.0, names in UTF-8, stored as it is or deflated.
+    const about: [number, 2 | 4][] = [[20, 2], [0x800, 2], [kept === bytes ? 0 : 8, 2], [time, 2], [date, 2], [crc32(bytes), 4], [kept.length, 4], [bytes.length, 4], [name.length, 2], [0, 2]];
     list.push(record([0x02014b50, 4], [20, 2], ...about, [0, 2], [0, 2], [0, 2], [0, 4], [at, 4]), name);
-    put(record([0x04034b50, 4], ...about), name, bytes);
+    put(record([0x04034b50, 4], ...about), name, kept);
   }
   const start = at;
   put(...list);
@@ -93,7 +95,7 @@ export async function unzip(data: Uint8Array, wanted: (name: string) => boolean 
     const path = tame(new TextDecoder().decode(data.subarray(at + 46, at + 46 + name)).replaceAll('\\', '/'));
     at += 46 + name + extra + comment;
     // No path that leads out of the archive, no folders, and nothing with a password.
-    if (!isPath(path) || seen.has(path.toLowerCase()) || !wanted(path)) continue;
+    if (!isPath(path, FILE_ROOM.depth + 3) || seen.has(path.toLowerCase()) || !wanted(path)) continue;
     if (flags & 1 || (method !== 0 && method !== 8)) throw new Error('method');
     if (out.length === ZIP_ROOM.entries) throw new Error('too big');
     seen.add(path.toLowerCase());
@@ -132,6 +134,25 @@ export function withoutFolder(files: readonly Loose[], mark: RegExp): Loose[] {
   const folders = files.filter((f) => mark.test(f.name.split('/').at(-1)!)).map((f) => f.name.slice(0, f.name.lastIndexOf('/') + 1));
   const root = folders.sort((a, b) => a.split('/').length - b.split('/').length)[0] ?? '';
   return files.flatMap((f) => (f.name.startsWith(root) ? [{ ...f, name: f.name.slice(root.length) }] : []));
+}
+
+let letters: Map<string, number> | undefined;
+
+/** A text as the bytes of a file, written the way the file was until now: with its mark at the start, its ends of lines and its letters. `before`: what is in the file. */
+export function bytesLike(before: Uint8Array | undefined, text: string): Uint8Array<ArrayBuffer> {
+  const was = before && textOf(before, true);
+  if (was?.includes('\r\n')) text = text.replace(/\r?\n/g, '\r\n');
+  const utf8 = (): Uint8Array<ArrayBuffer> => new TextEncoder().encode(text);
+  if (!before || was === undefined) return utf8();
+  try {
+    new TextDecoder('utf-8', { fatal: true }).decode(before);
+    return before[0] === 0xef && before[1] === 0xbb && before[2] === 0xbf ? new Uint8Array([0xef, 0xbb, 0xbf, ...utf8()]) : utf8();
+  } catch {
+    // From an editor of the time before UTF-8. It was read as Turkish, but what was not touched keeps its bytes, whatever language it is in.
+    letters ??= new Map(Array.from({ length: 256 }, (_, n) => [new TextDecoder('windows-1254').decode(new Uint8Array([n])), n]));
+    const all = Array.from(text, (c) => letters!.get(c));
+    return all.every((n) => n !== undefined) ? new Uint8Array(all) : utf8();
+  }
 }
 
 /** The text of a file, or undefined when it is none. `old`: it may come from an editor of the time before UTF-8, as many libraries with a ° or an é in a comment do. */

@@ -128,6 +128,7 @@ Coff.dev yeni sürümü kendi bulur, neyin değiştiğini gösterir ve sen istey
 - **Yanında götür:** PNG, SVG, PDF ya da her tarayıcıda açılan bir sayfa; programlar, malzeme listesi ve bağlantı tablosuyla. İçine kayıt koyarsan ışıklar, ekranlar ve motorlar sayfada da oynar.
 - **Başka yerlerden ve başka yerlere:** Wokwi projeleri programları, kütüphaneleri ve denemeleriyle açılır, seninki de Wokwi projesi olarak kaydedilir. GitHub'daki bir proje adresiyle açılır. Hafıza kartındaki dosyalar projeyle birlikte saklanır ya da kart görüntüsü (`.img`) olarak girip çıkar.
 - **git için klasör.** Projeyi [düz dosyalar](docs/project-format.md) olarak kaydet: devre, her program ve her kütüphane ayrı ayrı durur.
+- **VS Code'da.** [Eklenti](docs/vscode.md) devreyi programının yanında açar, yanlışları VS Code'un Sorunlar listesine yazar.
 - **Penceresiz.** Devreleri [terminalde ya da GitHub'da çalıştırıp sına](docs/command-line.md), ya da Claude Code veya Codex senin için kurup çalıştırsın.
 
 <img src="docs/images/boards.webp" alt="Katalogdaki kartlardan 40'ı">
@@ -172,6 +173,7 @@ Sonra yazdığı adresi aç. Kendi penceresinde açılan program için [docs/rel
 | Yol | İçinde |
 |---|---|
 | `apps/desktop/` | Arayüz; `src-tauri/` içinde onu taşıyan pencere |
+| `apps/vscode/` | [VS Code eklentisi](docs/vscode.md) |
 | `packages/catalog/` | Parça biçimi, çizim, parça denetimi, arıza araması |
 | `packages/project/` | Devreler: bağlantılar, kablo kuralları, güç bütçesi, örnekler, kitler |
 | `packages/sketch/` | Arduino, MicroPython ve Python 3 programları: okur, devrede çalıştırır |

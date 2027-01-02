@@ -6,6 +6,7 @@ import { READY, readWorld, readyText, type Ready } from '../assistant/ready.ts';
 import { useFollowing } from '../assistant/use.ts';
 import { app, edit, go, routeHash, say, undoStep, useApp, useProjectReady, useText } from '../store.ts';
 import { A, fill } from '../texts-assistant.ts';
+import { host } from '../host/host.ts';
 import { T } from '../texts.ts';
 import { Command, Hint, Outside } from './AssistantModels.tsx';
 import { Button, CopyButton } from './Button.tsx';
@@ -71,7 +72,7 @@ export function ProgramWay() {
           <Command words={program} />
         </li>
       </ol>
-      <FollowBox />
+      {!host && <FollowBox />}
       <ReadyTexts />
     </>
   );

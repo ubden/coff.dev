@@ -11,6 +11,7 @@ import { chatReady } from '../assistant/chat-desk.ts';
 import { remember } from '../assistant/measured.ts';
 import { openFilms, useFilms } from '../films.ts';
 import { fileName, MOD } from '../files.ts';
+import { host } from '../host/host.ts';
 import { handOver } from '../save.ts';
 import { setRoom, useRoom } from '../code/cm-kept.ts';
 import { planOf, shareAt, USUAL } from '../code/cm-room.ts';
@@ -425,6 +426,8 @@ export function DeskScreen() {
         e.preventDefault();
         f();
       };
+      // Inside of an editor both keys are for that: its file is always saved.
+      if (host && mod && (low === 's' || low === 'p')) return;
       if (mod && low === 's') return act(save);
       if (mod && low === 'p' && !e.shiftKey && !(e.target as HTMLElement).closest('dialog')) return act(openSheet);
       if (mod && e.key === 'Enter' && !e.defaultPrevented && !(e.target as HTMLElement).closest('dialog')) return act(() => (on ? switchOn(false) : undefined, switchOn(true)));

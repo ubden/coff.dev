@@ -9,6 +9,7 @@ import { readArrival, type Arrival } from './arrive.ts';
 import { chipArrival } from './chip-file.ts';
 import { itemsFor, picturesRead } from './chip-items.ts';
 import { bringFilm, forgetFilms } from './films.ts';
+import { host } from './host/host.ts';
 import { packed, unpacked } from './pack.ts';
 import { parseRoute, routeHash, type Route } from './route.ts';
 import { dressWindow } from './shell.ts';
@@ -79,6 +80,8 @@ const storedOwned = (): ReadonlySet<string> => {
 
 /** The project that was on the desk before this window was loaded again, or before the program was updated. */
 function leftOpen(): { id: string; project: Project } | null {
+  // All windows of an editor have the same memory, and each has its own file.
+  if (host) return null;
   try {
     const restarted = localStorage.getItem(KEY.restart);
     localStorage.removeItem(KEY.restart);
@@ -105,8 +108,8 @@ function askedLang(): Lang | null {
 
 const before = leftOpen();
 let state: State = {
-  lang: askedLang() ?? stored<Lang | null>(KEY.lang, null) ?? (navigator.language.toLowerCase().startsWith('tr') ? 'tr' : 'en'),
-  look: stored<unknown>(KEY.look, null) === 'light' ? 'light' : 'dark',
+  lang: askedLang() ?? stored<Lang | null>(KEY.lang, null) ?? host?.lang ?? (navigator.language.toLowerCase().startsWith('tr') ? 'tr' : 'en'),
+  look: host?.look ?? (stored<unknown>(KEY.look, null) === 'light' ? 'light' : 'dark'),
   route: parseRoute(location.hash),
   items: new Map(),
   id: before?.id ?? newId(),
@@ -130,6 +133,9 @@ const subscribe = (l: () => void) => {
   listeners.add(l);
   return () => listeners.delete(l);
 };
+
+/** Calls after every change of anything in here. */
+export const watch = subscribe;
 
 export function useApp<T>(select: (s: State) => T): T {
   return useSyncExternalStore(subscribe, () => select(state));

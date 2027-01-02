@@ -32,6 +32,13 @@ jobs:
         run: node tools/speed.ts --seconds 1 | tee -a "$GITHUB_STEP_SUMMARY"
       - name: The app builds
         run: npm run build
+      - name: The extension for VS Code
+        run: node apps/vscode/build.ts --app apps/desktop/dist
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: coff-dev-vsix
+          path: apps/vscode/dist/*.vsix
+          retention-days: 7
       # What docs/command-line.md promises to other repositories.
       - name: A new circuit folder
         run: node packages/cli/coff.mjs init circuit-test

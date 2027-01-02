@@ -234,7 +234,10 @@ describe('a followed file', () => {
     await looks(3);
     expect(follow.now!.state).toBe('unwritten');
     disk.write = write;
+    // It does not knock on a closed door twice a second.
     await looks();
+    expect(follow.now!.state).toBe('unwritten');
+    await looks(12);
     expect(follow.now!.state).toBe('calm');
     expect(plain(disk.text!)).toBe(words('mine'));
   });

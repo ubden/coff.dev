@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { askAddress } from '../arrivals.ts';
 import { hasFaults, hasKits, hasLessons } from '../content.ts';
+import { host } from '../host/host.ts';
 import { runCommand, useOffers } from '../menu.ts';
 import { go, newProject, openFile, say, setLang, setLook, useApp } from '../store.ts';
 import { M } from '../texts-menu.ts';
@@ -54,6 +55,8 @@ export function AppMenu() {
   useEffect(() => {
     const key = (e: KeyboardEvent) => {
       if (e.altKey || e.shiftKey || (e.target as Element | null)?.closest?.('dialog')) return;
+      // Inside of an editor these open a file of that and fill the screen with all of it.
+      if (host && (e.key === 'F11' || e.key.toLowerCase() === 'o')) return;
       const id = e.key === 'F11' ? 'view.full' : (MAC ? e.metaKey && !e.ctrlKey : e.ctrlKey && !e.metaKey) ? KEYS[e.key.toLowerCase()] : undefined;
       if (id && runCommand(id)) e.preventDefault();
     };

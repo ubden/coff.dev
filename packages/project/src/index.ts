@@ -9,6 +9,7 @@ export type { Options } from './options.ts';
 export { readImage, sizeOf as imageSize, writeImage, type CardImage } from './fat.ts';
 export * from './files.ts';
 export * from './folder.ts';
+export { joined } from './join.ts';
 export * from './drive.ts';
 export * from './motion.ts';
 export * from './scene.ts';

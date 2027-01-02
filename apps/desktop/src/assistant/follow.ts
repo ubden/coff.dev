@@ -1,4 +1,4 @@
-import { readProject, writeProject, type Project } from '@coff/project';
+import { joined, readProject, writeProject, type Project } from '@coff/project';
 import { ask, installed } from '../shell.ts';
 
 /** What to do when the desk and the file are compared with what both of them were the last time they agreed. */
@@ -40,7 +40,14 @@ export interface Followed {
   /** Its text. Undefined when nobody wrote into it since the last time. */
   read(): Promise<string | undefined>;
   write(text: string): Promise<void>;
+  /** Programs of the circuit that are not there or cannot be read. */
+  lost?(): readonly string[];
+  /** Milliseconds between two looks. A file whose owner tells of every change costs nothing to look at. */
+  pace?: number;
 }
+
+/** Nothing was written, because the file was changed since it was read. The next look sees what it is now. */
+export class Newer extends Error {}
 
 /** The desk, as much of it as this needs. */
 export interface Table {
@@ -51,8 +58,8 @@ export interface Table {
   load(text: string): Promise<Project>;
   /** Opens it as a project of its own. */
   open(project: Project): Promise<void>;
-  /** Puts it in the place of the one that is there, as one undo step. */
-  put(project: Project): void;
+  /** Puts it in the place of the one that is there, as one undo step. `apart`: never as one with the step before. */
+  put(project: Project, apart?: boolean): void;
 }
 
 export interface Following {
@@ -65,14 +72,20 @@ export interface Following {
   state: 'calm' | 'both' | 'broken' | 'gone' | 'unwritten';
   /** How often the desk was renewed out of the file. */
   taken: number;
+  /** With `broken`: programs that are missing. */
+  lost?: readonly string[];
 }
 
 /** Milliseconds between two looks. */
 const LOOK = 500;
 /** Milliseconds after which the desk is written even though it is still being changed. */
 const PATIENCE = 3000;
+/** Milliseconds until something that could not be written is tried again, when nothing was changed meanwhile. */
+const REST = 5000;
 /** Looks that may go wrong before the person hears of it. Files are often away or half written for a moment. */
 const MISSES = 6;
+
+const sameList = (a: readonly string[] = [], b: readonly string[] = []): boolean => a.length === b.length && a.every((x, i) => x === b[i]);
 
 /** Keeps the desk and a file the same, whoever changes one of them. */
 export class Follower {
@@ -91,6 +104,10 @@ export class Follower {
   private seen: { project: Project; text: string } | undefined;
   private lately = '';
   private since: number | undefined;
+  /** What could not be written, and when to try it again. */
+  private failed: { text: string; until: number } | undefined;
+  /** Somebody is about to close the window. */
+  private hurry = false;
   private misses = 0;
   private busy = false;
   private timer: ReturnType<typeof setTimeout> | undefined;
@@ -108,13 +125,16 @@ export class Follower {
 
   private set(next: Following | null): void {
     const { now } = this;
-    if (now && next && now.state === next.state && now.taken === next.taken && now.name === next.name) return;
+    if (now && next && now.state === next.state && now.taken === next.taken && now.name === next.name && sameList(now.lost, next.lost)) return;
     this.now = next;
     for (const l of this.listeners) l();
   }
 
   private say(state: Following['state'], taken = this.now?.taken ?? 0): void {
-    if (this.now) this.set({ ...this.now, state, taken });
+    if (!this.now) return;
+    const { lost: _, ...rest } = this.now;
+    const lost = state === 'broken' ? this.file?.lost?.() : undefined;
+    this.set({ ...rest, state, taken, ...(lost?.length && { lost }) });
   }
 
   /** Opens the circuit in this file and follows it. `false`: there is none in it. */
@@ -148,7 +168,7 @@ export class Follower {
   stop(): void {
     clearTimeout(this.timer);
     this.file = undefined;
-    this.seen = this.since = undefined;
+    this.seen = this.since = this.failed = undefined;
     this.lately = '';
     this.misses = 0;
     this.set(null);
@@ -156,7 +176,13 @@ export class Follower {
 
   private again(): void {
     clearTimeout(this.timer);
-    if (this.file) this.timer = setTimeout(() => void this.look(), LOOK);
+    if (this.file) this.timer = setTimeout(() => void this.look(), this.file.pace ?? LOOK);
+  }
+
+  /** Writes at once what still waits for a calm moment. */
+  flush(): Promise<void> {
+    this.hurry = this.file !== undefined;
+    return this.look();
   }
 
   private get desk(): string {
@@ -172,14 +198,18 @@ export class Follower {
     if (this.table.id() !== this.id) return this.stop();
     this.busy = true;
     try {
-      await this.compare(file, at);
+      do {
+        const { hurry } = this;
+        this.hurry = false;
+        await this.compare(file, at, hurry);
+      } while (this.hurry && this.file === file);
     } finally {
       this.busy = false;
       if (this.file === file) this.again();
     }
   }
 
-  private async compare(file: Followed, at: number): Promise<void> {
+  private async compare(file: Followed, at: number, hurry: boolean): Promise<void> {
     try {
       const text = await file.read();
       if (text !== undefined) {
@@ -201,18 +231,25 @@ export class Follower {
       return;
     }
     this.misses = 0;
-    if (turn === 'ask') return this.say('both');
+    if (turn === 'ask') {
+      const all = this.join(desk);
+      return all === undefined ? this.say('both') : this.take(file, desk, all);
+    }
     if (turn === 'take') return this.take(file, desk);
     if (turn === 'write') {
-      const calm = desk === this.lately;
+      const calm = hurry || desk === this.lately;
       this.lately = desk;
       this.since ??= at;
-      if (!calm && at - this.since < PATIENCE) return this.now?.state === 'unwritten' ? undefined : this.say('calm');
+      if (!calm && at - this.since < (file.pace === undefined ? PATIENCE : PATIENCE / 3)) return this.now?.state === 'unwritten' ? undefined : this.say('calm');
+      if (!hurry && this.failed?.text === desk && at < this.failed.until) return;
       try {
         await file.write(desk);
-      } catch {
+      } catch (e) {
+        if (e instanceof Newer) return;
+        this.failed = { text: desk, until: at + REST };
         return this.say('unwritten');
       }
+      this.failed = undefined;
       this.raw = this.there = desk;
       this.since = undefined;
     }
@@ -220,9 +257,19 @@ export class Follower {
     this.say('calm');
   }
 
-  private async take(file: Followed, desk: string): Promise<void> {
-    const { raw, there } = this;
-    const project = await this.load(raw);
+  /** Desk and file as one, when each of them was changed in another place. */
+  private join(desk: string): string | undefined {
+    try {
+      const all = joined(readProject(this.before), readProject(desk), readProject(this.there!));
+      return all && writeProject(all);
+    } catch {
+      return undefined;
+    }
+  }
+
+  private async take(file: Followed, desk: string, text = this.raw): Promise<void> {
+    const { there } = this;
+    const project = await this.load(text);
     if (!project) return;
     // The parts took their time. If the person did something on the desk meanwhile, the next look asks.
     if (this.file !== file || this.table.id() !== this.id || this.desk !== desk) return;
@@ -254,8 +301,8 @@ export class Follower {
     const other = await this.load(raw);
     if (!other || this.file !== file || this.table.id() !== this.id) return;
     const mine = this.table.project();
-    this.table.put(other);
-    this.table.put(mine);
+    this.table.put(other, true);
+    this.table.put(mine, true);
     this.before = there;
     this.lately = this.desk;
     this.say('calm');

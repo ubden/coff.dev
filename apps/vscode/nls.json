@@ -1,0 +1,5 @@
+{
+  "description": "Draw circuits with Arduino, ESP32, Pico, micro:bit and Raspberry Pi, and run your programs on them without a board",
+  "new": "New circuit",
+  "inside": "Left to the window of the circuit"
+}

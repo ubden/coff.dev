@@ -31,13 +31,14 @@ const MEMORY: readonly (keyof Placed)[] = ['kept'];
 
 export const startLanes = (now: Project): Lanes => ({ now, circuit: { past: [], future: [] }, program: { past: [], future: [] } });
 
-const same = (a: unknown, b: unknown): boolean => a === b || (typeof a === 'object' && typeof b === 'object' && a !== null && b !== null && JSON.stringify(a) === JSON.stringify(b));
+export const same = (a: unknown, b: unknown): boolean => a === b || (typeof a === 'object' && typeof b === 'object' && a !== null && b !== null && JSON.stringify(a) === JSON.stringify(b));
 
 /** Whether two things are the same but for some of their fields. */
 const sameBut = (a: object, b: object, but: readonly string[]): boolean =>
   a === b || [...new Set([...Object.keys(a), ...Object.keys(b)])].every((k) => but.includes(k) || same(a[k as keyof typeof a], b[k as keyof typeof b]));
 
-const sameCircuit = (a: Project, b: Project): boolean =>
+/** The same but for the programs. */
+export const sameCircuit = (a: Project, b: Project): boolean =>
   sameBut(a, b, ['items', 'libraries']) && a.items.length === b.items.length && a.items.every((p, i) => p.uid === b.items[i]!.uid && sameBut(p, b.items[i]!, [...PROGRAM, ...MEMORY]));
 
 const samePrograms = (a: Project, b: Project): boolean => same(a.libraries, b.libraries) && a.items.every((p, i) => p === b.items[i] || PROGRAM.every((k) => same(p[k], b.items[i]?.[k])));
@@ -56,17 +57,17 @@ export function addStep(lanes: Lanes, next: Project, group = '', typed = false):
 }
 
 /** The pieces of a program: its text, its language, and each of its files. */
-function pieces(p: Placed | undefined): Map<string, unknown> {
+export function pieces(p: Placed | undefined): Map<string, unknown> {
   const all = new Map<string, unknown>(p?.files?.map((f) => [`/${f.name}`, f]));
   if (p?.code !== undefined) all.set('code', p.code);
   if (p?.language !== undefined) all.set('language', p.language);
   return all;
 }
 
-const written = (all: ReadonlyMap<string, unknown>): Partial<Placed> => {
+export const written = (all: ReadonlyMap<string, unknown>): Partial<Placed> => {
   const files = [...all].flatMap(([key, f]) => (key.startsWith('/') ? [f as ProgramFile] : [])).sort(byFileName);
   const [code, language] = [all.get('code'), all.get('language')];
-  return { ...(code !== undefined && { code: code as string }), ...(files.length && { files }), ...(language !== undefined && { language: 'python' as const }) };
+  return { ...(code !== undefined && { code: code as string }), ...(files.length && { files }), ...(language !== undefined && { language: language as NonNullable<Placed['language']> }) };
 };
 
 /** The pieces of `all`, those that differ between `a` and `b` taken from `source`. `but`: some of them stay as they are. */
