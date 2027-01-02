@@ -21,3 +21,13 @@ export const follow = new Follower({
 // Whoever locks the assistant does not want a file that goes on by itself either, on whichever page this window is.
 // The editor around this window is no assistant.
 lock.subscribe(() => lock.now && !host && follow.stop());
+
+/** Nobody asks before a window is closed. Whoever goes there leaves the page before, or uses the keys: what still waits is written then. */
+export function writeInTime(): void {
+  const leave = () => void follow.flush();
+  window.addEventListener('blur', leave);
+  window.addEventListener('pagehide', leave);
+  document.addEventListener('visibilitychange', leave);
+  document.documentElement.addEventListener('mouseleave', leave);
+  window.addEventListener('keydown', (e) => (e.ctrlKey || e.metaKey || e.altKey) && leave(), true);
+}

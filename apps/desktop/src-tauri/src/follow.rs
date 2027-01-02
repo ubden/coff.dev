@@ -2,6 +2,7 @@
 //! The page only gets files that the person chose in a dialog.
 
 use std::collections::HashSet;
+use std::fs::Metadata;
 use std::path::{Path, PathBuf};
 use std::sync::Mutex;
 use std::time::UNIX_EPOCH;
@@ -11,14 +12,14 @@ use tauri::{AppHandle, State};
 use tauri_plugin_dialog::DialogExt;
 
 /// No circuit is this big.
-const MOST_BYTES: u64 = 8_000_000;
+pub const MOST_BYTES: u64 = 8_000_000;
 
 /// The real paths of the files that were chosen since the program was started.
 #[derive(Default)]
 pub struct Chosen(Mutex<HashSet<PathBuf>>);
 
 impl Chosen {
-    fn add(&self, path: &Path) -> Result<String, String> {
+    pub fn add(&self, path: &Path) -> Result<String, String> {
         let real = path.canonicalize().map_err(|e| e.to_string())?;
         let words = real.to_str().ok_or("the path is not text")?.to_owned();
         self.0.lock().map_err(|e| e.to_string())?.insert(real);
@@ -26,7 +27,7 @@ impl Chosen {
     }
 
     /// Follows the links once more. If one has taken the place of the file, it leads to something that was not chosen.
-    fn find(&self, path: &str) -> Result<PathBuf, String> {
+    pub fn find(&self, path: &str) -> Result<PathBuf, String> {
         let real = Path::new(path).canonicalize().map_err(|e| e.to_string())?;
         if !self.0.lock().map_err(|e| e.to_string())?.contains(&real) {
             return Err("this file was not chosen".into());
@@ -40,6 +41,12 @@ pub struct Seen {
     text: String,
     /// Another one after each change.
     stamp: String,
+}
+
+/// What of a file is another one after each change.
+pub fn stamp(about: &Metadata) -> Result<String, String> {
+    let changed = about.modified().map_err(|e| e.to_string())?.duration_since(UNIX_EPOCH).unwrap_or_default();
+    Ok(format!("{} {}", changed.as_nanos(), about.len()))
 }
 
 /// Asks for a circuit file and tells its path. Nothing: the person closed the question.
@@ -69,8 +76,7 @@ pub fn follow_read(path: String, stamp: String, chosen: State<'_, Chosen>) -> Re
     let real = chosen.find(&path)?;
     // The stamp comes before the text. A change in between gives the file another one, and it is read again.
     let about = real.metadata().map_err(|e| e.to_string())?;
-    let changed = about.modified().map_err(|e| e.to_string())?.duration_since(UNIX_EPOCH).unwrap_or_default();
-    let now = format!("{} {}", changed.as_nanos(), about.len());
+    let now = self::stamp(&about)?;
     if now == stamp {
         return Ok(None);
     }

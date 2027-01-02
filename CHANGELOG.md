@@ -21,6 +21,7 @@
 - Kod penceresi hatayı yerinde gösterir ve düzeltmeyi önerir. Noktadan sonra o nesnenin yapabildikleri çıkar, bir listenin içinden alınmış olsa da. MicroPython'un komut satırında Tab yarım sözcüğü tamamlar. Seri ekran, parçalara giden ve kimsenin dinlemediği seri hatları da gösterir; boş hatta sen yazabilirsin. @ yazınca masadaki parçalar, # yazınca pinler gelir; 135 hazır blok tek tıkla programa eklenir.
 - Bir program birkaç dosyadan oluşabilir; hazır gelmeyen kütüphaneyi `.zip` ya da klasör olarak eklersin. Katalogda olmayan çipi C ile kendin yazarsın.
 - Wokwi projeleri dosyaları, kütüphaneleri ve denemeleriyle açılır, seninki de öyle kaydedilir. Projeyi git için düz dosyalar olarak da saklayabilirsin.
+- Bir klasörde çalış: masada değiştirdiğin dosyalara yazılır, başka bir düzenleyicinin yazdığı masaya gelir. Kurulan programda `.coff` dosyası çift tıklayınca açılır.
 - Çalışan devreyi kaydet, oynat, paylaştığın sayfanın içine koy. Hafıza kartındaki dosyalar projeyle birlikte gider.
 - 889 örnek ve 17 kit: ekranlar, robotlar, taret, konveyör, WiFi.
 - Masaya modem koy, kendi WiFi ağını kur. Ağ penceresinde her paketi oku ve Wireshark için kaydet. Yolu açarsan programın gerçek internete çıkar; kurulan program kartının sayfasını kendi tarayıcında gösterir, evindeki WLED, Tasmota ve ESPHome cihazlarını da okur. Gerçek cihazlarla henüz denenmedi.
@@ -53,6 +54,7 @@
 - The code window shows a mistake where it stands and offers to repair it. Behind a dot stands what that object can do, also when it comes out of a list. At the prompt of MicroPython, Tab completes a word. The serial monitor also shows the lines that go to a part or to nobody, and you can write to one that is free. @ lists the parts on the desk and # the pins; 135 ready blocks go into the program with one click.
 - A program can have several files, and a library that is not built in is added as a `.zip` or a folder. A chip that is not in the catalogue can be written in C.
 - Projects of Wokwi open with their files, libraries and tests, and yours can be saved as one. For git a project is saved as plain files.
+- Work in a folder: what you change on the desk goes into its files, and what another editor writes there comes onto the desk. The installed program opens a `.coff` file with a double click.
 - Record the running circuit, play it back and put it into the page that you hand on. The files of a memory card travel with the project.
 - 889 examples and 17 kits: displays, robots, a turret, a conveyor belt, WiFi.
 - Put a router on the desk and build a WiFi network of your own. Read every packet in the Network window and save them for Wireshark. If you open the way, your program reaches the real internet; the installed program also shows the page of a board in your own browser and reads devices with WLED, Tasmota and ESPHome at home. This has not been tried with real devices yet.

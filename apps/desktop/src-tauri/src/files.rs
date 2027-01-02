@@ -15,7 +15,7 @@ pub fn save_file(app: tauri::AppHandle, name: String, bytes: Vec<u8>) -> Result<
     Ok(true)
 }
 
-const CIRCUIT: &str = "circuit.coff";
+pub const CIRCUIT: &str = "circuit.coff";
 
 /// What an earlier save says about itself.
 #[derive(Default, Deserialize)]
@@ -42,7 +42,7 @@ impl Before {
 }
 
 /// The place of a file in the folder. Neither its name nor a link in the folder leads out of it.
-fn inside(root: &Path, name: &str) -> Result<PathBuf, String> {
+pub fn inside(root: &Path, name: &str) -> Result<PathBuf, String> {
     let mut to = root.to_path_buf();
     for part in name.split('/') {
         if part.is_empty() || part.starts_with('.') || part.contains(['\\', ':']) {

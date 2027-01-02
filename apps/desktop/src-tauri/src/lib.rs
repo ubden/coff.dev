@@ -4,7 +4,9 @@
 mod drives;
 mod files;
 mod follow;
+mod near;
 mod net;
+mod opened;
 mod serial;
 mod update;
 
@@ -45,7 +47,8 @@ fn assistant_locked() -> bool {
 pub fn run() {
     let app = tauri::Builder::default()
         // Two windows would write over the projects of each other. This one has to come first.
-        .plugin(tauri_plugin_single_instance::init(|app, _args, _folder| {
+        .plugin(tauri_plugin_single_instance::init(|app, words, folder| {
+            app.state::<opened::Opened>().take(opened::named(words, folder.as_ref()), &app.state::<follow::Chosen>());
             if let Some(window) = app.get_webview_window("main") {
                 let _ = window.unminimize();
                 let _ = window.show();
@@ -58,6 +61,7 @@ pub fn run() {
         .plugin(tauri_plugin_updater::Builder::new().build())
         .manage(follow::Chosen::default())
         .manage(net::Wires::default())
+        .manage(opened::Opened::default())
         .manage(serial::Line::default())
         .manage(update::Found::default())
         .invoke_handler(tauri::generate_handler![
@@ -72,6 +76,11 @@ pub fn run() {
             follow::follow_new,
             follow::follow_read,
             follow::follow_write,
+            near::near_look,
+            near::near_open,
+            near::near_read,
+            near::near_write,
+            near::near_remove,
             net::net_look,
             net::net_open,
             net::net_send,
@@ -81,6 +90,7 @@ pub fn run() {
             net::net_unserve,
             net::net_show,
             net::net_rest,
+            opened::opened,
             serial::serial_list,
             serial::serial_open,
             serial::serial_send,
@@ -92,5 +102,16 @@ pub fn run() {
             update::update_fetch,
             update::update_install,
         ]);
-    app.run(tauri::generate_context!()).expect("the window of Coff.dev did not open");
+    let app = app.build(tauri::generate_context!()).expect("the window of Coff.dev did not open");
+    let folder = std::env::current_dir().unwrap_or_default();
+    let words = std::env::args_os().map(|word| word.to_string_lossy().into_owned());
+    app.state::<opened::Opened>().take(opened::named(words, &folder), &app.state::<follow::Chosen>());
+    app.run(|_app, _event| {
+        // A Mac does not write it behind the name of the program.
+        #[cfg(target_os = "macos")]
+        if let tauri::RunEvent::Opened { urls } = _event {
+            let files = urls.iter().filter_map(|url| url.to_file_path().ok());
+            _app.state::<opened::Opened>().take(files, &_app.state::<follow::Chosen>());
+        }
+    });
 }

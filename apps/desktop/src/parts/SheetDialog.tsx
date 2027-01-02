@@ -160,7 +160,7 @@ export function SheetDialog({ project, items, onClose }: { project: Project; ite
             </table>
           </section>
         )}
-        <FolderBox project={project} items={items} title={title} />
+        <FolderBox project={project} items={items} title={title} onTied={() => box.current?.close()} />
         <TakeOut project={project} items={items} title={title} />
         <section className="sheet-ask">
           <div className="sheet-title">

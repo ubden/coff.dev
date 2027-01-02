@@ -146,7 +146,9 @@ Coff.dev looks for the file when it starts. The file locks the installed program
 - A file that is half written is waited for. While it is no circuit, nothing is written into it.
 - When the assistant is locked, the file is let go.
 
-The head of the desk shows the name of the file and a button that lets it go. It also ends when another project is opened or the page is loaded again. In a browser this needs the File System Access API, which Chrome and Edge have. The installed program can always do it. Its window only reads and writes files that were chosen in its own dialog since it was started.
+The head of the desk shows the name of the file and a button that lets it go. It also ends when another project is opened or the page is loaded again. In a browser this needs the File System Access API, which Chrome and Edge have. The installed program can always do it. Its window only reads and writes files and folders that were chosen in its own dialog, or that were opened with a double click, since it was started.
+
+A whole folder with the programs as files of their own works the same way, see [Working in a folder](project-format.md#working-in-a-folder).
 
 ## For contributors
 

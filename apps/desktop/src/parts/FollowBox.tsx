@@ -1,9 +1,11 @@
+import type { Text } from '@coff/catalog';
 import { writeProject } from '@coff/project';
 import { useState } from 'react';
 import { follow } from '../assistant/follow-desk.ts';
 import { canFollow, chooseFile, chooseNew } from '../assistant/follow.ts';
 import { useFollowing } from '../assistant/use.ts';
 import { fileName } from '../files.ts';
+import { fileAt, whyNot } from '../host/near-desk.ts';
 import { app, go, useApp, useText } from '../store.ts';
 import { A, fill } from '../texts-assistant.ts';
 import { T } from '../texts.ts';
@@ -17,11 +19,11 @@ export function FollowBox() {
   const empty = useApp((s) => !s.history.now.items.length);
   /** The button that was pressed gave way to the other two. */
   const [free, setFree] = useState(false);
-  const [problem, setProblem] = useState<'followNot' | 'followFailed' | null>(null);
+  const [problem, setProblem] = useState<Text | null>(null);
 
   const open = async () => {
-    const file = await chooseFile();
-    if (file && !(await follow.open(file))) setProblem('followNot');
+    const file = await chooseFile(fileAt);
+    if (file && !(await follow.open(file))) setProblem(file.lost?.().length ? whyNot(file) : A.followNot);
   };
   const make = async () => {
     const project = app().history.now;
@@ -33,7 +35,7 @@ export function FollowBox() {
   };
   const dare = (what: () => Promise<void>) => {
     setProblem(null);
-    void what().catch(() => setProblem('followFailed'));
+    void what().catch(() => setProblem(A.followFailed));
   };
 
   return (
@@ -56,7 +58,7 @@ export function FollowBox() {
           <Button icon="save" label={text(A.followNew)} disabled={empty} onClick={() => dare(make)} />
         </div>
       )}
-      {problem && <Hint level="caution">{text(A[problem])}</Hint>}
+      {problem && <Hint level="caution">{text(problem)}</Hint>}
       {canFollow() && <p className="quiet">{text(A.followEnds)}</p>}
     </section>
   );

@@ -21,7 +21,7 @@ export const asFiles = (name: string, text: string, items: Items, { files, other
 /** A circuit that an editor holds, with its programs as files of their own. */
 export class HostFile implements Followed {
   readonly name: string;
-  readonly pace = 150;
+  readonly pace: number = 150;
   private readonly post: (message: FromPage) => void;
   private readonly items: () => Items;
   /** What lies in the folder, as far as this window knows. */

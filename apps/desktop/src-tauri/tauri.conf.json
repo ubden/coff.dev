@@ -42,14 +42,25 @@
     "shortDescription": "An electronics lab for real boards",
     "longDescription": "Place real boards and parts, wire them, write the program and watch it run. Everything works without the internet.",
     "icon": ["icons/32x32.png", "icons/128x128.png", "icons/128x128@2x.png", "icons/icon.icns", "icons/icon.ico"],
+    "fileAssociations": [
+      {
+        "ext": ["coff"],
+        "name": "Coff.Circuit",
+        "description": "Coff.dev circuit",
+        "mimeType": "application/x-coff-circuit+json",
+        "role": "Editor",
+        "rank": "Owner",
+        "exportedType": { "identifier": "dev.coff.circuit", "conformsTo": ["public.json"] }
+      }
+    ],
     "windows": {
       "webviewInstallMode": { "type": "embedBootstrapper" },
       "nsis": { "installMode": "currentUser", "languages": ["English", "Turkish"], "installerIcon": "icons/icon.ico" }
     },
     "macOS": { "minimumSystemVersion": "13.3", "signingIdentity": "-" },
     "linux": {
-      "deb": { "section": "education", "files": { "/usr/lib/udev/rules.d/70-coff.rules": "linux/70-coff.rules" } },
-      "rpm": { "files": { "/usr/lib/udev/rules.d/70-coff.rules": "linux/70-coff.rules" } }
+      "deb": { "section": "education", "files": { "/usr/lib/udev/rules.d/70-coff.rules": "linux/70-coff.rules", "/usr/share/mime/packages/coff-circuit.xml": "linux/coff-circuit.xml" } },
+      "rpm": { "files": { "/usr/lib/udev/rules.d/70-coff.rules": "linux/70-coff.rules", "/usr/share/mime/packages/coff-circuit.xml": "linux/coff-circuit.xml" } }
     }
   },
   "plugins": {

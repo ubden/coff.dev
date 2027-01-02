@@ -64,13 +64,6 @@ export function startHost(): void {
     if (state === 'waiting' || state === 'none') void backToFile();
     else if (state === 'open') void follow.look();
   });
-  // VS Code takes a tab away without a question. Whoever goes there leaves this window before, or uses the keys.
-  const leave = () => void follow.flush();
-  window.addEventListener('blur', leave);
-  window.addEventListener('pagehide', leave);
-  document.addEventListener('visibilitychange', leave);
-  document.documentElement.addEventListener('mouseleave', leave);
-  window.addEventListener('keydown', (e) => (e.ctrlKey || e.metaKey) && leave(), true);
   // The editor stops every link, and opens those to other pages in the browser. Those to our own screens are left to us.
   document.addEventListener('click', (e) => {
     const to = (e.target as Element | null)?.closest?.('a')?.getAttribute('href');

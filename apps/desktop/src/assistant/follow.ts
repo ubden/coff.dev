@@ -1,4 +1,4 @@
-import { joined, readProject, writeProject, type Project } from '@coff/project';
+import { aroundCircuit, joined, readProject, writeProject, type Project } from '@coff/project';
 import { ask, installed } from '../shell.ts';
 
 /** What to do when the desk and the file are compared with what both of them were the last time they agreed. */
@@ -23,10 +23,13 @@ export function whoWins(before: string, desk: string, file: string | undefined):
   return desk === before ? 'take' : 'ask';
 }
 
-/** A circuit as one text, however it was written before. Undefined: this is no circuit. */
+/** Folders with the programs of a circuit that are files of their own. The circuit alone is not all of it then. */
+const programsOf = (text: string): readonly string[] => aroundCircuit(text.replace(/^\uFEFF/, '')).programs;
+
+/** A circuit as one text, however it was written before. Undefined: this is no circuit, or its programs lie somewhere else. */
 export function plain(text: string): string | undefined {
   try {
-    return writeProject(readProject(text.replace(/^\uFEFF/, '')));
+    return programsOf(text).length ? undefined : writeProject(readProject(text.replace(/^\uFEFF/, '')));
   } catch {
     return undefined;
   }
@@ -35,6 +38,8 @@ export function plain(text: string): string | undefined {
 /** One file on the disk. */
 export interface Followed {
   name: string;
+  /** What people call it, when its name alone says nothing. */
+  shown?: string;
   /** Where it lies. A browser does not tell. */
   path?: string;
   /** Its text. Undefined when nobody wrote into it since the last time. */
@@ -154,14 +159,15 @@ export class Follower {
     return true;
   }
 
-  /** Follows a file that was just written from the desk. */
-  begin(file: Followed, text: string): void {
+  /** Follows a file that was just written from the desk. `before`: when another circuit is in it, what both were the last time they agreed. */
+  begin(file: Followed, text: string, before?: string): void {
     this.stop();
     this.file = file;
     this.id = this.table.id();
     this.raw = text;
-    this.before = this.there = plain(text) ?? '';
-    this.set({ name: file.name, ...(file.path !== undefined && { path: file.path }), state: 'calm', taken: 0 });
+    this.there = plain(text) ?? '';
+    this.before = before ?? this.there;
+    this.set({ name: file.shown ?? file.name, ...(file.path !== undefined && { path: file.path }), state: 'calm', taken: 0 });
     this.again();
   }
 
@@ -326,14 +332,17 @@ export const canFollow = (): boolean => installed() || (!!picker('showOpenFilePi
 /** A file that a page may use after the person chose it. */
 export function pageFile(handle: Handle): Followed {
   let stamp = '';
+  let apart: readonly string[] = [];
   return {
     name: handle.name,
+    lost: () => apart,
     async read() {
       const file = await handle.getFile();
       const now = `${file.lastModified} ${file.size}`;
       if (now === stamp) return undefined;
       const text = await file.text();
       stamp = now;
+      apart = programsOf(text);
       return text;
     },
     async write(text) {
@@ -344,16 +353,23 @@ export function pageFile(handle: Handle): Followed {
   };
 }
 
+/** A path as people know it. Windows puts something in front of a real one. */
+export const readable = (path: string): string => path.replace(/^\\\\\?\\(UNC\\)?/, (_, share) => (share ? '\\\\' : ''));
+export const lastOf = (path: string): string => path.split(/[\\/]/).at(-1)!;
+
 /** A file that the window of the installed program holds, see src-tauri/src/follow.rs. */
-function shellFile(path: string): Followed {
+export function shellFile(path: string): Followed {
   let stamp = '';
+  let apart: readonly string[] = [];
   return {
-    name: path.split(/[\\/]/).at(-1)!,
-    path: path.replace(/^\\\\\?\\(UNC\\)?/, (_, share) => (share ? '\\\\' : '')),
+    name: lastOf(path),
+    path: readable(path),
+    lost: () => apart,
     async read() {
       const seen = await ask<{ text: string; stamp: string } | null>('follow_read', { path, stamp });
       if (!seen) return undefined;
       stamp = seen.stamp;
+      apart = programsOf(seen.text);
       return seen.text;
     },
     write: (text) => ask('follow_write', { path, text }),
@@ -361,16 +377,16 @@ function shellFile(path: string): Followed {
 }
 
 /** The person closed the question, which is no mistake. */
-const closed = (e: unknown): null => {
+export const closed = (e: unknown): null => {
   if ((e as Error)?.name === 'AbortError') return null;
   throw e;
 };
 
-/** Asks for a file. `null`: the person does not want one. */
-export async function chooseFile(): Promise<Followed | null> {
+/** Asks for a file. `null`: the person does not want one. `at`: how the installed program goes on with the place of it. */
+export async function chooseFile(at: (path: string) => Followed = shellFile): Promise<Followed | null> {
   if (installed()) {
     const path = await ask<string | null>('follow_open');
-    return path === null ? null : shellFile(path);
+    return path === null ? null : at(path);
   }
   const picked = await picker('showOpenFilePicker')!(KIND).catch(closed);
   const handle = picked && (Array.isArray(picked) ? picked[0]! : picked);

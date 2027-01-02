@@ -23,6 +23,16 @@
       <uap:VisualElements DisplayName="Coff.dev" Description="An electronics lab for real boards" BackgroundColor="transparent" Square150x150Logo="images\Square150x150Logo.png" Square44x44Logo="images\Square44x44Logo.png">
         <uap:DefaultTile Wide310x150Logo="images\Wide310x150Logo.png" />
       </uap:VisualElements>
+      <Extensions>
+        <uap:Extension Category="windows.fileTypeAssociation">
+          <uap:FileTypeAssociation Name="circuit">
+            <uap:DisplayName>Coff.dev circuit</uap:DisplayName>
+            <uap:SupportedFileTypes>
+              <uap:FileType>.coff</uap:FileType>
+            </uap:SupportedFileTypes>
+          </uap:FileTypeAssociation>
+        </uap:Extension>
+      </Extensions>
     </Application>
   </Applications>
   <Capabilities>

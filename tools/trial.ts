@@ -193,6 +193,30 @@ async function lesson(page: Page): Promise<void> {
   await page.shot(`${os}-circuit`);
 }
 
+/** A circuit in one file, and one in a folder with its program. Whoever double clicks one wants to see it. */
+function circuits(): { lamp: string; blink: string; program: string } {
+  const circuit = (name: string, more: object) => JSON.stringify({ format: 1, name, items: [{ uid: 'uno', item: 'arduino/uno-r3', at: [0, 0], rot: 0, ...more }], wires: [] });
+  const [lamp, folder] = [join(out, 'lamp.coff'), join(out, 'Blink')];
+  const [blink, program] = [join(folder, 'circuit.coff'), join(folder, 'Blink', 'Blink.ino')];
+  mkdirSync(join(folder, 'Blink'), { recursive: true });
+  writeFileSync(lamp, circuit('Lamp', { code: 'void setup() {}\nvoid loop() {}\n' }));
+  writeFileSync(blink, circuit('Blink', { folder: 'Blink' }));
+  writeFileSync(program, '// first\nvoid setup() {}\nvoid loop() {}\n');
+  return { lamp, blink, program };
+}
+const tiedTo = (page: Page, name: string) => until(`${name} on the desk`, 60, () => page.js(`return document.querySelector('.follow-name b')?.innerText === '${name}'`));
+const onDesk = (page: Page, words: string) => until(`"${words}" on the desk`, 30, () => page.js(`return Object.values(localStorage).some((v) => v.includes('${words}'))`));
+
+/** What an editor writes into the program comes onto the desk. */
+async function follows(page: Page, { program }: { program: string }): Promise<void> {
+  await tiedTo(page, 'Blink/circuit.coff');
+  await onDesk(page, '// first');
+  writeFileSync(program, '// second\nvoid setup() {}\nvoid loop() {}\n');
+  await onDesk(page, '// second');
+  await page.shot(`${os}-folder`);
+  say('a circuit in a folder is opened and followed');
+}
+
 /** Waits for the new version and presses the button. */
 async function update(page: Page): Promise<void> {
   await page.js(`location.hash = '#/about'`);
@@ -221,6 +245,17 @@ async function windows(): Promise<void> {
   let page = await start();
   await look(page, OLD);
   await lesson(page);
+  // The same as a double click, while the program is open and when it is not.
+  const files = circuits();
+  powershell(`Start-Process '${files.lamp}'`);
+  await tiedTo(page, 'lamp.coff');
+  say('a circuit that is opened comes into the window that is there');
+  await page.close();
+  powershell(`Stop-Process -Name coff -Force`);
+  await sleep(2000);
+  powershell(`Start-Process '${files.blink}'`);
+  page = await until('the window', 60, () => edge(9222));
+  await follows(page, files);
   await update(page);
   await until('the installed new version', 120, () => version().startsWith(NEW));
   say(`now it is ${version()}`);
@@ -242,22 +277,32 @@ async function windows(): Promise<void> {
 async function linux(): Promise<void> {
   const env = { ...process.env, APPIMAGE_EXTRACT_AND_RUN: '1', TAURI_AUTOMATION: 'true', TAURI_WEBVIEW_AUTOMATION: 'true' };
   const drivers: ChildProcess[] = [];
-  const open = async (binary: string) => {
+  const open = async (binary: string, ...args: string[]) => {
     drivers.pop()?.kill();
     await sleep(1000);
     drivers.push(spawn('WebKitWebDriver', ['--port=4444'], { env, stdio: 'inherit' }));
-    return until('the window', 60, () => webkit({ 'webkitgtk:browserOptions': { binary, args: [] } }));
+    return until('the window', 60, () => webkit({ 'webkitgtk:browserOptions': { binary, args } }));
   };
   try {
     say('installs the package for Debian and Ubuntu');
     sh('sudo', ['apt-get', 'install', '-y', '-qq', made(OLD, '.deb')]);
-    say(read('dpkg', ['-L', 'coff-dev']).split('\n').filter((f) => /bin|rules|desktop$/.test(f)).join(', '));
+    say(read('dpkg', ['-L', 'coff-dev']).split('\n').filter((f) => /bin|rules|mime|desktop$/.test(f)).join(', '));
     let page = await open('/usr/bin/coff');
     await look(page, OLD);
     await lesson(page);
     await page.close();
+    const files = circuits();
+    say(`the system takes lamp.coff for ${read('sh', ['-c', `xdg-mime query filetype '${files.lamp}' 2>&1 || true`])}, and opens it with ${read('sh', ['-c', 'xdg-mime query default application/x-coff-circuit+json 2>&1 || true'])}`);
+    page = await open('/usr/bin/coff', files.blink);
+    await follows(page, files);
+    if (process.env['DBUS_SESSION_BUS_ADDRESS']) {
+      spawn('/usr/bin/coff', [files.lamp], { env, stdio: 'ignore' });
+      await tiedTo(page, 'lamp.coff');
+      say('a circuit that is opened comes into the window that is there');
+    }
+    await page.close();
     sh('sudo', ['apt-get', 'remove', '-y', '-qq', 'coff-dev']);
-    say(`rpm: ${read('rpm', ['-qlp', made(OLD, '.rpm')]).split('\n').filter((f) => /bin|rules/.test(f)).join(', ')}`);
+    say(`rpm: ${read('rpm', ['-qlp', made(OLD, '.rpm')]).split('\n').filter((f) => /bin|rules|mime/.test(f)).join(', ')}`);
 
     const image = join(homedir(), 'Coff.dev.AppImage');
     copyFileSync(made(OLD, '.AppImage'), image);
@@ -298,6 +343,16 @@ async function mac(asked: string[]): Promise<void> {
   await sleep(3000);
   shot('ready');
   say(`still ${version()} until somebody presses the button`);
+  const files = circuits();
+  sh('open', [files.lamp]);
+  await sleep(6000);
+  shot('lamp');
+  sh('pkill', ['-x', 'coff']);
+  await sleep(2000);
+  sh('open', [files.blink]);
+  await until('the program', 30, () => read('sh', ['-c', 'pgrep -x coff || true']));
+  await sleep(8000);
+  shot('folder');
   sh('pkill', ['-x', 'coff']);
 }
 

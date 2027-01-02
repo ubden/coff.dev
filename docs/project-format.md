@@ -146,4 +146,14 @@ So a change in a program is a change in one file, and `git diff` shows it. The a
 
 Folders are called after the name of the board on the desk, or after its model, with a number when a further file of the program has that name already. In [VS Code](vscode.md) a folder and a main file keep the names that you give them; the name of the folder stands in `circuit.coff` too. Files that somebody adds to them belong to the program when the folder is opened again.
 
+### Working in a folder
+
+"Work in a folder" ties the desk to such a folder, as VS Code does. What you change on the desk goes into the files within a second, and what another program writes there comes onto the desk as one step that can be undone. So you can write a program with the editor that you like, take the folder into git, or let somebody in a terminal work on it. The button stands on the first page, where it opens the circuit of a folder, and with the picture and the lists of a circuit (`Ctrl+P`), where the circuit goes into a folder that is empty or gets one of its own. The installed program has it, and browsers that let a page write into a folder: Chrome and Edge.
+
+- When both sides changed different things, both stay. When they changed the same thing, the desk asks which one should be kept, and the other one is one undo step away.
+- While a program is missing or half written nothing goes into the files, and the desk says which one it is.
+- A file that is no longer part of the circuit is not lost: in a browser it goes into the folder `.coff-removed` next to the circuit, and the installed program keeps it in the folder `removed` of its own data.
+
+The installed program also opens a `.coff` file with a double click, and ties the desk to it: a `circuit.coff` with the folders around it, every other one alone. Where the [assistant is locked](assistant.md) a circuit is only opened, and nothing goes on by itself.
+
 `circuit.coff` also has `saved`, the list of the files that were written with it. When the project is saved into the same folder again, those of them that it no longer has are deleted. Nothing else in the folder is touched.

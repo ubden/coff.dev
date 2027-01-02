@@ -6,7 +6,7 @@ The program in the window is the page in `apps/desktop/src`. The window around i
 
 1. Write what is new at the top of [CHANGELOG.md](../CHANGELOG.md), under `# 0.2.0` with the parts `## Türkçe` and `## English`. The program shows the part in the language of the person, so write it for people who use Coff.dev, not for people who build it.
 2. Set the same version in `apps/desktop/package.json`.
-3. Start [packages.yml](../.github/workflows/packages.yml) by hand (`gh workflow run packages.yml`). It builds the packages, installs them on Windows, macOS and Linux, opens the program and lets it update itself. Nothing is published. Look at its pictures.
+3. Start [packages.yml](../.github/workflows/packages.yml) by hand (`gh workflow run packages.yml`). It builds the packages, installs them on Windows, macOS and Linux, opens the program and a circuit file, and lets it update itself. Nothing is published. Look at its pictures.
 4. Tag the commit `v0.2.0` and push the tag. [release.yml](../.github/workflows/release.yml) checks everything, builds the packages and puts them into a **draft**. If a system fails, run that job again while the release is still a draft.
 5. All four systems are green? Install the draft on a clean computer and try it.
 6. Publish the draft. [channels.yml](../.github/workflows/channels.yml) writes the channels, and installed programs find the new version within four hours.

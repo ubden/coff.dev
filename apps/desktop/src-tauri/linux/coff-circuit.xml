@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Tells the file managers what a .coff file is, so that a double click opens it. -->
+<mime-info xmlns="http://www.freedesktop.org/standards/shared-mime-info">
+  <mime-type type="application/x-coff-circuit+json">
+    <sub-class-of type="application/json"/>
+    <comment>Coff.dev circuit</comment>
+    <comment xml:lang="tr">Coff.dev devresi</comment>
+    <glob pattern="*.coff"/>
+  </mime-type>
+</mime-info>

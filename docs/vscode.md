@@ -23,6 +23,8 @@ Or download it ready made: each run of [Checks](https://github.com/ubden/coff.de
 - A new, empty file with a name that ends with `.coff` becomes an empty circuit when you open it.
 - Example circuits: **Menu**, **Examples**. Into an empty circuit an example goes by itself. Otherwise the window asks whether it shall take the place of what is in the file.
 
+With another editor, or without the extension, take **Work in a folder** in the program or in the browser: the desk then follows the files of a folder, whoever changes them. See [project-format.md](project-format.md#working-in-a-folder).
+
 ## What is written where
 
 | File | What happens to it |
