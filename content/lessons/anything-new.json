@@ -1,0 +1,255 @@
+{
+ "id": "anything-new",
+ "order": 1120,
+ "minutes": 30,
+ "topic": "wireless",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Yeni bir şey var mı?",
+  "en": "Anything new?"
+ },
+ "summary": {
+  "tr": "Kart panoyu durmadan sorar ama aynı yazıyı iki kez indirmez: değişmediyse sunucu yalnız 304 der.",
+  "en": "The board keeps asking for the notice board but never loads the same text twice: if nothing changed, the server just says 304."
+ },
+ "project": {
+  "format": 1,
+  "name": "Anything new?",
+  "items": [
+   {
+    "uid": "esp",
+    "item": "seeed/xiao-esp32c6",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "light",
+    "item": "seeed/grove-led",
+    "at": [
+     47.78,
+     -0.66
+    ],
+    "rot": 0,
+    "props": {
+     "color": "blue"
+    }
+   },
+   {
+    "uid": "school",
+    "item": "generic/esp32-c6-supermini",
+    "at": [
+     112.78,
+     -2.98
+    ],
+    "rot": 0,
+    "code": "#include <WiFi.h>\n#include <WebServer.h>\n\nconst int BUTTON_PIN = 20;\nWebServer server(80);\nint version = 1;\nbool wasPressed = false;\n\nvoid sendNotice() {\n  String tag = \"\\\"\" + String(version) + \"\\\"\";\n  server.sendHeader(\"ETag\", tag);\n  if (server.header(\"If-None-Match\") == tag) {\n    server.send(304);                       // no text at all\n    return;\n  }\n  String text = \"Notice number \" + String(version) + \"\\n\";\n  while (text.length() < 900) text += \"No school trip on Friday. \";\n  server.send(200, \"text/plain\", text);\n}\n\nvoid setup() {\n  pinMode(BUTTON_PIN, INPUT);\n  WiFi.config(IPAddress(192, 168, 1, 60), IPAddress(192, 168, 1, 1), IPAddress(255, 255, 255, 0));\n  WiFi.begin(\"Coff-WiFi\", \"coffcoff\");\n  while (WiFi.status() != WL_CONNECTED) delay(200);\n  const char *wanted[] = {\"If-None-Match\"};\n  server.collectHeaders(wanted, 1);\n  server.on(\"/notice\", sendNotice);\n  server.begin();\n}\n\nvoid loop() {\n  server.handleClient();\n  bool pressed = digitalRead(BUTTON_PIN) == HIGH;\n  if (pressed && !wasPressed) version++;\n  wasPressed = pressed;\n  delay(10);\n}\n"
+   },
+   {
+    "uid": "button",
+    "item": "seeed/grove-button",
+    "at": [
+     162.88,
+     -0.845
+    ],
+    "rot": 90
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "esp",
+     "3V3"
+    ],
+    "to": [
+     "light",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "esp",
+     "GND"
+    ],
+    "to": [
+     "light",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "esp",
+     "D10"
+    ],
+    "to": [
+     "light",
+     "SIG"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "school",
+     "3V3"
+    ],
+    "to": [
+     "button",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "school",
+     "GND"
+    ],
+    "to": [
+     "button",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "school",
+     "GPIO20"
+    ],
+    "to": [
+     "button",
+     "SIG"
+    ],
+    "color": "yellow"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Okulun panosu",
+    "en": "The notice board of the school"
+   },
+   "text": {
+    "tr": "Sağdaki kart okulun panosudur, düğmesi yeni bir duyuru asar. Soldaki kart her 2 saniyede bir panoya bakar ve yeni duyuru görünce mavi ışığını bir saniye yakar.",
+    "en": "The board on the right is the notice board of the school; its button puts up a new notice. The board on the left looks every 2 seconds and lights its blue light for a second when there is a new one."
+   },
+   "pins": [
+    [
+     "light",
+     "SIG"
+    ],
+    [
+     "button",
+     "SIG"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Yazının etiketi",
+    "en": "A tag on the text"
+   },
+   "text": {
+    "tr": "Sunucu sayfayla birlikte bir etiket yollar: ETag: \"1\". Yazı değişince etiket de değişir. Kart etiketi aklında tutar.",
+    "en": "Along with the page the server sends a tag: ETag: \"1\". When the text changes, so does the tag. The board remembers it."
+   }
+  },
+  {
+   "title": {
+    "tr": "Etiketle sor",
+    "en": "Ask with the tag"
+   },
+   "text": {
+    "tr": "Bir sonraki soruda kart \"bende 1 var, yenisi var mı?\" der: If-None-Match. Yoksa cevap 304'tür ve içinde hiç yazı yoktur. 900 baytlık duyuru yerine yalnız birkaç satırlık başlık gelir.",
+    "en": "The next time the board says \"I have number 1, is there a newer one?\": If-None-Match. If not, the answer is 304 with no text inside. Instead of a notice of 900 bytes only a few header lines arrive."
+   }
+  },
+  {
+   "title": {
+    "tr": "Ne kazandık?",
+    "en": "What did we gain?"
+   },
+   "text": {
+    "tr": "Seri ekranda indirilen ve indirilmeyen baytlar toplanır. Pille çalışan bir kartta telsizin açık kaldığı süre kısalır, telefonunda da sayfalar bu yüzden ikinci açılışta hızlıdır.",
+    "en": "The serial monitor adds up the bytes that were loaded and those that were saved. On a board with a battery the radio is on for a shorter time, and on your phone this is why a page opens faster the second time."
+   }
+  }
+ ],
+ "code": {
+  "tr": "#include <WiFi.h>\n#include <HTTPClient.h>\n\nconst int LIGHT_PIN = D10;\n\nString tag;                                 // elimdeki yazının etiketi\nint noticeSize = 0;\nint loaded = 0;\nint saved = 0;\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(LIGHT_PIN, OUTPUT);\n  WiFi.begin(\"Coff-WiFi\", \"coffcoff\");\n  while (WiFi.status() != WL_CONNECTED) delay(200);\n}\n\nvoid look() {\n  HTTPClient http;\n  const char *wanted[] = {\"ETag\"};\n  http.begin(\"http://192.168.1.60/notice\");\n  http.collectHeaders(wanted, 1);\n  if (tag.length()) http.addHeader(\"If-None-Match\", tag);\n  int code = http.GET();\n\n  if (code == 200) {\n    String text = http.getString();\n    tag = http.header(\"ETag\");\n    noticeSize = text.length();\n    loaded += noticeSize;\n    Serial.println(\"yeni duyuru, etiket \" + tag);\n    digitalWrite(LIGHT_PIN, HIGH);\n    delay(1000);\n    digitalWrite(LIGHT_PIN, LOW);\n  } else if (code == 304) {\n    saved += noticeSize;                    // bu baytlar hiç yola çıkmadı\n    Serial.println(\"304, yeni bir şey yok\");\n  } else {\n    Serial.printf(\"pano cevap vermiyor (%d)\\n\", code);\n  }\n  http.end();\n  Serial.printf(\"indirilen %d, indirilmeyen %d bayt\\n\", loaded, saved);\n}\n\nvoid loop() {\n  look();\n  delay(2000);\n}\n",
+  "en": "#include <WiFi.h>\n#include <HTTPClient.h>\n\nconst int LIGHT_PIN = D10;\n\nString tag;                                 // the tag of the text I have\nint noticeSize = 0;\nint loaded = 0;\nint saved = 0;\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(LIGHT_PIN, OUTPUT);\n  WiFi.begin(\"Coff-WiFi\", \"coffcoff\");\n  while (WiFi.status() != WL_CONNECTED) delay(200);\n}\n\nvoid look() {\n  HTTPClient http;\n  const char *wanted[] = {\"ETag\"};\n  http.begin(\"http://192.168.1.60/notice\");\n  http.collectHeaders(wanted, 1);\n  if (tag.length()) http.addHeader(\"If-None-Match\", tag);\n  int code = http.GET();\n\n  if (code == 200) {\n    String text = http.getString();\n    tag = http.header(\"ETag\");\n    noticeSize = text.length();\n    loaded += noticeSize;\n    Serial.println(\"new notice, tag \" + tag);\n    digitalWrite(LIGHT_PIN, HIGH);\n    delay(1000);\n    digitalWrite(LIGHT_PIN, LOW);\n  } else if (code == 304) {\n    saved += noticeSize;                    // these bytes never travelled\n    Serial.println(\"304, nothing new\");\n  } else {\n    Serial.printf(\"the notice board does not answer (%d)\\n\", code);\n  }\n  http.end();\n  Serial.printf(\"loaded %d, saved %d bytes\\n\", loaded, saved);\n}\n\nvoid loop() {\n  look();\n  delay(2000);\n}\n"
+ },
+ "others": {
+  "school": "#include <WiFi.h>\n#include <WebServer.h>\n\nconst int BUTTON_PIN = 20;\nWebServer server(80);\nint version = 1;\nbool wasPressed = false;\n\nvoid sendNotice() {\n  String tag = \"\\\"\" + String(version) + \"\\\"\";\n  server.sendHeader(\"ETag\", tag);\n  if (server.header(\"If-None-Match\") == tag) {\n    server.send(304);                       // hiç yazı yok\n    return;\n  }\n  String text = \"Duyuru \" + String(version) + \"\\n\";\n  while (text.length() < 900) text += \"Cuma gezimiz iptal edildi. \";\n  server.send(200, \"text/plain\", text);\n}\n\nvoid setup() {\n  pinMode(BUTTON_PIN, INPUT);\n  WiFi.config(IPAddress(192, 168, 1, 60), IPAddress(192, 168, 1, 1), IPAddress(255, 255, 255, 0));\n  WiFi.begin(\"Coff-WiFi\", \"coffcoff\");\n  while (WiFi.status() != WL_CONNECTED) delay(200);\n  const char *wanted[] = {\"If-None-Match\"};\n  server.collectHeaders(wanted, 1);\n  server.on(\"/notice\", sendNotice);\n  server.begin();\n}\n\nvoid loop() {\n  server.handleClient();\n  bool pressed = digitalRead(BUTTON_PIN) == HIGH;\n  if (pressed && !wasPressed) version++;\n  wasPressed = pressed;\n  delay(10);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Panoya bakmak yerine pano bize haber verse olmaz mı?",
+    "en": "Would it not be better if the notice board told us?"
+   },
+   "answer": {
+    "tr": "Olur, ve çok sık değişen şeylerde daha iyidir: bunu MQTT ya da açık kalan bir bağlantı yapar. Ama o zaman kart hep dinlemek zorundadır. Günde birkaç kez değişen bir yazı için sorup yeniden uyumak daha az pil harcar.",
+    "en": "It would, and for things that change all the time it is better: MQTT or an open connection does that. But then the board has to listen all the time. For a text that changes a few times a day, asking and going back to sleep uses less battery."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 9,
+   "noted": "does not listen at port 80",
+   "said": [
+    "new notice, tag \"1\"",
+    "loaded 900, saved 0",
+    "304, nothing new",
+    "loaded 900, saved 900"
+   ],
+   "packets": [
+    "HTTP Answer: 200 OK",
+    "HTTP Answer: 304 Not Modified"
+   ]
+  },
+  {
+   "hold": {
+    "button": {
+     "sense": {
+      "touch": 1
+     }
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 2.4,
+   "until": [
+    "new notice, tag \"2\""
+   ],
+   "said": "new notice, tag \"2\""
+  },
+  {
+   "run": 0.3,
+   "lit": {
+    "light": true
+   }
+  },
+  {
+   "run": 5,
+   "said": "304, nothing new",
+   "lit": {
+    "light": false
+   }
+  }
+ ]
+}

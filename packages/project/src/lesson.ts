@@ -5,6 +5,7 @@ import { byFileName, kindOf, type ProgramFile } from './files.ts';
 import type { ChipFiles } from './own-form.ts';
 import { WIRE_COLORS, type End, type Items, type Project } from './project.ts';
 import { checkProject } from './rules.ts';
+import { readScene } from './scene.ts';
 
 export interface LessonStep {
   title: Text;
@@ -183,6 +184,11 @@ export function validateLesson(lesson: Lesson, items: Items): string[] {
     return placed && items.get(placed.item)?.pins.some((p) => p.id === id);
   };
   for (const i of lesson.project.items) if (!items.has(i.item)) bad(`the catalogue has no "${i.item}"`);
+  try {
+    if (lesson.project.scene) readScene(lesson.project.scene);
+  } catch (e) {
+    bad(`its scene cannot be read: ${(e as Error).message}`);
+  }
   for (const w of lesson.project.wires) if (!WIRE_COLORS.includes(w.color)) bad(`wire ${w.id} has the unknown colour "${w.color}"`);
   for (const w of lesson.project.wires) for (const e of [w.from, w.to]) if (!pin(e)) bad(`wire ${w.id} ends at the unknown pin ${e.join(' ')}`);
   if (!lesson.steps.length) bad('has no steps');

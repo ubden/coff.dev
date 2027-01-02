@@ -1,0 +1,459 @@
+{
+ "id": "lamp-that-knows-its-own-light",
+ "order": 1226,
+ "minutes": 40,
+ "topic": "light",
+ "level": "middle",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Kendi ışığını tanıyan lamba",
+  "en": "A lamp that knows its own light"
+ },
+ "summary": {
+  "tr": "Lambanın ışığı kendi sensörüne vurur; program bu payı ölçüp çıkarır ve lamba bir yanıp bir sönmez.",
+  "en": "The lamp shines on its own sensor; the program measures that share and takes it away, so the lamp does not flash on and off."
+ },
+ "project": {
+  "format": 1,
+  "name": "A lamp that knows its own light",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "nano",
+    "item": "arduino/nano-r4",
+    "at": [
+     13.325,
+     3.555
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     52.83,
+     19.5
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 1000
+    }
+   },
+   {
+    "uid": "dead",
+    "item": "generic/led-5mm",
+    "at": [
+     61.96,
+     4.02
+    ],
+    "rot": 0,
+    "props": {
+     "color": "red"
+    }
+   },
+   {
+    "uid": "eye",
+    "item": "sparkfun/temt6000-breakout",
+    "at": [
+     20.92,
+     78.3
+    ],
+    "rot": 90
+   },
+   {
+    "uid": "relay",
+    "item": "generic/relay-module-5v-1",
+    "at": [
+     110,
+     14.05
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "a12"
+    ],
+    "to": [
+     "bb",
+     "L+10"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "a14"
+    ],
+    "to": [
+     "bb",
+     "L-12"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "L+25"
+    ],
+    "to": [
+     "bb",
+     "R+25"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "L-25"
+    ],
+    "to": [
+     "bb",
+     "R-25"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a4"
+    ],
+    "to": [
+     "eye",
+     "SIG"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "eye",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "L+2"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "eye",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "L-5"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "i8"
+    ],
+    "to": [
+     "relay",
+     "IN"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "relay",
+     "DC+"
+    ],
+    "to": [
+     "bb",
+     "R+24"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "relay",
+     "DC-"
+    ],
+    "to": [
+     "bb",
+     "R-24"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "i10"
+    ],
+    "to": [
+     "bb",
+     "i20"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "f25"
+    ],
+    "to": [
+     "bb",
+     "R-23"
+    ],
+    "color": "black"
+   }
+  ],
+  "scene": {
+   "place": "hallway",
+   "jobs": {
+    "lamp": {
+     "uid": "relay"
+    },
+    "light": {
+     "uid": "eye"
+    },
+    "red": null,
+    "green": null
+   },
+   "set": {
+    "hour": 16.5
+   },
+   "day": 300
+  }
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Kendini kandıran lamba",
+    "en": "The lamp that fools itself"
+   },
+   "text": {
+    "tr": "Hava kararır ve lamba yanar; sensör artık aydınlık görür ve lambayı söndürür. Hava yine karanlıktır, lamba yine yanar. Sabaha kadar böyle gider.",
+    "en": "It gets dark and the lamp goes on; now the sensor sees light and switches it off. It is dark again, so the lamp goes on. That goes on until the morning."
+   },
+   "pins": [
+    [
+     "eye",
+     "SIG"
+    ],
+    [
+     "nano",
+     "A0"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Sıçramayı ölç",
+    "en": "Measure the jump"
+   },
+   "text": {
+    "tr": "Program lambayı yakmadan hemen önce ve 0,4 saniye sonra ölçer. Bu kadar kısa sürede gün ışığı değişmez; aradaki fark lambanın kendi payıdır.",
+    "en": "The program measures right before the lamp goes on and 0.4 seconds later. Daylight does not change in so short a time, so the difference is the share of the lamp itself."
+   },
+   "pins": [
+    [
+     "relay",
+     "IN"
+    ],
+    [
+     "relay",
+     "COM"
+    ],
+    [
+     "relay",
+     "NO"
+    ],
+    [
+     "nano",
+     "D5"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Payı çıkar",
+    "en": "Take the share away"
+   },
+   "text": {
+    "tr": "Gün ışığı = ölçülen ışık - lambanın payı. Lamba gün ışığı 40 lüksün altında yanar, 70 lüksün üstünde söner. Lambanın ne kadar parlak olduğunu yazman gerekmez.",
+    "en": "Daylight = what the sensor sees - the share of the lamp. The lamp goes on below 40 lux of daylight and off above 70. You never have to write down how bright the lamp is."
+   },
+   "pins": [
+    [
+     "eye",
+     "VCC"
+    ],
+    [
+     "eye",
+     "GND"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Sıçrama yoksa ampul bitmiştir",
+    "en": "No jump, no bulb"
+   },
+   "text": {
+    "tr": "Röle çektiği halde ışık 10 lüks bile artmadıysa lamba yanmamıştır. Kırmızı LED bunu haber verir; aynı sensör bedavadan ikinci bir iş yapar.",
+    "en": "If the relay has pulled and the light did not grow by even 10 lux, the lamp is not burning. The red LED tells you, and the same sensor does a second job for free."
+   },
+   "pins": [
+    [
+     "dead",
+     "A"
+    ],
+    [
+     "r1",
+     "1"
+    ],
+    [
+     "nano",
+     "D3"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "const int EYE = A0, RELAY = 5, DEAD = 3;\nconst float DARK = 40, BRIGHT = 70;      // lüks, yalnız gün ışığı\n\nbool lit = false;\nfloat own = 0;                           // lambanın sensöre verdiği ışık\n\nfloat lux() {\n  long sum = 0;\n  for (int i = 0; i < 16; i++) sum += analogRead(EYE);\n  return sum / 16.0 * 5000 / 1023 / 5;   // lüks başına 5 mV\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(RELAY, OUTPUT);\n  pinMode(DEAD, OUTPUT);\n}\n\nvoid loop() {\n  float seen = lux();\n  float daylight = seen - own;\n\n  if (!lit && daylight < DARK) {\n    digitalWrite(RELAY, HIGH);\n    delay(400);                          // lamba tam yansın\n    own = lux() - seen;\n    lit = true;\n    bool dead = own < 10;\n    if (dead) own = 0;\n    digitalWrite(DEAD, dead);\n    Serial.print(dead ? \"Lamba yanmıyor! \" : \"Lamba yandı, kendi payı \");\n    Serial.print(own, 0);\n    Serial.println(\" lüks\");\n  } else if (lit && daylight > BRIGHT) {\n    digitalWrite(RELAY, LOW);\n    digitalWrite(DEAD, LOW);\n    lit = false;\n    own = 0;\n    Serial.println(\"Gün ışığı yeter, lamba söndü\");\n    delay(400);\n  }\n  delay(50);\n}\n",
+  "en": "const int EYE = A0, RELAY = 5, DEAD = 3;\nconst float DARK = 40, BRIGHT = 70;      // lux, daylight alone\n\nbool lit = false;\nfloat own = 0;                           // the light that the lamp gives to the sensor\n\nfloat lux() {\n  long sum = 0;\n  for (int i = 0; i < 16; i++) sum += analogRead(EYE);\n  return sum / 16.0 * 5000 / 1023 / 5;   // 5 mV for each lux\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(RELAY, OUTPUT);\n  pinMode(DEAD, OUTPUT);\n}\n\nvoid loop() {\n  float seen = lux();\n  float daylight = seen - own;\n\n  if (!lit && daylight < DARK) {\n    digitalWrite(RELAY, HIGH);\n    delay(400);                          // until the lamp is fully on\n    own = lux() - seen;\n    lit = true;\n    bool dead = own < 10;\n    if (dead) own = 0;\n    digitalWrite(DEAD, dead);\n    Serial.print(dead ? \"The lamp is dead! \" : \"Lamp on, its own share is \");\n    Serial.print(own, 0);\n    Serial.println(\" lux\");\n  } else if (lit && daylight > BRIGHT) {\n    digitalWrite(RELAY, LOW);\n    digitalWrite(DEAD, LOW);\n    lit = false;\n    own = 0;\n    Serial.println(\"Enough daylight, lamp off\");\n    delay(400);\n  }\n  delay(50);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Sensörü lambanın görmediği yere koymak daha kolay değil mi?",
+    "en": "Would it not be easier to hide the sensor from the lamp?"
+   },
+   "answer": {
+    "tr": "Evet, yapabiliyorsan en iyisi odur. Ama hazır gece lambalarında ikisi aynı kutudadır ve duvardan yansıyan ışıktan kaçamazsın. Bir de ampulün bittiğini ancak lambayı gören sensör anlar.",
+    "en": "Yes, and where you can, do that. But in a night light both sit in the same box, and light comes back from the walls. Besides, only a sensor that sees the lamp can tell that the bulb is dead."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "eye": {
+     "sense": {
+      "lux": 200
+     }
+    }
+   },
+   "run": 0.4,
+   "pulled": {
+    "relay": false
+   },
+   "lit": {
+    "dead": false
+   }
+  },
+  {
+   "hold": {
+    "eye": {
+     "sense": {
+      "lux": 30
+     }
+    }
+   },
+   "run": 0.2,
+   "pulled": {
+    "relay": true
+   }
+  },
+  {
+   "hold": {
+    "eye": {
+     "sense": {
+      "lux": 155
+     }
+    }
+   },
+   "run": 1,
+   "said": "its own share is 12",
+   "pulled": {
+    "relay": true
+   },
+   "lit": {
+    "dead": false
+   },
+   "unsaid": "lamp off"
+  },
+  {
+   "hold": {
+    "eye": {
+     "sense": {
+      "lux": 180
+     }
+    }
+   },
+   "run": 0.5,
+   "pulled": {
+    "relay": true
+   }
+  },
+  {
+   "hold": {
+    "eye": {
+     "sense": {
+      "lux": 225
+     }
+    }
+   },
+   "run": 0.2,
+   "said": "Enough daylight",
+   "pulled": {
+    "relay": false
+   }
+  },
+  {
+   "hold": {
+    "eye": {
+     "sense": {
+      "lux": 100
+     }
+    }
+   },
+   "run": 1,
+   "pulled": {
+    "relay": false
+   },
+   "unsaid": "Lamp on"
+  },
+  {
+   "hold": {
+    "eye": {
+     "sense": {
+      "lux": 20
+     }
+    }
+   },
+   "run": 1,
+   "said": "The lamp is dead",
+   "lit": {
+    "dead": true
+   }
+  }
+ ]
+}

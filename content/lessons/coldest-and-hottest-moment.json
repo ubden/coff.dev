@@ -1,0 +1,194 @@
+{
+ "id": "coldest-and-hottest-moment",
+ "order": 1175,
+ "minutes": 15,
+ "topic": "sensors",
+ "level": "first",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Günün en soğuk anı",
+  "en": "The coldest moment of the day"
+ },
+ "summary": {
+  "tr": "Kart bütün gün sıcaklığa bakar; A en düşük, B en yüksek değeri söyler, logo yeni bir gün başlatır.",
+  "en": "The board watches the temperature all day; A tells the lowest value, B the highest, and the logo starts a new day."
+ },
+ "project": {
+  "format": 1,
+  "name": "The coldest moment of the day",
+  "items": [
+   {
+    "uid": "board",
+    "item": "bbc/microbit-v2",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": []
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Çipin kendi termometresi",
+    "en": "The thermometer in the chip"
+   },
+   "text": {
+    "tr": "temperature() çipin içindeki sıcaklığı tam derece olarak verir. Çalışan çip biraz ısınır, bu yüzden sayı çoğu zaman odadan birkaç derece fazladır. Gerçek bir termometreyle karşılaştır ve farkı WARMER'a yaz.",
+    "en": "temperature() tells how warm it is inside the chip, in whole degrees. A working chip gets a little warm, so the number is often a few degrees above the room. Compare it with a real thermometer and write the difference into WARMER."
+   }
+  },
+  {
+   "title": {
+    "tr": "Rekoru sakla",
+    "en": "Keep the record"
+   },
+   "text": {
+    "tr": "lowest ve highest ilk ölçümle başlar. Yeni ölçüm lowest'tan küçükse onun yerine geçer, highest'tan büyükse onun yerine geçer. Aradaki bütün sayıları saklamaya gerek yok, iki sayı yeter.",
+    "en": "lowest and highest begin with the first reading. A new reading takes the place of lowest if it is smaller, and of highest if it is larger. There is no need to keep all the numbers in between, two are enough."
+   }
+  },
+  {
+   "title": {
+    "tr": "Bir gün ölç",
+    "en": "Measure for a day"
+   },
+   "text": {
+    "tr": "Kartı pille balkona, güneş ve yağmur almayan bir yere koy. Akşam A'ya ve B'ye bas. En soğuk an gece yarısı değil, çoğu zaman gün doğmadan hemen öncedir.",
+    "en": "Put the board on the balcony with a battery, out of the sun and the rain. In the evening press A and B. The coldest moment is mostly not at midnight but shortly before sunrise."
+   }
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "from microbit import *\n\nWARMER = 0  # çip odadan kaç derece sıcak\n\n\ndef measure():\n    return temperature() - WARMER\n\n\nlowest = highest = measure()\n\nwhile True:\n    now = measure()\n    lowest = min(lowest, now)\n    highest = max(highest, now)\n\n    if button_a.was_pressed():\n        display.show(Image.ARROW_S)\n        sleep(500)\n        display.scroll(lowest)\n    if button_b.was_pressed():\n        display.show(Image.ARROW_N)\n        sleep(500)\n        display.scroll(highest)\n    if pin_logo.was_touched():\n        lowest = highest = now\n        display.show(Image.YES)\n        sleep(500)\n        display.clear()\n    sleep(100)\n",
+  "en": "from microbit import *\n\nWARMER = 0  # how much warmer the chip is than the room\n\n\ndef measure():\n    return temperature() - WARMER\n\n\nlowest = highest = measure()\n\nwhile True:\n    now = measure()\n    lowest = min(lowest, now)\n    highest = max(highest, now)\n\n    if button_a.was_pressed():\n        display.show(Image.ARROW_S)\n        sleep(500)\n        display.scroll(lowest)\n    if button_b.was_pressed():\n        display.show(Image.ARROW_N)\n        sleep(500)\n        display.scroll(highest)\n    if pin_logo.was_touched():\n        lowest = highest = now\n        display.show(Image.YES)\n        sleep(500)\n        display.clear()\n    sleep(100)\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "lowest = 0 diye başlasaydık bir yaz günü A ne söylerdi?",
+    "en": "If we had started with lowest = 0, what would A tell you on a summer day?"
+   },
+   "answer": {
+    "tr": "0 derece. Yazın hiçbir ölçüm 0'dan küçük olmaz, bu yüzden uydurma başlangıç sayısı rekor olarak kalır. İlk gerçek ölçümle başlamak her mevsimde doğru çalışır.",
+    "en": "0 degrees. In summer no reading is below 0, so the number we made up stays the record. Starting with the first real reading works in every season."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "board": {
+     "sense": {
+      "celsius": 18
+     }
+    }
+   },
+   "run": 0.5
+  },
+  {
+   "hold": {
+    "board": {
+     "sense": {
+      "celsius": 7
+     }
+    }
+   },
+   "run": 0.5
+  },
+  {
+   "hold": {
+    "board": {
+     "sense": {
+      "celsius": 31
+     }
+    }
+   },
+   "run": 0.5
+  },
+  {
+   "hold": {
+    "board": {
+     "sense": {
+      "celsius": 22
+     }
+    }
+   },
+   "run": 0.3
+  },
+  {
+   "hold": {
+    "board": {
+     "sense": {
+      "celsius": 22
+     },
+     "pressed": [
+      "P5"
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "board": {
+     "sense": {
+      "celsius": 22
+     }
+    }
+   },
+   "run": 0.3,
+   "lit": {
+    "board.4,2": true,
+    "board.3,1": true,
+    "board.1,1": false
+   }
+  },
+  {
+   "run": 1.1,
+   "shows": {
+    "board": "7"
+   }
+  },
+  {
+   "run": 1.2
+  },
+  {
+   "hold": {
+    "board": {
+     "sense": {
+      "celsius": 22
+     },
+     "pressed": [
+      "P11"
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "board": {
+     "sense": {
+      "celsius": 22
+     }
+    }
+   },
+   "run": 0.3,
+   "lit": {
+    "board.0,2": true,
+    "board.1,1": true,
+    "board.3,1": false
+   }
+  },
+  {
+   "run": 1.3,
+   "shows": {
+    "board": "31"
+   }
+  }
+ ]
+}

@@ -1,0 +1,340 @@
+{
+ "id": "only-my-remote",
+ "order": 1135,
+ "minutes": 40,
+ "topic": "wireless",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Yalnız benim kumandam",
+  "en": "Only my remote"
+ },
+ "summary": {
+  "tr": "Komşunun kumandası aynı kapıya aynı sözü yollar, ama kapı ona açılmaz: mesajlar yalnız iki kartın bildiği bir anahtarla kilitlenir.",
+  "en": "The remote of the neighbour sends the same word to the same door, yet it does not open for him: the messages are locked with a key that only two boards know."
+ },
+ "project": {
+  "format": 1,
+  "name": "Only my remote",
+  "items": [
+   {
+    "uid": "door",
+    "item": "espressif/esp32-c6-devkitc-1",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bolt",
+    "item": "seeed/grove-led",
+    "at": [
+     -50,
+     17.36
+    ],
+    "rot": 180,
+    "props": {
+     "color": "green"
+    }
+   },
+   {
+    "uid": "mine",
+    "item": "generic/esp32-c3-supermini",
+    "at": [
+     70.4,
+     -4.935
+    ],
+    "rot": 0,
+    "code": "#include <WiFi.h>\n#include <esp_now.h>\n\nconst int BUTTON_PIN = 4;\nconst uint8_t DOOR[] = {0x24, 0x6F, 0x28, 0x2F, 0x23, 0xAE};   // address of the door\nconst char KEY[] = \"4711-my-own-key!\";\nesp_now_peer_info_t door = {};\nbool wasPressed = false;\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(BUTTON_PIN, INPUT);\n  WiFi.mode(WIFI_STA);\n  Serial.println(\"my address: \" + WiFi.macAddress());\n  esp_now_init();\n  memcpy(door.peer_addr, DOOR, 6);\n  memcpy(door.lmk, KEY, 16);\n  door.encrypt = true;\n  esp_now_add_peer(&door);\n}\n\nvoid loop() {\n  bool pressed = digitalRead(BUTTON_PIN) == HIGH;\n  if (pressed && !wasPressed) {\n    esp_now_send(DOOR, (const uint8_t *)\"open\", 4);\n  }\n  wasPressed = pressed;\n  delay(20);\n}\n"
+   },
+   {
+    "uid": "myButton",
+    "item": "seeed/grove-button",
+    "at": [
+     120.5,
+     -4.825
+    ],
+    "rot": 90
+   },
+   {
+    "uid": "his",
+    "item": "generic/esp32-c3-supermini",
+    "at": [
+     70.4,
+     41.485
+    ],
+    "rot": 0,
+    "code": "#include <WiFi.h>\n#include <esp_now.h>\n\nconst int BUTTON_PIN = 4;\nconst uint8_t DOOR[] = {0x24, 0x6F, 0x28, 0x2F, 0x23, 0xAE};   // address of the door\nconst char KEY[] = \"i-try-any-key-00\";\nesp_now_peer_info_t door = {};\nbool wasPressed = false;\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(BUTTON_PIN, INPUT);\n  WiFi.mode(WIFI_STA);\n  Serial.println(\"my address: \" + WiFi.macAddress());\n  esp_now_init();\n  memcpy(door.peer_addr, DOOR, 6);\n  memcpy(door.lmk, KEY, 16);\n  door.encrypt = true;\n  esp_now_add_peer(&door);\n}\n\nvoid loop() {\n  bool pressed = digitalRead(BUTTON_PIN) == HIGH;\n  if (pressed && !wasPressed) {\n    esp_now_send(DOOR, (const uint8_t *)\"open\", 4);\n    door.encrypt = !door.encrypt;           // try the next one without a lock\n    esp_now_mod_peer(&door);\n  }\n  wasPressed = pressed;\n  delay(20);\n}\n"
+   },
+   {
+    "uid": "hisButton",
+    "item": "seeed/grove-button",
+    "at": [
+     120.5,
+     41.595
+    ],
+    "rot": 90
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "door",
+     "3V3"
+    ],
+    "to": [
+     "bolt",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "door",
+     "GND1"
+    ],
+    "to": [
+     "bolt",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "door",
+     "GPIO10"
+    ],
+    "to": [
+     "bolt",
+     "SIG"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "mine",
+     "3V3"
+    ],
+    "to": [
+     "myButton",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "mine",
+     "GND"
+    ],
+    "to": [
+     "myButton",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "mine",
+     "GPIO4"
+    ],
+    "to": [
+     "myButton",
+     "SIG"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "his",
+     "3V3"
+    ],
+    "to": [
+     "hisButton",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "his",
+     "GND"
+    ],
+    "to": [
+     "hisButton",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "his",
+     "GPIO4"
+    ],
+    "to": [
+     "hisButton",
+     "SIG"
+    ],
+    "color": "blue"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Kapı ve iki kumanda",
+    "en": "The door and two remotes"
+   },
+   "text": {
+    "tr": "Yeşil LED kilidin yerindedir. Üstteki kumanda senin, alttaki komşunundur. İkisi de kapının adresini bilir ve aynı sözü yollar.",
+    "en": "The green LED stands for the bolt. The upper remote is yours, the lower one belongs to your neighbour. Both know the address of the door and send the same words."
+   },
+   "pins": [
+    [
+     "bolt",
+     "SIG"
+    ],
+    [
+     "myButton",
+     "SIG"
+    ],
+    [
+     "hisButton",
+     "SIG"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Adresleri yaz",
+    "en": "Write in the addresses"
+   },
+   "text": {
+    "tr": "Her kart açılınca kendi adresini yazar: 24:6F:28 ile başlayan altı bayt. Kapıya kumandanın, kumandaya kapının adresini gir. Gerçek kartlarında bu adresler başkadır.",
+    "en": "Every board prints its own address when it starts, six bytes that begin with 24:6F:28 here. Put the address of the remote into the door and the other way round. Your real boards have addresses of their own."
+   }
+  },
+  {
+   "title": {
+    "tr": "On altı harflik anahtar",
+    "en": "A key of sixteen letters"
+   },
+   "text": {
+    "tr": "encrypt = true olunca telsiz mesajı KEY ile kilitler (AES). Kapı da aynı anahtarı bilir ve açar. Anahtarı tutmayan mesajı telsiz çöpe atar: programın heard fonksiyonu hiç çağrılmaz.",
+    "en": "With encrypt = true the radio locks the message with KEY (AES). The door knows the same key and opens it. A message with a key that does not fit is thrown away by the radio; your function heard is never called."
+   }
+  },
+  {
+   "title": {
+    "tr": "Dene",
+    "en": "Try it"
+   },
+   "text": {
+    "tr": "Kendi düğmene bas: kilit iki saniye açılır. Komşununkine iki kez bas: önce yanlış anahtarla, sonra kilitsiz dener ve hiçbir şey olmaz. Onun programına senin KEY satırını yazsan bile kapı adresini tanımaz.",
+    "en": "Press your button and the bolt opens for two seconds. Press the other one twice: it tries a wrong key first, then no lock at all, and nothing happens. Even with your KEY in his program, the door does not know his address."
+   }
+  }
+ ],
+ "code": {
+  "tr": "#include <WiFi.h>\n#include <esp_now.h>\n\nconst int BOLT_PIN = 10;\n// kumandanın adresi: kumanda açılınca seri ekrana yazar\nconst uint8_t REMOTE[] = {0x24, 0x6F, 0x28, 0x33, 0x24, 0x53};\nconst char KEY[] = \"4711-my-own-key!\";      // tam 16 harf, kimseye söyleme\n\nvolatile unsigned long openUntil = 0;\n\nvoid heard(const esp_now_recv_info_t *from, const uint8_t *data, int length) {\n  // kilitsiz yollayan bir yabancı da buraya gelir: adrese bak\n  if (memcmp(from->src_addr, REMOTE, 6) != 0) return;\n  if (length == 4 && memcmp(data, \"open\", 4) == 0) openUntil = millis() + 2000;\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(BOLT_PIN, OUTPUT);\n  WiFi.mode(WIFI_STA);\n  Serial.println(\"adresim: \" + WiFi.macAddress());\n  esp_now_init();\n\n  esp_now_peer_info_t remote = {};\n  memcpy(remote.peer_addr, REMOTE, 6);\n  memcpy(remote.lmk, KEY, 16);\n  remote.encrypt = true;\n  esp_now_add_peer(&remote);\n  esp_now_register_recv_cb(heard);\n}\n\nvoid loop() {\n  static bool wasOpen = false;\n  bool open = millis() < openUntil;\n  digitalWrite(BOLT_PIN, open);\n  if (open != wasOpen) Serial.println(open ? \"kapı açık\" : \"kapı kilitli\");\n  wasOpen = open;\n  delay(20);\n}\n",
+  "en": "#include <WiFi.h>\n#include <esp_now.h>\n\nconst int BOLT_PIN = 10;\n// address of your remote: it prints it when it starts\nconst uint8_t REMOTE[] = {0x24, 0x6F, 0x28, 0x33, 0x24, 0x53};\nconst char KEY[] = \"4711-my-own-key!\";      // exactly 16 letters, tell nobody\n\nvolatile unsigned long openUntil = 0;\n\nvoid heard(const esp_now_recv_info_t *from, const uint8_t *data, int length) {\n  // a stranger who sends without a lock gets here too: look at the address\n  if (memcmp(from->src_addr, REMOTE, 6) != 0) return;\n  if (length == 4 && memcmp(data, \"open\", 4) == 0) openUntil = millis() + 2000;\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(BOLT_PIN, OUTPUT);\n  WiFi.mode(WIFI_STA);\n  Serial.println(\"my address: \" + WiFi.macAddress());\n  esp_now_init();\n\n  esp_now_peer_info_t remote = {};\n  memcpy(remote.peer_addr, REMOTE, 6);\n  memcpy(remote.lmk, KEY, 16);\n  remote.encrypt = true;\n  esp_now_add_peer(&remote);\n  esp_now_register_recv_cb(heard);\n}\n\nvoid loop() {\n  static bool wasOpen = false;\n  bool open = millis() < openUntil;\n  digitalWrite(BOLT_PIN, open);\n  if (open != wasOpen) Serial.println(open ? \"the door is open\" : \"the door is locked\");\n  wasOpen = open;\n  delay(20);\n}\n"
+ },
+ "others": {
+  "mine": "#include <WiFi.h>\n#include <esp_now.h>\n\nconst int BUTTON_PIN = 4;\nconst uint8_t DOOR[] = {0x24, 0x6F, 0x28, 0x2F, 0x23, 0xAE};   // kapının adresi\nconst char KEY[] = \"4711-my-own-key!\";\nesp_now_peer_info_t door = {};\nbool wasPressed = false;\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(BUTTON_PIN, INPUT);\n  WiFi.mode(WIFI_STA);\n  Serial.println(\"adresim: \" + WiFi.macAddress());\n  esp_now_init();\n  memcpy(door.peer_addr, DOOR, 6);\n  memcpy(door.lmk, KEY, 16);\n  door.encrypt = true;\n  esp_now_add_peer(&door);\n}\n\nvoid loop() {\n  bool pressed = digitalRead(BUTTON_PIN) == HIGH;\n  if (pressed && !wasPressed) {\n    esp_now_send(DOOR, (const uint8_t *)\"open\", 4);\n  }\n  wasPressed = pressed;\n  delay(20);\n}\n",
+  "his": "#include <WiFi.h>\n#include <esp_now.h>\n\nconst int BUTTON_PIN = 4;\nconst uint8_t DOOR[] = {0x24, 0x6F, 0x28, 0x2F, 0x23, 0xAE};   // kapının adresi\nconst char KEY[] = \"i-try-any-key-00\";\nesp_now_peer_info_t door = {};\nbool wasPressed = false;\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(BUTTON_PIN, INPUT);\n  WiFi.mode(WIFI_STA);\n  Serial.println(\"adresim: \" + WiFi.macAddress());\n  esp_now_init();\n  memcpy(door.peer_addr, DOOR, 6);\n  memcpy(door.lmk, KEY, 16);\n  door.encrypt = true;\n  esp_now_add_peer(&door);\n}\n\nvoid loop() {\n  bool pressed = digitalRead(BUTTON_PIN) == HIGH;\n  if (pressed && !wasPressed) {\n    esp_now_send(DOOR, (const uint8_t *)\"open\", 4);\n    door.encrypt = !door.encrypt;           // bir sonrakini kilitsiz dene\n    esp_now_mod_peer(&door);\n  }\n  wasPressed = pressed;\n  delay(20);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Biri kilitli mesajımı kaydedip sonra yeniden yollarsa?",
+    "en": "What if somebody records my locked message and sends it again later?"
+   },
+   "answer": {
+    "tr": "İçini okuyamaz ama aynısını çalabilir; eski garaj kapıları böyle açılırdı. Çaresi: mesaja her basışta büyüyen bir sayı koy, kapı da yalnız son gördüğünden büyük sayıyı kabul etsin. Sayı kilidin içinde olduğu için değiştirilemez.",
+    "en": "He cannot read it, but he can play it back; old garage doors were opened that way. The cure: put a number into the message that grows with every press, and let the door accept only numbers above the last one. As the number is inside the lock, nobody can change it."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 1.5,
+   "said": "my address: 24:6F:28",
+   "lit": {
+    "bolt": false
+   }
+  },
+  {
+   "hold": {
+    "hisButton": {
+     "sense": {
+      "touch": 1
+     }
+    }
+   },
+   "run": 0.5,
+   "unsaid": "the door is open",
+   "lit": {
+    "bolt": false
+   },
+   "packets": [
+    "ESP-NOW"
+   ]
+  },
+  {
+   "hold": {
+    "hisButton": {}
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "hisButton": {
+     "sense": {
+      "touch": 1
+     }
+    }
+   },
+   "run": 0.5,
+   "unsaid": "the door is open",
+   "lit": {
+    "bolt": false
+   },
+   "packets": [
+    "ESP-NOW \"open\""
+   ]
+  },
+  {
+   "hold": {
+    "hisButton": {},
+    "myButton": {
+     "sense": {
+      "touch": 1
+     }
+    }
+   },
+   "run": 0.5,
+   "said": "the door is open",
+   "lit": {
+    "bolt": true
+   }
+  },
+  {
+   "hold": {
+    "myButton": {}
+   },
+   "run": 2.2,
+   "said": "the door is locked",
+   "lit": {
+    "bolt": false
+   }
+  }
+ ]
+}

@@ -1,0 +1,259 @@
+{
+ "id": "two-jobs-for-one-radio",
+ "order": 1136,
+ "minutes": 40,
+ "topic": "wireless",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Tek telsize iki iş",
+  "en": "Two jobs for one radio"
+ },
+ "summary": {
+  "tr": "Evdeki kart hem modeme bağlı hem bahçeyi dinliyor. Bahçedeki kart onun hangi kanalda olduğunu bilmez, kanalları tek tek dener.",
+  "en": "The board in the house is joined to the router and listens to the garden as well. The board in the garden does not know its channel, so it tries them one by one."
+ },
+ "project": {
+  "format": 1,
+  "name": "Two jobs for one radio",
+  "items": [
+   {
+    "uid": "garden",
+    "item": "generic/esp32-c3-supermini",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "soil",
+    "item": "adafruit/tmp235-stemma",
+    "at": [
+     46,
+     3.32
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "house",
+    "item": "seeed/xiao-esp32s3",
+    "at": [
+     116.4,
+     0.74
+    ],
+    "rot": 0,
+    "code": "#include <WiFi.h>\n#include <WebServer.h>\n#include <esp_now.h>\n\nconst int LIGHT_PIN = D10;\nuint8_t everyone[] = {0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF};\nWebServer server(80);\nvolatile int tenths = 0;\nvolatile unsigned long heardAt = 0;\n\nvoid heard(const esp_now_recv_info_t *from, const uint8_t *data, int length) {\n  if (length != 4) return;\n  int value;\n  memcpy(&value, data, 4);\n  tenths = value;\n  heardAt = millis();\n  esp_now_send(everyone, (const uint8_t *)\"ok\", 2);\n}\n\nvoid page() {\n  String text = heardAt ? \"Garden: \" + String(tenths / 10.0, 1) + \" C\" : \"no news from the garden\";\n  server.send(200, \"text/html\", \"<meta charset=\\\"utf-8\\\"><meta http-equiv=\\\"refresh\\\" content=\\\"3\\\"><h1>\" + text + \"</h1>\");\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(LIGHT_PIN, OUTPUT);\n  WiFi.begin(\"Coff-WiFi\", \"coffcoff\");\n  while (WiFi.status() != WL_CONNECTED) delay(200);\n  WiFi.setSleep(false);                     // the radio must not doze, or it misses the garden\n  Serial.println(\"the router is on channel \" + String(WiFi.channel()));\n  esp_now_init();\n  esp_now_register_recv_cb(heard);\n  esp_now_peer_info_t peer = {};\n  memcpy(peer.peer_addr, everyone, 6);\n  esp_now_add_peer(&peer);\n  server.on(\"/\", page);\n  server.begin();\n}\n\nvoid loop() {\n  server.handleClient();\n  digitalWrite(LIGHT_PIN, heardAt && millis() - heardAt < 300);\n  delay(5);\n}\n"
+   },
+   {
+    "uid": "light",
+    "item": "seeed/grove-led",
+    "at": [
+     162.18,
+     0.295
+    ],
+    "rot": 0,
+    "props": {
+     "color": "blue"
+    }
+   },
+   {
+    "uid": "router",
+    "item": "generic/wifi-router",
+    "at": [
+     -51,
+     54.42
+    ],
+    "rot": 0,
+    "props": {
+     "channel": "11"
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "garden",
+     "3V3"
+    ],
+    "to": [
+     "soil",
+     "V+"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "garden",
+     "GND"
+    ],
+    "to": [
+     "soil",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "garden",
+     "GPIO3"
+    ],
+    "to": [
+     "soil",
+     "OUT"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "house",
+     "3V3"
+    ],
+    "to": [
+     "light",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "house",
+     "GND"
+    ],
+    "to": [
+     "light",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "house",
+     "D10"
+    ],
+    "to": [
+     "light",
+     "SIG"
+    ],
+    "color": "blue"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Bahçe ve ev",
+    "en": "The garden and the house"
+   },
+   "text": {
+    "tr": "Bahçedeki kart TMP235 ile sıcaklığı ölçer ve ESP-NOW ile yollar: modeme bağlanmadığı için işi milisaniyeler sürer. Evdeki kart onu alır ve telefona sayfa olarak sunar.",
+    "en": "The board in the garden measures with a TMP235 and sends by ESP-NOW: as it never joins the router, that takes milliseconds. The board in the house takes it and serves it to your phone as a page."
+   },
+   "pins": [
+    [
+     "soil",
+     "OUT"
+    ],
+    [
+     "light",
+     "SIG"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Kanal nedir?",
+    "en": "What is a channel?"
+   },
+   "text": {
+    "tr": "2,4 GHz WiFi, yan yana 13 radyo istasyonu gibidir. Modem birini seçer, burada 11'i. Kartın tek telsizi vardır: modeme bağlanan kart onun kanalında kalmak zorundadır.",
+    "en": "WiFi at 2.4 GHz is like 13 radio stations next to each other. The router picks one, here number 11. A board has a single radio, so once it has joined the router it must stay on that channel."
+   }
+  },
+  {
+   "title": {
+    "tr": "Ara ve bul",
+    "en": "Search and find"
+   },
+   "text": {
+    "tr": "Bahçedeki kart mesajı yollar, 40 ms içinde cevap gelmezse bir sonraki kanala geçer. En çok 13 denemede bulur ve orada kalır. Modem bir gün kanal değiştirirse yine kendi bulur.",
+    "en": "The board in the garden sends, and without an answer within 40 ms it moves on to the next channel. After 13 tries at most it has found the house and stays there. If the router changes its channel one day, it finds it again."
+   }
+  },
+  {
+   "title": {
+    "tr": "Uyuklayan telsiz",
+    "en": "A radio that dozes"
+   },
+   "text": {
+    "tr": "Modeme bağlı ESP32 pil için telsizini ara ara kapatır ve o anda gelen ESP-NOW mesajını kaçırır. WiFi.setSleep(false) bunu kapatır. Bu satır unutulunca mesajların bazısı sebepsiz kaybolur.",
+    "en": "An ESP32 that is joined to a router switches its radio off now and then to save power, and misses ESP-NOW messages in that moment. WiFi.setSleep(false) stops this. Without that line some messages vanish for no visible reason."
+   }
+  }
+ ],
+ "code": {
+  "tr": "#include <WiFi.h>\n#include <esp_now.h>\n#include <esp_wifi.h>\n\nconst int SENSOR_PIN = 3;\nconst int CHANNELS = 13;\n\nuint8_t everyone[] = {0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF};\nvolatile bool answered = false;\nint channel = 1;\n\nvoid heard(const esp_now_recv_info_t *from, const uint8_t *data, int length) {\n  if (length == 2 && data[0] == 'o' && data[1] == 'k') answered = true;\n}\n\nbool deliver(int tenths) {\n  answered = false;\n  esp_now_send(everyone, (uint8_t *)&tenths, sizeof(tenths));\n  for (int i = 0; i < 20 && !answered; i++) delay(2);   // en çok 40 ms bekle\n  return answered;\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  WiFi.mode(WIFI_STA);                      // telsiz açık ama hiçbir ağa bağlı değil\n  esp_now_init();\n  esp_now_register_recv_cb(heard);\n  esp_now_peer_info_t peer = {};            // channel 0 kalır: o anki kanal\n  memcpy(peer.peer_addr, everyone, 6);\n  esp_now_add_peer(&peer);\n}\n\nvoid loop() {\n  int tenths = (int)analogReadMilliVolts(SENSOR_PIN) - 500;   // 1 mV = 0.1 °C\n  int tries = 1;\n  while (!deliver(tenths) && tries <= CHANNELS) {\n    channel = channel % CHANNELS + 1;\n    esp_wifi_set_channel(channel, WIFI_SECOND_CHAN_NONE);\n    tries++;\n  }\n  if (answered) Serial.printf(\"kanal %d, %d. denemede ulaştı\\n\", channel, tries);\n  else Serial.println(\"evi bulamadım\");\n  delay(3000);\n}\n",
+  "en": "#include <WiFi.h>\n#include <esp_now.h>\n#include <esp_wifi.h>\n\nconst int SENSOR_PIN = 3;\nconst int CHANNELS = 13;\n\nuint8_t everyone[] = {0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF};\nvolatile bool answered = false;\nint channel = 1;\n\nvoid heard(const esp_now_recv_info_t *from, const uint8_t *data, int length) {\n  if (length == 2 && data[0] == 'o' && data[1] == 'k') answered = true;\n}\n\nbool deliver(int tenths) {\n  answered = false;\n  esp_now_send(everyone, (uint8_t *)&tenths, sizeof(tenths));\n  for (int i = 0; i < 20 && !answered; i++) delay(2);   // wait 40 ms at most\n  return answered;\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  WiFi.mode(WIFI_STA);                      // the radio is on but joins no network\n  esp_now_init();\n  esp_now_register_recv_cb(heard);\n  esp_now_peer_info_t peer = {};            // channel stays 0: the present one\n  memcpy(peer.peer_addr, everyone, 6);\n  esp_now_add_peer(&peer);\n}\n\nvoid loop() {\n  int tenths = (int)analogReadMilliVolts(SENSOR_PIN) - 500;   // 1 mV = 0.1 °C\n  int tries = 1;\n  while (!deliver(tenths) && tries <= CHANNELS) {\n    channel = channel % CHANNELS + 1;\n    esp_wifi_set_channel(channel, WIFI_SECOND_CHAN_NONE);\n    tries++;\n  }\n  if (answered) Serial.printf(\"channel %d, arrived at try %d\\n\", channel, tries);\n  else Serial.println(\"I cannot find the house\");\n  delay(3000);\n}\n"
+ },
+ "others": {
+  "house": "#include <WiFi.h>\n#include <WebServer.h>\n#include <esp_now.h>\n\nconst int LIGHT_PIN = D10;\nuint8_t everyone[] = {0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF};\nWebServer server(80);\nvolatile int tenths = 0;\nvolatile unsigned long heardAt = 0;\n\nvoid heard(const esp_now_recv_info_t *from, const uint8_t *data, int length) {\n  if (length != 4) return;\n  int value;\n  memcpy(&value, data, 4);\n  tenths = value;\n  heardAt = millis();\n  esp_now_send(everyone, (const uint8_t *)\"ok\", 2);\n}\n\nvoid page() {\n  String text = heardAt ? \"Bahçe: \" + String(tenths / 10.0, 1) + \" C\" : \"bahçeden haber yok\";\n  server.send(200, \"text/html\", \"<meta charset=\\\"utf-8\\\"><meta http-equiv=\\\"refresh\\\" content=\\\"3\\\"><h1>\" + text + \"</h1>\");\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(LIGHT_PIN, OUTPUT);\n  WiFi.begin(\"Coff-WiFi\", \"coffcoff\");\n  while (WiFi.status() != WL_CONNECTED) delay(200);\n  WiFi.setSleep(false);                     // telsiz uyuklamasın, yoksa bahçeyi kaçırır\n  Serial.println(\"modemin kanalı \" + String(WiFi.channel()));\n  esp_now_init();\n  esp_now_register_recv_cb(heard);\n  esp_now_peer_info_t peer = {};\n  memcpy(peer.peer_addr, everyone, 6);\n  esp_now_add_peer(&peer);\n  server.on(\"/\", page);\n  server.begin();\n}\n\nvoid loop() {\n  server.handleClient();\n  digitalWrite(LIGHT_PIN, heardAt && millis() - heardAt < 300);\n  delay(5);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Bahçedeki kart neden doğrudan modeme bağlanmıyor?",
+    "en": "Why does the garden board not join the router itself?"
+   },
+   "answer": {
+    "tr": "Bağlanabilir, ama her uyanışta modemi bulmak, parolayı doğrulamak ve adres almak bir iki saniye sürer. ESP-NOW birkaç milisaniyede biter. Pille çalışan bir kartta bu, haftalar ile yıllar arasındaki farktır.",
+    "en": "It could, but after every sleep it takes a second or two to find the router, check the password and get an address. ESP-NOW is done within milliseconds. For a board on a battery that is the difference between weeks and years."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "soil": {
+     "sense": {
+      "celsius": 18
+     }
+    }
+   },
+   "run": 8,
+   "said": [
+    "channel 11, arrived at try 11",
+    "the router is on channel 11"
+   ]
+  },
+  {
+   "visit": {
+    "address": "http://192.168.1.100/"
+   },
+   "run": 0.5,
+   "page": "Garden: 18."
+  },
+  {
+   "hold": {
+    "soil": {
+     "sense": {
+      "celsius": 31
+     }
+    }
+   },
+   "run": 4,
+   "said": "channel 11, arrived at try 1\n"
+  },
+  {
+   "visit": {
+    "address": "http://192.168.1.100/"
+   },
+   "run": 0.3,
+   "page": "Garden: 31."
+  }
+ ]
+}

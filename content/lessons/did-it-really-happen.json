@@ -1,0 +1,432 @@
+{
+ "id": "did-it-really-happen",
+ "order": 1127,
+ "minutes": 35,
+ "topic": "wireless",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Gerçekten yandı mı?",
+  "en": "Did it really happen?"
+ },
+ "summary": {
+  "tr": "Kumandadaki yeşil ışık \"yolladım\" demez, \"lamba yanıyor\" der. Bunun için istek ile durum iki ayrı konuda gider.",
+  "en": "The green light of the remote does not say \"sent\", it says \"the lamp is on\". For that, the wish and the truth travel in two topics."
+ },
+ "project": {
+  "format": 1,
+  "name": "Did it really happen?",
+  "items": [
+   {
+    "uid": "lampB",
+    "item": "generic/breadboard-400",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "lamp",
+    "item": "seeed/xiao-esp32c6",
+    "at": [
+     10.685,
+     14.625
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "lampKey",
+    "item": "generic/push-button-6mm",
+    "at": [
+     37.59,
+     22.99
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "lampR",
+    "item": "generic/resistor",
+    "at": [
+     50.29,
+     34.74
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 220
+    }
+   },
+   {
+    "uid": "lampLed",
+    "item": "generic/led-5mm",
+    "at": [
+     59.42,
+     21.8
+    ],
+    "rot": 0,
+    "props": {
+     "color": "yellow"
+    }
+   },
+   {
+    "uid": "remoteB",
+    "item": "generic/breadboard-400",
+    "at": [
+     119,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "remote",
+    "item": "seeed/xiao-esp32s3",
+    "at": [
+     129.65,
+     14.31
+    ],
+    "rot": 270,
+    "code": "#include <WiFi.h>\n#include <PubSubClient.h>\n\nconst int BUTTON_PIN = D1;\nconst int LIGHT_PIN = D3;\n\nWiFiClient line;\nPubSubClient post(line);\nbool lampIsOn = false;\nbool wasPressed = false;\n\nvoid heard(char *topic, byte *words, unsigned int length) {\n  String state;\n  for (unsigned int i = 0; i < length; i++) state += (char)words[i];\n  lampIsOn = state == \"on\";\n  digitalWrite(LIGHT_PIN, lampIsOn);        // the light shows the truth, not the wish\n  Serial.println(\"the lamp says: \" + state);\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(BUTTON_PIN, INPUT_PULLUP);\n  pinMode(LIGHT_PIN, OUTPUT);\n  WiFi.begin(\"Coff-WiFi\", \"coffcoff\");\n  while (WiFi.status() != WL_CONNECTED) delay(200);\n  post.setServer(\"broker.hivemq.com\", 1883);\n  post.setCallback(heard);\n}\n\nvoid loop() {\n  if (!post.connected()) {\n    if (post.connect(\"coff-4711-remote\")) post.subscribe(\"coff-house-4711/lamp/state\");\n    else delay(1000);\n  }\n  post.loop();\n  bool pressed = digitalRead(BUTTON_PIN) == LOW;\n  if (pressed && !wasPressed) post.publish(\"coff-house-4711/lamp/set\", lampIsOn ? \"off\" : \"on\");\n  wasPressed = pressed;\n  delay(20);\n}\n"
+   },
+   {
+    "uid": "remoteKey",
+    "item": "generic/push-button-6mm",
+    "at": [
+     156.59,
+     22.99
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "remoteR",
+    "item": "generic/resistor",
+    "at": [
+     169.29,
+     34.74
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 220
+    }
+   },
+   {
+    "uid": "remoteLed",
+    "item": "generic/led-5mm",
+    "at": [
+     178.42,
+     21.8
+    ],
+    "rot": 0,
+    "props": {
+     "color": "green"
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "lampB",
+     "a5"
+    ],
+    "to": [
+     "lampB",
+     "a16"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "lampB",
+     "a7"
+    ],
+    "to": [
+     "lampB",
+     "a19"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "lampB",
+     "i5"
+    ],
+    "to": [
+     "lampB",
+     "R-5"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "lampB",
+     "j14"
+    ],
+    "to": [
+     "lampB",
+     "R-14"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "lampB",
+     "a24"
+    ],
+    "to": [
+     "lampB",
+     "L-20"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "lampB",
+     "L-1"
+    ],
+    "to": [
+     "lampB",
+     "R-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "remoteB",
+     "a5"
+    ],
+    "to": [
+     "remoteB",
+     "a16"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "remoteB",
+     "a7"
+    ],
+    "to": [
+     "remoteB",
+     "a19"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "remoteB",
+     "i5"
+    ],
+    "to": [
+     "remoteB",
+     "R-5"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "remoteB",
+     "j14"
+    ],
+    "to": [
+     "remoteB",
+     "R-14"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "remoteB",
+     "a24"
+    ],
+    "to": [
+     "remoteB",
+     "L-20"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "remoteB",
+     "L-1"
+    ],
+    "to": [
+     "remoteB",
+     "R-1"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Lamba ve kumanda",
+    "en": "The lamp and the remote"
+   },
+   "text": {
+    "tr": "Soldaki kart lambadır, düğmesi duvardaki anahtarın yerini tutar. Sağdaki kumandadır, başka odada durur ve yeşil ışığı lambayı izler.",
+    "en": "The board on the left is the lamp; its button is the switch on the wall. The one on the right is the remote in another room, and its green light follows the lamp."
+   },
+   "pins": [
+    [
+     "lampKey",
+     "1"
+    ],
+    [
+     "remoteKey",
+     "1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "İki konu",
+    "en": "Two topics"
+   },
+   "text": {
+    "tr": "lamp/set \"böyle ol\" demektir, onu kumanda yazar. lamp/state \"ben böyleyim\" demektir, onu yalnız lamba yazar. Lamba duvardan da açılsa durumunu yine bildirir.",
+    "en": "lamp/set means \"be like this\" and is written by the remote. lamp/state means \"I am like this\" and is written by the lamp alone. When somebody uses the switch on the wall, the lamp reports that too."
+   }
+  },
+  {
+   "title": {
+    "tr": "Değiştir demek yok",
+    "en": "Never say toggle"
+   },
+   "text": {
+    "tr": "Kumanda \"değiştir\" değil, \"on\" ya da \"off\" yollar. Mesaj iki kez gelse bile sonuç aynı kalır. \"Değiştir\" iki kez gelseydi lamba yine sönerdi.",
+    "en": "The remote does not send \"toggle\" but \"on\" or \"off\". Even if a message arrives twice, the result stays the same. A \"toggle\" that arrives twice would leave the lamp off again."
+   }
+  },
+  {
+   "title": {
+    "tr": "Lambanın fişini çek",
+    "en": "Unplug the lamp"
+   },
+   "text": {
+    "tr": "Sonra kumandaya bas: yeşil ışık değişmez. İsteğin gitti ama kimse yapmadı, ve sen bunu görüyorsun. Lambanın son sözü (will) kumandaya onun yok olduğunu da söyler.",
+    "en": "Then press the remote: the green light does not change. Your wish has left, but nobody carried it out, and you can see that. The last will of the lamp even tells the remote that it is gone."
+   }
+  }
+ ],
+ "code": {
+  "tr": "#include <WiFi.h>\n#include <PubSubClient.h>\n\nconst int SWITCH_PIN = D1;\nconst int LAMP_PIN = D3;\n// sunucu herkese açık: 4711 yerine kendi sayını yaz\nconst char SET[] = \"coff-house-4711/lamp/set\";       // istek: bunu kumanda yazar\nconst char STATE[] = \"coff-house-4711/lamp/state\";   // gerçek: bunu yalnız lamba yazar\n\nWiFiClient line;\nPubSubClient post(line);\nbool isOn = false;\nbool wasPressed = false;\n\nvoid turn(bool on) {\n  isOn = on;\n  digitalWrite(LAMP_PIN, isOn);\n  post.publish(STATE, isOn ? \"on\" : \"off\", true);    // yaptıktan sonra bildir\n  Serial.println(isOn ? \"lamba yandı\" : \"lamba söndü\");\n}\n\nvoid heard(char *topic, byte *words, unsigned int length) {\n  turn(length == 2);                                 // on iki harf, off üç\n}\n\nvoid join() {\n  // son söz: bağlantım koparsa sunucu STATE konusuna gone yazsın\n  if (post.connect(\"coff-4711-lamp\", STATE, 0, true, \"gone\")) {\n    post.subscribe(SET);\n    turn(isOn);\n  } else {\n    delay(1000);\n  }\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(SWITCH_PIN, INPUT_PULLUP);\n  pinMode(LAMP_PIN, OUTPUT);\n  WiFi.begin(\"Coff-WiFi\", \"coffcoff\");\n  while (WiFi.status() != WL_CONNECTED) delay(200);\n  post.setServer(\"broker.hivemq.com\", 1883);\n  post.setCallback(heard);\n  post.setKeepAlive(4);\n}\n\nvoid loop() {\n  if (!post.connected()) join();\n  post.loop();\n  bool pressed = digitalRead(SWITCH_PIN) == LOW;\n  if (pressed && !wasPressed) turn(!isOn);           // duvardaki anahtar\n  wasPressed = pressed;\n  delay(20);\n}\n",
+  "en": "#include <WiFi.h>\n#include <PubSubClient.h>\n\nconst int SWITCH_PIN = D1;\nconst int LAMP_PIN = D3;\n// the server is open to everybody: use a number of your own, not 4711\nconst char SET[] = \"coff-house-4711/lamp/set\";       // the wish, written by the remote\nconst char STATE[] = \"coff-house-4711/lamp/state\";   // the truth, written by the lamp alone\n\nWiFiClient line;\nPubSubClient post(line);\nbool isOn = false;\nbool wasPressed = false;\n\nvoid turn(bool on) {\n  isOn = on;\n  digitalWrite(LAMP_PIN, isOn);\n  post.publish(STATE, isOn ? \"on\" : \"off\", true);    // first do it, then report it\n  Serial.println(isOn ? \"the lamp is on\" : \"the lamp is off\");\n}\n\nvoid heard(char *topic, byte *words, unsigned int length) {\n  turn(length == 2);                                 // on has two letters, off has three\n}\n\nvoid join() {\n  // last will: if I vanish, the server writes gone to STATE\n  if (post.connect(\"coff-4711-lamp\", STATE, 0, true, \"gone\")) {\n    post.subscribe(SET);\n    turn(isOn);\n  } else {\n    delay(1000);\n  }\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(SWITCH_PIN, INPUT_PULLUP);\n  pinMode(LAMP_PIN, OUTPUT);\n  WiFi.begin(\"Coff-WiFi\", \"coffcoff\");\n  while (WiFi.status() != WL_CONNECTED) delay(200);\n  post.setServer(\"broker.hivemq.com\", 1883);\n  post.setCallback(heard);\n  post.setKeepAlive(4);\n}\n\nvoid loop() {\n  if (!post.connected()) join();\n  post.loop();\n  bool pressed = digitalRead(SWITCH_PIN) == LOW;\n  if (pressed && !wasPressed) turn(!isOn);           // the switch on the wall\n  wasPressed = pressed;\n  delay(20);\n}\n"
+ },
+ "others": {
+  "remote": "#include <WiFi.h>\n#include <PubSubClient.h>\n\nconst int BUTTON_PIN = D1;\nconst int LIGHT_PIN = D3;\n\nWiFiClient line;\nPubSubClient post(line);\nbool lampIsOn = false;\nbool wasPressed = false;\n\nvoid heard(char *topic, byte *words, unsigned int length) {\n  String state;\n  for (unsigned int i = 0; i < length; i++) state += (char)words[i];\n  lampIsOn = state == \"on\";\n  digitalWrite(LIGHT_PIN, lampIsOn);        // ışık isteği değil gerçeği gösterir\n  Serial.println(\"lambanın sözü: \" + state);\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(BUTTON_PIN, INPUT_PULLUP);\n  pinMode(LIGHT_PIN, OUTPUT);\n  WiFi.begin(\"Coff-WiFi\", \"coffcoff\");\n  while (WiFi.status() != WL_CONNECTED) delay(200);\n  post.setServer(\"broker.hivemq.com\", 1883);\n  post.setCallback(heard);\n}\n\nvoid loop() {\n  if (!post.connected()) {\n    if (post.connect(\"coff-4711-remote\")) post.subscribe(\"coff-house-4711/lamp/state\");\n    else delay(1000);\n  }\n  post.loop();\n  bool pressed = digitalRead(BUTTON_PIN) == LOW;\n  if (pressed && !wasPressed) post.publish(\"coff-house-4711/lamp/set\", lampIsOn ? \"off\" : \"on\");\n  wasPressed = pressed;\n  delay(20);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "lamp/state neden saklanır da (retain) lamp/set saklanmaz?",
+    "en": "Why is lamp/state kept (retain) but lamp/set is not?"
+   },
+   "answer": {
+    "tr": "Durum hep geçerlidir: yeni açılan kumanda onu hemen bilmeli. İstek ise bir anlıktır. Saklansaydı, lamba gece yarısı elektrik gelince dünkü \"on\" isteğini yeniden duyup kendi kendine yanardı.",
+    "en": "The state is always valid: a remote that has just been switched on should know it at once. A wish belongs to one moment. If it were kept, the lamp would hear yesterday's \"on\" again after a power cut at midnight and go on by itself."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 5,
+   "noted": "this lab stands in for it",
+   "said": "the lamp is off",
+   "lit": {
+    "lampLed": false,
+    "remoteLed": false
+   }
+  },
+  {
+   "hold": {
+    "remoteKey": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.4,
+   "said": "the lamp is on",
+   "lit": {
+    "lampLed": true,
+    "remoteLed": true
+   },
+   "packets": [
+    "MQTT coff-house-4711/lamp/set: on",
+    "MQTT coff-house-4711/lamp/state: on"
+   ]
+  },
+  {
+   "hold": {
+    "remoteKey": {}
+   },
+   "run": 0.2
+  },
+  {
+   "hold": {
+    "lampKey": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.4,
+   "said": "the lamp is off",
+   "lit": {
+    "lampLed": false,
+    "remoteLed": false
+   }
+  },
+  {
+   "hold": {
+    "lampKey": {}
+   },
+   "run": 0.2
+  },
+  {
+   "hold": {
+    "lamp": {
+     "unplugged": true
+    }
+   },
+   "run": 0.3
+  },
+  {
+   "hold": {
+    "remoteKey": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.6,
+   "lit": {
+    "lampLed": false,
+    "remoteLed": false
+   },
+   "packets": [
+    "MQTT coff-house-4711/lamp/set: on"
+   ]
+  },
+  {
+   "hold": {
+    "remoteKey": {}
+   },
+   "run": 7,
+   "packets": [
+    "MQTT coff-house-4711/lamp/state: gone"
+   ]
+  }
+ ]
+}

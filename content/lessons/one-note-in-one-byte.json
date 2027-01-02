@@ -1,0 +1,234 @@
+{
+ "id": "one-note-in-one-byte",
+ "order": 1152,
+ "minutes": 25,
+ "topic": "sound",
+ "level": "middle",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Bir baytta bir nota",
+  "en": "One note in one byte"
+ },
+ "summary": {
+  "tr": "Küçücük bir kart koca bir şarkı çalar: her baytın beş biti hangi nota, üç biti ne kadar süreceğini söyler.",
+  "en": "A tiny board plays a whole tune: five bits of every byte tell which note, three bits tell how long."
+ },
+ "project": {
+  "format": 1,
+  "name": "One note in one byte",
+  "items": [
+   {
+    "uid": "digi",
+    "item": "digistump/digispark",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "buzzer",
+    "item": "seeed/grove-passive-buzzer",
+    "at": [
+     66.5,
+     3.585
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "again",
+    "item": "generic/push-button-6mm",
+    "at": [
+     16.11,
+     33.98
+    ],
+    "rot": 90
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "digi",
+     "5V"
+    ],
+    "to": [
+     "buzzer",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "digi",
+     "GND"
+    ],
+    "to": [
+     "buzzer",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "digi",
+     "P0"
+    ],
+    "to": [
+     "buzzer",
+     "SIG"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "digi",
+     "P2"
+    ],
+    "to": [
+     "again",
+     "2"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "digi",
+     "GND"
+    ],
+    "to": [
+     "again",
+     "3"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Bağla",
+    "en": "Wire it up"
+   },
+   "text": {
+    "tr": "Buzzer modülü akımını 5V'tan alır, P0 yalnız sinyal verir. Düğme P2 ile GND arasındadır. P3 ve P4 USB'nindir, boş kalsın. Kart açılınca şarkıyı çalar: Ali Baba'nın çiftliği. Düğme onu baştan çaldırır.",
+    "en": "The buzzer module takes its power from 5V, and P0 only sends the signal. The button sits between P2 and GND. P3 and P4 belong to USB, so leave them free. The board plays as soon as it starts: Old MacDonald had a farm. The button plays it once more."
+   },
+   "pins": [
+    [
+     "digi",
+     "P0"
+    ],
+    [
+     "digi",
+     "P2"
+    ],
+    [
+     "buzzer",
+     "VCC"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Bir baytı ikiye böl",
+    "en": "Split a byte in two"
+   },
+   "text": {
+    "tr": "Bir bayt sekiz bittir. Sağdaki beş bit 31'e kadar sayar: iki buçuk oktavlık nota. Soldaki üç bit 0'dan 7'ye sayar: 1 ile 8 sekizlik arası süre. 0b00100110, yani 001 ve 00110: iki sekizlik süren do.",
+    "en": "A byte has eight bits. The five on the right count up to 31, which is enough for two and a half octaves. The three on the left count from 0 to 7, for lengths of 1 to 8 eighths. 0b00100110 is 001 and 00110: a C that lasts two eighths."
+   }
+  },
+  {
+   "title": {
+    "tr": "Geri ayır",
+    "en": "Take it apart again"
+   },
+   "text": {
+    "tr": "both & 0b00011111 soldaki üç biti siler, nota kalır. both >> 5 her şeyi beş yer sağa kaydırır, süre kalır. Her yarım ses bir öncekinin 1,0595 katıdır, 12 tanesi tam iki kat eder; pow bunu hesaplar.",
+    "en": "both & 0b00011111 wipes out the three bits on the left and the note remains. both >> 5 moves everything five places to the right and the length remains. Each semitone is 1.0595 times the one before, and twelve of them make exactly double: that is what pow works out."
+   }
+  },
+  {
+   "title": {
+    "tr": "Ne kazandın?",
+    "en": "What did you gain?"
+   },
+   "text": {
+    "tr": "Şarkı 25 nota ve 25 bayttır. Nota ve süre iki ayrı int olsaydı 100 bayt ederdi. Bu çipin belleği topu topu 512 bayt; PROGMEM şarkıyı programın yanında, flash'ta tutar ve belleğe hiç dokunmaz.",
+    "en": "The tune has 25 notes and takes 25 bytes. With an int for the note and another for the length it would be 100. This chip has only 512 bytes of memory in all; PROGMEM keeps the tune in flash, next to the program, and leaves the memory alone."
+   }
+  }
+ ],
+ "code": {
+  "tr": "const int BUZZER = 0;\nconst int BUTTON = 2;\nconst int EIGHTH = 130;                // bir sekizlik nota, milisaniye\n\n// Soldaki 3 bit: kaç sekizlik (bir eksiği). Sağdaki 5 bit: nota (1 sol, 3 la, 6 do, 8 re, 10 mi)\nconst byte SONG[] PROGMEM = {\n  0b00100110, 0b00100110, 0b00100110, 0b00100001, 0b00100011, 0b00100011, 0b01100001,\n  0b00101010, 0b00101010, 0b00101000, 0b00101000, 0b10100110, 0b00100001,\n  0b00100110, 0b00100110, 0b00100110, 0b00100001, 0b00100011, 0b00100011, 0b01100001,\n  0b00101010, 0b00101010, 0b00101000, 0b00101000, 0b11100110,\n};\n\nvoid play() {\n  for (unsigned int i = 0; i < sizeof(SONG); i++) {\n    byte both = pgm_read_byte(&SONG[i]);\n    int note = both & 0b00011111;\n    int length = (both >> 5) + 1;\n    tone(BUZZER, 392 * pow(2, (note - 1) / 12.0));\n    delay(length * EIGHTH - 20);\n    noTone(BUZZER);                    // iki nota arasında kısa bir nefes\n    delay(20);\n  }\n}\n\nvoid setup() {\n  pinMode(BUTTON, INPUT_PULLUP);\n  play();\n}\n\nvoid loop() {\n  if (digitalRead(BUTTON) == LOW) play();\n}\n",
+  "en": "const int BUZZER = 0;\nconst int BUTTON = 2;\nconst int EIGHTH = 130;                // an eighth note in milliseconds\n\n// Left 3 bits: how many eighths, less one. Right 5 bits: the note (1 G, 3 A, 6 C, 8 D, 10 E)\nconst byte SONG[] PROGMEM = {\n  0b00100110, 0b00100110, 0b00100110, 0b00100001, 0b00100011, 0b00100011, 0b01100001,\n  0b00101010, 0b00101010, 0b00101000, 0b00101000, 0b10100110, 0b00100001,\n  0b00100110, 0b00100110, 0b00100110, 0b00100001, 0b00100011, 0b00100011, 0b01100001,\n  0b00101010, 0b00101010, 0b00101000, 0b00101000, 0b11100110,\n};\n\nvoid play() {\n  for (unsigned int i = 0; i < sizeof(SONG); i++) {\n    byte both = pgm_read_byte(&SONG[i]);\n    int note = both & 0b00011111;\n    int length = (both >> 5) + 1;\n    tone(BUZZER, 392 * pow(2, (note - 1) / 12.0));\n    delay(length * EIGHTH - 20);\n    noTone(BUZZER);                    // a short breath between two notes\n    delay(20);\n  }\n}\n\nvoid setup() {\n  pinMode(BUTTON, INPUT_PULLUP);\n  play();\n}\n\nvoid loop() {\n  if (digitalRead(BUTTON) == LOW) play();\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Tek sekizlik süren bir la hangi bayttır?",
+    "en": "Which byte is an A that lasts one eighth?"
+   },
+   "answer": {
+    "tr": "La 3, yani 00011. Süre bir sekizlik, bir eksiği 0, yani 000. Yan yana: 0b00000011.",
+    "en": "A is 3, so 00011. One eighth, less one, is 0, so 000. Side by side: 0b00000011."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.2,
+   "sounds": {
+    "buzzer": [
+     513,
+     534
+    ]
+   }
+  },
+  {
+   "run": 0.75,
+   "sounds": {
+    "buzzer": [
+     384,
+     400
+    ]
+   }
+  },
+  {
+   "run": 1.25,
+   "sounds": {
+    "buzzer": [
+     646,
+     672
+    ]
+   }
+  },
+  {
+   "run": 6.5,
+   "sounds": {
+    "buzzer": false
+   }
+  },
+  {
+   "hold": {
+    "again": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.2,
+   "sounds": {
+    "buzzer": [
+     513,
+     534
+    ]
+   }
+  }
+ ]
+}

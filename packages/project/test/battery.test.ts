@@ -24,6 +24,13 @@ describe('batteries against their data sheets', () => {
     near(hours(k, () => 0.25, 3.6), 9.2, 0.04);
     near(hours(k, (v) => v / (4 * 3.9), 3.6), 475 / 60, 0.06);
   });
+  it('three AAA cells (Varta 4003) and flat cells of lithium (PKCELL)', () => {
+    // 1142 mAh at 50 mA down to 0.9 V for each cell.
+    near(hours(kind('battery-aaa-3'), () => 0.05, 2.7) * 50, 1142, 0.05);
+    // The nominal capacity at a fifth of it in an hour, down to 3.0 V.
+    near(hours(cellKind('adafruit/1578-lipo-500mah')!, () => 0.1, 3) * 100, 500, 0.06);
+    near(hours(cellKind('adafruit/2011-lipo-2000mah')!, () => 0.4, 3) * 400, 2000, 0.06);
+  });
   it('a 9 V block (Energizer 522)', () => {
     const k = kind('battery-9v');
     // The chart down to 4.8 V: about 600, 565 and 440 mAh at 10, 25 and 50 mA.

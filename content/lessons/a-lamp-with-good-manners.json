@@ -1,0 +1,224 @@
+{
+ "id": "a-lamp-with-good-manners",
+ "order": 1118,
+ "minutes": 30,
+ "topic": "wireless",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Kuralına göre konuşan lamba",
+  "en": "A lamp with good manners"
+ },
+ "summary": {
+  "tr": "GET sorar, PUT değiştirir, yanlış isteğe doğru kod döner: programların birbiriyle konuşma kuralı REST'i bir lambada dene.",
+  "en": "GET asks, PUT changes, and a wrong request gets the right code back: try REST, the rules by which programs talk, on a lamp."
+ },
+ "project": {
+  "format": 1,
+  "name": "A lamp with good manners",
+  "items": [
+   {
+    "uid": "esp",
+    "item": "wemos/d1-mini",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "lamp",
+    "item": "seeed/grove-led",
+    "at": [
+     55.4,
+     11.235
+    ],
+    "rot": 0,
+    "props": {
+     "color": "white"
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "esp",
+     "5V"
+    ],
+    "to": [
+     "lamp",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "esp",
+     "GND"
+    ],
+    "to": [
+     "lamp",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "esp",
+     "D1"
+    ],
+    "to": [
+     "lamp",
+     "SIG"
+    ],
+    "color": "yellow"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Lambayı bağla",
+    "en": "Connect the lamp"
+   },
+   "text": {
+    "tr": "Modülün içindeki transistör LED'i açıp kapatır; D1 ona yalnız işaret verir. PWM parlaklığı yüzde birlik adımlarla ayarlar.",
+    "en": "A transistor on the module switches the LED; D1 only gives it the signal. PWM sets the brightness in steps of one per cent."
+   },
+   "pins": [
+    [
+     "esp",
+     "D1"
+    ],
+    [
+     "lamp",
+     "SIG"
+    ],
+    [
+     "lamp",
+     "VCC"
+    ],
+    [
+     "lamp",
+     "GND"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Bir adres, iki istek",
+    "en": "One address, two verbs"
+   },
+   "text": {
+    "tr": "/lamp hep lambadır. Ne istediğini yöntem söyler: GET \"nasılsın?\" der ve hiçbir şeyi değiştirmez, PUT \"böyle ol\" der. Böylece adresi bilen her program lambayla konuşabilir.",
+    "en": "/lamp is always the lamp. The method says what you want: GET asks \"how are you?\" and changes nothing, PUT says \"be like this\". So every program that knows the address can talk to the lamp."
+   }
+  },
+  {
+   "title": {
+    "tr": "Kodlar",
+    "en": "The codes"
+   },
+   "text": {
+    "tr": "200 oldu, 400 sözünü anlamadım, 404 burada öyle bir şey yok, 405 o şey var ama bunu yapamazsın. 4 ile başlayan kod \"yanlış soran sensin\", 5 ile başlayan \"sorun bende\" demektir.",
+    "en": "200 done, 400 I do not understand you, 404 there is no such thing here, 405 the thing is there but you cannot do this to it. A code that begins with 4 means \"the mistake is yours\", with 5 \"the trouble is mine\"."
+   }
+  },
+  {
+   "title": {
+    "tr": "Dene",
+    "en": "Try it"
+   },
+   "text": {
+    "tr": "Adresi seri ekranda yazar; telefonda /lamp ile GET yap. PUT için bilgisayarda şunu yaz: curl -X PUT -d brightness=40 http://adres/lamp. Sonra 400 ya da harf yollayıp cevaba bak.",
+    "en": "The address is in the serial monitor; open /lamp on your phone for a GET. For a PUT type this on a computer: curl -X PUT -d brightness=40 http://address/lamp. Then send 400 or some letters and look at the answer."
+   }
+  }
+ ],
+ "code": {
+  "tr": "#include <ESP8266WiFi.h>\n#include <ESP8266WebServer.h>\n\nconst int LAMP_PIN = D1;\n\nESP8266WebServer server(80);\nint brightness = 0;                         // %\n\nvoid tellState() {\n  server.send(200, \"application/json\", \"{\\\"brightness\\\":\" + String(brightness) + \"}\");\n}\n\nvoid changeState() {\n  String wish = server.arg(\"brightness\");\n  bool isNumber = wish.length() > 0;\n  for (char c : wish) isNumber = isNumber && isDigit(c);\n\n  if (!isNumber || wish.toInt() > 100) {\n    server.send(400, \"application/json\", \"{\\\"error\\\":\\\"parlaklık 0 ile 100 arasında olmalı\\\"}\");\n    return;\n  }\n  brightness = wish.toInt();\n  analogWrite(LAMP_PIN, brightness * 255 / 100);\n  tellState();                              // yeni durumu da söyle\n}\n\nvoid otherwise() {\n  if (server.uri() == \"/lamp\") {\n    server.sendHeader(\"Allow\", \"GET, PUT\"); // izin verilenler\n    server.send(405, \"application/json\", \"{\\\"error\\\":\\\"yalnız GET ve PUT\\\"}\");\n  } else {\n    server.send(404, \"application/json\", \"{\\\"error\\\":\\\"burada yalnız /lamp var\\\"}\");\n  }\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(LAMP_PIN, OUTPUT);\n  WiFi.begin(\"Coff-WiFi\", \"coffcoff\");\n  while (WiFi.status() != WL_CONNECTED) delay(200);\n  Serial.println(\"http://\" + WiFi.localIP().toString() + \"/lamp\");\n\n  server.on(\"/lamp\", HTTP_GET, tellState);\n  server.on(\"/lamp\", HTTP_PUT, changeState);\n  server.onNotFound(otherwise);\n  server.begin();\n}\n\nvoid loop() {\n  server.handleClient();\n}\n",
+  "en": "#include <ESP8266WiFi.h>\n#include <ESP8266WebServer.h>\n\nconst int LAMP_PIN = D1;\n\nESP8266WebServer server(80);\nint brightness = 0;                         // %\n\nvoid tellState() {\n  server.send(200, \"application/json\", \"{\\\"brightness\\\":\" + String(brightness) + \"}\");\n}\n\nvoid changeState() {\n  String wish = server.arg(\"brightness\");\n  bool isNumber = wish.length() > 0;\n  for (char c : wish) isNumber = isNumber && isDigit(c);\n\n  if (!isNumber || wish.toInt() > 100) {\n    server.send(400, \"application/json\", \"{\\\"error\\\":\\\"brightness has to be from 0 to 100\\\"}\");\n    return;\n  }\n  brightness = wish.toInt();\n  analogWrite(LAMP_PIN, brightness * 255 / 100);\n  tellState();                              // tell the new state as well\n}\n\nvoid otherwise() {\n  if (server.uri() == \"/lamp\") {\n    server.sendHeader(\"Allow\", \"GET, PUT\"); // what is allowed\n    server.send(405, \"application/json\", \"{\\\"error\\\":\\\"only GET and PUT\\\"}\");\n  } else {\n    server.send(404, \"application/json\", \"{\\\"error\\\":\\\"there is only /lamp here\\\"}\");\n  }\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(LAMP_PIN, OUTPUT);\n  WiFi.begin(\"Coff-WiFi\", \"coffcoff\");\n  while (WiFi.status() != WL_CONNECTED) delay(200);\n  Serial.println(\"http://\" + WiFi.localIP().toString() + \"/lamp\");\n\n  server.on(\"/lamp\", HTTP_GET, tellState);\n  server.on(\"/lamp\", HTTP_PUT, changeState);\n  server.onNotFound(otherwise);\n  server.begin();\n}\n\nvoid loop() {\n  server.handleClient();\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Lambayı neden GET /lamp/on ile yakmıyoruz?",
+    "en": "Why not switch the lamp on with GET /lamp/on?"
+   },
+   "answer": {
+    "tr": "Çünkü GET'i insan olmayanlar da açar: tarayıcı sayfayı önceden yükler, mesajlaşma uygulaması önizleme yapar. O zaman lamba kimse istemeden yanar. Bu yüzden GET hiçbir şeyi değiştirmemelidir.",
+    "en": "Because GET addresses are also opened by things that are not people: a browser loads pages in advance, a chat app makes a preview. Then the lamp would go on although nobody wanted it. So a GET must never change anything."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 6,
+   "said": "/lamp"
+  },
+  {
+   "visit": {
+    "address": "http://192.168.1.100/lamp"
+   },
+   "run": 0.3,
+   "page": "{\"brightness\":0}",
+   "lit": {
+    "lamp": false
+   }
+  },
+  {
+   "visit": {
+    "address": "http://192.168.1.100/lamp",
+    "method": "PUT",
+    "body": "brightness=40"
+   },
+   "run": 0.5,
+   "page": "{\"brightness\":40}",
+   "lit": {
+    "lamp": true
+   },
+   "packets": [
+    "HTTP Sends to /lamp (PUT",
+    "HTTP Answer: 200 OK"
+   ]
+  },
+  {
+   "visit": {
+    "address": "http://192.168.1.100/lamp",
+    "method": "PUT",
+    "body": "brightness=bright"
+   },
+   "run": 0.5,
+   "page": "from 0 to 100",
+   "lit": {
+    "lamp": true
+   },
+   "packets": [
+    "HTTP Answer: 400 Bad Request"
+   ]
+  },
+  {
+   "visit": {
+    "address": "http://192.168.1.100/lamp",
+    "method": "DELETE"
+   },
+   "run": 0.5,
+   "page": "only GET and PUT",
+   "packets": [
+    "HTTP Answer: 405 Method Not Allowed"
+   ]
+  },
+  {
+   "visit": {
+    "address": "http://192.168.1.100/cake"
+   },
+   "run": 0.5,
+   "page": "only /lamp",
+   "packets": [
+    "HTTP Answer: 404 Not Found"
+   ]
+  }
+ ]
+}

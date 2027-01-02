@@ -1,0 +1,415 @@
+{
+ "id": "guitar-string-made-of-chance",
+ "order": 1146,
+ "minutes": 30,
+ "topic": "sound",
+ "level": "middle",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Rastgele sayılardan gitar teli",
+  "en": "A guitar string made of chance"
+ },
+ "summary": {
+  "tr": "Düğmeye basınca bir gitar teli çınlar. Programda ne tel var ne de sinüs: rastgele sayılardan bir halka döner ve her turda biraz yumuşar.",
+  "en": "Press the button and a guitar string rings. The program knows neither strings nor sines: a ring of random numbers goes round and gets a little smoother with every turn."
+ },
+ "project": {
+  "format": 1,
+  "name": "A guitar string made of chance",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "rp",
+    "item": "waveshare/rp2040-zero",
+    "at": [
+     8.27,
+     13.53
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "knob",
+    "item": "generic/potentiometer",
+    "at": [
+     35.03,
+     17.66
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "pluck",
+    "item": "generic/push-button-6mm",
+    "at": [
+     50.29,
+     22.99
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "amp",
+    "item": "adafruit/max98357a-breakout",
+    "at": [
+     62.32,
+     16.99
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "speaker",
+    "item": "generic/speaker-8ohm",
+    "at": [
+     56.21,
+     -49.01
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "battery",
+    "item": "generic/battery-aaa-3",
+    "at": [
+     -15.95,
+     66.3
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "a3"
+    ],
+    "to": [
+     "bb",
+     "L-2"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "a4"
+    ],
+    "to": [
+     "bb",
+     "L+3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "a14"
+    ],
+    "to": [
+     "bb",
+     "L-11"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "a16"
+    ],
+    "to": [
+     "bb",
+     "L+13"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a21"
+    ],
+    "to": [
+     "bb",
+     "L-17"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "a5"
+    ],
+    "to": [
+     "bb",
+     "b15"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "a7"
+    ],
+    "to": [
+     "bb",
+     "b19"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "b10"
+    ],
+    "to": [
+     "bb",
+     "b25"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "b9"
+    ],
+    "to": [
+     "bb",
+     "b24"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "b8"
+    ],
+    "to": [
+     "bb",
+     "b26"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "b29"
+    ],
+    "to": [
+     "bb",
+     "L-24"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "battery",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "a30"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "battery",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "a29"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "amp",
+     "SPK+"
+    ],
+    "to": [
+     "speaker",
+     "+"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "amp",
+     "SPK-"
+    ],
+    "to": [
+     "speaker",
+     "-"
+    ],
+    "color": "purple"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Bağla",
+    "en": "Wire it up"
+   },
+   "text": {
+    "tr": "Düğme (potansiyometre) GP29'a, basmalı düğme GP27'ye gider. Yükselteç sayıları GP14, GP15 ve GP26'dan, akımı pillerden alır. Pilin eksisi ve kartın GND'si aynı eksi raydadır.",
+    "en": "The knob goes to GP29 and the button to GP27. The amplifier gets its numbers from GP14, GP15 and GP26 and its power from the batteries. Their minus and GND of the board share the minus rail."
+   },
+   "pins": [
+    [
+     "rp",
+     "GP29"
+    ],
+    [
+     "rp",
+     "GP27"
+    ],
+    [
+     "rp",
+     "GP14"
+    ],
+    [
+     "rp",
+     "GP15"
+    ],
+    [
+     "rp",
+     "GP26"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Teli çek",
+    "en": "Pluck it"
+   },
+   "text": {
+    "tr": "Basınca bir halkaya 80 rastgele sayı dolar. Parmağın teli nasıl gelişigüzel büküp bırakırsa bu da öyledir. Program halkayı durmadan döndürür ve sayıları hoparlöre yollar.",
+    "en": "A press fills a ring with 80 random numbers, just as a finger bends a string any old way and lets go. The program keeps going round the ring and sends its numbers to the speaker."
+   }
+  },
+  {
+   "title": {
+    "tr": "Her turda yumuşar",
+    "en": "Smoother with every turn"
+   },
+   "text": {
+    "tr": "Çalınan her sayının yerine, onun ve komşusunun ortalaması yazılır. Sivri yerler birkaç turda törpülenir, geniş dalga uzun kalır. Ses bu yüzden parlak ve hışırtılı başlar, bir saniye sonra duru bir notaya döner. Gerçek tel de önce tiz seslerini yitirir.",
+    "en": "Every number that has been played is replaced by the average of itself and its neighbour. Sharp corners are gone after a few turns, the one wide wave stays longest. So the sound begins bright and rough and is a pure note a second later. A real string loses its high tones first too."
+   }
+  },
+  {
+   "title": {
+    "tr": "Halkanın boyu notadır",
+    "en": "The size of the ring is the note"
+   },
+   "text": {
+    "tr": "Saniyede 16000 sayı çalınır, 80 sayılık halka saniyede yaklaşık 200 kez döner: 200 Hz. Düğmeyi çevirip yeniden çek. 40 sayıda ses iki kat tizleşir; teli ortasından bastırmak gibi. Bu yolu 1983'te Kevin Karplus ile Alex Strong yayımladı.",
+    "en": "16000 numbers are played in a second, so a ring of 80 goes round about 200 times: 200 Hz. Turn the knob and pluck again. With 40 numbers the note is twice as high, as if you held the string down in the middle. Kevin Karplus and Alex Strong published this trick in 1983."
+   }
+  }
+ ],
+ "code": {
+  "tr": "#include <I2S.h>\n\nconst int RATE = 16000;\nconst int KNOB = 29;\nconst int BUTTON = 27;\n\nI2S sound(OUTPUT);\nint16_t ring[160];\nint length = 80;\nint place = 0;\n\nvoid pluck() {\n  length = map(analogRead(KNOB), 0, 1023, 40, 160);\n  place = 0;\n  for (int i = 0; i < length; i++) ring[i] = random(-20000, 20001);\n  Serial.printf(\"%d sayı, %d Hz\\n\", length, 2 * RATE / (2 * length + 1));\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(BUTTON, INPUT_PULLUP);\n  sound.setBCLK(14);                       // LRC hep bir sonraki pin: 15\n  sound.setDATA(26);\n  sound.setBitsPerSample(16);\n  sound.begin(RATE);\n}\n\nvoid loop() {\n  static bool before = false;\n  bool pressed = digitalRead(BUTTON) == LOW;\n  if (pressed && !before) pluck();\n  before = pressed;\n  for (int i = 0; i < 80; i++) {\n    int next = (place + 1) % length;\n    sound.write16(ring[place], ring[place]);\n    ring[place] = (ring[place] + ring[next]) * 511 / 1024;\n    place = next;\n  }\n}\n",
+  "en": "#include <I2S.h>\n\nconst int RATE = 16000;\nconst int KNOB = 29;\nconst int BUTTON = 27;\n\nI2S sound(OUTPUT);\nint16_t ring[160];\nint length = 80;\nint place = 0;\n\nvoid pluck() {\n  length = map(analogRead(KNOB), 0, 1023, 40, 160);\n  place = 0;\n  for (int i = 0; i < length; i++) ring[i] = random(-20000, 20001);\n  Serial.printf(\"%d numbers, %d Hz\\n\", length, 2 * RATE / (2 * length + 1));\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(BUTTON, INPUT_PULLUP);\n  sound.setBCLK(14);                       // LRC is always the next pin: 15\n  sound.setDATA(26);\n  sound.setBitsPerSample(16);\n  sound.begin(RATE);\n}\n\nvoid loop() {\n  static bool before = false;\n  bool pressed = digitalRead(BUTTON) == LOW;\n  if (pressed && !before) pluck();\n  before = pressed;\n  for (int i = 0; i < 80; i++) {\n    int next = (place + 1) % length;\n    sound.write16(ring[place], ring[place]);\n    ring[place] = (ring[place] + ring[next]) * 511 / 1024;\n    place = next;\n  }\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "511 / 1024 yerine 500 / 1024 yazarsan ne olur?",
+    "en": "What happens with 500 / 1024 instead of 511 / 1024?"
+   },
+   "answer": {
+    "tr": "Her turda daha çok kayıp olur: 511 binde iki, 500 ise yüzde iki kadar götürür. Ses hemen söner, sanki avucunu tellere koymuşsun gibi.",
+    "en": "More is lost in every turn: 511 takes two thousandths, 500 more than two hundredths. The note dies at once, as if your palm lay on the strings."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "knob": {
+     "turned": 0.335
+    }
+   },
+   "run": 0.3,
+   "sounds": {
+    "speaker": false
+   }
+  },
+  {
+   "hold": {
+    "pluck": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1,
+   "said": "80 numbers, 198 Hz"
+  },
+  {
+   "hold": {
+    "pluck": {}
+   },
+   "run": 1,
+   "sounds": {
+    "speaker": [
+     192,
+     207
+    ]
+   }
+  },
+  {
+   "run": 3,
+   "sounds": {
+    "speaker": false
+   }
+  },
+  {
+   "hold": {
+    "knob": {
+     "turned": 0
+    },
+    "pluck": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1,
+   "said": "40 numbers, 395 Hz"
+  },
+  {
+   "hold": {
+    "pluck": {}
+   },
+   "run": 0.4,
+   "sounds": {
+    "speaker": [
+     382,
+     409
+    ]
+   }
+  }
+ ]
+}

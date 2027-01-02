@@ -85,6 +85,8 @@ describe('every lesson', () => {
     expect(validateLesson({ ...lesson, code: sketch }, items).join()).toMatch(/while True/);
     const { language: _, ...unmarked } = lesson;
     expect(validateLesson(unmarked, items).join()).toMatch(/setup\(\)/);
+    const sunny = { ...lesson, project: { ...lesson.project, scene: { place: 'garage', weather: 'sunny' as 'clear' } } };
+    expect(validateLesson(sunny, items).join()).toMatch(/its scene cannot be read/);
   });
   it('compares two programs without their texts and comments', () => {
     const lesson = lessons.find((l) => l.lesson.code && !l.lesson.language)!.lesson;

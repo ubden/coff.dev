@@ -1,0 +1,279 @@
+{
+ "id": "black-or-white-paper",
+ "order": 1190,
+ "minutes": 40,
+ "topic": "sensors",
+ "level": "middle",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Siyah mı daha çok ısınır, beyaz mı?",
+  "en": "Does black get warmer?"
+ },
+ "summary": {
+  "tr": "Siyah ve beyaz kâğıdın altındaki iki sıcaklık sensörü güneşte ölçer; kart sayıları tablo olarak saklar.",
+  "en": "Two temperature sensors under black and white paper measure in the sun, and the board keeps the numbers as a table."
+ },
+ "project": {
+  "format": 1,
+  "name": "Does black get warmer?",
+  "items": [
+   {
+    "uid": "board",
+    "item": "bbc/microbit-v2",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "black",
+    "item": "adafruit/tmp235-stemma",
+    "at": [
+     -10.9,
+     71.81
+    ],
+    "rot": 90
+   },
+   {
+    "uid": "white",
+    "item": "adafruit/tmp235-stemma",
+    "at": [
+     37.1,
+     71.81
+    ],
+    "rot": 90
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "black",
+     "OUT"
+    ],
+    "to": [
+     "board",
+     "P0"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "white",
+     "OUT"
+    ],
+    "to": [
+     "board",
+     "P1"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "black",
+     "V+"
+    ],
+    "to": [
+     "board",
+     "3V"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "white",
+     "V+"
+    ],
+    "to": [
+     "board",
+     "3V"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "black",
+     "GND"
+    ],
+    "to": [
+     "board",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "white",
+     "GND"
+    ],
+    "to": [
+     "board",
+     "GND"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "İki eş sensör",
+    "en": "Two equal sensors"
+   },
+   "text": {
+    "tr": "İki sensör de gücünü 3V ve GND halkalarından alır. Her derece için 10 milivolt daha fazla verirler: 0 derecede 0,5 V, 25 derecede 0,75 V. Birini siyah, öbürünü beyaz kâğıdın altına bantla.",
+    "en": "Both sensors take their power from the rings 3V and GND. They give 10 millivolts more for each degree: 0.5 V at 0 degrees, 0.75 V at 25. Tape one under black paper and the other under white paper."
+   },
+   "pins": [
+    [
+     "black",
+     "OUT"
+    ],
+    [
+     "white",
+     "OUT"
+    ],
+    [
+     "black",
+     "V+"
+    ],
+    [
+     "white",
+     "V+"
+    ],
+    [
+     "black",
+     "GND"
+    ],
+    [
+     "white",
+     "GND"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Yalnız bir şey değişsin",
+    "en": "Change only one thing"
+   },
+   "text": {
+    "tr": "İyi bir deneyde tek fark kâğıdın rengidir: aynı kâğıt, aynı boy, yan yana, aynı ışık. Başlamadan önce iki sensörü gölgede karşılaştır; aralarında fark varsa not et.",
+    "en": "In a good experiment the colour of the paper is the only difference: the same paper, the same size, side by side, in the same light. Compare both sensors in the shade first and note it if they differ."
+   }
+  },
+  {
+   "title": {
+    "tr": "Tablo kartta kalır",
+    "en": "The table stays on the board"
+   },
+   "text": {
+    "tr": "A yeni bir tablo başlatır, B durdurur. log.add her 10 saniyede bir satır yazar ve satırlar pil çıkınca da silinmez. Simülatörde satırları seri pencerede oku. Gerçek kartı bilgisayara tak ve sürücüsündeki MY_DATA dosyasını aç: tablo ve grafik hazır.",
+    "en": "A starts a new table, B stops it. log.add writes a row every 10 seconds, and the rows stay even without a battery. In the simulator you read the rows in the serial window. Plug a real board into a computer and open the file MY_DATA on its drive: there is your table, and a graph as well."
+   }
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "from microbit import *\nimport log\n\nEVERY = 10  # saniye\n\n\ndef celsius(pin):\n    total = 0\n    for _ in range(50):\n        total += pin.read_analog()\n    volts = total / 50 * 3.3 / 1023\n    return round((volts - 0.5) * 100, 1)\n\n\nlog.set_mirroring(True)  # satırlar seri pencerede de görünsün\nrunning = False\nnext_row = 0\n\nwhile True:\n    if button_a.was_pressed():\n        log.delete()\n        log.set_labels(\"siyah\", \"beyaz\", timestamp=log.SECONDS)\n        running = True\n        next_row = running_time()\n        display.show(Image.YES)\n    if button_b.was_pressed():\n        running = False\n        display.show(Image.NO)\n    if running and running_time() >= next_row:\n        next_row += EVERY * 1000\n        log.add({\"siyah\": celsius(pin0), \"beyaz\": celsius(pin1)})\n    sleep(50)\n",
+  "en": "from microbit import *\nimport log\n\nEVERY = 10  # seconds\n\n\ndef celsius(pin):\n    total = 0\n    for _ in range(50):\n        total += pin.read_analog()\n    volts = total / 50 * 3.3 / 1023\n    return round((volts - 0.5) * 100, 1)\n\n\nlog.set_mirroring(True)  # show the rows in the serial window, too\nrunning = False\nnext_row = 0\n\nwhile True:\n    if button_a.was_pressed():\n        log.delete()\n        log.set_labels(\"black\", \"white\", timestamp=log.SECONDS)\n        running = True\n        next_row = running_time()\n        display.show(Image.YES)\n    if button_b.was_pressed():\n        running = False\n        display.show(Image.NO)\n    if running and running_time() >= next_row:\n        next_row += EVERY * 1000\n        log.add({\"black\": celsius(pin0), \"white\": celsius(pin1)})\n    sleep(50)\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Yazın güneşte neden açık renk giymek daha serindir?",
+    "en": "Why are light clothes cooler in the summer sun?"
+   },
+   "answer": {
+    "tr": "Siyah, üstüne düşen ışığın çoğunu yutar ve ısıya çevirir; beyaz çoğunu geri yansıtır. Gölgede ışık azdır, orada renk pek fark etmez: bunu da ölçüp görebilirsin.",
+    "en": "Black swallows most of the light that falls on it and turns it into heat, white throws most of it back. In the shade there is little light and the colour hardly matters. You can measure that, too."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "black": {
+     "sense": {
+      "celsius": 22
+     }
+    },
+    "white": {
+     "sense": {
+      "celsius": 22
+     }
+    }
+   },
+   "run": 0.5,
+   "unsaid": "black"
+  },
+  {
+   "hold": {
+    "board": {
+     "pressed": [
+      "P5"
+     ]
+    }
+   },
+   "run": 0.15,
+   "said": [
+    "Time (seconds),black,white",
+    ",21.9,21.9"
+   ]
+  },
+  {
+   "hold": {
+    "board": {}
+   },
+   "run": 0.25,
+   "lit": {
+    "board.1,4": true
+   }
+  },
+  {
+   "hold": {
+    "black": {
+     "sense": {
+      "celsius": 36
+     }
+    },
+    "white": {
+     "sense": {
+      "celsius": 27
+     }
+    }
+   },
+   "run": 8,
+   "unsaid": ","
+  },
+  {
+   "run": 1.9,
+   "said": ",35.8,26.8"
+  },
+  {
+   "hold": {
+    "board": {
+     "pressed": [
+      "P11"
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "board": {}
+   },
+   "run": 11,
+   "unsaid": ",",
+   "lit": {
+    "board.0,0": true
+   }
+  }
+ ]
+}

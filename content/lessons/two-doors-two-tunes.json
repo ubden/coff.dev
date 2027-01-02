@@ -1,0 +1,332 @@
+{
+ "id": "two-doors-two-tunes",
+ "order": 1153,
+ "minutes": 25,
+ "topic": "sound",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "İki kapı, iki melodi",
+  "en": "Two doors, two tunes"
+ },
+ "summary": {
+  "tr": "Programsız bir kapı zili: ön kapı bir melodi, arka kapı başka bir melodi çalar. Geliştirme kartı da kod da yok; MP3 çalar düğmeleri kendisi dinler.",
+  "en": "A doorbell without any program: the front door plays one tune, the back door another. No board and no code, because the MP3 player listens to the buttons itself."
+ },
+ "project": {
+  "format": 1,
+  "name": "Two doors, two tunes",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "player",
+    "item": "dfrobot/dfplayer-mini",
+    "at": [
+     26.645,
+     14.22
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "back",
+    "item": "generic/push-button-6mm",
+    "at": [
+     12.19,
+     22.99
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "front",
+    "item": "generic/push-button-6mm",
+    "at": [
+     60.45,
+     22.99
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "speaker",
+    "item": "same-sky/cms-402811-28sp",
+    "at": [
+     39.85,
+     80.3
+    ],
+    "rot": 180
+   },
+   {
+    "uid": "battery",
+    "item": "generic/battery-aa-3",
+    "at": [
+     -97.5,
+     13.845
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "battery",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "a10"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "battery",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "a16"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "j16"
+    ],
+    "to": [
+     "bb",
+     "R-14"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "j14"
+    ],
+    "to": [
+     "bb",
+     "j23"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "j25"
+    ],
+    "to": [
+     "bb",
+     "R-21"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "j13"
+    ],
+    "to": [
+     "bb",
+     "j6"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "j4"
+    ],
+    "to": [
+     "bb",
+     "R-3"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "a15"
+    ],
+    "to": [
+     "speaker",
+     "+"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "a17"
+    ],
+    "to": [
+     "speaker",
+     "-"
+    ],
+    "color": "purple"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Kartı hazırla",
+    "en": "Prepare the card"
+   },
+   "text": {
+    "tr": "Küçük bir hafıza kartına beş MP3 dosyası kopyala, teker teker: çalar onları kopyalama sırasıyla sayar. Ön kapı birinci, arka kapı beşinci dosyayı çalacak. Kartı çalara tak.",
+    "en": "Copy five MP3 files to a small memory card, one after the other: the player counts them in the order they were copied. The front door will play the first, the back door the fifth. Push the card into the player."
+   }
+  },
+  {
+   "title": {
+    "tr": "Bağla",
+    "en": "Wire it up"
+   },
+   "text": {
+    "tr": "Ön kapının düğmesi ADKEY_1 ile GND, arka kapınınki ADKEY_2 ile GND arasındadır. Hoparlör SPK_1 ve SPK_2'ye gider, hiçbir teli GND'ye değmez. Üç AA pil 4,5 V verir; çalar 3,2 ile 5 V arasında çalışır.",
+    "en": "The button of the front door sits between ADKEY_1 and GND, the one of the back door between ADKEY_2 and GND. The speaker goes to SPK_1 and SPK_2, and neither of its wires touches GND. Three AA batteries give 4.5 V; the player works from 3.2 to 5 V."
+   },
+   "pins": [
+    [
+     "player",
+     "ADKEY_1"
+    ],
+    [
+     "player",
+     "ADKEY_2"
+    ],
+    [
+     "front",
+     "2"
+    ],
+    [
+     "back",
+     "2"
+    ],
+    [
+     "player",
+     "SPK_1"
+    ],
+    [
+     "player",
+     "SPK_2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Zili çal",
+    "en": "Ring the bell"
+   },
+   "text": {
+    "tr": "Pilleri taktıktan sonra iki saniye bekle, çalar kartı okuyor. Sağdaki düğmeye kısaca bas: birinci melodi başlar. O çalarken soldakine bas: hemen ikincisine geçer. Kapıda kimin olduğunu kulağın söyler.",
+    "en": "After connecting the batteries wait for two seconds while the player reads the card. Press the right button for a moment and the first tune starts. Press the left one meanwhile and the other tune takes over at once. Your ears tell you which door it is."
+   }
+  },
+  {
+   "title": {
+    "tr": "Program nerede?",
+    "en": "Where is the program?"
+   },
+   "text": {
+    "tr": "Çaların çipi bu iki pini kendisi izler: pin GND'ye inince dosyayı çalar. Yani program var, ama onu çipi yapanlar yazmış. Bir iş için hazır bir çip varsa bazen karta hiç gerek kalmaz.",
+    "en": "The chip of the player watches these two pins by itself and plays the file when one of them goes to GND. So there is a program, but the makers of the chip wrote it. When a chip already does the job, you may not need a board at all."
+   }
+  }
+ ],
+ "questions": [
+  {
+   "ask": {
+    "tr": "Kimse çalmazsa piller ne kadar dayanır?",
+    "en": "How long do the batteries last if nobody rings?"
+   },
+   "answer": {
+    "tr": "Çalar beklerken de 20 mA çeker. 2600 mAh'lik piller 130 saatte, yani beş günde biter. Sürekli takılı kalacak zile 5 V'luk bir adaptör tak.",
+    "en": "The player draws 20 mA even while it waits. Batteries of 2600 mAh are empty after 130 hours, a little over five days. For a bell that stays on the wall take a 5 V adapter."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 2.5,
+   "sounds": {
+    "speaker": false
+   },
+   "milliamps": {
+    "player.VCC": [
+     17,
+     24
+    ]
+   }
+  },
+  {
+   "hold": {
+    "front": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.15
+  },
+  {
+   "hold": {
+    "front": {}
+   },
+   "run": 0.3,
+   "sounds": {
+    "speaker": [
+     580,
+     594
+    ]
+   }
+  },
+  {
+   "run": 2
+  },
+  {
+   "hold": {
+    "back": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.15
+  },
+  {
+   "hold": {
+    "back": {}
+   },
+   "run": 0.5,
+   "sounds": {
+    "speaker": [
+     645,
+     673
+    ]
+   }
+  },
+  {
+   "run": 4,
+   "sounds": {
+    "speaker": false
+   }
+  }
+ ]
+}

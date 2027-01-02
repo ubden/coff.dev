@@ -1,0 +1,960 @@
+{
+ "id": "panel-that-ducks-in-a-storm",
+ "order": 1225,
+ "minutes": 55,
+ "topic": "power",
+ "level": "advanced",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Fırtınada yatan panel",
+  "en": "A panel that ducks in a storm"
+ },
+ "summary": {
+  "tr": "Panel gündüz güneşi izler, gece doğuya döner, fırtınada yatar; hangisinin önce geldiğini üç durumun sırası belirler.",
+  "en": "The panel follows the sun by day, turns back east at night and lies flat in a storm; the order of three states decides which one comes first."
+ },
+ "project": {
+  "format": 1,
+  "name": "A panel that ducks in a storm",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "nano",
+    "item": "arduino/nano-33-iot",
+    "at": [
+     13.325,
+     3.555
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     52.83,
+     19.5
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 1000
+    }
+   },
+   {
+    "uid": "storm",
+    "item": "generic/led-5mm",
+    "at": [
+     61.96,
+     4.02
+    ],
+    "rot": 0,
+    "props": {
+     "color": "red"
+    }
+   },
+   {
+    "uid": "east",
+    "item": "generic/ldr-5mm",
+    "at": [
+     47.07,
+     25.34
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     50.29,
+     37.28
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 470
+    }
+   },
+   {
+    "uid": "west",
+    "item": "generic/ldr-5mm",
+    "at": [
+     64.85,
+     25.34
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r3",
+    "item": "generic/resistor",
+    "at": [
+     68.07,
+     37.28
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 470
+    }
+   },
+   {
+    "uid": "turns",
+    "item": "generic/reed-switch",
+    "at": [
+     21.54,
+     -26.8
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "servo",
+    "item": "towerpro/sg90",
+    "at": [
+     129,
+     -2.85
+    ],
+    "rot": 90
+   },
+   {
+    "uid": "battery",
+    "item": "generic/battery-aa-4",
+    "at": [
+     67.25,
+     -87.72
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "a2"
+    ],
+    "to": [
+     "bb",
+     "L+2"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "a14"
+    ],
+    "to": [
+     "bb",
+     "L-12"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "L+25"
+    ],
+    "to": [
+     "bb",
+     "R+25"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "L-25"
+    ],
+    "to": [
+     "bb",
+     "R-25"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a4"
+    ],
+    "to": [
+     "bb",
+     "a19"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "a5"
+    ],
+    "to": [
+     "bb",
+     "a26"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "a18"
+    ],
+    "to": [
+     "bb",
+     "L+15"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "a25"
+    ],
+    "to": [
+     "bb",
+     "L+21"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "a23"
+    ],
+    "to": [
+     "bb",
+     "L-19"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "a30"
+    ],
+    "to": [
+     "bb",
+     "L-24"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "j11"
+    ],
+    "to": [
+     "turns",
+     "1"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "turns",
+     "2"
+    ],
+    "to": [
+     "bb",
+     "R-14"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "j9"
+    ],
+    "to": [
+     "bb",
+     "i20"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "g25"
+    ],
+    "to": [
+     "bb",
+     "R-24"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "bb",
+     "i4"
+    ],
+    "to": [
+     "servo",
+     "Signal"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "battery",
+     "+"
+    ],
+    "to": [
+     "servo",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "battery",
+     "-"
+    ],
+    "to": [
+     "servo",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w18",
+    "from": [
+     "battery",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "R-23"
+    ],
+    "color": "black"
+   }
+  ],
+  "scene": {
+   "place": "wind",
+   "jobs": {
+    "panel": {
+     "uid": "servo"
+    },
+    "brake": null,
+    "east": {
+     "uid": "east"
+    },
+    "west": {
+     "uid": "west"
+    },
+    "light": null
+   },
+   "set": {
+    "hour": 8,
+    "wind": 4
+   },
+   "day": 240
+  }
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "İki göz, bir fark",
+    "en": "Two eyes, one difference"
+   },
+   "text": {
+    "tr": "İki LDR panelin iki yanında durur ve biraz dışa bakar; hangisi daha çok ışık görüyorsa güneş o taraftadır. Güneşte dirençleri 20 Ω'a iner; alışılmış 10 kΩ ile ikisi de hep en üst değeri okurdu. Burada 470 Ω kullan.",
+    "en": "Two LDRs sit at both sides of the panel and look a little outwards; the one that gets more light is on the side of the sun. In sunlight they fall to 20 Ω, and with the usual 10 kΩ both would always read the top value. Use 470 Ω here."
+   },
+   "pins": [
+    [
+     "east",
+     "1"
+    ],
+    [
+     "east",
+     "2"
+    ],
+    [
+     "west",
+     "1"
+    ],
+    [
+     "west",
+     "2"
+    ],
+    [
+     "r2",
+     "1"
+    ],
+    [
+     "r3",
+     "1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Küçük farka kıpırdama",
+    "en": "Ignore small differences"
+   },
+   "text": {
+    "tr": "Her harekette servo elektrik harcar. Fark toplamın yüzde 3'ünden azsa panel yerinde kalır; birkaç derecelik hata ışığın yüzde birinden azına mal olur.",
+    "en": "Every move costs electricity. As long as the difference is less than 3 percent of the sum, the panel stays where it is. An error of a few degrees costs less than one percent of the light."
+   },
+   "pins": [
+    [
+     "servo",
+     "Signal"
+    ],
+    [
+     "nano",
+     "D9"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Değirmen rüzgârı ölçer",
+    "en": "The mill measures the wind"
+   },
+   "text": {
+    "tr": "Değirmenin her turunda mıknatıs reed anahtarın önünden geçer. Yarım saniyede 5 tur, dakikada 600 tur demektir: panel yatar ve kırmızı ışık yanar.",
+    "en": "With each turn of the mill a magnet passes the reed switch. 5 turns in half a second are 600 turns a minute: the panel lies flat and the red light comes on."
+   },
+   "pins": [
+    [
+     "turns",
+     "1"
+    ],
+    [
+     "turns",
+     "2"
+    ],
+    [
+     "nano",
+     "D2"
+    ],
+    [
+     "storm",
+     "A"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Önce güvenlik",
+    "en": "Safety first"
+   },
+   "text": {
+    "tr": "Program önce fırtınaya, sonra geceye, en son güneşe bakar. Böylece güneşli bir fırtınada da panel yatar. Kalkmak için 6 saniye sakin hava ister.",
+    "en": "The program asks about the storm first, then about the night and only then about the sun. So the panel lies down in a sunny storm too. It wants 6 calm seconds before it gets up."
+   },
+   "pins": [
+    [
+     "nano",
+     "D2"
+    ],
+    [
+     "nano",
+     "A0"
+    ],
+    [
+     "nano",
+     "A1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Servonun pili",
+    "en": "Batteries for the servo"
+   },
+   "text": {
+    "tr": "Servoyu piller besler; kartın 3,3 V ucu ona yetmez. Pilin eksisi kartın GND'sine bağlıdır, yoksa servo işareti anlamaz.",
+    "en": "Batteries feed the servo, the 3.3 V pin of the board is too weak for it. The minus of the batteries goes to GND of the board, or the servo would not understand the signal."
+   },
+   "pins": [
+    [
+     "battery",
+     "+"
+    ],
+    [
+     "battery",
+     "-"
+    ],
+    [
+     "servo",
+     "VCC"
+    ],
+    [
+     "servo",
+     "GND"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <Servo.h>\n\nconst int TURNS = 2, STORM_LIGHT = 4, SERVO = 9;\nconst int EAST = 20, FLAT = 90, WEST = 160;      // derece\nconst float DARK = 1;                            // iki gözün toplamı, yaklaşık 400 lüks\nconst int STORM = 600, CALM = 400;               // dakikada tur\nconst unsigned long REST = 6000;                 // ms, gerçekte 10 dakika\n\nenum State { FOLLOW, NIGHT, DUCK };\nconst char* NAMES[] = {\"Güneşi izliyor\", \"Gece: doğuya döndü\", \"Fırtına: yattı\"};\n\nServo servo;\nvolatile int turns = 0;\nState state = FOLLOW;\nfloat angle = FLAT;\nunsigned long windyAt = 0, countedAt = 0;\n\nvoid oneTurn() { turns++; }\n\nfloat glow(int pin) {                            // 470 / LDR'nin direnci: ışıkla büyür\n  float n = analogRead(pin);\n  return n / (4096 - n);\n}\n\nvoid enter(State next) {\n  if (next == state) return;\n  state = next;\n  Serial.println(NAMES[state]);\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  analogReadResolution(12);\n  pinMode(STORM_LIGHT, OUTPUT);\n  pinMode(TURNS, INPUT_PULLUP);\n  attachInterrupt(digitalPinToInterrupt(TURNS), oneTurn, FALLING);\n  servo.attach(SERVO, 500, 2400);\n  servo.write(FLAT);\n}\n\nvoid loop() {\n  delay(60);\n  unsigned long now = millis();\n  if (now - countedAt >= 500) {\n    int speed = turns * 120;                     // yarım saniyeden dakikaya\n    turns = 0;\n    countedAt = now;\n    if (speed >= STORM || (state == DUCK && speed > CALM)) {\n      windyAt = now;\n      enter(DUCK);\n    }\n  }\n\n  float e = glow(A0), w = glow(A1);\n  if (state == DUCK && now - windyAt < REST) angle = FLAT;\n  else if (e + w < DARK) {\n    enter(NIGHT);\n    angle = EAST;\n  } else {\n    enter(FOLLOW);\n    float side = (w - e) / (w + e);              // artı: güneş batıda\n    if (abs(side) > 0.03) angle = constrain(angle + 10 * side, EAST, WEST);\n  }\n  servo.write(round(angle));\n  digitalWrite(STORM_LIGHT, state == DUCK);\n}\n",
+  "en": "#include <Servo.h>\n\nconst int TURNS = 2, STORM_LIGHT = 4, SERVO = 9;\nconst int EAST = 20, FLAT = 90, WEST = 160;      // degrees\nconst float DARK = 1;                            // both eyes together, about 400 lux\nconst int STORM = 600, CALM = 400;               // turns a minute\nconst unsigned long REST = 6000;                 // ms, 10 minutes at home\n\nenum State { FOLLOW, NIGHT, DUCK };\nconst char* NAMES[] = {\"Following the sun\", \"Night: back to the east\", \"Storm: lying flat\"};\n\nServo servo;\nvolatile int turns = 0;\nState state = FOLLOW;\nfloat angle = FLAT;\nunsigned long windyAt = 0, countedAt = 0;\n\nvoid oneTurn() { turns++; }\n\nfloat glow(int pin) {                            // 470 / resistance of the LDR: grows with the light\n  float n = analogRead(pin);\n  return n / (4096 - n);\n}\n\nvoid enter(State next) {\n  if (next == state) return;\n  state = next;\n  Serial.println(NAMES[state]);\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  analogReadResolution(12);\n  pinMode(STORM_LIGHT, OUTPUT);\n  pinMode(TURNS, INPUT_PULLUP);\n  attachInterrupt(digitalPinToInterrupt(TURNS), oneTurn, FALLING);\n  servo.attach(SERVO, 500, 2400);\n  servo.write(FLAT);\n}\n\nvoid loop() {\n  delay(60);\n  unsigned long now = millis();\n  if (now - countedAt >= 500) {\n    int speed = turns * 120;                     // from half a second to a minute\n    turns = 0;\n    countedAt = now;\n    if (speed >= STORM || (state == DUCK && speed > CALM)) {\n      windyAt = now;\n      enter(DUCK);\n    }\n  }\n\n  float e = glow(A0), w = glow(A1);\n  if (state == DUCK && now - windyAt < REST) angle = FLAT;\n  else if (e + w < DARK) {\n    enter(NIGHT);\n    angle = EAST;\n  } else {\n    enter(FOLLOW);\n    float side = (w - e) / (w + e);              // plus: the sun is in the west\n    if (abs(side) > 0.03) angle = constrain(angle + 10 * side, EAST, WEST);\n  }\n  servo.write(round(angle));\n  digitalWrite(STORM_LIGHT, state == DUCK);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Fırtına satırını en sona yazsaydın ne olurdu?",
+    "en": "What if the storm came last in the program?"
+   },
+   "answer": {
+    "tr": "Güneş varsa program hep üstteki satırda kalır, fırtınaya hiç sıra gelmezdi. Güneşli ve rüzgârlı bir öğlende panel yelken gibi rüzgâra karşı dururdu.",
+    "en": "In sunshine the program would always stop at the line above and never get to the storm. On a sunny, windy noon the panel would stand in the wind like a sail."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "east": {
+     "turned": 0.95
+    },
+    "west": {
+     "turned": 0.95
+    }
+   },
+   "run": 0.5,
+   "degrees": {
+    "servo": [
+     88,
+     92
+    ]
+   },
+   "lit": {
+    "storm": false
+   }
+  },
+  {
+   "hold": {
+    "east": {
+     "turned": 1
+    },
+    "west": {
+     "turned": 0.92
+    }
+   },
+   "run": 1,
+   "degrees": {
+    "servo": [
+     25,
+     65
+    ]
+   }
+  },
+  {
+   "hold": {
+    "east": {
+     "turned": 0.92
+    },
+    "west": {
+     "turned": 1
+    }
+   },
+   "run": 2,
+   "degrees": {
+    "servo": [
+     110,
+     162
+    ]
+   }
+  },
+  {
+   "hold": {
+    "turns": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.03
+  },
+  {
+   "hold": {
+    "turns": {}
+   },
+   "run": 0.03
+  },
+  {
+   "hold": {
+    "turns": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.03
+  },
+  {
+   "hold": {
+    "turns": {}
+   },
+   "run": 0.03
+  },
+  {
+   "hold": {
+    "turns": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.03
+  },
+  {
+   "hold": {
+    "turns": {}
+   },
+   "run": 0.03
+  },
+  {
+   "hold": {
+    "turns": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.03
+  },
+  {
+   "hold": {
+    "turns": {}
+   },
+   "run": 0.03
+  },
+  {
+   "hold": {
+    "turns": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.03
+  },
+  {
+   "hold": {
+    "turns": {}
+   },
+   "run": 0.03
+  },
+  {
+   "hold": {
+    "turns": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.03
+  },
+  {
+   "hold": {
+    "turns": {}
+   },
+   "run": 0.03
+  },
+  {
+   "hold": {
+    "turns": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.03
+  },
+  {
+   "hold": {
+    "turns": {}
+   },
+   "run": 0.03
+  },
+  {
+   "hold": {
+    "turns": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.03
+  },
+  {
+   "hold": {
+    "turns": {}
+   },
+   "run": 0.03
+  },
+  {
+   "hold": {
+    "turns": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.03
+  },
+  {
+   "hold": {
+    "turns": {}
+   },
+   "run": 0.03
+  },
+  {
+   "hold": {
+    "turns": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.03
+  },
+  {
+   "hold": {
+    "turns": {}
+   },
+   "run": 0.03
+  },
+  {
+   "hold": {
+    "turns": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.03
+  },
+  {
+   "hold": {
+    "turns": {}
+   },
+   "run": 0.03
+  },
+  {
+   "hold": {
+    "turns": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.03
+  },
+  {
+   "hold": {
+    "turns": {}
+   },
+   "run": 0.03
+  },
+  {
+   "hold": {
+    "turns": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.03
+  },
+  {
+   "hold": {
+    "turns": {}
+   },
+   "run": 0.03
+  },
+  {
+   "hold": {
+    "turns": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.03
+  },
+  {
+   "hold": {
+    "turns": {}
+   },
+   "run": 0.03
+  },
+  {
+   "hold": {
+    "turns": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.03
+  },
+  {
+   "hold": {
+    "turns": {}
+   },
+   "run": 0.03
+  },
+  {
+   "hold": {
+    "turns": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.03
+  },
+  {
+   "hold": {
+    "turns": {}
+   },
+   "run": 0.03
+  },
+  {
+   "hold": {
+    "turns": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.03
+  },
+  {
+   "hold": {
+    "turns": {}
+   },
+   "run": 0.03
+  },
+  {
+   "hold": {
+    "turns": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.03
+  },
+  {
+   "hold": {
+    "turns": {}
+   },
+   "run": 0.03
+  },
+  {
+   "hold": {
+    "turns": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.03
+  },
+  {
+   "hold": {
+    "turns": {}
+   },
+   "run": 0.03
+  },
+  {
+   "hold": {
+    "turns": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.03
+  },
+  {
+   "hold": {
+    "turns": {}
+   },
+   "run": 0.03
+  },
+  {
+   "hold": {},
+   "run": 0.2,
+   "degrees": {
+    "servo": [
+     88,
+     92
+    ]
+   },
+   "lit": {
+    "storm": true
+   }
+  },
+  {
+   "hold": {},
+   "run": 4,
+   "degrees": {
+    "servo": [
+     88,
+     92
+    ]
+   },
+   "lit": {
+    "storm": true
+   }
+  },
+  {
+   "hold": {},
+   "run": 2.6,
+   "said": "Following the sun",
+   "lit": {
+    "storm": false
+   },
+   "degrees": {
+    "servo": [
+     93,
+     162
+    ]
+   }
+  },
+  {
+   "hold": {
+    "east": {
+     "turned": 0.3
+    },
+    "west": {
+     "turned": 0.3
+    }
+   },
+   "run": 0.8,
+   "said": "Night: back to the east",
+   "degrees": {
+    "servo": [
+     17,
+     23
+    ]
+   }
+  }
+ ]
+}

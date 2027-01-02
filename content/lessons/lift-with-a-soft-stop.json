@@ -1,0 +1,654 @@
+{
+ "id": "lift-with-a-soft-stop",
+ "order": 1215,
+ "minutes": 55,
+ "topic": "motors",
+ "level": "advanced",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Sarsmadan duran asansör",
+  "en": "A lift with a soft stop"
+ },
+ "summary": {
+  "tr": "Asansör yavaşça kalkar, katına yaklaştıkça yavaşlar ve tam hizasında durur.",
+  "en": "The lift starts gently, slows down as it gets near its floor and stops right level with it."
+ },
+ "project": {
+  "format": 1,
+  "name": "A lift with a soft stop",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r4-minima",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "one",
+    "item": "generic/push-button-6mm",
+    "at": [
+     102.73,
+     22.49
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "two",
+    "item": "generic/push-button-6mm",
+    "at": [
+     120.51,
+     22.49
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "three",
+    "item": "generic/push-button-6mm",
+    "at": [
+     138.29,
+     22.49
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "eye",
+    "item": "generic/gy-530",
+    "at": [
+     99.6,
+     -38.15
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "driver",
+    "item": "generic/drv8833-module",
+    "at": [
+     198,
+     18.9
+    ],
+    "rot": 180
+   },
+   {
+    "uid": "motor",
+    "item": "pololu/992-micro-gearmotor-100-1",
+    "at": [
+     259.2,
+     8.45
+    ],
+    "rot": 90
+   },
+   {
+    "uid": "battery",
+    "item": "generic/battery-aa-4",
+    "at": [
+     168.75,
+     -80.71
+    ],
+    "rot": 90
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "uno",
+     "5V"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "uno",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "L+25"
+    ],
+    "to": [
+     "bb",
+     "R+25"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "L-25"
+    ],
+    "to": [
+     "bb",
+     "R-25"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "uno",
+     "D2"
+    ],
+    "to": [
+     "bb",
+     "d5"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "uno",
+     "D3"
+    ],
+    "to": [
+     "bb",
+     "d12"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "uno",
+     "D4"
+    ],
+    "to": [
+     "bb",
+     "d19"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "a7"
+    ],
+    "to": [
+     "bb",
+     "L-6"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "a14"
+    ],
+    "to": [
+     "bb",
+     "L-11"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "a21"
+    ],
+    "to": [
+     "bb",
+     "L-18"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "uno",
+     "A4"
+    ],
+    "to": [
+     "eye",
+     "SDA"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "uno",
+     "A5"
+    ],
+    "to": [
+     "eye",
+     "SCL"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "eye",
+     "VIN"
+    ],
+    "to": [
+     "bb",
+     "R+8"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "eye",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "R-11"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "uno",
+     "D5"
+    ],
+    "to": [
+     "driver",
+     "IN1"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "uno",
+     "D6"
+    ],
+    "to": [
+     "driver",
+     "IN2"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "driver",
+     "EEP"
+    ],
+    "to": [
+     "bb",
+     "L+22"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w18",
+    "from": [
+     "driver",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "R-24"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w19",
+    "from": [
+     "battery",
+     "+"
+    ],
+    "to": [
+     "driver",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w20",
+    "from": [
+     "battery",
+     "-"
+    ],
+    "to": [
+     "driver",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w21",
+    "from": [
+     "driver",
+     "OUT1"
+    ],
+    "to": [
+     "motor",
+     "M1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w22",
+    "from": [
+     "driver",
+     "OUT2"
+    ],
+    "to": [
+     "motor",
+     "M2"
+    ],
+    "color": "blue"
+   }
+  ],
+  "scene": {
+   "place": "lift"
+  }
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Kabine bakan göz",
+    "en": "An eye on the cab"
+   },
+   "text": {
+    "tr": "VL53L0X kuyunun dibinde durur ve yukarı bakar. Lazer ışığının gidip gelme süresinden kabinin yüksekliğini milimetre olarak bulur. Katlar 30, 140 ve 250 mm'dedir.",
+    "en": "The VL53L0X lies at the bottom of the shaft and looks up. From the time its laser light takes there and back it knows the height of the cab in millimetres. The floors are at 30, 140 and 250 mm."
+   },
+   "pins": [
+    [
+     "eye",
+     "SDA"
+    ],
+    [
+     "eye",
+     "SCL"
+    ],
+    [
+     "uno",
+     "A4"
+    ],
+    [
+     "uno",
+     "A5"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Motorun gücü pilden",
+    "en": "Batteries feed the motor"
+   },
+   "text": {
+    "tr": "Motor zorlanınca 360 mA çeker. Bunu piller verir, DRV8833 yönünü ve hızını ayarlar. Kartın pinleri yalnız işaret taşır.",
+    "en": "The motor draws up to 360 mA when it has to pull. The batteries give that, and the DRV8833 sets direction and speed. The pins of the board only carry signals."
+   },
+   "pins": [
+    [
+     "driver",
+     "IN1"
+    ],
+    [
+     "driver",
+     "IN2"
+    ],
+    [
+     "driver",
+     "VCC"
+    ],
+    [
+     "motor",
+     "M1"
+    ],
+    [
+     "motor",
+     "M2"
+    ],
+    [
+     "battery",
+     "+"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Yol azaldıkça hız azalır",
+    "en": "Less way, less speed"
+   },
+   "text": {
+    "tr": "Güç, kalan yolun üç katıdır: 85 mm'den uzakta 255, 40 mm'de 120. 100'ün altına inmez, yoksa motor kabini oynatamaz.",
+    "en": "The power is three times the way that is left: 255 when it is farther than 85 mm, 120 at 40 mm. It never goes below 100, or the motor could not move the cab."
+   },
+   "pins": [
+    [
+     "uno",
+     "D5"
+    ],
+    [
+     "uno",
+     "D6"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Kalkış da yumuşak",
+    "en": "A gentle start too"
+   },
+   "text": {
+    "tr": "Güç her ölçümde en çok 15 artar. Kabin yarım saniyede hızlanır ve yolcunun dizleri bükülmez.",
+    "en": "The power grows by no more than 15 with each reading. The cab needs half a second to get going, and nobody is pushed to the floor."
+   },
+   "pins": [
+    [
+     "motor",
+     "M1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Durunca fren",
+    "en": "Brake when it stands"
+   },
+   "text": {
+    "tr": "İki giriş de 5 V iken sürücü motorun iki ucunu birleştirir. Dönen motor elektrik üretir ve kendi kendini durdurur. Sensör cevap vermezse de program fren yapar.",
+    "en": "With both inputs at 5 V the driver joins the two wires of the motor. A turning motor makes electricity and so stops itself. The program also brakes when the sensor gives no answer."
+   },
+   "pins": [
+    [
+     "driver",
+     "OUT1"
+    ],
+    [
+     "driver",
+     "OUT2"
+    ],
+    [
+     "driver",
+     "EEP"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <Wire.h>\n#include <VL53L0X.h>\n\nconst int UP_IN1 = 5, DOWN_IN2 = 6;\nconst int BUTTONS[] = {2, 3, 4};\nconst int FLOORS[] = {30, 140, 250};     // mm, sensörden kabine\nconst int SLOW = 100, FAST = 255, GENTLE = 15;\n\nVL53L0X eye;\nbool called[3];\nint target = -1;                         // -1: gidecek yer yok\nint power = 0;\nunsigned long stopped = 0;\n\nvoid drive(int way, int amount) {\n  // İki pin de 255 iken fren; birini azaltınca motor o yöne döner.\n  analogWrite(UP_IN1, way < 0 ? 255 - amount : 255);\n  analogWrite(DOWN_IN2, way > 0 ? 255 - amount : 255);\n}\n\nvoid setup() {\n  Serial.begin(9600);\n  for (int pin : BUTTONS) pinMode(pin, INPUT_PULLUP);\n  drive(0, 0);\n  Wire.begin();\n  eye.setTimeout(200);\n  eye.init();\n  eye.startContinuous();\n}\n\nvoid loop() {\n  for (int i = 0; i < 3; i++) if (digitalRead(BUTTONS[i]) == LOW) called[i] = true;\n\n  int height = eye.readRangeContinuousMillimeters();\n  if (eye.timeoutOccurred()) {           // göz kapalı: kör gitme\n    drive(0, 0);\n    power = 0;\n    return;\n  }\n\n  if (target < 0) {\n    if (millis() - stopped < 2500) return;   // yolcular inip binsin\n    for (int i = 0; i < 3; i++) if (called[i]) target = i;\n    return;\n  }\n\n  int way = FLOORS[target] - height;\n  if (abs(way) <= 2) {\n    drive(0, 0);\n    power = 0;\n    Serial.print(\"Kat \");\n    Serial.println(target + 1);\n    called[target] = false;\n    target = -1;\n    stopped = millis();\n    return;\n  }\n  int wanted = constrain(abs(way) * 3, SLOW, FAST);\n  power = min(wanted, power + GENTLE);\n  drive(way, power);\n}\n",
+  "en": "#include <Wire.h>\n#include <VL53L0X.h>\n\nconst int UP_IN1 = 5, DOWN_IN2 = 6;\nconst int BUTTONS[] = {2, 3, 4};\nconst int FLOORS[] = {30, 140, 250};     // mm, from the sensor to the cab\nconst int SLOW = 100, FAST = 255, GENTLE = 15;\n\nVL53L0X eye;\nbool called[3];\nint target = -1;                         // -1: nowhere to go\nint power = 0;\nunsigned long stopped = 0;\n\nvoid drive(int way, int amount) {\n  // Both pins at 255 brake; less on one of them turns the motor that way.\n  analogWrite(UP_IN1, way < 0 ? 255 - amount : 255);\n  analogWrite(DOWN_IN2, way > 0 ? 255 - amount : 255);\n}\n\nvoid setup() {\n  Serial.begin(9600);\n  for (int pin : BUTTONS) pinMode(pin, INPUT_PULLUP);\n  drive(0, 0);\n  Wire.begin();\n  eye.setTimeout(200);\n  eye.init();\n  eye.startContinuous();\n}\n\nvoid loop() {\n  for (int i = 0; i < 3; i++) if (digitalRead(BUTTONS[i]) == LOW) called[i] = true;\n\n  int height = eye.readRangeContinuousMillimeters();\n  if (eye.timeoutOccurred()) {           // no eye: do not ride blind\n    drive(0, 0);\n    power = 0;\n    return;\n  }\n\n  if (target < 0) {\n    if (millis() - stopped < 2500) return;   // time to get in and out\n    for (int i = 0; i < 3; i++) if (called[i]) target = i;\n    return;\n  }\n\n  int way = FLOORS[target] - height;\n  if (abs(way) <= 2) {\n    drive(0, 0);\n    power = 0;\n    Serial.print(\"Floor \");\n    Serial.println(target + 1);\n    called[target] = false;\n    target = -1;\n    stopped = millis();\n    return;\n  }\n  int wanted = constrain(abs(way) * 3, SLOW, FAST);\n  power = min(wanted, power + GENTLE);\n  drive(way, power);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Neden güç 100'ün altına inmiyor?",
+    "en": "Why does the power never go below 100?"
+   },
+   "answer": {
+    "tr": "Motorun dönmesi için önce kendi sürtünmesini ve kabinin ağırlığını yenmesi gerekir. Daha az güçle kat hizasına birkaç milimetre kala durur ve orada kalırdı.",
+    "en": "Before a motor turns it has to beat its own friction and the weight of the cab. With less power it would stop a few millimetres short of the floor and stay there."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "eye": {
+     "sense": {
+      "centimetres": 3
+     }
+    }
+   },
+   "run": 2.6,
+   "rpm": {
+    "motor": [
+     0,
+     0.5
+    ]
+   }
+  },
+  {
+   "hold": {
+    "three": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.3,
+   "rpm": {
+    "motor": [
+     5,
+     45
+    ]
+   }
+  },
+  {
+   "hold": {
+    "three": {}
+   },
+   "run": 1,
+   "rpm": {
+    "motor": [
+     115,
+     131
+    ]
+   }
+  },
+  {
+   "hold": {
+    "eye": {
+     "sense": {
+      "centimetres": 21
+     }
+    }
+   },
+   "run": 0.5,
+   "rpm": {
+    "motor": [
+     45,
+     75
+    ]
+   }
+  },
+  {
+   "hold": {
+    "eye": {
+     "sense": {
+      "centimetres": 24.3
+     }
+    }
+   },
+   "run": 0.5,
+   "rpm": {
+    "motor": [
+     25,
+     60
+    ]
+   }
+  },
+  {
+   "hold": {
+    "eye": {
+     "sense": {
+      "centimetres": 25
+     }
+    }
+   },
+   "run": 0.4,
+   "rpm": {
+    "motor": [
+     0,
+     0.5
+    ]
+   },
+   "said": "Floor 3"
+  },
+  {
+   "hold": {
+    "one": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 2.6
+  },
+  {
+   "hold": {
+    "one": {}
+   },
+   "run": 1.2,
+   "rpm": {
+    "motor": [
+     -131,
+     -115
+    ]
+   },
+   "volts": {
+    "uno.D6": [
+     4.9,
+     5.1
+    ]
+   }
+  },
+  {
+   "hold": {
+    "eye": {
+     "sense": {
+      "centimetres": 3
+     }
+    }
+   },
+   "run": 0.4,
+   "rpm": {
+    "motor": [
+     0,
+     0.5
+    ]
+   },
+   "said": "Floor 1"
+  }
+ ]
+}

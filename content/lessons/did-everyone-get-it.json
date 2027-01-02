@@ -1,0 +1,262 @@
+{
+ "id": "did-everyone-get-it",
+ "order": 1181,
+ "minutes": 30,
+ "topic": "wireless",
+ "level": "middle",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Herkes anladı mı?",
+  "en": "Did everyone get it?"
+ },
+ "summary": {
+  "tr": "Öğrenciler A ya da B ile yanıt verir; öğretmenin kartında her öğrencinin kendi ışığı vardır: evet yanar, hayır göz kırpar.",
+  "en": "Pupils answer with A or B, and each has a light of their own on the teacher's board: yes shines, no blinks."
+ },
+ "project": {
+  "format": 1,
+  "name": "Did everyone get it?",
+  "items": [
+   {
+    "uid": "board",
+    "item": "bbc/microbit-v2",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "ada",
+    "item": "bbc/microbit-v2",
+    "at": [
+     -70,
+     68
+    ],
+    "rot": 0,
+    "code": "from microbit import *\nimport radio\n\nNUMBER = 1  # your number on the class list, 1 to 25\n\nradio.on()\nradio.config(group=7)\n\n\ndef answer(word, picture):\n    radio.send(str(NUMBER) + \" \" + word)\n    display.show(picture)\n\n\nwhile True:\n    if button_a.was_pressed():\n        answer(\"yes\", Image.YES)\n    if button_b.was_pressed():\n        answer(\"no\", Image.NO)\n    if radio.receive() == \"new\":\n        display.clear()\n    sleep(20)\n",
+    "language": "python"
+   },
+   {
+    "uid": "can",
+    "item": "bbc/microbit-v2",
+    "at": [
+     -4.4,
+     68
+    ],
+    "rot": 0,
+    "code": "from microbit import *\nimport radio\n\nNUMBER = 2  # your number on the class list, 1 to 25\n\nradio.on()\nradio.config(group=7)\n\n\ndef answer(word, picture):\n    radio.send(str(NUMBER) + \" \" + word)\n    display.show(picture)\n\n\nwhile True:\n    if button_a.was_pressed():\n        answer(\"yes\", Image.YES)\n    if button_b.was_pressed():\n        answer(\"no\", Image.NO)\n    if radio.receive() == \"new\":\n        display.clear()\n    sleep(20)\n",
+    "language": "python"
+   },
+   {
+    "uid": "ece",
+    "item": "bbc/microbit-v2",
+    "at": [
+     61.2,
+     68
+    ],
+    "rot": 0,
+    "code": "from microbit import *\nimport radio\n\nNUMBER = 3  # your number on the class list, 1 to 25\n\nradio.on()\nradio.config(group=7)\n\n\ndef answer(word, picture):\n    radio.send(str(NUMBER) + \" \" + word)\n    display.show(picture)\n\n\nwhile True:\n    if button_a.was_pressed():\n        answer(\"yes\", Image.YES)\n    if button_b.was_pressed():\n        answer(\"no\", Image.NO)\n    if radio.receive() == \"new\":\n        display.clear()\n    sleep(20)\n",
+    "language": "python"
+   }
+  ],
+  "wires": []
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Numaranla imzala",
+    "en": "Sign with your number"
+   },
+   "text": {
+    "tr": "Üstteki kart öğretmenin, alttakiler öğrencilerindir. Öğrenci mesajı \"2 yes\" gibidir: önce numara, sonra yanıt. Her karta ayrı bir NUMBER yaz; 25 ışık bütün sınıfa yeter.",
+    "en": "The upper board is the teacher's, the lower ones belong to pupils. A message looks like \"2 yes\": first the number, then the answer. Give each board a NUMBER of its own; 25 lights are enough for a whole class."
+   }
+  },
+  {
+   "title": {
+    "tr": "Sözlük herkesi bir kez sayar",
+    "en": "A dictionary counts everyone once"
+   },
+   "text": {
+    "tr": "answers bir sözlüktür: her numaranın yanında tek bir yanıt durur. Biri düğmeye on kez basarsa eski yanıtın yerine yenisi geçer. Fikrini değiştirmek serbest, iki kez saymak yok.",
+    "en": "answers is a dictionary with a single answer next to each number. If somebody presses ten times, the new answer replaces the old one. You may change your mind, but nobody counts twice."
+   }
+  },
+  {
+   "title": {
+    "tr": "Yeni soru",
+    "en": "The next question"
+   },
+   "text": {
+    "tr": "Öğretmen B ile evetlerin sayısını görür, A ile yeni soruya geçer. A, \"new\" mesajıyla bütün kartları temizler. Yanıtlar yalnız öğretmenin kartında görünür, kimse utanmaz.",
+    "en": "With B the teacher sees how many said yes, with A the next question starts. A clears all boards with the message \"new\". Only the teacher's board shows the answers, so nobody has to feel embarrassed."
+   }
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "from microbit import *\nimport radio\n\nanswers = {}\n\nradio.on()\nradio.config(group=7, queue=25)  # bütün sınıfın yanıtı sığsın\n\nwhile True:\n    message = radio.receive()\n    if message:\n        number, word = message.split(\" \")\n        answers[int(number)] = word\n        print(answers)\n\n    if button_a.was_pressed():\n        answers = {}\n        radio.send(\"new\")\n        display.clear()\n\n    if button_b.was_pressed():\n        yes = list(answers.values()).count(\"yes\")\n        display.scroll(str(yes) + \"/\" + str(len(answers)))\n\n    blink = running_time() % 600 < 300\n    for number in answers:\n        on = answers[number] == \"yes\" or blink\n        place = number - 1\n        display.set_pixel(place % 5, place // 5, 9 if on else 0)\n    sleep(20)\n",
+  "en": "from microbit import *\nimport radio\n\nanswers = {}\n\nradio.on()\nradio.config(group=7, queue=25)  # room for the answers of a whole class\n\nwhile True:\n    message = radio.receive()\n    if message:\n        number, word = message.split(\" \")\n        answers[int(number)] = word\n        print(answers)\n\n    if button_a.was_pressed():\n        answers = {}\n        radio.send(\"new\")\n        display.clear()\n\n    if button_b.was_pressed():\n        yes = list(answers.values()).count(\"yes\")\n        display.scroll(str(yes) + \"/\" + str(len(answers)))\n\n    blink = running_time() % 600 < 300\n    for number in answers:\n        on = answers[number] == \"yes\" or blink\n        place = number - 1\n        display.set_pixel(place % 5, place // 5, 9 if on else 0)\n    sleep(20)\n"
+ },
+ "others": {
+  "ada": "from microbit import *\nimport radio\n\nNUMBER = 1  # sınıf listesindeki numaran, 1 ile 25 arası\n\nradio.on()\nradio.config(group=7)\n\n\ndef answer(word, picture):\n    radio.send(str(NUMBER) + \" \" + word)\n    display.show(picture)\n\n\nwhile True:\n    if button_a.was_pressed():\n        answer(\"yes\", Image.YES)\n    if button_b.was_pressed():\n        answer(\"no\", Image.NO)\n    if radio.receive() == \"new\":\n        display.clear()\n    sleep(20)\n",
+  "can": "from microbit import *\nimport radio\n\nNUMBER = 2  # sınıf listesindeki numaran, 1 ile 25 arası\n\nradio.on()\nradio.config(group=7)\n\n\ndef answer(word, picture):\n    radio.send(str(NUMBER) + \" \" + word)\n    display.show(picture)\n\n\nwhile True:\n    if button_a.was_pressed():\n        answer(\"yes\", Image.YES)\n    if button_b.was_pressed():\n        answer(\"no\", Image.NO)\n    if radio.receive() == \"new\":\n        display.clear()\n    sleep(20)\n",
+  "ece": "from microbit import *\nimport radio\n\nNUMBER = 3  # sınıf listesindeki numaran, 1 ile 25 arası\n\nradio.on()\nradio.config(group=7)\n\n\ndef answer(word, picture):\n    radio.send(str(NUMBER) + \" \" + word)\n    display.show(picture)\n\n\nwhile True:\n    if button_a.was_pressed():\n        answer(\"yes\", Image.YES)\n    if button_b.was_pressed():\n        answer(\"no\", Image.NO)\n    if radio.receive() == \"new\":\n        display.clear()\n    sleep(20)\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Yan sınıf da aynı programı kullanırsa ne olur?",
+    "en": "What happens if the class next door uses the same program?"
+   },
+   "answer": {
+    "tr": "Radyo duvardan geçer ve iki sınıfın yanıtları karışır. Bu yüzden her sınıf radio.config içine ayrı bir group yazar: 0 ile 255 arasında bir sayı.",
+    "en": "Radio goes through walls and the answers of both classes get mixed up. So each class writes a group of its own into radio.config, a number from 0 to 255."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.3,
+   "lit": {
+    "board.0,0": false,
+    "board.0,1": false
+   }
+  },
+  {
+   "hold": {
+    "ada": {
+     "pressed": [
+      "P5"
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "ada": {}
+   },
+   "run": 0.2,
+   "lit": {
+    "board.0,0": true,
+    "board.0,1": false,
+    "ada.1,4": true
+   }
+  },
+  {
+   "hold": {
+    "can": {
+     "pressed": [
+      "P11"
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "can": {}
+   },
+   "run": 0.1,
+   "lit": {
+    "can.0,0": true
+   }
+  },
+  {
+   "run": 0.1,
+   "lit": {
+    "board.0,1": true,
+    "board.0,0": true
+   }
+  },
+  {
+   "run": 0.3,
+   "lit": {
+    "board.0,1": false,
+    "board.0,0": true
+   }
+  },
+  {
+   "hold": {
+    "can": {
+     "pressed": [
+      "P5"
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "can": {}
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "ece": {
+     "pressed": [
+      "P11"
+     ]
+    }
+   },
+   "run": 0.1,
+   "said": "3: 'no'"
+  },
+  {
+   "hold": {
+    "ece": {}
+   },
+   "run": 0.1
+  },
+  {
+   "run": 0.5,
+   "lit": {
+    "board.0,0": true,
+    "board.0,1": true
+   }
+  },
+  {
+   "hold": {
+    "board": {
+     "pressed": [
+      "P11"
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "board": {}
+   },
+   "run": 4,
+   "shows": {
+    "board": "2/3"
+   }
+  },
+  {
+   "hold": {
+    "board": {
+     "pressed": [
+      "P5"
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "board": {}
+   },
+   "run": 0.3,
+   "lit": {
+    "board.0,0": false,
+    "ada.1,4": false,
+    "can.0,0": false
+   }
+  }
+ ]
+}

@@ -1,0 +1,315 @@
+{
+ "id": "price-of-one-message",
+ "order": 1137,
+ "minutes": 30,
+ "topic": "wireless",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Bir mesajın bedeli",
+  "en": "The price of one message"
+ },
+ "summary": {
+  "tr": "Aynı sayıyı WiFi ile ve ESP-NOW ile yolla, telsizin kaç milisaniye açık kaldığını ölç ve pilin kaç gün dayanacağını hesaplat.",
+  "en": "Send the same number over WiFi and by ESP-NOW, measure for how many milliseconds the radio is on, and let the board work out how many days a battery lasts."
+ },
+ "project": {
+  "format": 1,
+  "name": "The price of one message",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "esp",
+    "item": "seeed/xiao-esp32c6",
+    "at": [
+     10.685,
+     14.625
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "wifi",
+    "item": "generic/push-button-6mm",
+    "at": [
+     37.59,
+     22.99
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "now",
+    "item": "generic/push-button-6mm",
+    "at": [
+     50.29,
+     22.99
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     60.45,
+     34.74
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 220
+    }
+   },
+   {
+    "uid": "radio",
+    "item": "generic/led-5mm",
+    "at": [
+     69.58,
+     21.8
+    ],
+    "rot": 0,
+    "props": {
+     "color": "red"
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "a5"
+    ],
+    "to": [
+     "bb",
+     "a16"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "b6"
+    ],
+    "to": [
+     "bb",
+     "b21"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "a7"
+    ],
+    "to": [
+     "bb",
+     "a23"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "i5"
+    ],
+    "to": [
+     "bb",
+     "R-5"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "j14"
+    ],
+    "to": [
+     "bb",
+     "R-11"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "j19"
+    ],
+    "to": [
+     "bb",
+     "R-16"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "a28"
+    ],
+    "to": [
+     "bb",
+     "L-24"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "L-1"
+    ],
+    "to": [
+     "bb",
+     "R-1"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Işık telsizi gösterir",
+    "en": "The light shows the radio"
+   },
+   "text": {
+    "tr": "Kırmızı LED telsiz açıkken yanar. Sol düğme sayıyı WiFi ile, sağ düğme ESP-NOW ile yollar. Birincide ışığı rahatça görürsün, ikincide yalnız bir kıvılcım.",
+    "en": "The red LED is on while the radio is on. The left button sends the number over WiFi, the right one by ESP-NOW. You see the light clearly the first time, and only a flicker the second time."
+   },
+   "pins": [
+    [
+     "wifi",
+     "1"
+    ],
+    [
+     "now",
+     "1"
+    ],
+    [
+     "radio",
+     "A"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Neden bu kadar fark var?",
+    "en": "Why such a difference?"
+   },
+   "text": {
+    "tr": "WiFi önce modemi arar, parolayı doğrular ve bir adres ister; sayının kendisi en son ve çok hızlı gider. ESP-NOW hiçbirini yapmaz, telsizi açar ve söyler.",
+    "en": "WiFi first looks for the router, proves the password and asks for an address; the number itself goes last and takes no time. ESP-NOW does none of this: it switches the radio on and speaks."
+   }
+  },
+  {
+   "title": {
+    "tr": "Akım çarpı süre",
+    "en": "Current times time"
+   },
+   "text": {
+    "tr": "Pilden giden şey akım çarpı süredir. Telsiz iki yolda da 80 mA kadar çeker; süre 100 kat kısaysa bedeli de 100 kat küçüktür.",
+    "en": "What leaves the battery is current times time. The radio takes about 80 mA either way, so when the time is 100 times shorter, the price is 100 times smaller."
+   }
+  },
+  {
+   "title": {
+    "tr": "Günleri hesapla",
+    "en": "Work out the days"
+   },
+   "text": {
+    "tr": "Kart dakikada bir mesaj yollayıp arada 0,015 mA ile uyusaydı 2600 mAh pil ne kadar dayanırdı? EVERY_SECONDS değerini 600 yap ve sonuca yeniden bak. On yıldan uzun çıkan sonuca inanma: pil o sürede kendiliğinden boşalır.",
+    "en": "How long would a battery of 2600 mAh last if the board sent once a minute and slept at 0.015 mA in between? Set EVERY_SECONDS to 600 and look again. Do not believe results beyond ten years: by then a battery has run down by itself."
+   }
+  }
+ ],
+ "code": {
+  "tr": "#include <WiFi.h>\n#include <WiFiUdp.h>\n#include <esp_now.h>\n\nconst int WIFI_BUTTON = D1;\nconst int NOW_BUTTON = D2;\nconst int RADIO_LIGHT = D3;\nconst float RADIO_MA = 80;                  // telsiz açıkken, veri sayfasından\nconst float SLEEP_MA = 0.015;\nconst float BATTERY_MAH = 2600;\nconst int EVERY_SECONDS = 60;\n\nint number = 0;\nvolatile bool done = false;\n\nvoid sent(const wifi_tx_info_t *to, esp_now_send_status_t status) { done = true; }\n\nvoid overWiFi() {\n  WiFiUDP post;\n  WiFi.begin(\"Coff-WiFi\", \"coffcoff\");\n  while (WiFi.status() != WL_CONNECTED) delay(1);\n  post.beginPacket(WiFi.broadcastIP(), 4711);\n  post.print(number);\n  post.endPacket();\n  delay(5);                                 // paket havaya çıksın\n}\n\nvoid overEspNow() {\n  uint8_t everyone[] = {0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF};\n  esp_now_peer_info_t peer = {};\n  memcpy(peer.peer_addr, everyone, 6);\n  esp_now_init();\n  esp_now_register_send_cb(sent);\n  esp_now_add_peer(&peer);\n  done = false;\n  esp_now_send(everyone, (uint8_t *)&number, sizeof(number));\n  while (!done) delay(1);\n  esp_now_deinit();\n}\n\nvoid measure(const char *name, void (*way)()) {\n  number++;\n  digitalWrite(RADIO_LIGHT, HIGH);\n  unsigned long start = micros();\n  WiFi.mode(WIFI_STA);\n  way();\n  WiFi.mode(WIFI_OFF);\n  float ms = (micros() - start) / 1000.0;\n  digitalWrite(RADIO_LIGHT, LOW);\n\n  float price = RADIO_MA * ms / 1000;                       // mA x s\n  float mean = price / EVERY_SECONDS + SLEEP_MA;            // mA\n  Serial.printf(\"%s: %.0f ms, %.1f mAs, %.0f gün\\n\", name, ms, price, BATTERY_MAH / mean / 24);\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(WIFI_BUTTON, INPUT_PULLUP);\n  pinMode(NOW_BUTTON, INPUT_PULLUP);\n  pinMode(RADIO_LIGHT, OUTPUT);\n}\n\nvoid loop() {\n  if (digitalRead(WIFI_BUTTON) == LOW) {\n    measure(\"WiFi\", overWiFi);\n    while (digitalRead(WIFI_BUTTON) == LOW) delay(10);\n  }\n  if (digitalRead(NOW_BUTTON) == LOW) {\n    measure(\"ESP-NOW\", overEspNow);\n    while (digitalRead(NOW_BUTTON) == LOW) delay(10);\n  }\n  delay(20);\n}\n",
+  "en": "#include <WiFi.h>\n#include <WiFiUdp.h>\n#include <esp_now.h>\n\nconst int WIFI_BUTTON = D1;\nconst int NOW_BUTTON = D2;\nconst int RADIO_LIGHT = D3;\nconst float RADIO_MA = 80;                  // with the radio on, from the datasheet\nconst float SLEEP_MA = 0.015;\nconst float BATTERY_MAH = 2600;\nconst int EVERY_SECONDS = 60;\n\nint number = 0;\nvolatile bool done = false;\n\nvoid sent(const wifi_tx_info_t *to, esp_now_send_status_t status) { done = true; }\n\nvoid overWiFi() {\n  WiFiUDP post;\n  WiFi.begin(\"Coff-WiFi\", \"coffcoff\");\n  while (WiFi.status() != WL_CONNECTED) delay(1);\n  post.beginPacket(WiFi.broadcastIP(), 4711);\n  post.print(number);\n  post.endPacket();\n  delay(5);                                 // let the packet leave\n}\n\nvoid overEspNow() {\n  uint8_t everyone[] = {0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF};\n  esp_now_peer_info_t peer = {};\n  memcpy(peer.peer_addr, everyone, 6);\n  esp_now_init();\n  esp_now_register_send_cb(sent);\n  esp_now_add_peer(&peer);\n  done = false;\n  esp_now_send(everyone, (uint8_t *)&number, sizeof(number));\n  while (!done) delay(1);\n  esp_now_deinit();\n}\n\nvoid measure(const char *name, void (*way)()) {\n  number++;\n  digitalWrite(RADIO_LIGHT, HIGH);\n  unsigned long start = micros();\n  WiFi.mode(WIFI_STA);\n  way();\n  WiFi.mode(WIFI_OFF);\n  float ms = (micros() - start) / 1000.0;\n  digitalWrite(RADIO_LIGHT, LOW);\n\n  float price = RADIO_MA * ms / 1000;                       // mA x s\n  float mean = price / EVERY_SECONDS + SLEEP_MA;            // mA\n  Serial.printf(\"%s: %.0f ms, %.1f mAs, %.0f days\\n\", name, ms, price, BATTERY_MAH / mean / 24);\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(WIFI_BUTTON, INPUT_PULLUP);\n  pinMode(NOW_BUTTON, INPUT_PULLUP);\n  pinMode(RADIO_LIGHT, OUTPUT);\n}\n\nvoid loop() {\n  if (digitalRead(WIFI_BUTTON) == LOW) {\n    measure(\"WiFi\", overWiFi);\n    while (digitalRead(WIFI_BUTTON) == LOW) delay(10);\n  }\n  if (digitalRead(NOW_BUTTON) == LOW) {\n    measure(\"ESP-NOW\", overEspNow);\n    while (digitalRead(NOW_BUTTON) == LOW) delay(10);\n  }\n  delay(20);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Gerçek kartta ölçsem aynı sayılar mı çıkar?",
+    "en": "Would I measure the same numbers on a real board?"
+   },
+   "answer": {
+    "tr": "Yaklaşık. Modem uzaksa ya da havada çok ağ varsa bağlanmak 5 saniyeyi bulabilir. Uykudan uyanan çipin açılışı da 100 ms kadar sürer ve ESP-NOW'ın yanında artık küçük değildir.",
+    "en": "Roughly. If the router is far away or the air is full of networks, joining can take 5 seconds. A chip that wakes from deep sleep also needs about 100 ms to start, and next to ESP-NOW that is no longer little."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.5,
+   "lit": {
+    "radio": false
+   }
+  },
+  {
+   "hold": {
+    "wifi": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.3,
+   "lit": {
+    "radio": true
+   }
+  },
+  {
+   "hold": {
+    "wifi": {}
+   },
+   "run": 5,
+   "said": [
+    "WiFi: 1006 ms",
+    "80 days"
+   ],
+   "lit": {
+    "radio": false
+   },
+   "packets": [
+    "DHCP",
+    "UDP \"1\""
+   ]
+  },
+  {
+   "hold": {
+    "now": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.3,
+   "said": [
+    "ESP-NOW: 2 ms",
+    "days"
+   ],
+   "lit": {
+    "radio": false
+   },
+   "packets": [
+    "ESP-NOW"
+   ]
+  },
+  {
+   "hold": {
+    "now": {}
+   },
+   "run": 0.2
+  }
+ ]
+}

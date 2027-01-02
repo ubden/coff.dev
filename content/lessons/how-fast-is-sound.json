@@ -1,0 +1,261 @@
+{
+ "id": "how-fast-is-sound",
+ "order": 1191,
+ "minutes": 30,
+ "topic": "sensors",
+ "level": "middle",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Ses ne kadar hızlı?",
+  "en": "How fast is sound?"
+ },
+ "summary": {
+  "tr": "Uzaklığı cetvelle ölç, yankının süresini karta ölçtür: bölünce sesin hızı çıkar, hem de bir masanın üstünde.",
+  "en": "Measure the distance with a ruler and let the board time the echo: divide, and you have the speed of sound on your desk."
+ },
+ "project": {
+  "format": 1,
+  "name": "How fast is sound?",
+  "items": [
+   {
+    "uid": "board",
+    "item": "bbc/microbit-v2",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-170",
+    "at": [
+     75.6,
+     10.2
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "ears",
+    "item": "generic/hc-sr04p",
+    "at": [
+     74.68,
+     13.31
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "b7"
+    ],
+    "to": [
+     "board",
+     "3V"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "a8"
+    ],
+    "to": [
+     "board",
+     "P1"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "a9"
+    ],
+    "to": [
+     "board",
+     "P2"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "a10"
+    ],
+    "to": [
+     "board",
+     "GND"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Bir hoparlör, bir kulak",
+    "en": "A speaker and an ear"
+   },
+   "text": {
+    "tr": "HC-SR04P insan kulağının duyamadığı incelikte bir ses yollar ve yankısını bekler. Echo, yankı gelene kadar 3,3 V'ta kalır. Adının sonundaki P önemlidir: P'siz olan 5 V ister.",
+    "en": "The HC-SR04P sends out a sound too high for human ears and waits for its echo. Echo stays at 3.3 V until the echo is back. The P at the end of its name matters: the one without it needs 5 V."
+   },
+   "pins": [
+    [
+     "ears",
+     "VCC"
+    ],
+    [
+     "ears",
+     "Trig"
+    ],
+    [
+     "ears",
+     "Echo"
+    ],
+    [
+     "ears",
+     "GND"
+    ],
+    [
+     "board",
+     "P1"
+    ],
+    [
+     "board",
+     "P2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Duvara 50 santimetre",
+    "en": "50 centimetres to the wall"
+   },
+   "text": {
+    "tr": "Sensörü cetvelle duvardan tam 50 cm uzağa koy ve A'ya bas. Ses gidip gelir, yani 1 metre yol alır. Kart süreyi mikrosaniye olarak ölçer: yaklaşık 2900, yani saniyenin 350'de biri.",
+    "en": "Put the sensor exactly 50 cm from a wall with a ruler and press A. The sound goes there and back, so its way is 1 metre. The board times it in microseconds: about 2900, which is one 350th of a second."
+   },
+   "pins": [
+    [
+     "ears",
+     "Echo"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Hız = yol / süre",
+    "en": "Speed = way / time"
+   },
+   "text": {
+    "tr": "1 metreyi 0,0029 saniyeye bölersen 340 metre/saniye kadar çıkar. Şimdi 100 cm ile dene ve önce B'ye bas: yol da süre de iki katına çıkar, hız aynı kalır.",
+    "en": "Divide 1 metre by 0.0029 seconds and you get about 340 metres a second. Now try 100 cm, and press B first: way and time both double, the speed stays the same."
+   }
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "from microbit import *\nfrom machine import time_pulse_us\nfrom time import sleep_us\n\ndistance = 50  # santimetre, cetvelle ölçüldü\n\n\ndef echo_time():\n    pin1.write_digital(1)\n    sleep_us(10)\n    pin1.write_digital(0)\n    return time_pulse_us(pin2, 1, 30000)\n\n\npin1.write_digital(0)\ndisplay.show(Image.ARROW_W)\n\nwhile True:\n    if button_b.was_pressed():\n        distance = 150 - distance  # 50 ile 100 arasında geçer\n        display.scroll(distance)\n\n    if button_a.was_pressed():\n        times = []\n        for _ in range(9):\n            times.append(echo_time())\n            sleep(60)\n        time = sorted(times)[4]  # ortadaki değer: bir iki yanlış yankı zarar vermez\n        if time > 0:\n            speed = 2 * distance / 100 / (time / 1000000)\n            print(distance, \"cm,\", time, \"us:\", round(speed), \"m/s\")\n            display.scroll(round(speed))\n        else:\n            display.show(Image.SAD)\n    sleep(20)\n",
+  "en": "from microbit import *\nfrom machine import time_pulse_us\nfrom time import sleep_us\n\ndistance = 50  # centimetres, measured with a ruler\n\n\ndef echo_time():\n    pin1.write_digital(1)\n    sleep_us(10)\n    pin1.write_digital(0)\n    return time_pulse_us(pin2, 1, 30000)\n\n\npin1.write_digital(0)\ndisplay.show(Image.ARROW_W)\n\nwhile True:\n    if button_b.was_pressed():\n        distance = 150 - distance  # switches between 50 and 100\n        display.scroll(distance)\n\n    if button_a.was_pressed():\n        times = []\n        for _ in range(9):\n            times.append(echo_time())\n            sleep(60)\n        time = sorted(times)[4]  # the middle one: a few false echoes do no harm\n        if time > 0:\n            speed = 2 * distance / 100 / (time / 1000000)\n            print(distance, \"cm,\", time, \"us:\", round(speed), \"m/s\")\n            display.scroll(round(speed))\n        else:\n            display.show(Image.SAD)\n    sleep(20)\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Şimşeği gördükten 6 saniye sonra gök gürledi. Fırtına ne kadar uzakta?",
+    "en": "The thunder comes 6 seconds after the lightning. How far away is the storm?"
+   },
+   "answer": {
+    "tr": "340 x 6 = 2040 metre, yani 2 kilometre kadar. Işık bu yolu saniyenin yüz binde birinden kısa sürede alır, onu saymaya gerek yok. Kolay kural: saniyeyi 3'e böl, kilometre çıkar.",
+    "en": "340 x 6 = 2040 metres, so about 2 kilometres. Light needs less than a hundred thousandth of a second for that, which you can forget. An easy rule: divide the seconds by 3 and you have kilometres."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "ears": {
+     "sense": {
+      "centimetres": 50
+     }
+    }
+   },
+   "run": 0.3,
+   "lit": {
+    "board.2,0": true
+   }
+  },
+  {
+   "hold": {
+    "board": {
+     "pressed": [
+      "P5"
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "board": {}
+   },
+   "run": 0.8,
+   "said": [
+    "50 cm, 29",
+    "us: 34",
+    "m/s"
+   ]
+  },
+  {
+   "run": 2.8
+  },
+  {
+   "hold": {
+    "board": {
+     "pressed": [
+      "P11"
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "board": {}
+   },
+   "run": 3.5
+  },
+  {
+   "hold": {
+    "ears": {
+     "sense": {
+      "centimetres": 100
+     }
+    },
+    "board": {
+     "pressed": [
+      "P5"
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "board": {}
+   },
+   "run": 0.8,
+   "said": [
+    "100 cm, 58",
+    "us: 34",
+    "m/s"
+   ]
+  }
+ ]
+}

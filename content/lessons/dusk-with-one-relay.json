@@ -1,0 +1,659 @@
+{
+ "id": "dusk-with-one-relay",
+ "order": 1205,
+ "minutes": 35,
+ "topic": "light",
+ "level": "middle",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Programsız akşam lambası",
+  "en": "Dusk without a program"
+ },
+ "summary": {
+  "tr": "Tek rölenin boş kalan ucu, sokak lambalarına kararsız alacakaranlıkta titremeyi unutturur.",
+  "en": "The spare contact of one relay stops street lamps from flickering at dusk, with no program at all."
+ },
+ "project": {
+  "format": 1,
+  "name": "Dusk without a program",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "eye",
+    "item": "generic/ldr-5mm",
+    "at": [
+     11.51,
+     20.26
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     14.73,
+     37.28
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 4700
+    }
+   },
+   {
+    "uid": "q1",
+    "item": "onsemi/2n7000",
+    "at": [
+     32.8,
+     19.26
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     14.73,
+     14.42
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 15000
+    }
+   },
+   {
+    "uid": "d1",
+    "item": "vishay/1n4148",
+    "at": [
+     37.59,
+     37.43
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r3",
+    "item": "generic/resistor",
+    "at": [
+     40.13,
+     19.5
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 150
+    }
+   },
+   {
+    "uid": "lamp1",
+    "item": "generic/led-5mm",
+    "at": [
+     49.26,
+     4.02
+    ],
+    "rot": 0,
+    "props": {
+     "color": "white"
+    }
+   },
+   {
+    "uid": "r4",
+    "item": "generic/resistor",
+    "at": [
+     55.37,
+     32.2
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 150
+    }
+   },
+   {
+    "uid": "lamp2",
+    "item": "generic/led-5mm",
+    "at": [
+     61.96,
+     4.02
+    ],
+    "rot": 0,
+    "props": {
+     "color": "white"
+    }
+   },
+   {
+    "uid": "relay",
+    "item": "finder/36-11-9-006",
+    "at": [
+     40.6,
+     -39.2
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "battery",
+    "item": "generic/battery-aa-4",
+    "at": [
+     -101.5,
+     -3.71
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "battery",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "battery",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "L+25"
+    ],
+    "to": [
+     "bb",
+     "R+25"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "L-25"
+    ],
+    "to": [
+     "bb",
+     "R-25"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a4"
+    ],
+    "to": [
+     "bb",
+     "L+3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "d5"
+    ],
+    "to": [
+     "bb",
+     "d13"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "a9"
+    ],
+    "to": [
+     "bb",
+     "L-7"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "a12"
+    ],
+    "to": [
+     "bb",
+     "L-10"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "a18"
+    ],
+    "to": [
+     "bb",
+     "L+15"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "relay",
+     "COIL1"
+    ],
+    "to": [
+     "bb",
+     "R+7"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "relay",
+     "COM"
+    ],
+    "to": [
+     "bb",
+     "R+13"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "c14"
+    ],
+    "to": [
+     "relay",
+     "COIL2"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "relay",
+     "NO"
+    ],
+    "to": [
+     "bb",
+     "j9"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "c5"
+    ],
+    "to": [
+     "bb",
+     "c6"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "bb",
+     "e6"
+    ],
+    "to": [
+     "bb",
+     "f6"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "bb",
+     "j5"
+    ],
+    "to": [
+     "bb",
+     "j6"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "relay",
+     "NC"
+    ],
+    "to": [
+     "bb",
+     "h15"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w18",
+    "from": [
+     "bb",
+     "f15"
+    ],
+    "to": [
+     "bb",
+     "e21"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w19",
+    "from": [
+     "bb",
+     "e25"
+    ],
+    "to": [
+     "bb",
+     "f24"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w20",
+    "from": [
+     "bb",
+     "f20"
+    ],
+    "to": [
+     "bb",
+     "R-19"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w21",
+    "from": [
+     "bb",
+     "g25"
+    ],
+    "to": [
+     "bb",
+     "R-24"
+    ],
+    "color": "black"
+   }
+  ],
+  "scene": {
+   "place": "street",
+   "set": {
+    "hour": 17
+   },
+   "day": 60
+  }
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Işık gerilim olur",
+    "en": "Light becomes a voltage"
+   },
+   "text": {
+    "tr": "LDR ile 4,7 kΩ pilin 6 V'unu paylaşır. Gündüz LDR'nin direnci küçüktür, aradaki noktada 5 V'tan fazla olur. Karanlıkta bu gerilim sıfıra yaklaşır.",
+    "en": "The LDR and 4.7 kΩ share the 6 V of the batteries. By day the LDR resists little and the point between them is above 5 V. In the dark it falls towards zero."
+   },
+   "pins": [
+    [
+     "eye",
+     "1"
+    ],
+    [
+     "eye",
+     "2"
+    ],
+    [
+     "r1",
+     "1"
+    ],
+    [
+     "r1",
+     "2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "MOSFET röleyi çeker",
+    "en": "The MOSFET pulls the relay"
+   },
+   "text": {
+    "tr": "Rölenin bobini 60 mA ister. 2N7000'in G ucu 2 V'u geçince akım geçer ve röle çeker. Bobin bırakılırken yüksek gerilim yapar; diyot bunu bobinin içinde döndürür.",
+    "en": "The coil of the relay needs 60 mA. Once G of the 2N7000 is above about 2 V, current flows and the relay pulls. When it is let go the coil makes a high voltage; the diode sends that round inside the coil."
+   },
+   "pins": [
+    [
+     "q1",
+     "G"
+    ],
+    [
+     "q1",
+     "D"
+    ],
+    [
+     "d1",
+     "A"
+    ],
+    [
+     "d1",
+     "K"
+    ],
+    [
+     "relay",
+     "COIL1"
+    ],
+    [
+     "relay",
+     "COIL2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Lambalar NC ucunda",
+    "en": "The lamps hang on NC"
+   },
+   "text": {
+    "tr": "NC, röle çekmezken COM'a değen uçtur. Gündüz röle çeker, lambalar söner. Karanlıkta ya da bir kablo kopunca röle bırakır ve lambalar yanar: bozulan devre sokağı karanlıkta bırakmaz.",
+    "en": "NC is the contact that touches COM while the relay does not pull. By day it pulls and the lamps are off. In the dark, or when a wire breaks, it lets go and the lamps shine: a broken circuit does not leave the street in the dark."
+   },
+   "pins": [
+    [
+     "relay",
+     "COM"
+    ],
+    [
+     "relay",
+     "NC"
+    ],
+    [
+     "lamp1",
+     "A"
+    ],
+    [
+     "lamp2",
+     "A"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Boş uç belleğe dönüşür",
+    "en": "The spare contact becomes a memory"
+   },
+   "text": {
+    "tr": "Röle çekince NO ucu 6 V'a değer ve 15 kΩ üstünden G'ye destek verir. Bu destek yüzünden röle, çektiği ışıktan çok daha azında bırakır. Lambalar sabah 31 lükste söner, akşam ancak 9 lükste yanar.",
+    "en": "When the relay pulls, NO touches 6 V and supports G through 15 kΩ. Because of that help it lets go in much less light than it needed to pull. The lamps go out at 31 lux in the morning and come on only at 9 lux in the evening."
+   },
+   "pins": [
+    [
+     "relay",
+     "NO"
+    ],
+    [
+     "r2",
+     "1"
+    ],
+    [
+     "r2",
+     "2"
+    ],
+    [
+     "q1",
+     "G"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Desteği çıkarıp dene",
+    "en": "Try it without the help"
+   },
+   "text": {
+    "tr": "NO ucundaki kabloyu çıkar: sınırlar 31 ve 23 lükse yaklaşır. Alacakaranlıkta geçen bir bulut artık lambaları yakıp söndürmeye yeter. Senin 2N7000'in başka bir ışıkta çekebilir, ama kablo takılıyken iki sınır hep ayrı kalır.",
+    "en": "Pull off the wire at NO: the limits move together, to 31 and 23 lux. Now a cloud at dusk is enough to switch the lamps on and off. Your own 2N7000 may pull at another brightness, but with the wire in place the two limits always stay apart."
+   },
+   "pins": [
+    [
+     "relay",
+     "NO"
+    ]
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "ask": {
+    "tr": "Gündüz rölenin hep çekmesi neye mal olur?",
+    "en": "What does it cost that the relay pulls all day?"
+   },
+   "answer": {
+    "tr": "6 V ile 60 mA, 0,36 W eder; 12 saatte 4,3 Wh. Yalnız bobin, dört AA pili üç dört günde bitirir. Gerçek lambada bu akımı şebeke verir, güvenlik için ödenen küçük bir ücrettir.",
+    "en": "6 V times 60 mA is 0.36 W, or 4.3 Wh in 12 hours. The coil alone empties four AA batteries in three or four days. A real street lamp takes it from the grid: a small price for being safe."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "eye": {
+     "turned": 0
+    }
+   },
+   "run": 0.3,
+   "lit": {
+    "lamp1": true,
+    "lamp2": true
+   },
+   "pulled": {
+    "relay": false
+   },
+   "milliamps": {
+    "lamp1.A": [
+     13,
+     22
+    ]
+   }
+  },
+  {
+   "hold": {
+    "eye": {
+     "turned": 0.9
+    }
+   },
+   "run": 0.3,
+   "lit": {
+    "lamp1": false,
+    "lamp2": false
+   },
+   "pulled": {
+    "relay": true
+   },
+   "milliamps": {
+    "relay.COIL1": [
+     50,
+     62
+    ]
+   }
+  },
+  {
+   "hold": {
+    "eye": {
+     "turned": 0.26
+    }
+   },
+   "run": 0.3,
+   "lit": {
+    "lamp1": false
+   },
+   "pulled": {
+    "relay": true
+   }
+  },
+  {
+   "hold": {
+    "eye": {
+     "turned": 0
+    }
+   },
+   "run": 0.3,
+   "lit": {
+    "lamp1": true
+   },
+   "pulled": {
+    "relay": false
+   }
+  },
+  {
+   "hold": {
+    "eye": {
+     "turned": 0.26
+    }
+   },
+   "run": 0.3,
+   "lit": {
+    "lamp1": true
+   },
+   "pulled": {
+    "relay": false
+   }
+  },
+  {
+   "hold": {
+    "eye": {
+     "turned": 0.6
+    }
+   },
+   "run": 0.3,
+   "lit": {
+    "lamp1": false
+   },
+   "pulled": {
+    "relay": true
+   }
+  }
+ ]
+}

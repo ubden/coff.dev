@@ -1,0 +1,202 @@
+{
+ "id": "sounds-with-feelings",
+ "order": 1167,
+ "minutes": 15,
+ "topic": "sound",
+ "level": "first",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Sese duygu kat",
+  "en": "Sounds with feelings"
+ },
+ "summary": {
+  "tr": "Yükselen ses neşeli, alçalan ses üzgün gelir: iki düğme ve altın logo dört yüzü dört sesle konuşturur.",
+  "en": "A rising tone sounds cheerful, a falling one sad: two buttons and the gold logo give four faces a voice each."
+ },
+ "project": {
+  "format": 1,
+  "name": "Sounds with feelings",
+  "items": [
+   {
+    "uid": "board",
+    "item": "bbc/microbit-v2",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": []
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Başlangıç ve bitiş",
+    "en": "Where it starts and ends"
+   },
+   "text": {
+    "tr": "SoundEffect bir sayıdan ötekine kayan sestir. Sayılar sesin inceliğidir: saniyedeki titreşim sayısı, yani Hz. 400'den 1200'e çıkarsa sevinir, 600'den 200'e inerse üzülür.",
+    "en": "A SoundEffect is a tone that glides from one number to another. The numbers say how high it is: vibrations a second, or Hz. From 400 up to 1200 it is glad, from 600 down to 200 it is sad."
+   }
+  },
+  {
+   "title": {
+    "tr": "Üç düğme, dört duygu",
+    "en": "Three buttons, four feelings"
+   },
+   "text": {
+    "tr": "A sevinir, B üzülür, altın logoya dokununca uyur. İkisine birden basarsan şaşırır. İki parmak hiç aynı anda inmez; program bu yüzden ilk basıştan sonra 100 milisaniye bekler.",
+    "en": "A is glad, B is sad, and touching the gold logo sends it to sleep. Press both and it is surprised. Two fingers never land at the same moment, so the program waits 100 milliseconds after the first one."
+   }
+  },
+  {
+   "title": {
+    "tr": "Kendi duygunu bul",
+    "en": "Find a feeling of your own"
+   },
+   "text": {
+    "tr": "Sayıları değiştir ve gözünü kapatmış bir arkadaşına dinlet: hangi duygu olduğunu anlayabiliyor mu? Kısa sesler telaşlı, uzun sesler sakin gelir.",
+    "en": "Change the numbers and play the sound to a friend whose eyes are shut: can they name the feeling? Short sounds seem hasty, long ones calm."
+   }
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "from microbit import *\n\n\ndef feel(face, start, end, time):\n    display.show(face)\n    audio.play(audio.SoundEffect(freq_start=start, freq_end=end, duration=time))\n    sleep(500)\n    display.clear()\n\n\nwhile True:\n    a = button_a.was_pressed()\n    b = button_b.was_pressed()\n    if a or b:\n        sleep(100)  # ikinci parmak da insin\n        a = button_a.was_pressed() or a\n        b = button_b.was_pressed() or b\n        if a and b:\n            feel(Image.SURPRISED, 300, 3000, 250)\n        elif a:\n            feel(Image.HAPPY, 400, 1200, 400)\n        elif b:\n            feel(Image.SAD, 600, 200, 1200)\n    elif pin_logo.is_touched():\n        feel(Image.ASLEEP, 250, 150, 1500)\n    sleep(20)\n",
+  "en": "from microbit import *\n\n\ndef feel(face, start, end, time):\n    display.show(face)\n    audio.play(audio.SoundEffect(freq_start=start, freq_end=end, duration=time))\n    sleep(500)\n    display.clear()\n\n\nwhile True:\n    a = button_a.was_pressed()\n    b = button_b.was_pressed()\n    if a or b:\n        sleep(100)  # let the second finger land, too\n        a = button_a.was_pressed() or a\n        b = button_b.was_pressed() or b\n        if a and b:\n            feel(Image.SURPRISED, 300, 3000, 250)\n        elif a:\n            feel(Image.HAPPY, 400, 1200, 400)\n        elif b:\n            feel(Image.SAD, 600, 200, 1200)\n    elif pin_logo.is_touched():\n        feel(Image.ASLEEP, 250, 150, 1500)\n    sleep(20)\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Soru sorarken sesin sonda yükselir mi, alçalır mı?",
+    "en": "When you ask a question, does your voice rise or fall at the end?"
+   },
+   "answer": {
+    "tr": "\"Hazır?\" diye sorarken sesin sonda yükselir, \"Hazır.\" derken alçalır. SoundEffect ile bir soru sesi yapmayı dene: 300'den 500'e.",
+    "en": "In \"Ready?\" your voice rises at the end, in \"Ready.\" it falls. Try to build a question with SoundEffect: from 300 to 500."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.2,
+   "sounds": {
+    "board": false
+   },
+   "shows": {
+    "board": "00000:00000:00000:00000:00000"
+   }
+  },
+  {
+   "hold": {
+    "board": {
+     "pressed": [
+      "P5"
+     ]
+    }
+   },
+   "run": 0.2,
+   "sounds": {
+    "board": [
+     400,
+     900
+    ]
+   },
+   "lit": {
+    "board.1,1": true,
+    "board.4,1": true,
+    "board.4,0": false
+   }
+  },
+  {
+   "hold": {
+    "board": {}
+   },
+   "run": 0.3,
+   "sounds": {
+    "board": [
+     1000,
+     1200
+    ]
+   }
+  },
+  {
+   "run": 0.9,
+   "sounds": {
+    "board": false
+   },
+   "lit": {
+    "board.1,1": false
+   }
+  },
+  {
+   "hold": {
+    "board": {
+     "pressed": [
+      "P11"
+     ]
+    }
+   },
+   "run": 0.3,
+   "sounds": {
+    "board": [
+     400,
+     600
+    ]
+   },
+   "lit": {
+    "board.3,2": true,
+    "board.4,0": true
+   }
+  },
+  {
+   "hold": {
+    "board": {}
+   },
+   "run": 0.9,
+   "sounds": {
+    "board": [
+     200,
+     350
+    ]
+   }
+  },
+  {
+   "run": 1,
+   "sounds": {
+    "board": false
+   }
+  },
+  {
+   "hold": {
+    "board": {
+     "pressed": [
+      "P5",
+      "P11"
+     ]
+    }
+   },
+   "run": 0.3,
+   "sounds": {
+    "board": [
+     300,
+     3000
+    ]
+   },
+   "lit": {
+    "board.2,2": true,
+    "board.0,1": true
+   }
+  },
+  {
+   "hold": {
+    "board": {}
+   },
+   "run": 1,
+   "sounds": {
+    "board": false
+   }
+  }
+ ]
+}

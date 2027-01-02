@@ -1,0 +1,945 @@
+{
+ "id": "garage-door-that-turns-back",
+ "order": 1200,
+ "minutes": 50,
+ "topic": "motors",
+ "level": "middle",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Yardım isteyen garaj kapısı",
+  "en": "A garage door that asks for help"
+ },
+ "summary": {
+  "tr": "Kapı engel görünce ya da sensörü susunca geri açılır; üç denemeden sonra açık kalıp yardım ister.",
+  "en": "The door opens again when something is in the way or its sensor falls silent; after three tries it stays open and asks for help."
+ },
+ "project": {
+  "format": 1,
+  "name": "A garage door that asks for help",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-830",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "nano",
+    "item": "arduino/nano",
+    "at": [
+     11.785,
+     3.525
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "button",
+    "item": "generic/push-button-6mm",
+    "at": [
+     48.93,
+     23.14
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bottom",
+    "item": "generic/reed-switch",
+    "at": [
+     59.39,
+     34.79
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "top",
+    "item": "generic/reed-switch",
+    "at": [
+     59.39,
+     17.01
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     87.03,
+     37.43
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 220
+    }
+   },
+   {
+    "uid": "lamp",
+    "item": "generic/led-5mm",
+    "at": [
+     96.16,
+     19.41
+    ],
+    "rot": 0,
+    "props": {
+     "color": "red"
+    }
+   },
+   {
+    "uid": "drv",
+    "item": "adafruit/drv8833-breakout",
+    "at": [
+     111.76,
+     18.41
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "eye",
+    "item": "generic/hc-sr04",
+    "at": [
+     32.05,
+     -40
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "motor",
+    "item": "pololu/1094-micro-gearmotor-298-1",
+    "at": [
+     112.55,
+     78.6
+    ],
+    "rot": 180
+   },
+   {
+    "uid": "battery",
+    "item": "generic/battery-aa-4",
+    "at": [
+     95.8,
+     -89.61
+    ],
+    "rot": 90
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "a12"
+    ],
+    "to": [
+     "bb",
+     "L+9"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "a14"
+    ],
+    "to": [
+     "bb",
+     "L-11"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "j12"
+    ],
+    "to": [
+     "bb",
+     "R-9"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "L+50"
+    ],
+    "to": [
+     "bb",
+     "R+50"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "L+25"
+    ],
+    "to": [
+     "bb",
+     "L+26"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "L-25"
+    ],
+    "to": [
+     "bb",
+     "L-26"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "R+25"
+    ],
+    "to": [
+     "bb",
+     "R+26"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "R-25"
+    ],
+    "to": [
+     "bb",
+     "R-26"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "a19"
+    ],
+    "to": [
+     "bb",
+     "a17"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "e17"
+    ],
+    "to": [
+     "bb",
+     "f17"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "i11"
+    ],
+    "to": [
+     "bb",
+     "i17"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "a21"
+    ],
+    "to": [
+     "bb",
+     "L-16"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "j10"
+    ],
+    "to": [
+     "bb",
+     "j23"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "d23"
+    ],
+    "to": [
+     "bb",
+     "d18"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "bb",
+     "e18"
+    ],
+    "to": [
+     "bb",
+     "f18"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "bb",
+     "i9"
+    ],
+    "to": [
+     "bb",
+     "j18"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "bb",
+     "j31"
+    ],
+    "to": [
+     "bb",
+     "R-24"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w18",
+    "from": [
+     "bb",
+     "a31"
+    ],
+    "to": [
+     "bb",
+     "L-24"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w19",
+    "from": [
+     "bb",
+     "i8"
+    ],
+    "to": [
+     "bb",
+     "c34"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w20",
+    "from": [
+     "bb",
+     "a39"
+    ],
+    "to": [
+     "bb",
+     "L-31"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w21",
+    "from": [
+     "bb",
+     "j4"
+    ],
+    "to": [
+     "bb",
+     "j45"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w22",
+    "from": [
+     "bb",
+     "j3"
+    ],
+    "to": [
+     "bb",
+     "i46"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w23",
+    "from": [
+     "bb",
+     "j47"
+    ],
+    "to": [
+     "bb",
+     "R+38"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w24",
+    "from": [
+     "bb",
+     "j51"
+    ],
+    "to": [
+     "bb",
+     "R-41"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w25",
+    "from": [
+     "bb",
+     "j6"
+    ],
+    "to": [
+     "eye",
+     "Trig"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w26",
+    "from": [
+     "bb",
+     "i5"
+    ],
+    "to": [
+     "eye",
+     "Echo"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w27",
+    "from": [
+     "eye",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "R+16"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w28",
+    "from": [
+     "eye",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "R-17"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w29",
+    "from": [
+     "battery",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "j52"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w30",
+    "from": [
+     "battery",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "R-38"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w31",
+    "from": [
+     "bb",
+     "a46"
+    ],
+    "to": [
+     "motor",
+     "M1"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w32",
+    "from": [
+     "bb",
+     "a47"
+    ],
+    "to": [
+     "motor",
+     "M2"
+    ],
+    "color": "white"
+   }
+  ],
+  "scene": {
+   "place": "garage",
+   "jobs": {
+    "open": {
+     "uid": "top"
+    },
+    "shut": {
+     "uid": "bottom"
+    }
+   }
+  }
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Motor ve pilleri",
+    "en": "The motor and its batteries"
+   },
+   "text": {
+    "tr": "DRV8833 motoru iki yöne çevirir. Motor akımını dört AA pilden alır, Nano'nun 5V pininden değil. Pilin eksisi GND rayına bağlanır: sürücü Nano'nun işaretini ancak böyle anlar.",
+    "en": "The DRV8833 turns the motor both ways. The motor gets its current from four AA batteries and not from the 5V pin of the Nano. Minus of the batteries joins the GND rail: only then does the driver understand the signals of the Nano."
+   },
+   "pins": [
+    [
+     "battery",
+     "+"
+    ],
+    [
+     "battery",
+     "-"
+    ],
+    [
+     "drv",
+     "VM"
+    ],
+    [
+     "drv",
+     "GND"
+    ],
+    [
+     "motor",
+     "M1"
+    ],
+    [
+     "motor",
+     "M2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Uçtan önce bir anahtar",
+    "en": "A switch just before the end"
+   },
+   "text": {
+    "tr": "Kapının kenarına mıknatıs yapıştır. Reed anahtarlarını kapının dayandığı yerden birkaç milimetre önceye koy: motor kapı dayanmadan durur, dişliler zorlanmaz.",
+    "en": "Glue a magnet to the edge of the door. Put the reed switches a few millimetres before the point where the door hits its stop: then the motor is off before the door gets there, and the gears do not suffer."
+   },
+   "pins": [
+    [
+     "top",
+     "1"
+    ],
+    [
+     "top",
+     "2"
+    ],
+    [
+     "bottom",
+     "1"
+    ],
+    [
+     "bottom",
+     "2"
+    ],
+    [
+     "nano",
+     "D3"
+    ],
+    [
+     "nano",
+     "D4"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Yukarıdan bakan göz",
+    "en": "An eye that looks down"
+   },
+   "text": {
+    "tr": "HC-SR04 kapının hemen önünde tavandan aşağı bakar. Bu modelde yere 11 cm vardır, arabanın çatısına 5 cm. 9 cm'den yakın her şey \"altta biri var\" demektir.",
+    "en": "The HC-SR04 hangs just outside the door and looks down. In this model the ground is 11 cm away and the roof of a car 5 cm. Anything closer than 9 cm means that something is in the way."
+   },
+   "pins": [
+    [
+     "eye",
+     "Trig"
+    ],
+    [
+     "eye",
+     "Echo"
+    ],
+    [
+     "nano",
+     "D7"
+    ],
+    [
+     "nano",
+     "D8"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Cevap yoksa da dur",
+    "en": "No answer also means stop"
+   },
+   "text": {
+    "tr": "Sensörün kablosu koparsa pulseIn() 0 verir. Program 0'ı da \"altta biri var\" sayar. Bozulan bir güvenlik parçası kapıyı açık bırakmalı, kapatmamalı.",
+    "en": "When a wire of the sensor breaks, pulseIn() returns 0. The program takes 0 for \"something is in the way\" as well. A safety part that fails should leave the door open and never shut it."
+   },
+   "pins": [
+    [
+     "eye",
+     "Echo"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Beş durum",
+    "en": "Five states"
+   },
+   "text": {
+    "tr": "Kapı ya kapalıdır, açılıyordur, açıktır, kapanıyordur ya da yardım bekliyordur. Her durumda yalnız birkaç şey olabilir; program hiç \"hem açılan hem kapanan\" bir kapıya düşmez. Yardım durumunda ışık hızlı yanıp söner, düğme onu siler.",
+    "en": "The door is shut, opens, is open, shuts or waits for help. In each state only a few things can happen, so the program never ends up with a door that opens and shuts at once. In the help state the light blinks quickly until somebody presses the button."
+   },
+   "pins": [
+    [
+     "lamp",
+     "A"
+    ],
+    [
+     "button",
+     "1"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "const int BUTTON = 2, TOP = 3, BOTTOM = 4;     // basılınca ya da mıknatısla 0\nconst int LAMP = 5, TRIG = 7, ECHO = 8;\nconst int UP = 9, DOWN = 10;\n\nconst float CLEAR = 9;                         // cm, daha yakını engeldir\nconst unsigned long WAIT = 3000;               // ms, kapı altı bu kadar boş kalmalı\nconst unsigned long LONGEST = 5000;            // ms, yolun iki katı\nconst int TRIES = 3;\n\nenum State { SHUT, OPENS, OPEN, SHUTS, HELP };\nState state = SHUT;\nunsigned long since = 0;                       // bu duruma ne zaman girdi?\nunsigned long lastSeen = 0;\nint turnedBack = 0;\nbool wasPressed = false;\n\nvoid enter(State next, const char* words) {\n  Serial.println(words);\n  digitalWrite(UP, HIGH);                      // ikisi de 1: motor fren yapar\n  digitalWrite(DOWN, HIGH);\n  delay(150);                                  // yön değişmeden önce dursun\n  if (next == OPENS) digitalWrite(DOWN, LOW);\n  if (next == SHUTS) digitalWrite(UP, LOW);\n  state = next;\n  since = millis();\n}\n\nbool somethingBelow() {\n  digitalWrite(TRIG, HIGH);\n  delayMicroseconds(10);\n  digitalWrite(TRIG, LOW);\n  float cm = pulseIn(ECHO, HIGH, 20000) / 58.0;\n  return cm < CLEAR;                           // 0 da engel sayılır: cevap yok\n}\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(BUTTON, INPUT_PULLUP);\n  pinMode(TOP, INPUT_PULLUP);\n  pinMode(BOTTOM, INPUT_PULLUP);\n  pinMode(LAMP, OUTPUT);\n  pinMode(TRIG, OUTPUT);\n  pinMode(ECHO, INPUT);\n  pinMode(UP, OUTPUT);\n  pinMode(DOWN, OUTPUT);\n  // Yarıda kalmışsa önce açılır, kimseyi ezmez\n  if (digitalRead(BOTTOM) == LOW) enter(SHUT, \"Kapalı\");\n  else enter(OPENS, \"Açılıyor\");\n}\n\nvoid loop() {\n  bool isPressed = digitalRead(BUTTON) == LOW;\n  bool press = isPressed && !wasPressed;\n  wasPressed = isPressed;\n  bool blocked = somethingBelow();\n  if (blocked) lastSeen = millis();\n  unsigned long here = millis() - since;\n\n  switch (state) {\n    case SHUT:\n      if (press) enter(OPENS, \"Açılıyor\");\n      break;\n    case OPENS:\n      if (digitalRead(TOP) == LOW) {\n        if (turnedBack < TRIES) enter(OPEN, \"Açık\");\n        else enter(HELP, \"Yardım et, kapanamıyorum\");\n      } else if (here > LONGEST) enter(HELP, \"Yardım et, açılamıyorum\");\n      break;\n    case OPEN:\n      if (here > WAIT && millis() - lastSeen > WAIT) enter(SHUTS, \"Kapanıyor\");\n      break;\n    case SHUTS:\n      if (digitalRead(BOTTOM) == LOW) {\n        turnedBack = 0;\n        enter(SHUT, \"Kapalı\");\n      } else if (blocked || press) {\n        turnedBack++;\n        enter(OPENS, \"Engel var, geri açılıyor\");\n      } else if (here > LONGEST) enter(HELP, \"Yardım et, kapanamıyorum\");\n      break;\n    case HELP:\n      if (press) {\n        turnedBack = 0;\n        enter(OPENS, \"Açılıyor\");\n      }\n      break;\n  }\n\n  // Kapı yürürken yavaş, yardım beklerken hızlı yanıp söner\n  bool moves = state == OPENS || state == SHUTS;\n  digitalWrite(LAMP, state == HELP ? millis() / 125 % 2 : moves ? millis() / 500 % 2 : LOW);\n  delay(20);\n}\n",
+  "en": "const int BUTTON = 2, TOP = 3, BOTTOM = 4;     // 0 when pressed or near the magnet\nconst int LAMP = 5, TRIG = 7, ECHO = 8;\nconst int UP = 9, DOWN = 10;\n\nconst float CLEAR = 9;                         // cm, anything closer is in the way\nconst unsigned long WAIT = 3000;               // ms that the doorway has to be free\nconst unsigned long LONGEST = 5000;            // ms, twice the whole way\nconst int TRIES = 3;\n\nenum State { SHUT, OPENS, OPEN, SHUTS, HELP };\nState state = SHUT;\nunsigned long since = 0;                       // when did this state begin?\nunsigned long lastSeen = 0;\nint turnedBack = 0;\nbool wasPressed = false;\n\nvoid enter(State next, const char* words) {\n  Serial.println(words);\n  digitalWrite(UP, HIGH);                      // both 1: the motor brakes\n  digitalWrite(DOWN, HIGH);\n  delay(150);                                  // lets it stop before it turns the other way\n  if (next == OPENS) digitalWrite(DOWN, LOW);\n  if (next == SHUTS) digitalWrite(UP, LOW);\n  state = next;\n  since = millis();\n}\n\nbool somethingBelow() {\n  digitalWrite(TRIG, HIGH);\n  delayMicroseconds(10);\n  digitalWrite(TRIG, LOW);\n  float cm = pulseIn(ECHO, HIGH, 20000) / 58.0;\n  return cm < CLEAR;                           // 0 counts as well: no answer\n}\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(BUTTON, INPUT_PULLUP);\n  pinMode(TOP, INPUT_PULLUP);\n  pinMode(BOTTOM, INPUT_PULLUP);\n  pinMode(LAMP, OUTPUT);\n  pinMode(TRIG, OUTPUT);\n  pinMode(ECHO, INPUT);\n  pinMode(UP, OUTPUT);\n  pinMode(DOWN, OUTPUT);\n  // If it stopped half way, it opens first and hurts nobody\n  if (digitalRead(BOTTOM) == LOW) enter(SHUT, \"Shut\");\n  else enter(OPENS, \"Opening\");\n}\n\nvoid loop() {\n  bool isPressed = digitalRead(BUTTON) == LOW;\n  bool press = isPressed && !wasPressed;\n  wasPressed = isPressed;\n  bool blocked = somethingBelow();\n  if (blocked) lastSeen = millis();\n  unsigned long here = millis() - since;\n\n  switch (state) {\n    case SHUT:\n      if (press) enter(OPENS, \"Opening\");\n      break;\n    case OPENS:\n      if (digitalRead(TOP) == LOW) {\n        if (turnedBack < TRIES) enter(OPEN, \"Open\");\n        else enter(HELP, \"Help, I cannot shut\");\n      } else if (here > LONGEST) enter(HELP, \"Help, I cannot open\");\n      break;\n    case OPEN:\n      if (here > WAIT && millis() - lastSeen > WAIT) enter(SHUTS, \"Shutting\");\n      break;\n    case SHUTS:\n      if (digitalRead(BOTTOM) == LOW) {\n        turnedBack = 0;\n        enter(SHUT, \"Shut\");\n      } else if (blocked || press) {\n        turnedBack++;\n        enter(OPENS, \"Something is in the way, opening again\");\n      } else if (here > LONGEST) enter(HELP, \"Help, I cannot shut\");\n      break;\n    case HELP:\n      if (press) {\n        turnedBack = 0;\n        enter(OPENS, \"Opening\");\n      }\n      break;\n  }\n\n  // Blinks slowly while the door moves, quickly when it needs help\n  bool moves = state == OPENS || state == SHUTS;\n  digitalWrite(LAMP, state == HELP ? millis() / 125 % 2 : moves ? millis() / 500 % 2 : LOW);\n  delay(20);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Kapı neden üçüncü denemeden sonra vazgeçiyor?",
+    "en": "Why does the door give up after the third try?"
+   },
+   "answer": {
+    "tr": "Altında bir kutu kaldıysa kapı bütün gece inip kalkar, motoru ve pili bitirir. Açık durup yanıp sönen bir ışık hem güvenlidir hem de birini çağırır.",
+    "en": "If a box was left there, the door would go up and down all night and wear out the motor and the batteries. Staying open with a blinking light is safe, and it calls somebody."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "bottom": {
+     "closed": [
+      0
+     ]
+    },
+    "eye": {
+     "sense": {
+      "centimetres": 11
+     }
+    }
+   },
+   "run": 0.4,
+   "rpm": {
+    "motor": [
+     -0.5,
+     0.5
+    ]
+   },
+   "said": "Shut\n",
+   "lit": {
+    "lamp": false
+   }
+  },
+  {
+   "hold": {
+    "bottom": {
+     "closed": [
+      0
+     ]
+    },
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.15,
+   "said": "Opening"
+  },
+  {
+   "hold": {
+    "button": {},
+    "bottom": {}
+   },
+   "run": 1,
+   "rpm": {
+    "motor": [
+     38,
+     46
+    ]
+   }
+  },
+  {
+   "hold": {
+    "top": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.4,
+   "rpm": {
+    "motor": [
+     -0.5,
+     0.5
+    ]
+   },
+   "said": "Open\n"
+  },
+  {
+   "hold": {
+    "eye": {
+     "sense": {
+      "centimetres": 5
+     }
+    }
+   },
+   "run": 3.5,
+   "unsaid": "Shutting",
+   "rpm": {
+    "motor": [
+     -0.5,
+     0.5
+    ]
+   }
+  },
+  {
+   "hold": {
+    "eye": {
+     "sense": {
+      "centimetres": 11
+     }
+    }
+   },
+   "run": 2.5,
+   "unsaid": "Shutting"
+  },
+  {
+   "hold": {},
+   "run": 0.9,
+   "said": "Shutting"
+  },
+  {
+   "hold": {
+    "top": {}
+   },
+   "run": 0.5,
+   "rpm": {
+    "motor": [
+     -46,
+     -38
+    ]
+   }
+  },
+  {
+   "hold": {
+    "eye": {
+     "sense": {
+      "centimetres": 5
+     }
+    }
+   },
+   "run": 0.7,
+   "said": "Something is in the way",
+   "rpm": {
+    "motor": [
+     38,
+     46
+    ]
+   }
+  },
+  {
+   "hold": {
+    "top": {
+     "closed": [
+      0
+     ]
+    },
+    "eye": {
+     "sense": {
+      "centimetres": 11
+     }
+    }
+   },
+   "run": 3.6,
+   "said": [
+    "Open\n",
+    "Shutting"
+   ]
+  },
+  {
+   "hold": {
+    "top": {},
+    "eye": {
+     "sense": {
+      "centimetres": 5
+     }
+    }
+   },
+   "run": 0.4,
+   "said": "Something is in the way"
+  },
+  {
+   "hold": {
+    "top": {
+     "closed": [
+      0
+     ]
+    },
+    "eye": {
+     "sense": {
+      "centimetres": 11
+     }
+    }
+   },
+   "run": 3.6,
+   "said": [
+    "Open\n",
+    "Shutting"
+   ]
+  },
+  {
+   "hold": {
+    "top": {},
+    "eye": {
+     "sense": {
+      "centimetres": 380
+     }
+    }
+   },
+   "run": 0.4,
+   "said": "Something is in the way",
+   "rpm": {
+    "motor": [
+     30,
+     46
+    ]
+   }
+  },
+  {
+   "hold": {
+    "top": {
+     "closed": [
+      0
+     ]
+    },
+    "eye": {
+     "sense": {
+      "centimetres": 11
+     }
+    }
+   },
+   "run": 4,
+   "said": "Help, I cannot shut",
+   "unsaid": "Shutting",
+   "rpm": {
+    "motor": [
+     -0.5,
+     0.5
+    ]
+   }
+  },
+  {
+   "hold": {
+    "top": {
+     "closed": [
+      0
+     ]
+    },
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.3,
+   "said": "Opening"
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 3.4,
+   "said": "Shutting"
+  },
+  {
+   "hold": {
+    "top": {},
+    "bottom": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.4,
+   "said": "Shut\n",
+   "rpm": {
+    "motor": [
+     -0.5,
+     0.5
+    ]
+   }
+  }
+ ]
+}

@@ -1907,6 +1907,7 @@ export function parse(lexed: Lexed | Joined, sizes: Sizes, libs: Iterable<string
           return fail(at, 'Bu "else" için bir "if" yok. Araya fazladan ";" ya da "}" girmiş olabilir.', 'This "else" has no "if". There may be a ";" or "}" too many before it.');
         case 'while': {
           take();
+          if (is('(') && typeStart(1)) return declaredAgain(at);
           const test = condition('while');
           return { k: 'while', test, body: body('while'), at };
         }
@@ -1991,6 +1992,19 @@ export function parse(lexed: Lexed | Joined, sizes: Sizes, libs: Iterable<string
     const no = eat('else') ? body('else') : undefined;
     scopes.pop();
     return { k: 'block', list: [{ k: 'decl', list, at }, { k: 'if', test, yes, ...(no && { no }), at }], at, end: at };
+  };
+
+  /** `while (int got = f())`: the name is made anew in every round. */
+  const declaredAgain = (at: Token): Stmt => {
+    want('(');
+    scopes.push(new Map());
+    const list = declaration();
+    const name: Expr = { k: 'name', name: list.at(-1)!.name, at: list.at(-1)!.at };
+    want(')');
+    const inner = body('while');
+    scopes.pop();
+    const round: Stmt = { k: 'if', test: name, yes: inner, no: { k: 'break', at }, at };
+    return { k: 'while', test: { k: 'num', value: 1, type: BOOL, at }, body: { k: 'block', list: [{ k: 'decl', list, at }, round], at, end: at }, at };
   };
 
   const loop = (): Stmt => {

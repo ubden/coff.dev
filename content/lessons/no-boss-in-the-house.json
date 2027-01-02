@@ -1,0 +1,303 @@
+{
+ "id": "no-boss-in-the-house",
+ "order": 1125,
+ "minutes": 35,
+ "topic": "wireless",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Patronsuz termostat",
+  "en": "A thermostat without a boss"
+ },
+ "summary": {
+  "tr": "İki odadaki iki kumanda hep aynı sıcaklığı gösterir, çünkü ikisi de kendi sayısına değil, ortak panodaki sayıya inanır.",
+  "en": "Two controls in two rooms always show the same temperature, because neither trusts its own number but only the one on the shared board."
+ },
+ "project": {
+  "format": 1,
+  "name": "A thermostat without a boss",
+  "items": [
+   {
+    "uid": "hall",
+    "item": "heltec/wifi-lora-32-v3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "hallKeys",
+    "item": "seeed/grove-dual-button",
+    "at": [
+     41.46,
+     13.585
+    ],
+    "rot": 90
+   },
+   {
+    "uid": "attic",
+    "item": "heltec/wifi-lora-32-v3",
+    "at": [
+     119.33,
+     0
+    ],
+    "rot": 0,
+    "code": "from machine import I2C, Pin, unique_id\nfrom network import STA_IF, WLAN\nfrom ssd1306 import SSD1306_I2C\nfrom time import sleep_ms, ticks_diff, ticks_ms\nfrom umqtt.simple import MQTTClient\n\nTOPIC = b'coff-house-4711/target'           # a number of your own instead of 4711\n\nPin(36, Pin.OUT, value=0)                   # power for the display and the Ve pins\nreset = Pin(21, Pin.OUT, value=0)\nsleep_ms(20)\nreset.on()\noled = SSD1306_I2C(128, 64, I2C(0, sda=Pin(17), scl=Pin(18), freq=400000))\nplus = Pin(47, Pin.IN)\nminus = Pin(33, Pin.IN)\nbuttons = ((plus, 0.5), (minus, -0.5))\nwas_pressed = [False, False]\ntarget = None                               # I do not know it yet\n\n\ndef show():\n    oled.fill(0)\n    oled.text('Target', 0, 0)\n    oled.text('?' if target is None else '{:.1f} C'.format(target), 0, 20)\n    if target is not None:\n        oled.fill_rect(0, 44, int((target - 5) / 25 * 128), 20, 1)\n    oled.show()\n\n\ndef heard(topic, words):\n    global target\n    target = float(words)\n    print('target', target)\n    show()\n\n\nshow()\nwifi = WLAN(STA_IF)\nwifi.active(True)\nwifi.connect('Coff-WiFi', 'coffcoff')\nwhile not wifi.isconnected():\n    sleep_ms(200)\n\npost = MQTTClient(b'coff-4711-' + unique_id().hex().encode(), 'broker.hivemq.com', keepalive=30)\npost.set_callback(heard)\npost.connect()\npost.subscribe(TOPIC)\nlast_sign = ticks_ms()\n\nwhile True:\n    post.check_msg()\n    for i, (button, step) in enumerate(buttons):\n        pressed = button.value() == 0\n        if pressed and not was_pressed[i]:\n            wish = (20 if target is None else target) + step\n            wish = min(max(wish, 5), 30)\n            post.publish(TOPIC, str(wish), retain=True)   # does not touch its own display\n        was_pressed[i] = pressed\n    if ticks_diff(ticks_ms(), last_sign) > 10000:\n        post.ping()                         # I am still here\n        last_sign = ticks_ms()\n    sleep_ms(20)\n",
+    "language": "python"
+   },
+   {
+    "uid": "atticKeys",
+    "item": "seeed/grove-dual-button",
+    "at": [
+     160.79,
+     13.585
+    ],
+    "rot": 90
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "hall",
+     "Ve1"
+    ],
+    "to": [
+     "hallKeys",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "hall",
+     "GND2"
+    ],
+    "to": [
+     "hallKeys",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "hall",
+     "GPIO47"
+    ],
+    "to": [
+     "hallKeys",
+     "SIG1"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "hall",
+     "GPIO33"
+    ],
+    "to": [
+     "hallKeys",
+     "SIG2"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "attic",
+     "Ve1"
+    ],
+    "to": [
+     "atticKeys",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "attic",
+     "GND2"
+    ],
+    "to": [
+     "atticKeys",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "attic",
+     "GPIO47"
+    ],
+    "to": [
+     "atticKeys",
+     "SIG1"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "attic",
+     "GPIO33"
+    ],
+    "to": [
+     "atticKeys",
+     "SIG2"
+    ],
+    "color": "blue"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "İki eş kumanda",
+    "en": "Two equal controls"
+   },
+   "text": {
+    "tr": "Kartın ekranı üstündedir, iki düğme artı ve eksidir. Düğme modülü Ve pininden beslenir: bu pin 3,3 V verir, ama ancak GPIO36 LOW olunca.",
+    "en": "The display sits on the board, and the two buttons are plus and minus. The button module is fed from the pin Ve, which gives 3.3 V, but only once GPIO36 is LOW."
+   },
+   "pins": [
+    [
+     "hall",
+     "Ve1"
+    ],
+    [
+     "hallKeys",
+     "SIG1"
+    ],
+    [
+     "hallKeys",
+     "SIG2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Aynı program, iki kez",
+    "en": "The same program twice"
+   },
+   "text": {
+    "tr": "İki karta da aynı programı yükle. Sunucuda adları çakışmasın diye her kart adına kendi çipinin numarasını (unique_id) ekler; aynı adla gelen ikinci kart birincisini düşürürdü. Sunucu herkese açıktır, bu yüzden 4711 yerine kendi sayını yaz.",
+    "en": "Upload the same program to both boards. So that their names do not clash at the server, each adds the number of its own chip (unique_id): a second board with the same name would throw out the first. The server is open to everybody, so put a number of your own in place of 4711."
+   }
+  },
+  {
+   "title": {
+    "tr": "Önce yolla, sonra göster",
+    "en": "Post first, show later"
+   },
+   "text": {
+    "tr": "Düğmeye basınca kart kendi ekranını değiştirmez, yalnız yeni sayıyı yollar. Ekran, sayı sunucudan geri gelince değişir. İki kart da aynı mesajı duyduğu için hep aynı şeyi gösterir.",
+    "en": "A press does not change the display; the board only posts the new number. The display changes when the number comes back from the server. Both boards hear the same message, so they always show the same."
+   }
+  },
+  {
+   "title": {
+    "tr": "Panoda kalan yazı",
+    "en": "A note that stays"
+   },
+   "text": {
+    "tr": "retain=True sunucuya \"bu son sayıyı sakla\" der. Elektriği kesilen kart geri gelince hedefi hemen öğrenir, kimsenin düğmeye basması gerekmez.",
+    "en": "retain=True tells the server \"keep this last number\". A board that lost its power learns the target as soon as it is back, and nobody has to press anything."
+   }
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "from machine import I2C, Pin, unique_id\nfrom network import STA_IF, WLAN\nfrom ssd1306 import SSD1306_I2C\nfrom time import sleep_ms, ticks_diff, ticks_ms\nfrom umqtt.simple import MQTTClient\n\nTOPIC = b'coff-house-4711/target'           # 4711 yerine kendi sayını yaz\n\nPin(36, Pin.OUT, value=0)                   # ekran ve Ve pinleri güç alsın\nreset = Pin(21, Pin.OUT, value=0)\nsleep_ms(20)\nreset.on()\noled = SSD1306_I2C(128, 64, I2C(0, sda=Pin(17), scl=Pin(18), freq=400000))\nplus = Pin(47, Pin.IN)\nminus = Pin(33, Pin.IN)\nbuttons = ((plus, 0.5), (minus, -0.5))\nwas_pressed = [False, False]\ntarget = None                               # henüz bilmiyorum\n\n\ndef show():\n    oled.fill(0)\n    oled.text('Hedef', 0, 0)\n    oled.text('?' if target is None else '{:.1f} C'.format(target), 0, 20)\n    if target is not None:\n        oled.fill_rect(0, 44, int((target - 5) / 25 * 128), 20, 1)\n    oled.show()\n\n\ndef heard(topic, words):\n    global target\n    target = float(words)\n    print('hedef', target)\n    show()\n\n\nshow()\nwifi = WLAN(STA_IF)\nwifi.active(True)\nwifi.connect('Coff-WiFi', 'coffcoff')\nwhile not wifi.isconnected():\n    sleep_ms(200)\n\npost = MQTTClient(b'coff-4711-' + unique_id().hex().encode(), 'broker.hivemq.com', keepalive=30)\npost.set_callback(heard)\npost.connect()\npost.subscribe(TOPIC)\nlast_sign = ticks_ms()\n\nwhile True:\n    post.check_msg()\n    for i, (button, step) in enumerate(buttons):\n        pressed = button.value() == 0\n        if pressed and not was_pressed[i]:\n            wish = (20 if target is None else target) + step\n            wish = min(max(wish, 5), 30)\n            post.publish(TOPIC, str(wish), retain=True)   # kendi ekranını değiştirmez\n        was_pressed[i] = pressed\n    if ticks_diff(ticks_ms(), last_sign) > 10000:\n        post.ping()                         # buradayım\n        last_sign = ticks_ms()\n    sleep_ms(20)\n",
+  "en": "from machine import I2C, Pin, unique_id\nfrom network import STA_IF, WLAN\nfrom ssd1306 import SSD1306_I2C\nfrom time import sleep_ms, ticks_diff, ticks_ms\nfrom umqtt.simple import MQTTClient\n\nTOPIC = b'coff-house-4711/target'           # a number of your own instead of 4711\n\nPin(36, Pin.OUT, value=0)                   # power for the display and the Ve pins\nreset = Pin(21, Pin.OUT, value=0)\nsleep_ms(20)\nreset.on()\noled = SSD1306_I2C(128, 64, I2C(0, sda=Pin(17), scl=Pin(18), freq=400000))\nplus = Pin(47, Pin.IN)\nminus = Pin(33, Pin.IN)\nbuttons = ((plus, 0.5), (minus, -0.5))\nwas_pressed = [False, False]\ntarget = None                               # I do not know it yet\n\n\ndef show():\n    oled.fill(0)\n    oled.text('Target', 0, 0)\n    oled.text('?' if target is None else '{:.1f} C'.format(target), 0, 20)\n    if target is not None:\n        oled.fill_rect(0, 44, int((target - 5) / 25 * 128), 20, 1)\n    oled.show()\n\n\ndef heard(topic, words):\n    global target\n    target = float(words)\n    print('target', target)\n    show()\n\n\nshow()\nwifi = WLAN(STA_IF)\nwifi.active(True)\nwifi.connect('Coff-WiFi', 'coffcoff')\nwhile not wifi.isconnected():\n    sleep_ms(200)\n\npost = MQTTClient(b'coff-4711-' + unique_id().hex().encode(), 'broker.hivemq.com', keepalive=30)\npost.set_callback(heard)\npost.connect()\npost.subscribe(TOPIC)\nlast_sign = ticks_ms()\n\nwhile True:\n    post.check_msg()\n    for i, (button, step) in enumerate(buttons):\n        pressed = button.value() == 0\n        if pressed and not was_pressed[i]:\n            wish = (20 if target is None else target) + step\n            wish = min(max(wish, 5), 30)\n            post.publish(TOPIC, str(wish), retain=True)   # does not touch its own display\n        was_pressed[i] = pressed\n    if ticks_diff(ticks_ms(), last_sign) > 10000:\n        post.ping()                         # I am still here\n        last_sign = ticks_ms()\n    sleep_ms(20)\n"
+ },
+ "others": {
+  "attic": "from machine import I2C, Pin, unique_id\nfrom network import STA_IF, WLAN\nfrom ssd1306 import SSD1306_I2C\nfrom time import sleep_ms, ticks_diff, ticks_ms\nfrom umqtt.simple import MQTTClient\n\nTOPIC = b'coff-house-4711/target'           # 4711 yerine kendi sayını yaz\n\nPin(36, Pin.OUT, value=0)                   # ekran ve Ve pinleri güç alsın\nreset = Pin(21, Pin.OUT, value=0)\nsleep_ms(20)\nreset.on()\noled = SSD1306_I2C(128, 64, I2C(0, sda=Pin(17), scl=Pin(18), freq=400000))\nplus = Pin(47, Pin.IN)\nminus = Pin(33, Pin.IN)\nbuttons = ((plus, 0.5), (minus, -0.5))\nwas_pressed = [False, False]\ntarget = None                               # henüz bilmiyorum\n\n\ndef show():\n    oled.fill(0)\n    oled.text('Hedef', 0, 0)\n    oled.text('?' if target is None else '{:.1f} C'.format(target), 0, 20)\n    if target is not None:\n        oled.fill_rect(0, 44, int((target - 5) / 25 * 128), 20, 1)\n    oled.show()\n\n\ndef heard(topic, words):\n    global target\n    target = float(words)\n    print('hedef', target)\n    show()\n\n\nshow()\nwifi = WLAN(STA_IF)\nwifi.active(True)\nwifi.connect('Coff-WiFi', 'coffcoff')\nwhile not wifi.isconnected():\n    sleep_ms(200)\n\npost = MQTTClient(b'coff-4711-' + unique_id().hex().encode(), 'broker.hivemq.com', keepalive=30)\npost.set_callback(heard)\npost.connect()\npost.subscribe(TOPIC)\nlast_sign = ticks_ms()\n\nwhile True:\n    post.check_msg()\n    for i, (button, step) in enumerate(buttons):\n        pressed = button.value() == 0\n        if pressed and not was_pressed[i]:\n            wish = (20 if target is None else target) + step\n            wish = min(max(wish, 5), 30)\n            post.publish(TOPIC, str(wish), retain=True)   # kendi ekranını değiştirmez\n        was_pressed[i] = pressed\n    if ticks_diff(ticks_ms(), last_sign) > 10000:\n        post.ping()                         # buradayım\n        last_sign = ticks_ms()\n    sleep_ms(20)\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "İki kişi tam aynı anda basarsa?",
+    "en": "What if two people press at the very same moment?"
+   },
+   "answer": {
+    "tr": "İkisi de 20'yi görüp 20,5 yollarsa sayı 21 değil 20,5 olur: basışlardan biri kaybolur. Sıcaklık için önemsiz. Para sayıyor olsaydın, sayıyı değil \"yarım ekle\" isteğini yollar ve tek bir yerde toplardın.",
+    "en": "If both see 20 and post 20.5, the result is 20.5 and not 21: one press is lost. For a temperature that hardly matters. If you were counting money, you would post the wish \"add a half\" instead and do the sum in one single place."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 4,
+   "noted": "this lab stands in for it",
+   "drawn": {
+    "hall": [
+     0.5,
+     8
+    ]
+   }
+  },
+  {
+   "hold": {
+    "hallKeys": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.5,
+   "said": "target 20.5",
+   "changed": [
+    "hall",
+    "attic"
+   ],
+   "packets": [
+    "MQTT coff-house-4711/target: 20.5"
+   ]
+  },
+  {
+   "hold": {
+    "hallKeys": {},
+    "atticKeys": {
+     "closed": [
+      1
+     ]
+    }
+   },
+   "run": 0.5,
+   "said": "target 20.0",
+   "changed": [
+    "hall",
+    "attic"
+   ]
+  },
+  {
+   "hold": {
+    "atticKeys": {},
+    "hall": {
+     "pressed": [
+      "RESET"
+     ]
+    }
+   },
+   "run": 0.2
+  },
+  {
+   "hold": {
+    "hall": {}
+   },
+   "run": 4,
+   "said": "target 20.0",
+   "drawn": {
+    "hall": [
+     15,
+     30
+    ]
+   }
+  }
+ ]
+}

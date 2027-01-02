@@ -1,0 +1,146 @@
+{
+ "id": "is-the-wheel-fair",
+ "order": 1172,
+ "minutes": 20,
+ "topic": "displays",
+ "level": "middle",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Çark adil mi?",
+  "en": "Is the wheel fair?"
+ },
+ "summary": {
+  "tr": "Beş bölmeli çarkı önce bir kez, sonra bin kez çevir: ışık sütunları şansın nasıl dengelendiğini gösterir.",
+  "en": "Spin a wheel with five fields once, then a thousand times: columns of light show how luck evens out."
+ },
+ "project": {
+  "format": 1,
+  "name": "Is the wheel fair?",
+  "items": [
+   {
+    "uid": "board",
+    "item": "bbc/microbit-v2",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": []
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Beş bölme, beş sütun",
+    "en": "Five fields, five columns"
+   },
+   "text": {
+    "tr": "Çarkın bölmeleri 0'dan 4'e kadardır, her birinin bir ışık sütunu vardır. A çarkı bir kez çevirir ve çıkan bölmenin sayısını artırır. En çok çıkan bölme hep 5 ışık boyundadır, ötekiler ona göre kısalır.",
+    "en": "The fields of the wheel are called 0 to 4, and each has a column of lights. A spins once and adds 1 to the field that came up. The field that leads is always 5 lights tall, the others are shorter to match."
+   }
+  },
+  {
+   "title": {
+    "tr": "Önce az çevir",
+    "en": "A few spins first"
+   },
+   "text": {
+    "tr": "A'ya on kez bas. Sütunlar çok farklı boylarda: bu çark hileli mi? On denemeyle bunu söyleyemezsin.",
+    "en": "Press A ten times. The columns are very different in height: is the wheel rigged? Ten spins are too few to tell."
+   }
+  },
+  {
+   "title": {
+    "tr": "Sonra bin kez",
+    "en": "Then a thousand"
+   },
+   "text": {
+    "tr": "B bin kez çevirir. Her bölme 200 kez civarında çıkar ve sütunlar neredeyse eşit olur. Sayılar seri pencerede, hepsini silmek için altın logoya dokun.",
+    "en": "B spins a thousand times. Each field comes up about 200 times and the columns are almost equal. The serial window has the numbers, and the gold logo clears them all."
+   }
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "from microbit import *\nimport random\n\ncounts = [0] * 5\n\n\ndef spin(times):\n    for _ in range(times):\n        counts[random.randrange(5)] += 1\n\n\ndef draw():\n    display.clear()\n    for field in range(5):\n        height = round(5 * counts[field] / max(counts))\n        for step in range(height):\n            display.set_pixel(field, 4 - step, 9)\n    print(counts, \"toplam\", sum(counts))\n\n\nwhile True:\n    if button_a.was_pressed():\n        spin(1)\n        draw()\n    if button_b.was_pressed():\n        spin(1000)\n        draw()\n    if pin_logo.was_touched():\n        counts = [0] * 5\n        display.clear()\n    sleep(20)\n",
+  "en": "from microbit import *\nimport random\n\ncounts = [0] * 5\n\n\ndef spin(times):\n    for _ in range(times):\n        counts[random.randrange(5)] += 1\n\n\ndef draw():\n    display.clear()\n    for field in range(5):\n        height = round(5 * counts[field] / max(counts))\n        for step in range(height):\n            display.set_pixel(field, 4 - step, 9)\n    print(counts, \"total\", sum(counts))\n\n\nwhile True:\n    if button_a.was_pressed():\n        spin(1)\n        draw()\n    if button_b.was_pressed():\n        spin(1000)\n        draw()\n    if pin_logo.was_touched():\n        counts = [0] * 5\n        display.clear()\n    sleep(20)\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "20 kez çevirdin, 3 hiç çıkmadı. Sıra artık 3'te mi?",
+    "en": "You have spun 20 times and 3 has never come up. Is it due now?"
+   },
+   "answer": {
+    "tr": "Hayır. Çark geçmişi bilmez; 3'ün şansı her seferinde yine beşte birdir. Sütunlar sıra geldiği için değil, ilk farklar binlerce deneme içinde küçük kaldığı için eşitlenir.",
+    "en": "No. The wheel knows nothing of the past, and the chance of 3 is one in five every time. The columns do not get even because a field is due, but because early differences are small next to thousands of spins."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.3,
+   "lit": {
+    "board.4,0": false,
+    "board.4,2": false
+   }
+  },
+  {
+   "hold": {
+    "board": {
+     "pressed": [
+      "P5"
+     ]
+    }
+   },
+   "run": 0.1,
+   "said": "total 1\n"
+  },
+  {
+   "hold": {
+    "board": {}
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "board": {
+     "pressed": [
+      "P11"
+     ]
+    }
+   },
+   "run": 0.1,
+   "said": "total 1001"
+  },
+  {
+   "hold": {
+    "board": {}
+   },
+   "run": 0.1,
+   "lit": {
+    "board.1,0": true,
+    "board.2,0": true,
+    "board.3,0": true,
+    "board.4,0": true,
+    "board.1,1": true,
+    "board.2,1": true,
+    "board.3,1": true,
+    "board.4,1": true,
+    "board.1,2": true,
+    "board.2,2": true,
+    "board.3,2": true,
+    "board.4,2": true,
+    "board.1,3": true,
+    "board.2,3": true,
+    "board.3,3": true,
+    "board.4,3": true,
+    "board.1,4": true,
+    "board.2,4": true,
+    "board.3,4": true,
+    "board.4,4": true
+   }
+  }
+ ]
+}

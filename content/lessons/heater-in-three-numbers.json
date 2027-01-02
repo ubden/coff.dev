@@ -1,0 +1,558 @@
+{
+ "id": "heater-in-three-numbers",
+ "order": 1209,
+ "minutes": 60,
+ "topic": "sensors",
+ "level": "advanced",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Üç sayılık ısıtıcı",
+  "en": "A heater in three numbers"
+ },
+ "summary": {
+  "tr": "PID denen ünlü kuralın üç parçası ekranda ayrı ayrı görünür: şimdi, şimdiye kadar ve birazdan.",
+  "en": "The display shows the three parts of the famous PID rule one by one: now, so far and soon."
+ },
+ "project": {
+  "format": 1,
+  "name": "A heater in three numbers",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "knob",
+    "item": "generic/potentiometer",
+    "at": [
+     123.03,
+     17.16
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 10000
+    }
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     100.19,
+     36.78
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 4700
+    }
+   },
+   {
+    "uid": "probe",
+    "item": "generic/ds18b20-probe",
+    "at": [
+     100.92,
+     75.8
+    ],
+    "rot": 180
+   },
+   {
+    "uid": "lcd",
+    "item": "generic/lcd1602-i2c",
+    "at": [
+     107.5,
+     -62.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "relay",
+    "item": "generic/relay-module-5v-1",
+    "at": [
+     198,
+     13.55
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "uno",
+     "5V"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "uno",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "L+25"
+    ],
+    "to": [
+     "bb",
+     "R+25"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "L-25"
+    ],
+    "to": [
+     "bb",
+     "R-25"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a16"
+    ],
+    "to": [
+     "bb",
+     "L+14"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "a14"
+    ],
+    "to": [
+     "bb",
+     "L-11"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "uno",
+     "A0"
+    ],
+    "to": [
+     "bb",
+     "b15"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "uno",
+     "D4"
+    ],
+    "to": [
+     "probe",
+     "DQ"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "probe",
+     "DQ"
+    ],
+    "to": [
+     "bb",
+     "a4"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "a8"
+    ],
+    "to": [
+     "bb",
+     "L+6"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "probe",
+     "VDD"
+    ],
+    "to": [
+     "bb",
+     "L+8"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "probe",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "L-3"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "uno",
+     "SDA"
+    ],
+    "to": [
+     "lcd",
+     "SDA"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "uno",
+     "SCL"
+    ],
+    "to": [
+     "lcd",
+     "SCL"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "lcd",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "R+5"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "lcd",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "R-3"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "uno",
+     "D7"
+    ],
+    "to": [
+     "relay",
+     "IN"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w18",
+    "from": [
+     "relay",
+     "DC+"
+    ],
+    "to": [
+     "bb",
+     "R+24"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w19",
+    "from": [
+     "relay",
+     "DC-"
+    ],
+    "to": [
+     "bb",
+     "R-24"
+    ],
+    "color": "black"
+   }
+  ],
+  "scene": {
+   "place": "house"
+  }
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "İstenen ile ölçülen",
+    "en": "Wanted and measured"
+   },
+   "text": {
+    "tr": "Potansiyometre 15 ile 27 °C arasında bir hedef seçer, DS18B20 evi ölçer. Aradaki fark programın tek bildiği şeydir; üç sayı da ondan doğar.",
+    "en": "The knob picks a target between 15 and 27 °C, the DS18B20 measures the house. The difference between them is all the program knows, and the three numbers come from it."
+   },
+   "pins": [
+    [
+     "knob",
+     "2"
+    ],
+    [
+     "uno",
+     "A0"
+    ],
+    [
+     "probe",
+     "DQ"
+    ],
+    [
+     "uno",
+     "D4"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "P: şu an",
+    "en": "P: now"
+   },
+   "text": {
+    "tr": "Fark ne kadar büyükse P o kadar büyüktür: her derece yüzde 20 güç eder. Yalnız P olsaydı ev hedefin biraz altında kalırdı, çünkü fark sıfır olunca güç de sıfır olur.",
+    "en": "The bigger the difference, the bigger P: each degree makes 20 percent of power. With P alone the house would stay a little too cool, because without a difference there is no power either."
+   },
+   "pins": [
+    [
+     "lcd",
+     "SDA"
+    ],
+    [
+     "lcd",
+     "SCL"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "I: şimdiye kadar",
+    "en": "I: so far"
+   },
+   "text": {
+    "tr": "I, farkı biriktirir. Ev uzun süre biraz serin kaldıysa I yavaşça büyür ve evi soğutan duvarların payını üstlenir. Güç zaten yüzde 100 ise birikmez; yoksa sonradan evi çok ısıtırdı.",
+    "en": "I collects the difference. While the house stays a little cool, I grows slowly and takes over what the walls lose. It does not collect while the power is at 100 percent already, or it would overheat the house later."
+   },
+   "pins": [
+    [
+     "lcd",
+     "SDA"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "D: birazdan",
+    "en": "D: soon"
+   },
+   "text": {
+    "tr": "D sıcaklığın ne hızla değiştiğine bakar. Ev hızla ısınıyorsa D eksi olur ve gücü hedefe varmadan azaltır, tıpkı kırmızı ışığa yaklaşırken gazdan ayağını çekmek gibi.",
+    "en": "D looks at how fast the temperature changes. While the house warms up quickly D is negative and takes power away before the target is reached, just as you lift your foot before a red light."
+   },
+   "pins": [
+    [
+     "probe",
+     "DQ"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Güçten zamana",
+    "en": "From power to time"
+   },
+   "text": {
+    "tr": "Röle ya açıktır ya kapalı: yüzde 30 güç, her 6 saniyenin 1,8 saniyesinde açık demektir. Gerçek evde dilimi 10 dakika yap, yoksa röle çabuk eskir. COM ile NO arasına kendi küçük adaptörü olan bir model ısıtıcı gelir; prize takılan ısıtıcı elektrikçinin işidir.",
+    "en": "A relay is either on or off: 30 percent means that it is on for 1.8 of every 6 seconds. In a real house make the slice 10 minutes, or the relay wears out soon. A model heater with a small adapter of its own goes between COM and NO; a heater on mains voltage is work for an electrician."
+   },
+   "pins": [
+    [
+     "relay",
+     "IN"
+    ],
+    [
+     "relay",
+     "COM"
+    ],
+    [
+     "relay",
+     "NO"
+    ],
+    [
+     "uno",
+     "D7"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <Wire.h>\n#include <LiquidCrystal_I2C.h>\n#include <OneWire.h>\n#include <DallasTemperature.h>\n\nconst int RELAY = 7;\nconst float KP = 20;                     // yüzde, her derece için\nconst float KI = 1;                      // yüzde, her derece ve saniye için\nconst float KD = 60;                     // yüzde, saniyede her derece için\nconst unsigned long SLICE = 6000;        // ms, gerçek evde 600000\n\nOneWire wire(4);\nDallasTemperature probe(&wire);\nLiquidCrystal_I2C lcd(0x27, 16, 2);\n\nfloat collected = 0;\nfloat before = 0;\nfloat power = 0;\nunsigned long measured = 0;\nbool first = true;\n\nvoid show(const char* name, float value) {\n  lcd.print(name);\n  lcd.print((int)round(value));\n  lcd.print(' ');\n}\n\nvoid measure() {\n  float celsius = probe.getTempCByIndex(0);\n  probe.requestTemperatures();\n  lcd.clear();\n  if (celsius < -50) {                   // sensör yok: ısıtma\n    power = collected = 0;\n    first = true;\n    lcd.print(\"Sensor yok\");\n    return;\n  }\n  if (first) before = celsius;\n  first = false;\n\n  float target = 15 + analogRead(A0) * 12 / 1023.0;\n  float missing = target - celsius;\n  float p = KP * missing;\n  float d = -KD * (celsius - before);    // ölçümler arası bir saniye\n  before = celsius;\n\n  float sum = p + collected + d;\n  if (sum < 100 && sum > 0) collected = constrain(collected + KI * missing, 0, 100);\n  power = constrain(sum, 0, 100);\n\n  lcd.print(celsius, 1);\n  lcd.print('>');\n  lcd.print(target, 1);\n  lcd.print(' ');\n  show(\"%\", power);\n  lcd.setCursor(0, 1);\n  show(\"P\", p);\n  show(\"I\", collected);\n  show(\"D\", d);\n}\n\nvoid setup() {\n  pinMode(RELAY, OUTPUT);\n  lcd.init();\n  lcd.backlight();\n  probe.begin();\n  probe.setWaitForConversion(false);\n  probe.requestTemperatures();\n  measured = millis();\n}\n\nvoid loop() {\n  if (millis() - measured >= 1000) {\n    measured += 1000;\n    measure();\n  }\n  digitalWrite(RELAY, millis() % SLICE < power / 100 * SLICE);\n}\n",
+  "en": "#include <Wire.h>\n#include <LiquidCrystal_I2C.h>\n#include <OneWire.h>\n#include <DallasTemperature.h>\n\nconst int RELAY = 7;\nconst float KP = 20;                     // percent for each degree\nconst float KI = 1;                      // percent for each degree and second\nconst float KD = 60;                     // percent for each degree in a second\nconst unsigned long SLICE = 6000;        // ms, in a real house 600000\n\nOneWire wire(4);\nDallasTemperature probe(&wire);\nLiquidCrystal_I2C lcd(0x27, 16, 2);\n\nfloat collected = 0;\nfloat before = 0;\nfloat power = 0;\nunsigned long measured = 0;\nbool first = true;\n\nvoid show(const char* name, float value) {\n  lcd.print(name);\n  lcd.print((int)round(value));\n  lcd.print(' ');\n}\n\nvoid measure() {\n  float celsius = probe.getTempCByIndex(0);\n  probe.requestTemperatures();\n  lcd.clear();\n  if (celsius < -50) {                   // no sensor: no heat\n    power = collected = 0;\n    first = true;\n    lcd.print(\"No sensor\");\n    return;\n  }\n  if (first) before = celsius;\n  first = false;\n\n  float target = 15 + analogRead(A0) * 12 / 1023.0;\n  float missing = target - celsius;\n  float p = KP * missing;\n  float d = -KD * (celsius - before);    // one second between two readings\n  before = celsius;\n\n  float sum = p + collected + d;\n  if (sum < 100 && sum > 0) collected = constrain(collected + KI * missing, 0, 100);\n  power = constrain(sum, 0, 100);\n\n  lcd.print(celsius, 1);\n  lcd.print('>');\n  lcd.print(target, 1);\n  lcd.print(' ');\n  show(\"%\", power);\n  lcd.setCursor(0, 1);\n  show(\"P\", p);\n  show(\"I\", collected);\n  show(\"D\", d);\n}\n\nvoid setup() {\n  pinMode(RELAY, OUTPUT);\n  lcd.init();\n  lcd.backlight();\n  probe.begin();\n  probe.setWaitForConversion(false);\n  probe.requestTemperatures();\n  measured = millis();\n}\n\nvoid loop() {\n  if (millis() - measured >= 1000) {\n    measured += 1000;\n    measure();\n  }\n  digitalWrite(RELAY, millis() % SLICE < power / 100 * SLICE);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "P, I ve D'yi hangi sırayla ayarlarsın?",
+    "en": "In which order do you tune P, I and D?"
+   },
+   "answer": {
+    "tr": "Önce yalnız P: ev hedefin çevresinde sallanmaya başlayana kadar büyüt, sonra yarıya indir. Ardından kalan küçük farkı kapatacak kadar I, en son sallanmayı durduracak kadar D ekle.",
+    "en": "First P alone: make it bigger until the house starts to swing around the target, then halve it. Next add as much I as it takes to close the small gap that is left, and last enough D to calm the swinging."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "knob": {
+     "turned": 0.5
+    },
+    "probe": {
+     "sense": {
+      "celsius": 18
+     }
+    }
+   },
+   "run": 2.6,
+   "shows": {
+    "lcd": [
+     "18.0>21.0 %60",
+     "P60 I3 D0"
+    ]
+   }
+  },
+  {
+   "hold": {},
+   "run": 6,
+   "shows": {
+    "lcd": [
+     "%78",
+     "P60 I21 D0"
+    ]
+   }
+  },
+  {
+   "hold": {
+    "probe": {
+     "sense": {
+      "celsius": 18.5
+     }
+    }
+   },
+   "run": 2,
+   "shows": {
+    "lcd": [
+     "%44",
+     "P50 I26 D-30"
+    ]
+   }
+  },
+  {
+   "hold": {},
+   "run": 1,
+   "shows": {
+    "lcd": [
+     "%76",
+     "D0"
+    ]
+   }
+  },
+  {
+   "hold": {
+    "probe": {
+     "sense": {
+      "celsius": 12
+     }
+    }
+   },
+   "run": 5,
+   "shows": {
+    "lcd": [
+     "%100",
+     "P180 I31 D0"
+    ]
+   },
+   "pulled": {
+    "relay": true
+   }
+  },
+  {
+   "hold": {
+    "probe": {
+     "sense": {
+      "celsius": 21
+     }
+    }
+   },
+   "run": 4,
+   "shows": {
+    "lcd": [
+     "%31",
+     "P0 I31 D0"
+    ]
+   }
+  },
+  {
+   "hold": {
+    "probe": {
+     "sense": {
+      "celsius": 25
+     }
+    }
+   },
+   "run": 6.5,
+   "shows": {
+    "lcd": "%0"
+   },
+   "pulled": {
+    "relay": false
+   }
+  }
+ ]
+}

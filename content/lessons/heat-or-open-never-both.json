@@ -1,0 +1,628 @@
+{
+ "id": "heat-or-open-never-both",
+ "order": 1219,
+ "minutes": 50,
+ "topic": "sensors",
+ "level": "advanced",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Ya ısıt ya havalandır",
+  "en": "Heat or open, never both"
+ },
+ "summary": {
+  "tr": "Sera gece ısıtılır, gündüz çatısı açılır; aradaki boşluk ikisinin birbirine karşı çalışmasını önler.",
+  "en": "The greenhouse heats at night and opens its roof by day; the gap in between keeps the two from fighting each other."
+ },
+ "project": {
+  "format": 1,
+  "name": "Heat or open, never both",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     56,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "pill",
+    "item": "weact/black-pill-f411ce",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     88.51,
+     37.28
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 4700
+    }
+   },
+   {
+    "uid": "inside",
+    "item": "generic/gy-sht31-d",
+    "at": [
+     73.6,
+     -37.6
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "outside",
+    "item": "generic/ds18b20-probe",
+    "at": [
+     74.92,
+     78.3
+    ],
+    "rot": 180
+   },
+   {
+    "uid": "relay",
+    "item": "dfrobot/dfr0473",
+    "at": [
+     105.05,
+     -61.35
+    ],
+    "rot": 90
+   },
+   {
+    "uid": "roof",
+    "item": "towerpro/mg90s",
+    "at": [
+     185,
+     -2.85
+    ],
+    "rot": 90
+   },
+   {
+    "uid": "battery",
+    "item": "generic/battery-aa-4",
+    "at": [
+     105.25,
+     80.3
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "pill",
+     "3V3_2"
+    ],
+    "to": [
+     "bb",
+     "R+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "pill",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "R-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "R+25"
+    ],
+    "to": [
+     "bb",
+     "L+25"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "R-25"
+    ],
+    "to": [
+     "bb",
+     "L-25"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "pill",
+     "PB7"
+    ],
+    "to": [
+     "inside",
+     "SDA"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "pill",
+     "PB6"
+    ],
+    "to": [
+     "inside",
+     "SCL"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "inside",
+     "VIN"
+    ],
+    "to": [
+     "bb",
+     "R+7"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "inside",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "R-11"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "pill",
+     "PA3"
+    ],
+    "to": [
+     "bb",
+     "e12"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "a12"
+    ],
+    "to": [
+     "outside",
+     "DQ"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "a16"
+    ],
+    "to": [
+     "bb",
+     "L+13"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "outside",
+     "VDD"
+    ],
+    "to": [
+     "bb",
+     "L+10"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "outside",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "L-6"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "pill",
+     "PA4"
+    ],
+    "to": [
+     "relay",
+     "D"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "relay",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "R+21"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "relay",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "R-22"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "pill",
+     "PA6"
+    ],
+    "to": [
+     "roof",
+     "Signal"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w18",
+    "from": [
+     "battery",
+     "+"
+    ],
+    "to": [
+     "roof",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w19",
+    "from": [
+     "battery",
+     "-"
+    ],
+    "to": [
+     "roof",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w20",
+    "from": [
+     "battery",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "L-24"
+    ],
+    "color": "black"
+   }
+  ],
+  "scene": {
+   "place": "greenhouse",
+   "set": {
+    "warm": 10,
+    "hour": 8
+   },
+   "day": 180
+  }
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "İki termometre",
+    "en": "Two thermometers"
+   },
+   "text": {
+    "tr": "SHT31 serada, DS18B20 dışarıda durur. Çatıyı açmak yalnız dışarısı daha serinse işe yarar: dışarısı 35, sera 32 °C ise açık çatı serayı daha da ısıtır.",
+    "en": "The SHT31 hangs in the greenhouse, the DS18B20 outside. Opening the roof only helps when it is cooler outside. With 35 °C outside and 32 °C in the greenhouse an open roof would make it even hotter."
+   },
+   "pins": [
+    [
+     "inside",
+     "SDA"
+    ],
+    [
+     "inside",
+     "SCL"
+    ],
+    [
+     "outside",
+     "DQ"
+    ],
+    [
+     "pill",
+     "PA3"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Servonun kendi pili",
+    "en": "Batteries for the servo"
+   },
+   "text": {
+    "tr": "Servo çatıyı kaldırırken bir ampere kadar çekebilir. Onu piller besler; GND'ler ortaktır, yoksa servo kartın işaretini okuyamaz.",
+    "en": "The servo may draw up to one ampere when it lifts the roof. Batteries feed it, and the grounds are joined, or it could not read the signal of the board."
+   },
+   "pins": [
+    [
+     "roof",
+     "VCC"
+    ],
+    [
+     "roof",
+     "GND"
+    ],
+    [
+     "roof",
+     "Signal"
+    ],
+    [
+     "battery",
+     "+"
+    ],
+    [
+     "battery",
+     "-"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Arada bir boşluk",
+    "en": "A gap in between"
+   },
+   "text": {
+    "tr": "Isıtıcı 15 °C'nin altında başlar, 18 °C'de durur. Çatı 22 °C'de aralanır, 28 °C'de tam açıktır. 18 ile 22 arasında hiçbir şey çalışmaz: sera kendi haline bırakılır.",
+    "en": "The heater starts below 15 °C and stops at 18 °C. The roof begins to open at 22 °C and is wide open at 28 °C. Between 18 and 22 nothing runs at all, and the greenhouse is left alone."
+   },
+   "pins": [
+    [
+     "relay",
+     "D"
+    ],
+    [
+     "relay",
+     "COM"
+    ],
+    [
+     "relay",
+     "NO"
+    ],
+    [
+     "pill",
+     "PA4"
+    ],
+    [
+     "pill",
+     "PA6"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Kural programda da yazar",
+    "en": "The rule stands in the program"
+   },
+   "text": {
+    "tr": "Sayıları biri yanlış değiştirebilir. Bu yüzden program sonda bir kez daha bakar: ısıtıcı açıksa çatı kapalıdır, sayılar ne derse desin.",
+    "en": "Somebody may change the numbers and get them wrong. So the program looks once more at the end: while the heater is on the roof is shut, whatever the numbers say."
+   },
+   "pins": [
+    [
+     "pill",
+     "PA4"
+    ],
+    [
+     "pill",
+     "PA6"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Sensör susarsa",
+    "en": "When the sensor is silent"
+   },
+   "text": {
+    "tr": "İçerideki sensör cevap vermezse ısıtıcı kapanır ve çatı üçte bir açılır. Bitkiler serin bir geceye, kapalı ve güneşli bir seradan daha iyi dayanır.",
+    "en": "When the sensor inside gives no answer the heater goes off and the roof opens by a third. Plants stand a cool night better than a shut greenhouse in the sun."
+   },
+   "pins": [
+    [
+     "inside",
+     "VIN"
+    ],
+    [
+     "inside",
+     "GND"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <Wire.h>\n#include <Adafruit_SHT31.h>\n#include <OneWire.h>\n#include <DallasTemperature.h>\n#include <Servo.h>\n\nconst int HEATER = PA4, ROOF = PA6;\nconst float HEAT_BELOW = 15, HEAT_TO = 18;      // °C\nconst float AIR_FROM = 22, AIR_FULL = 28;\nconst int WIDE = 90;                            // derece, çatı tam açık\n\nAdafruit_SHT31 inside;\nOneWire wire(PA3);\nDallasTemperature outside(&wire);\nServo roof;\nbool heating = false;\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(HEATER, OUTPUT);\n  roof.attach(ROOF, 500, 2400);\n  roof.write(0);\n  inside.begin(0x44);\n  outside.begin();\n}\n\nvoid loop() {\n  float in = inside.readTemperature();\n  outside.requestTemperatures();\n  float out = outside.getTempCByIndex(0);\n  int angle;\n\n  if (isnan(in)) {\n    heating = false;\n    angle = WIDE / 3;\n    Serial.print(\"Sensör yok! \");\n  } else {\n    if (in < HEAT_BELOW) heating = true;\n    if (in > HEAT_TO) heating = false;\n    float share = constrain((in - AIR_FROM) / (AIR_FULL - AIR_FROM), 0, 1);\n    angle = out < in ? round(share * WIDE) : 0;\n  }\n  if (heating) angle = 0;                       // ikisi asla birlikte olmaz\n\n  digitalWrite(HEATER, heating);\n  roof.write(angle);\n  Serial.print(in, 1);\n  Serial.print(\"°, dışarısı \");\n  Serial.print(out, 1);\n  Serial.print(heating ? \"°: ısıtıyor\" : \"°: ısıtmıyor\");\n  Serial.print(\", çatı \");\n  Serial.println(angle);\n  delay(500);\n}\n",
+  "en": "#include <Wire.h>\n#include <Adafruit_SHT31.h>\n#include <OneWire.h>\n#include <DallasTemperature.h>\n#include <Servo.h>\n\nconst int HEATER = PA4, ROOF = PA6;\nconst float HEAT_BELOW = 15, HEAT_TO = 18;      // °C\nconst float AIR_FROM = 22, AIR_FULL = 28;\nconst int WIDE = 90;                            // degrees, the roof is wide open\n\nAdafruit_SHT31 inside;\nOneWire wire(PA3);\nDallasTemperature outside(&wire);\nServo roof;\nbool heating = false;\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(HEATER, OUTPUT);\n  roof.attach(ROOF, 500, 2400);\n  roof.write(0);\n  inside.begin(0x44);\n  outside.begin();\n}\n\nvoid loop() {\n  float in = inside.readTemperature();\n  outside.requestTemperatures();\n  float out = outside.getTempCByIndex(0);\n  int angle;\n\n  if (isnan(in)) {\n    heating = false;\n    angle = WIDE / 3;\n    Serial.print(\"No sensor! \");\n  } else {\n    if (in < HEAT_BELOW) heating = true;\n    if (in > HEAT_TO) heating = false;\n    float share = constrain((in - AIR_FROM) / (AIR_FULL - AIR_FROM), 0, 1);\n    angle = out < in ? round(share * WIDE) : 0;\n  }\n  if (heating) angle = 0;                       // never both at once\n\n  digitalWrite(HEATER, heating);\n  roof.write(angle);\n  Serial.print(in, 1);\n  Serial.print(\"°, outside \");\n  Serial.print(out, 1);\n  Serial.print(heating ? \"°: heating\" : \"°: no heat\");\n  Serial.print(\", roof \");\n  Serial.println(angle);\n  delay(500);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "18 ile 22 derece arasını kapatıp tek bir sayı kullansan ne olurdu?",
+    "en": "What if you used a single number instead of the gap?"
+   },
+   "answer": {
+    "tr": "Isıtıcı 20 dereceyi biraz geçince çatı açılır, çatı soğutunca ısıtıcı yanar. İkisi gece gündüz birbirine karşı çalışır, bitkiler aynı sıcaklıkta kalır ama elektrik sayacı döner.",
+    "en": "The heater goes a little above 20 degrees, the roof opens, it gets cooler and the heater goes on. The two would fight day and night: the same warmth for the plants, and a bill for the electricity."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "inside": {
+     "sense": {
+      "celsius": 20
+     }
+    },
+    "outside": {
+     "sense": {
+      "celsius": 8
+     }
+    }
+   },
+   "run": 2.9,
+   "pulled": {
+    "relay": false
+   },
+   "degrees": {
+    "roof": [
+     0,
+     3
+    ]
+   }
+  },
+  {
+   "hold": {
+    "inside": {
+     "sense": {
+      "celsius": 13
+     }
+    }
+   },
+   "run": 2.9,
+   "pulled": {
+    "relay": true
+   },
+   "said": "heating, roof 0"
+  },
+  {
+   "hold": {
+    "inside": {
+     "sense": {
+      "celsius": 17
+     }
+    }
+   },
+   "run": 2.9,
+   "pulled": {
+    "relay": true
+   }
+  },
+  {
+   "hold": {
+    "inside": {
+     "sense": {
+      "celsius": 19
+     }
+    }
+   },
+   "run": 2.9,
+   "pulled": {
+    "relay": false
+   },
+   "degrees": {
+    "roof": [
+     0,
+     3
+    ]
+   }
+  },
+  {
+   "hold": {
+    "inside": {
+     "sense": {
+      "celsius": 25
+     }
+    },
+    "outside": {
+     "sense": {
+      "celsius": 20
+     }
+    }
+   },
+   "run": 2.9,
+   "pulled": {
+    "relay": false
+   },
+   "degrees": {
+    "roof": [
+     42,
+     48
+    ]
+   }
+  },
+  {
+   "hold": {
+    "inside": {
+     "sense": {
+      "celsius": 32
+     }
+    }
+   },
+   "run": 2.9,
+   "degrees": {
+    "roof": [
+     87,
+     93
+    ]
+   }
+  },
+  {
+   "hold": {
+    "outside": {
+     "sense": {
+      "celsius": 35
+     }
+    }
+   },
+   "run": 2.9,
+   "degrees": {
+    "roof": [
+     0,
+     3
+    ]
+   },
+   "pulled": {
+    "relay": false
+   }
+  }
+ ]
+}

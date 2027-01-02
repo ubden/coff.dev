@@ -125,6 +125,22 @@ void loop() { int s = WiFi.status() == WL_CONNECTED; if (s != was) { was = s; Se
     lab.sense('m', { unplugged: 0 }).run(6);
     expect(lab.lines().at(-1)).toBe('1');
   });
+  test('tells the last strength until it notices that the router is off', () => {
+    const source = `import network, time
+w = network.WLAN(network.STA_IF)
+w.active(True)
+w.connect('Ev', 'coffcoff')
+while True:
+    print(w.status('rssi') if w.isconnected() else 'off')
+    time.sleep(1)`;
+    const lab = new Lab({ u: { item: ESP32, source, language: 'python' }, m: box({ name: 'Ev' }) }).run(10);
+    const before = Number(lab.lines().at(-1));
+    expect(before).toBeLessThan(-20);
+    lab.sense('m', { unplugged: 1 }).run(3);
+    expect(Math.abs(Number(lab.lines().at(-1)) - before)).toBeLessThan(8);
+    lab.run(6);
+    expect(lab.lines().at(-1)).toBe('off');
+  });
 
   test('two with one name are one network: the address stays when the board walks over', () => {
     const where = `#include <WiFi.h>

@@ -1,0 +1,304 @@
+{
+ "id": "from-beep-to-bell",
+ "order": 1144,
+ "minutes": 30,
+ "topic": "sound",
+ "level": "middle",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Bip sesinden çana",
+  "en": "From a beep to a bell"
+ },
+ "summary": {
+  "tr": "Birinci basışta bip, ikincide çan duyarsın. Notaları aynıdır; farkı yapan, içindeki ek sesler ve her birinin kendi hızıyla sönmesidir.",
+  "en": "The first press beeps, the second rings a bell. The note is the same; the extra tones inside it, each fading at its own pace, make the difference."
+ },
+ "project": {
+  "format": 1,
+  "name": "From a beep to a bell",
+  "items": [
+   {
+    "uid": "esp",
+    "item": "espressif/esp32-s3-devkitc-1",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "amp",
+    "item": "adafruit/max98357a-breakout",
+    "at": [
+     60.035,
+     29.455
+    ],
+    "rot": 90
+   },
+   {
+    "uid": "speaker",
+    "item": "generic/speaker-8ohm",
+    "at": [
+     106.45,
+     17.98
+    ],
+    "rot": 90
+   },
+   {
+    "uid": "battery",
+    "item": "generic/battery-aaa-3",
+    "at": [
+     -21.25,
+     81.96
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "battery",
+     "+"
+    ],
+    "to": [
+     "amp",
+     "Vin"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "battery",
+     "-"
+    ],
+    "to": [
+     "amp",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "esp",
+     "GND3"
+    ],
+    "to": [
+     "amp",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "esp",
+     "GPIO41"
+    ],
+    "to": [
+     "amp",
+     "LRC"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "esp",
+     "GPIO40"
+    ],
+    "to": [
+     "amp",
+     "BCLK"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "esp",
+     "GPIO39"
+    ],
+    "to": [
+     "amp",
+     "DIN"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "amp",
+     "SPK+"
+    ],
+    "to": [
+     "speaker",
+     "+"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "amp",
+     "SPK-"
+    ],
+    "to": [
+     "speaker",
+     "-"
+    ],
+    "color": "purple"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Bağla",
+    "en": "Wire it up"
+   },
+   "text": {
+    "tr": "Yükselteç GPIO39, 40 ve 41'den sayı alır, üç pilden beslenir. Düğme olarak karttaki BOOT yeter.",
+    "en": "The amplifier gets its numbers from GPIO39, 40 and 41 and its power from three batteries. The BOOT button on the board is all you need to press."
+   },
+   "pins": [
+    [
+     "amp",
+     "DIN"
+    ],
+    [
+     "amp",
+     "BCLK"
+    ],
+    [
+     "amp",
+     "LRC"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Bip",
+    "en": "Beep"
+   },
+   "text": {
+    "tr": "BOOT'a bas. 800 Hz'lik tek bir ses çeyrek saniye hep aynı gürlükte sürer ve birden kesilir. Makine gibi duyulur, çünkü doğada hemen hiçbir ses böyle bitmez.",
+    "en": "Press BOOT. A single tone of 800 Hz goes on for a quarter of a second, always equally loud, and stops dead. It sounds like a machine, because hardly anything in nature ends like that."
+   }
+  },
+  {
+   "title": {
+    "tr": "Çan",
+    "en": "Bell"
+   },
+   "text": {
+    "tr": "Yine bas. Şimdi beş ses birlikte başlar. Bir çana vurunca metalin her yeri ayrı titrer; en iyi duyduğun 800 Hz'dir, altında 400, üstünde 960, 1200 ve 1600 Hz de vardır. 960'ın 800'e oranı çana o hafif hüzünlü rengi verir.",
+    "en": "Press again. Now five tones start together. A bell that is struck trembles in several ways at once: 800 Hz is the note you would name, with 400 Hz below and 960, 1200 and 1600 Hz above it. The 960 beside the 800 gives a bell its slightly sad colour."
+   }
+  },
+  {
+   "title": {
+    "tr": "Sönüş",
+    "en": "The fading"
+   },
+   "text": {
+    "tr": "level her örnekte fall ile çarpılır ve biraz küçülür. En tiz ses 0,15 saniyede üçte birine iner, en pes olanı 0,9 saniye ister. Bu yüzden çan parlak başlar, sonunda yalnız 400 Hz'lik uğultu kalır.",
+    "en": "At every sample, level is multiplied by fall and gets a little smaller. The highest tone is down to a third after 0.15 seconds, the lowest takes 0.9. That is why a bell begins bright and ends as a soft hum of 400 Hz."
+   }
+  }
+ ],
+ "code": {
+  "tr": "#include <ESP_I2S.h>\n\nconst int RATE = 16000;\nconst int BUTTON = 0;                     // karttaki BOOT düğmesi\nconst int TONES = 5;\nconst float HERTZ[TONES] = {400, 800, 960, 1200, 1600};\nconst float LASTS[TONES] = {0.9, 0.5, 0.35, 0.25, 0.15};   // üçte birine inene kadar saniye\n\nI2SClass sound;\nfloat turn[TONES], level[TONES], fall[TONES];\nint beep = 0;                             // bipten kalan örnekler\nbool bell = false;\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(BUTTON, INPUT_PULLUP);\n  for (int k = 0; k < TONES; k++) fall[k] = expf(-1 / (LASTS[k] * RATE));\n  sound.setPins(40, 41, 39);              // BCLK, LRC, DIN\n  sound.begin(I2S_MODE_STD, RATE, I2S_DATA_BIT_WIDTH_16BIT, I2S_SLOT_MODE_MONO);\n}\n\nvoid loop() {\n  static bool before = false;\n  bool pressed = digitalRead(BUTTON) == LOW;\n  if (pressed && !before) {\n    Serial.println(bell ? \"Çan\" : \"Bip\");\n    if (bell) for (float &l : level) l = 3000;\n    else beep = RATE / 4;\n    bell = !bell;\n  }\n  before = pressed;\n\n  int16_t piece[80];\n  for (int16_t &sample : piece) {\n    float sum = 0;\n    for (int k = 0; k < TONES; k++) {\n      turn[k] += HERTZ[k] / RATE;\n      if (turn[k] >= 1) turn[k] -= 1;\n      sum += level[k] * sinf(2 * PI * turn[k]);\n      level[k] *= fall[k];\n    }\n    if (beep > 0) {\n      beep--;\n      sum += 6000 * sinf(2 * PI * turn[1]);\n    }\n    sample = sum;\n  }\n  sound.write((uint8_t *)piece, sizeof(piece));\n}\n",
+  "en": "#include <ESP_I2S.h>\n\nconst int RATE = 16000;\nconst int BUTTON = 0;                     // the BOOT button on the board\nconst int TONES = 5;\nconst float HERTZ[TONES] = {400, 800, 960, 1200, 1600};\nconst float LASTS[TONES] = {0.9, 0.5, 0.35, 0.25, 0.15};   // seconds until a third is left\n\nI2SClass sound;\nfloat turn[TONES], level[TONES], fall[TONES];\nint beep = 0;                             // samples of the beep still to come\nbool bell = false;\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(BUTTON, INPUT_PULLUP);\n  for (int k = 0; k < TONES; k++) fall[k] = expf(-1 / (LASTS[k] * RATE));\n  sound.setPins(40, 41, 39);              // BCLK, LRC, DIN\n  sound.begin(I2S_MODE_STD, RATE, I2S_DATA_BIT_WIDTH_16BIT, I2S_SLOT_MODE_MONO);\n}\n\nvoid loop() {\n  static bool before = false;\n  bool pressed = digitalRead(BUTTON) == LOW;\n  if (pressed && !before) {\n    Serial.println(bell ? \"Bell\" : \"Beep\");\n    if (bell) for (float &l : level) l = 3000;\n    else beep = RATE / 4;\n    bell = !bell;\n  }\n  before = pressed;\n\n  int16_t piece[80];\n  for (int16_t &sample : piece) {\n    float sum = 0;\n    for (int k = 0; k < TONES; k++) {\n      turn[k] += HERTZ[k] / RATE;\n      if (turn[k] >= 1) turn[k] -= 1;\n      sum += level[k] * sinf(2 * PI * turn[k]);\n      level[k] *= fall[k];\n    }\n    if (beep > 0) {\n      beep--;\n      sum += 6000 * sinf(2 * PI * turn[1]);\n    }\n    sample = sum;\n  }\n  sound.write((uint8_t *)piece, sizeof(piece));\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Çanı nasıl ksilofona çevirirsin?",
+    "en": "How do you turn the bell into a xylophone?"
+   },
+   "answer": {
+    "tr": "LASTS içindeki sayıları beşe böl. Tahta titreşimi çabuk yutar; ses \"tok\" diye başlar ve hemen biter.",
+    "en": "Divide the numbers in LASTS by five. Wood swallows the trembling quickly, so the sound begins with a knock and is over at once."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.3,
+   "sounds": {
+    "speaker": false
+   }
+  },
+  {
+   "hold": {
+    "esp": {
+     "pressed": [
+      "GPIO0"
+     ]
+    }
+   },
+   "run": 0.2,
+   "said": "Beep",
+   "unsaid": "Bell",
+   "sounds": {
+    "speaker": [
+     792,
+     808
+    ]
+   }
+  },
+  {
+   "hold": {
+    "esp": {}
+   },
+   "run": 0.4,
+   "sounds": {
+    "speaker": false
+   }
+  },
+  {
+   "hold": {
+    "esp": {
+     "pressed": [
+      "GPIO0"
+     ]
+    }
+   },
+   "run": 0.14,
+   "said": "Bell",
+   "milliamps": {
+    "amp.Vin": [
+     15,
+     120
+    ]
+   }
+  },
+  {
+   "hold": {
+    "esp": {}
+   },
+   "run": 0.85,
+   "sounds": {
+    "speaker": [
+     396,
+     404
+    ]
+   },
+   "milliamps": {
+    "amp.Vin": [
+     2.5,
+     5
+    ]
+   }
+  },
+  {
+   "run": 2,
+   "sounds": {
+    "speaker": false
+   }
+  }
+ ]
+}

@@ -1,0 +1,608 @@
+{
+ "id": "heater-that-never-stands-dry",
+ "order": 1221,
+ "minutes": 40,
+ "topic": "sensors",
+ "level": "middle",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Susuz yanmayan ısıtıcı",
+  "en": "A heater that never runs dry"
+ },
+ "summary": {
+  "tr": "Su azalınca akvaryumun ısıtıcısı hemen kapanır, su dönünce ancak biraz bekledikten sonra açılır.",
+  "en": "When the water gets low the heater of the aquarium goes off at once; when the water is back it waits a while before it goes on."
+ },
+ "project": {
+  "format": 1,
+  "name": "A heater that never runs dry",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "leo",
+    "item": "arduino/leonardo",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     102.73,
+     36.78
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 10000
+    }
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     125.59,
+     36.78
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 4700
+    }
+   },
+   {
+    "uid": "r3",
+    "item": "generic/resistor",
+    "at": [
+     140.83,
+     19
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 470
+    }
+   },
+   {
+    "uid": "dry",
+    "item": "generic/led-5mm",
+    "at": [
+     149.96,
+     3.52
+    ],
+    "rot": 0,
+    "props": {
+     "color": "red"
+    }
+   },
+   {
+    "uid": "level",
+    "item": "generic/water-level-sensor",
+    "at": [
+     98,
+     79.8
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "probe",
+    "item": "generic/ds18b20-probe",
+    "at": [
+     132.92,
+     79.8
+    ],
+    "rot": 180
+   },
+   {
+    "uid": "relay",
+    "item": "generic/relay-module-5v-1",
+    "at": [
+     198,
+     13.55
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "L+25"
+    ],
+    "to": [
+     "bb",
+     "R+25"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "L-25"
+    ],
+    "to": [
+     "bb",
+     "R-25"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "leo",
+     "5V"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "leo",
+     "GND3"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "leo",
+     "A0"
+    ],
+    "to": [
+     "bb",
+     "a5"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "c5"
+    ],
+    "to": [
+     "level",
+     "S"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "a9"
+    ],
+    "to": [
+     "bb",
+     "L-7"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "level",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "L+6"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "level",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "L-8"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "leo",
+     "D4"
+    ],
+    "to": [
+     "bb",
+     "e14"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "a14"
+    ],
+    "to": [
+     "probe",
+     "DQ"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "a18"
+    ],
+    "to": [
+     "bb",
+     "L+15"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "probe",
+     "VDD"
+    ],
+    "to": [
+     "bb",
+     "L+19"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "probe",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "L-13"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "leo",
+     "D8"
+    ],
+    "to": [
+     "bb",
+     "j20"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "bb",
+     "g25"
+    ],
+    "to": [
+     "bb",
+     "R-24"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "leo",
+     "D7"
+    ],
+    "to": [
+     "relay",
+     "IN"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w18",
+    "from": [
+     "relay",
+     "DC+"
+    ],
+    "to": [
+     "bb",
+     "R+24"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w19",
+    "from": [
+     "relay",
+     "DC-"
+    ],
+    "to": [
+     "bb",
+     "R-21"
+    ],
+    "color": "black"
+   }
+  ],
+  "scene": {
+   "place": "aquarium",
+   "jobs": {
+    "heater": {
+     "uid": "relay"
+    },
+    "lamp": null
+   },
+   "day": 240
+  }
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Camı su soğutur",
+    "en": "Water cools the glass"
+   },
+   "text": {
+    "tr": "Akvaryum ısıtıcısı camdandır ve ısısını suya verir. Suyun dışında kalırsa kızar; sonra üstüne soğuk su gelince çatlar. Su değiştirirken en çok olan kaza budur.",
+    "en": "The heater of an aquarium is made of glass and gives its heat to the water. Out of the water it gets far too hot, and cracks when cold water touches it again. It happens most often while somebody changes the water."
+   },
+   "pins": [
+    [
+     "relay",
+     "IN"
+    ],
+    [
+     "relay",
+     "COM"
+    ],
+    [
+     "relay",
+     "NO"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "İki soru, bir röle",
+    "en": "Two questions, one relay"
+   },
+   "text": {
+    "tr": "Termometre \"ısıt\" der, su sensörü \"izin var\" der. Röle yalnız ikisi birden evet deyince çeker. İzin her zaman isteğin önünde gelir.",
+    "en": "The thermometer says \"heat\", the water sensor says \"you may\". The relay pulls only when both say yes. The permission always comes before the wish."
+   },
+   "pins": [
+    [
+     "probe",
+     "DQ"
+    ],
+    [
+     "level",
+     "S"
+    ],
+    [
+     "leo",
+     "D7"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Hemen kapan, yavaş açıl",
+    "en": "Quickly off, slowly on"
+   },
+   "text": {
+    "tr": "Su 15 mm'nin altına inince ısıtıcı aynı anda kapanır. Açılması için su 20 mm'nin üstünde 3 saniye kalmalıdır. Böylece balığın yaptığı dalga röleyi titretmez, cam da soğumaya vakit bulur.",
+    "en": "Below 15 mm the heater goes off in the same moment. To come back, the water has to stay above 20 mm for 3 seconds. So the waves of a fish do not make the relay chatter, and the glass has time to cool."
+   },
+   "pins": [
+    [
+     "level",
+     "+"
+    ],
+    [
+     "level",
+     "-"
+    ],
+    [
+     "leo",
+     "A0"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Kopuk tel \"su yok\" der",
+    "en": "A broken wire says \"no water\""
+   },
+   "text": {
+    "tr": "10 kΩ girişi GND'ye çeker. Sensörün teli çıkarsa kart 0 okur, su yok sanır ve ısıtıcıyı kapatır. Arıza olacaksa güvenli tarafta olsun.",
+    "en": "The 10 kΩ pulls the input to GND. If the wire of the sensor comes off, the board reads 0, believes there is no water and switches the heater off. When something has to fail, let it fail on the safe side."
+   },
+   "pins": [
+    [
+     "r1",
+     "1"
+    ],
+    [
+     "r1",
+     "2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Bu yalnız bir model",
+    "en": "This is only a model"
+   },
+   "text": {
+    "tr": "Burada röle sahnedeki ısıtıcıyı açıp kapatır. Gerçek akvaryum ısıtıcısı şebeke gerilimiyle çalışır: ona dokunma, kendi termostatı olan hazır birini kullan. Su sensörünü de balıkların yanına koyma; bakır yolları suda çözünür ve balığı zehirler.",
+    "en": "Here the relay switches the heater of the scene. A real aquarium heater runs on mains voltage: leave it alone and buy one with its own thermostat. Keep this water sensor away from fish too, because its copper tracks dissolve in the water and poison them."
+   },
+   "pins": [
+    [
+     "relay",
+     "DC+"
+    ],
+    [
+     "relay",
+     "DC-"
+    ],
+    [
+     "level",
+     "S"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <OneWire.h>\n#include <DallasTemperature.h>\n\nconst int LEVEL = A0, PROBE = 4, RELAY = 7, DRY = 8;\nconst int TOO_LOW = 385, ENOUGH = 440;        // 15 mm ve 20 mm suda okunan sayı\nconst unsigned long CALM = 3000;              // ms, gerçekte 10 dakika\nconst float FROM = 24.5, TO = 25;             // °C\n\nOneWire wire(PROBE);\nDallasTemperature probe(&wire);\nbool covered = false, heating = false;\nunsigned long lowAt = 0, askedAt = 0;\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(RELAY, OUTPUT);\n  pinMode(DRY, OUTPUT);\n  probe.begin();\n  probe.setWaitForConversion(false);          // sensör ölçerken program durmasın\n  probe.requestTemperatures();\n}\n\nvoid loop() {\n  unsigned long now = millis();\n\n  int water = analogRead(LEVEL);\n  if (water < TOO_LOW && covered) {\n    covered = false;\n    Serial.println(\"Su azaldı: ısıtıcı kilitli\");\n  }\n  if (water < ENOUGH) lowAt = now;\n  if (!covered && now - lowAt > CALM) {\n    covered = true;\n    Serial.println(\"Isıtıcı suyun altında\");\n  }\n\n  if (now - askedAt > 1000) {\n    askedAt = now;\n    float warm = probe.getTempCByIndex(0);\n    probe.requestTemperatures();\n    if (warm < FROM) heating = true;\n    if (warm > TO || warm == DEVICE_DISCONNECTED_C) heating = false;\n    Serial.print(warm, 1);\n    Serial.println(heating ? \"°, ısı gerek\" : \"°, yeter\");\n  }\n\n  digitalWrite(RELAY, covered && heating);\n  digitalWrite(DRY, !covered);\n}\n",
+  "en": "#include <OneWire.h>\n#include <DallasTemperature.h>\n\nconst int LEVEL = A0, PROBE = 4, RELAY = 7, DRY = 8;\nconst int TOO_LOW = 385, ENOUGH = 440;        // what it reads in 15 mm and 20 mm of water\nconst unsigned long CALM = 3000;              // ms, 10 minutes at home\nconst float FROM = 24.5, TO = 25;             // °C\n\nOneWire wire(PROBE);\nDallasTemperature probe(&wire);\nbool covered = false, heating = false;\nunsigned long lowAt = 0, askedAt = 0;\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(RELAY, OUTPUT);\n  pinMode(DRY, OUTPUT);\n  probe.begin();\n  probe.setWaitForConversion(false);          // do not stand still while the sensor measures\n  probe.requestTemperatures();\n}\n\nvoid loop() {\n  unsigned long now = millis();\n\n  int water = analogRead(LEVEL);\n  if (water < TOO_LOW && covered) {\n    covered = false;\n    Serial.println(\"Water too low: heater locked\");\n  }\n  if (water < ENOUGH) lowAt = now;\n  if (!covered && now - lowAt > CALM) {\n    covered = true;\n    Serial.println(\"The heater is under water\");\n  }\n\n  if (now - askedAt > 1000) {\n    askedAt = now;\n    float warm = probe.getTempCByIndex(0);\n    probe.requestTemperatures();\n    if (warm < FROM) heating = true;\n    if (warm > TO || warm == DEVICE_DISCONNECTED_C) heating = false;\n    Serial.print(warm, 1);\n    Serial.println(heating ? \"°, needs heat\" : \"°, enough\");\n  }\n\n  digitalWrite(RELAY, covered && heating);\n  digitalWrite(DRY, !covered);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Kopuk tel her yerde \"su yok\" mu demeli?",
+    "en": "Should a broken wire always say \"no water\"?"
+   },
+   "answer": {
+    "tr": "Hayır. Depoyu dolduran bir pompada \"su yok\" pompayı hiç durdurmaz. Orada kopuk tel \"dolu\" demelidir. Önce tehlikeli olanı bul, sonra direnci öbür tarafa bağla.",
+    "en": "No. For a pump that fills a tank, \"no water\" would mean that it never stops. There a broken wire has to say \"full\". First find out what is dangerous, then tie the resistor to the other side."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "level": {
+     "sense": {
+      "water": 35
+     }
+    },
+    "probe": {
+     "sense": {
+      "celsius": 22
+     }
+    }
+   },
+   "run": 2.5,
+   "pulled": {
+    "relay": false
+   },
+   "lit": {
+    "dry": true
+   }
+  },
+  {
+   "hold": {},
+   "run": 1,
+   "said": "under water",
+   "pulled": {
+    "relay": true
+   },
+   "lit": {
+    "dry": false
+   }
+  },
+  {
+   "hold": {
+    "level": {
+     "sense": {
+      "water": 17
+     }
+    }
+   },
+   "run": 0.5,
+   "pulled": {
+    "relay": true
+   }
+  },
+  {
+   "hold": {
+    "level": {
+     "sense": {
+      "water": 8
+     }
+    }
+   },
+   "run": 0.1,
+   "said": "Water too low",
+   "pulled": {
+    "relay": false
+   },
+   "lit": {
+    "dry": true
+   }
+  },
+  {
+   "hold": {
+    "level": {
+     "sense": {
+      "water": 17
+     }
+    }
+   },
+   "run": 3.6,
+   "pulled": {
+    "relay": false
+   },
+   "lit": {
+    "dry": true
+   },
+   "unsaid": "under water"
+  },
+  {
+   "hold": {
+    "level": {
+     "sense": {
+      "water": 30
+     }
+    }
+   },
+   "run": 2.5,
+   "pulled": {
+    "relay": false
+   }
+  },
+  {
+   "hold": {},
+   "run": 0.8,
+   "said": "under water",
+   "pulled": {
+    "relay": true
+   }
+  },
+  {
+   "hold": {
+    "probe": {
+     "sense": {
+      "celsius": 26
+     }
+    }
+   },
+   "run": 2.4,
+   "said": "enough",
+   "pulled": {
+    "relay": false
+   },
+   "lit": {
+    "dry": false
+   }
+  }
+ ]
+}

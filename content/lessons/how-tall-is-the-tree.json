@@ -1,0 +1,163 @@
+{
+ "id": "how-tall-is-the-tree",
+ "order": 1193,
+ "minutes": 30,
+ "topic": "sensors",
+ "level": "advanced",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Ağaç kaç metre?",
+  "en": "How tall is the tree?"
+ },
+ "summary": {
+  "tr": "Ağaçtan 10 metre uzakta dur, kartın kenarından tepesine nişan al: eğim açısı ve tanjant yüksekliği verir.",
+  "en": "Stand 10 metres from a tree and aim at its top along the edge of the board: the angle and a tangent give its height."
+ },
+ "project": {
+  "format": 1,
+  "name": "How tall is the tree?",
+  "items": [
+   {
+    "uid": "board",
+    "item": "bbc/microbit-v2",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": []
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Nişan al",
+    "en": "Take aim"
+   },
+   "text": {
+    "tr": "Kartı yatay tut, halkalar gözüne, logo ağaca baksın. Kartın yan kenarı boyunca bak ve logolu ucunu ağacın tepesine doğru kaldır. Kımıldamadan A'ya bas.",
+    "en": "Hold the board flat with the rings at your eye and the logo towards the tree. Look along its side edge and raise the end with the logo until it points at the top. Keep still and press A."
+   }
+  },
+  {
+   "title": {
+    "tr": "Açı yerçekiminden gelir",
+    "en": "Gravity gives the angle"
+   },
+   "text": {
+    "tr": "Kart yatayken bütün ağırlık z eksenindedir; kaldırdıkça y eksenine geçer. atan2 bu ikisinden açıyı bulur. 20 ölçümün ortalaması elinin titremesini azaltır.",
+    "en": "While the board is flat, all the weight is on the z axis; as you raise it, it moves over to the y axis. atan2 makes an angle out of the two. The mean of 20 readings takes out the shaking of your hand."
+   }
+  },
+  {
+   "title": {
+    "tr": "Dik üçgen",
+    "en": "A right triangle"
+   },
+   "text": {
+    "tr": "Tanjant, karşı kenar bölü komşu kenardır: yükseklik = 10 x tan(açı). Buna gözünün yerden yüksekliğini ekle. 45 derecede tanjant 1'dir: ağaç 10 + 1,5 = 11,5 metre.",
+    "en": "A tangent is the opposite side over the adjacent one: height = 10 x tan(angle). Add the height of your eyes above the ground. At 45 degrees the tangent is 1, and the tree is 10 + 1.5 = 11.5 metres tall."
+   }
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "from microbit import *\nfrom math import atan2, degrees, tan\n\nDISTANCE = 10.0  # metre, adımlayıp ölç\nEYES = 1.5\n\n\ndef angle():\n    y = z = 0\n    for _ in range(20):\n        y += accelerometer.get_y()\n        z -= accelerometer.get_z()\n        sleep(20)\n    return atan2(y, z)\n\n\nwhile True:\n    display.show(Image.ARROW_N)\n    if button_a.was_pressed():\n        display.show(Image.TARGET)\n        slope = angle()\n        height = DISTANCE * tan(slope) + EYES\n        print(\"{:.0f}°, {:.1f} m\".format(degrees(slope), height))\n        display.scroll(\"{:.1f}\".format(height))\n    sleep(50)\n",
+  "en": "from microbit import *\nfrom math import atan2, degrees, tan\n\nDISTANCE = 10.0  # metres, measure it on the ground\nEYES = 1.5\n\n\ndef angle():\n    y = z = 0\n    for _ in range(20):\n        y += accelerometer.get_y()\n        z -= accelerometer.get_z()\n        sleep(20)\n    return atan2(y, z)\n\n\nwhile True:\n    display.show(Image.ARROW_N)\n    if button_a.was_pressed():\n        display.show(Image.TARGET)\n        slope = angle()\n        height = DISTANCE * tan(slope) + EYES\n        print(\"{:.0f}°, {:.1f} m\".format(degrees(slope), height))\n        display.scroll(\"{:.1f}\".format(height))\n    sleep(50)\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Ağaca çok yaklaşınca ölçüm neden güvenilmez olur?",
+    "en": "Why can you not trust the result when you stand very close to the tree?"
+   },
+   "answer": {
+    "tr": "Dik açıda tanjant hızla büyür. 10 metre uzakta 45 derecede 1 derecelik hata 0,4 metre, 80 derecede 6 metre yanıltır. En iyisi ağacın boyu kadar uzakta durmaktır: açı 45 dereceye yakın olur.",
+    "en": "At steep angles the tangent grows quickly. From 10 metres away an error of 1 degree means 0.4 metres at 45 degrees, but 6 metres at 80. It is best to stand about as far away as the tree is tall: then the angle is close to 45 degrees."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "board": {
+     "sense": {
+      "pitch": 0
+     }
+    }
+   },
+   "run": 0.3,
+   "lit": {
+    "board.0,2": true
+   }
+  },
+  {
+   "hold": {
+    "board": {
+     "sense": {
+      "pitch": -45
+     }
+    }
+   },
+   "run": 0.2
+  },
+  {
+   "hold": {
+    "board": {
+     "sense": {
+      "pitch": -45
+     },
+     "pressed": [
+      "P5"
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "board": {
+     "sense": {
+      "pitch": -45
+     }
+    }
+   },
+   "run": 0.6,
+   "said": "45°, 11.5 m"
+  },
+  {
+   "run": 2,
+   "shows": {
+    "board": "11.5"
+   }
+  },
+  {
+   "run": 3
+  },
+  {
+   "hold": {
+    "board": {
+     "sense": {
+      "pitch": -60
+     },
+     "pressed": [
+      "P5"
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "board": {
+     "sense": {
+      "pitch": -60
+     }
+    }
+   },
+   "run": 0.6,
+   "said": "60°, 18.8 m"
+  }
+ ]
+}

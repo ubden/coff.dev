@@ -1,0 +1,214 @@
+{
+ "id": "treasure-map-with-a-compass",
+ "order": 1185,
+ "minutes": 30,
+ "topic": "sensors",
+ "level": "middle",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Pusulalı hazine haritası",
+  "en": "A treasure map with a compass"
+ },
+ "summary": {
+  "tr": "Haritayı yön ve adım olarak yaz, kartı arkadaşına ver: oklar onu hazineye kadar çevirir.",
+  "en": "Write a map as directions and steps and hand the board to a friend: arrows turn them all the way to the treasure."
+ },
+ "project": {
+  "format": 1,
+  "name": "A treasure map with a compass",
+  "items": [
+   {
+    "uid": "board",
+    "item": "bbc/microbit-v2",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": []
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Haritayı yaz",
+    "en": "Write the map"
+   },
+   "text": {
+    "tr": "MAP içindeki her çift bir yoldur: yön ve adım sayısı. 0 kuzey, 90 doğu, 180 güney, 270 batıdır. Hazineyi sakla, başlangıç noktasından yürüyerek kendi yollarını yaz.",
+    "en": "Each pair in MAP is one leg: a direction and a number of steps. 0 is north, 90 east, 180 south and 270 west. Hide the treasure, walk there from the start and write down your own legs."
+   }
+  },
+  {
+   "title": {
+    "tr": "Pusulayı ayarla",
+    "en": "Set the compass"
+   },
+   "text": {
+    "tr": "İlk kullanımda kart \"TILT TO FILL SCREEN\" yazar: kartı her yöne eğerek bütün ışıkları yak. Mıknatıs, hoparlör ve demir masa pusulayı şaşırtır, onlardan uzak dur.",
+    "en": "The first time the board shows \"TILT TO FILL SCREEN\": tilt it in all directions until every light is on. Magnets, loudspeakers and iron tables mislead a compass, so stay away from them."
+   }
+  },
+  {
+   "title": {
+    "tr": "Okları izle",
+    "en": "Follow the arrows"
+   },
+   "text": {
+    "tr": "Kartı düz tut ve ok düz gösterene kadar dön. Sonra yazan kadar adım at ve A'ya bas. Fark hep -180 ile 180 arasına getirilir, böylece ok kısa yoldan döndürür.",
+    "en": "Hold the board level and turn until the arrow points straight ahead. Then walk the steps and press A. The difference is always brought between -180 and 180, so the arrow turns you the short way."
+   }
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "from microbit import *\nimport music\n\nMAP = [(90, 12), (0, 8), (200, 5)]  # yön, adım\n\n\ndef arrow(target):\n    turn = (target - compass.heading() + 180) % 360 - 180\n    if abs(turn) < 20:\n        return Image.ARROW_N\n    if turn > 0:\n        return Image.ARROW_E\n    return Image.ARROW_W\n\n\ncompass.calibrate()\n\nwhile True:\n    for direction, steps in MAP:\n        print(direction, \"derece, adım:\", steps)\n        display.scroll(steps)\n        button_a.was_pressed()  # yazı geçerken basılanı unut\n        while not button_a.was_pressed():\n            display.show(arrow(direction))\n            sleep(100)\n    display.show(Image.DIAMOND)\n    music.play(music.POWER_UP)\n    sleep(5000)\n",
+  "en": "from microbit import *\nimport music\n\nMAP = [(90, 12), (0, 8), (200, 5)]  # direction, steps\n\n\ndef arrow(target):\n    turn = (target - compass.heading() + 180) % 360 - 180\n    if abs(turn) < 20:\n        return Image.ARROW_N\n    if turn > 0:\n        return Image.ARROW_E\n    return Image.ARROW_W\n\n\ncompass.calibrate()\n\nwhile True:\n    for direction, steps in MAP:\n        print(direction, \"degrees, steps:\", steps)\n        display.scroll(steps)\n        button_a.was_pressed()  # forget a press during the text\n        while not button_a.was_pressed():\n            display.show(arrow(direction))\n            sleep(100)\n    display.show(Image.DIAMOND)\n    music.play(music.POWER_UP)\n    sleep(5000)\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "350 dereceye bakıyorsun, hedef 10 derece. Kaç derece ve hangi yöne dönersin?",
+    "en": "You face 350 degrees and the target is 10. How far do you turn, and which way?"
+   },
+   "answer": {
+    "tr": "10 - 350 = -340, yani neredeyse tam tur sola. Ama (-340 + 180) % 360 - 180 = 20: yalnız 20 derece sağa. Ortadaki % 360 hesabı, kuzeyi geçen yolun kısa olduğunu bilir.",
+    "en": "10 - 350 = -340, almost a full turn to the left. But (-340 + 180) % 360 - 180 = 20: only 20 degrees to the right. The % 360 in the middle knows that the way across north is shorter."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "board": {
+     "sense": {
+      "heading": 0
+     }
+    }
+   },
+   "run": 12,
+   "noted": "The compass has to be set",
+   "said": "90 degrees, steps: 12"
+  },
+  {
+   "run": 0.5,
+   "lit": {
+    "board.2,4": true,
+    "board.1,3": true,
+    "board.1,1": false
+   }
+  },
+  {
+   "hold": {
+    "board": {
+     "sense": {
+      "heading": 80
+     }
+    }
+   },
+   "run": 0.3,
+   "lit": {
+    "board.0,2": true,
+    "board.4,2": true,
+    "board.1,1": true
+   }
+  },
+  {
+   "hold": {
+    "board": {
+     "sense": {
+      "heading": 80
+     },
+     "pressed": [
+      "P5"
+     ]
+    }
+   },
+   "run": 0.15,
+   "said": "0 degrees, steps: 8"
+  },
+  {
+   "hold": {
+    "board": {
+     "sense": {
+      "heading": 80
+     }
+    }
+   },
+   "run": 2,
+   "lit": {
+    "board.2,0": true,
+    "board.1,1": true,
+    "board.1,3": false
+   }
+  },
+  {
+   "hold": {
+    "board": {
+     "sense": {
+      "heading": 345
+     }
+    }
+   },
+   "run": 0.3,
+   "lit": {
+    "board.1,1": true,
+    "board.1,3": true,
+    "board.4,2": true
+   }
+  },
+  {
+   "hold": {
+    "board": {
+     "sense": {
+      "heading": 345
+     },
+     "pressed": [
+      "P5"
+     ]
+    }
+   },
+   "run": 0.15,
+   "said": "200 degrees, steps: 5"
+  },
+  {
+   "hold": {
+    "board": {
+     "sense": {
+      "heading": 200
+     }
+    }
+   },
+   "run": 2
+  },
+  {
+   "hold": {
+    "board": {
+     "sense": {
+      "heading": 200
+     },
+     "pressed": [
+      "P5"
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "board": {
+     "sense": {
+      "heading": 200
+     }
+    }
+   },
+   "run": 0.3,
+   "lit": {
+    "board.2,0": true,
+    "board.2,4": true,
+    "board.2,2": false
+   }
+  }
+ ]
+}

@@ -1,0 +1,358 @@
+{
+ "id": "who-is-at-home",
+ "order": 1116,
+ "minutes": 30,
+ "topic": "wireless",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Evde kim var?",
+  "en": "Who is at home?"
+ },
+ "summary": {
+  "tr": "Düğmeye bas: kart herkese \"kim var?\" diye seslenir, öteki kartlar adlarını söyler. Hiçbir adresi önceden bilmen gerekmez.",
+  "en": "Press the button: the board calls out \"who is there?\" to everybody and the other boards say their names. You need not know a single address."
+ },
+ "project": {
+  "format": 1,
+  "name": "Who is at home?",
+  "items": [
+   {
+    "uid": "esp",
+    "item": "generic/esp32-c3-supermini",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bell",
+    "item": "seeed/grove-button",
+    "at": [
+     50.1,
+     0.11
+    ],
+    "rot": 90
+   },
+   {
+    "uid": "kitchen",
+    "item": "wemos/s2-mini",
+    "at": [
+     112.2,
+     -4.94
+    ],
+    "rot": 0,
+    "code": "import network\nimport socket\nfrom machine import Pin\nfrom time import sleep_ms\n\nNAME = 'kitchen'\nlamp = Pin(16, Pin.OUT)\n\nwifi = network.WLAN(network.STA_IF)\nwifi.active(True)\nwifi.connect('Coff-WiFi', 'coffcoff')\nwhile not wifi.isconnected():\n    sleep_ms(200)\n\near = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)\near.bind(('0.0.0.0', 4711))\n\nwhile True:\n    words, who = ear.recvfrom(64)           # waits for a message\n    if words == b'who is there?':\n        ear.sendto(NAME.encode(), who)\n        lamp.on()\n        sleep_ms(300)\n        lamp.off()\n",
+    "language": "python"
+   },
+   {
+    "uid": "lamp1",
+    "item": "seeed/grove-led",
+    "at": [
+     169,
+     0.295
+    ],
+    "rot": 0,
+    "props": {
+     "color": "green"
+    }
+   },
+   {
+    "uid": "garage",
+    "item": "raspberry-pi/pico-2-w",
+    "at": [
+     -1.5,
+     59.42
+    ],
+    "rot": 0,
+    "code": "import network\nimport socket\nfrom machine import Pin\nfrom time import sleep_ms\n\nNAME = 'garage'\nlamp = Pin(21, Pin.OUT)\n\nwifi = network.WLAN(network.STA_IF)\nwifi.active(True)\nwifi.connect('Coff-WiFi', 'coffcoff')\nwhile not wifi.isconnected():\n    sleep_ms(200)\n\near = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)\near.bind(('0.0.0.0', 4711))\n\nwhile True:\n    words, who = ear.recvfrom(64)           # waits for a message\n    if words == b'who is there?':\n        ear.sendto(NAME.encode(), who)\n        lamp.on()\n        sleep_ms(300)\n        lamp.off()\n",
+    "language": "python"
+   },
+   {
+    "uid": "lamp2",
+    "item": "seeed/grove-led",
+    "at": [
+     49.5,
+     73.655
+    ],
+    "rot": 0,
+    "props": {
+     "color": "blue"
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "esp",
+     "3V3"
+    ],
+    "to": [
+     "bell",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "esp",
+     "GND"
+    ],
+    "to": [
+     "bell",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "esp",
+     "GPIO4"
+    ],
+    "to": [
+     "bell",
+     "SIG"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "kitchen",
+     "VBUS"
+    ],
+    "to": [
+     "lamp1",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "kitchen",
+     "GND_2"
+    ],
+    "to": [
+     "lamp1",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "kitchen",
+     "GPIO16"
+    ],
+    "to": [
+     "lamp1",
+     "SIG"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "garage",
+     "3V3"
+    ],
+    "to": [
+     "lamp2",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "garage",
+     "GND6"
+    ],
+    "to": [
+     "lamp2",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "garage",
+     "GP21"
+    ],
+    "to": [
+     "lamp2",
+     "SIG"
+    ],
+    "color": "blue"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Üç kart",
+    "en": "Three boards"
+   },
+   "text": {
+    "tr": "Küçük kart sorar, öteki ikisi cevap verir. Mutfaktaki ve garajdaki kartın programı aynıdır, yalnız NAME satırı değişir.",
+    "en": "The small board asks, the other two answer. The boards in the kitchen and in the garage run the same program, only the line with NAME differs."
+   },
+   "pins": [
+    [
+     "bell",
+     "SIG"
+    ],
+    [
+     "lamp1",
+     "SIG"
+    ],
+    [
+     "lamp2",
+     "SIG"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Herkesin adresi",
+    "en": "The address of everybody"
+   },
+   "text": {
+    "tr": "255.255.255.255 bir kartın değil, ağdaki herkesin adresidir. Oraya giden mesaj modemden çıkmaz, yalnız evin içinde duyulur. Python bunun için SO_BROADCAST ile senden açık bir \"evet\" ister.",
+    "en": "255.255.255.255 is not the address of one board but of everybody in the network. A message to it never leaves your home. For this Python wants a clear \"yes\" from you first: SO_BROADCAST."
+   }
+  },
+  {
+   "title": {
+    "tr": "Cevap tek kişiye",
+    "en": "The answer goes to one"
+   },
+   "text": {
+    "tr": "recvfrom mesajla birlikte gönderenin adresini de verir. Cevap yalnız ona yollanır. Yazıcılar, televizyonlar ve hoparlörler telefonuna kendini buna benzer yollarla tanıtır.",
+    "en": "recvfrom hands over the message together with the address of the sender, so the answer goes only to that one. Printers, televisions and speakers introduce themselves to your phone in ways much like this."
+   }
+  },
+  {
+   "title": {
+    "tr": "Yarım saniye dinle",
+    "en": "Listen for half a second"
+   },
+   "text": {
+    "tr": "Kaç cevap geleceğini kimse bilmez. Bu yüzden soran kart belli bir süre dinler. Mutfaktaki kartın RESET düğmesini basılı tutup yeniden sor: listede bir ad eksilir.",
+    "en": "Nobody knows how many answers will come, so the asking board listens for a fixed time. Hold RESET of the kitchen board and ask again: one name is missing."
+   },
+   "pins": [
+    [
+     "kitchen",
+     "3V3"
+    ]
+   ]
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "import network\nimport socket\nfrom machine import Pin\nfrom time import sleep_ms, ticks_diff, ticks_ms\n\nPORT = 4711\nLISTEN = 500                                # ms\n\nbell = Pin(4, Pin.IN)\nwifi = network.WLAN(network.STA_IF)\nwifi.active(True)\nwifi.connect('Coff-WiFi', 'coffcoff')\nwhile not wifi.isconnected():\n    sleep_ms(200)\n\nvoice = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)\nvoice.setsockopt(socket.SOL_SOCKET, socket.SO_BROADCAST, 1)\nvoice.settimeout(0.1)\nprint('hazır')\n\n\ndef who_is_there():\n    found = {}\n    voice.sendto(b'kim var?', ('255.255.255.255', PORT))\n    start = ticks_ms()\n    while ticks_diff(ticks_ms(), start) < LISTEN:\n        try:\n            words, where = voice.recvfrom(64)\n            found[words.decode()] = where[0]\n        except OSError:\n            pass                            # 0,1 saniyedir ses yok\n    return found\n\n\nwhile True:\n    if bell.value():\n        found = who_is_there()\n        for name in sorted(found):\n            print(name, found[name])\n        print('evde:', len(found))\n        while bell.value():\n            sleep_ms(20)\n    sleep_ms(20)\n",
+  "en": "import network\nimport socket\nfrom machine import Pin\nfrom time import sleep_ms, ticks_diff, ticks_ms\n\nPORT = 4711\nLISTEN = 500                                # ms\n\nbell = Pin(4, Pin.IN)\nwifi = network.WLAN(network.STA_IF)\nwifi.active(True)\nwifi.connect('Coff-WiFi', 'coffcoff')\nwhile not wifi.isconnected():\n    sleep_ms(200)\n\nvoice = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)\nvoice.setsockopt(socket.SOL_SOCKET, socket.SO_BROADCAST, 1)\nvoice.settimeout(0.1)\nprint('ready')\n\n\ndef who_is_there():\n    found = {}\n    voice.sendto(b'who is there?', ('255.255.255.255', PORT))\n    start = ticks_ms()\n    while ticks_diff(ticks_ms(), start) < LISTEN:\n        try:\n            words, where = voice.recvfrom(64)\n            found[words.decode()] = where[0]\n        except OSError:\n            pass                            # silence for 0.1 seconds\n    return found\n\n\nwhile True:\n    if bell.value():\n        found = who_is_there()\n        for name in sorted(found):\n            print(name, found[name])\n        print('at home:', len(found))\n        while bell.value():\n            sleep_ms(20)\n    sleep_ms(20)\n"
+ },
+ "others": {
+  "kitchen": "import network\nimport socket\nfrom machine import Pin\nfrom time import sleep_ms\n\nNAME = 'mutfak'\nlamp = Pin(16, Pin.OUT)\n\nwifi = network.WLAN(network.STA_IF)\nwifi.active(True)\nwifi.connect('Coff-WiFi', 'coffcoff')\nwhile not wifi.isconnected():\n    sleep_ms(200)\n\near = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)\near.bind(('0.0.0.0', 4711))\n\nwhile True:\n    words, who = ear.recvfrom(64)           # mesaj gelene kadar bekler\n    if words == b'kim var?':\n        ear.sendto(NAME.encode(), who)\n        lamp.on()\n        sleep_ms(300)\n        lamp.off()\n",
+  "garage": "import network\nimport socket\nfrom machine import Pin\nfrom time import sleep_ms\n\nNAME = 'garaj'\nlamp = Pin(21, Pin.OUT)\n\nwifi = network.WLAN(network.STA_IF)\nwifi.active(True)\nwifi.connect('Coff-WiFi', 'coffcoff')\nwhile not wifi.isconnected():\n    sleep_ms(200)\n\near = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)\near.bind(('0.0.0.0', 4711))\n\nwhile True:\n    words, who = ear.recvfrom(64)           # mesaj gelene kadar bekler\n    if words == b'kim var?':\n        ear.sendto(NAME.encode(), who)\n        lamp.on()\n        sleep_ms(300)\n        lamp.off()\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Yabancı biri de böyle seslenip kartlarımı bulabilir mi?",
+    "en": "Could a stranger call out like this and find my boards?"
+   },
+   "answer": {
+    "tr": "Ağının parolasını biliyorsa evet. Bu yüzden cevapta yalnız ad olsun, parola ya da anahtar olmasın. Misafirlere ayrı bir misafir ağı açmak da iyi bir alışkanlıktır.",
+    "en": "Yes, if they know the password of your WiFi. So let the answer carry only a name, never a password or a key. Giving guests a guest network of their own is a good habit too."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 6,
+   "said": "ready"
+  },
+  {
+   "hold": {
+    "bell": {
+     "sense": {
+      "touch": 1
+     }
+    }
+   },
+   "run": 0.2,
+   "lit": {
+    "lamp1": true,
+    "lamp2": true
+   },
+   "packets": [
+    "UDP \"who is there?\" (13 bytes)",
+    "UDP \"kitchen\" (7 bytes)",
+    "UDP \"garage\" (6 bytes)"
+   ]
+  },
+  {
+   "hold": {
+    "bell": {}
+   },
+   "run": 1,
+   "lit": {
+    "lamp1": false,
+    "lamp2": false
+   },
+   "said": [
+    "garage 192.168.1.",
+    "kitchen 192.168.1.",
+    "at home: 2"
+   ]
+  },
+  {
+   "hold": {
+    "kitchen": {
+     "pressed": [
+      "RESET"
+     ]
+    }
+   },
+   "run": 0.5
+  },
+  {
+   "hold": {
+    "kitchen": {
+     "pressed": [
+      "RESET"
+     ]
+    },
+    "bell": {
+     "sense": {
+      "touch": 1
+     }
+    }
+   },
+   "run": 0.2,
+   "lit": {
+    "lamp1": false,
+    "lamp2": true
+   }
+  },
+  {
+   "hold": {
+    "kitchen": {
+     "pressed": [
+      "RESET"
+     ]
+    }
+   },
+   "run": 1,
+   "said": "at home: 1"
+  }
+ ]
+}

@@ -1,0 +1,795 @@
+{
+ "id": "heater-that-doubts-its-sensor",
+ "order": 1210,
+ "minutes": 50,
+ "topic": "sensors",
+ "level": "advanced",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Sensöründen kuşkulanan ısıtıcı",
+  "en": "A heater that doubts its sensor"
+ },
+ "summary": {
+  "tr": "Kopan, kısa devre olan ya da yerinden düşen sensör ısıtıcıyı açık bırakamaz: program üç yalanı da yakalar.",
+  "en": "A sensor that is cut, shorted or has fallen down cannot leave the heater on: the program catches all three lies."
+ },
+ "project": {
+  "format": 1,
+  "name": "A heater that doubts its sensor",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-830",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "nano",
+    "item": "arduino/nano-every",
+    "at": [
+     11.965,
+     3.705
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "wire",
+    "item": "generic/slide-switch",
+    "at": [
+     56.43,
+     28.89
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "ntc",
+    "item": "vishay/ntc-10k",
+    "at": [
+     76.84,
+     25.49
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     66.71,
+     14.57
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 10000
+    }
+   },
+   {
+    "uid": "short",
+    "item": "generic/push-button-6mm",
+    "at": [
+     84.49,
+     23.14
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "button",
+    "item": "generic/push-button-6mm",
+    "at": [
+     102.27,
+     23.14
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     117.51,
+     37.43
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 220
+    }
+   },
+   {
+    "uid": "alarm",
+    "item": "generic/led-5mm",
+    "at": [
+     126.64,
+     19.41
+    ],
+    "rot": 0,
+    "props": {
+     "color": "red"
+    }
+   },
+   {
+    "uid": "relay",
+    "item": "generic/relay-module-5v-1",
+    "at": [
+     107.55,
+     -48.2
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "a12"
+    ],
+    "to": [
+     "bb",
+     "L+9"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "a14"
+    ],
+    "to": [
+     "bb",
+     "L-11"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "j12"
+    ],
+    "to": [
+     "bb",
+     "R-9"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "L+50"
+    ],
+    "to": [
+     "bb",
+     "R+50"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "L+25"
+    ],
+    "to": [
+     "bb",
+     "L+26"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "L-25"
+    ],
+    "to": [
+     "bb",
+     "L-26"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "R+25"
+    ],
+    "to": [
+     "bb",
+     "R+26"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "R-25"
+    ],
+    "to": [
+     "bb",
+     "R-26"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "a4"
+    ],
+    "to": [
+     "bb",
+     "a17"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "e17"
+    ],
+    "to": [
+     "bb",
+     "f17"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "j30"
+    ],
+    "to": [
+     "bb",
+     "j17"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "j26"
+    ],
+    "to": [
+     "bb",
+     "R+21"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "a24"
+    ],
+    "to": [
+     "bb",
+     "a29"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "e29"
+    ],
+    "to": [
+     "bb",
+     "f29"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "bb",
+     "g30"
+    ],
+    "to": [
+     "bb",
+     "g29"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "bb",
+     "b23"
+    ],
+    "to": [
+     "bb",
+     "b30"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "bb",
+     "a30"
+    ],
+    "to": [
+     "bb",
+     "a33"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w18",
+    "from": [
+     "bb",
+     "a31"
+    ],
+    "to": [
+     "bb",
+     "L-24"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w19",
+    "from": [
+     "bb",
+     "a35"
+    ],
+    "to": [
+     "bb",
+     "L-28"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w20",
+    "from": [
+     "bb",
+     "d40"
+    ],
+    "to": [
+     "bb",
+     "d39"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w21",
+    "from": [
+     "bb",
+     "e39"
+    ],
+    "to": [
+     "bb",
+     "f39"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w22",
+    "from": [
+     "bb",
+     "i11"
+    ],
+    "to": [
+     "bb",
+     "j39"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w23",
+    "from": [
+     "bb",
+     "a42"
+    ],
+    "to": [
+     "bb",
+     "L-34"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w24",
+    "from": [
+     "bb",
+     "c46"
+    ],
+    "to": [
+     "bb",
+     "c43"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w25",
+    "from": [
+     "bb",
+     "e43"
+    ],
+    "to": [
+     "bb",
+     "f43"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w26",
+    "from": [
+     "bb",
+     "j8"
+    ],
+    "to": [
+     "bb",
+     "j43"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w27",
+    "from": [
+     "bb",
+     "a51"
+    ],
+    "to": [
+     "bb",
+     "L-41"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w28",
+    "from": [
+     "bb",
+     "j6"
+    ],
+    "to": [
+     "relay",
+     "IN"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w29",
+    "from": [
+     "relay",
+     "DC+"
+    ],
+    "to": [
+     "bb",
+     "R+34"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w30",
+    "from": [
+     "relay",
+     "DC-"
+    ],
+    "to": [
+     "bb",
+     "R-35"
+    ],
+    "color": "black"
+   }
+  ],
+  "scene": {
+   "place": "house",
+   "jobs": {
+    "button": {
+     "uid": "button"
+    }
+   }
+  }
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Sıcaklık gerilim olur",
+    "en": "Warmth becomes a voltage"
+   },
+   "text": {
+    "tr": "NTC ısındıkça direnci azalır: 25 °C'de 10 kΩ, 0 °C'de 32 kΩ. Öteki 10 kΩ ile 5 V'u paylaşır; A0 25 °C'de 2,5 V görür.",
+    "en": "An NTC resists less when it gets warm: 10 kΩ at 25 °C, 32 kΩ at 0 °C. It shares the 5 V with another 10 kΩ, so A0 sees 2.5 V at 25 °C."
+   },
+   "pins": [
+    [
+     "ntc",
+     "1"
+    ],
+    [
+     "ntc",
+     "2"
+    ],
+    [
+     "r1",
+     "1"
+    ],
+    [
+     "r1",
+     "2"
+    ],
+    [
+     "nano",
+     "A0"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Kopuk tel soğuk görünür",
+    "en": "A cut wire looks cold"
+   },
+   "text": {
+    "tr": "NTC'nin teli koparsa A0 5 V'a çıkar. Basit bir program bunu kutuplardan beter bir soğuk sanır ve ısıtıcıyı sonuna kadar açar. Uçlardan birine bu kadar yakın bir değer gerçek bir evde çıkmaz: 20'nin altı kısa devre, 1000'in üstü kopuk teldir.",
+    "en": "When the wire of the NTC breaks, A0 goes up to 5 V. A simple program takes that for a cold worse than at the poles and heats as hard as it can. No real house gives a value this close to either end: below 20 is a short, above 1000 a cut wire."
+   },
+   "pins": [
+    [
+     "wire",
+     "1"
+    ],
+    [
+     "wire",
+     "2"
+    ],
+    [
+     "nano",
+     "A0"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Yerinden düşen sensör",
+    "en": "A sensor that fell down"
+   },
+   "text": {
+    "tr": "Sensör koltuğun arkasına düşerse okuduğu değer doğru görünür ama evi anlatmaz. Program bunu da yakalar: 15 saniye ısıtıp yarım derece bile ısınmadıysa bir şey yanlıştır. Gerçek evde bu süre yarım saattir.",
+    "en": "If the sensor falls behind the sofa its reading looks fine but tells nothing about the room. The program catches that too: after 15 seconds of heating without half a degree of change something is wrong. In a real house take half an hour."
+   },
+   "pins": [
+    [
+     "relay",
+     "IN"
+    ],
+    [
+     "nano",
+     "D7"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Arıza kendiliğinden geçmez",
+    "en": "A fault does not go away by itself"
+   },
+   "text": {
+    "tr": "Arızada ısıtıcı kapanır, kırmızı ışık yanıp söner. Tel gevşekse değer bir düzelir bir bozulur; bu yüzden program ancak biri bakıp düğmeye basınca yeniden başlar.",
+    "en": "On a fault the heater goes off and the red light blinks. With a loose wire the reading comes and goes, so the program only starts again when somebody has looked and presses the button."
+   },
+   "pins": [
+    [
+     "alarm",
+     "A"
+    ],
+    [
+     "button",
+     "1"
+    ],
+    [
+     "nano",
+     "D5"
+    ],
+    [
+     "nano",
+     "D2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Teli kopar, teli birleştir",
+    "en": "Break the wire, join the wire"
+   },
+   "text": {
+    "tr": "Sürgülü anahtar kopan teli, NTC'nin sağındaki düğme kısa devreyi canlandırır. İkisinde de ısıtıcı hemen kapanır. Rölenin NO ucunu kullan; kart elektriksiz kalınca da ısıtıcı kapanır.",
+    "en": "The slide switch plays the broken wire, the button to the right of the NTC plays the short. Both turn the heater off at once. Use the contact NO of the relay, then the heater is also off when the board has no power."
+   },
+   "pins": [
+    [
+     "wire",
+     "2"
+    ],
+    [
+     "short",
+     "1"
+    ],
+    [
+     "relay",
+     "COM"
+    ],
+    [
+     "relay",
+     "NO"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "const int SENSOR = A0, BUTTON = 2, ALARM = 5, HEATER = 7;\nconst float COLD = 20, WARM = 21;              // °C\nconst unsigned long PATIENCE = 15000;          // ms, gerçek evde yarım saat\n\nbool heats = false;\nbool faulty = false;\nfloat warmthAtStart = 0;\nunsigned long heatingSince = 0;\n\nvoid heat(bool go, float celsius) {\n  if (go == heats) return;\n  heats = go;\n  digitalWrite(HEATER, go);\n  warmthAtStart = celsius;\n  heatingSince = millis();\n  Serial.println(go ? \"Isıtıyor\" : \"Isıtma bitti\");\n}\n\nvoid fault(const char* words) {\n  faulty = true;\n  heats = false;\n  digitalWrite(HEATER, LOW);\n  Serial.println(words);\n}\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(BUTTON, INPUT_PULLUP);\n  pinMode(ALARM, OUTPUT);\n  pinMode(HEATER, OUTPUT);\n}\n\nvoid loop() {\n  delay(50);\n  if (faulty) {\n    digitalWrite(ALARM, millis() / 250 % 2);\n    if (digitalRead(BUTTON) == LOW) faulty = false;\n    return;\n  }\n  digitalWrite(ALARM, LOW);\n\n  int value = analogRead(SENSOR);\n  if (value > 1000) return fault(\"Arıza: sensörün teli kopuk\");\n  if (value < 20) return fault(\"Arıza: sensör kısa devre\");\n\n  // NTC'nin direnci ve ondan sıcaklık, B = 3950\n  float ohms = 10000.0 * value / (1023 - value);\n  float celsius = 1 / (1 / 298.15 + log(ohms / 10000) / 3950) - 273.15;\n\n  if (celsius < COLD) heat(true, celsius);\n  if (celsius > WARM) heat(false, celsius);\n\n  if (heats && celsius > warmthAtStart + 0.5) {   // ısınıyor: süre yeniden başlar\n    warmthAtStart = celsius;\n    heatingSince = millis();\n  }\n  if (heats && millis() - heatingSince > PATIENCE) fault(\"Arıza: ısıtıyorum ama ısınmıyor\");\n}\n",
+  "en": "const int SENSOR = A0, BUTTON = 2, ALARM = 5, HEATER = 7;\nconst float COLD = 20, WARM = 21;              // °C\nconst unsigned long PATIENCE = 15000;          // ms, half an hour in a real house\n\nbool heats = false;\nbool faulty = false;\nfloat warmthAtStart = 0;\nunsigned long heatingSince = 0;\n\nvoid heat(bool go, float celsius) {\n  if (go == heats) return;\n  heats = go;\n  digitalWrite(HEATER, go);\n  warmthAtStart = celsius;\n  heatingSince = millis();\n  Serial.println(go ? \"Heating\" : \"Heater off\");\n}\n\nvoid fault(const char* words) {\n  faulty = true;\n  heats = false;\n  digitalWrite(HEATER, LOW);\n  Serial.println(words);\n}\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(BUTTON, INPUT_PULLUP);\n  pinMode(ALARM, OUTPUT);\n  pinMode(HEATER, OUTPUT);\n}\n\nvoid loop() {\n  delay(50);\n  if (faulty) {\n    digitalWrite(ALARM, millis() / 250 % 2);\n    if (digitalRead(BUTTON) == LOW) faulty = false;\n    return;\n  }\n  digitalWrite(ALARM, LOW);\n\n  int value = analogRead(SENSOR);\n  if (value > 1000) return fault(\"Fault: the wire of the sensor is cut\");\n  if (value < 20) return fault(\"Fault: the sensor is shorted\");\n\n  // Resistance of the NTC and from it the temperature, B = 3950\n  float ohms = 10000.0 * value / (1023 - value);\n  float celsius = 1 / (1 / 298.15 + log(ohms / 10000) / 3950) - 273.15;\n\n  if (celsius < COLD) heat(true, celsius);\n  if (celsius > WARM) heat(false, celsius);\n\n  if (heats && celsius > warmthAtStart + 0.5) {   // it gets warmer: the time starts again\n    warmthAtStart = celsius;\n    heatingSince = millis();\n  }\n  if (heats && millis() - heatingSince > PATIENCE) fault(\"Fault: I heat, but it gets no warmer\");\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Pencere açık kalırsa bu ısıtıcı ne yapar?",
+    "en": "What does this heater do when a window is open?"
+   },
+   "answer": {
+    "tr": "Ev ısınmaz, 15 saniye sonra üçüncü arızayı bildirir ve durur. Sensör aslında sağlamdır ama durmak yine doğrudur: açık pencereye karşı ısıtmak boşa enerji harcar.",
+    "en": "The house does not get warmer, so after 15 seconds it reports the third fault and stops. The sensor is fine, but stopping is right all the same: heating against an open window only wastes energy."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "wire": {},
+    "ntc": {
+     "turned": 0.46
+    }
+   },
+   "run": 0.5,
+   "pulled": {
+    "relay": false
+   },
+   "unsaid": "Fault",
+   "lit": {
+    "alarm": false
+   }
+  },
+  {
+   "hold": {
+    "ntc": {
+     "turned": 0.36
+    }
+   },
+   "run": 0.5,
+   "said": "Heating",
+   "pulled": {
+    "relay": true
+   }
+  },
+  {
+   "hold": {
+    "wire": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.3,
+   "said": "the wire of the sensor is cut",
+   "pulled": {
+    "relay": false
+   }
+  },
+  {
+   "hold": {
+    "wire": {}
+   },
+   "run": 1.2,
+   "pulled": {
+    "relay": false
+   },
+   "unsaid": "Heating",
+   "hertz": {
+    "nano.D5": [
+     1.5,
+     2.5
+    ]
+   }
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.2,
+   "said": "Heating",
+   "pulled": {
+    "relay": true
+   }
+  },
+  {
+   "hold": {
+    "button": {},
+    "short": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.2,
+   "said": "the sensor is shorted",
+   "pulled": {
+    "relay": false
+   }
+  },
+  {
+   "hold": {
+    "short": {},
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.2,
+   "said": "Heating",
+   "pulled": {
+    "relay": true
+   }
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 9
+  },
+  {
+   "hold": {
+    "ntc": {
+     "turned": 0.38
+    }
+   },
+   "run": 9,
+   "pulled": {
+    "relay": true
+   },
+   "unsaid": "Fault"
+  },
+  {
+   "hold": {},
+   "run": 6.5,
+   "said": "it gets no warmer",
+   "pulled": {
+    "relay": false
+   }
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.2,
+   "said": "Heating"
+  },
+  {
+   "hold": {
+    "button": {},
+    "ntc": {
+     "turned": 0.46
+    }
+   },
+   "run": 0.3,
+   "said": "Heater off",
+   "pulled": {
+    "relay": false
+   }
+  }
+ ]
+}

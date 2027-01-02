@@ -1,0 +1,368 @@
+{
+ "id": "a-letter-or-a-call",
+ "order": 1115,
+ "minutes": 30,
+ "topic": "wireless",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Mektup mu, telefon mu?",
+  "en": "A letter or a phone call?"
+ },
+ "summary": {
+  "tr": "Aynı selamı iki yoldan yolla: UDP mektup gibi atılır ve unutulur, TCP telefon gibi önce bağlanır ve cevabı bekler.",
+  "en": "Send the same hello in two ways: UDP is posted like a letter and forgotten, TCP dials like a phone call and waits for the answer."
+ },
+ "project": {
+  "format": 1,
+  "name": "A letter or a phone call?",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "esp",
+    "item": "seeed/xiao-esp32c3",
+    "at": [
+     10.71,
+     14.65
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "button",
+    "item": "generic/push-button-6mm",
+    "at": [
+     37.59,
+     22.99
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     50.29,
+     34.74
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 220
+    }
+   },
+   {
+    "uid": "sure",
+    "item": "generic/led-5mm",
+    "at": [
+     59.42,
+     21.8
+    ],
+    "rot": 0,
+    "props": {
+     "color": "green"
+    }
+   },
+   {
+    "uid": "friend",
+    "item": "seeed/xiao-esp32s3",
+    "at": [
+     124,
+     15.68
+    ],
+    "rot": 0,
+    "code": "#include <WiFi.h>\n#include <WiFiUdp.h>\n\nWiFiUDP post;\nWiFiServer phone(4211);\n\nvoid flash() {\n  digitalWrite(D10, HIGH);\n  delay(150);\n  digitalWrite(D10, LOW);\n  delay(100);\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(D10, OUTPUT);\n  WiFi.config(IPAddress(192, 168, 1, 60), IPAddress(192, 168, 1, 1), IPAddress(255, 255, 255, 0));\n  WiFi.begin(\"Coff-WiFi\", \"coffcoff\");\n  while (WiFi.status() != WL_CONNECTED) delay(200);\n  post.begin(4210);\n  phone.begin();\n}\n\nvoid loop() {\n  if (post.parsePacket()) {\n    char text[32] = \"\";\n    post.read(text, sizeof(text) - 1);\n    Serial.printf(\"letter: %s\\n\", text);\n    flash();\n  }\n  WiFiClient call = phone.accept();\n  if (call) {\n    Serial.println(\"call: \" + call.readStringUntil('\\n'));\n    call.print(\"got it\\n\");\n    flash();\n    call.stop();\n  }\n}\n"
+   },
+   {
+    "uid": "light",
+    "item": "seeed/grove-led",
+    "at": [
+     171.78,
+     17.235
+    ],
+    "rot": 0,
+    "props": {
+     "color": "blue"
+    }
+   },
+   {
+    "uid": "router",
+    "item": "generic/wifi-router",
+    "at": [
+     72.89,
+     78.62
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "a5"
+    ],
+    "to": [
+     "bb",
+     "a16"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "b6"
+    ],
+    "to": [
+     "bb",
+     "b19"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "i5"
+    ],
+    "to": [
+     "bb",
+     "R-5"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "j14"
+    ],
+    "to": [
+     "bb",
+     "R-11"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a24"
+    ],
+    "to": [
+     "bb",
+     "L-20"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "L-1"
+    ],
+    "to": [
+     "bb",
+     "R-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "friend",
+     "3V3"
+    ],
+    "to": [
+     "light",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "friend",
+     "GND"
+    ],
+    "to": [
+     "light",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "friend",
+     "D10"
+    ],
+    "to": [
+     "light",
+     "SIG"
+    ],
+    "color": "yellow"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Gönderen ve alan",
+    "en": "The sender and the friend"
+   },
+   "text": {
+    "tr": "Soldaki kartın düğmesine basınca selam iki yoldan birden gider. Alan kartın mavi ışığı her mesajda yanar. Yeşil LED, arkadaşın aldığını kesin bildiğimizde yanar.",
+    "en": "Press the button on the left and a hello leaves in both ways. The blue light of the friend flashes for every message. The green LED shines when we know for sure that the friend has got it."
+   },
+   "pins": [
+    [
+     "button",
+     "1"
+    ],
+    [
+     "sure",
+     "A"
+    ],
+    [
+     "light",
+     "SIG"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Mektup: UDP",
+    "en": "The letter: UDP"
+   },
+   "text": {
+    "tr": "Tek bir paket yola çıkar, iş biter. 1 ms bile sürmez. Ama endPacket yalnız \"postaya verildi\" der, vardığını söylemez.",
+    "en": "One packet leaves and the job is done, in less than a millisecond. But endPacket only says \"posted\", not \"arrived\"."
+   }
+  },
+  {
+   "title": {
+    "tr": "Telefon: TCP",
+    "en": "The phone call: TCP"
+   },
+   "text": {
+    "tr": "Önce \"bağlanalım mı\", \"olur\", \"bağlandık\" denir. Sonra selam gider, alındığı söylenir, en son vedalaşılır. Ağ penceresinde bu satırları say: bir selam için ona yakın paket.",
+    "en": "First come \"shall we connect\", \"fine\" and \"we are connected\". Then the hello goes, its arrival is confirmed and both say goodbye. Count these lines in the Network window: about ten packets for one hello."
+   }
+  },
+  {
+   "title": {
+    "tr": "Arkadaş evde yokken",
+    "en": "When the friend is out"
+   },
+   "text": {
+    "tr": "Sağdaki kartın RESET düğmesini basılı tut ve yine selam yolla. Mektup hiçbir şey fark etmez, telefon ise \"açan yok\" der. Ses ve oyun için mektup, kapı kilidi ve para için telefon seçilir.",
+    "en": "Hold RESET on the right board and say hello again. The letter notices nothing, the phone call says \"nobody picks up\". Sound and games go by letter, door locks and money by phone."
+   },
+   "pins": [
+    [
+     "friend",
+     "3V3"
+    ],
+    [
+     "sure",
+     "A"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <WiFi.h>\n#include <WiFiUdp.h>\n\nconst int BUTTON_PIN = D1;\nconst int SURE_PIN = D2;\nconst int LETTER_PORT = 4210;\nconst int CALL_PORT = 4211;\nIPAddress friendIs(192, 168, 1, 60);\n\nWiFiUDP post;\nbool wasPressed = false;\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(BUTTON_PIN, INPUT_PULLUP);\n  pinMode(SURE_PIN, OUTPUT);\n  WiFi.begin(\"Coff-WiFi\", \"coffcoff\");\n  while (WiFi.status() != WL_CONNECTED) delay(200);\n  Serial.println(\"hazır\");\n}\n\nvoid byLetter() {\n  unsigned long start = micros();\n  post.beginPacket(friendIs, LETTER_PORT);\n  post.print(\"selam\");\n  post.endPacket();\n  Serial.printf(\"mektup: atıldı, %lu us. Vardı mı? Bilmiyorum.\\n\", micros() - start);\n}\n\nbool byCall() {\n  WiFiClient call;\n  unsigned long start = micros();\n  if (!call.connect(friendIs, CALL_PORT, 1000)) {   // en çok 1000 ms çalsın\n    Serial.println(\"telefon: açan yok\");\n    return false;\n  }\n  call.println(\"selam\");\n  String answer = call.readStringUntil('\\n');\n  Serial.printf(\"telefon: cevap \\\"%s\\\", %lu us\\n\", answer.c_str(), micros() - start);\n  call.stop();\n  return answer == \"aldım\";\n}\n\nvoid loop() {\n  bool pressed = digitalRead(BUTTON_PIN) == LOW;\n  if (pressed && !wasPressed) {\n    digitalWrite(SURE_PIN, byCall());\n    byLetter();\n  }\n  wasPressed = pressed;\n  delay(20);\n}\n",
+  "en": "#include <WiFi.h>\n#include <WiFiUdp.h>\n\nconst int BUTTON_PIN = D1;\nconst int SURE_PIN = D2;\nconst int LETTER_PORT = 4210;\nconst int CALL_PORT = 4211;\nIPAddress friendIs(192, 168, 1, 60);\n\nWiFiUDP post;\nbool wasPressed = false;\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(BUTTON_PIN, INPUT_PULLUP);\n  pinMode(SURE_PIN, OUTPUT);\n  WiFi.begin(\"Coff-WiFi\", \"coffcoff\");\n  while (WiFi.status() != WL_CONNECTED) delay(200);\n  Serial.println(\"ready\");\n}\n\nvoid byLetter() {\n  unsigned long start = micros();\n  post.beginPacket(friendIs, LETTER_PORT);\n  post.print(\"hello\");\n  post.endPacket();\n  Serial.printf(\"letter: posted, %lu us. Did it arrive? No idea.\\n\", micros() - start);\n}\n\nbool byCall() {\n  WiFiClient call;\n  unsigned long start = micros();\n  if (!call.connect(friendIs, CALL_PORT, 1000)) {   // let it ring for 1000 ms at most\n    Serial.println(\"call: nobody picks up\");\n    return false;\n  }\n  call.println(\"hello\");\n  String answer = call.readStringUntil('\\n');\n  Serial.printf(\"call: the answer is \\\"%s\\\", %lu us\\n\", answer.c_str(), micros() - start);\n  call.stop();\n  return answer == \"got it\";\n}\n\nvoid loop() {\n  bool pressed = digitalRead(BUTTON_PIN) == LOW;\n  if (pressed && !wasPressed) {\n    digitalWrite(SURE_PIN, byCall());\n    byLetter();\n  }\n  wasPressed = pressed;\n  delay(20);\n}\n"
+ },
+ "others": {
+  "friend": "#include <WiFi.h>\n#include <WiFiUdp.h>\n\nWiFiUDP post;\nWiFiServer phone(4211);\n\nvoid flash() {\n  digitalWrite(D10, HIGH);\n  delay(150);\n  digitalWrite(D10, LOW);\n  delay(100);\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(D10, OUTPUT);\n  WiFi.config(IPAddress(192, 168, 1, 60), IPAddress(192, 168, 1, 1), IPAddress(255, 255, 255, 0));\n  WiFi.begin(\"Coff-WiFi\", \"coffcoff\");\n  while (WiFi.status() != WL_CONNECTED) delay(200);\n  post.begin(4210);\n  phone.begin();\n}\n\nvoid loop() {\n  if (post.parsePacket()) {\n    char text[32] = \"\";\n    post.read(text, sizeof(text) - 1);\n    Serial.printf(\"mektup: %s\\n\", text);\n    flash();\n  }\n  WiFiClient call = phone.accept();\n  if (call) {\n    Serial.println(\"telefon: \" + call.readStringUntil('\\n'));\n    call.print(\"aldım\\n\");\n    flash();\n    call.stop();\n  }\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Telefon daha güvenliyse neden hep onu kullanmıyoruz?",
+    "en": "If a call is safer, why not always use it?"
+   },
+   "answer": {
+    "tr": "Görüntülü konuşmada yarım saniye önce kaybolan bir sesi yeniden beklemek işe yaramaz, konuşma donar. Orada kaybı görmezden gelip devam etmek daha iyidir. Saat, DNS ve oyunlar da bu yüzden UDP kullanır.",
+    "en": "In a video call it is no use to wait for a sound that got lost half a second ago, the talk would freeze. There it is better to ignore the loss and go on. Time, DNS and games use UDP for the same reason."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 5,
+   "said": "ready"
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.6,
+   "lit": {
+    "sure": true
+   },
+   "said": [
+    "the answer is \"got it\"",
+    "letter: posted",
+    "call: hello",
+    "letter: hello"
+   ],
+   "packets": [
+    "UDP \"hello\" (5 bytes)",
+    "TCP Wants to connect to port 4211.",
+    "TCP Fine, let us connect.",
+    "TCP We are connected."
+   ]
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 0.5
+  },
+  {
+   "hold": {
+    "friend": {
+     "pressed": [
+      "RESET"
+     ]
+    }
+   },
+   "run": 1
+  },
+  {
+   "hold": {
+    "friend": {
+     "pressed": [
+      "RESET"
+     ]
+    },
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 4,
+   "noted": "Nobody in this network",
+   "lit": {
+    "sure": false
+   },
+   "said": [
+    "nobody picks up",
+    "letter: posted"
+   ]
+  }
+ ]
+}

@@ -22,7 +22,7 @@
 - Bir program birkaç dosyadan oluşabilir; hazır gelmeyen kütüphaneyi `.zip` ya da klasör olarak eklersin. Katalogda olmayan çipi C ile kendin yazarsın.
 - Wokwi projeleri dosyaları, kütüphaneleri ve denemeleriyle açılır, seninki de öyle kaydedilir. Projeyi git için düz dosyalar olarak da saklayabilirsin.
 - Çalışan devreyi kaydet, oynat, paylaştığın sayfanın içine koy. Hafıza kartındaki dosyalar projeyle birlikte gider.
-- 759 örnek ve 17 kit: ekranlar, robotlar, taret, konveyör, WiFi.
+- 865 örnek ve 17 kit: ekranlar, robotlar, taret, konveyör, WiFi.
 - Masaya modem koy, kendi WiFi ağını kur. Ağ penceresinde her paketi oku ve Wireshark için kaydet. Yolu açarsan programın gerçek internete çıkar; kurulan program kartının sayfasını kendi tarayıcında gösterir, evindeki WLED, Tasmota ve ESPHome cihazlarını da okur. Gerçek cihazlarla henüz denenmedi.
 - Devreleri terminalde ya da GitHub’da çalıştırıp sına. Claude Code ya da Codex de Coff.dev ile devre kurup çalıştırabilir.
 - İstersen masanın yanında bir yapay zekâ: devre kurar, hatayı bulur, alıştırma verir, program yazarken devamını gri yazıyla önerir. Kendi anahtarınla ya da bilgisayarındaki bir modelle çalışır; sen açana kadar kapalıdır. Henüz gerçek hizmetlerle denenmedi.
@@ -53,7 +53,7 @@
 - A program can have several files, and a library that is not built in is added as a `.zip` or a folder. A chip that is not in the catalogue can be written in C.
 - Projects of Wokwi open with their files, libraries and tests, and yours can be saved as one. For git a project is saved as plain files.
 - Record the running circuit, play it back and put it into the page that you hand on. The files of a memory card travel with the project.
-- 759 examples and 17 kits: displays, robots, a turret, a conveyor belt, WiFi.
+- 865 examples and 17 kits: displays, robots, a turret, a conveyor belt, WiFi.
 - Put a router on the desk and build a WiFi network of your own. Read every packet in the Network window and save them for Wireshark. If you open the way, your program reaches the real internet; the installed program also shows the page of a board in your own browser and reads devices with WLED, Tasmota and ESPHome at home. This has not been tried with real devices yet.
 - Run and test circuits in a terminal or on GitHub. Claude Code or Codex can build and run circuits with Coff.dev too.
 - An assistant beside the desk if you want one: it builds circuits, finds faults, gives exercises and suggests in grey how your program goes on. It works with your own key or with a model on your computer, and it is off until you switch it on. It has not been tried with the real services yet.

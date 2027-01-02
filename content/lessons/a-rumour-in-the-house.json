@@ -1,0 +1,539 @@
+{
+ "id": "a-rumour-in-the-house",
+ "order": 1133,
+ "minutes": 40,
+ "topic": "wireless",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Kulaktan kulağa",
+  "en": "A rumour in the house"
+ },
+ "summary": {
+  "tr": "Bir düğmeye basılır, haber karttan karta geçer ve bütün ışıklar yanar. Her kart aynı haberi yalnız bir kez aktarır, yoksa haber hiç susmazdı.",
+  "en": "Press one button and the news passes from board to board until every light has flashed. Each board passes the same news on only once, or it would never fall silent."
+ },
+ "project": {
+  "format": 1,
+  "name": "A rumour in the house",
+  "items": [
+   {
+    "uid": "atticB",
+    "item": "generic/breadboard-400",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "attic",
+    "item": "seeed/xiao-esp32s3",
+    "at": [
+     10.65,
+     14.31
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "atticKey",
+    "item": "generic/push-button-6mm",
+    "at": [
+     37.59,
+     22.99
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "atticR",
+    "item": "generic/resistor",
+    "at": [
+     50.29,
+     34.74
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 220
+    }
+   },
+   {
+    "uid": "atticLed",
+    "item": "generic/led-5mm",
+    "at": [
+     59.42,
+     21.8
+    ],
+    "rot": 0,
+    "props": {
+     "color": "yellow"
+    }
+   },
+   {
+    "uid": "hallB",
+    "item": "generic/breadboard-400",
+    "at": [
+     109,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "hall",
+    "item": "seeed/xiao-esp32c6",
+    "at": [
+     119.685,
+     14.625
+    ],
+    "rot": 270,
+    "code": "#include <WiFi.h>\n#include <esp_now.h>\n\nconst int BUTTON_PIN = D1;\nconst int LIGHT_PIN = D3;\nconst int KEEP = 8;\n\nstruct Rumour {\n  uint32_t number;                          // every piece of news has a number of its own\n  uint8_t steps;                            // how many boards it has passed\n};\n\nuint8_t everyone[] = {0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF};\nuint32_t known[KEEP];                       // the last ones I heard\nint place = 0;\nvolatile bool waiting = false;\nRumour fresh;\nunsigned long lightUntil = 0;\nbool wasPressed = false;\n\nbool isKnown(uint32_t number) {\n  for (uint32_t one : known) if (one == number) return true;\n  return false;\n}\n\nvoid pass(Rumour r) {\n  known[place++ % KEEP] = r.number;\n  lightUntil = millis() + 600;\n  r.steps++;\n  esp_now_send(everyone, (uint8_t *)&r, sizeof(r));\n  Serial.printf(\"passed on %lu, step %d\\n\", (unsigned long)(r.number % 1000), r.steps);\n}\n\nvoid heard(const esp_now_recv_info_t *from, const uint8_t *data, int length) {\n  if (length != sizeof(Rumour) || waiting) return;\n  memcpy(&fresh, data, sizeof(fresh));\n  if (!isKnown(fresh.number)) waiting = true;\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(BUTTON_PIN, INPUT_PULLUP);\n  pinMode(LIGHT_PIN, OUTPUT);\n  WiFi.mode(WIFI_STA);\n  esp_now_init();\n  esp_now_register_recv_cb(heard);\n  esp_now_peer_info_t peer = {};\n  memcpy(peer.peer_addr, everyone, 6);\n  esp_now_add_peer(&peer);\n}\n\nvoid loop() {\n  bool pressed = digitalRead(BUTTON_PIN) == LOW;\n  if (pressed && !wasPressed) pass({esp_random(), 0});\n  wasPressed = pressed;\n\n  if (waiting) {\n    delay(random(5, 40));                   // so that not all speak at once\n    if (!isKnown(fresh.number)) pass(fresh);\n    waiting = false;\n  }\n  digitalWrite(LIGHT_PIN, millis() < lightUntil);\n  delay(10);\n}\n"
+   },
+   {
+    "uid": "hallKey",
+    "item": "generic/push-button-6mm",
+    "at": [
+     146.59,
+     22.99
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "hallR",
+    "item": "generic/resistor",
+    "at": [
+     159.29,
+     34.74
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 220
+    }
+   },
+   {
+    "uid": "hallLed",
+    "item": "generic/led-5mm",
+    "at": [
+     168.42,
+     21.8
+    ],
+    "rot": 0,
+    "props": {
+     "color": "green"
+    }
+   },
+   {
+    "uid": "cellarB",
+    "item": "generic/breadboard-400",
+    "at": [
+     0,
+     79.3
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "cellar",
+    "item": "seeed/xiao-esp32c3",
+    "at": [
+     10.71,
+     93.95
+    ],
+    "rot": 270,
+    "code": "#include <WiFi.h>\n#include <esp_now.h>\n\nconst int BUTTON_PIN = D1;\nconst int LIGHT_PIN = D3;\nconst int KEEP = 8;\n\nstruct Rumour {\n  uint32_t number;                          // every piece of news has a number of its own\n  uint8_t steps;                            // how many boards it has passed\n};\n\nuint8_t everyone[] = {0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF};\nuint32_t known[KEEP];                       // the last ones I heard\nint place = 0;\nvolatile bool waiting = false;\nRumour fresh;\nunsigned long lightUntil = 0;\nbool wasPressed = false;\n\nbool isKnown(uint32_t number) {\n  for (uint32_t one : known) if (one == number) return true;\n  return false;\n}\n\nvoid pass(Rumour r) {\n  known[place++ % KEEP] = r.number;\n  lightUntil = millis() + 600;\n  r.steps++;\n  esp_now_send(everyone, (uint8_t *)&r, sizeof(r));\n  Serial.printf(\"passed on %lu, step %d\\n\", (unsigned long)(r.number % 1000), r.steps);\n}\n\nvoid heard(const esp_now_recv_info_t *from, const uint8_t *data, int length) {\n  if (length != sizeof(Rumour) || waiting) return;\n  memcpy(&fresh, data, sizeof(fresh));\n  if (!isKnown(fresh.number)) waiting = true;\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(BUTTON_PIN, INPUT_PULLUP);\n  pinMode(LIGHT_PIN, OUTPUT);\n  WiFi.mode(WIFI_STA);\n  esp_now_init();\n  esp_now_register_recv_cb(heard);\n  esp_now_peer_info_t peer = {};\n  memcpy(peer.peer_addr, everyone, 6);\n  esp_now_add_peer(&peer);\n}\n\nvoid loop() {\n  bool pressed = digitalRead(BUTTON_PIN) == LOW;\n  if (pressed && !wasPressed) pass({esp_random(), 0});\n  wasPressed = pressed;\n\n  if (waiting) {\n    delay(random(5, 40));                   // so that not all speak at once\n    if (!isKnown(fresh.number)) pass(fresh);\n    waiting = false;\n  }\n  digitalWrite(LIGHT_PIN, millis() < lightUntil);\n  delay(10);\n}\n"
+   },
+   {
+    "uid": "cellarKey",
+    "item": "generic/push-button-6mm",
+    "at": [
+     37.59,
+     102.29
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "cellarR",
+    "item": "generic/resistor",
+    "at": [
+     50.29,
+     114.04
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 220
+    }
+   },
+   {
+    "uid": "cellarLed",
+    "item": "generic/led-5mm",
+    "at": [
+     59.42,
+     101.1
+    ],
+    "rot": 0,
+    "props": {
+     "color": "red"
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "atticB",
+     "a5"
+    ],
+    "to": [
+     "atticB",
+     "a16"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "atticB",
+     "a7"
+    ],
+    "to": [
+     "atticB",
+     "a19"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "atticB",
+     "i5"
+    ],
+    "to": [
+     "atticB",
+     "R-5"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "atticB",
+     "j14"
+    ],
+    "to": [
+     "atticB",
+     "R-14"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "atticB",
+     "a24"
+    ],
+    "to": [
+     "atticB",
+     "L-20"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "atticB",
+     "L-1"
+    ],
+    "to": [
+     "atticB",
+     "R-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "hallB",
+     "a5"
+    ],
+    "to": [
+     "hallB",
+     "a16"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "hallB",
+     "a7"
+    ],
+    "to": [
+     "hallB",
+     "a19"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "hallB",
+     "i5"
+    ],
+    "to": [
+     "hallB",
+     "R-5"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "hallB",
+     "j14"
+    ],
+    "to": [
+     "hallB",
+     "R-14"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "hallB",
+     "a24"
+    ],
+    "to": [
+     "hallB",
+     "L-20"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "hallB",
+     "L-1"
+    ],
+    "to": [
+     "hallB",
+     "R-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "cellarB",
+     "a5"
+    ],
+    "to": [
+     "cellarB",
+     "a16"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "cellarB",
+     "a7"
+    ],
+    "to": [
+     "cellarB",
+     "a19"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "cellarB",
+     "i5"
+    ],
+    "to": [
+     "cellarB",
+     "R-5"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "cellarB",
+     "j14"
+    ],
+    "to": [
+     "cellarB",
+     "R-14"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "cellarB",
+     "a24"
+    ],
+    "to": [
+     "cellarB",
+     "L-20"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w18",
+    "from": [
+     "cellarB",
+     "L-1"
+    ],
+    "to": [
+     "cellarB",
+     "R-1"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Üç kart, tek program",
+    "en": "Three boards, one program"
+   },
+   "text": {
+    "tr": "Çatı, koridor ve kiler: devreleri ve programları aynıdır. Aralarında patron yoktur, hangisine basarsan haber oradan başlar.",
+    "en": "Attic, hall and cellar have the same circuit and the same program. None of them is the boss; the news starts wherever you press."
+   },
+   "pins": [
+    [
+     "atticKey",
+     "1"
+    ],
+    [
+     "hallKey",
+     "1"
+    ],
+    [
+     "cellarKey",
+     "1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Neden aktarıyorlar?",
+    "en": "Why do they pass it on?"
+   },
+   "text": {
+    "tr": "Çatıdaki kart kilere kadar duyulmaz, ama koridordaki ikisini de duyar. Herkes duyduğunu bir kez yinelerse haber bütün evi gezer. Buna örgü ağ (mesh) denir.",
+    "en": "The attic is too far from the cellar, but the hall hears both. If everybody repeats once what they hear, the news travels through the whole house. This is called a mesh network."
+   }
+  },
+  {
+   "title": {
+    "tr": "Aynı haberi tanımak",
+    "en": "Know it when you hear it again"
+   },
+   "text": {
+    "tr": "Çatı seslenir, koridor yineler, çatı bunu yeniden duyar. Numaraya bakmasaydı o da yinelerdi ve hava birkaç saniyede dolardı. Bu yüzden her kart son 8 numarayı aklında tutar.",
+    "en": "The attic calls, the hall repeats, and the attic hears it again. Without looking at the number it would repeat it too, and the air would be full within seconds. So every board remembers the last 8 numbers."
+   }
+  },
+  {
+   "title": {
+    "tr": "Dene",
+    "en": "Try it"
+   },
+   "text": {
+    "tr": "Bir düğmeye bas ve seri ekranda adımlara bak: ilk kart 1, ötekiler 2 ya da 3 yazar. Masada herkes birbirini duyar; evde kartları uzaklaştırınca aradaki kart gerçekten gerekir.",
+    "en": "Press a button and look at the steps in the serial monitor: the first board prints 1, the others 2 or 3. On a desk all of them hear each other; carry them apart in your house and the one in between is really needed."
+   }
+  }
+ ],
+ "code": {
+  "tr": "#include <WiFi.h>\n#include <esp_now.h>\n\nconst int BUTTON_PIN = D1;\nconst int LIGHT_PIN = D3;\nconst int KEEP = 8;\n\nstruct Rumour {\n  uint32_t number;                          // her haberin kendi numarası\n  uint8_t steps;                            // kaç karttan geçti\n};\n\nuint8_t everyone[] = {0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF};\nuint32_t known[KEEP];                       // son duyduklarım\nint place = 0;\nvolatile bool waiting = false;\nRumour fresh;\nunsigned long lightUntil = 0;\nbool wasPressed = false;\n\nbool isKnown(uint32_t number) {\n  for (uint32_t one : known) if (one == number) return true;\n  return false;\n}\n\nvoid pass(Rumour r) {\n  known[place++ % KEEP] = r.number;\n  lightUntil = millis() + 600;\n  r.steps++;\n  esp_now_send(everyone, (uint8_t *)&r, sizeof(r));\n  Serial.printf(\"numara %lu geçti, adım %d\\n\", (unsigned long)(r.number % 1000), r.steps);\n}\n\nvoid heard(const esp_now_recv_info_t *from, const uint8_t *data, int length) {\n  if (length != sizeof(Rumour) || waiting) return;\n  memcpy(&fresh, data, sizeof(fresh));\n  if (!isKnown(fresh.number)) waiting = true;\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(BUTTON_PIN, INPUT_PULLUP);\n  pinMode(LIGHT_PIN, OUTPUT);\n  WiFi.mode(WIFI_STA);\n  esp_now_init();\n  esp_now_register_recv_cb(heard);\n  esp_now_peer_info_t peer = {};\n  memcpy(peer.peer_addr, everyone, 6);\n  esp_now_add_peer(&peer);\n}\n\nvoid loop() {\n  bool pressed = digitalRead(BUTTON_PIN) == LOW;\n  if (pressed && !wasPressed) pass({esp_random(), 0});\n  wasPressed = pressed;\n\n  if (waiting) {\n    delay(random(5, 40));                   // herkes aynı anda konuşmasın\n    if (!isKnown(fresh.number)) pass(fresh);\n    waiting = false;\n  }\n  digitalWrite(LIGHT_PIN, millis() < lightUntil);\n  delay(10);\n}\n",
+  "en": "#include <WiFi.h>\n#include <esp_now.h>\n\nconst int BUTTON_PIN = D1;\nconst int LIGHT_PIN = D3;\nconst int KEEP = 8;\n\nstruct Rumour {\n  uint32_t number;                          // every piece of news has a number of its own\n  uint8_t steps;                            // how many boards it has passed\n};\n\nuint8_t everyone[] = {0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF};\nuint32_t known[KEEP];                       // the last ones I heard\nint place = 0;\nvolatile bool waiting = false;\nRumour fresh;\nunsigned long lightUntil = 0;\nbool wasPressed = false;\n\nbool isKnown(uint32_t number) {\n  for (uint32_t one : known) if (one == number) return true;\n  return false;\n}\n\nvoid pass(Rumour r) {\n  known[place++ % KEEP] = r.number;\n  lightUntil = millis() + 600;\n  r.steps++;\n  esp_now_send(everyone, (uint8_t *)&r, sizeof(r));\n  Serial.printf(\"passed on %lu, step %d\\n\", (unsigned long)(r.number % 1000), r.steps);\n}\n\nvoid heard(const esp_now_recv_info_t *from, const uint8_t *data, int length) {\n  if (length != sizeof(Rumour) || waiting) return;\n  memcpy(&fresh, data, sizeof(fresh));\n  if (!isKnown(fresh.number)) waiting = true;\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(BUTTON_PIN, INPUT_PULLUP);\n  pinMode(LIGHT_PIN, OUTPUT);\n  WiFi.mode(WIFI_STA);\n  esp_now_init();\n  esp_now_register_recv_cb(heard);\n  esp_now_peer_info_t peer = {};\n  memcpy(peer.peer_addr, everyone, 6);\n  esp_now_add_peer(&peer);\n}\n\nvoid loop() {\n  bool pressed = digitalRead(BUTTON_PIN) == LOW;\n  if (pressed && !wasPressed) pass({esp_random(), 0});\n  wasPressed = pressed;\n\n  if (waiting) {\n    delay(random(5, 40));                   // so that not all speak at once\n    if (!isKnown(fresh.number)) pass(fresh);\n    waiting = false;\n  }\n  digitalWrite(LIGHT_PIN, millis() < lightUntil);\n  delay(10);\n}\n"
+ },
+ "others": {
+  "hall": "#include <WiFi.h>\n#include <esp_now.h>\n\nconst int BUTTON_PIN = D1;\nconst int LIGHT_PIN = D3;\nconst int KEEP = 8;\n\nstruct Rumour {\n  uint32_t number;                          // her haberin kendi numarası\n  uint8_t steps;                            // kaç karttan geçti\n};\n\nuint8_t everyone[] = {0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF};\nuint32_t known[KEEP];                       // son duyduklarım\nint place = 0;\nvolatile bool waiting = false;\nRumour fresh;\nunsigned long lightUntil = 0;\nbool wasPressed = false;\n\nbool isKnown(uint32_t number) {\n  for (uint32_t one : known) if (one == number) return true;\n  return false;\n}\n\nvoid pass(Rumour r) {\n  known[place++ % KEEP] = r.number;\n  lightUntil = millis() + 600;\n  r.steps++;\n  esp_now_send(everyone, (uint8_t *)&r, sizeof(r));\n  Serial.printf(\"numara %lu geçti, adım %d\\n\", (unsigned long)(r.number % 1000), r.steps);\n}\n\nvoid heard(const esp_now_recv_info_t *from, const uint8_t *data, int length) {\n  if (length != sizeof(Rumour) || waiting) return;\n  memcpy(&fresh, data, sizeof(fresh));\n  if (!isKnown(fresh.number)) waiting = true;\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(BUTTON_PIN, INPUT_PULLUP);\n  pinMode(LIGHT_PIN, OUTPUT);\n  WiFi.mode(WIFI_STA);\n  esp_now_init();\n  esp_now_register_recv_cb(heard);\n  esp_now_peer_info_t peer = {};\n  memcpy(peer.peer_addr, everyone, 6);\n  esp_now_add_peer(&peer);\n}\n\nvoid loop() {\n  bool pressed = digitalRead(BUTTON_PIN) == LOW;\n  if (pressed && !wasPressed) pass({esp_random(), 0});\n  wasPressed = pressed;\n\n  if (waiting) {\n    delay(random(5, 40));                   // herkes aynı anda konuşmasın\n    if (!isKnown(fresh.number)) pass(fresh);\n    waiting = false;\n  }\n  digitalWrite(LIGHT_PIN, millis() < lightUntil);\n  delay(10);\n}\n",
+  "cellar": "#include <WiFi.h>\n#include <esp_now.h>\n\nconst int BUTTON_PIN = D1;\nconst int LIGHT_PIN = D3;\nconst int KEEP = 8;\n\nstruct Rumour {\n  uint32_t number;                          // her haberin kendi numarası\n  uint8_t steps;                            // kaç karttan geçti\n};\n\nuint8_t everyone[] = {0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF};\nuint32_t known[KEEP];                       // son duyduklarım\nint place = 0;\nvolatile bool waiting = false;\nRumour fresh;\nunsigned long lightUntil = 0;\nbool wasPressed = false;\n\nbool isKnown(uint32_t number) {\n  for (uint32_t one : known) if (one == number) return true;\n  return false;\n}\n\nvoid pass(Rumour r) {\n  known[place++ % KEEP] = r.number;\n  lightUntil = millis() + 600;\n  r.steps++;\n  esp_now_send(everyone, (uint8_t *)&r, sizeof(r));\n  Serial.printf(\"numara %lu geçti, adım %d\\n\", (unsigned long)(r.number % 1000), r.steps);\n}\n\nvoid heard(const esp_now_recv_info_t *from, const uint8_t *data, int length) {\n  if (length != sizeof(Rumour) || waiting) return;\n  memcpy(&fresh, data, sizeof(fresh));\n  if (!isKnown(fresh.number)) waiting = true;\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(BUTTON_PIN, INPUT_PULLUP);\n  pinMode(LIGHT_PIN, OUTPUT);\n  WiFi.mode(WIFI_STA);\n  esp_now_init();\n  esp_now_register_recv_cb(heard);\n  esp_now_peer_info_t peer = {};\n  memcpy(peer.peer_addr, everyone, 6);\n  esp_now_add_peer(&peer);\n}\n\nvoid loop() {\n  bool pressed = digitalRead(BUTTON_PIN) == LOW;\n  if (pressed && !wasPressed) pass({esp_random(), 0});\n  wasPressed = pressed;\n\n  if (waiting) {\n    delay(random(5, 40));                   // herkes aynı anda konuşmasın\n    if (!isKnown(fresh.number)) pass(fresh);\n    waiting = false;\n  }\n  digitalWrite(LIGHT_PIN, millis() < lightUntil);\n  delay(10);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "On kart olsa ne değişirdi?",
+    "en": "What would change with ten boards?"
+   },
+   "answer": {
+    "tr": "Her haber için havada on mesaj dolaşırdı, çünkü herkes bir kez yineler. Az haber için sorun değil. Saniyede çok haber varsa akıllı ağlar yalnız yol üstündeki kartlara aktartır.",
+    "en": "Every piece of news would take ten messages in the air, because everybody repeats it once. For a little news that is fine. When there is a lot, smarter networks let only the boards along the way pass it on."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 1,
+   "lit": {
+    "atticLed": false,
+    "hallLed": false,
+    "cellarLed": false
+   }
+  },
+  {
+   "hold": {
+    "atticKey": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.3,
+   "said": [
+    "step 1",
+    "step 2"
+   ],
+   "lit": {
+    "atticLed": true,
+    "hallLed": true,
+    "cellarLed": true
+   }
+  },
+  {
+   "hold": {
+    "atticKey": {}
+   },
+   "run": 1.5,
+   "unsaid": "step",
+   "lit": {
+    "atticLed": false,
+    "hallLed": false,
+    "cellarLed": false
+   }
+  },
+  {
+   "hold": {
+    "cellarKey": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.3,
+   "said": "step 1",
+   "lit": {
+    "atticLed": true,
+    "hallLed": true,
+    "cellarLed": true
+   }
+  },
+  {
+   "hold": {
+    "cellarKey": {}
+   },
+   "run": 1.5,
+   "unsaid": "step",
+   "lit": {
+    "atticLed": false,
+    "hallLed": false,
+    "cellarLed": false
+   }
+  }
+ ]
+}

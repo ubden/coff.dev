@@ -1,0 +1,276 @@
+{
+ "id": "cuckoo-in-a-wav-file",
+ "order": 1147,
+ "minutes": 35,
+ "topic": "sound",
+ "level": "middle",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "WAV dosyasındaki guguk",
+  "en": "A cuckoo in a WAV file"
+ },
+ "summary": {
+  "tr": "Program hafıza kartına bir guguk sesi kaydeder ve düğmeye basınca çalar; dosyanın ilk 44 baytında sesin nasıl çalınacağı yazar.",
+  "en": "The program saves a cuckoo on a memory card and plays it when you press the button; the first 44 bytes of the file tell how to play the rest."
+ },
+ "project": {
+  "format": 1,
+  "name": "A cuckoo in a WAV file",
+  "items": [
+   {
+    "uid": "kart",
+    "item": "deneyap/deneyap-kart-1a-v2",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "amp",
+    "item": "adafruit/max98357a-breakout",
+    "at": [
+     60.035,
+     20.725
+    ],
+    "rot": 90
+   },
+   {
+    "uid": "speaker",
+    "item": "generic/speaker-8ohm",
+    "at": [
+     106.45,
+     9.25
+    ],
+    "rot": 90
+   },
+   {
+    "uid": "battery",
+    "item": "generic/battery-aaa-3",
+    "at": [
+     -21.25,
+     76.5
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "battery",
+     "+"
+    ],
+    "to": [
+     "amp",
+     "Vin"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "battery",
+     "-"
+    ],
+    "to": [
+     "amp",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "kart",
+     "GND3"
+    ],
+    "to": [
+     "amp",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "kart",
+     "D4"
+    ],
+    "to": [
+     "amp",
+     "LRC"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "kart",
+     "SCK"
+    ],
+    "to": [
+     "amp",
+     "BCLK"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "kart",
+     "MISO"
+    ],
+    "to": [
+     "amp",
+     "DIN"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "amp",
+     "SPK+"
+    ],
+    "to": [
+     "speaker",
+     "+"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "amp",
+     "SPK-"
+    ],
+    "to": [
+     "speaker",
+     "-"
+    ],
+    "color": "purple"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Kartı tak, bağla",
+    "en": "Put in the card and wire it"
+   },
+   "text": {
+    "tr": "Hafıza kartını karttaki yuvaya tak. Yuva kendi pinlerini kullanır. Yükseltece D4, SCK ve MISO yazan delikler kalır; bunlar GPIO42, 41 ve 40'tır. Piller yalnız yükselteci besler, GND'ler birleşir.",
+    "en": "Push the memory card into the slot of the board. The slot has pins of its own. The amplifier gets the holes marked D4, SCK and MISO, which are GPIO42, 41 and 40. The batteries feed only the amplifier, and the GNDs are joined."
+   },
+   "pins": [
+    [
+     "kart",
+     "D4"
+    ],
+    [
+     "kart",
+     "SCK"
+    ],
+    [
+     "kart",
+     "MISO"
+    ],
+    [
+     "kart",
+     "GND3"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Önce dosya yazılır",
+    "en": "First a file is written"
+   },
+   "text": {
+    "tr": "Kartta cuckoo.wav yoksa save onu yapar: 640 Hz'lik \"gu\" 0,3 saniye, 500 Hz'lik \"guk\" 0,5 saniye. Toplam 12800 örnek, her biri 2 bayt: 25600 bayt ses ve önünde 44 baytlık başlık.",
+    "en": "If there is no cuckoo.wav on the card, save makes one: \"cuck\" at 640 Hz for 0.3 seconds and \"oo\" at 500 Hz for 0.5 seconds. That is 12800 samples of 2 bytes each: 25600 bytes of sound, with a header of 44 bytes in front."
+   }
+  },
+  {
+   "title": {
+    "tr": "BUTON'a bas",
+    "en": "Press BUTON"
+   },
+   "text": {
+    "tr": "Kartta BUTON yazan düğmeye bas. play önce başlığı okur: saniyede 16000 örnek, örnek başına 16 bit. Yükselteci buna göre açar, sonra dosyayı 512 baytlık parçalarla hoparlöre yollar. Böylece dosya belleğe sığmayacak kadar uzun da olabilir.",
+    "en": "Press the button marked BUTON on the board. play reads the header first: 16000 samples a second, 16 bits each. It starts the amplifier with these numbers and then sends the file to the speaker in pieces of 512 bytes. That way the file can be much longer than the memory of the chip."
+   }
+  },
+  {
+   "title": {
+    "tr": "Bilgisayarda aç",
+    "en": "Open it on a computer"
+   },
+   "text": {
+    "tr": "Kartı bilgisayara takınca cuckoo.wav orada da çalar. Tersi de olur: kendi sesini tek kanallı, 16 bit WAV olarak kaydet, aynı adla karta koy ve BUTON'a bas. Kendi kaydın bundan gür olabilir, hoparlörden biraz uzakta dur.",
+    "en": "Put the card into a computer and cuckoo.wav plays there too. It works the other way round as well: save a sound of your own as a WAV file with one channel and 16 bits, give it the same name and press BUTON. Your recording may be louder than ours, so keep some distance from the speaker."
+   }
+  }
+ ],
+ "code": {
+  "tr": "#include <ESP_I2S.h>\n#include <SD.h>\n#include <SPI.h>\n\nconst int BUTTON = 0;                          // karttaki BUTON düğmesi\nconst char *NAME = \"/cuckoo.wav\";\n\nstruct Header {                                // bir WAV dosyasının ilk 44 baytı\n  char riff[4] = {'R', 'I', 'F', 'F'};\n  uint32_t rest;                               // buradan sonraki baytlar\n  char wave[8] = {'W', 'A', 'V', 'E', 'f', 'm', 't', ' '};\n  uint32_t length = 16;\n  uint16_t kind = 1, channels = 1;             // sıkıştırılmamış, tek kanal\n  uint32_t rate = 16000, bytesASecond = 32000;\n  uint16_t bytesASample = 2, bits = 16;\n  char data[4] = {'d', 'a', 't', 'a'};\n  uint32_t bytes;                              // sesin kendisi kaç bayt\n};\n\nI2SClass sound;\n\nvoid note(File &file, int hertz, int samples) {\n  int16_t piece[320];\n  for (int done = 0; done < samples; done += 320) {\n    for (int i = 0; i < 320; i++) {\n      float fades = 1 - (done + i) / (float)samples;\n      piece[i] = 9000 * fades * sinf(2 * PI * hertz * (done + i) / 16000);\n    }\n    file.write((uint8_t *)piece, sizeof(piece));\n  }\n}\n\nvoid save() {\n  File file = SD.open(NAME, FILE_WRITE);\n  Header h;\n  h.bytes = 2 * (4800 + 8000);\n  h.rest = h.bytes + sizeof(h) - 8;\n  file.write((uint8_t *)&h, sizeof(h));\n  note(file, 640, 4800);                       // 0,3 saniye\n  note(file, 500, 8000);                       // 0,5 saniye\n  file.close();\n}\n\nvoid play() {\n  File file = SD.open(NAME);\n  Header h;\n  file.read((uint8_t *)&h, sizeof(h));\n  Serial.printf(\"%u Hz, %u bit, %.1f s\\n\", h.rate, h.bits, h.bytes / (float)h.bytesASecond);\n  sound.begin(I2S_MODE_STD, h.rate, (i2s_data_bit_width_t)h.bits, I2S_SLOT_MODE_MONO);\n  uint8_t piece[512];\n  while (file.available()) sound.write(piece, file.read(piece, sizeof(piece)));\n  sound.end();\n  file.close();\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(BUTTON, INPUT_PULLUP);\n  SPI.begin(13, 14, 12, 11);                   // karttaki yuvanın pinleri\n  if (!SD.begin(11)) {\n    Serial.println(\"Kart okunamıyor\");\n    while (true) delay(1000);\n  }\n  if (!SD.exists(NAME)) save();\n  sound.setPins(41, 42, 40);                   // BCLK, LRC, DIN\n  Serial.println(\"Hazır\");\n}\n\nvoid loop() {\n  if (digitalRead(BUTTON) == LOW) play();\n  delay(10);\n}\n",
+  "en": "#include <ESP_I2S.h>\n#include <SD.h>\n#include <SPI.h>\n\nconst int BUTTON = 0;                          // the button marked BUTON on the board\nconst char *NAME = \"/cuckoo.wav\";\n\nstruct Header {                                // the first 44 bytes of a WAV file\n  char riff[4] = {'R', 'I', 'F', 'F'};\n  uint32_t rest;                               // bytes from here to the end\n  char wave[8] = {'W', 'A', 'V', 'E', 'f', 'm', 't', ' '};\n  uint32_t length = 16;\n  uint16_t kind = 1, channels = 1;             // not compressed, one channel\n  uint32_t rate = 16000, bytesASecond = 32000;\n  uint16_t bytesASample = 2, bits = 16;\n  char data[4] = {'d', 'a', 't', 'a'};\n  uint32_t bytes;                              // how many bytes the sound has\n};\n\nI2SClass sound;\n\nvoid note(File &file, int hertz, int samples) {\n  int16_t piece[320];\n  for (int done = 0; done < samples; done += 320) {\n    for (int i = 0; i < 320; i++) {\n      float fades = 1 - (done + i) / (float)samples;\n      piece[i] = 9000 * fades * sinf(2 * PI * hertz * (done + i) / 16000);\n    }\n    file.write((uint8_t *)piece, sizeof(piece));\n  }\n}\n\nvoid save() {\n  File file = SD.open(NAME, FILE_WRITE);\n  Header h;\n  h.bytes = 2 * (4800 + 8000);\n  h.rest = h.bytes + sizeof(h) - 8;\n  file.write((uint8_t *)&h, sizeof(h));\n  note(file, 640, 4800);                       // 0.3 seconds\n  note(file, 500, 8000);                       // 0.5 seconds\n  file.close();\n}\n\nvoid play() {\n  File file = SD.open(NAME);\n  Header h;\n  file.read((uint8_t *)&h, sizeof(h));\n  Serial.printf(\"%u Hz, %u bits, %.1f s\\n\", h.rate, h.bits, h.bytes / (float)h.bytesASecond);\n  sound.begin(I2S_MODE_STD, h.rate, (i2s_data_bit_width_t)h.bits, I2S_SLOT_MODE_MONO);\n  uint8_t piece[512];\n  while (file.available()) sound.write(piece, file.read(piece, sizeof(piece)));\n  sound.end();\n  file.close();\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(BUTTON, INPUT_PULLUP);\n  SPI.begin(13, 14, 12, 11);                   // the pins of the slot on the board\n  if (!SD.begin(11)) {\n    Serial.println(\"Cannot read the card\");\n    while (true) delay(1000);\n  }\n  if (!SD.exists(NAME)) save();\n  sound.setPins(41, 42, 40);                   // BCLK, LRC, DIN\n  Serial.println(\"Ready\");\n}\n\nvoid loop() {\n  if (digitalRead(BUTTON) == LOW) play();\n  delay(10);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "32 GB'lik bir karta ne kadar ses sığar?",
+    "en": "How much sound fits on a card of 32 GB?"
+   },
+   "answer": {
+    "tr": "Bir saniye 32000 bayttır. 32 milyar bayt bir milyon saniye eder, yani on bir günden fazla.",
+    "en": "One second takes 32000 bytes. 32 billion bytes are a million seconds, more than eleven days."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 1,
+   "said": "Ready",
+   "sounds": {
+    "speaker": false
+   }
+  },
+  {
+   "hold": {
+    "kart": {
+     "pressed": [
+      "GPIO0"
+     ]
+    }
+   },
+   "run": 0.2,
+   "said": "16000 Hz, 16 bits, 0.8 s",
+   "sounds": {
+    "speaker": [
+     627,
+     653
+    ]
+   }
+  },
+  {
+   "hold": {
+    "kart": {}
+   },
+   "run": 0.3,
+   "sounds": {
+    "speaker": [
+     490,
+     510
+    ]
+   }
+  },
+  {
+   "run": 1,
+   "sounds": {
+    "speaker": false
+   }
+  }
+ ]
+}

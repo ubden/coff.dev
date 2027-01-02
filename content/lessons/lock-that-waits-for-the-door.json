@@ -1,0 +1,830 @@
+{
+ "id": "lock-that-waits-for-the-door",
+ "order": 1212,
+ "minutes": 55,
+ "topic": "motors",
+ "level": "advanced",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Kapıyı bekleyen kilit",
+  "en": "A lock that waits for the door"
+ },
+ "summary": {
+  "tr": "Kilit süreye göre değil kapıya göre kapanır ve çıkış düğmesi, program donmuş olsa bile kapıyı açar.",
+  "en": "The lock follows the door and not a clock, and the exit button opens it even when the program hangs."
+ },
+ "project": {
+  "format": 1,
+  "name": "A lock that waits for the door",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     56,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "esp",
+    "item": "espressif/esp32-s3-devkitc-1",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "exit",
+    "item": "generic/push-button-6mm",
+    "at": [
+     68.19,
+     22.99
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     78.35,
+     37.28
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 330
+    }
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     88.51,
+     32.2
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 10000
+    }
+   },
+   {
+    "uid": "door",
+    "item": "generic/reed-switch",
+    "at": [
+     83.73,
+     16.86
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "buzzer",
+    "item": "generic/buzzer-passive",
+    "at": [
+     117.25,
+     13.96
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r3",
+    "item": "generic/resistor",
+    "at": [
+     108.83,
+     37.28
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 150
+    }
+   },
+   {
+    "uid": "reader",
+    "item": "generic/rfid-rc522",
+    "at": [
+     -27.3,
+     103.96
+    ],
+    "rot": 90
+   },
+   {
+    "uid": "driver",
+    "item": "generic/lr7843-mosfet-module",
+    "at": [
+     166,
+     19.15
+    ],
+    "rot": 180
+   },
+   {
+    "uid": "bolt",
+    "item": "generic/door-lock-12v",
+    "at": [
+     264,
+     -46.85
+    ],
+    "rot": 90
+   },
+   {
+    "uid": "diode",
+    "item": "vishay/1n4007",
+    "at": [
+     210.87,
+     25.6
+    ],
+    "rot": 90
+   },
+   {
+    "uid": "power",
+    "item": "mean-well/gst25a12-p1j",
+    "at": [
+     59,
+     84.3
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "esp",
+     "3V3_1"
+    ],
+    "to": [
+     "bb",
+     "R+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "esp",
+     "GND4"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "L-25"
+    ],
+    "to": [
+     "bb",
+     "R-25"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "R+25"
+    ],
+    "to": [
+     "bb",
+     "L+25"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "j4"
+    ],
+    "to": [
+     "bb",
+     "R+3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "esp",
+     "GPIO4"
+    ],
+    "to": [
+     "bb",
+     "c8"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "c12"
+    ],
+    "to": [
+     "bb",
+     "c6"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "a12"
+    ],
+    "to": [
+     "driver",
+     "PWM"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "a16"
+    ],
+    "to": [
+     "esp",
+     "GPIO5"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "esp",
+     "GPIO6"
+    ],
+    "to": [
+     "bb",
+     "g10"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "j18"
+    ],
+    "to": [
+     "bb",
+     "R-15"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "esp",
+     "GPIO7"
+    ],
+    "to": [
+     "bb",
+     "a20"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "a27"
+    ],
+    "to": [
+     "bb",
+     "L-22"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "driver",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "R-24"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "power",
+     "+"
+    ],
+    "to": [
+     "driver",
+     "+"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "power",
+     "-"
+    ],
+    "to": [
+     "driver",
+     "-"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "driver",
+     "+"
+    ],
+    "to": [
+     "diode",
+     "K"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w18",
+    "from": [
+     "diode",
+     "K"
+    ],
+    "to": [
+     "bolt",
+     "+"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w19",
+    "from": [
+     "driver",
+     "LOAD"
+    ],
+    "to": [
+     "diode",
+     "A"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w20",
+    "from": [
+     "diode",
+     "A"
+    ],
+    "to": [
+     "bolt",
+     "-"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w21",
+    "from": [
+     "esp",
+     "GPIO10"
+    ],
+    "to": [
+     "reader",
+     "SDA"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w22",
+    "from": [
+     "esp",
+     "GPIO12"
+    ],
+    "to": [
+     "reader",
+     "SCK"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w23",
+    "from": [
+     "esp",
+     "GPIO11"
+    ],
+    "to": [
+     "reader",
+     "MOSI"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w24",
+    "from": [
+     "esp",
+     "GPIO13"
+    ],
+    "to": [
+     "reader",
+     "MISO"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w25",
+    "from": [
+     "esp",
+     "GPIO14"
+    ],
+    "to": [
+     "reader",
+     "RST"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w26",
+    "from": [
+     "reader",
+     "3.3V"
+    ],
+    "to": [
+     "bb",
+     "L+18"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w27",
+    "from": [
+     "reader",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "L-13"
+    ],
+    "color": "black"
+   }
+  ],
+  "scene": {
+   "place": "door"
+  }
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Kilidin kendi gücü",
+    "en": "Power for the lock"
+   },
+   "text": {
+    "tr": "Kilidin bobini 12 V'ta 0,9 A çeker. Bu akımı 12 V adaptör verir, LR7843 modülü açıp kapatır. Diyot, bobin bırakılırken doğan yüksek gerilimi yutar.",
+    "en": "The coil of the lock draws 0.9 A at 12 V. The 12 V adapter gives it and the LR7843 module switches it. The diode swallows the high voltage that a coil makes when it is let go."
+   },
+   "pins": [
+    [
+     "bolt",
+     "+"
+    ],
+    [
+     "bolt",
+     "-"
+    ],
+    [
+     "diode",
+     "K"
+    ],
+    [
+     "diode",
+     "A"
+    ],
+    [
+     "driver",
+     "LOAD"
+    ],
+    [
+     "power",
+     "+"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Kartı tanı",
+    "en": "Know the card"
+   },
+   "text": {
+    "tr": "RC522 kartın numarasını okur ve 3,3 V ile çalışır. Kendi kartının numarası seri ekranda görünür; onu programdaki OWNER satırına yaz.",
+    "en": "The RC522 reads the number of a card and runs on 3.3 V. The number of your own card appears in the serial window; write it into the line OWNER of the program."
+   },
+   "pins": [
+    [
+     "reader",
+     "SDA"
+    ],
+    [
+     "reader",
+     "SCK"
+    ],
+    [
+     "reader",
+     "MOSI"
+    ],
+    [
+     "reader",
+     "MISO"
+    ],
+    [
+     "reader",
+     "RST"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Kapı kilide haber verir",
+    "en": "The door tells the lock"
+   },
+   "text": {
+    "tr": "Yalnız süreye bakan kilit ya sen kapıya varmadan kapanır ya da kapı arkandan açık kalır. Bu kilit, kapı açılınca bobini bırakır: dil yaylıdır, kapı kapanırken kendiliğinden yerine oturur. Kimse açmazsa 5 saniyede kilitlenir.",
+    "en": "A lock that only counts seconds shuts before you reach the door, or stays open behind you. This one lets go of its coil as soon as the door opens: the bolt has a spring and snaps in when the door falls shut. If nobody opens, it locks after 5 seconds."
+   },
+   "pins": [
+    [
+     "door",
+     "1"
+    ],
+    [
+     "door",
+     "2"
+    ],
+    [
+     "esp",
+     "GPIO6"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Programa güvenme",
+    "en": "Do not trust the program"
+   },
+   "text": {
+    "tr": "Çıkış düğmesi 3,3 V'u doğrudan MOSFET modülünün girişine verir. Program donup GPIO4'ü 0'da tutsa bile 330 Ω düğmeye karşı koyamaz ve kapı açılır. Yangında dışarı çıkmak hiçbir programa bağlı olmamalı.",
+    "en": "The exit button brings 3.3 V straight to the input of the MOSFET module. Even if the program hangs and holds GPIO4 at 0, the 330 Ω cannot fight the button and the door opens. Getting out in a fire must not depend on any program."
+   },
+   "pins": [
+    [
+     "exit",
+     "2"
+    ],
+    [
+     "exit",
+     "3"
+    ],
+    [
+     "r1",
+     "1"
+    ],
+    [
+     "r1",
+     "2"
+    ],
+    [
+     "driver",
+     "PWM"
+    ],
+    [
+     "esp",
+     "GPIO4"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Program da düğmeyi görür",
+    "en": "The program sees the button too"
+   },
+   "text": {
+    "tr": "GPIO5 aynı noktayı 10 kΩ üstünden okur. Kendi çıkışı 0 iken orada 3 V varsa biri düğmeye basmıştır: program kilidi kapıya varana kadar açık tutar.",
+    "en": "GPIO5 reads the same point through 10 kΩ. If there are 3 V while its own output is 0, somebody presses the button, and the program keeps the lock open until that person is at the door."
+   },
+   "pins": [
+    [
+     "r2",
+     "1"
+    ],
+    [
+     "r2",
+     "2"
+    ],
+    [
+     "esp",
+     "GPIO5"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <SPI.h>\n#include <MFRC522.h>\n\nconst int COIL = 4, EXIT = 5, DOOR = 6, BUZZER = 7;\nconst unsigned long OPEN_TIME = 5000;     // ms, bobin en çok bu kadar çeker, yoksa ısınır\nconst unsigned long TOO_LONG = 8000;      // ms, kapı açık unutuldu\nconst byte OWNER[] = {0xDE, 0xAD, 0xBE, 0xEF};\n\nenum State { LOCKED, FREE, DOOR_OPEN };\nState state = LOCKED;\nunsigned long since = 0;\nMFRC522 reader(10, 14);                   // SDA, RST\n\nvoid enter(State next, const char* words) {\n  state = next;\n  since = millis();\n  digitalWrite(COIL, next == FREE);\n  noTone(BUZZER);\n  Serial.println(words);\n}\n\nbool ownerShowsCard() {\n  if (!reader.PICC_IsNewCardPresent() || !reader.PICC_ReadCardSerial()) return false;\n  Serial.print(\"Kart:\");\n  for (int i = 0; i < reader.uid.size; i++) Serial.printf(\" %02X\", reader.uid.uidByte[i]);\n  Serial.println();\n  bool same = memcmp(reader.uid.uidByte, OWNER, sizeof(OWNER)) == 0;\n  reader.PICC_HaltA();\n  return same;\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(COIL, OUTPUT);\n  pinMode(EXIT, INPUT);\n  pinMode(DOOR, INPUT_PULLUP);\n  SPI.begin(12, 13, 11, 10);              // SCK, MISO, MOSI, SS\n  reader.PCD_Init();\n}\n\nvoid loop() {\n  bool open = digitalRead(DOOR) == HIGH;  // mıknatıs uzakta\n  unsigned long here = millis() - since;\n\n  switch (state) {\n    case LOCKED:\n      if (open) enter(DOOR_OPEN, \"Kapı açıldı\");\n      else if (digitalRead(EXIT) == HIGH) enter(FREE, \"Biri çıkıyor\");\n      else if (ownerShowsCard()) enter(FREE, \"Hoş geldin\");\n      break;\n    case FREE:\n      if (open) enter(DOOR_OPEN, \"Kapı açıldı\");\n      else if (here > OPEN_TIME) enter(LOCKED, \"Kimse açmadı, kilitlendi\");\n      break;\n    case DOOR_OPEN:\n      if (!open) enter(LOCKED, \"Kapandı ve kilitlendi\");\n      else if (here > TOO_LONG) tone(BUZZER, here / 250 % 2 ? 1500 : 1000);\n      break;\n  }\n  delay(20);\n}\n",
+  "en": "#include <SPI.h>\n#include <MFRC522.h>\n\nconst int COIL = 4, EXIT = 5, DOOR = 6, BUZZER = 7;\nconst unsigned long OPEN_TIME = 5000;     // ms, the coil pulls no longer, or it gets hot\nconst unsigned long TOO_LONG = 8000;      // ms, somebody forgot the door\nconst byte OWNER[] = {0xDE, 0xAD, 0xBE, 0xEF};\n\nenum State { LOCKED, FREE, DOOR_OPEN };\nState state = LOCKED;\nunsigned long since = 0;\nMFRC522 reader(10, 14);                   // SDA, RST\n\nvoid enter(State next, const char* words) {\n  state = next;\n  since = millis();\n  digitalWrite(COIL, next == FREE);\n  noTone(BUZZER);\n  Serial.println(words);\n}\n\nbool ownerShowsCard() {\n  if (!reader.PICC_IsNewCardPresent() || !reader.PICC_ReadCardSerial()) return false;\n  Serial.print(\"Card:\");\n  for (int i = 0; i < reader.uid.size; i++) Serial.printf(\" %02X\", reader.uid.uidByte[i]);\n  Serial.println();\n  bool same = memcmp(reader.uid.uidByte, OWNER, sizeof(OWNER)) == 0;\n  reader.PICC_HaltA();\n  return same;\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(COIL, OUTPUT);\n  pinMode(EXIT, INPUT);\n  pinMode(DOOR, INPUT_PULLUP);\n  SPI.begin(12, 13, 11, 10);              // SCK, MISO, MOSI, SS\n  reader.PCD_Init();\n}\n\nvoid loop() {\n  bool open = digitalRead(DOOR) == HIGH;  // the magnet is far away\n  unsigned long here = millis() - since;\n\n  switch (state) {\n    case LOCKED:\n      if (open) enter(DOOR_OPEN, \"The door is open\");\n      else if (digitalRead(EXIT) == HIGH) enter(FREE, \"Somebody goes out\");\n      else if (ownerShowsCard()) enter(FREE, \"Welcome\");\n      break;\n    case FREE:\n      if (open) enter(DOOR_OPEN, \"The door is open\");\n      else if (here > OPEN_TIME) enter(LOCKED, \"Nobody opened it, locked again\");\n      break;\n    case DOOR_OPEN:\n      if (!open) enter(LOCKED, \"Shut and locked\");\n      else if (here > TOO_LONG) tone(BUZZER, here / 250 % 2 ? 1500 : 1000);\n      break;\n  }\n  delay(20);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Elektrik kesilince bu kapı açık mı kalır, kilitli mi?",
+    "en": "Is this door open or locked in a power cut?"
+   },
+   "answer": {
+    "tr": "Kilitli kalır: dil yayla çıkar, bobin onu elektrikle çeker. Evi korur ama içeriden açılması da gerekir; gerçek kapılarda bunu içerideki kol yapar. Kaçış kapılarında tersi kullanılır: akım kesilince açılan kilit.",
+    "en": "It stays locked: a spring pushes the bolt out and the coil needs current to pull it in. That protects the house, but people inside must still get out, so real doors have a handle there. Escape doors use the opposite kind, a lock that opens when the current is gone."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "door": {
+     "closed": [
+      0
+     ]
+    },
+    "reader": {
+     "sense": {
+      "card": 0
+     }
+    }
+   },
+   "run": 0.6,
+   "pulled": {
+    "bolt": false
+   }
+  },
+  {
+   "hold": {
+    "reader": {
+     "sense": {
+      "card": 1
+     }
+    }
+   },
+   "run": 0.4,
+   "said": [
+    "Card: DE AD BE EF",
+    "Welcome"
+   ],
+   "pulled": {
+    "bolt": true
+   },
+   "milliamps": {
+    "bolt.+": [
+     800,
+     920
+    ]
+   }
+  },
+  {
+   "hold": {
+    "reader": {
+     "sense": {
+      "card": 0
+     }
+    },
+    "door": {}
+   },
+   "run": 0.4,
+   "said": "The door is open",
+   "pulled": {
+    "bolt": false
+   }
+  },
+  {
+   "hold": {
+    "door": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.4,
+   "said": "Shut and locked",
+   "pulled": {
+    "bolt": false
+   }
+  },
+  {
+   "hold": {
+    "reader": {
+     "sense": {
+      "card": 1
+     }
+    }
+   },
+   "run": 0.4,
+   "said": "Welcome",
+   "pulled": {
+    "bolt": true
+   }
+  },
+  {
+   "hold": {
+    "reader": {
+     "sense": {
+      "card": 0
+     }
+    }
+   },
+   "run": 5.2,
+   "said": "Nobody opened it",
+   "pulled": {
+    "bolt": false
+   }
+  },
+  {
+   "hold": {
+    "exit": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.3,
+   "said": "Somebody goes out",
+   "pulled": {
+    "bolt": true
+   }
+  },
+  {
+   "hold": {
+    "exit": {}
+   },
+   "run": 1,
+   "pulled": {
+    "bolt": true
+   }
+  },
+  {
+   "hold": {
+    "door": {}
+   },
+   "run": 9,
+   "said": "The door is open",
+   "sounds": {
+    "buzzer": [
+     900,
+     1600
+    ]
+   }
+  },
+  {
+   "hold": {
+    "door": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.4,
+   "said": "Shut and locked",
+   "sounds": {
+    "buzzer": false
+   }
+  },
+  {
+   "hold": {
+    "esp": {
+     "stopped": true
+    }
+   },
+   "run": 0.3,
+   "pulled": {
+    "bolt": false
+   }
+  },
+  {
+   "hold": {
+    "exit": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.3,
+   "pulled": {
+    "bolt": true
+   }
+  },
+  {
+   "hold": {
+    "exit": {}
+   },
+   "run": 0.3,
+   "pulled": {
+    "bolt": false
+   }
+  }
+ ]
+}

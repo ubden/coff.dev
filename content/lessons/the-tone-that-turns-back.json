@@ -1,0 +1,356 @@
+{
+ "id": "the-tone-that-turns-back",
+ "order": 1142,
+ "minutes": 25,
+ "topic": "sound",
+ "level": "middle",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Geri dönen ses",
+  "en": "The tone that turns back"
+ },
+ "summary": {
+  "tr": "Her basışta daha tiz bir ses iste: 4000 Hz'den sonra ses tizleşmez, geri iner. Saniyede 8000 sayı ancak bu kadarını anlatabilir.",
+  "en": "Ask for a higher tone with every press: after 4000 Hz it does not climb any more but comes back down, because 8000 numbers a second cannot tell more."
+ },
+ "project": {
+  "format": 1,
+  "name": "The tone that turns back",
+  "items": [
+   {
+    "uid": "esp",
+    "item": "espressif/esp32-c3-devkitm-1",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "amp",
+    "item": "adafruit/max98357a-breakout",
+    "at": [
+     60.035,
+     15.095
+    ],
+    "rot": 90
+   },
+   {
+    "uid": "speaker",
+    "item": "generic/speaker-8ohm",
+    "at": [
+     106.45,
+     3.62
+    ],
+    "rot": 90
+   },
+   {
+    "uid": "battery",
+    "item": "generic/battery-aa-3",
+    "at": [
+     -24.05,
+     59.24
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "battery",
+     "+"
+    ],
+    "to": [
+     "amp",
+     "Vin"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "battery",
+     "-"
+    ],
+    "to": [
+     "amp",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "esp",
+     "GND8"
+    ],
+    "to": [
+     "amp",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "esp",
+     "GPIO7"
+    ],
+    "to": [
+     "amp",
+     "LRC"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "esp",
+     "GPIO6"
+    ],
+    "to": [
+     "amp",
+     "BCLK"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "esp",
+     "GPIO5"
+    ],
+    "to": [
+     "amp",
+     "DIN"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "amp",
+     "SPK+"
+    ],
+    "to": [
+     "speaker",
+     "+"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "amp",
+     "SPK-"
+    ],
+    "to": [
+     "speaker",
+     "-"
+    ],
+    "color": "purple"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Bağla",
+    "en": "Wire it up"
+   },
+   "text": {
+    "tr": "Yükseltecin üç veri teli GPIO5, 6 ve 7'ye, GND'si hem kartın GND'sine hem pilin eksisine gider. Pil yalnız yükselteci besler; kart USB'den beslenir.",
+    "en": "The three data wires of the amplifier go to GPIO5, 6 and 7, and its GND goes to GND of the board and to the minus of the batteries. The batteries feed only the amplifier; the board is fed over USB."
+   },
+   "pins": [
+    [
+     "amp",
+     "DIN"
+    ],
+    [
+     "amp",
+     "BCLK"
+    ],
+    [
+     "amp",
+     "LRC"
+    ],
+    [
+     "amp",
+     "GND"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "BOOT'a bas, dinle",
+    "en": "Press BOOT and listen"
+   },
+   "text": {
+    "tr": "Ses 1000 Hz ile başlar. Her basışta program sıradaki sesi ister ve istediğini yazar. 2000 daha tizdir, 4000'de ses kaybolur. 6000 istersin ama 2000'i duyarsın, 7000 istersin ve yine ilk sesi duyarsın.",
+    "en": "It begins with 1000 Hz. At every press the program asks for the next tone and prints what it asks for. 2000 sounds higher, and at 4000 the sound is gone. You ask for 6000 and hear 2000; you ask for 7000 and hear the very first tone again."
+   }
+  },
+  {
+   "title": {
+    "tr": "Aynı sayılar çıkar",
+    "en": "The numbers are the same"
+   },
+   "text": {
+    "tr": "Saniyede 8000 örnek çalınıyor. 1000 Hz'de bir dalgaya 8 örnek düşer. 7000 Hz'de dalga iki örnek arasında neredeyse bir tam tur atar; örnekler 1000 Hz'in örnekleriyle aynı olur, yalnız baş aşağı durur. Yükselteç farkı göremez.",
+    "en": "8000 samples are played in a second. At 1000 Hz one wave gets 8 of them. At 7000 Hz the wave makes almost a whole turn between two samples; the samples are then the same as those of 1000 Hz, only turned upside down. The amplifier cannot see a difference."
+   }
+  },
+  {
+   "title": {
+    "tr": "Yarısından fazlası olmaz",
+    "en": "Never more than half"
+   },
+   "text": {
+    "tr": "Bir sesi sayıyla anlatmak için her dalgaya ikiden fazla örnek düşmelidir: saniyede 8000 örnek 4000 Hz'in altındaki seslere yeter. Tam 4000'de örnekler dalganın hep sıfırdan geçtiği ana düşer ve hoparlör susar. Geri dönen bu sese örtüşme denir.",
+    "en": "To tell a tone in numbers you need more than two samples for each wave: 8000 a second are enough for tones below 4000 Hz. At exactly 4000 every sample falls on a moment when the wave crosses zero, and the speaker is silent. A tone that comes back like this is called an alias."
+   }
+  }
+ ],
+ "code": {
+  "tr": "#include <ESP_I2S.h>\n\nconst int RATE = 8000;         // saniyede çalınan örnek\nconst int LOUD = 6000;\nconst int TONES[] = {1000, 2000, 4000, 6000, 7000};\nconst int BUTTON = 9;          // karttaki BOOT düğmesi\n\nI2SClass sound;\nint place = 0;                 // sıradaki ses\nint16_t piece[80];             // saniyenin yüzde biri\n\nvoid fill() {\n  for (int i = 0; i < 80; i++) piece[i] = LOUD * sin(2 * PI * TONES[place] * i / RATE);\n  Serial.printf(\"İstenen %d Hz\\n\", TONES[place]);\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(BUTTON, INPUT_PULLUP);\n  sound.setPins(6, 7, 5);      // BCLK, LRC, DIN\n  sound.begin(I2S_MODE_STD, RATE, I2S_DATA_BIT_WIDTH_16BIT, I2S_SLOT_MODE_MONO);\n  fill();\n}\n\nvoid loop() {\n  static bool before = false;\n  bool pressed = digitalRead(BUTTON) == LOW;\n  if (pressed && !before) {\n    place = (place + 1) % 5;\n    fill();\n  }\n  before = pressed;\n  sound.write((uint8_t *)piece, sizeof(piece));\n}\n",
+  "en": "#include <ESP_I2S.h>\n\nconst int RATE = 8000;         // samples played in a second\nconst int LOUD = 6000;\nconst int TONES[] = {1000, 2000, 4000, 6000, 7000};\nconst int BUTTON = 9;          // the BOOT button on the board\n\nI2SClass sound;\nint place = 0;                 // the tone whose turn it is\nint16_t piece[80];             // a hundredth of a second\n\nvoid fill() {\n  for (int i = 0; i < 80; i++) piece[i] = LOUD * sin(2 * PI * TONES[place] * i / RATE);\n  Serial.printf(\"Asked for %d Hz\\n\", TONES[place]);\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(BUTTON, INPUT_PULLUP);\n  sound.setPins(6, 7, 5);      // BCLK, LRC, DIN\n  sound.begin(I2S_MODE_STD, RATE, I2S_DATA_BIT_WIDTH_16BIT, I2S_SLOT_MODE_MONO);\n  fill();\n}\n\nvoid loop() {\n  static bool before = false;\n  bool pressed = digitalRead(BUTTON) == LOW;\n  if (pressed && !before) {\n    place = (place + 1) % 5;\n    fill();\n  }\n  before = pressed;\n  sound.write((uint8_t *)piece, sizeof(piece));\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "CD'de neden saniyede 44100 örnek var?",
+    "en": "Why does a CD have 44100 samples a second?"
+   },
+   "answer": {
+    "tr": "Genç bir kulak 20000 Hz'e kadar duyar. Bunun için 40000'den fazla örnek gerekir; 44100 biraz da pay bırakır.",
+    "en": "Young ears hear up to 20000 Hz. That takes more than 40000 samples; 44100 leaves a little room."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.5,
+   "said": "Asked for 1000 Hz",
+   "sounds": {
+    "speaker": [
+     990,
+     1010
+    ]
+   }
+  },
+  {
+   "hold": {
+    "esp": {
+     "pressed": [
+      "GPIO9"
+     ]
+    }
+   },
+   "run": 0.05,
+   "said": "Asked for 2000 Hz"
+  },
+  {
+   "hold": {
+    "esp": {}
+   },
+   "run": 0.35,
+   "sounds": {
+    "speaker": [
+     1980,
+     2020
+    ]
+   }
+  },
+  {
+   "hold": {
+    "esp": {
+     "pressed": [
+      "GPIO9"
+     ]
+    }
+   },
+   "run": 0.05,
+   "said": "Asked for 4000 Hz"
+  },
+  {
+   "hold": {
+    "esp": {}
+   },
+   "run": 0.35,
+   "sounds": {
+    "speaker": false
+   }
+  },
+  {
+   "hold": {
+    "esp": {
+     "pressed": [
+      "GPIO9"
+     ]
+    }
+   },
+   "run": 0.05,
+   "said": "Asked for 6000 Hz"
+  },
+  {
+   "hold": {
+    "esp": {}
+   },
+   "run": 0.35,
+   "sounds": {
+    "speaker": [
+     1980,
+     2020
+    ]
+   }
+  },
+  {
+   "hold": {
+    "esp": {
+     "pressed": [
+      "GPIO9"
+     ]
+    }
+   },
+   "run": 0.05,
+   "said": "Asked for 7000 Hz"
+  },
+  {
+   "hold": {
+    "esp": {}
+   },
+   "run": 0.35,
+   "sounds": {
+    "speaker": [
+     990,
+     1010
+    ]
+   }
+  },
+  {
+   "hold": {
+    "esp": {
+     "pressed": [
+      "GPIO9"
+     ]
+    }
+   },
+   "run": 0.05,
+   "said": "Asked for 1000 Hz"
+  },
+  {
+   "hold": {
+    "esp": {}
+   },
+   "run": 0.35,
+   "sounds": {
+    "speaker": [
+     990,
+     1010
+    ]
+   }
+  }
+ ]
+}

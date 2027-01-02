@@ -1,0 +1,327 @@
+{
+ "id": "open-sesame",
+ "order": 1176,
+ "minutes": 30,
+ "topic": "motors",
+ "level": "middle",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Açıl susam açıl",
+  "en": "Open sesame"
+ },
+ "summary": {
+  "tr": "Yüksek sesle söyleyince bir servo kartondan kapıyı açar, üç saniye sonra kapatır ve kendi gürültüsünü unutur.",
+  "en": "Say it loudly and a servo opens a cardboard door, shuts it three seconds later and forgets its own noise."
+ },
+ "project": {
+  "format": 1,
+  "name": "Open sesame",
+  "items": [
+   {
+    "uid": "board",
+    "item": "bbc/microbit-v2",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "door",
+    "item": "towerpro/sg90",
+    "at": [
+     85.6,
+     -23
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "battery",
+    "item": "generic/battery-aa-4",
+    "at": [
+     -26.95,
+     64
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "board",
+     "P0"
+    ],
+    "to": [
+     "door",
+     "Signal"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "battery",
+     "+"
+    ],
+    "to": [
+     "door",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "battery",
+     "-"
+    ],
+    "to": [
+     "door",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "board",
+     "GND"
+    ],
+    "to": [
+     "battery",
+     "-"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Servonun kendi pili",
+    "en": "A battery for the servo"
+   },
+   "text": {
+    "tr": "SG90 dönerken yüzlerce miliamper çekebilir ve 4,8 ile 6 V ister. 3V halkası bunu veremez, servoyu dört AA pil besler. Kırmızı kabloyu karta bağlama.",
+    "en": "A turning SG90 can take hundreds of milliamps and wants 4.8 to 6 V. The ring 3V cannot give that, so four AA cells feed the servo. Do not connect the red wire to the board."
+   },
+   "pins": [
+    [
+     "battery",
+     "+"
+    ],
+    [
+     "battery",
+     "-"
+    ],
+    [
+     "door",
+     "VCC"
+    ],
+    [
+     "door",
+     "GND"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Ortak GND",
+    "en": "A shared GND"
+   },
+   "text": {
+    "tr": "0 halkası servoya nereye döneceğini söyler. Servo bu sinyali ancak kartın GND'si ile pilin eksi ucu birleşince anlar. Sinyal telinden neredeyse hiç akım geçmez.",
+    "en": "Ring 0 tells the servo where to turn. The servo only understands this signal when GND of the board is joined to the minus of the battery. Almost no current flows through the signal wire."
+   },
+   "pins": [
+    [
+     "board",
+     "P0"
+    ],
+    [
+     "door",
+     "Signal"
+    ],
+    [
+     "board",
+     "GND"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Darbe açıyı söyler",
+    "en": "The pulse tells the angle"
+   },
+   "text": {
+    "tr": "Kart her 20 milisaniyede bir kısa darbe yollar. 1 milisaniyelik darbede kapı kapalıdır, 2 milisaniyelikte çeyrek tur açılır. write_analog 1023 basamaklıdır: 1023 x 1 / 20 = 51, 2 milisaniye 102 eder.",
+    "en": "The board sends a short pulse every 20 milliseconds. A pulse of 1 millisecond shuts the door, 2 milliseconds open it by a quarter turn. write_analog has 1023 steps: 1023 x 1 / 20 = 51, and 2 milliseconds are 102."
+   },
+   "pins": [
+    [
+     "door",
+     "Signal"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Sözü mü anlıyor?",
+    "en": "Does it know the word?"
+   },
+   "text": {
+    "tr": "Hayır, yalnız ses düzeyini ölçer: \"Açıl susam\" da \"Patates\" de açar. Servo çalışırken kendisi de gürültü yapar; was_event() ile o gürültüyü okuyup atıyoruz, yoksa kapı kendi sesine yine açılırdı.",
+    "en": "No, it only measures how loud it is: \"Open sesame\" works, and so does \"Potato\". The servo makes a noise of its own, too. We read that away with was_event(), or the door would open again at its own sound."
+   },
+   "pins": [
+    [
+     "board",
+     "P0"
+    ]
+   ]
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "from microbit import *\n\nCLOSED = 51\nOPEN = 102\n\npin0.set_analog_period(20)\npin0.write_analog(CLOSED)\nmicrophone.set_threshold(SoundEvent.LOUD, 180)\ndisplay.show(Image.NO)\n\nwhile True:\n    if microphone.was_event(SoundEvent.LOUD):\n        display.show(Image.YES)\n        pin0.write_analog(OPEN)\n        sleep(3000)\n        display.show(Image.NO)\n        pin0.write_analog(CLOSED)\n        sleep(700)\n        microphone.was_event(SoundEvent.LOUD)  # servonun gürültüsünü unut\n    sleep(50)\n",
+  "en": "from microbit import *\n\nCLOSED = 51\nOPEN = 102\n\npin0.set_analog_period(20)\npin0.write_analog(CLOSED)\nmicrophone.set_threshold(SoundEvent.LOUD, 180)\ndisplay.show(Image.NO)\n\nwhile True:\n    if microphone.was_event(SoundEvent.LOUD):\n        display.show(Image.YES)\n        pin0.write_analog(OPEN)\n        sleep(3000)\n        display.show(Image.NO)\n        pin0.write_analog(CLOSED)\n        sleep(700)\n        microphone.was_event(SoundEvent.LOUD)  # forget the noise of the servo\n    sleep(50)\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Kapıyı yalnız iki kez bağırınca nasıl açtırırsın?",
+    "en": "How could you make it open only after two shouts?"
+   },
+   "answer": {
+    "tr": "İlk sesten sonra kapıyı açma; 300 milisaniye bekle, eski olayı sil ve bir saniye içinde ikinci bir LOUD gelirse aç. Tek bir kapı çarpması artık işe yaramaz.",
+    "en": "Do not open at the first sound; wait 300 milliseconds, clear the old event and open if a second LOUD comes within a second. A single slamming door no longer works."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "board": {
+     "sense": {
+      "loudness": 10
+     }
+    }
+   },
+   "run": 1,
+   "degrees": {
+    "door": [
+     44,
+     50
+    ]
+   },
+   "lit": {
+    "board.0,0": true
+   }
+  },
+  {
+   "hold": {
+    "board": {
+     "sense": {
+      "loudness": 50
+     }
+    }
+   },
+   "run": 0.5,
+   "degrees": {
+    "door": [
+     44,
+     50
+    ]
+   }
+  },
+  {
+   "hold": {
+    "board": {
+     "sense": {
+      "loudness": 90
+     }
+    }
+   },
+   "run": 0.4
+  },
+  {
+   "hold": {
+    "board": {
+     "sense": {
+      "loudness": 10
+     }
+    }
+   },
+   "run": 1,
+   "degrees": {
+    "door": [
+     138,
+     146
+    ]
+   },
+   "lit": {
+    "board.0,0": false,
+    "board.1,4": true
+   }
+  },
+  {
+   "run": 1.8
+  },
+  {
+   "hold": {
+    "board": {
+     "sense": {
+      "loudness": 85
+     }
+    }
+   },
+   "run": 0.3
+  },
+  {
+   "hold": {
+    "board": {
+     "sense": {
+      "loudness": 10
+     }
+    }
+   },
+   "run": 1.5,
+   "degrees": {
+    "door": [
+     44,
+     50
+    ]
+   },
+   "lit": {
+    "board.0,0": true
+   }
+  },
+  {
+   "hold": {
+    "board": {
+     "sense": {
+      "loudness": 90
+     }
+    }
+   },
+   "run": 0.4
+  },
+  {
+   "hold": {
+    "board": {
+     "sense": {
+      "loudness": 10
+     }
+    }
+   },
+   "run": 0.6,
+   "degrees": {
+    "door": [
+     138,
+     146
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,645 @@
+{
+ "id": "pot-that-must-not-boil-dry",
+ "order": 1214,
+ "minutes": 40,
+ "topic": "sensors",
+ "level": "middle",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Susuz kalan tencere",
+  "en": "The pot that ran dry"
+ },
+ "summary": {
+  "tr": "Su varken tencere 100 dereceyi geçemez; geçtiği an su bitmiştir ve ocak kapanır.",
+  "en": "A pot with water never gets hotter than 100 degrees; the moment it does, the water is gone and the hob goes off."
+ },
+ "project": {
+  "format": 1,
+  "name": "The pot that ran dry",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-830",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "pico",
+    "item": "raspberry-pi/pico-2-w",
+    "at": [
+     16.79,
+     1.15
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "button",
+    "item": "generic/push-button-6mm",
+    "at": [
+     64.17,
+     23.14
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     71.79,
+     37.43
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 470
+    }
+   },
+   {
+    "uid": "alarm",
+    "item": "generic/led-5mm",
+    "at": [
+     80.92,
+     19.41
+    ],
+    "rot": 0,
+    "props": {
+     "color": "red"
+    }
+   },
+   {
+    "uid": "buzzer",
+    "item": "seeed/grove-passive-buzzer",
+    "at": [
+     102.55,
+     -53.83
+    ],
+    "rot": 180
+   },
+   {
+    "uid": "probe",
+    "item": "generic/max6675-module",
+    "at": [
+     46.55,
+     -54
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "relay",
+    "item": "generic/relay-module-5v-1",
+    "at": [
+     189.1,
+     14.2
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "j5"
+    ],
+    "to": [
+     "bb",
+     "R+3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "a3"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "R+18"
+    ],
+    "to": [
+     "bb",
+     "L+18"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "j3"
+    ],
+    "to": [
+     "bb",
+     "R-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "L+25"
+    ],
+    "to": [
+     "bb",
+     "L+26"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "L-25"
+    ],
+    "to": [
+     "bb",
+     "L-26"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "R+25"
+    ],
+    "to": [
+     "bb",
+     "R+26"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "R-25"
+    ],
+    "to": [
+     "bb",
+     "R-26"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "a19"
+    ],
+    "to": [
+     "bb",
+     "a25"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "a27"
+    ],
+    "to": [
+     "bb",
+     "L-21"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "a17"
+    ],
+    "to": [
+     "bb",
+     "a28"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "a33"
+    ],
+    "to": [
+     "bb",
+     "L-27"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "i12"
+    ],
+    "to": [
+     "buzzer",
+     "SIG"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "buzzer",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "R+39"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "buzzer",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "R-43"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "bb",
+     "i17"
+    ],
+    "to": [
+     "probe",
+     "SCK"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "bb",
+     "j19"
+    ],
+    "to": [
+     "probe",
+     "CS"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w18",
+    "from": [
+     "bb",
+     "j20"
+    ],
+    "to": [
+     "probe",
+     "SO"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w19",
+    "from": [
+     "probe",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "R+13"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w20",
+    "from": [
+     "probe",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "R-13"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w21",
+    "from": [
+     "bb",
+     "b20"
+    ],
+    "to": [
+     "relay",
+     "IN"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w22",
+    "from": [
+     "bb",
+     "i1"
+    ],
+    "to": [
+     "relay",
+     "DC+"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w23",
+    "from": [
+     "relay",
+     "DC-"
+    ],
+    "to": [
+     "bb",
+     "R-50"
+    ],
+    "color": "black"
+   }
+  ],
+  "scene": {
+   "place": "kitchen"
+  }
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Suyun kendi sınırı",
+    "en": "Water has its own limit"
+   },
+   "text": {
+    "tr": "Kaynayan suya ne kadar ısı verirsen ver 100 °C'de kalır; fazla ısı onu buhara çevirir. Su bitince ısının gidecek yeri kalmaz ve tencere dakikada yüzlerce derece ısınır.",
+    "en": "However much heat you give to boiling water, it stays at 100 °C; the rest turns it into steam. When the water is gone the heat has nowhere to go, and the pot gets hundreds of degrees hotter within a minute."
+   },
+   "pins": [
+    [
+     "probe",
+     "SCK"
+    ],
+    [
+     "probe",
+     "CS"
+    ],
+    [
+     "probe",
+     "SO"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Sıcağa dayanan uç",
+    "en": "A tip that stands the heat"
+   },
+   "text": {
+    "tr": "MAX6675'in metal ucu yüzlerce dereceye dayanır. Onu tencerenin dibine değdir; suyun üstünde tutarsan yalnız buharı ölçer.",
+    "en": "The metal tip of the MAX6675 stands hundreds of degrees. Let it touch the bottom of the pot; above the water it would only measure the steam."
+   },
+   "pins": [
+    [
+     "probe",
+     "VCC"
+    ],
+    [
+     "probe",
+     "GND"
+    ],
+    [
+     "pico",
+     "GP16"
+    ],
+    [
+     "pico",
+     "GP17"
+    ],
+    [
+     "pico",
+     "GP18"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Sınırı 108 yap",
+    "en": "Set the limit to 108"
+   },
+   "text": {
+    "tr": "Sensör birkaç derece yanılabilir, tuzlu su da 102 °C'de kaynar. 108 °C bunların üstünde ama yemeğin yandığı 180 °C'nin çok altındadır.",
+    "en": "The sensor may be wrong by a few degrees, and salty water boils at 102 °C. 108 °C lies above both, and far below the 180 °C at which food burns."
+   },
+   "pins": [
+    [
+     "alarm",
+     "A"
+    ],
+    [
+     "buzzer",
+     "SIG"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Röle yalnız bir model",
+    "en": "The relay is only a model"
+   },
+   "text": {
+    "tr": "Röle sahnedeki ocağı açıp kapatır. Gerçek bir ocağa bağlama: şebeke gerilimi öldürür. Evde aynı fikri sesli uyarı olarak kullan.",
+    "en": "The relay switches the hob in the scene. Never connect it to a real hob: mains voltage kills. At home use the same idea as a warning sound."
+   },
+   "pins": [
+    [
+     "relay",
+     "IN"
+    ],
+    [
+     "relay",
+     "COM"
+    ],
+    [
+     "relay",
+     "NO"
+    ],
+    [
+     "pico",
+     "GP15"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Kendiliğinden yanmaz",
+    "en": "It does not come back by itself"
+   },
+   "text": {
+    "tr": "Kapandıktan sonra tencere soğusa da ocak açılmaz. Birinin gelip bakması ve düğmeye basması gerekir; 60 °C'nin üstünde düğme de çalışmaz.",
+    "en": "The hob stays off even when the pot has cooled down. Somebody has to come, look and press the button, and above 60 °C even the button does nothing."
+   },
+   "pins": [
+    [
+     "button",
+     "1"
+    ],
+    [
+     "pico",
+     "GP14"
+    ]
+   ]
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "from machine import Pin, PWM, SPI\nfrom time import sleep_ms\n\nDRY = 108            # °C\nCOOL = 60\nspi = SPI(0, baudrate=1_000_000, sck=Pin(18), mosi=Pin(19), miso=Pin(16))\nchip = Pin(17, Pin.OUT, value=1)\nhob = Pin(15, Pin.OUT, value=0)\nbutton = Pin(14, Pin.IN, Pin.PULL_UP)\nalarm = Pin(13, Pin.OUT, value=0)\nbuzzer = PWM(Pin(22), freq=2000, duty_u16=0)\n\ndef degrees():\n    chip(0)\n    high, low = spi.read(2)\n    chip(1)\n    value = high << 8 | low\n    return None if value & 4 else (value >> 3) / 4     # 4: uç takılı değil\n\ndef switch_off(words):\n    hob.off()\n    alarm.on()\n    print(words)\n\nboiling = False\nwhile True:\n    sleep_ms(250)                                      # sensörün yeni bir ölçüme vakti olsun\n    warm = degrees()\n\n    if hob.value():\n        if warm is None:\n            switch_off('Sensör yok: ocak kapandı')\n        elif warm > DRY:\n            switch_off('Su bitti: ocak kapandı')\n        elif warm > 97 and not boiling:\n            boiling = True\n            print('Kaynıyor')\n    elif button.value() == 0:\n        if warm is not None and warm < COOL:\n            boiling = False\n            alarm.off()\n            hob.on()\n            print('Ocak açık')\n        else:\n            print('Önce soğusun')\n\n    buzzer.duty_u16(32768 if alarm.value() and not buzzer.duty_u16() else 0)\n",
+  "en": "from machine import Pin, PWM, SPI\nfrom time import sleep_ms\n\nDRY = 108            # °C\nCOOL = 60\nspi = SPI(0, baudrate=1_000_000, sck=Pin(18), mosi=Pin(19), miso=Pin(16))\nchip = Pin(17, Pin.OUT, value=1)\nhob = Pin(15, Pin.OUT, value=0)\nbutton = Pin(14, Pin.IN, Pin.PULL_UP)\nalarm = Pin(13, Pin.OUT, value=0)\nbuzzer = PWM(Pin(22), freq=2000, duty_u16=0)\n\ndef degrees():\n    chip(0)\n    high, low = spi.read(2)\n    chip(1)\n    value = high << 8 | low\n    return None if value & 4 else (value >> 3) / 4     # 4: there is no tip\n\ndef switch_off(words):\n    hob.off()\n    alarm.on()\n    print(words)\n\nboiling = False\nwhile True:\n    sleep_ms(250)                                      # time for the sensor to measure again\n    warm = degrees()\n\n    if hob.value():\n        if warm is None:\n            switch_off('No sensor: hob off')\n        elif warm > DRY:\n            switch_off('The water is gone: hob off')\n        elif warm > 97 and not boiling:\n            boiling = True\n            print('It boils')\n    elif button.value() == 0:\n        if warm is not None and warm < COOL:\n            boiling = False\n            alarm.off()\n            hob.on()\n            print('Hob on')\n        else:\n            print('Let it cool down first')\n\n    buzzer.duty_u16(32768 if alarm.value() and not buzzer.duty_u16() else 0)\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Sütü bu sınırla koruyabilir misin?",
+    "en": "Would this limit protect milk?"
+   },
+   "answer": {
+    "tr": "Hayır. Süt taşar, hem de suyu bitmeden, 100 °C'nin biraz altında. Onun için 90 °C'de haber veren ya da köpüğü gören bir sensör gerekir.",
+    "en": "No. Milk boils over long before its water is gone, a little below 100 °C. It needs a warning at 90 °C or a sensor that sees the foam."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "probe": {
+     "sense": {
+      "tip": 20
+     }
+    }
+   },
+   "run": 0.6,
+   "pulled": {
+    "relay": false
+   },
+   "lit": {
+    "alarm": false
+   }
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.4,
+   "said": "Hob on",
+   "pulled": {
+    "relay": true
+   }
+  },
+  {
+   "hold": {
+    "button": {},
+    "probe": {
+     "sense": {
+      "tip": 100
+     }
+    }
+   },
+   "run": 0.6,
+   "said": "It boils",
+   "pulled": {
+    "relay": true
+   },
+   "sounds": {
+    "buzzer": false
+   }
+  },
+  {
+   "hold": {
+    "probe": {
+     "sense": {
+      "tip": 112
+     }
+    }
+   },
+   "run": 0.8,
+   "said": "The water is gone",
+   "pulled": {
+    "relay": false
+   },
+   "lit": {
+    "alarm": true
+   },
+   "sounds": {
+    "buzzer": [
+     1950,
+     2050
+    ]
+   }
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.4,
+   "said": "cool down first",
+   "pulled": {
+    "relay": false
+   }
+  },
+  {
+   "hold": {
+    "button": {},
+    "probe": {
+     "sense": {
+      "tip": 40
+     }
+    }
+   },
+   "run": 0.8,
+   "pulled": {
+    "relay": false
+   },
+   "lit": {
+    "alarm": true
+   }
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.4,
+   "said": "Hob on",
+   "pulled": {
+    "relay": true
+   },
+   "lit": {
+    "alarm": false
+   }
+  }
+ ]
+}

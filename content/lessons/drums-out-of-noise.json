@@ -1,0 +1,312 @@
+{
+ "id": "drums-out-of-noise",
+ "order": 1145,
+ "minutes": 30,
+ "topic": "sound",
+ "level": "middle",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Gürültüden davul",
+  "en": "Drums out of noise"
+ },
+ "summary": {
+  "tr": "Üç folyoya dokun: davul, trampet ve zil çalar. Hiçbir kayıt yok; kalın davul alçalan bir sesten, ötekiler rastgele sayılardan yapılır.",
+  "en": "Touch three pieces of foil and hear a bass drum, a snare and a cymbal. Nothing is recorded: one is a falling tone, the other two are made of random numbers."
+ },
+ "project": {
+  "format": 1,
+  "name": "Drums out of noise",
+  "items": [
+   {
+    "uid": "esp",
+    "item": "generic/nodemcu-32s",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "amp",
+    "item": "adafruit/max98357a-breakout",
+    "at": [
+     60.035,
+     20
+    ],
+    "rot": 90
+   },
+   {
+    "uid": "speaker",
+    "item": "generic/speaker-8ohm",
+    "at": [
+     106.45,
+     8.525
+    ],
+    "rot": 90
+   },
+   {
+    "uid": "battery",
+    "item": "generic/battery-aaa-3",
+    "at": [
+     -21.25,
+     67.05
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "battery",
+     "+"
+    ],
+    "to": [
+     "amp",
+     "Vin"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "battery",
+     "-"
+    ],
+    "to": [
+     "amp",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "esp",
+     "GND_3"
+    ],
+    "to": [
+     "amp",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "esp",
+     "GPIO19"
+    ],
+    "to": [
+     "amp",
+     "LRC"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "esp",
+     "GPIO18"
+    ],
+    "to": [
+     "amp",
+     "BCLK"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "esp",
+     "GPIO5"
+    ],
+    "to": [
+     "amp",
+     "DIN"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "amp",
+     "SPK+"
+    ],
+    "to": [
+     "speaker",
+     "+"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "amp",
+     "SPK-"
+    ],
+    "to": [
+     "speaker",
+     "-"
+    ],
+    "color": "purple"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Üç parça folyo",
+    "en": "Three pieces of foil"
+   },
+   "text": {
+    "tr": "Bir kartona üç parça folyo yapıştır ve her birini bir kabloyla karta bağla: GPIO32 davul, GPIO33 trampet, GPIO27 zil. ESP32 parmağını bu pinlerde fark eder. Kart açılırken folyolara dokunma, o sırada boştaki sayıları öğrenir.",
+    "en": "Stick three pieces of foil on cardboard and run a wire from each to the board: GPIO32 is the bass drum, GPIO33 the snare, GPIO27 the cymbal. The ESP32 notices your finger on these pins. Keep your hands off while the board starts, because it learns the numbers at rest then."
+   },
+   "pins": [
+    [
+     "esp",
+     "GPIO32"
+    ],
+    [
+     "esp",
+     "GPIO33"
+    ],
+    [
+     "esp",
+     "GPIO27"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Kalın davul düşen bir sestir",
+    "en": "A bass drum is a falling tone"
+   },
+   "text": {
+    "tr": "Tokmak deriyi gerer, deri gevşedikçe ses pesleşir. bass de bunu yapar: ses 170 Hz'den başlar, göz açıp kapayana kadar 50 Hz'e iner ve söner.",
+    "en": "The stick stretches the skin, and as the skin relaxes the tone sinks. bass does the same: it starts at 170 Hz, drops to 50 Hz in the blink of an eye and fades."
+   }
+  },
+  {
+   "title": {
+    "tr": "Trampet ve zil gürültüdür",
+    "en": "Snare and cymbal are noise"
+   },
+   "text": {
+    "tr": "noise her örnekte rastgele bir sayı verir; içinde pesten tize her ses vardır. Zil için her sayıdan bir öncekini çıkarırız: yavaş değişen pes sesler birbirini götürür, geriye tıss kalır.",
+    "en": "noise gives a random number for every sample, and that has every tone in it from low to high. For the cymbal we subtract the number before: low tones change slowly and cancel out, and what is left is a hiss."
+   }
+  },
+  {
+   "title": {
+    "tr": "Davulu davul yapan sönüştür",
+    "en": "The fading makes the drum"
+   },
+   "text": {
+    "tr": "expf(-8 * t) sesi zamanla küçültür. Davulda sayı 8, trampette 18, zilde 40'tır: sayı büyüdükçe ses çabuk biter. Üçü birlikte de çalar, çünkü program onları toplar; constrain toplamın taşmasını önler.",
+    "en": "expf(-8 * t) makes the sound smaller as time goes by. The number is 8 for the bass drum, 18 for the snare and 40 for the cymbal: the bigger it is, the sooner the sound is over. All three can play together because the program adds them, and constrain keeps the sum from getting too big."
+   }
+  }
+ ],
+ "code": {
+  "tr": "#include <ESP_I2S.h>\n\nconst int RATE = 44100;\nconst int PADS[3] = {32, 33, 27};              // davul, trampet, zil\nconst char *NAMES[3] = {\"Davul\", \"Trampet\", \"Zil\"};\n\nI2SClass sound;\nint rest[3];                                   // dokunulmazken okunan sayı\nbool before[3];\nint since[3] = {RATE, RATE, RATE};             // vuruştan beri çalınan örnek\nfloat turn = 0, last = 0;\n\nfloat noise() { return random(-1000, 1001) / 1000.0f; }\n\nfloat bass(float t) {                          // 170 Hz'den 50'ye inen ses\n  turn += (50 + 120 * expf(-30 * t)) / RATE;\n  return sinf(2 * PI * turn) * expf(-8 * t);\n}\n\nfloat snare(float t) {                         // gürültü ve biraz da davul\n  return (0.5f * noise() + 0.3f * sinf(2 * PI * 180 * t)) * expf(-18 * t);\n}\n\nfloat cymbal(float t) {                        // yalnız hızlı değişenler kalır\n  float now = noise(), sharp = now - last;\n  last = now;\n  return 0.3f * sharp * expf(-40 * t);\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  for (int k = 0; k < 3; k++) rest[k] = touchRead(PADS[k]);\n  sound.setPins(18, 19, 5);                    // BCLK, LRC, DIN\n  sound.begin(I2S_MODE_STD, RATE, I2S_DATA_BIT_WIDTH_16BIT, I2S_SLOT_MODE_MONO);\n}\n\nvoid loop() {\n  for (int k = 0; k < 3; k++) {\n    bool touched = touchRead(PADS[k]) < rest[k] * 2 / 3;\n    if (touched && !before[k]) {\n      since[k] = 0;\n      if (k == 0) turn = 0;\n      Serial.println(NAMES[k]);\n    }\n    before[k] = touched;\n  }\n\n  int16_t piece[128];\n  for (int16_t &sample : piece) {\n    float sum = 0;\n    if (since[0] < RATE) sum += bass(since[0]++ / (float)RATE);\n    if (since[1] < RATE) sum += snare(since[1]++ / (float)RATE);\n    if (since[2] < RATE) sum += cymbal(since[2]++ / (float)RATE);\n    sample = constrain(sum, -1.5f, 1.5f) * 10000;\n  }\n  sound.write((uint8_t *)piece, sizeof(piece));\n}\n",
+  "en": "#include <ESP_I2S.h>\n\nconst int RATE = 44100;\nconst int PADS[3] = {32, 33, 27};              // bass drum, snare, cymbal\nconst char *NAMES[3] = {\"Bass drum\", \"Snare\", \"Cymbal\"};\n\nI2SClass sound;\nint rest[3];                                   // the number while nobody touches\nbool before[3];\nint since[3] = {RATE, RATE, RATE};             // samples since the hit\nfloat turn = 0, last = 0;\n\nfloat noise() { return random(-1000, 1001) / 1000.0f; }\n\nfloat bass(float t) {                          // a tone that falls from 170 to 50 Hz\n  turn += (50 + 120 * expf(-30 * t)) / RATE;\n  return sinf(2 * PI * turn) * expf(-8 * t);\n}\n\nfloat snare(float t) {                         // noise with a little drum in it\n  return (0.5f * noise() + 0.3f * sinf(2 * PI * 180 * t)) * expf(-18 * t);\n}\n\nfloat cymbal(float t) {                        // only the quick changes are left\n  float now = noise(), sharp = now - last;\n  last = now;\n  return 0.3f * sharp * expf(-40 * t);\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  for (int k = 0; k < 3; k++) rest[k] = touchRead(PADS[k]);\n  sound.setPins(18, 19, 5);                    // BCLK, LRC, DIN\n  sound.begin(I2S_MODE_STD, RATE, I2S_DATA_BIT_WIDTH_16BIT, I2S_SLOT_MODE_MONO);\n}\n\nvoid loop() {\n  for (int k = 0; k < 3; k++) {\n    bool touched = touchRead(PADS[k]) < rest[k] * 2 / 3;\n    if (touched && !before[k]) {\n      since[k] = 0;\n      if (k == 0) turn = 0;\n      Serial.println(NAMES[k]);\n    }\n    before[k] = touched;\n  }\n\n  int16_t piece[128];\n  for (int16_t &sample : piece) {\n    float sum = 0;\n    if (since[0] < RATE) sum += bass(since[0]++ / (float)RATE);\n    if (since[1] < RATE) sum += snare(since[1]++ / (float)RATE);\n    if (since[2] < RATE) sum += cymbal(since[2]++ / (float)RATE);\n    sample = constrain(sum, -1.5f, 1.5f) * 10000;\n  }\n  sound.write((uint8_t *)piece, sizeof(piece));\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Neden saniyede 44100 örnek?",
+    "en": "Why 44100 samples a second?"
+   },
+   "answer": {
+    "tr": "ESP32 çalacağı 1440 örneği önceden sıraya koyar. 44100'de bu sıra 33 ms sürer. 16000'de 90 ms sürerdi ve davul parmağından geç kalırdı.",
+    "en": "The ESP32 keeps a queue of 1440 samples that wait to be played. At 44100 that queue lasts 33 ms. At 16000 it would last 90 ms, and the drum would lag behind your finger."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.4,
+   "sounds": {
+    "speaker": false
+   }
+  },
+  {
+   "hold": {
+    "esp": {
+     "touched": [
+      "GPIO32"
+     ]
+    }
+   },
+   "run": 0.15,
+   "said": "Bass drum",
+   "unsaid": "Snare",
+   "sounds": {
+    "speaker": [
+     45,
+     120
+    ]
+   }
+  },
+  {
+   "hold": {
+    "esp": {}
+   },
+   "run": 0.9,
+   "sounds": {
+    "speaker": false
+   }
+  },
+  {
+   "hold": {
+    "esp": {
+     "touched": [
+      "GPIO33"
+     ]
+    }
+   },
+   "run": 0.05,
+   "said": "Snare",
+   "milliamps": {
+    "amp.Vin": [
+     3.5,
+     60
+    ]
+   }
+  },
+  {
+   "hold": {
+    "esp": {}
+   },
+   "run": 0.9,
+   "sounds": {
+    "speaker": false
+   }
+  },
+  {
+   "hold": {
+    "esp": {
+     "touched": [
+      "GPIO27"
+     ]
+    }
+   },
+   "run": 0.06,
+   "said": "Cymbal",
+   "milliamps": {
+    "amp.Vin": [
+     3.5,
+     60
+    ]
+   }
+  },
+  {
+   "run": 0.3,
+   "sounds": {
+    "speaker": false
+   }
+  }
+ ]
+}

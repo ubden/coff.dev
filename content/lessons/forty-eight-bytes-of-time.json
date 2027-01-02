@@ -1,0 +1,251 @@
+{
+ "id": "forty-eight-bytes-of-time",
+ "order": 1138,
+ "minutes": 30,
+ "topic": "wireless",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Saatin 48 baytı",
+  "en": "Forty-eight bytes of time"
+ },
+ "summary": {
+  "tr": "Kart saati hazır bir kütüphaneyle değil, kendi eliyle sorar: 48 bayt yollar, 48 bayt alır ve içinden saati çıkarır.",
+  "en": "No library asks for the time here. The board does it by hand: it sends 48 bytes, gets 48 back and digs the time out of them."
+ },
+ "project": {
+  "format": 1,
+  "name": "Forty-eight bytes of time",
+  "items": [
+   {
+    "uid": "pico",
+    "item": "raspberry-pi/pico-2-w",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "oled",
+    "item": "generic/ssd1306-128x32-i2c",
+    "at": [
+     53,
+     20.15
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "button",
+    "item": "generic/push-button-6mm",
+    "at": [
+     -31.3,
+     33.99
+    ],
+    "rot": 90
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "pico",
+     "3V3"
+    ],
+    "to": [
+     "oled",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "pico",
+     "GND6"
+    ],
+    "to": [
+     "oled",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "pico",
+     "GP20"
+    ],
+    "to": [
+     "oled",
+     "SDA"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "pico",
+     "GP21"
+    ],
+    "to": [
+     "oled",
+     "SCL"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "pico",
+     "GP14"
+    ],
+    "to": [
+     "button",
+     "4"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "pico",
+     "GND4"
+    ],
+    "to": [
+     "button",
+     "2"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Ekran ve düğme",
+    "en": "Display and button"
+   },
+   "text": {
+    "tr": "Ekran I2C ile iki kablodan konuşur: GP20 veri (SDA), GP21 saat vuruşu (SCL). Düğme GP14 ile GND arasındadır. Basınca kart saati hemen yeniden sorar.",
+    "en": "The display talks over the two wires of I2C: GP20 is the data (SDA), GP21 the clock (SCL). The button sits between GP14 and GND. Press it and the board asks for the time at once."
+   },
+   "pins": [
+    [
+     "oled",
+     "SDA"
+    ],
+    [
+     "oled",
+     "SCL"
+    ],
+    [
+     "button",
+     "4"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Soru: 0x1B ve 47 sıfır",
+    "en": "The question: 0x1B and 47 zeros"
+   },
+   "text": {
+    "tr": "İlk bayt 0x1B, ikilikte 00 011 011: \"sürüm 3, ben soranım\". Gerisi sıfırdır. Zarf UDP ile 123. kapıya gider; bağlantı kurulmaz, soru da cevap da tek pakettir.",
+    "en": "The first byte is 0x1B, in binary 00 011 011: \"version 3, I am the one who asks\". The rest is zeros. The envelope goes by UDP to port 123; no connection is made, and question and answer are one packet each."
+   }
+  },
+  {
+   "title": {
+    "tr": "Cevabın içinde",
+    "en": "Inside the answer"
+   },
+   "text": {
+    "tr": "40. bayttan başlayan dört bayt, 1 Ocak 1900'den beri geçen saniyedir. Sonraki dört bayt saniyenin kesridir. struct.unpack(\"!II\") ikisini sayıya çevirir; ! işareti \"büyük bayt önde\" demektir.",
+    "en": "The four bytes from number 40 on are the seconds since 1 January 1900. The next four are the fraction of a second. struct.unpack(\"!II\") turns both into numbers; the ! means \"the big byte comes first\"."
+   }
+  },
+  {
+   "title": {
+    "tr": "Yolda geçen süre",
+    "en": "The time on the way"
+   },
+   "text": {
+    "tr": "Cevap yola çıktığında doğruydu, sana gelene kadar eskidi. Kart gidiş dönüşü ölçer ve yarısını ekler. Böylece saat saniyenin yüzde birkaçına kadar doğru olur.",
+    "en": "The answer was right when it left and grew old on its way to you. The board measures the whole trip and adds one half. That makes the clock right to a few hundredths of a second."
+   }
+  },
+  {
+   "title": {
+    "tr": "Kendi saatin",
+    "en": "Your own time"
+   },
+   "text": {
+    "tr": "Sunucu Greenwich saatini söyler. HOURS İstanbul için 3, Berlin için kışın 1 ve yazın 2'dir. Kart saatte bir ya da düğmeye basınca yeniden sorar, arada kendi kristaliyle sayar.",
+    "en": "The server tells the time in Greenwich. HOURS is 3 for Istanbul, for Berlin 1 in winter and 2 in summer. The board asks again once an hour or when you press the button, and counts with its own crystal in between."
+   }
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "import network\nimport socket\nimport struct\nfrom machine import I2C, Pin\nfrom ssd1306 import SSD1306_I2C\nfrom time import sleep_ms, ticks_diff, ticks_ms\n\nHOURS = 3                                   # Greenwich'ten farkın\nDAY = 86400\n\noled = SSD1306_I2C(128, 32, I2C(0, sda=Pin(20), scl=Pin(21)))\nbutton = Pin(14, Pin.IN, Pin.PULL_UP)\nwifi = network.WLAN(network.STA_IF)\nwifi.active(True)\nwifi.connect('Coff-WiFi', 'coffcoff')\nwhile not wifi.isconnected():\n    sleep_ms(200)\n\n\ndef ask():\n    \"\"\"gün içindeki milisaniye ve onu aldığım an\"\"\"\n    server = socket.getaddrinfo('pool.ntp.org', 123)[0][-1]\n    post = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)\n    post.settimeout(2)\n    try:\n        start = ticks_ms()\n        post.sendto(b'\\x1b' + bytes(47), server)\n        answer = post.recv(48)\n        now = ticks_ms()\n    finally:\n        post.close()\n    seconds, fraction = struct.unpack('!II', answer[40:48])\n    trip = ticks_diff(now, start)\n    print('40-43. baytlar:', answer[40:44].hex(), '=', seconds)\n    print('yolda', trip, 'ms')\n    return seconds % DAY * 1000 + fraction * 1000 // 2**32 + trip // 2, now\n\n\ntold = None\nasked = None\nwhile True:\n    if asked is None or ticks_diff(ticks_ms(), asked) > 3_600_000 or not button.value():\n        try:\n            told, asked = ask()\n        except OSError:\n            print('cevap yok')\n            sleep_ms(5000)\n            continue\n        while not button.value():           # düğmeyi bırakmanı bekle\n            sleep_ms(20)\n    s = (told + ticks_diff(ticks_ms(), asked)) // 1000 + HOURS * 3600\n    oled.fill(0)\n    oled.text('{:02}:{:02}:{:02}'.format(s // 3600 % 24, s // 60 % 60, s % 60), 32, 12)\n    oled.show()\n    sleep_ms(100)\n",
+  "en": "import network\nimport socket\nimport struct\nfrom machine import I2C, Pin\nfrom ssd1306 import SSD1306_I2C\nfrom time import sleep_ms, ticks_diff, ticks_ms\n\nHOURS = 3                                   # your distance from Greenwich\nDAY = 86400\n\noled = SSD1306_I2C(128, 32, I2C(0, sda=Pin(20), scl=Pin(21)))\nbutton = Pin(14, Pin.IN, Pin.PULL_UP)\nwifi = network.WLAN(network.STA_IF)\nwifi.active(True)\nwifi.connect('Coff-WiFi', 'coffcoff')\nwhile not wifi.isconnected():\n    sleep_ms(200)\n\n\ndef ask():\n    \"\"\"milliseconds of the day, and the moment I got them\"\"\"\n    server = socket.getaddrinfo('pool.ntp.org', 123)[0][-1]\n    post = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)\n    post.settimeout(2)\n    try:\n        start = ticks_ms()\n        post.sendto(b'\\x1b' + bytes(47), server)\n        answer = post.recv(48)\n        now = ticks_ms()\n    finally:\n        post.close()\n    seconds, fraction = struct.unpack('!II', answer[40:48])\n    trip = ticks_diff(now, start)\n    print('bytes 40 to 43:', answer[40:44].hex(), '=', seconds)\n    print('on the way', trip, 'ms')\n    return seconds % DAY * 1000 + fraction * 1000 // 2**32 + trip // 2, now\n\n\ntold = None\nasked = None\nwhile True:\n    if asked is None or ticks_diff(ticks_ms(), asked) > 3_600_000 or not button.value():\n        try:\n            told, asked = ask()\n        except OSError:\n            print('no answer')\n            sleep_ms(5000)\n            continue\n        while not button.value():           # wait until you let go of the button\n            sleep_ms(20)\n    s = (told + ticks_diff(ticks_ms(), asked)) // 1000 + HOURS * 3600\n    oled.fill(0)\n    oled.text('{:02}:{:02}:{:02}'.format(s // 3600 % 24, s // 60 % 60, s % 60), 32, 12)\n    oled.show()\n    sleep_ms(100)\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Dört bayta sığan saniyeler biter mi?",
+    "en": "Do the seconds that fit into four bytes ever run out?"
+   },
+   "answer": {
+    "tr": "Evet, 7 Şubat 2036'da. O gün sayaç yeniden 0'dan başlar. Bu programda yalnız günün saati kullanıldığı için birkaç saatlik bir kayma olur; tarihi hesaplayan programlar 1900 yılına döner. Yeni sürümler bu yüzden daha çok bayt kullanır.",
+    "en": "Yes, on 7 February 2036. On that day the counter starts again at 0. This program only uses the time of day, so it would be off by some hours; programs that work out the date fall back to the year 1900. That is why newer versions use more bytes."
+   }
+  }
+ ],
+ "check": [
+  {
+   "clock": "2026-10-29T06:30:00Z",
+   "run": 6,
+   "said": [
+    "bytes 40 to 43: ",
+    " = 40022442",
+    "on the way"
+   ],
+   "drawn": {
+    "oled": [
+     1,
+     12
+    ]
+   },
+   "packets": [
+    "NTP"
+   ]
+  },
+  {
+   "run": 1.5,
+   "changed": [
+    "oled"
+   ]
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.3,
+   "said": "bytes 40 to 43",
+   "packets": [
+    "NTP"
+   ]
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 0.3
+  }
+ ]
+}

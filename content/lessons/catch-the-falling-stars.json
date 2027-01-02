@@ -1,0 +1,214 @@
+{
+ "id": "catch-the-falling-stars",
+ "order": 1178,
+ "minutes": 30,
+ "topic": "displays",
+ "level": "middle",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Yıldız yakala",
+  "en": "Catch the falling stars"
+ },
+ "summary": {
+  "tr": "Düğmeyi çevirip sepeti yıldızın altına getir; yakaladıkça yıldızlar hızlanır, üç kez kaçırınca oyun biter.",
+  "en": "Turn the knob to hold your basket under each star; they fall faster as you score, and three misses end the game."
+ },
+ "project": {
+  "format": 1,
+  "name": "Catch the falling stars",
+  "items": [
+   {
+    "uid": "board",
+    "item": "bbc/microbit-v2",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "knob",
+    "item": "sunfounder/potentiometer-module",
+    "at": [
+     81.6,
+     37
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "knob",
+     "SIG"
+    ],
+    "to": [
+     "board",
+     "P0"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "knob",
+     "VCC"
+    ],
+    "to": [
+     "board",
+     "3V"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "knob",
+     "GND"
+    ],
+    "to": [
+     "board",
+     "GND"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Oyun kolu yerine çevirmeli düğme",
+    "en": "A knob as a joystick"
+   },
+   "text": {
+    "tr": "Potansiyometre 3V'u ayarlanabilir biçimde böler: çevirdikçe 0 halkasına 0 ile 3,3 V arası gelir. İçinden yalnız 0,33 mA geçer.",
+    "en": "The potentiometer divides the 3V as you turn it, and ring 0 gets anything from 0 to 3.3 V. Only 0.33 mA flow through it."
+   },
+   "pins": [
+    [
+     "knob",
+     "SIG"
+    ],
+    [
+     "knob",
+     "VCC"
+    ],
+    [
+     "knob",
+     "GND"
+    ],
+    [
+     "board",
+     "P0"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "1024 değerden 5 yere",
+    "en": "From 1024 values to 5 places"
+   },
+   "text": {
+    "tr": "read_analog 0 ile 1023 arasında bir sayı verir. 5 ile çarpıp 1024'e bölünce 0, 1, 2, 3 ya da 4 kalır: sepetin sütunu. // kesirli kısmı atar.",
+    "en": "read_analog gives a number from 0 to 1023. Times 5 and divided by 1024 leaves 0, 1, 2, 3 or 4: the column of the basket. // drops what is behind the point."
+   },
+   "pins": [
+    [
+     "board",
+     "P0"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Hızlanan oyun",
+    "en": "A game that speeds up"
+   },
+   "text": {
+    "tr": "Yıldız başta her 500 milisaniyede bir basamak iner. Her yakaladığın bu süreyi 25 milisaniye kısaltır, 150'nin altına inmez. Zorluk böylece sana göre artar.",
+    "en": "At first a star takes a step down every 500 milliseconds. Each one you catch makes that 25 milliseconds shorter, down to 150 and no further. So the game gets hard at your own pace."
+   }
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "from microbit import *\nimport music\nimport random\n\nwhile True:\n    caught = 0\n    missed = 0\n    star = 2\n    height = 0\n    last = running_time()\n\n    while missed < 3:\n        basket = pin0.read_analog() * 5 // 1024\n        display.clear()\n        display.set_pixel(star, height, 9)\n        display.set_pixel(basket, 4, 5)\n\n        if running_time() - last > max(150, 500 - 25 * caught):\n            last = running_time()\n            height += 1\n            if height == 4:\n                if star == basket:\n                    caught += 1\n                    music.pitch(880, 60, pin=None, wait=False)\n                else:\n                    missed += 1\n                    music.pitch(110, 200, pin=None, wait=False)\n                star = random.randrange(5)\n                height = 0\n        sleep(30)\n\n    print(\"Yakalanan:\", caught)\n    display.show(Image.SKULL)\n    sleep(1000)\n    display.scroll(caught)\n",
+  "en": "from microbit import *\nimport music\nimport random\n\nwhile True:\n    caught = 0\n    missed = 0\n    star = 2\n    height = 0\n    last = running_time()\n\n    while missed < 3:\n        basket = pin0.read_analog() * 5 // 1024\n        display.clear()\n        display.set_pixel(star, height, 9)\n        display.set_pixel(basket, 4, 5)\n\n        if running_time() - last > max(150, 500 - 25 * caught):\n            last = running_time()\n            height += 1\n            if height == 4:\n                if star == basket:\n                    caught += 1\n                    music.pitch(880, 60, pin=None, wait=False)\n                else:\n                    missed += 1\n                    music.pitch(110, 200, pin=None, wait=False)\n                star = random.randrange(5)\n                height = 0\n        sleep(30)\n\n    print(\"Caught:\", caught)\n    display.show(Image.SKULL)\n    sleep(1000)\n    display.scroll(caught)\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "En hızlı oyuna kaç yıldız yakalayınca varırsın?",
+    "en": "How many stars until the game is at its fastest?"
+   },
+   "answer": {
+    "tr": "500'den 150'ye 350 milisaniye var, her yıldız 25 kısaltır: 350 / 25 = 14 yıldız. O zaman bir yıldız yaklaşık 4 x 150 = 600 milisaniyede yere iner.",
+    "en": "From 500 to 150 it is 350 milliseconds, and each star takes off 25: 350 / 25 = 14 stars. A star then reaches the ground in about 4 x 150 = 600 milliseconds."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "knob": {
+     "turned": 0.5
+    }
+   },
+   "run": 0.3,
+   "lit": {
+    "board.0,2": true,
+    "board.4,2": true,
+    "board.4,0": false
+   }
+  },
+  {
+   "hold": {
+    "knob": {
+     "turned": 0
+    }
+   },
+   "run": 0.1,
+   "lit": {
+    "board.4,0": true,
+    "board.4,2": false
+   }
+  },
+  {
+   "hold": {
+    "knob": {
+     "turned": 0.5
+    }
+   },
+   "run": 0.9,
+   "lit": {
+    "board.2,2": true
+   },
+   "sounds": {
+    "board": false
+   }
+  },
+  {
+   "run": 0.8,
+   "sounds": {
+    "board": [
+     870,
+     890
+    ]
+   }
+  },
+  {
+   "hold": {
+    "knob": {
+     "turned": 1
+    }
+   },
+   "run": 6,
+   "said": "Caught: 1\n",
+   "lit": {
+    "board.2,0": true,
+    "board.1,1": false
+   }
+  }
+ ]
+}

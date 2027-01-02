@@ -1,0 +1,290 @@
+{
+ "id": "thermometer-that-shouts",
+ "order": 1130,
+ "minutes": 40,
+ "topic": "wireless",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Bağıran termometre",
+  "en": "A thermometer that shouts"
+ },
+ "summary": {
+  "tr": "Kimseye bağlanmaz: uyanır, sıcaklığı havaya bağırır ve uyur. Böyle bir sensör tek pille bir yılı aşar.",
+  "en": "It connects to nobody: it wakes up, shouts the temperature into the air and sleeps again. Such a sensor lasts for more than a year on one battery."
+ },
+ "project": {
+  "format": 1,
+  "name": "A thermometer that shouts",
+  "items": [
+   {
+    "uid": "esp",
+    "item": "dfrobot/beetle-esp32-c3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "sensor",
+    "item": "adafruit/tmp235-stemma",
+    "at": [
+     -50.4,
+     4.36
+    ],
+    "rot": 180
+   },
+   {
+    "uid": "cell",
+    "item": "generic/battery-holder-18650",
+    "at": [
+     -31.6,
+     -60
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "room",
+    "item": "generic/esp32-c3-oled-042",
+    "at": [
+     80.5,
+     1.5
+    ],
+    "rot": 0,
+    "code": "#include <NimBLEDevice.h>\n#include <U8g2lib.h>\n#include <Wire.h>\n\nconst int FROST_PIN = 1;\nU8G2_SSD1306_72X40_ER_F_HW_I2C oled(U8G2_R0, U8X8_PIN_NONE, 6, 5);\nvolatile int tenths = 0;\nvolatile bool news = false;\n\nclass Ears : public NimBLEScanCallbacks {\n  void onResult(const NimBLEAdvertisedDevice *device) override {\n    std::string words = device->getManufacturerData();\n    if (words.size() != 5 || words[0] != (char)0xFF || words[1] != (char)0xFF || words[2] != 'T') return;\n    tenths = (int16_t)((uint8_t)words[3] | (uint8_t)words[4] << 8);\n    news = true;\n  }\n};\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(FROST_PIN, OUTPUT);\n  oled.begin();\n  oled.setFont(u8g2_font_logisoso16_tf);\n  NimBLEDevice::init(\"\");\n  NimBLEScan *scan = NimBLEDevice::getScan();\n  scan->setScanCallbacks(new Ears(), true);   // true: tell me about the same device again and again\n  scan->setMaxResults(0);                     // keep no list\n  scan->start(0);                             // without an end\n}\n\nvoid loop() {\n  if (news) {\n    news = false;\n    oled.clearBuffer();\n    oled.setCursor(0, 28);\n    oled.print(tenths / 10.0, 1);\n    oled.sendBuffer();\n    digitalWrite(FROST_PIN, tenths < 30);\n    Serial.printf(\"outside %.1f C\\n\", tenths / 10.0);\n    delay(1000);                              // the other shouts of the same moment say nothing new\n  }\n  delay(20);\n}\n"
+   },
+   {
+    "uid": "frost",
+    "item": "seeed/grove-led",
+    "at": [
+     126.5,
+     1.335
+    ],
+    "rot": 0,
+    "props": {
+     "color": "blue"
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "esp",
+     "3V3"
+    ],
+    "to": [
+     "sensor",
+     "V+"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "esp",
+     "GND_1"
+    ],
+    "to": [
+     "sensor",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "esp",
+     "GPIO1"
+    ],
+    "to": [
+     "sensor",
+     "OUT"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "cell",
+     "+"
+    ],
+    "to": [
+     "esp",
+     "BAT"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "cell",
+     "-"
+    ],
+    "to": [
+     "esp",
+     "GND_2"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "room",
+     "5V"
+    ],
+    "to": [
+     "frost",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "room",
+     "GND"
+    ],
+    "to": [
+     "frost",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "room",
+     "GPIO1"
+    ],
+    "to": [
+     "frost",
+     "SIG"
+    ],
+    "color": "blue"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Dışarıdaki kart",
+    "en": "The board outside"
+   },
+   "text": {
+    "tr": "Beetle 18650 pilini BAT pininden alır. Koruma devreli bir pil kullan, artı ile eksiyi karıştırma ve uçlarını birbirine değdirme. TMP235 her derecede 10 mV fazla verir.",
+    "en": "The Beetle takes its 18650 cell at the pin BAT. Use a cell with a protection circuit, never swap plus and minus and never let its ends touch. The TMP235 gives 10 mV more per degree."
+   },
+   "pins": [
+    [
+     "cell",
+     "+"
+    ],
+    [
+     "esp",
+     "BAT"
+    ],
+    [
+     "sensor",
+     "OUT"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Bağlanmadan konuşmak",
+    "en": "Talking without a connection"
+   },
+   "text": {
+    "tr": "Bir Bluetooth cihazı saniyede birkaç kez \"ben buradayım\" diye bağırır. Bu kısa duyuruda kendi sözün için 20 kadar bayt yer vardır: program oraya sıcaklığı koyar.",
+    "en": "A Bluetooth device shouts \"I am here\" a few times a second. This short call has room for about 20 bytes of your own, and that is where the program puts the temperature."
+   }
+  },
+  {
+   "title": {
+    "tr": "Baytların sırası",
+    "en": "The order of the bytes"
+   },
+   "text": {
+    "tr": "İlk iki bayt firmanın numarasıdır, 0xFFFF denemeler içindir. T bizim işaretimizdir. Sonra derecenin onda biri iki bayta bölünür: 21,5 °C 215 olur, 0xD7 ve 0x00 diye gider.",
+    "en": "The first two bytes are the number of a company, and 0xFFFF is meant for trials. T is our own mark. Then tenths of a degree are split into two bytes: 21.5 °C becomes 215 and travels as 0xD7 and 0x00."
+   }
+  },
+  {
+   "title": {
+    "tr": "Uyku pili uzatır",
+    "en": "Sleep makes the battery last"
+   },
+   "text": {
+    "tr": "Telsiz açıkken kart 90 mA kadar çeker, uykuda bunun binde birini bile çekmez. Sınama için 10 saniyede bir bağırıyor, böyle 2600 mAh pil üç haftada biter. SLEEP_SECONDS değerini 300 yaparsan bir yılı aşar.",
+    "en": "With its radio on the board takes about 90 mA, asleep not even a thousandth of that. For the trial it shouts every 10 seconds, and a cell of 2600 mAh is empty after three weeks. With SLEEP_SECONDS at 300 it lasts for more than a year."
+   }
+  },
+  {
+   "title": {
+    "tr": "Odadaki kart dinler",
+    "en": "The board in the room listens"
+   },
+   "text": {
+    "tr": "Ekranlı kart bütün duyuruları duyar ve yalnız 0xFFFF ile T olanı okur. Hava 3 °C'nin altına inince mavi ışık yanar: saksıları içeri al.",
+    "en": "The board with the display hears every call and reads only the one with 0xFFFF and T. Below 3 °C the blue light goes on: bring your plants inside."
+   }
+  }
+ ],
+ "code": {
+  "tr": "#include <NimBLEDevice.h>\n\nconst int SENSOR_PIN = 1;\nconst int SLEEP_SECONDS = 10;               // gerçekte 300\n\nvoid setup() {\n  Serial.begin(115200);\n  int tenths = 0;                           // 0,1 °C\n  for (int i = 0; i < 8; i++) tenths += analogReadMilliVolts(SENSOR_PIN);\n  tenths = tenths / 8 - 500;                // 0 °C'de 500 mV, 1 mV = 0,1 °C\n\n  uint8_t words[] = {0xFF, 0xFF, 'T', lowByte(tenths), highByte(tenths)};\n  NimBLEDevice::init(\"\");\n  NimBLEAdvertising *shout = NimBLEDevice::getAdvertising();\n  shout->setManufacturerData(words, sizeof(words));\n  shout->setConnectableMode(BLE_GAP_CONN_MODE_NON);   // kimse bağlanamaz\n  shout->start();\n  delay(300);                               // bu sürede birkaç kez bağırır\n\n  Serial.printf(\"bağırdım %d\\n\", tenths);\n  Serial.flush();\n  esp_deep_sleep(SLEEP_SECONDS * 1000000ULL);\n}\n\nvoid loop() {}                              // buraya hiç gelmez\n",
+  "en": "#include <NimBLEDevice.h>\n\nconst int SENSOR_PIN = 1;\nconst int SLEEP_SECONDS = 10;               // 300 in real life\n\nvoid setup() {\n  Serial.begin(115200);\n  int tenths = 0;                           // tenths of a degree\n  for (int i = 0; i < 8; i++) tenths += analogReadMilliVolts(SENSOR_PIN);\n  tenths = tenths / 8 - 500;                // 500 mV at 0 °C, 1 mV = 0.1 °C\n\n  uint8_t words[] = {0xFF, 0xFF, 'T', lowByte(tenths), highByte(tenths)};\n  NimBLEDevice::init(\"\");\n  NimBLEAdvertising *shout = NimBLEDevice::getAdvertising();\n  shout->setManufacturerData(words, sizeof(words));\n  shout->setConnectableMode(BLE_GAP_CONN_MODE_NON);   // nobody can connect\n  shout->start();\n  delay(300);                               // it shouts a few times meanwhile\n\n  Serial.printf(\"I shouted %d\\n\", tenths);\n  Serial.flush();\n  esp_deep_sleep(SLEEP_SECONDS * 1000000ULL);\n}\n\nvoid loop() {}                              // it never gets here\n"
+ },
+ "others": {
+  "room": "#include <NimBLEDevice.h>\n#include <U8g2lib.h>\n#include <Wire.h>\n\nconst int FROST_PIN = 1;\nU8G2_SSD1306_72X40_ER_F_HW_I2C oled(U8G2_R0, U8X8_PIN_NONE, 6, 5);\nvolatile int tenths = 0;\nvolatile bool news = false;\n\nclass Ears : public NimBLEScanCallbacks {\n  void onResult(const NimBLEAdvertisedDevice *device) override {\n    std::string words = device->getManufacturerData();\n    if (words.size() != 5 || words[0] != (char)0xFF || words[1] != (char)0xFF || words[2] != 'T') return;\n    tenths = (int16_t)((uint8_t)words[3] | (uint8_t)words[4] << 8);\n    news = true;\n  }\n};\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(FROST_PIN, OUTPUT);\n  oled.begin();\n  oled.setFont(u8g2_font_logisoso16_tf);\n  NimBLEDevice::init(\"\");\n  NimBLEScan *scan = NimBLEDevice::getScan();\n  scan->setScanCallbacks(new Ears(), true);   // true: aynı cihazı her duyduğunda söyle\n  scan->setMaxResults(0);                     // liste tutma\n  scan->start(0);                             // hiç bitmeden\n}\n\nvoid loop() {\n  if (news) {\n    news = false;\n    oled.clearBuffer();\n    oled.setCursor(0, 28);\n    oled.print(tenths / 10.0, 1);\n    oled.sendBuffer();\n    digitalWrite(FROST_PIN, tenths < 30);\n    Serial.printf(\"dışarısı %.1f C\\n\", tenths / 10.0);\n    delay(1000);                              // aynı anın öteki bağırışları yeni bir şey söylemez\n  }\n  delay(20);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Komşum da sıcaklığımı duyar mı?",
+    "en": "Can my neighbour hear my temperature too?"
+   },
+   "answer": {
+    "tr": "Evet, 30 metre içindeki herkes. Sıcaklık için sorun değil ve birden çok ekran aynı sensörü dinleyebilir. Ama duyuruya asla parola ya da \"evde kimse yok\" gibi bir bilgi koyma.",
+    "en": "Yes, everybody within about 30 metres. For a temperature that is fine, and several displays can listen to the same sensor. But never put a password or \"nobody is at home\" into such a call."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "sensor": {
+     "sense": {
+      "celsius": 21.5
+     }
+    }
+   },
+   "run": 13,
+   "said": [
+    "I shouted 21",
+    "outside 21."
+   ],
+   "lit": {
+    "frost": false
+   },
+   "noted": "plain font of the same height"
+  },
+  {
+   "hold": {
+    "sensor": {
+     "sense": {
+      "celsius": -4
+     }
+    }
+   },
+   "run": 11,
+   "said": [
+    "I shouted -4",
+    "outside -4"
+   ],
+   "lit": {
+    "frost": true
+   }
+  }
+ ]
+}

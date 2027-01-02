@@ -40,7 +40,7 @@ export interface TrialOptions {
 }
 
 /** Notes that only say how things are done here, by their name. The program is right. */
-const FACTS: ReadonlySet<string> = new Set(['time from', 'mqtt here', 'chip celsius', 'ota', 'espi setup', 'flash size', 'pigpio', 'pil font', 'usb mode', 'usb driver']);
+export const FACTS: ReadonlySet<string> = new Set(['time from', 'mqtt here', 'chip celsius', 'ota', 'espi setup', 'flash size', 'pigpio', 'pil font', 'usb mode', 'usb driver']);
 
 /** The circuit of a lesson at work, with a pair of hands and eyes. */
 export class Trial {
@@ -380,7 +380,9 @@ export class Trial {
     const uidOf = (name: string) => partOf(name)[0];
     if (check.clock !== undefined) this.starts = Date.parse(check.clock) / 1000 - this.rig.bench.time;
     // A finger goes to a pin by any of its names, `esp.GPIO4` or `esp.D4`.
-    const touch = (uid: string, pins: string[]) => pins.map((name) => this.called.pin(uid, name)?.id ?? (bad(t(`${uid} üzerinde ${name} pini yok`, `${uid} has no pin ${name}`)), name));
+    // The logo of a micro:bit feels a touch too, and it is no pin.
+    const inside = (uid: string, name: string) => this.items.get(this.lesson.project.items.find((i) => i.uid === uid)?.item ?? '')?.internal?.find((id) => id === name);
+    const touch = (uid: string, pins: string[]) => pins.map((name) => this.called.pin(uid, name)?.id ?? inside(uid, name) ?? (bad(t(`${uid} üzerinde ${name} pini yok`, `${uid} has no pin ${name}`)), name));
     if (check.hold) this.hold(Object.fromEntries(Object.entries(check.hold).map(([name, hands]) => [uidOf(name), hands.touched ? { ...hands, touched: touch(uidOf(name), hands.touched) } : hands])));
     this.begin();
     if (check.send !== undefined) for (const c of this.rig.controllers) c.send(check.send);

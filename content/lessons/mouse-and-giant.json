@@ -1,0 +1,315 @@
+{
+ "id": "mouse-and-giant",
+ "order": 1148,
+ "minutes": 35,
+ "topic": "sound",
+ "level": "middle",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Fare sesi, dev sesi",
+  "en": "The mouse and the giant"
+ },
+ "summary": {
+  "tr": "BOOT'a basıp bir buçuk saniye konuş: kart sesini önce fare, sonra dev gibi geri söyler. Sayılar aynıdır, yalnız çalma hızı değişir.",
+  "en": "Press BOOT and talk for one and a half seconds: the board says it back first as a mouse, then as a giant. The numbers stay the same, only the speed changes."
+ },
+ "project": {
+  "format": 1,
+  "name": "The mouse and the giant",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "xiao",
+    "item": "seeed/xiao-esp32s3-sense",
+    "at": [
+     10.65,
+     14.31
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "amp",
+    "item": "adafruit/max98357a-breakout",
+    "at": [
+     47.08,
+     16.99
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "speaker",
+    "item": "generic/speaker-8ohm",
+    "at": [
+     40.97,
+     -49.01
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "battery",
+    "item": "generic/battery-aaa-3",
+    "at": [
+     -18.95,
+     66.3
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "b4"
+    ],
+    "to": [
+     "bb",
+     "b19"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "a5"
+    ],
+    "to": [
+     "bb",
+     "a18"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "b6"
+    ],
+    "to": [
+     "bb",
+     "b20"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "i5"
+    ],
+    "to": [
+     "bb",
+     "R-4"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "R-13"
+    ],
+    "to": [
+     "bb",
+     "L-13"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "a23"
+    ],
+    "to": [
+     "bb",
+     "L-19"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "battery",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "a24"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "battery",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "L-20"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "amp",
+     "SPK+"
+    ],
+    "to": [
+     "speaker",
+     "+"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "amp",
+     "SPK-"
+    ],
+    "to": [
+     "speaker",
+     "-"
+    ],
+    "color": "purple"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Mikrofon kartın üstünde",
+    "en": "The microphone is on the board"
+   },
+   "text": {
+    "tr": "XIAO ESP32S3 Sense'in üst katında küçük bir mikrofon vardır. Ses saniyede 16000 sayı olarak gelir. Yükselteç D0, D1 ve D2'den sayı, pillerden akım alır.",
+    "en": "The upper deck of the XIAO ESP32S3 Sense carries a tiny microphone. It gives the sound as 16000 numbers a second. The amplifier gets its numbers from D0, D1 and D2 and its power from the batteries."
+   },
+   "pins": [
+    [
+     "xiao",
+     "D0"
+    ],
+    [
+     "xiao",
+     "D1"
+    ],
+    [
+     "xiao",
+     "D2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Kaydet",
+    "en": "Record"
+   },
+   "text": {
+    "tr": "BOOT'a bas ve bir karış uzaktan konuş. 24000 sayı belleğe yazılır, bu bir buçuk saniyedir. Masadaki mikrofon konuşma yerine 500 Hz'lik düz bir ses duyar.",
+    "en": "Press BOOT and talk from a hand's width away. 24000 numbers go into the memory, which is one and a half seconds. The microphone on this desk hears a steady tone of 500 Hz instead of speech."
+   }
+  },
+  {
+   "title": {
+    "tr": "Sesi yükselt",
+    "en": "Make it louder"
+   },
+   "text": {
+    "tr": "Konuşurken çıkan sayılar küçüktür, birkaç yüz kadar. Program en büyüğünü bulur ve hepsini aynı katla çarpar: en gür yer 12000 olur. Sessiz odada hışırtıyı büyütmemek için kat en çok 60'tır.",
+    "en": "The numbers of a voice are small, only a few hundred. The program looks for the largest and multiplies all by the same factor, so that the loudest spot becomes 12000. The factor is 60 at most, or it would blow up the hiss of a silent room."
+   }
+  },
+  {
+   "title": {
+    "tr": "Aynı sayılar, başka hız",
+    "en": "Same numbers, other speed"
+   },
+   "text": {
+    "tr": "Fare saniyede 32000 sayı çalar: her dalga iki kat çabuk geçer, sesin iki kat tizleşir ve söz 0,75 saniyede biter. Dev 8000 sayı çalar: ses yarıya iner, söz 3 saniye sürer. Gerçekte de küçük gırtlak tiz, büyük gırtlak pes ses çıkarır.",
+    "en": "The mouse plays 32000 numbers a second: every wave goes by twice as fast, your voice is twice as high and done in 0.75 seconds. The giant plays 8000: half as high, and it takes 3 seconds. Small throats do make high sounds and big ones low sounds."
+   }
+  }
+ ],
+ "code": {
+  "tr": "#include <ESP_I2S.h>\n\nconst int RATE = 16000;\nconst int COUNT = RATE * 3 / 2;             // bir buçuk saniye\nconst int BUTTON = 0;                       // karttaki BOOT düğmesi\n\nI2SClass ear, mouth;\nint16_t voice[COUNT];\n\nvoid play(const char *who, int rate) {\n  Serial.println(who);\n  mouth.begin(I2S_MODE_STD, rate, I2S_DATA_BIT_WIDTH_16BIT, I2S_SLOT_MODE_MONO);\n  mouth.write((uint8_t *)voice, sizeof(voice));\n  delay(200);                               // son örnekler de çalınsın\n  mouth.end();\n}\n\nvoid makeLouder() {\n  long sum = 0;\n  for (int16_t v : voice) sum += v;\n  int middle = sum / COUNT, loudest = 200;  // sessizlikte hışırtıyı büyütme\n  for (int16_t v : voice) loudest = max(loudest, abs(v - middle));\n  for (int16_t &v : voice) v = (v - middle) * 12000 / loudest;\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(BUTTON, INPUT_PULLUP);\n  ear.setPinsPdmRx(42, 41);                 // karttaki mikrofon\n  ear.begin(I2S_MODE_PDM_RX, RATE, I2S_DATA_BIT_WIDTH_16BIT, I2S_SLOT_MODE_MONO);\n  mouth.setPins(1, 2, 3);                   // BCLK, LRC, DIN\n  Serial.println(\"BOOT'a bas ve konuş\");\n}\n\nvoid loop() {\n  if (digitalRead(BUTTON) == HIGH) return;\n  Serial.println(\"Dinliyorum\");\n  ear.readBytes((char *)voice, sizeof(voice));\n  makeLouder();\n  play(\"Fare\", RATE * 2);\n  play(\"Dev\", RATE / 2);\n}\n",
+  "en": "#include <ESP_I2S.h>\n\nconst int RATE = 16000;\nconst int COUNT = RATE * 3 / 2;             // one and a half seconds\nconst int BUTTON = 0;                       // the BOOT button on the board\n\nI2SClass ear, mouth;\nint16_t voice[COUNT];\n\nvoid play(const char *who, int rate) {\n  Serial.println(who);\n  mouth.begin(I2S_MODE_STD, rate, I2S_DATA_BIT_WIDTH_16BIT, I2S_SLOT_MODE_MONO);\n  mouth.write((uint8_t *)voice, sizeof(voice));\n  delay(200);                               // let the last samples play too\n  mouth.end();\n}\n\nvoid makeLouder() {\n  long sum = 0;\n  for (int16_t v : voice) sum += v;\n  int middle = sum / COUNT, loudest = 200;  // do not blow up the hiss of silence\n  for (int16_t v : voice) loudest = max(loudest, abs(v - middle));\n  for (int16_t &v : voice) v = (v - middle) * 12000 / loudest;\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(BUTTON, INPUT_PULLUP);\n  ear.setPinsPdmRx(42, 41);                 // the microphone on the board\n  ear.begin(I2S_MODE_PDM_RX, RATE, I2S_DATA_BIT_WIDTH_16BIT, I2S_SLOT_MODE_MONO);\n  mouth.setPins(1, 2, 3);                   // BCLK, LRC, DIN\n  Serial.println(\"Press BOOT and talk\");\n}\n\nvoid loop() {\n  if (digitalRead(BUTTON) == HIGH) return;\n  Serial.println(\"Listening\");\n  ear.readBytes((char *)voice, sizeof(voice));\n  makeLouder();\n  play(\"Mouse\", RATE * 2);\n  play(\"Giant\", RATE / 2);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Ses tizleşsin ama konuşma hızlanmasın, olur mu?",
+    "en": "Can a voice get higher without getting faster?"
+   },
+   "answer": {
+    "tr": "Olur, ama daha zordur: ses saniyenin ellide biri kadar parçalara bölünür, her parça hızlı çalınır ve süre dolsun diye bazıları iki kez çalınır.",
+    "en": "Yes, but it is harder: the sound is cut into pieces of about a fiftieth of a second, each is played faster, and some are played twice to fill the time."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "xiao": {
+     "sense": {
+      "loudness": 50
+     }
+    }
+   },
+   "run": 0.5,
+   "said": "Press BOOT"
+  },
+  {
+   "hold": {
+    "xiao": {
+     "sense": {
+      "loudness": 50
+     },
+     "pressed": [
+      "GPIO0"
+     ]
+    }
+   },
+   "run": 0.3,
+   "said": "Listening"
+  },
+  {
+   "hold": {
+    "xiao": {
+     "sense": {
+      "loudness": 50
+     }
+    }
+   },
+   "run": 1.6,
+   "said": "Mouse",
+   "sounds": {
+    "speaker": [
+     980,
+     1020
+    ]
+   }
+  },
+  {
+   "run": 1.5,
+   "said": "Giant",
+   "sounds": {
+    "speaker": [
+     245,
+     255
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,427 @@
+{
+ "id": "lamp-that-adds-what-is-missing",
+ "order": 1207,
+ "minutes": 35,
+ "topic": "light",
+ "level": "middle",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Eksiği tamamlayan lamba",
+  "en": "A lamp that adds what is missing"
+ },
+ "summary": {
+  "tr": "Lamba odadaki ışığı ölçer ve gün ışığının üstüne yalnız eksik kalanı ekler.",
+  "en": "The lamp measures the light in the room and only adds what the daylight does not give."
+ },
+ "project": {
+  "format": 1,
+  "name": "A lamp that adds what is missing",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     120.51,
+     36.78
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 330
+    }
+   },
+   {
+    "uid": "eye",
+    "item": "generic/bh1750-gy-302",
+    "at": [
+     74.75,
+     -42.5
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "lamp",
+    "item": "adafruit/neopixel-jewel-7",
+    "at": [
+     206,
+     15.15
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "uno",
+     "5V"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "uno",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "L+25"
+    ],
+    "to": [
+     "bb",
+     "R+25"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "L-25"
+    ],
+    "to": [
+     "bb",
+     "R-25"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "uno",
+     "D6"
+    ],
+    "to": [
+     "bb",
+     "e12"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "e16"
+    ],
+    "to": [
+     "lamp",
+     "IN"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "lamp",
+     "PWR"
+    ],
+    "to": [
+     "bb",
+     "L+24"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "lamp",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "R-24"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "uno",
+     "A4"
+    ],
+    "to": [
+     "eye",
+     "SDA"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "uno",
+     "A5"
+    ],
+    "to": [
+     "eye",
+     "SCL"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "eye",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "R+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "eye",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "R-3"
+    ],
+    "color": "black"
+   }
+  ],
+  "scene": {
+   "place": "room",
+   "set": {
+    "hour": 15
+   },
+   "day": 120
+  }
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Yedi LED, tek veri kablosu",
+    "en": "Seven LEDs, one data wire"
+   },
+   "text": {
+    "tr": "Lambadaki yedi LED gücünü 5 V'tan, emrini D6'dan alır. Hepsi tam yanarsa 420 mA çeker; program parlaklığı 255 yerine 200'de keser, böylece 330 mA'de kalır ve USB bunu verir.",
+    "en": "The seven LEDs of the lamp take their power from 5 V and their orders from D6. Fully on they would draw 420 mA; the program stops at a brightness of 200 instead of 255, so it stays at 330 mA, and USB can give that."
+   },
+   "pins": [
+    [
+     "lamp",
+     "PWR"
+    ],
+    [
+     "lamp",
+     "GND"
+    ],
+    [
+     "lamp",
+     "IN"
+    ],
+    [
+     "r1",
+     "2"
+    ],
+    [
+     "uno",
+     "D6"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Göz lambayı da görsün",
+    "en": "The eye sees the lamp as well"
+   },
+   "text": {
+    "tr": "BH1750'yi masaya, lambanın aydınlattığı yere koy. Bu kez sensör lambayı da görmelidir: ölçtüğü, gün ışığı ile lambanın toplamıdır.",
+    "en": "Put the BH1750 on the table, where the lamp shines. This time the sensor has to see the lamp: it measures daylight and lamp together."
+   },
+   "pins": [
+    [
+     "eye",
+     "SDA"
+    ],
+    [
+     "eye",
+     "SCL"
+    ],
+    [
+     "uno",
+     "A4"
+    ],
+    [
+     "uno",
+     "A5"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Küçük adımlarla",
+    "en": "In small steps"
+   },
+   "text": {
+    "tr": "Masada 100 lüks istiyoruz. 50 lüks eksikse güç 10 birim artar, 10 lüks eksikse 2 birim. Hedefe yaklaştıkça adım küçülür ve lamba yavaşça yerine oturur.",
+    "en": "We want 100 lux on the table. With 50 lux missing the power grows by 10 units, with 10 lux by 2. The steps shrink near the target and the lamp settles gently."
+   },
+   "pins": [
+    [
+     "uno",
+     "D6"
+    ],
+    [
+     "lamp",
+     "IN"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Lambayı tanıması gerekmez",
+    "en": "It need not know the lamp"
+   },
+   "text": {
+    "tr": "Program lambanın kaç lüks verdiğini bilmez; yalnız \"hâlâ eksik mi?\" diye bakar. Lamba tozlanır ya da uzağa asılırsa gücü kendiliğinden artırır.",
+    "en": "The program does not know how many lux the lamp gives. It only asks whether some is still missing. If the lamp gets dusty or hangs farther away, the power grows by itself."
+   },
+   "pins": [
+    [
+     "eye",
+     "VCC"
+    ],
+    [
+     "lamp",
+     "PWR"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <Wire.h>\n#include <BH1750.h>\n#include <Adafruit_NeoPixel.h>\n\nconst int MOST = 200;          // 330 mA, USB'nin verebileceğinden az\nconst float WANTED = 100;      // lüks, masanın üstünde\nconst float CLOSE = 4;         // bu kadar fark gözle görülmez\n\nBH1750 eye;\nAdafruit_NeoPixel lamp(7, 6, NEO_GRB + NEO_KHZ800);\nfloat power = 0;\nunsigned long told = 0;\n\nvoid setup() {\n  Serial.begin(9600);\n  Wire.begin();\n  eye.begin();\n  lamp.begin();\n}\n\nvoid loop() {\n  float lux = eye.readLightLevel();\n  if (lux < 0) power = MOST;   // sensör yok: karanlıkta kalma\n  else {\n    float missing = WANTED - lux;\n    if (abs(missing) > CLOSE) power = constrain(power + missing * 0.2, 0, MOST);\n  }\n  int level = round(power);\n  lamp.fill(lamp.Color(level, level, level));\n  lamp.show();\n\n  if (millis() - told > 1000) {\n    told = millis();\n    Serial.print(lux, 0);\n    Serial.print(\" lüks, lambanın gücü % \");\n    Serial.println(round(power / MOST * 100));\n  }\n  delay(150);\n}\n",
+  "en": "#include <Wire.h>\n#include <BH1750.h>\n#include <Adafruit_NeoPixel.h>\n\nconst int MOST = 200;          // 330 mA, less than USB can give\nconst float WANTED = 100;      // lux, on the table\nconst float CLOSE = 4;         // nobody sees a difference this small\n\nBH1750 eye;\nAdafruit_NeoPixel lamp(7, 6, NEO_GRB + NEO_KHZ800);\nfloat power = 0;\nunsigned long told = 0;\n\nvoid setup() {\n  Serial.begin(9600);\n  Wire.begin();\n  eye.begin();\n  lamp.begin();\n}\n\nvoid loop() {\n  float lux = eye.readLightLevel();\n  if (lux < 0) power = MOST;   // no sensor: do not sit in the dark\n  else {\n    float missing = WANTED - lux;\n    if (abs(missing) > CLOSE) power = constrain(power + missing * 0.2, 0, MOST);\n  }\n  int level = round(power);\n  lamp.fill(lamp.Color(level, level, level));\n  lamp.show();\n\n  if (millis() - told > 1000) {\n    told = millis();\n    Serial.print(lux, 0);\n    Serial.print(\" lux, power of the lamp in %: \");\n    Serial.println(round(power / MOST * 100));\n  }\n  delay(150);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Sokak lambasında sensör lambayı görmemeliydi, burada görmeli. Neden?",
+    "en": "The sensor of a street lamp must not see the lamp, this one must. Why?"
+   },
+   "answer": {
+    "tr": "Sokak lambası \"hava karanlık mı?\" diye sorar; kendi ışığı cevabı bozar. Bu lamba \"masada yeterli ışık var mı?\" diye sorar; kendi ışığı da cevabın parçasıdır.",
+    "en": "A street lamp asks whether it is dark outside, and its own light would spoil the answer. This lamp asks whether there is enough light on the table, and its own light is part of the answer."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "eye": {
+     "sense": {
+      "lux": 400
+     }
+    }
+   },
+   "run": 1.2,
+   "milliamps": {
+    "lamp.PWR": [
+     0,
+     15
+    ]
+   },
+   "said": "in %: 0"
+  },
+  {
+   "hold": {
+    "eye": {
+     "sense": {
+      "lux": 50
+     }
+    }
+   },
+   "run": 1.2,
+   "milliamps": {
+    "lamp.PWR": [
+     40,
+     250
+    ]
+   }
+  },
+  {
+   "hold": {
+    "eye": {
+     "sense": {
+      "lux": 100
+     }
+    }
+   },
+   "run": 1.5,
+   "said": "100 lux",
+   "milliamps": {
+    "lamp.PWR": [
+     40,
+     250
+    ]
+   }
+  },
+  {
+   "hold": {
+    "eye": {
+     "sense": {
+      "lux": 5
+     }
+    }
+   },
+   "run": 3,
+   "milliamps": {
+    "lamp.PWR": [
+     310,
+     345
+    ]
+   },
+   "said": "in %: 100"
+  },
+  {
+   "hold": {
+    "eye": {
+     "sense": {
+      "lux": 600
+     }
+    }
+   },
+   "run": 1.5,
+   "milliamps": {
+    "lamp.PWR": [
+     0,
+     15
+    ]
+   },
+   "said": "in %: 0"
+  }
+ ]
+}

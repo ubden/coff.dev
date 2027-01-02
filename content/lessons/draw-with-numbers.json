@@ -1,0 +1,111 @@
+{
+ "id": "draw-with-numbers",
+ "order": 1165,
+ "minutes": 5,
+ "topic": "displays",
+ "level": "first",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Sayılarla resim çiz",
+  "en": "Draw with numbers"
+ },
+ "summary": {
+  "tr": "25 rakam yaz, kartın 25 ışığında bir hayalet belirsin. A düğmesi aydınlıkla karanlığın yerini değiştirir.",
+  "en": "Write 25 digits and a ghost appears on the 25 lights. Button A swaps light and dark."
+ },
+ "project": {
+  "format": 1,
+  "name": "Draw with numbers",
+  "items": [
+   {
+    "uid": "board",
+    "item": "bbc/microbit-v2",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": []
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Her rakam bir ışık",
+    "en": "Each digit is a light"
+   },
+   "text": {
+    "tr": "Programdaki beş satır, kartın beş sıra ışığıdır. 0 karanlık, 9 en parlaktır, aradakiler ikisinin arasıdır. Hayaletin kenarı 4, karnı 7, burnu 9, gözleri 0.",
+    "en": "The five lines in the program are the five rows of lights. 0 is dark, 9 is the brightest, and the others lie in between. The edge of the ghost is 4, its belly 7, its nose 9 and its eyes are 0."
+   }
+  },
+  {
+   "title": {
+    "tr": "A düğmesine bas",
+    "en": "Press button A"
+   },
+   "text": {
+    "tr": "invert() her rakamı 9'dan çıkarır: 0 yerine 9, 4 yerine 5 gelir. Karanlık gözler birden parlar. Parmağını çekince eski resim geri gelir.",
+    "en": "invert() takes each digit away from 9: a 0 becomes a 9 and a 4 becomes a 5. The dark eyes begin to glow. Let go and the old picture comes back."
+   }
+  },
+  {
+   "title": {
+    "tr": "Şimdi kendi resmin",
+    "en": "Now your own picture"
+   },
+   "text": {
+    "tr": "Kareli kâğıda 5 x 5 kare çiz, içlerine 0 ile 9 arası sayılar yaz ve onları programdakilerin yerine koy. Son satır dışında her satırın sonunda : durur.",
+    "en": "Draw 5 x 5 squares on paper, write a number from 0 to 9 in each and put them in place of the ones in the program. Every line but the last ends with a :"
+   }
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "from microbit import *\n\nGHOST = Image(\n    \"04740:\"\n    \"47974:\"\n    \"40904:\"\n    \"47774:\"\n    \"40404\"\n)\n\nwhile True:\n    if button_a.is_pressed():\n        display.show(GHOST.invert())\n    else:\n        display.show(GHOST)\n    sleep(50)\n",
+  "en": "from microbit import *\n\nGHOST = Image(\n    \"04740:\"\n    \"47974:\"\n    \"40904:\"\n    \"47774:\"\n    \"40404\"\n)\n\nwhile True:\n    if button_a.is_pressed():\n        display.show(GHOST.invert())\n    else:\n        display.show(GHOST)\n    sleep(50)\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Her ışık yalnız açık ya da kapalı olsaydı kaç ayrı resim çizebilirdin?",
+    "en": "If each light could only be on or off, how many different pictures could you draw?"
+   },
+   "answer": {
+    "tr": "Her yeni ışık resimlerin sayısını ikiye katlar. 25 kez ikiye katlamak 33 554 432 resim eder. On ayrı parlaklıkla bu sayı, yanında 25 sıfır olan bir 1'dir.",
+    "en": "Every further light doubles the number of pictures. Doubling 25 times makes 33,554,432. With all ten levels of brightness it is a 1 with 25 zeros."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.3,
+   "shows": {
+    "board": "04740:47974:40904:47774:40404"
+   }
+  },
+  {
+   "hold": {
+    "board": {
+     "pressed": [
+      "P5"
+     ]
+    }
+   },
+   "run": 0.2,
+   "shows": {
+    "board": "95259:52025:59095:52225:59595"
+   }
+  },
+  {
+   "hold": {
+    "board": {}
+   },
+   "run": 0.2,
+   "shows": {
+    "board": "04740:47974:40904:47774:40404"
+   }
+  }
+ ]
+}

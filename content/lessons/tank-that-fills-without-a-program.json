@@ -1,0 +1,540 @@
+{
+ "id": "tank-that-fills-without-a-program",
+ "order": 1217,
+ "minutes": 40,
+ "topic": "power",
+ "level": "middle",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Programsız dolan depo",
+  "en": "A tank that fills without a program"
+ },
+ "summary": {
+  "tr": "İki şamandıra ve tek röle depoyu doldurur; röle suyun en son hangi şamandıraya değdiğini hatırlar.",
+  "en": "Two floats and one relay keep the tank full; the relay remembers which float the water touched last."
+ },
+ "project": {
+  "format": 1,
+  "name": "A tank that fills without a program",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "high",
+    "item": "generic/reed-switch",
+    "at": [
+     12.49,
+     16.86
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "low",
+    "item": "generic/reed-switch",
+    "at": [
+     22.65,
+     34.64
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "d1",
+    "item": "vishay/1n4007",
+    "at": [
+     52.83,
+     37.03
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "d2",
+    "item": "vishay/1n4007",
+    "at": [
+     37.59,
+     19.25
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     52.83,
+     19.5
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 470
+    }
+   },
+   {
+    "uid": "runs",
+    "item": "generic/led-5mm",
+    "at": [
+     61.96,
+     4.02
+    ],
+    "rot": 0,
+    "props": {
+     "color": "green"
+    }
+   },
+   {
+    "uid": "battery",
+    "item": "generic/battery-aa-4",
+    "at": [
+     -101.5,
+     -3.71
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "relay",
+    "item": "finder/36-11-9-006",
+    "at": [
+     36.6,
+     -41.2
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "pump",
+    "item": "generic/mini-water-pump",
+    "at": [
+     114,
+     -9.15
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "battery",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "R+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "battery",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "R-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "R-25"
+    ],
+    "to": [
+     "bb",
+     "L-25"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "j4"
+    ],
+    "to": [
+     "bb",
+     "R+4"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "relay",
+     "COM"
+    ],
+    "to": [
+     "bb",
+     "R+10"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "j12"
+    ],
+    "to": [
+     "relay",
+     "NO"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "f12"
+    ],
+    "to": [
+     "bb",
+     "e8"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "e16"
+    ],
+    "to": [
+     "bb",
+     "e24"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "d24"
+    ],
+    "to": [
+     "relay",
+     "COIL1"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "a20"
+    ],
+    "to": [
+     "bb",
+     "L-16"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "relay",
+     "COIL2"
+    ],
+    "to": [
+     "bb",
+     "R-11"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "relay",
+     "NC"
+    ],
+    "to": [
+     "bb",
+     "j20"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "f20"
+    ],
+    "to": [
+     "bb",
+     "f18"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "i18"
+    ],
+    "to": [
+     "pump",
+     "+"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "bb",
+     "j14"
+    ],
+    "to": [
+     "bb",
+     "R-12"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "bb",
+     "g25"
+    ],
+    "to": [
+     "bb",
+     "R-24"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "pump",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "L-24"
+    ],
+    "color": "black"
+   }
+  ],
+  "scene": {
+   "place": "tank"
+  }
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Röle çekince pompa durur",
+    "en": "The pump stops when the relay pulls"
+   },
+   "text": {
+    "tr": "Pompa NC ucuna bağlıdır: röle bırakıkken pompa çalışır. Su üstteki şamandıraya varınca bobine akım gider, röle çeker ve pompa susar.",
+    "en": "The pump hangs on the contact NC: it runs while the relay is at rest. When the water reaches the upper float, current flows to the coil, the relay pulls and the pump goes quiet."
+   },
+   "pins": [
+    [
+     "relay",
+     "COM"
+    ],
+    [
+     "relay",
+     "NC"
+    ],
+    [
+     "pump",
+     "+"
+    ],
+    [
+     "pump",
+     "-"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Aynı uç hatırlatır",
+    "en": "The same contact remembers"
+   },
+   "text": {
+    "tr": "Çekili röle COM'u NO ucuna bağlar ve bobinini buradan kendisi besler. Su biraz inip üst şamandıra açılsa da röle çekili kalır. Bunun bir bedeli var: depo doluyken bobin pilden hep 60 mA çeker.",
+    "en": "A pulled relay joins COM and NO and feeds its own coil from there. Even when the water sinks a little and the upper float opens, the relay stays pulled. That has a price: as long as the tank is full the coil draws 60 mA from the batteries."
+   },
+   "pins": [
+    [
+     "relay",
+     "NO"
+    ],
+    [
+     "high",
+     "2"
+    ],
+    [
+     "relay",
+     "COIL1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Alt şamandıra unutturur",
+    "en": "The lower float makes it forget"
+   },
+   "text": {
+    "tr": "Bobinin akımı alt şamandıradan geçer. Su onun da altına inince devre kopar, röle bırakır ve pompa yeniden başlar. Böylece pompa her damlada değil, depo boşaldıkça çalışır.",
+    "en": "The current of the coil goes through the lower float. When the water falls below it the circuit opens, the relay lets go and the pump starts again. So the pump does not jump on at every drop, only when the tank is low."
+   },
+   "pins": [
+    [
+     "low",
+     "1"
+    ],
+    [
+     "low",
+     "2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "İki diyot",
+    "en": "Two diodes"
+   },
+   "text": {
+    "tr": "Bobin ve motor akım kesilince yüksek gerilim üretir. Diyotlar bu akıma kısa bir yol açar; yoksa şamandıraların içindeki ince uçlar kıvılcımla yapışır.",
+    "en": "A coil and a motor make a high voltage when their current is cut. The diodes give that current a short way home; without them sparks would weld the thin contacts inside the floats."
+   },
+   "pins": [
+    [
+     "d1",
+     "A"
+    ],
+    [
+     "d1",
+     "K"
+    ],
+    [
+     "d2",
+     "A"
+    ],
+    [
+     "d2",
+     "K"
+    ]
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "ask": {
+    "tr": "Hangi telin kopması depoyu taşırır?",
+    "en": "Which broken wire makes the tank run over?"
+   },
+   "answer": {
+    "tr": "Üst ya da alt şamandıranın teli, hatta bobinin teli: röle hiç çekmez ve pompa durmaz. Güvenli bir depoda pompanın kendi yolunda, en üstte üçüncü bir şamandıra daha vardır.",
+    "en": "The wire of either float, and that of the coil too: the relay never pulls and the pump never stops. A safe tank has a third float at the very top, right in the wire of the pump."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "high": {},
+    "low": {}
+   },
+   "run": 0.3,
+   "pulled": {
+    "relay": false
+   },
+   "lit": {
+    "runs": true
+   },
+   "milliamps": {
+    "pump.+": [
+     120,
+     260
+    ]
+   }
+  },
+  {
+   "hold": {
+    "low": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.3,
+   "pulled": {
+    "relay": false
+   },
+   "lit": {
+    "runs": true
+   }
+  },
+  {
+   "hold": {
+    "high": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.3,
+   "pulled": {
+    "relay": true
+   },
+   "lit": {
+    "runs": false
+   },
+   "milliamps": {
+    "pump.+": [
+     -2,
+     2
+    ]
+   }
+  },
+  {
+   "hold": {
+    "high": {}
+   },
+   "run": 0.5,
+   "pulled": {
+    "relay": true
+   },
+   "lit": {
+    "runs": false
+   }
+  },
+  {
+   "hold": {
+    "low": {}
+   },
+   "run": 0.3,
+   "pulled": {
+    "relay": false
+   },
+   "lit": {
+    "runs": true
+   }
+  },
+  {
+   "hold": {
+    "low": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.3,
+   "pulled": {
+    "relay": false
+   },
+   "lit": {
+    "runs": true
+   }
+  }
+ ]
+}

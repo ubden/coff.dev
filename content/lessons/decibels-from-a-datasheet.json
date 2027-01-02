@@ -1,0 +1,289 @@
+{
+ "id": "decibels-from-a-datasheet",
+ "order": 1154,
+ "minutes": 35,
+ "topic": "sound",
+ "level": "middle",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Burası kaç desibel?",
+  "en": "How many decibels is it here?"
+ },
+ "summary": {
+  "tr": "Karttaki ekran odadaki sesi gerçek desibel olarak yazar. Ayar yapmana gerek yok: gereken sayı mikrofonun veri sayfasındadır.",
+  "en": "The display on the board shows the sound in the room in real decibels. Nothing has to be adjusted: the number you need is in the datasheet of the microphone."
+ },
+ "project": {
+  "format": 1,
+  "name": "How many decibels is it here?",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "feather",
+    "item": "adafruit/feather-esp32-s3-tft",
+    "at": [
+     5.04,
+     16.99
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "mic",
+    "item": "generic/inmp441-module",
+    "at": [
+     61.67,
+     20.15
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "a6"
+    ],
+    "to": [
+     "bb",
+     "L+5"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "a7"
+    ],
+    "to": [
+     "bb",
+     "L-6"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "L+19"
+    ],
+    "to": [
+     "bb",
+     "R+19"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "L-25"
+    ],
+    "to": [
+     "bb",
+     "R-25"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "j25"
+    ],
+    "to": [
+     "bb",
+     "R-21"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "j26"
+    ],
+    "to": [
+     "bb",
+     "R+21"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "a25"
+    ],
+    "to": [
+     "bb",
+     "L-21"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "a17"
+    ],
+    "to": [
+     "bb",
+     "a26"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "a18"
+    ],
+    "to": [
+     "bb",
+     "b27"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "i17"
+    ],
+    "to": [
+     "bb",
+     "i27"
+    ],
+    "color": "green"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Mikrofonu bağla",
+    "en": "Connect the microphone"
+   },
+   "text": {
+    "tr": "INMP441 sesi sayı olarak yollar. SCK pini TX'e, WS pini RX'e, SD pini 5'e gider; L/R pini GND'ye bağlı olunca mikrofon sol kanaldır. Modül 3,3 V ister; 5 V onu bozar.",
+    "en": "The INMP441 sends sound as numbers. Its SCK goes to TX, WS to RX and SD to 5; with L/R at GND it is the left channel. The module wants 3.3 V; 5 V would destroy it."
+   },
+   "pins": [
+    [
+     "mic",
+     "SCK"
+    ],
+    [
+     "mic",
+     "WS"
+    ],
+    [
+     "mic",
+     "SD"
+    ],
+    [
+     "mic",
+     "L/R"
+    ],
+    [
+     "mic",
+     "VDD"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Odayı dinle",
+    "en": "Listen to the room"
+   },
+   "text": {
+    "tr": "Fısıltı 30, konuşma 60, kalabalık cadde 80 desibel kadardır. Mikrofonun kendi hışırtısı 33 dB'dir, daha sessizini göremezsin. 85'te yazı kızarır: o seste bütün gün kalmak kulağa zarar verir.",
+    "en": "A whisper is about 30 decibels, talking 60, a busy street 80. The microphone itself hisses at 33 dB, so you cannot see anything quieter. At 85 the number turns red: a whole day in such a noise harms your ears."
+   }
+  },
+  {
+   "title": {
+    "tr": "Sayılardan güce",
+    "en": "From numbers to strength"
+   },
+   "text": {
+    "tr": "Ses dalgası sıfırın bir üstünde bir altındadır, düz ortalaması hep sıfır çıkar. Bu yüzden sayıların karesi alınır, karelerin ortalaması bulunur, sonra kök alınır. Buna RMS denir.",
+    "en": "A sound wave is now above and now below zero, so its plain average is always zero. That is why the numbers are squared first, then averaged, and then the root is taken. This is called RMS."
+   }
+  },
+  {
+   "title": {
+    "tr": "Veri sayfasındaki sayı",
+    "en": "The number in the datasheet"
+   },
+   "text": {
+    "tr": "Veri sayfası der ki: 94 dB'lik ses, en büyük sayının 26 dB altında bir sayı verir. Demek ki en büyük sayı 94 + 26 = 120 dB'dir. Programdaki tek ayar budur, onu da ölçmedin, okudun.",
+    "en": "The datasheet says: a sound of 94 dB gives a number 26 dB below the largest one. So the largest number means 94 + 26 = 120 dB. This is the only setting in the program, and you did not measure it, you read it."
+   }
+  }
+ ],
+ "code": {
+  "tr": "#include <ESP_I2S.h>\n#include <Adafruit_GFX.h>\n#include <Adafruit_ST7789.h>\n#include <SPI.h>\n\nconst int COUNT = 1600;                     // saniyenin onda biri\nconst float FULL = 2147483648.0;            // 32 bitlik en büyük sayı\n\nI2SClass ear;\nAdafruit_ST7789 screen = Adafruit_ST7789(TFT_CS, TFT_DC, TFT_RST);\nint32_t samples[COUNT];\n\nfloat decibels() {\n  ear.readBytes((char *)samples, sizeof(samples));\n  double sum = 0, squares = 0;\n  for (int32_t s : samples) sum += s / FULL;\n  for (int32_t s : samples) squares += sq(s / FULL - sum / COUNT);\n  float strength = sqrt(squares / COUNT) * sqrt(2);\n  return 94 + 26 + 20 * log10(strength);    // veri sayfası: 94 dB ses, -26 dB sayı verir\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(TFT_BACKLITE, OUTPUT);\n  digitalWrite(TFT_BACKLITE, HIGH);\n  pinMode(TFT_I2C_POWER, OUTPUT);\n  digitalWrite(TFT_I2C_POWER, HIGH);\n  delay(10);\n  screen.init(135, 240);\n  screen.setRotation(3);\n  screen.fillScreen(ST77XX_BLACK);\n  ear.setPins(TX, RX, -1, 5);               // SCK, WS, -, SD\n  ear.begin(I2S_MODE_STD, 16000, I2S_DATA_BIT_WIDTH_32BIT, I2S_SLOT_MODE_MONO, I2S_STD_SLOT_LEFT);\n}\n\nvoid loop() {\n  float loud = 0;\n  for (int i = 0; i < 5; i++) loud = max(loud, decibels());\n  uint16_t colour = loud < 70 ? ST77XX_GREEN : loud < 85 ? ST77XX_YELLOW : ST77XX_RED;\n  int bar = constrain(map(loud, 30, 120, 0, 220), 0, 220);\n\n  screen.setTextColor(colour, ST77XX_BLACK);\n  screen.setTextSize(7);\n  screen.setCursor(10, 15);\n  screen.printf(\"%3.0f\", loud);\n  screen.setTextSize(3);\n  screen.print(\" dB\");\n  screen.fillRect(10, 95, bar, 25, colour);\n  screen.fillRect(10 + bar, 95, 220 - bar, 25, ST77XX_BLACK);\n  Serial.printf(\"%.0f dB\\n\", loud);\n}\n",
+  "en": "#include <ESP_I2S.h>\n#include <Adafruit_GFX.h>\n#include <Adafruit_ST7789.h>\n#include <SPI.h>\n\nconst int COUNT = 1600;                     // a tenth of a second\nconst float FULL = 2147483648.0;            // the largest number in 32 bits\n\nI2SClass ear;\nAdafruit_ST7789 screen = Adafruit_ST7789(TFT_CS, TFT_DC, TFT_RST);\nint32_t samples[COUNT];\n\nfloat decibels() {\n  ear.readBytes((char *)samples, sizeof(samples));\n  double sum = 0, squares = 0;\n  for (int32_t s : samples) sum += s / FULL;\n  for (int32_t s : samples) squares += sq(s / FULL - sum / COUNT);\n  float strength = sqrt(squares / COUNT) * sqrt(2);\n  return 94 + 26 + 20 * log10(strength);    // datasheet: a sound of 94 dB gives -26 dB\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(TFT_BACKLITE, OUTPUT);\n  digitalWrite(TFT_BACKLITE, HIGH);\n  pinMode(TFT_I2C_POWER, OUTPUT);\n  digitalWrite(TFT_I2C_POWER, HIGH);\n  delay(10);\n  screen.init(135, 240);\n  screen.setRotation(3);\n  screen.fillScreen(ST77XX_BLACK);\n  ear.setPins(TX, RX, -1, 5);               // SCK, WS, -, SD\n  ear.begin(I2S_MODE_STD, 16000, I2S_DATA_BIT_WIDTH_32BIT, I2S_SLOT_MODE_MONO, I2S_STD_SLOT_LEFT);\n}\n\nvoid loop() {\n  float loud = 0;\n  for (int i = 0; i < 5; i++) loud = max(loud, decibels());\n  uint16_t colour = loud < 70 ? ST77XX_GREEN : loud < 85 ? ST77XX_YELLOW : ST77XX_RED;\n  int bar = constrain(map(loud, 30, 120, 0, 220), 0, 220);\n\n  screen.setTextColor(colour, ST77XX_BLACK);\n  screen.setTextSize(7);\n  screen.setCursor(10, 15);\n  screen.printf(\"%3.0f\", loud);\n  screen.setTextSize(3);\n  screen.print(\" dB\");\n  screen.fillRect(10, 95, bar, 25, colour);\n  screen.fillRect(10 + bar, 95, 220 - bar, 25, ST77XX_BLACK);\n  Serial.printf(\"%.0f dB\\n\", loud);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Telefondaki uygulama neden başka bir sayı gösteriyor?",
+    "en": "Why does the app on a phone show another number?"
+   },
+   "answer": {
+    "tr": "Çoğu uygulama dBA gösterir: kulağın az duyduğu pes sesleri daha az sayar. Buradaki program bütün sesleri eşit sayar.",
+    "en": "Most apps show dBA: they count low tones less, because the ear hears them less. This program counts all tones the same."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "mic": {
+     "sense": {
+      "loudness": 30
+     }
+    }
+   },
+   "run": 1.6,
+   "said": "57 dB"
+  },
+  {
+   "hold": {
+    "mic": {
+     "sense": {
+      "loudness": 60
+     }
+    }
+   },
+   "run": 1.2,
+   "said": "84 dB",
+   "changed": [
+    "feather"
+   ]
+  },
+  {
+   "hold": {
+    "mic": {
+     "sense": {
+      "loudness": 75
+     }
+    }
+   },
+   "run": 1.2,
+   "said": "98 dB"
+  }
+ ]
+}

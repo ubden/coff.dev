@@ -1,0 +1,507 @@
+{
+ "id": "it-turns-to-whoever-speaks",
+ "order": 1157,
+ "minutes": 40,
+ "topic": "sound",
+ "level": "advanced",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Konuşana dönen baş",
+  "en": "The head that turns to you"
+ },
+ "summary": {
+  "tr": "İki kulak ve bir boyun: ses hangi kulakta daha gürse servo o yana döner. İki mikrofon tek bir veri telini paylaşır.",
+  "en": "Two ears and a neck: the servo turns to the side where the sound is louder. Both microphones share a single data wire."
+ },
+ "project": {
+  "format": 1,
+  "name": "The head that turns to you",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "xiao",
+    "item": "seeed/xiao-esp32c6",
+    "at": [
+     31.005,
+     14.625
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "left",
+    "item": "generic/inmp441-module",
+    "at": [
+     5.79,
+     20.15
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "right",
+    "item": "generic/inmp441-module",
+    "at": [
+     61.67,
+     20.15
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "neck",
+    "item": "towerpro/sg90",
+    "at": [
+     31,
+     -86
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "battery",
+    "item": "generic/battery-aa-4",
+    "at": [
+     -76.5,
+     -116.86
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "i13"
+    ],
+    "to": [
+     "bb",
+     "R-11"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "i14"
+    ],
+    "to": [
+     "bb",
+     "R+11"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "L+18"
+    ],
+    "to": [
+     "bb",
+     "R+18"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "L-25"
+    ],
+    "to": [
+     "bb",
+     "R-25"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "j3"
+    ],
+    "to": [
+     "bb",
+     "R-2"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "j4"
+    ],
+    "to": [
+     "bb",
+     "R+3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "j25"
+    ],
+    "to": [
+     "bb",
+     "R-21"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "j26"
+    ],
+    "to": [
+     "bb",
+     "R+21"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "a3"
+    ],
+    "to": [
+     "bb",
+     "L-2"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "a25"
+    ],
+    "to": [
+     "bb",
+     "L+21"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "b12"
+    ],
+    "to": [
+     "bb",
+     "b5"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "a12"
+    ],
+    "to": [
+     "bb",
+     "b27"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "b13"
+    ],
+    "to": [
+     "bb",
+     "a4"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "a13"
+    ],
+    "to": [
+     "bb",
+     "a26"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "bb",
+     "j15"
+    ],
+    "to": [
+     "bb",
+     "i5"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "bb",
+     "i15"
+    ],
+    "to": [
+     "bb",
+     "i27"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "bb",
+     "j16"
+    ],
+    "to": [
+     "neck",
+     "Signal"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w18",
+    "from": [
+     "bb",
+     "R-13"
+    ],
+    "to": [
+     "neck",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w19",
+    "from": [
+     "battery",
+     "-"
+    ],
+    "to": [
+     "neck",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w20",
+    "from": [
+     "battery",
+     "+"
+    ],
+    "to": [
+     "neck",
+     "VCC"
+    ],
+    "color": "red"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Tek telde iki kulak",
+    "en": "Two ears on one wire"
+   },
+   "text": {
+    "tr": "İki mikrofonun SCK, WS ve SD pinleri ortaktır. L/R pini GND'de olan solu, 3,3 V'ta olan sağı oynar. WS sırayla \"şimdi sol, şimdi sağ\" der ve sırası gelmeyen mikrofon SD telini bırakır.",
+    "en": "The microphones share SCK, WS and SD. The one with L/R at GND plays the left ear, the one with L/R at 3.3 V the right. WS says in turn \"left now, right now\", and the microphone whose turn it is not lets go of SD."
+   },
+   "pins": [
+    [
+     "left",
+     "L/R"
+    ],
+    [
+     "right",
+     "L/R"
+    ],
+    [
+     "left",
+     "SD"
+    ],
+    [
+     "right",
+     "SD"
+    ],
+    [
+     "xiao",
+     "D10"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Boyun pillerden beslenir",
+    "en": "Batteries feed the neck"
+   },
+   "text": {
+    "tr": "Servo kalkarken yarım amperden çok çeker, bunu karttan alamaz. Dört pil ona 6 V verir. Karttan yalnız sinyal teli ve GND gelir.",
+    "en": "When a servo starts it draws more than half an ampere, too much for the board. Four batteries give it 6 V. From the board come only the signal wire and GND."
+   },
+   "pins": [
+    [
+     "neck",
+     "VCC"
+    ],
+    [
+     "neck",
+     "GND"
+    ],
+    [
+     "neck",
+     "Signal"
+    ],
+    [
+     "battery",
+     "+"
+    ],
+    [
+     "battery",
+     "-"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Arada bir kafa",
+    "en": "A head in between"
+   },
+   "text": {
+    "tr": "İki mikrofon yan yanadır, ikisi de sesi aynı duyar. Aralarına kalınca bir kitabı dik koy. Kitap, kafanın yaptığı gibi uzak kulağı gölgeler. Masada bunun yerine iki mikrofonun sesini ayrı ayrı ayarla.",
+    "en": "The two microphones sit side by side and hear the same. Stand a thick book between them. Like your head, it throws a shadow on the ear that is further away. On this desk set the loudness of the two microphones one by one instead."
+   }
+  },
+  {
+   "title": {
+    "tr": "Farktan açıya",
+    "en": "From difference to angle"
+   },
+   "text": {
+    "tr": "Her desibel fark 6 derece döndürür: 84 ile 79,5 dB arası 27 derecedir. Servo her seferinde kalan yolun üçte birini gider, böylece baş seğirmez, yumuşakça döner. Herkes susunca olduğu yerde bekler.",
+    "en": "Every decibel of difference turns it by 6 degrees: 84 against 79.5 dB makes 27 degrees. Each time the servo goes a third of the way that is left, so the head does not twitch but turns gently. When everybody is silent it waits where it is."
+   }
+  }
+ ],
+ "code": {
+  "tr": "#include <ESP32Servo.h>\n#include <ESP_I2S.h>\n\nconst int RATE = 8000, COUNT = 800;         // saniyenin onda biri\n\nI2SClass ears;\nServo neck;\nint32_t both[COUNT][2];                     // sol ve sağ kulak\nfloat heading = 90;\n\nfloat decibels(int ear) {\n  double sum = 0, squares = 0;\n  for (auto &pair : both) sum += pair[ear] / 2147483648.0;\n  for (auto &pair : both) squares += sq(pair[ear] / 2147483648.0 - sum / COUNT);\n  return 120 + 10 * log10(2 * squares / COUNT + 1e-12);\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  neck.attach(20, 500, 2400);\n  neck.write(heading);\n  ears.setPins(0, 1, -1, 18);               // SCK, WS, -, SD\n  ears.begin(I2S_MODE_STD, RATE, I2S_DATA_BIT_WIDTH_32BIT, I2S_SLOT_MODE_STEREO);\n}\n\nvoid loop() {\n  ears.readBytes((char *)both, sizeof(both));\n  float left = decibels(0), right = decibels(1);\n  if (max(left, right) < 60) return;        // sessizlikte olduğun yere bak\n  float aim = constrain(90 + 6 * (left - right), 20, 160);\n  heading += (aim - heading) / 3;           // yavaşça dön\n  neck.write(heading);\n  Serial.printf(\"%.0f dB | %.0f dB -> %.0f\\n\", left, right, heading);\n}\n",
+  "en": "#include <ESP32Servo.h>\n#include <ESP_I2S.h>\n\nconst int RATE = 8000, COUNT = 800;         // a tenth of a second\n\nI2SClass ears;\nServo neck;\nint32_t both[COUNT][2];                     // left and right ear\nfloat heading = 90;\n\nfloat decibels(int ear) {\n  double sum = 0, squares = 0;\n  for (auto &pair : both) sum += pair[ear] / 2147483648.0;\n  for (auto &pair : both) squares += sq(pair[ear] / 2147483648.0 - sum / COUNT);\n  return 120 + 10 * log10(2 * squares / COUNT + 1e-12);\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  neck.attach(20, 500, 2400);\n  neck.write(heading);\n  ears.setPins(0, 1, -1, 18);               // SCK, WS, -, SD\n  ears.begin(I2S_MODE_STD, RATE, I2S_DATA_BIT_WIDTH_32BIT, I2S_SLOT_MODE_STEREO);\n}\n\nvoid loop() {\n  ears.readBytes((char *)both, sizeof(both));\n  float left = decibels(0), right = decibels(1);\n  if (max(left, right) < 60) return;        // in silence keep looking there\n  float aim = constrain(90 + 6 * (left - right), 20, 160);\n  heading += (aim - heading) / 3;           // turn gently\n  neck.write(heading);\n  Serial.printf(\"%.0f dB | %.0f dB -> %.0f\\n\", left, right, heading);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Sen gözün kapalı nasıl bulursun?",
+    "en": "How do you do it with your eyes shut?"
+   },
+   "answer": {
+    "tr": "Beynin bir ipucu daha kullanır: ses uzaktaki kulağa en çok 0,7 milisaniye geç varır. Bu kadarcık fark yönü söylemeye yeter.",
+    "en": "Your brain uses one more clue: the sound reaches the far ear up to 0.7 milliseconds later. That tiny difference is enough to tell the direction."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "left": {
+     "sense": {
+      "loudness": 20
+     }
+    },
+    "right": {
+     "sense": {
+      "loudness": 20
+     }
+    }
+   },
+   "run": 1,
+   "degrees": {
+    "neck": [
+     86,
+     94
+    ]
+   }
+  },
+  {
+   "hold": {
+    "left": {
+     "sense": {
+      "loudness": 60
+     }
+    },
+    "right": {
+     "sense": {
+      "loudness": 55
+     }
+    }
+   },
+   "run": 1.2,
+   "said": "84 dB | 80 dB",
+   "degrees": {
+    "neck": [
+     110,
+     124
+    ]
+   }
+  },
+  {
+   "hold": {
+    "left": {
+     "sense": {
+      "loudness": 20
+     }
+    },
+    "right": {
+     "sense": {
+      "loudness": 20
+     }
+    }
+   },
+   "run": 0.5,
+   "degrees": {
+    "neck": [
+     110,
+     124
+    ]
+   }
+  },
+  {
+   "hold": {
+    "left": {
+     "sense": {
+      "loudness": 45
+     }
+    },
+    "right": {
+     "sense": {
+      "loudness": 60
+     }
+    }
+   },
+   "run": 1.2,
+   "degrees": {
+    "neck": [
+     15,
+     30
+    ]
+   }
+  }
+ ]
+}

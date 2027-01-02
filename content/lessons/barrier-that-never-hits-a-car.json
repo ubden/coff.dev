@@ -1,0 +1,966 @@
+{
+ "id": "barrier-that-never-hits-a-car",
+ "order": 1201,
+ "minutes": 50,
+ "topic": "motors",
+ "level": "middle",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Arabaya inmeyen bariyer",
+  "en": "A barrier that never hits a car"
+ },
+ "summary": {
+  "tr": "Otoparkın tek şeridinde iki göz kolu yönetir, boş yerleri sayar ve çıkana her zaman öncelik verir.",
+  "en": "Two eyes in the only lane of a car park move the arm, count the free places and always let the one who leaves go first."
+ },
+ "project": {
+  "format": 1,
+  "name": "A barrier that never hits a car",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     92,
+     14
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "nucleo",
+    "item": "stmicroelectronics/nucleo-f401re",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     109.27,
+     51.28
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 220
+    }
+   },
+   {
+    "uid": "green",
+    "item": "generic/led-5mm",
+    "at": [
+     118.4,
+     33.26
+    ],
+    "rot": 0,
+    "props": {
+     "color": "green"
+    }
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     134.67,
+     51.28
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 220
+    }
+   },
+   {
+    "uid": "red",
+    "item": "generic/led-5mm",
+    "at": [
+     143.8,
+     33.26
+    ],
+    "rot": 0,
+    "props": {
+     "color": "red"
+    }
+   },
+   {
+    "uid": "before",
+    "item": "generic/fc-51-module",
+    "at": [
+     71,
+     -48.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "behind",
+    "item": "generic/fc-51-module",
+    "at": [
+     97,
+     -48.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "face",
+    "item": "generic/tm1637-4-digit",
+    "at": [
+     26,
+     119.1
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "arm",
+    "item": "towerpro/sg90",
+    "at": [
+     111,
+     98.3
+    ],
+    "rot": 180
+   },
+   {
+    "uid": "battery",
+    "item": "generic/battery-aa-4",
+    "at": [
+     153.25,
+     102.19
+    ],
+    "rot": 270
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "nucleo",
+     "3V3"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "nucleo",
+     "GND_3"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "L+25"
+    ],
+    "to": [
+     "bb",
+     "R+25"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "L-25"
+    ],
+    "to": [
+     "bb",
+     "R-25"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "nucleo",
+     "D2"
+    ],
+    "to": [
+     "before",
+     "OUT"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "nucleo",
+     "D3"
+    ],
+    "to": [
+     "behind",
+     "OUT"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "before",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "R+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "behind",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "R+4"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "before",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "R-2"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "behind",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "R-3"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "nucleo",
+     "D9"
+    ],
+    "to": [
+     "arm",
+     "Signal"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "arm",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "L-11"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "battery",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "L-24"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "battery",
+     "+"
+    ],
+    "to": [
+     "arm",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "nucleo",
+     "D6"
+    ],
+    "to": [
+     "bb",
+     "e6"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "nucleo",
+     "D7"
+    ],
+    "to": [
+     "bb",
+     "d16"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "bb",
+     "a11"
+    ],
+    "to": [
+     "bb",
+     "L-9"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w18",
+    "from": [
+     "bb",
+     "a21"
+    ],
+    "to": [
+     "bb",
+     "L-17"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w19",
+    "from": [
+     "nucleo",
+     "D4"
+    ],
+    "to": [
+     "face",
+     "CLK"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w20",
+    "from": [
+     "nucleo",
+     "D5"
+    ],
+    "to": [
+     "face",
+     "DIO"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w21",
+    "from": [
+     "face",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "L+11"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w22",
+    "from": [
+     "face",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "L-8"
+    ],
+    "color": "black"
+   }
+  ],
+  "scene": {
+   "place": "carpark"
+  }
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Kolun iki yanına birer göz",
+    "en": "One eye on each side of the arm"
+   },
+   "text": {
+    "tr": "FC-51 kızılötesi ışık yollar ve geri gelen ışığa bakar. Önünde araba varsa OUT bacağı GND'ye iner. Birini kolun önüne, ötekini hemen arkasına koy.",
+    "en": "An FC-51 sends out infrared light and looks for the part that comes back. With a car in front of it, its pin OUT goes down to GND. Put one in front of the arm and one right behind it."
+   },
+   "pins": [
+    [
+     "before",
+     "OUT"
+    ],
+    [
+     "behind",
+     "OUT"
+    ],
+    [
+     "nucleo",
+     "D2"
+    ],
+    [
+     "nucleo",
+     "D3"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Gözler birbirine değsin",
+    "en": "The eyes must overlap"
+   },
+   "text": {
+    "tr": "İki gözün arası bir arabadan kısa olmalı. Araba o zaman kolun altındayken en az birinde görünür ve kol asla \"yol boş\" sanmaz.",
+    "en": "The gap between the eyes has to be shorter than a car. Then a car under the arm is always seen by at least one of them, and the arm never believes that the lane is free."
+   },
+   "pins": [
+    [
+     "before",
+     "OUT"
+    ],
+    [
+     "behind",
+     "OUT"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Servonun kendi pili",
+    "en": "Batteries for the servo"
+   },
+   "text": {
+    "tr": "Servo kalkarken ya da zorlanınca 0,5 ile 2 A arası akım ister. Bunu dört AA pil verir; kart yalnız işaret yollar. Pilin eksisi ile kartın GND'si aynı raydadır.",
+    "en": "When the servo starts or meets resistance it wants 0.5 to 2 A. Four AA batteries give that, the board only sends the signal. Minus of the batteries and GND of the board share one rail."
+   },
+   "pins": [
+    [
+     "battery",
+     "+"
+    ],
+    [
+     "battery",
+     "-"
+    ],
+    [
+     "arm",
+     "VCC"
+    ],
+    [
+     "arm",
+     "Signal"
+    ],
+    [
+     "nucleo",
+     "D9"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Önce çıkan geçer",
+    "en": "The one who leaves goes first"
+   },
+   "text": {
+    "tr": "Otopark doluyken kapıda bir araba, içeride çıkmak isteyen başka bir araba olabilir. Girene öncelik verseydin ikisi de sonsuza kadar beklerdi. Program bu yüzden önce arka göze bakar; dışarıdaki de çıkana yer bırakıp geride bekler.",
+    "en": "When the car park is full, one car may wait outside while another wants to leave. If the one outside went first, both would wait forever. So the program looks at the eye behind the arm first, and the one outside waits further back to leave room."
+   },
+   "pins": [
+    [
+     "behind",
+     "OUT"
+    ],
+    [
+     "face",
+     "CLK"
+    ],
+    [
+     "face",
+     "DIO"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "İlk gören, son gören",
+    "en": "Who saw it first, who saw it last"
+   },
+   "text": {
+    "tr": "Ön göz ilk, arka göz son gördüyse bir araba girmiştir; tersi çıkıştır. İkisi aynı gözse araba vazgeçip dönmüştür ve sayı değişmez.",
+    "en": "If the front eye saw it first and the back eye last, a car went in; the other way round it went out. If both are the same eye, the car changed its mind and the number stays."
+   },
+   "pins": [
+    [
+     "green",
+     "A"
+    ],
+    [
+     "red",
+     "A"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <Servo.h>\n#include <TM1637Display.h>\n\nconst int BEFORE = 2, BEHIND = 3;              // araba varken 0\nconst int GREEN = 6, RED = 7, ARM = 9;\nconst int PLACES = 3;\nconst unsigned long CLEAR = 700;               // ms, kol ancak bu kadar boşluktan sonra iner\n\nServo arm;\nTM1637Display face(4, 5);\nint parked = 0;\nbool isUp = false;\nint first = 0, last = 0;                       // arabayı ilk ve son gören göz\nunsigned long seenAt = 0;\n\nvoid show() {\n  int left = PLACES - parked;\n  face.showNumberDec(left);\n  digitalWrite(GREEN, left > 0);\n  digitalWrite(RED, left == 0);\n}\n\nvoid lift(int eye) {\n  isUp = true;\n  first = last = eye;\n  seenAt = millis();\n  arm.write(90);\n}\n\nvoid lower() {\n  isUp = false;\n  arm.write(0);\n  if (first == BEFORE && last == BEHIND) {\n    parked++;\n    Serial.println(\"Bir araba girdi\");\n  } else if (first == BEHIND && last == BEFORE) {\n    parked--;\n    Serial.println(\"Bir araba çıktı\");\n  } else Serial.println(\"Araba vazgeçti\");\n  parked = constrain(parked, 0, PLACES);\n  show();\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(BEFORE, INPUT);\n  pinMode(BEHIND, INPUT);\n  pinMode(GREEN, OUTPUT);\n  pinMode(RED, OUTPUT);\n  arm.attach(ARM, 500, 2400);\n  arm.write(0);\n  face.setBrightness(3);\n  show();\n}\n\nvoid loop() {\n  bool before = digitalRead(BEFORE) == LOW;\n  bool behind = digitalRead(BEHIND) == LOW;\n  if (!isUp) {\n    if (behind) lift(BEHIND);                  // çıkan her zaman geçer\n    else if (before && parked < PLACES) lift(BEFORE);\n  } else {\n    if (before || behind) seenAt = millis();\n    if (before != behind) last = before ? BEFORE : BEHIND;\n    if (millis() - seenAt > CLEAR) lower();\n  }\n  delay(20);\n}\n",
+  "en": "#include <Servo.h>\n#include <TM1637Display.h>\n\nconst int BEFORE = 2, BEHIND = 3;              // 0 while a car is there\nconst int GREEN = 6, RED = 7, ARM = 9;\nconst int PLACES = 3;\nconst unsigned long CLEAR = 700;               // ms, the arm waits that long in an empty lane\n\nServo arm;\nTM1637Display face(4, 5);\nint parked = 0;\nbool isUp = false;\nint first = 0, last = 0;                       // the eye that saw the car first and last\nunsigned long seenAt = 0;\n\nvoid show() {\n  int left = PLACES - parked;\n  face.showNumberDec(left);\n  digitalWrite(GREEN, left > 0);\n  digitalWrite(RED, left == 0);\n}\n\nvoid lift(int eye) {\n  isUp = true;\n  first = last = eye;\n  seenAt = millis();\n  arm.write(90);\n}\n\nvoid lower() {\n  isUp = false;\n  arm.write(0);\n  if (first == BEFORE && last == BEHIND) {\n    parked++;\n    Serial.println(\"A car went in\");\n  } else if (first == BEHIND && last == BEFORE) {\n    parked--;\n    Serial.println(\"A car went out\");\n  } else Serial.println(\"The car turned round\");\n  parked = constrain(parked, 0, PLACES);\n  show();\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(BEFORE, INPUT);\n  pinMode(BEHIND, INPUT);\n  pinMode(GREEN, OUTPUT);\n  pinMode(RED, OUTPUT);\n  arm.attach(ARM, 500, 2400);\n  arm.write(0);\n  face.setBrightness(3);\n  show();\n}\n\nvoid loop() {\n  bool before = digitalRead(BEFORE) == LOW;\n  bool behind = digitalRead(BEHIND) == LOW;\n  if (!isUp) {\n    if (behind) lift(BEHIND);                  // whoever leaves may always pass\n    else if (before && parked < PLACES) lift(BEFORE);\n  } else {\n    if (before || behind) seenAt = millis();\n    if (before != behind) last = before ? BEFORE : BEHIND;\n    if (millis() - seenAt > CLEAR) lower();\n  }\n  delay(20);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Elektrik kesilip gelince sayı neden yanlış olabilir?",
+    "en": "Why can the number be wrong after a power cut?"
+   },
+   "answer": {
+    "tr": "Sayı kartın geçici belleğindedir, kesintide sıfırlanır; içeride duran arabaları hiçbir göz görmez. Gerçek otoparklarda görevli sayıyı düzeltir ya da her yerin üstünde ayrı bir göz vardır.",
+    "en": "The number lives in the memory that a power cut wipes, and no eye looks at the cars that are parked already. In real car parks somebody corrects the number, or there is one more eye above every place."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "before": {
+     "sense": {
+      "centimetres": 15
+     }
+    },
+    "behind": {
+     "sense": {
+      "centimetres": 15
+     }
+    }
+   },
+   "run": 0.4,
+   "degrees": {
+    "arm": [
+     -3,
+     3
+    ]
+   },
+   "lit": {
+    "green": true,
+    "red": false,
+    "face.0a": false,
+    "face.0b": false,
+    "face.0c": false,
+    "face.0d": false,
+    "face.0e": false,
+    "face.0f": false,
+    "face.0g": false,
+    "face.1a": false,
+    "face.1b": false,
+    "face.1c": false,
+    "face.1d": false,
+    "face.1e": false,
+    "face.1f": false,
+    "face.1g": false,
+    "face.2a": false,
+    "face.2b": false,
+    "face.2c": false,
+    "face.2d": false,
+    "face.2e": false,
+    "face.2f": false,
+    "face.2g": false,
+    "face.3a": true,
+    "face.3b": true,
+    "face.3c": true,
+    "face.3d": true,
+    "face.3e": false,
+    "face.3f": false,
+    "face.3g": true
+   }
+  },
+  {
+   "hold": {
+    "before": {
+     "sense": {
+      "centimetres": 4
+     }
+    }
+   },
+   "run": 0.6,
+   "degrees": {
+    "arm": [
+     87,
+     93
+    ]
+   }
+  },
+  {
+   "hold": {
+    "behind": {
+     "sense": {
+      "centimetres": 4
+     }
+    }
+   },
+   "run": 2,
+   "degrees": {
+    "arm": [
+     87,
+     93
+    ]
+   },
+   "unsaid": "A car"
+  },
+  {
+   "hold": {
+    "before": {
+     "sense": {
+      "centimetres": 15
+     }
+    }
+   },
+   "run": 1.5,
+   "degrees": {
+    "arm": [
+     87,
+     93
+    ]
+   },
+   "unsaid": [
+    "A car",
+    "turned round"
+   ]
+  },
+  {
+   "hold": {
+    "behind": {
+     "sense": {
+      "centimetres": 15
+     }
+    }
+   },
+   "run": 1.3,
+   "said": "A car went in",
+   "degrees": {
+    "arm": [
+     -3,
+     3
+    ]
+   },
+   "lit": {
+    "face.0a": false,
+    "face.0b": false,
+    "face.0c": false,
+    "face.0d": false,
+    "face.0e": false,
+    "face.0f": false,
+    "face.0g": false,
+    "face.1a": false,
+    "face.1b": false,
+    "face.1c": false,
+    "face.1d": false,
+    "face.1e": false,
+    "face.1f": false,
+    "face.1g": false,
+    "face.2a": false,
+    "face.2b": false,
+    "face.2c": false,
+    "face.2d": false,
+    "face.2e": false,
+    "face.2f": false,
+    "face.2g": false,
+    "face.3a": true,
+    "face.3b": true,
+    "face.3c": false,
+    "face.3d": true,
+    "face.3e": true,
+    "face.3f": false,
+    "face.3g": true
+   }
+  },
+  {
+   "hold": {
+    "before": {
+     "sense": {
+      "centimetres": 4
+     }
+    }
+   },
+   "run": 0.4,
+   "degrees": {
+    "arm": [
+     80,
+     93
+    ]
+   }
+  },
+  {
+   "hold": {
+    "before": {
+     "sense": {
+      "centimetres": 15
+     }
+    }
+   },
+   "run": 1.3,
+   "said": "turned round",
+   "degrees": {
+    "arm": [
+     -3,
+     3
+    ]
+   },
+   "lit": {
+    "face.0a": false,
+    "face.0b": false,
+    "face.0c": false,
+    "face.0d": false,
+    "face.0e": false,
+    "face.0f": false,
+    "face.0g": false,
+    "face.1a": false,
+    "face.1b": false,
+    "face.1c": false,
+    "face.1d": false,
+    "face.1e": false,
+    "face.1f": false,
+    "face.1g": false,
+    "face.2a": false,
+    "face.2b": false,
+    "face.2c": false,
+    "face.2d": false,
+    "face.2e": false,
+    "face.2f": false,
+    "face.2g": false,
+    "face.3a": true,
+    "face.3b": true,
+    "face.3c": false,
+    "face.3d": true,
+    "face.3e": true,
+    "face.3f": false,
+    "face.3g": true
+   }
+  },
+  {
+   "hold": {
+    "before": {
+     "sense": {
+      "centimetres": 4
+     }
+    }
+   },
+   "run": 0.3
+  },
+  {
+   "hold": {
+    "behind": {
+     "sense": {
+      "centimetres": 4
+     }
+    }
+   },
+   "run": 0.2
+  },
+  {
+   "hold": {
+    "before": {
+     "sense": {
+      "centimetres": 15
+     }
+    }
+   },
+   "run": 0.2
+  },
+  {
+   "hold": {
+    "behind": {
+     "sense": {
+      "centimetres": 15
+     }
+    }
+   },
+   "run": 1.2,
+   "said": "A car went in"
+  },
+  {
+   "hold": {
+    "before": {
+     "sense": {
+      "centimetres": 4
+     }
+    }
+   },
+   "run": 0.3
+  },
+  {
+   "hold": {
+    "behind": {
+     "sense": {
+      "centimetres": 4
+     }
+    }
+   },
+   "run": 0.2
+  },
+  {
+   "hold": {
+    "before": {
+     "sense": {
+      "centimetres": 15
+     }
+    }
+   },
+   "run": 0.2
+  },
+  {
+   "hold": {
+    "behind": {
+     "sense": {
+      "centimetres": 15
+     }
+    }
+   },
+   "run": 1.2,
+   "said": "A car went in",
+   "lit": {
+    "red": true,
+    "green": false,
+    "face.0a": false,
+    "face.0b": false,
+    "face.0c": false,
+    "face.0d": false,
+    "face.0e": false,
+    "face.0f": false,
+    "face.0g": false,
+    "face.1a": false,
+    "face.1b": false,
+    "face.1c": false,
+    "face.1d": false,
+    "face.1e": false,
+    "face.1f": false,
+    "face.1g": false,
+    "face.2a": false,
+    "face.2b": false,
+    "face.2c": false,
+    "face.2d": false,
+    "face.2e": false,
+    "face.2f": false,
+    "face.2g": false,
+    "face.3a": true,
+    "face.3b": true,
+    "face.3c": true,
+    "face.3d": true,
+    "face.3e": true,
+    "face.3f": true,
+    "face.3g": false
+   }
+  },
+  {
+   "hold": {
+    "before": {
+     "sense": {
+      "centimetres": 4
+     }
+    }
+   },
+   "run": 1,
+   "degrees": {
+    "arm": [
+     -3,
+     3
+    ]
+   }
+  },
+  {
+   "hold": {
+    "behind": {
+     "sense": {
+      "centimetres": 4
+     }
+    }
+   },
+   "run": 0.6,
+   "degrees": {
+    "arm": [
+     87,
+     93
+    ]
+   }
+  },
+  {
+   "hold": {
+    "behind": {
+     "sense": {
+      "centimetres": 15
+     }
+    }
+   },
+   "run": 0.3
+  },
+  {
+   "hold": {
+    "before": {
+     "sense": {
+      "centimetres": 15
+     }
+    }
+   },
+   "run": 1.3,
+   "said": "A car went out",
+   "degrees": {
+    "arm": [
+     -3,
+     3
+    ]
+   },
+   "lit": {
+    "green": true,
+    "face.0a": false,
+    "face.0b": false,
+    "face.0c": false,
+    "face.0d": false,
+    "face.0e": false,
+    "face.0f": false,
+    "face.0g": false,
+    "face.1a": false,
+    "face.1b": false,
+    "face.1c": false,
+    "face.1d": false,
+    "face.1e": false,
+    "face.1f": false,
+    "face.1g": false,
+    "face.2a": false,
+    "face.2b": false,
+    "face.2c": false,
+    "face.2d": false,
+    "face.2e": false,
+    "face.2f": false,
+    "face.2g": false,
+    "face.3a": false,
+    "face.3b": true,
+    "face.3c": true,
+    "face.3d": false,
+    "face.3e": false,
+    "face.3f": false,
+    "face.3g": false
+   }
+  }
+ ]
+}

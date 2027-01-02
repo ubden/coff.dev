@@ -1,0 +1,641 @@
+{
+ "id": "hob-that-watches-its-flame",
+ "order": 1213,
+ "minutes": 50,
+ "topic": "motors",
+ "level": "advanced",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Alevini gözleyen ocak",
+  "en": "A hob that watches its flame"
+ },
+ "summary": {
+  "tr": "Alev sönünce vana bir saniyede kapanır; program bekler, üç kez dener ve sonra vazgeçer.",
+  "en": "When the flame goes out the valve shuts within a second; the program waits, tries three times and then gives up."
+ },
+ "project": {
+  "format": 1,
+  "name": "A hob that watches its flame",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "button",
+    "item": "generic/push-button-6mm",
+    "at": [
+     97.65,
+     22.49
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     110.35,
+     36.78
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 1000
+    }
+   },
+   {
+    "uid": "q1",
+    "item": "onsemi/tip120",
+    "at": [
+     118.55,
+     6.26
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "d1",
+    "item": "vishay/1n4007",
+    "at": [
+     123.05,
+     36.53
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     140.83,
+     36.78
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 220
+    }
+   },
+   {
+    "uid": "alarm",
+    "item": "generic/led-5mm",
+    "at": [
+     149.96,
+     18.76
+    ],
+    "rot": 0,
+    "props": {
+     "color": "red"
+    }
+   },
+   {
+    "uid": "eye",
+    "item": "generic/flame-sensor-module",
+    "at": [
+     91,
+     -52.5
+    ],
+    "rot": 90
+   },
+   {
+    "uid": "valve",
+    "item": "adafruit/412-solenoid-12v",
+    "at": [
+     120.5,
+     77.8
+    ],
+    "rot": 180
+   },
+   {
+    "uid": "power",
+    "item": "mean-well/gst25a12-p1j",
+    "at": [
+     -91.535,
+     93.34
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "uno",
+     "5V"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "uno",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "L+25"
+    ],
+    "to": [
+     "bb",
+     "R+25"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "L-25"
+    ],
+    "to": [
+     "bb",
+     "R-25"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "uno",
+     "D2"
+    ],
+    "to": [
+     "bb",
+     "d3"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "a5"
+    ],
+    "to": [
+     "bb",
+     "L-5"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "uno",
+     "D8"
+    ],
+    "to": [
+     "bb",
+     "e8"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "a14"
+    ],
+    "to": [
+     "bb",
+     "L-11"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "uno",
+     "A0"
+    ],
+    "to": [
+     "bb",
+     "a20"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "a25"
+    ],
+    "to": [
+     "bb",
+     "L-21"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "uno",
+     "D3"
+    ],
+    "to": [
+     "eye",
+     "DO"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "eye",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "R+8"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "eye",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "R-7"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "power",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "a17"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "bb",
+     "e17"
+    ],
+    "to": [
+     "valve",
+     "+"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "bb",
+     "a13"
+    ],
+    "to": [
+     "valve",
+     "-"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "power",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "L-2"
+    ],
+    "color": "black"
+   }
+  ],
+  "scene": {
+   "place": "kitchen"
+  }
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Yalnız bir model",
+    "en": "Only a model"
+   },
+   "text": {
+    "tr": "Bu devre ocakların içindeki güvenliğin nasıl düşündüğünü gösterir. Onu oyuncak bir vana ve sensöre tutulan bir mumla dene. Gerçek bir ocağa ya da gaz borusuna asla dokunma.",
+    "en": "This circuit shows how the safety inside a hob thinks. Try it with a toy valve and a candle in front of the sensor. Never touch a real hob or a gas pipe."
+   },
+   "pins": [
+    [
+     "valve",
+     "+"
+    ],
+    [
+     "valve",
+     "-"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Akım yoksa vana kapalı",
+    "en": "No current means shut"
+   },
+   "text": {
+    "tr": "Vana 12 V ile açılır, yayla kapanır. 300 mA'i TIP120 taşır; D8 ona 1 kΩ üstünden 4 mA verir. Kart kapanırsa ya da bir kablo koparsa vana kendiliğinden kapanır.",
+    "en": "The valve opens with 12 V and a spring shuts it. The TIP120 carries its 300 mA; D8 gives it 4 mA through 1 kΩ. When the board goes off or a wire breaks, the valve shuts by itself."
+   },
+   "pins": [
+    [
+     "q1",
+     "B"
+    ],
+    [
+     "q1",
+     "C"
+    ],
+    [
+     "q1",
+     "E"
+    ],
+    [
+     "d1",
+     "A"
+    ],
+    [
+     "d1",
+     "K"
+    ],
+    [
+     "uno",
+     "D8"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Alevi gören göz",
+    "en": "An eye for the flame"
+   },
+   "text": {
+    "tr": "Modül alevin kızılötesi ışığını arar. Alev varken DO 0'a iner. Güneş de kızılötesi verir; sensörü pencereye çevirme.",
+    "en": "The module looks for the infrared light of a flame. With a flame DO goes down to 0. The sun gives infrared light too, so do not point the sensor at a window."
+   },
+   "pins": [
+    [
+     "eye",
+     "DO"
+    ],
+    [
+     "uno",
+     "D3"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Yalancı göz",
+    "en": "An eye that lies"
+   },
+   "text": {
+    "tr": "Vana daha kapalıyken alev görünüyorsa sensör bozuktur ya da güneş görüyordur. Program bu durumda vanayı hiç açmaz. Güvenlik, kendi gözünü de sınar.",
+    "en": "If there seems to be a flame while the valve is still shut, the sensor is broken or sees the sun. Then the program never opens the valve. Good safety also tests its own eye."
+   },
+   "pins": [
+    [
+     "eye",
+     "DO"
+    ],
+    [
+     "eye",
+     "VCC"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Neden beklemeli?",
+    "en": "Why wait?"
+   },
+   "text": {
+    "tr": "Alev sönünce havada biraz gaz kalır; hemen yeniden denemek onu bir anda yakar. Program önce 5 saniye bekler; gerçek ocaklar en az 30 saniye bekler. Üç boş denemeden sonra da kilitlenir.",
+    "en": "When the flame goes out some gas is left in the air, and trying again at once would burn it in one go. The program waits 5 seconds first; real burners wait at least 30. After three tries without a flame it locks itself."
+   },
+   "pins": [
+    [
+     "alarm",
+     "A"
+    ],
+    [
+     "button",
+     "1"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "const int BUTTON = 2, FLAME = 3, VALVE = 8;\nconst int ALARM = A0;                     // analog pinler ışık da yakabilir\nconst unsigned long LIGHTING = 3000;      // ms, alev bu sürede görünmeli\nconst unsigned long BLINKS = 700;         // ms, alev bu kadar titreyebilir\nconst unsigned long AIRING = 5000;        // ms, gazın dağılması için\n\nenum State { OFF, LIGHTS, BURNS, AIRS, LOCKED };\nState state = OFF;\nunsigned long since = 0, flameAt = 0;\nint tries = 0;\nbool wasPressed = false;\n\nvoid enter(State next, const char* words) {\n  state = next;\n  since = flameAt = millis();\n  digitalWrite(VALVE, next == LIGHTS || next == BURNS);\n  Serial.println(words);\n}\n\nvoid light() {\n  if (digitalRead(FLAME) == LOW) return enter(LOCKED, \"Kilitlendi: vana kapalıyken alev görünüyor\");\n  tries++;\n  enter(LIGHTS, \"Vana açık, alev bekleniyor\");\n}\n\nvoid lost() {\n  if (tries < 3) enter(AIRS, \"Alev yok: vana kapalı, hava temizleniyor\");\n  else enter(LOCKED, \"Kilitlendi: üç denemede alev çıkmadı\");\n}\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(BUTTON, INPUT_PULLUP);\n  pinMode(FLAME, INPUT);\n  pinMode(ALARM, OUTPUT);\n  pinMode(VALVE, OUTPUT);\n}\n\nvoid loop() {\n  bool isPressed = digitalRead(BUTTON) == LOW;\n  bool press = isPressed && !wasPressed;\n  wasPressed = isPressed;\n  bool flame = digitalRead(FLAME) == LOW;\n  if (flame) flameAt = millis();\n  unsigned long here = millis() - since;\n\n  if (press && state != OFF) {\n    enter(OFF, \"Kapalı\");\n  } else if (press) {\n    tries = 0;\n    light();\n  } else if (state == LIGHTS && flame) {\n    tries = 0;\n    enter(BURNS, \"Yanıyor\");\n  } else if (state == LIGHTS && here > LIGHTING) {\n    lost();\n  } else if (state == BURNS && millis() - flameAt > BLINKS) {\n    lost();\n  } else if (state == AIRS && here > AIRING) {\n    light();\n  }\n  digitalWrite(ALARM, state == LOCKED ? millis() / 250 % 2 : state == AIRS);\n  delay(20);\n}\n",
+  "en": "const int BUTTON = 2, FLAME = 3, VALVE = 8;\nconst int ALARM = A0;                     // analog pins can switch a light too\nconst unsigned long LIGHTING = 3000;      // ms, the flame has to appear in this time\nconst unsigned long BLINKS = 700;         // ms, a flame may flicker that long\nconst unsigned long AIRING = 5000;        // ms, for the gas to blow away\n\nenum State { OFF, LIGHTS, BURNS, AIRS, LOCKED };\nState state = OFF;\nunsigned long since = 0, flameAt = 0;\nint tries = 0;\nbool wasPressed = false;\n\nvoid enter(State next, const char* words) {\n  state = next;\n  since = flameAt = millis();\n  digitalWrite(VALVE, next == LIGHTS || next == BURNS);\n  Serial.println(words);\n}\n\nvoid light() {\n  if (digitalRead(FLAME) == LOW) return enter(LOCKED, \"Locked: I see a flame while the valve is shut\");\n  tries++;\n  enter(LIGHTS, \"Valve open, waiting for a flame\");\n}\n\nvoid lost() {\n  if (tries < 3) enter(AIRS, \"No flame: valve shut, airing\");\n  else enter(LOCKED, \"Locked: no flame in three tries\");\n}\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(BUTTON, INPUT_PULLUP);\n  pinMode(FLAME, INPUT);\n  pinMode(ALARM, OUTPUT);\n  pinMode(VALVE, OUTPUT);\n}\n\nvoid loop() {\n  bool isPressed = digitalRead(BUTTON) == LOW;\n  bool press = isPressed && !wasPressed;\n  wasPressed = isPressed;\n  bool flame = digitalRead(FLAME) == LOW;\n  if (flame) flameAt = millis();\n  unsigned long here = millis() - since;\n\n  if (press && state != OFF) {\n    enter(OFF, \"Off\");\n  } else if (press) {\n    tries = 0;\n    light();\n  } else if (state == LIGHTS && flame) {\n    tries = 0;\n    enter(BURNS, \"Burning\");\n  } else if (state == LIGHTS && here > LIGHTING) {\n    lost();\n  } else if (state == BURNS && millis() - flameAt > BLINKS) {\n    lost();\n  } else if (state == AIRS && here > AIRING) {\n    light();\n  }\n  digitalWrite(ALARM, state == LOCKED ? millis() / 250 % 2 : state == AIRS);\n  delay(20);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Program neden alev titreyince vanayı hemen kapatmaz?",
+    "en": "Why does the valve not shut at the first flicker?"
+   },
+   "answer": {
+    "tr": "Küçük bir rüzgâr alevi bir an görünmez yapar. 0,7 saniye buna izin verir, ama çıkan gaz çok az kalır. Bu sınır iki yanlışın ortasıdır: boş yere kapanmak ile geç kapanmak.",
+    "en": "A little wind can hide a flame for a moment. 0.7 seconds allow for that, and very little gas gets out. The limit lies between two mistakes: shutting for nothing and shutting too late."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "eye": {
+     "sense": {
+      "flame": 0
+     }
+    }
+   },
+   "run": 0.4,
+   "pulled": {
+    "valve": false
+   },
+   "lit": {
+    "alarm": false
+   }
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.3,
+   "said": "waiting for a flame",
+   "pulled": {
+    "valve": true
+   },
+   "milliamps": {
+    "valve.+": [
+     250,
+     300
+    ]
+   }
+  },
+  {
+   "hold": {
+    "button": {},
+    "eye": {
+     "sense": {
+      "flame": 85
+     }
+    }
+   },
+   "run": 0.3,
+   "said": "Burning",
+   "pulled": {
+    "valve": true
+   }
+  },
+  {
+   "hold": {
+    "eye": {
+     "sense": {
+      "flame": 0
+     }
+    }
+   },
+   "run": 0.4,
+   "pulled": {
+    "valve": true
+   },
+   "unsaid": "No flame"
+  },
+  {
+   "hold": {
+    "eye": {
+     "sense": {
+      "flame": 85
+     }
+    }
+   },
+   "run": 0.4,
+   "pulled": {
+    "valve": true
+   }
+  },
+  {
+   "hold": {
+    "eye": {
+     "sense": {
+      "flame": 0
+     }
+    }
+   },
+   "run": 1,
+   "said": "No flame: valve shut",
+   "pulled": {
+    "valve": false
+   },
+   "lit": {
+    "alarm": true
+   }
+  },
+  {
+   "hold": {},
+   "run": 5.2,
+   "said": "waiting for a flame",
+   "pulled": {
+    "valve": true
+   }
+  },
+  {
+   "hold": {},
+   "run": 3,
+   "said": "No flame: valve shut",
+   "pulled": {
+    "valve": false
+   }
+  },
+  {
+   "hold": {},
+   "run": 8.3,
+   "said": [
+    "waiting",
+    "No flame: valve shut"
+   ]
+  },
+  {
+   "hold": {},
+   "run": 8.3,
+   "said": [
+    "waiting",
+    "Locked: no flame in three tries"
+   ],
+   "pulled": {
+    "valve": false
+   }
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.2,
+   "said": "Off"
+  },
+  {
+   "hold": {
+    "button": {},
+    "eye": {
+     "sense": {
+      "flame": 85
+     }
+    }
+   },
+   "run": 0.2
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.3,
+   "said": "I see a flame while the valve is shut",
+   "pulled": {
+    "valve": false
+   }
+  }
+ ]
+}

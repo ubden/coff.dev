@@ -1,0 +1,732 @@
+{
+ "id": "green-while-cars-keep-coming",
+ "order": 1203,
+ "minutes": 50,
+ "topic": "light",
+ "level": "advanced",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Arabalar geldikçe yeşil",
+  "en": "Green while cars keep coming"
+ },
+ "summary": {
+  "tr": "Yaya düğmeye basınca geçit arabaların arasındaki ilk boşluğu bekler, ama en çok 10 saniye.",
+  "en": "When a walker asks, the crossing waits for the first gap between the cars, but never longer than 10 seconds."
+ },
+ "project": {
+  "format": 1,
+  "name": "Green while cars keep coming",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     124,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "mega",
+    "item": "arduino/mega-2560-rev3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "button",
+    "item": "generic/push-button-6mm",
+    "at": [
+     186.99,
+     22.49
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     136.19,
+     36.78
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 220
+    }
+   },
+   {
+    "uid": "walkRed",
+    "item": "generic/led-5mm",
+    "at": [
+     145.32,
+     18.76
+    ],
+    "rot": 0,
+    "props": {
+     "color": "red"
+    }
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     159.05,
+     36.78
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 220
+    }
+   },
+   {
+    "uid": "walkGreen",
+    "item": "generic/led-5mm",
+    "at": [
+     168.18,
+     18.76
+    ],
+    "rot": 0,
+    "props": {
+     "color": "green"
+    }
+   },
+   {
+    "uid": "lights",
+    "item": "generic/traffic-light-module",
+    "at": [
+     129.45,
+     -80.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "eye",
+    "item": "generic/hc-sr04",
+    "at": [
+     161.5,
+     -44.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "face",
+    "item": "generic/tm1637-4-digit",
+    "at": [
+     16.975,
+     -63
+    ],
+    "rot": 90
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "mega",
+     "5V1"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "mega",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "L+25"
+    ],
+    "to": [
+     "bb",
+     "R+25"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "L-25"
+    ],
+    "to": [
+     "bb",
+     "R-25"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "mega",
+     "D20"
+    ],
+    "to": [
+     "bb",
+     "j24"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "j26"
+    ],
+    "to": [
+     "bb",
+     "R-22"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "mega",
+     "D38"
+    ],
+    "to": [
+     "bb",
+     "d4"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "mega",
+     "D39"
+    ],
+    "to": [
+     "bb",
+     "a13"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "a9"
+    ],
+    "to": [
+     "bb",
+     "L-8"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "a18"
+    ],
+    "to": [
+     "bb",
+     "L-15"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "mega",
+     "D22"
+    ],
+    "to": [
+     "lights",
+     "G"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "mega",
+     "D23"
+    ],
+    "to": [
+     "lights",
+     "Y"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "mega",
+     "D24"
+    ],
+    "to": [
+     "lights",
+     "R"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "lights",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "R-6"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "mega",
+     "D26"
+    ],
+    "to": [
+     "eye",
+     "Trig"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "mega",
+     "D27"
+    ],
+    "to": [
+     "eye",
+     "Echo"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "eye",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "R+17"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w18",
+    "from": [
+     "eye",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "R-20"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w19",
+    "from": [
+     "mega",
+     "D10"
+    ],
+    "to": [
+     "face",
+     "CLK"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w20",
+    "from": [
+     "mega",
+     "D11"
+    ],
+    "to": [
+     "face",
+     "DIO"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w21",
+    "from": [
+     "mega",
+     "GND1"
+    ],
+    "to": [
+     "face",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w22",
+    "from": [
+     "face",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "R+1"
+    ],
+    "color": "red"
+   }
+  ],
+  "scene": {
+   "place": "crossing",
+   "jobs": {
+    "red": {
+     "uid": "lights",
+     "no": 0
+    },
+    "yellow": {
+     "uid": "lights",
+     "no": 1
+    },
+    "green": {
+     "uid": "lights",
+     "no": 2
+    },
+    "walkRed": {
+     "uid": "walkRed"
+    },
+    "walkGreen": {
+     "uid": "walkGreen"
+    }
+   }
+  }
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Hazır trafik ışığı",
+    "en": "A ready traffic light"
+   },
+   "text": {
+    "tr": "Modülün dirençleri üstündedir: G, Y ve R doğrudan pine gider, içlerinden 14 mA akar. Yayanın iki LED'i ise kendi 220 Ω dirençlerini ister.",
+    "en": "The module has its resistors on board: G, Y and R go straight to pins and draw 14 mA. The two LEDs for walkers need their own 220 Ω."
+   },
+   "pins": [
+    [
+     "lights",
+     "G"
+    ],
+    [
+     "lights",
+     "Y"
+    ],
+    [
+     "lights",
+     "R"
+    ],
+    [
+     "mega",
+     "D22"
+    ],
+    [
+     "mega",
+     "D23"
+    ],
+    [
+     "mega",
+     "D24"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Çizgideki arabayı gör",
+    "en": "See the car at the line"
+   },
+   "text": {
+    "tr": "HC-SR04 dur çizgisine bakar. Bu modelde boş yol 20 cm, araba 5 cm uzaktadır; sınır 12 cm'dir. Cevap gelmezse yol dolu sayılır, yaya yine en çok 10 saniye bekler.",
+    "en": "The HC-SR04 looks at the stop line. In this model the free road is 20 cm away and a car 5 cm; the limit is 12 cm. Without an answer the road counts as busy, and the walker still waits 10 seconds at most."
+   },
+   "pins": [
+    [
+     "eye",
+     "Trig"
+    ],
+    [
+     "eye",
+     "Echo"
+    ],
+    [
+     "mega",
+     "D26"
+    ],
+    [
+     "mega",
+     "D27"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "İki saat birden",
+    "en": "Two clocks at once"
+   },
+   "text": {
+    "tr": "Yaya bastıktan sonra iki süre işler. Son 2 saniyede araba görülmediyse yol boştur, ışık hemen değişir. Arabalar hiç kesilmezse 10 saniyede yine değişir.",
+    "en": "Two clocks run after a walker has asked. If no car was seen for 2 seconds, the road is free and the lights change at once. If the cars never stop, they change after 10 seconds all the same."
+   },
+   "pins": [
+    [
+     "button",
+     "2"
+    ],
+    [
+     "mega",
+     "D20"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Ne kadar kaldı?",
+    "en": "How long is it still?"
+   },
+   "text": {
+    "tr": "Ekran önce yayanın en çok ne kadar bekleyeceğini, sonra geçmek için kaç saniyesi kaldığını gösterir. Ne kadar bekleyeceğini bilen kişi kırmızıda daha az geçer.",
+    "en": "The display first shows how long the walker waits at most, then how many seconds are left to cross. People who know how long it takes walk less often at red."
+   },
+   "pins": [
+    [
+     "face",
+     "CLK"
+    ],
+    [
+     "face",
+     "DIO"
+    ],
+    [
+     "mega",
+     "D10"
+    ],
+    [
+     "mega",
+     "D11"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Basış unutulmaz",
+    "en": "No press is forgotten"
+   },
+   "text": {
+    "tr": "delay() beklerken program düğmeye bakmaz ve kısa bir basış kaybolur. wait() ise beklerken de bakar; 10 saniye basıldığı andan sayılır. Arabaların yeşili en az 4 saniye sürer, yoksa art arda basan biri bütün yolu durdururdu.",
+    "en": "While delay() waits the program does not look at the button, and a short press is lost. wait() keeps looking, and the 10 seconds count from the moment of the press. The cars keep their green for at least 4 seconds, or somebody who presses again and again would stop the whole road."
+   },
+   "pins": [
+    [
+     "mega",
+     "D20"
+    ],
+    [
+     "button",
+     "2"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <TM1637Display.h>\n\nconst int BUTTON = 20, GREEN = 22, YELLOW = 23, RED = 24;\nconst int TRIG = 26, ECHO = 27, WALK_RED = 38, WALK_GREEN = 39;\nconst int OUTPUTS[] = {GREEN, YELLOW, RED, TRIG, WALK_RED, WALK_GREEN};\nconst unsigned long GAP = 2000, LONGEST = 10000;      // ms\nconst unsigned long SHORTEST = 4000, WALK = 5000, CLEAR = 2000;\n\nTM1637Display face(10, 11);\nunsigned long carAt = 0, greenAt = 0;                 // son araba ne zaman, yeşil ne zaman?\nbool wanted = false;\nunsigned long askedAt = 0;\n\nvoid lookAtButton() {\n  if (wanted || digitalRead(BUTTON) == HIGH) return;  // yalnız ilk basış süreyi başlatır\n  wanted = true;\n  askedAt = millis();\n}\n\nvoid wait(unsigned long milliseconds) {               // delay() gibi bekler ama düğmeyi kaçırmaz\n  for (unsigned long began = millis(); millis() - began < milliseconds; delay(5)) lookAtButton();\n}\n\nvoid lights(bool red, bool yellow, bool green, bool walk) {\n  digitalWrite(RED, red);\n  digitalWrite(YELLOW, yellow);\n  digitalWrite(GREEN, green);\n  digitalWrite(WALK_GREEN, walk);\n  digitalWrite(WALK_RED, !walk);\n}\n\nbool carAtLine() {\n  digitalWrite(TRIG, HIGH);\n  delayMicroseconds(10);\n  digitalWrite(TRIG, LOW);\n  return pulseIn(ECHO, HIGH, 20000) / 58.0 < 12;      // 0, yani cevap yok: araba var say\n}\n\nvoid show(long milliseconds) {\n  face.showNumberDec((milliseconds + 999) / 1000);\n}\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(BUTTON, INPUT_PULLUP);\n  for (int pin : OUTPUTS) pinMode(pin, OUTPUT);\n  pinMode(ECHO, INPUT);\n  face.setBrightness(3);\n  face.clear();\n  lights(0, 0, 1, 0);\n}\n\nvoid loop() {\n  if (carAtLine()) carAt = millis();\n  if (!wanted) {\n    wait(30);\n    return;\n  }\n\n  // Bir yaya bekliyor: ya boşluk çıkar ya da süre dolar\n  while (millis() - askedAt < LONGEST && (millis() - carAt < GAP || millis() - greenAt < SHORTEST)) {\n    show(LONGEST - (millis() - askedAt));\n    delay(30);\n    if (carAtLine()) carAt = millis();\n  }\n  Serial.print(\"Bekleme, saniye: \");\n  Serial.println((millis() - askedAt) / 1000.0, 1);\n\n  face.clear();\n  lights(0, 1, 0, 0);\n  delay(2000);\n  lights(1, 0, 0, 0);\n  delay(1000);\n  lights(1, 0, 0, 1);\n  for (unsigned long began = millis(); millis() - began < WALK; delay(30)) show(WALK - (millis() - began));\n  wanted = false;                                     // bundan sonra basan yeni bir yayadır\n  face.clear();\n  lights(1, 0, 0, 0);\n  wait(CLEAR);\n  lights(0, 0, 1, 0);\n  greenAt = millis();\n}\n",
+  "en": "#include <TM1637Display.h>\n\nconst int BUTTON = 20, GREEN = 22, YELLOW = 23, RED = 24;\nconst int TRIG = 26, ECHO = 27, WALK_RED = 38, WALK_GREEN = 39;\nconst int OUTPUTS[] = {GREEN, YELLOW, RED, TRIG, WALK_RED, WALK_GREEN};\nconst unsigned long GAP = 2000, LONGEST = 10000;      // ms\nconst unsigned long SHORTEST = 4000, WALK = 5000, CLEAR = 2000;\n\nTM1637Display face(10, 11);\nunsigned long carAt = 0, greenAt = 0;                 // when was the last car, when did green begin?\nbool wanted = false;\nunsigned long askedAt = 0;\n\nvoid lookAtButton() {\n  if (wanted || digitalRead(BUTTON) == HIGH) return;  // only the first press starts the time\n  wanted = true;\n  askedAt = millis();\n}\n\nvoid wait(unsigned long milliseconds) {               // waits like delay(), but does not miss the button\n  for (unsigned long began = millis(); millis() - began < milliseconds; delay(5)) lookAtButton();\n}\n\nvoid lights(bool red, bool yellow, bool green, bool walk) {\n  digitalWrite(RED, red);\n  digitalWrite(YELLOW, yellow);\n  digitalWrite(GREEN, green);\n  digitalWrite(WALK_GREEN, walk);\n  digitalWrite(WALK_RED, !walk);\n}\n\nbool carAtLine() {\n  digitalWrite(TRIG, HIGH);\n  delayMicroseconds(10);\n  digitalWrite(TRIG, LOW);\n  return pulseIn(ECHO, HIGH, 20000) / 58.0 < 12;      // 0 means no answer: take it for a car\n}\n\nvoid show(long milliseconds) {\n  face.showNumberDec((milliseconds + 999) / 1000);\n}\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(BUTTON, INPUT_PULLUP);\n  for (int pin : OUTPUTS) pinMode(pin, OUTPUT);\n  pinMode(ECHO, INPUT);\n  face.setBrightness(3);\n  face.clear();\n  lights(0, 0, 1, 0);\n}\n\nvoid loop() {\n  if (carAtLine()) carAt = millis();\n  if (!wanted) {\n    wait(30);\n    return;\n  }\n\n  // A walker waits: either a gap comes or the time runs out\n  while (millis() - askedAt < LONGEST && (millis() - carAt < GAP || millis() - greenAt < SHORTEST)) {\n    show(LONGEST - (millis() - askedAt));\n    delay(30);\n    if (carAtLine()) carAt = millis();\n  }\n  Serial.print(\"Waited, seconds: \");\n  Serial.println((millis() - askedAt) / 1000.0, 1);\n\n  face.clear();\n  lights(0, 1, 0, 0);\n  delay(2000);\n  lights(1, 0, 0, 0);\n  delay(1000);\n  lights(1, 0, 0, 1);\n  for (unsigned long began = millis(); millis() - began < WALK; delay(30)) show(WALK - (millis() - began));\n  wanted = false;                                     // whoever presses from now on is a new walker\n  face.clear();\n  lights(1, 0, 0, 0);\n  wait(CLEAR);\n  lights(0, 0, 1, 0);\n  greenAt = millis();\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "En uzun süre olmasaydı ne olurdu?",
+    "en": "What would happen without the longest time?"
+   },
+   "answer": {
+    "tr": "Arabalar iki saniyeden sık geldikçe boşluk hiç oluşmaz ve yaya akşama kadar bekleyebilirdi. Birini öne alan her kuralın yanında, ötekini koruyan bir sınır olmalı.",
+    "en": "As long as cars come more often than every two seconds there is no gap, and the walker might wait until the evening. A rule that favours one side needs a limit that protects the other."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "eye": {
+     "sense": {
+      "centimetres": 20
+     }
+    }
+   },
+   "run": 2.5,
+   "lit": {
+    "lights.G": true,
+    "lights.R": false,
+    "walkRed": true,
+    "walkGreen": false
+   }
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.2,
+   "unsaid": "Waited",
+   "lit": {
+    "lights.G": true,
+    "lights.Y": false
+   }
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 1.5,
+   "said": "Waited, seconds: 1.5",
+   "lit": {
+    "lights.Y": true,
+    "lights.G": false
+   }
+  },
+  {
+   "hold": {},
+   "run": 2,
+   "lit": {
+    "lights.R": true,
+    "lights.Y": false,
+    "walkGreen": false
+   }
+  },
+  {
+   "hold": {},
+   "run": 1.6,
+   "lit": {
+    "lights.R": true,
+    "walkGreen": true,
+    "walkRed": false,
+    "face.0a": false,
+    "face.0b": false,
+    "face.0c": false,
+    "face.0d": false,
+    "face.0e": false,
+    "face.0f": false,
+    "face.0g": false,
+    "face.1a": false,
+    "face.1b": false,
+    "face.1c": false,
+    "face.1d": false,
+    "face.1e": false,
+    "face.1f": false,
+    "face.1g": false,
+    "face.2a": false,
+    "face.2b": false,
+    "face.2c": false,
+    "face.2d": false,
+    "face.2e": false,
+    "face.2f": false,
+    "face.2g": false,
+    "face.3a": true,
+    "face.3b": false,
+    "face.3c": true,
+    "face.3d": true,
+    "face.3e": false,
+    "face.3f": true,
+    "face.3g": true
+   }
+  },
+  {
+   "hold": {},
+   "run": 5,
+   "lit": {
+    "lights.R": true,
+    "walkGreen": false,
+    "walkRed": true
+   }
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    },
+    "eye": {
+     "sense": {
+      "centimetres": 5
+     }
+    }
+   },
+   "run": 0.3
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 4.2,
+   "lit": {
+    "lights.G": true,
+    "walkRed": true,
+    "face.0a": false,
+    "face.0b": false,
+    "face.0c": false,
+    "face.0d": false,
+    "face.0e": false,
+    "face.0f": false,
+    "face.0g": false,
+    "face.1a": false,
+    "face.1b": false,
+    "face.1c": false,
+    "face.1d": false,
+    "face.1e": false,
+    "face.1f": false,
+    "face.1g": false,
+    "face.2a": false,
+    "face.2b": false,
+    "face.2c": false,
+    "face.2d": false,
+    "face.2e": false,
+    "face.2f": false,
+    "face.2g": false,
+    "face.3a": true,
+    "face.3b": false,
+    "face.3c": true,
+    "face.3d": true,
+    "face.3e": true,
+    "face.3f": true,
+    "face.3g": true
+   }
+  },
+  {
+   "hold": {},
+   "run": 5.1,
+   "unsaid": "Waited",
+   "lit": {
+    "lights.G": true
+   }
+  },
+  {
+   "hold": {},
+   "run": 0.8,
+   "said": "Waited, seconds: 10.0",
+   "lit": {
+    "lights.Y": true,
+    "lights.G": false
+   }
+  }
+ ]
+}

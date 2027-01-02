@@ -1,0 +1,742 @@
+{
+ "id": "three-moods-for-the-fish",
+ "order": 1222,
+ "minutes": 50,
+ "topic": "power",
+ "level": "advanced",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Akvaryumun üç hali",
+  "en": "Three moods of an aquarium"
+ },
+ "summary": {
+  "tr": "Gündüz, gece ve temizlik: her halin lambası, sıcaklığı ve yemi bir tablonun tek satırında yazar.",
+  "en": "Day, night and cleaning: the lamp, the warmth and the food of each mood stand in one line of a table."
+ },
+ "project": {
+  "format": 1,
+  "name": "Three moods of an aquarium",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     56,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "mini",
+    "item": "wemos/s2-mini",
+    "at": [
+     0,
+     6
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     78.35,
+     37.28
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 4700
+    }
+   },
+   {
+    "uid": "button",
+    "item": "generic/push-button-6mm",
+    "at": [
+     108.83,
+     22.99
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "light",
+    "item": "generic/bh1750-gy-302",
+    "at": [
+     62.75,
+     -42
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "lamp",
+    "item": "dfrobot/dfr0473",
+    "at": [
+     91.05,
+     -61.35
+    ],
+    "rot": 90
+   },
+   {
+    "uid": "heater",
+    "item": "dfrobot/dfr0473",
+    "at": [
+     135.05,
+     -61.35
+    ],
+    "rot": 90
+   },
+   {
+    "uid": "probe",
+    "item": "generic/ds18b20-probe",
+    "at": [
+     74.92,
+     78.3
+    ],
+    "rot": 180
+   },
+   {
+    "uid": "feeder",
+    "item": "towerpro/sg90",
+    "at": [
+     185,
+     17.15
+    ],
+    "rot": 90
+   },
+   {
+    "uid": "battery",
+    "item": "generic/battery-aa-4",
+    "at": [
+     109.25,
+     80.3
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "mini",
+     "3V3"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "mini",
+     "GND_2"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "L+25"
+    ],
+    "to": [
+     "bb",
+     "R+25"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "L-25"
+    ],
+    "to": [
+     "bb",
+     "R-25"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "mini",
+     "GPIO33"
+    ],
+    "to": [
+     "light",
+     "SDA"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "mini",
+     "GPIO35"
+    ],
+    "to": [
+     "light",
+     "SCL"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "light",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "R+6"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "light",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "R-10"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "light",
+     "ADDR"
+    ],
+    "to": [
+     "bb",
+     "R-7"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "mini",
+     "GPIO37"
+    ],
+    "to": [
+     "lamp",
+     "D"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "lamp",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "R+17"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "lamp",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "R-18"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "mini",
+     "GPIO39"
+    ],
+    "to": [
+     "heater",
+     "D"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "heater",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "R+24"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "heater",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "R-23"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "mini",
+     "GPIO16"
+    ],
+    "to": [
+     "bb",
+     "e8"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "bb",
+     "a8"
+    ],
+    "to": [
+     "probe",
+     "DQ"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w18",
+    "from": [
+     "bb",
+     "a12"
+    ],
+    "to": [
+     "bb",
+     "L+10"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w19",
+    "from": [
+     "probe",
+     "VDD"
+    ],
+    "to": [
+     "bb",
+     "L+9"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w20",
+    "from": [
+     "probe",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "L-6"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w21",
+    "from": [
+     "mini",
+     "GPIO18"
+    ],
+    "to": [
+     "bb",
+     "d20"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w22",
+    "from": [
+     "bb",
+     "a22"
+    ],
+    "to": [
+     "bb",
+     "L-18"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w23",
+    "from": [
+     "mini",
+     "GPIO17"
+    ],
+    "to": [
+     "feeder",
+     "Signal"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w24",
+    "from": [
+     "battery",
+     "+"
+    ],
+    "to": [
+     "feeder",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w25",
+    "from": [
+     "battery",
+     "-"
+    ],
+    "to": [
+     "feeder",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w26",
+    "from": [
+     "battery",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "L-23"
+    ],
+    "color": "black"
+   }
+  ],
+  "scene": {
+   "place": "aquarium",
+   "jobs": {
+    "heater": {
+     "uid": "heater"
+    },
+    "lamp": {
+     "uid": "lamp"
+    },
+    "feeder": {
+     "uid": "feeder"
+    }
+   },
+   "set": {
+    "hour": 5
+   },
+   "day": 240
+  }
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Tablo, if yığını değil",
+    "en": "A table and not a pile of ifs"
+   },
+   "text": {
+    "tr": "Lamba, sıcaklık ve yem ayrı ayrı if satırlarına dağılsaydı birini değiştirirken öbürünü unuturdun. Burada her hal tek satırdır; program yalnız hangi satırın geçerli olduğunu bulur.",
+    "en": "If lamp, warmth and food were spread over many ifs, you would change one and forget another. Here each mood is one line, and the program only finds out which line counts."
+   },
+   "pins": [
+    [
+     "lamp",
+     "D"
+    ],
+    [
+     "heater",
+     "D"
+    ],
+    [
+     "feeder",
+     "Signal"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Günü pencere söyler",
+    "en": "The window tells the day"
+   },
+   "text": {
+    "tr": "BH1750 odanın ışığını ölçer. Akvaryumun kendi lambası da sensöre yaklaşık 350 lüks verir. Bu yüzden \"gece\" sınırı 400, \"gündüz\" sınırı 800 lükstür.",
+    "en": "The BH1750 measures the light of the room. The lamp of the aquarium itself adds about 350 lux. That is why night begins below 400 lux and day above 800."
+   },
+   "pins": [
+    [
+     "light",
+     "SDA"
+    ],
+    [
+     "light",
+     "SCL"
+    ],
+    [
+     "mini",
+     "GPIO33"
+    ],
+    [
+     "mini",
+     "GPIO35"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Gece iki derece serin",
+    "en": "Two degrees cooler at night"
+   },
+   "text": {
+    "tr": "Gölde de su gece soğur ve balıklar dinlenir. Karanlıkta yem verilmez: kimse yemez, yem dibe çöker ve suyu bozar.",
+    "en": "In a lake the water cools down at night too, and the fish rest. No food falls in the dark: nobody eats it, it sinks and spoils the water."
+   },
+   "pins": [
+    [
+     "probe",
+     "DQ"
+    ],
+    [
+     "r1",
+     "1"
+    ],
+    [
+     "r1",
+     "2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Elin suyun içindeyken",
+    "en": "While your hands are in the water"
+   },
+   "text": {
+    "tr": "Düğme temizlik halini açar: ısıtıcı kapanır, yem gelmez, lamba yanar. Bir daha basınca kaldığı yerden sürer ve aynı yemi ikinci kez vermez.",
+    "en": "The button starts the cleaning mood: heater off, no food, light on. Press it again and the day goes on where it was, without giving the same food twice."
+   },
+   "pins": [
+    [
+     "button",
+     "1"
+    ],
+    [
+     "mini",
+     "GPIO18"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Ayrı besleme",
+    "en": "Its own batteries"
+   },
+   "text": {
+    "tr": "Servo yem kutusunu çevirirken yarım amper, zorlanınca daha çok çeker. Onu piller besler, GND'ler birleşir. Röleler yalnız sahnedeki lamba ve ısıtıcı içindir, şebekeye bağlanmaz.",
+    "en": "The servo draws half an ampere while it turns the food drum, and more when it is hard to turn. Batteries feed it, and the grounds are joined. The relays are only for the lamp and the heater of the scene, never for the mains."
+   },
+   "pins": [
+    [
+     "battery",
+     "+"
+    ],
+    [
+     "battery",
+     "-"
+    ],
+    [
+     "feeder",
+     "VCC"
+    ],
+    [
+     "feeder",
+     "GND"
+    ]
+   ]
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "from machine import I2C, PWM, Pin\nfrom time import sleep_ms, ticks_diff, ticks_ms\nfrom ds18x20 import DS18X20\nfrom onewire import OneWire\n\nHOUR = 10_000                    # ms; evde 3_600_000\nMOODS = {                        # yem: sabahtan kaç saat sonra\n    'gündüz':    {'lamp': 1, 'warm': 25, 'food': (1, 7)},\n    'gece':     {'lamp': 0, 'warm': 23, 'food': ()},\n    'temizlik':  {'lamp': 1, 'warm': 0, 'food': ()},\n}\nDAY, NIGHT, CLEANING = 'gündüz', 'gece', 'temizlik'\n\ni2c = I2C(0, sda=Pin(33), scl=Pin(35))\ni2c.writeto(0x23, b'\\x10')       # BH1750: durmadan ölç\nprobe = DS18X20(OneWire(Pin(16)))\nrom = probe.scan()[0]\nlamp_relay = Pin(37, Pin.OUT, value=0)\nheater_relay = Pin(39, Pin.OUT, value=0)\nbutton = Pin(18, Pin.IN, Pin.PULL_UP)\nservo = PWM(Pin(17), freq=50, duty_ns=500_000)\n\ndef feed():\n    servo.duty_ns(1_450_000)    # çeyrek tur: delik aşağıda\n    sleep_ms(300)\n    servo.duty_ns(500_000)\n\nsleep_ms(200)\ntime_of_day, cleaning, shown = NIGHT, False, ''\nmorning = asked = ticks_ms()\nportions = 0\nwarm = 25\nwas_down = False\nprobe.convert_temp()\n\nwhile True:\n    now = ticks_ms()\n    data = i2c.readfrom(0x23, 2)\n    lux = (data[0] << 8 | data[1]) / 1.2\n    if time_of_day == NIGHT and lux > 800:\n        time_of_day, morning, portions = DAY, now, 0\n    elif time_of_day == DAY and lux < 400:\n        time_of_day = NIGHT\n\n    down = button.value() == 0\n    if down and not was_down:\n        cleaning = not cleaning\n    was_down = down\n\n    mood = CLEANING if cleaning else time_of_day\n    rules = MOODS[mood]\n    if mood != shown:\n        shown = mood\n        print('Hal: ' + mood)\n\n    lamp_relay.value(rules['lamp'])\n    if portions < len(rules['food']) and ticks_diff(now, morning) > rules['food'][portions] * HOUR:\n        portions += 1\n        print('Yem ' + str(portions))\n        feed()\n\n    if ticks_diff(now, asked) > 800:\n        warm = probe.read_temp(rom)\n        probe.convert_temp()\n        asked = now\n    if warm < rules['warm'] - 0.3:\n        heater_relay.on()\n    elif warm > rules['warm']:\n        heater_relay.off()\n    sleep_ms(30)\n",
+  "en": "from machine import I2C, PWM, Pin\nfrom time import sleep_ms, ticks_diff, ticks_ms\nfrom ds18x20 import DS18X20\nfrom onewire import OneWire\n\nHOUR = 10_000                    # ms; 3_600_000 at home\nMOODS = {                        # food: how many hours after the morning\n    'day':    {'lamp': 1, 'warm': 25, 'food': (1, 7)},\n    'night':     {'lamp': 0, 'warm': 23, 'food': ()},\n    'cleaning':  {'lamp': 1, 'warm': 0, 'food': ()},\n}\nDAY, NIGHT, CLEANING = 'day', 'night', 'cleaning'\n\ni2c = I2C(0, sda=Pin(33), scl=Pin(35))\ni2c.writeto(0x23, b'\\x10')       # BH1750: measure all the time\nprobe = DS18X20(OneWire(Pin(16)))\nrom = probe.scan()[0]\nlamp_relay = Pin(37, Pin.OUT, value=0)\nheater_relay = Pin(39, Pin.OUT, value=0)\nbutton = Pin(18, Pin.IN, Pin.PULL_UP)\nservo = PWM(Pin(17), freq=50, duty_ns=500_000)\n\ndef feed():\n    servo.duty_ns(1_450_000)    # a quarter turn: the hole is below\n    sleep_ms(300)\n    servo.duty_ns(500_000)\n\nsleep_ms(200)\ntime_of_day, cleaning, shown = NIGHT, False, ''\nmorning = asked = ticks_ms()\nportions = 0\nwarm = 25\nwas_down = False\nprobe.convert_temp()\n\nwhile True:\n    now = ticks_ms()\n    data = i2c.readfrom(0x23, 2)\n    lux = (data[0] << 8 | data[1]) / 1.2\n    if time_of_day == NIGHT and lux > 800:\n        time_of_day, morning, portions = DAY, now, 0\n    elif time_of_day == DAY and lux < 400:\n        time_of_day = NIGHT\n\n    down = button.value() == 0\n    if down and not was_down:\n        cleaning = not cleaning\n    was_down = down\n\n    mood = CLEANING if cleaning else time_of_day\n    rules = MOODS[mood]\n    if mood != shown:\n        shown = mood\n        print('Mood: ' + mood)\n\n    lamp_relay.value(rules['lamp'])\n    if portions < len(rules['food']) and ticks_diff(now, morning) > rules['food'][portions] * HOUR:\n        portions += 1\n        print('Food ' + str(portions))\n        feed()\n\n    if ticks_diff(now, asked) > 800:\n        warm = probe.read_temp(rom)\n        probe.convert_temp()\n        asked = now\n    if warm < rules['warm'] - 0.3:\n        heater_relay.on()\n    elif warm > rules['warm']:\n        heater_relay.off()\n    sleep_ms(30)\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Tatil için dördüncü bir hal nasıl eklenir?",
+    "en": "How do you add a fourth mood for the holidays?"
+   },
+   "answer": {
+    "tr": "Tabloya bir satır yazarsın: lamba 1, 24 derece, günde tek yem. Programın geri kalanında yalnız bu satırın ne zaman seçileceği değişir.",
+    "en": "You write one more line into the table: lamp 1, 24 degrees, one portion a day. In the rest of the program only the choice of that line changes."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "light": {
+     "sense": {
+      "lux": 10
+     }
+    },
+    "probe": {
+     "sense": {
+      "celsius": 22
+     }
+    }
+   },
+   "run": 1.6,
+   "said": "Mood: night",
+   "pulled": {
+    "lamp": false,
+    "heater": true
+   },
+   "degrees": {
+    "feeder": [
+     0,
+     5
+    ]
+   }
+  },
+  {
+   "hold": {
+    "probe": {
+     "sense": {
+      "celsius": 23.5
+     }
+    }
+   },
+   "run": 2,
+   "pulled": {
+    "heater": false
+   }
+  },
+  {
+   "hold": {
+    "light": {
+     "sense": {
+      "lux": 1500
+     }
+    }
+   },
+   "run": 1.5,
+   "said": "Mood: day",
+   "pulled": {
+    "lamp": true,
+    "heater": true
+   }
+  },
+  {
+   "hold": {
+    "light": {
+     "sense": {
+      "lux": 600
+     }
+    }
+   },
+   "run": 1,
+   "pulled": {
+    "lamp": true
+   },
+   "unsaid": "night"
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.2,
+   "said": "Mood: cleaning",
+   "pulled": {
+    "lamp": true,
+    "heater": false
+   }
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 7.8,
+   "unsaid": "Food",
+   "pulled": {
+    "heater": false
+   },
+   "degrees": {
+    "feeder": [
+     0,
+     5
+    ]
+   }
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.25,
+   "said": [
+    "Mood: day",
+    "Food 1"
+   ],
+   "degrees": {
+    "feeder": [
+     70,
+     100
+    ]
+   }
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 1,
+   "degrees": {
+    "feeder": [
+     0,
+     5
+    ]
+   },
+   "unsaid": "Food",
+   "pulled": {
+    "heater": true
+   }
+  },
+  {
+   "hold": {
+    "light": {
+     "sense": {
+      "lux": 360
+     }
+    }
+   },
+   "run": 0.5,
+   "said": "Mood: night",
+   "pulled": {
+    "lamp": false,
+    "heater": false
+   }
+  }
+ ]
+}

@@ -1,0 +1,308 @@
+{
+ "id": "the-quietest-beep",
+ "order": 1163,
+ "minutes": 40,
+ "topic": "sound",
+ "level": "middle",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Duyduğun en kısık ses",
+  "en": "The quietest beep you hear"
+ },
+ "summary": {
+  "tr": "Her ton hiç duyulmayacak kadar kısık başlar ve adım adım yükselir. Duyunca düğmeye bas: ekran, kulağının hangi sesi daha iyi duyduğunu çizer.",
+  "en": "Each tone begins too quiet to hear and grows step by step. Press the button when you notice it, and the display draws which tones your ear hears best."
+ },
+ "project": {
+  "format": 1,
+  "name": "The quietest beep you hear",
+  "items": [
+   {
+    "uid": "heltec",
+    "item": "heltec/wifi-lora-32-v3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "amp",
+    "item": "adafruit/max98357a-breakout",
+    "at": [
+     60.135,
+     17.975
+    ],
+    "rot": 90
+   },
+   {
+    "uid": "speaker",
+    "item": "generic/speaker-8ohm",
+    "at": [
+     106.55,
+     6.5
+    ],
+    "rot": 90
+   },
+   {
+    "uid": "battery",
+    "item": "generic/battery-aaa-3",
+    "at": [
+     -21.2,
+     63
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "battery",
+     "+"
+    ],
+    "to": [
+     "amp",
+     "Vin"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "battery",
+     "-"
+    ],
+    "to": [
+     "amp",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "heltec",
+     "GND2"
+    ],
+    "to": [
+     "amp",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "heltec",
+     "GPIO48"
+    ],
+    "to": [
+     "amp",
+     "LRC"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "heltec",
+     "GPIO47"
+    ],
+    "to": [
+     "amp",
+     "BCLK"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "heltec",
+     "GPIO33"
+    ],
+    "to": [
+     "amp",
+     "DIN"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "amp",
+     "SPK+"
+    ],
+    "to": [
+     "speaker",
+     "+"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "amp",
+     "SPK-"
+    ],
+    "to": [
+     "speaker",
+     "-"
+    ],
+    "color": "purple"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Hoparlörü bağla",
+    "en": "Connect the speaker"
+   },
+   "text": {
+    "tr": "Yükselteç pilden beslenir, üç sinyal karttan gelir. Hoparlörü kulağına dayama, 30 santim uzağa koy. Kulaklık da takma: kısık başlayan ses kulağının dibinde çok yüksek olur.",
+    "en": "The amplifier runs from the battery, and three signals come from the board. Do not hold the speaker to your ear, put it 30 centimetres away. Do not use headphones either: right at the ear the tones would get far too loud."
+   },
+   "pins": [
+    [
+     "amp",
+     "Vin"
+    ],
+    [
+     "amp",
+     "GND"
+    ],
+    [
+     "amp",
+     "LRC"
+    ],
+    [
+     "amp",
+     "BCLK"
+    ],
+    [
+     "amp",
+     "DIN"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Duyunca bas",
+    "en": "Press when you hear it"
+   },
+   "text": {
+    "tr": "Sessiz bir odada otur. Bip sesini ilk duyduğun anda PRG düğmesine bas. Sıra 250 hertzten 4000 hertze kadar beş tondadır, sonunda ekranda bir eğri görürsün.",
+    "en": "Sit in a quiet room. Press the button PRG as soon as you notice the beep. There are five tones from 250 to 4000 hertz, and in the end you see a curve on the display."
+   },
+   "pins": [
+    [
+     "heltec",
+     "GPIO0"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Eğriyi oku",
+    "en": "Read the curve"
+   },
+   "text": {
+    "tr": "Yukarıdaki nokta, o tonu çok kısıkken duydun demektir. Çoğu kulak 1000 ile 4000 hertz arasını en iyi duyar, konuşmanın inceliği oradadır. Büyüklerde en çok 4000 hertzin noktası aşağı kayar.",
+    "en": "A dot high up means that you heard the tone while it was very quiet. Most ears hear best between 1000 and 4000 hertz, where the fine parts of speech are. With age it is mostly the dot at 4000 hertz that sinks."
+   }
+  },
+  {
+   "title": {
+    "tr": "Adımlar neden desibel?",
+    "en": "Why steps in decibels?"
+   },
+   "text": {
+    "tr": "Kulak farkı değil katı duyar. Her adım sesi 5 dB, yani dalganın boyunu 1,8 kat büyütür. Hep aynı sayıyı eklesek kısık seslerde adımlar dev gibi, yüksek seslerde fark edilmez olurdu.",
+    "en": "The ear does not hear differences, it hears ratios. Each step adds 5 dB, which makes the wave 1.8 times as high. If we always added the same number, the steps would be huge for quiet tones and too small to notice for loud ones."
+   }
+  },
+  {
+   "title": {
+    "tr": "Kısık ses için uzun sayılar",
+    "en": "Long numbers for quiet tones"
+   },
+   "text": {
+    "tr": "-70 dB'de 16 bitlik sayılar ancak 10'a kadar çıkar, dalga birkaç basamaklı bir merdivene döner ve cızırdar. Program bu yüzden 32 bitlik sayı gönderir: en kısık ton bile düzgün bir dalgadır.",
+    "en": "At -70 dB, 16-bit numbers only get as far as 10: the wave turns into a staircase with a few steps, and it sounds rough. That is why the program sends 32-bit numbers: even the quietest tone is a smooth wave."
+   }
+  }
+ ],
+ "code": {
+  "tr": "#include <ESP_I2S.h>\n#include <U8g2lib.h>\n#include <Wire.h>\n\nconst int BUTTON = 0;                       // karttaki PRG düğmesi\nconst int RATE = 16000;\nconst int QUIETEST = -70, LOUDEST = -25;    // en yüksek sesin kaç dB altında\nconst int TONES[5] = {250, 500, 1000, 2000, 4000};\nconst char *NAMES[5] = {\"250\", \"500\", \"1k\", \"2k\", \"4k\"};\n\nU8G2_SSD1306_128X64_NONAME_F_HW_I2C screen(U8G2_R0, 21, 18, 17);   // RESET, SCL, SDA\nI2SClass sound;\nint heard[5];\nint turn = 0;                               // sıradaki ton\nint level = QUIETEST;\nlong n = 0;\n\nint height(int i) { return map(heard[i], QUIETEST, LOUDEST, 6, 46); }\n\nvoid draw() {\n  screen.clearBuffer();\n  for (int i = 0; i < 5; i++) {\n    int x = 14 + 25 * i;\n    screen.drawStr(x - 7, 63, NAMES[i]);\n    if (i < turn) screen.drawDisc(x, height(i), 3);\n    if (i > 0 && i < turn) screen.drawLine(x - 25, height(i - 1), x, height(i));\n  }\n  screen.sendBuffer();\n}\n\nvoid next(int result) {\n  if (turn == 5) {\n    turn = 0;                               // yeni bir kulak\n  } else {\n    heard[turn++] = result;\n    Serial.printf(\"%d Hz: %d dB\\n\", TONES[turn - 1], result);\n  }\n  level = QUIETEST;\n  n = 0;\n  draw();\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(Vext, OUTPUT);                    // ekranın gücü\n  digitalWrite(Vext, LOW);\n  pinMode(BUTTON, INPUT_PULLUP);\n  screen.begin();\n  screen.setFont(u8g2_font_6x12_te);\n  draw();\n  sound.setPins(47, 48, 33);                // BCLK, LRC, DIN\n  sound.begin(I2S_MODE_STD, RATE, I2S_DATA_BIT_WIDTH_32BIT, I2S_SLOT_MODE_MONO);\n}\n\nvoid loop() {\n  static bool before = false;\n  bool pressed = digitalRead(BUTTON) == LOW;\n  if (pressed && !before) next(level);\n  before = pressed;\n  if (turn == 5) return;\n\n  float strength = 2147483000.0f * powf(10, level / 20.0f);\n  int32_t piece[160];\n  for (int32_t &sample : piece) {\n    bool beep = n % 8000 < 4000;            // çeyrek saniye ses, çeyrek saniye sessizlik\n    sample = beep ? strength * sinf(2 * PI * TONES[turn] * (n % RATE) / RATE) : 0;\n    n++;\n  }\n  sound.write((uint8_t *)piece, sizeof(piece));\n  if (n % 8000 == 0) level += 5;\n  if (level > LOUDEST) next(LOUDEST);\n}\n",
+  "en": "#include <ESP_I2S.h>\n#include <U8g2lib.h>\n#include <Wire.h>\n\nconst int BUTTON = 0;                       // the button PRG on the board\nconst int RATE = 16000;\nconst int QUIETEST = -70, LOUDEST = -25;    // dB below the loudest sound\nconst int TONES[5] = {250, 500, 1000, 2000, 4000};\nconst char *NAMES[5] = {\"250\", \"500\", \"1k\", \"2k\", \"4k\"};\n\nU8G2_SSD1306_128X64_NONAME_F_HW_I2C screen(U8G2_R0, 21, 18, 17);   // RESET, SCL, SDA\nI2SClass sound;\nint heard[5];\nint turn = 0;                               // the tone whose turn it is\nint level = QUIETEST;\nlong n = 0;\n\nint height(int i) { return map(heard[i], QUIETEST, LOUDEST, 6, 46); }\n\nvoid draw() {\n  screen.clearBuffer();\n  for (int i = 0; i < 5; i++) {\n    int x = 14 + 25 * i;\n    screen.drawStr(x - 7, 63, NAMES[i]);\n    if (i < turn) screen.drawDisc(x, height(i), 3);\n    if (i > 0 && i < turn) screen.drawLine(x - 25, height(i - 1), x, height(i));\n  }\n  screen.sendBuffer();\n}\n\nvoid next(int result) {\n  if (turn == 5) {\n    turn = 0;                               // a new ear\n  } else {\n    heard[turn++] = result;\n    Serial.printf(\"%d Hz: %d dB\\n\", TONES[turn - 1], result);\n  }\n  level = QUIETEST;\n  n = 0;\n  draw();\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(Vext, OUTPUT);                    // power for the display\n  digitalWrite(Vext, LOW);\n  pinMode(BUTTON, INPUT_PULLUP);\n  screen.begin();\n  screen.setFont(u8g2_font_6x12_te);\n  draw();\n  sound.setPins(47, 48, 33);                // BCLK, LRC, DIN\n  sound.begin(I2S_MODE_STD, RATE, I2S_DATA_BIT_WIDTH_32BIT, I2S_SLOT_MODE_MONO);\n}\n\nvoid loop() {\n  static bool before = false;\n  bool pressed = digitalRead(BUTTON) == LOW;\n  if (pressed && !before) next(level);\n  before = pressed;\n  if (turn == 5) return;\n\n  float strength = 2147483000.0f * powf(10, level / 20.0f);\n  int32_t piece[160];\n  for (int32_t &sample : piece) {\n    bool beep = n % 8000 < 4000;            // a quarter of a second on, a quarter off\n    sample = beep ? strength * sinf(2 * PI * TONES[turn] * (n % RATE) / RATE) : 0;\n    n++;\n  }\n  sound.write((uint8_t *)piece, sizeof(piece));\n  if (n % 8000 == 0) level += 5;\n  if (level > LOUDEST) next(LOUDEST);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "250 hertzin noktası aşağıda. Kulağım mı bozuk?",
+    "en": "The dot at 250 hertz is low. Is something wrong with my ear?"
+   },
+   "answer": {
+    "tr": "Büyük olasılıkla hayır. Küçük hoparlör kalın sesleri zayıf çalar, eğri kulağınla birlikte hoparlörü de gösterir. Aynı hoparlörle arkadaşlarını da dene, eğrileri karşılaştır. Bu bir oyundur, gerçek işitme testini doktor yapar.",
+    "en": "Most likely not. A small speaker plays deep tones weakly, and the curve shows the speaker together with your ear. Test your friends with the same speaker and compare the curves. This is a game; a real hearing test is done by a doctor."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 2.9,
+   "sounds": {
+    "speaker": false
+   },
+   "drawn": {
+    "heltec": [
+     1,
+     10
+    ]
+   },
+   "noted": "plain font of the same height"
+  },
+  {
+   "run": 1.6,
+   "sounds": {
+    "speaker": [
+     240,
+     260
+    ]
+   }
+  },
+  {
+   "hold": {
+    "heltec": {
+     "pressed": [
+      "GPIO0"
+     ]
+    }
+   },
+   "run": 0.1,
+   "said": "250 Hz: -30 dB",
+   "changed": [
+    "heltec"
+   ]
+  },
+  {
+   "hold": {
+    "heltec": {}
+   },
+   "run": 2,
+   "sounds": {
+    "speaker": false
+   }
+  },
+  {
+   "run": 2.1,
+   "sounds": {
+    "speaker": [
+     490,
+     510
+    ]
+   }
+  }
+ ]
+}

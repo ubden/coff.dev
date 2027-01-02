@@ -4,6 +4,7 @@ import { isOwn, type Item } from '@coff/catalog';
 import { Bench, type Hands, type Lesson } from '@coff/project';
 import { describe, expect, it } from 'vitest';
 import { build, Rig, withChips, type Controller } from '../src/index.ts';
+import { FACTS } from '../src/trial.ts';
 
 const root = join(import.meta.dirname, '../../..');
 const folder = join(root, 'content/lessons');
@@ -57,7 +58,7 @@ describe('the programs of the lessons', () => {
     expect(desk.board.problem).toBeUndefined();
     // What a check of the lesson expects to be told is no complaint.
     const known = (lesson.check ?? []).flatMap((c) => c.noted ?? []);
-    expect([...desk.board.notes.values()].filter((n) => !known.some((k) => n.text.en.includes(k)))).toEqual([]);
+    expect([...desk.board.notes].filter(([key]) => !FACTS.has(key)).map(([, n]) => n).filter((n) => !known.some((k) => n.text.en.includes(k)))).toEqual([]);
     expect(desk.rig.bench.short).toBeFalsy();
   }, 30_000);
 });

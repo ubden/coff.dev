@@ -1,0 +1,330 @@
+{
+ "id": "sword-of-light",
+ "order": 1177,
+ "minutes": 30,
+ "topic": "light",
+ "level": "middle",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Işık kılıcı",
+  "en": "A sword of light"
+ },
+ "summary": {
+  "tr": "Sekiz renkli ışık A düğmesiyle uçtan uca yanar; savurdukça uğultusu değişir, çarpınca beyaz parlar.",
+  "en": "Eight coloured lights come on one after the other; the hum changes as you swing, and a clash flashes white."
+ },
+ "project": {
+  "format": 1,
+  "name": "A sword of light",
+  "items": [
+   {
+    "uid": "board",
+    "item": "bbc/microbit-v2",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "blade",
+    "item": "generic/ws2812-strip-60",
+    "at": [
+     55.932,
+     62
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "battery",
+    "item": "generic/battery-aa-3",
+    "at": [
+     -45.568,
+     67.695
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "blade",
+     "DIN"
+    ],
+    "to": [
+     "board",
+     "P0"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "blade",
+     "5V"
+    ],
+    "to": [
+     "battery",
+     "+"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "blade",
+     "GND"
+    ],
+    "to": [
+     "battery",
+     "-"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "board",
+     "GND"
+    ],
+    "to": [
+     "blade",
+     "GND"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Şeridin kendi pili",
+    "en": "A battery for the strip"
+   },
+   "text": {
+    "tr": "Sekiz ışık tam beyazda 480 mA çeker, 3V halkası ise en çok 190 mA verir. Bu yüzden şeridi üç AA pil besler: 4,5 V. Kartın GND'si şeridin GND'sine, böylece pilin eksi ucuna da bağlıdır, yoksa renk bilgisi anlaşılmaz.",
+    "en": "At full white eight lights take 480 mA, but the ring 3V gives 190 mA at most. So three AA cells feed the strip: 4.5 V. GND of the board also goes to GND of the strip and so to the minus of the battery, or the colours do not get through."
+   },
+   "pins": [
+    [
+     "blade",
+     "5V"
+    ],
+    [
+     "blade",
+     "GND"
+    ],
+    [
+     "battery",
+     "+"
+    ],
+    [
+     "battery",
+     "-"
+    ],
+    [
+     "board",
+     "GND"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Tek telden sekiz renk",
+    "en": "Eight colours on one wire"
+   },
+   "text": {
+    "tr": "Her ışığın içinde küçük bir çip vardır. Renkler 0 halkasından sırayla gelir; her çip ilkini alır, kalanını sonrakine geçirir. Mavi 60, tam gücün dörtte biridir: bütün şerit 40 mA kadar çeker.",
+    "en": "There is a tiny chip in every light. The colours come from ring 0 in a row; each chip takes the first one and passes the rest on. Blue 60 is a quarter of full power: the whole strip takes about 40 mA."
+   },
+   "pins": [
+    [
+     "blade",
+     "DIN"
+    ],
+    [
+     "board",
+     "P0"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Yak ve savur",
+    "en": "Light it and swing"
+   },
+   "text": {
+    "tr": "A kılıcı yakar ve söndürür. Uğultu, kartın duyduğu kuvvetle yükselir; sert bir çarpma \"shake\" hareketidir ve beyaz parlar. Şeridi bir karton boruya koyup üstünü ince kâğıtla kapat, daha uzun bir şeritte LIGHTS sayısını değiştir.",
+    "en": "A lights the sword and puts it out. The hum rises with the force the board feels, and a hard clash is the gesture \"shake\" with a white flash. Put the strip into a cardboard tube and cover it with thin paper. For a longer strip change LIGHTS."
+   }
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "from microbit import *\nimport music\nimport neopixel\n\nLIGHTS = 8\nBLUE = (0, 0, 60)\nWHITE = (80, 80, 80)\nOFF = (0, 0, 0)\n\nblade = neopixel.NeoPixel(pin0, LIGHTS)\n\n\ndef run(colour, start, step):\n    for i in range(LIGHTS):\n        blade[i] = colour\n        blade.show()\n        music.pitch(start + i * step, 50, pin=None)\n\n\nwhile True:\n    if button_a.was_pressed():\n        run(BLUE, 100, 30)\n        while not button_a.was_pressed():\n            if accelerometer.was_gesture(\"shake\"):\n                blade.fill(WHITE)\n                blade.show()\n                music.pitch(600, 120, pin=None)\n                blade.fill(BLUE)\n                blade.show()\n            force = accelerometer.get_strength()\n            music.pitch(60 + force // 20, 100, pin=None, wait=False)\n            sleep(50)\n        run(OFF, 310, -30)\n    sleep(20)\n",
+  "en": "from microbit import *\nimport music\nimport neopixel\n\nLIGHTS = 8\nBLUE = (0, 0, 60)\nWHITE = (80, 80, 80)\nOFF = (0, 0, 0)\n\nblade = neopixel.NeoPixel(pin0, LIGHTS)\n\n\ndef run(colour, start, step):\n    for i in range(LIGHTS):\n        blade[i] = colour\n        blade.show()\n        music.pitch(start + i * step, 50, pin=None)\n\n\nwhile True:\n    if button_a.was_pressed():\n        run(BLUE, 100, 30)\n        while not button_a.was_pressed():\n            if accelerometer.was_gesture(\"shake\"):\n                blade.fill(WHITE)\n                blade.show()\n                music.pitch(600, 120, pin=None)\n                blade.fill(BLUE)\n                blade.show()\n            force = accelerometer.get_strength()\n            music.pitch(60 + force // 20, 100, pin=None, wait=False)\n            sleep(50)\n        run(OFF, 310, -30)\n    sleep(20)\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Kılıç dururken uğultu neden 60 Hz değil de 110 Hz?",
+    "en": "Why is the hum 110 Hz and not 60 while the sword is still?"
+   },
+   "answer": {
+    "tr": "Duran kart da yerçekimini duyar: get_strength 1000 civarında kalır, 60 + 1000 // 20 = 110 eder. Kılıcı düşürürsen o kısa anda ağırlık yok olur ve ses 60 Hz'e iner.",
+    "en": "A board at rest still feels gravity: get_strength stays at about 1000, and 60 + 1000 // 20 = 110. If you let the sword drop, the weight is gone for a moment and the tone falls to 60 Hz."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.3,
+   "sounds": {
+    "board": false
+   },
+   "lit": {
+    "blade.0": false,
+    "blade.7": false
+   }
+  },
+  {
+   "hold": {
+    "board": {
+     "pressed": [
+      "P5"
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "board": {}
+   },
+   "run": 0.14,
+   "lit": {
+    "blade.0": true,
+    "blade.7": false
+   }
+  },
+  {
+   "run": 0.5,
+   "lit": {
+    "blade.0": true,
+    "blade.7": true
+   },
+   "sounds": {
+    "board": [
+     107,
+     113
+    ]
+   }
+  },
+  {
+   "hold": {
+    "board": {
+     "sense": {
+      "shaking": 1
+     }
+    }
+   },
+   "run": 0.2,
+   "lit": {
+    "blade.5": "#0000ff"
+   },
+   "sounds": {
+    "board": [
+     140,
+     250
+    ]
+   }
+  },
+  {
+   "run": 0.4,
+   "lit": {
+    "blade.5": "#ffffff"
+   },
+   "sounds": {
+    "board": [
+     595,
+     605
+    ]
+   }
+  },
+  {
+   "hold": {
+    "board": {
+     "sense": {
+      "shaking": 0
+     }
+    }
+   },
+   "run": 0.5,
+   "lit": {
+    "blade.5": "#0000ff"
+   },
+   "sounds": {
+    "board": [
+     107,
+     113
+    ]
+   }
+  },
+  {
+   "hold": {
+    "board": {
+     "sense": {
+      "falling": 1
+     }
+    }
+   },
+   "run": 0.2,
+   "sounds": {
+    "board": [
+     58,
+     63
+    ]
+   }
+  },
+  {
+   "hold": {
+    "board": {
+     "sense": {
+      "falling": 0
+     }
+    }
+   },
+   "run": 0.2,
+   "sounds": {
+    "board": [
+     107,
+     113
+    ]
+   }
+  },
+  {
+   "hold": {
+    "board": {
+     "pressed": [
+      "P5"
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "board": {}
+   },
+   "run": 0.8,
+   "lit": {
+    "blade.0": false,
+    "blade.7": false
+   },
+   "sounds": {
+    "board": false
+   }
+  }
+ ]
+}

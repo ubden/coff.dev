@@ -1,0 +1,281 @@
+{
+ "id": "ask-again-later",
+ "order": 1112,
+ "minutes": 25,
+ "topic": "wireless",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Sonra yine sor",
+  "en": "Ask again, but later"
+ },
+ "summary": {
+  "tr": "Cevap gelmezse kart her seferinde iki kat uzun bekler: 1, 2, 4, 8 saniye. Böylece zor durumdaki sunucuyu boğmaz.",
+  "en": "When no answer comes, the board waits twice as long each time: 1, 2, 4, 8 seconds. So it does not choke a server that is in trouble."
+ },
+ "project": {
+  "format": 1,
+  "name": "Ask again, but later",
+  "items": [
+   {
+    "uid": "esp",
+    "item": "generic/esp32-c3-oled-042",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "lamp",
+    "item": "seeed/grove-led",
+    "at": [
+     48,
+     -0.165
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bakery",
+    "item": "seeed/xiao-esp32s3",
+    "at": [
+     113,
+     0.28
+    ],
+    "rot": 0,
+    "code": "#include <WiFi.h>\n#include <WebServer.h>\n\nWebServer server(80);\nconst int loaves = 12;\nbool isOpen = true;\nbool wasPressed = false;\n\nvoid setup() {\n  pinMode(D10, INPUT);                      // the button brings its own resistor\n  WiFi.config(IPAddress(192, 168, 1, 60), IPAddress(192, 168, 1, 1), IPAddress(255, 255, 255, 0));\n  WiFi.begin(\"Coff-WiFi\", \"coffcoff\");\n  while (WiFi.status() != WL_CONNECTED) delay(200);\n  server.on(\"/bread\", [] {\n    if (isOpen) server.send(200, \"text/plain\", String(loaves));\n    else server.send(503, \"text/plain\", \"closed\");\n  });\n  server.begin();\n}\n\nvoid loop() {\n  server.handleClient();\n  bool pressed = digitalRead(D10) == HIGH;\n  if (pressed && !wasPressed) isOpen = !isOpen;\n  wasPressed = pressed;\n  delay(20);\n}\n"
+   },
+   {
+    "uid": "door",
+    "item": "seeed/grove-button",
+    "at": [
+     162.88,
+     -0.35
+    ],
+    "rot": 90
+   },
+   {
+    "uid": "router",
+    "item": "generic/wifi-router",
+    "at": [
+     -21,
+     63.5
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "esp",
+     "3V3"
+    ],
+    "to": [
+     "lamp",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "esp",
+     "GND"
+    ],
+    "to": [
+     "lamp",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "esp",
+     "GPIO0"
+    ],
+    "to": [
+     "lamp",
+     "SIG"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bakery",
+     "3V3"
+    ],
+    "to": [
+     "door",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bakery",
+     "GND"
+    ],
+    "to": [
+     "door",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bakery",
+     "D10"
+    ],
+    "to": [
+     "door",
+     "SIG"
+    ],
+    "color": "yellow"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "İki kart, bir modem",
+    "en": "Two boards, one router"
+   },
+   "text": {
+    "tr": "Soldaki kartın üstünde küçük bir ekran var ve müşteri odur. LED'i ekmek varken yanar. Sağdaki kart fırının sunucusudur: /bread adresini isteyene kalan ekmek sayısını söyler. Düğmesi fırını kapatır ve yeniden açar.",
+    "en": "The board on the left has a small display and is the customer. Its LED shines while there is bread. The board on the right is the server of the bakery: whoever asks for /bread is told how much is left. Its button closes the bakery and opens it again."
+   },
+   "pins": [
+    [
+     "lamp",
+     "SIG"
+    ],
+    [
+     "door",
+     "SIG"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Neden iki kat?",
+    "en": "Why twice as long?"
+   },
+   "text": {
+    "tr": "Sunucu çökünce yüz müşteri birden her saniye sorarsa açılırken yeniden çöker. Herkes 1, 2, 4, 8 saniye beklerse istekler hızla seyrekleşir. 60 saniye en uzun bekleyiştir, yoksa kart gün boyu susardı.",
+    "en": "If a hundred customers ask every second while the server is down, it falls over again as it starts. If all of them wait 1, 2, 4, 8 seconds, the questions thin out quickly. 60 seconds is the longest wait, or the board might stay silent for a day."
+   }
+  },
+  {
+   "title": {
+    "tr": "Biraz da rastgele",
+    "en": "And a little chance"
+   },
+   "text": {
+    "tr": "Elektrik gelince bütün kartlar aynı anda uyanır, sonra hep aynı anda sorar. random(300) her bekleyişe en çok 0,3 saniye ekler ve sıraları karıştırır.",
+    "en": "When the power comes back, all boards wake up together and then always ask together. random(300) adds up to 0.3 seconds to every wait and mixes them up."
+   }
+  },
+  {
+   "title": {
+    "tr": "Fırını kapat",
+    "en": "Close the bakery"
+   },
+   "text": {
+    "tr": "Sağdaki düğmeye bas. Sunucu artık 503 der, yani \"şu an hizmet yok\", ve ekrandaki sayı büyür. Yeniden bas: ilk iyi cevap bekleyişi 1 saniyeye döndürür. Kartın fişini çekersen kod eksi çıkar, çünkü hiç cevap gelmez.",
+    "en": "Press the button on the right. Now the server says 503, which means \"no service right now\", and the number on the display grows. Press again: the first good answer sets the wait back to 1 second. Unplug the board and the code is negative, because no answer comes at all."
+   },
+   "pins": [
+    [
+     "door",
+     "SIG"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <WiFi.h>\n#include <HTTPClient.h>\n#include <U8g2lib.h>\n\nconst unsigned long SHORTEST = 1000;        // ms\nconst unsigned long LONGEST = 60000;\nconst unsigned long NORMAL = 5000;          // her şey yolundayken\n\nconst int LAMP_PIN = 0;\n\nU8G2_SSD1306_72X40_ER_F_HW_I2C screen(U8G2_R0, U8X8_PIN_NONE, 6, 5);\nunsigned long waitTime = SHORTEST;\n\nvoid show(const char *top, int number) {\n  screen.clearBuffer();\n  screen.drawStr(0, 12, top);\n  screen.setCursor(0, 34);\n  screen.print(number);\n  screen.sendBuffer();\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(LAMP_PIN, OUTPUT);\n  screen.begin();\n  screen.setFont(u8g2_font_ncenB10_tr);\n  WiFi.begin(\"Coff-WiFi\", \"coffcoff\");\n  while (WiFi.status() != WL_CONNECTED) delay(200);\n}\n\nvoid loop() {\n  HTTPClient http;\n  http.setConnectTimeout(1000);             // kapalı sunucuda uzun kalma\n  http.begin(\"http://192.168.1.60/bread\");\n  int code = http.GET();\n\n  if (code == 200) {\n    int loaves = http.getString().toInt();\n    Serial.printf(\"%d ekmek var\\n\", loaves);\n    show(\"ekmek\", loaves);\n    digitalWrite(LAMP_PIN, loaves > 0);\n    waitTime = SHORTEST;                    // yeniden baştan\n    delay(NORMAL);\n  } else {\n    unsigned long wait = waitTime + random(300);\n    Serial.printf(\"kod %d, %lu ms sonra yine\\n\", code, wait);\n    show(\"bekle\", waitTime / 1000);\n    digitalWrite(LAMP_PIN, LOW);\n    delay(wait);\n    waitTime = min(waitTime * 2, LONGEST);\n  }\n  http.end();\n}\n",
+  "en": "#include <WiFi.h>\n#include <HTTPClient.h>\n#include <U8g2lib.h>\n\nconst unsigned long SHORTEST = 1000;        // ms\nconst unsigned long LONGEST = 60000;\nconst unsigned long NORMAL = 5000;          // while all is well\n\nconst int LAMP_PIN = 0;\n\nU8G2_SSD1306_72X40_ER_F_HW_I2C screen(U8G2_R0, U8X8_PIN_NONE, 6, 5);\nunsigned long waitTime = SHORTEST;\n\nvoid show(const char *top, int number) {\n  screen.clearBuffer();\n  screen.drawStr(0, 12, top);\n  screen.setCursor(0, 34);\n  screen.print(number);\n  screen.sendBuffer();\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(LAMP_PIN, OUTPUT);\n  screen.begin();\n  screen.setFont(u8g2_font_ncenB10_tr);\n  WiFi.begin(\"Coff-WiFi\", \"coffcoff\");\n  while (WiFi.status() != WL_CONNECTED) delay(200);\n}\n\nvoid loop() {\n  HTTPClient http;\n  http.setConnectTimeout(1000);             // do not hang on a closed server\n  http.begin(\"http://192.168.1.60/bread\");\n  int code = http.GET();\n\n  if (code == 200) {\n    int loaves = http.getString().toInt();\n    Serial.printf(\"%d loaves\\n\", loaves);\n    show(\"bread\", loaves);\n    digitalWrite(LAMP_PIN, loaves > 0);\n    waitTime = SHORTEST;                    // back to the start\n    delay(NORMAL);\n  } else {\n    unsigned long wait = waitTime + random(300);\n    Serial.printf(\"code %d, again in %lu ms\\n\", code, wait);\n    show(\"wait\", waitTime / 1000);\n    digitalWrite(LAMP_PIN, LOW);\n    delay(wait);\n    waitTime = min(waitTime * 2, LONGEST);\n  }\n  http.end();\n}\n"
+ },
+ "others": {
+  "bakery": "#include <WiFi.h>\n#include <WebServer.h>\n\nWebServer server(80);\nconst int loaves = 12;\nbool isOpen = true;\nbool wasPressed = false;\n\nvoid setup() {\n  pinMode(D10, INPUT);                      // düğmenin kendi direnci var\n  WiFi.config(IPAddress(192, 168, 1, 60), IPAddress(192, 168, 1, 1), IPAddress(255, 255, 255, 0));\n  WiFi.begin(\"Coff-WiFi\", \"coffcoff\");\n  while (WiFi.status() != WL_CONNECTED) delay(200);\n  server.on(\"/bread\", [] {\n    if (isOpen) server.send(200, \"text/plain\", String(loaves));\n    else server.send(503, \"text/plain\", \"kapalı\");\n  });\n  server.begin();\n}\n\nvoid loop() {\n  server.handleClient();\n  bool pressed = digitalRead(D10) == HIGH;\n  if (pressed && !wasPressed) isOpen = !isOpen;\n  wasPressed = pressed;\n  delay(20);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Sunucu \"404\" derse de mi iki kat bekleyeyim?",
+    "en": "Should I also wait longer after a \"404\"?"
+   },
+   "answer": {
+    "tr": "Hayır. 404 \"böyle bir sayfa yok\" demektir, beklemek onu var etmez: adresi düzelt. Beklemek yalnız geçici dertlere iyi gelir: cevap hiç gelmemişse ya da 503 (şu an meşgulüm) gelmişse.",
+    "en": "No. 404 means \"there is no such page\", and waiting will not make one: correct the address. Waiting only helps with passing trouble: when no answer came at all, or a 503 (busy right now)."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 6,
+   "noted": "plain font of the same height",
+   "said": "12 loaves",
+   "drawn": {
+    "esp": [
+     5,
+     40
+    ]
+   },
+   "lit": {
+    "lamp": true
+   }
+  },
+  {
+   "hold": {
+    "door": {
+     "sense": {
+      "touch": 1
+     }
+    }
+   },
+   "run": 0.2
+  },
+  {
+   "hold": {
+    "door": {}
+   },
+   "run": 9.5,
+   "said": [
+    "code 503, again in 1",
+    "code 503, again in 2",
+    "code 503, again in 4"
+   ],
+   "lit": {
+    "lamp": false
+   },
+   "changed": [
+    "esp"
+   ]
+  },
+  {
+   "hold": {
+    "door": {
+     "sense": {
+      "touch": 1
+     }
+    }
+   },
+   "run": 0.2
+  },
+  {
+   "hold": {
+    "door": {}
+   },
+   "run": 8.5,
+   "said": "12 loaves",
+   "lit": {
+    "lamp": true
+   }
+  }
+ ]
+}

@@ -1,0 +1,607 @@
+{
+ "id": "doorbell-that-remembers",
+ "order": 1206,
+ "minutes": 45,
+ "topic": "sound",
+ "level": "middle",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Aklında tutan kapı zili",
+  "en": "A doorbell that remembers"
+ },
+ "summary": {
+  "tr": "Zil sen yokken kaç kişinin geldiğini sayar, sonuncunun ne zaman geldiğini söyler ve elektrik kesilse de unutmaz.",
+  "en": "The bell counts who came while you were out, tells when the last one was there and does not forget it in a power cut."
+ },
+ "project": {
+  "format": 1,
+  "name": "A doorbell that remembers",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     52,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "esp",
+    "item": "espressif/esp32-c3-devkitm-1",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bell",
+    "item": "generic/push-button-6mm",
+    "at": [
+     104.83,
+     22.99
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "seen",
+    "item": "generic/push-button-6mm",
+    "at": [
+     120.07,
+     22.99
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     81.97,
+     37.28
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 220
+    }
+   },
+   {
+    "uid": "call",
+    "item": "generic/led-5mm",
+    "at": [
+     91.1,
+     19.26
+    ],
+    "rot": 0,
+    "props": {
+     "color": "yellow"
+    }
+   },
+   {
+    "uid": "buzzer",
+    "item": "generic/buzzer-passive",
+    "at": [
+     70.07,
+     13.96
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     61.65,
+     37.28
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 150
+    }
+   },
+   {
+    "uid": "screen",
+    "item": "generic/ssd1306-128x64-i2c",
+    "at": [
+     3.05,
+     -51.8
+    ],
+    "rot": 180
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "esp",
+     "3V3_1"
+    ],
+    "to": [
+     "bb",
+     "R+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "esp",
+     "GND10"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "L-25"
+    ],
+    "to": [
+     "bb",
+     "R-25"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "esp",
+     "GPIO4"
+    ],
+    "to": [
+     "bb",
+     "b20"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "esp",
+     "GPIO5"
+    ],
+    "to": [
+     "bb",
+     "a26"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "a22"
+    ],
+    "to": [
+     "bb",
+     "L-18"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "a28"
+    ],
+    "to": [
+     "bb",
+     "L-24"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "esp",
+     "GPIO6"
+    ],
+    "to": [
+     "bb",
+     "a11"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "a16"
+    ],
+    "to": [
+     "bb",
+     "L-14"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "esp",
+     "GPIO7"
+    ],
+    "to": [
+     "bb",
+     "d3"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "a10"
+    ],
+    "to": [
+     "bb",
+     "L-9"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "esp",
+     "GPIO0"
+    ],
+    "to": [
+     "screen",
+     "SDA"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "esp",
+     "GPIO1"
+    ],
+    "to": [
+     "screen",
+     "SCL"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "screen",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "R+2"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "screen",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "R-2"
+    ],
+    "color": "black"
+   }
+  ],
+  "scene": {
+   "place": "doorbell"
+  }
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "İki düğme",
+    "en": "Two buttons"
+   },
+   "text": {
+    "tr": "Dışarıdaki düğme GPIO4'te, içerideki \"gördüm\" düğmesi GPIO5'tedir. İkisi de basılınca pini GND'ye bağlar; içteki direnç boştayken pini 3,3 V'ta tutar.",
+    "en": "The button outside is at GPIO4, the button \"seen\" inside at GPIO5. Both connect their pin to GND when pressed; a resistor inside the chip holds the pin at 3.3 V otherwise."
+   },
+   "pins": [
+    [
+     "bell",
+     "1"
+    ],
+    [
+     "seen",
+     "1"
+    ],
+    [
+     "esp",
+     "GPIO4"
+    ],
+    [
+     "esp",
+     "GPIO5"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Din don",
+    "en": "Ding dong"
+   },
+   "text": {
+    "tr": "Buzzer'ın bobini 42 Ω'dur. 150 Ω ile birlikte pinden en çok 17 mA çeker. Zil önce 660, sonra 523 Hz çalar; bu iki ses kulağa tanıdık gelir.",
+    "en": "The coil of the buzzer has 42 Ω. Together with 150 Ω it takes at most 17 mA out of the pin. The bell plays 660 Hz and then 523 Hz, two tones that everybody knows."
+   },
+   "pins": [
+    [
+     "buzzer",
+     "+"
+    ],
+    [
+     "r2",
+     "1"
+    ],
+    [
+     "r2",
+     "2"
+    ],
+    [
+     "esp",
+     "GPIO7"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Bir kişi, kaç basış?",
+    "en": "One person, how many presses?"
+   },
+   "text": {
+    "tr": "Sabırsız biri art arda basar. Son basıştan sonra 10 saniye geçmeden gelen basış aynı kişiye sayılır: zil yine çalar ama sayı artmaz.",
+    "en": "Somebody in a hurry presses again and again. A press within 10 seconds of the last one counts as the same person: the bell rings, but the number stays."
+   },
+   "pins": [
+    [
+     "bell",
+     "1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Elektrik kesilse de",
+    "en": "Even without power"
+   },
+   "text": {
+    "tr": "Sayı Preferences ile ESP32'nin kalıcı belleğine yazılır. Bu bellek her yazışta biraz yıpranır, bu yüzden program yalnız sayı değişince yazar. Saat ise kesintide kaybolur, ekran da bunu uydurmaz.",
+    "en": "Preferences writes the number into the lasting memory of the ESP32. That memory wears a little with every writing, so the program only writes when the number changes. The time is lost in a power cut, and the display does not invent one."
+   },
+   "pins": [
+    [
+     "screen",
+     "SDA"
+    ],
+    [
+     "screen",
+     "SCL"
+    ],
+    [
+     "esp",
+     "GPIO0"
+    ],
+    [
+     "esp",
+     "GPIO1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Gördüm",
+    "en": "Seen"
+   },
+   "text": {
+    "tr": "Biri geldiyse sarı ışık yanıp söner. İçerideki düğmeye basınca sayı sıfırlanır ve ışık söner.",
+    "en": "The yellow light blinks when somebody was there. Press the button inside: the number goes back to zero and the light goes out."
+   },
+   "pins": [
+    [
+     "call",
+     "A"
+    ],
+    [
+     "seen",
+     "1"
+    ],
+    [
+     "esp",
+     "GPIO6"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <Preferences.h>\n#include <Wire.h>\n#include <Adafruit_SSD1306.h>\n\nconst int BELL = 4, SEEN = 5, CALL_LED = 6, BUZZER = 7;\nconst unsigned long SAME = 10000;              // ms, bu süre içinde basan aynı kişidir\n\nAdafruit_SSD1306 screen(128, 64, &Wire, -1);\nPreferences memory;\nint visitors = 0;\nunsigned long lastRing = 0;\nbool knowsWhen = false;\nbool bellWas = false;\n\nvoid setVisitors(int number) {\n  visitors = number;\n  memory.putInt(\"visitors\", number);\n  Serial.print(\"Gelen: \");\n  Serial.println(number);\n}\n\nvoid show() {\n  screen.clearDisplay();\n  screen.setTextSize(2);\n  screen.setCursor(0, 0);\n  screen.print(\"Gelen: \");\n  screen.print(visitors);\n  screen.setTextSize(1);\n  screen.setCursor(0, 32);\n  if (visitors > 0 && knowsWhen) {\n    unsigned long seconds = (millis() - lastRing) / 1000;\n    screen.print(\"Son gelen: \");\n    screen.print(seconds < 60 ? seconds : seconds / 60);\n    screen.print(seconds < 60 ? \" sn oldu\" : \" dk oldu\");\n  } else if (visitors > 0) screen.print(\"Ne zaman? Bilmiyorum\");\n  screen.display();\n}\n\nvoid ring() {\n  bool samePerson = knowsWhen && millis() - lastRing < SAME;\n  if (!samePerson) setVisitors(visitors + 1);\n  lastRing = millis();\n  knowsWhen = true;\n  show();\n  tone(BUZZER, 660);\n  delay(350);\n  tone(BUZZER, 523);\n  delay(500);\n  noTone(BUZZER);\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(BELL, INPUT_PULLUP);\n  pinMode(SEEN, INPUT_PULLUP);\n  pinMode(CALL_LED, OUTPUT);\n  Wire.begin(0, 1);\n  screen.begin(SSD1306_SWITCHCAPVCC, 0x3C);\n  screen.setTextColor(SSD1306_WHITE);\n  memory.begin(\"bell\");\n  visitors = memory.getInt(\"visitors\", 0);\n  Serial.print(\"Kesintiden önce gelen: \");\n  Serial.println(visitors);\n}\n\nvoid loop() {\n  bool bell = digitalRead(BELL) == LOW;\n  if (bell && !bellWas) ring();\n  bellWas = bell;\n  if (digitalRead(SEEN) == LOW && visitors > 0) setVisitors(0);\n  digitalWrite(CALL_LED, visitors > 0 && millis() / 400 % 2);\n  show();\n  delay(20);\n}\n",
+  "en": "#include <Preferences.h>\n#include <Wire.h>\n#include <Adafruit_SSD1306.h>\n\nconst int BELL = 4, SEEN = 5, CALL_LED = 6, BUZZER = 7;\nconst unsigned long SAME = 10000;              // ms, a press within this time is the same person\n\nAdafruit_SSD1306 screen(128, 64, &Wire, -1);\nPreferences memory;\nint visitors = 0;\nunsigned long lastRing = 0;\nbool knowsWhen = false;\nbool bellWas = false;\n\nvoid setVisitors(int number) {\n  visitors = number;\n  memory.putInt(\"visitors\", number);\n  Serial.print(\"Came: \");\n  Serial.println(number);\n}\n\nvoid show() {\n  screen.clearDisplay();\n  screen.setTextSize(2);\n  screen.setCursor(0, 0);\n  screen.print(\"Came: \");\n  screen.print(visitors);\n  screen.setTextSize(1);\n  screen.setCursor(0, 32);\n  if (visitors > 0 && knowsWhen) {\n    unsigned long seconds = (millis() - lastRing) / 1000;\n    screen.print(\"Last one: \");\n    screen.print(seconds < 60 ? seconds : seconds / 60);\n    screen.print(seconds < 60 ? \" s ago\" : \" min ago\");\n  } else if (visitors > 0) screen.print(\"When? I do not know\");\n  screen.display();\n}\n\nvoid ring() {\n  bool samePerson = knowsWhen && millis() - lastRing < SAME;\n  if (!samePerson) setVisitors(visitors + 1);\n  lastRing = millis();\n  knowsWhen = true;\n  show();\n  tone(BUZZER, 660);\n  delay(350);\n  tone(BUZZER, 523);\n  delay(500);\n  noTone(BUZZER);\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(BELL, INPUT_PULLUP);\n  pinMode(SEEN, INPUT_PULLUP);\n  pinMode(CALL_LED, OUTPUT);\n  Wire.begin(0, 1);\n  screen.begin(SSD1306_SWITCHCAPVCC, 0x3C);\n  screen.setTextColor(SSD1306_WHITE);\n  memory.begin(\"bell\");\n  visitors = memory.getInt(\"visitors\", 0);\n  Serial.print(\"Came before the power cut: \");\n  Serial.println(visitors);\n}\n\nvoid loop() {\n  bool bell = digitalRead(BELL) == LOW;\n  if (bell && !bellWas) ring();\n  bellWas = bell;\n  if (digitalRead(SEEN) == LOW && visitors > 0) setVisitors(0);\n  digitalWrite(CALL_LED, visitors > 0 && millis() / 400 % 2);\n  show();\n  delay(20);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Postacı 9 saniye arayla iki kez basarsa kaç kişi sayılır?",
+    "en": "How many people are counted if the postman presses twice, 9 seconds apart?"
+   },
+   "answer": {
+    "tr": "Bir. Her basış süreyi yeniden başlatır; 9 saniye 10'dan kısadır. İki ayrı kişi 10 saniye içinde basarsa program yanılır: düğme kimin bastığını bilmez.",
+    "en": "One. Each press starts the time again, and 9 seconds are less than 10. If two different people press within 10 seconds the program is wrong: a button does not know who pressed it."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {},
+   "run": 0.8,
+   "said": "power cut: 0",
+   "lit": {
+    "call": false
+   },
+   "sounds": {
+    "buzzer": false
+   },
+   "drawn": {
+    "screen": [
+     1,
+     12
+    ]
+   }
+  },
+  {
+   "hold": {
+    "bell": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.25,
+   "sounds": {
+    "buzzer": [
+     650,
+     670
+    ]
+   },
+   "said": "Came: 1",
+   "changed": [
+    "screen"
+   ]
+  },
+  {
+   "hold": {
+    "bell": {}
+   },
+   "run": 0.4,
+   "sounds": {
+    "buzzer": [
+     515,
+     530
+    ]
+   }
+  },
+  {
+   "hold": {},
+   "run": 0.5,
+   "sounds": {
+    "buzzer": false
+   }
+  },
+  {
+   "hold": {
+    "bell": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.25,
+   "unsaid": "Came",
+   "sounds": {
+    "buzzer": [
+     650,
+     670
+    ]
+   }
+  },
+  {
+   "hold": {
+    "bell": {}
+   },
+   "run": 0.9,
+   "unsaid": "Came",
+   "sounds": {
+    "buzzer": false
+   }
+  },
+  {
+   "hold": {},
+   "run": 2,
+   "hertz": {
+    "esp.GPIO6": [
+     1,
+     1.5
+    ]
+   },
+   "changed": [
+    "screen"
+   ]
+  },
+  {
+   "hold": {},
+   "run": 10
+  },
+  {
+   "hold": {
+    "bell": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.9,
+   "said": "Came: 2"
+  },
+  {
+   "hold": {
+    "bell": {}
+   },
+   "run": 0.5
+  },
+  {
+   "hold": {
+    "esp": {
+     "pressed": [
+      "RESET"
+     ]
+    }
+   },
+   "run": 0.2
+  },
+  {
+   "hold": {
+    "esp": {}
+   },
+   "run": 1.5,
+   "said": "power cut: 2",
+   "hertz": {
+    "esp.GPIO6": [
+     1,
+     1.5
+    ]
+   },
+   "changed": [
+    "screen"
+   ]
+  },
+  {
+   "hold": {
+    "seen": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.2,
+   "said": "Came: 0",
+   "changed": [
+    "screen"
+   ]
+  },
+  {
+   "hold": {
+    "seen": {}
+   },
+   "run": 0.5,
+   "lit": {
+    "call": false
+   }
+  }
+ ]
+}

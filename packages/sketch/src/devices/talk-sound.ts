@@ -1,4 +1,3 @@
-import { Cone } from '@coff/project';
 import { limitOf } from '@coff/catalog';
 import { Device, type Tape, type Voice } from './device.ts';
 
@@ -13,6 +12,50 @@ const LEAST = 0.0005;
 /** Resistance of its outputs, of the speaker that they are made for, and the share of the power that arrives there: MAX98357A, "Efficiency". */
 const [OHMS, SPEAKER, ARRIVES] = [0.2, 8, 0.92];
 
+/** Seconds of sound in which the highest and the lowest point are looked for, and those in which the turns are counted. */
+const [WAVE, TURNS] = [0.025, 0.06];
+
+/** The tone that stands for the last moments of a sound: its turns in a second, and how far a round wave of the same power reaches. Undefined while it is silent. */
+export function toneOf(samples: Float32Array, rate: number): { hertz: number; reach: number } | undefined {
+  let [low, high] = [Infinity, -Infinity];
+  for (let i = Math.max(0, samples.length - Math.round(WAVE * rate)); i < samples.length; i++) [low, high] = [Math.min(low, samples[i]!), Math.max(high, samples[i]!)];
+  const [middle, edge] = [(low + high) / 2, (high - low) * 0.15];
+  if (!(high - low > 2 * LEAST)) return undefined;
+  // Each place where it rises through the middle, the last one first. It lies between two samples.
+  const rises: number[] = [];
+  const few = samples.length - 1 - Math.round(LOOK * rate);
+  let above = false;
+  for (let i = samples.length - 1; i > 0; i--) {
+    if (samples[i]! > middle + edge) above = true;
+    if (!above || samples[i - 1]! > middle || samples[i]! <= middle) continue;
+    // Only what has been well below before is a turn, and not a small wave on top of it.
+    let k = i - 1;
+    while (k > 0 && samples[k]! >= middle - edge && samples[k]! <= middle) k--;
+    if (samples[k]! > middle) continue;
+    rises.push(i - 1 + (middle - samples[i - 1]!) / (samples[i]! - samples[i - 1]!));
+    above = false;
+    const count = rises.length;
+    // Where a melody goes on to another note, the older one does not count any more.
+    if (count > 2 && Math.abs(((rises[count - 2]! - rises[count - 1]!) * (count - 2)) / (rises[0]! - rises[count - 2]!) - 1) > 0.35) {
+      // A noise has no tone at all: all of its turns together are what comes closest.
+      if (count > 3 || rises[count - 1]! < few) {
+        rises.pop();
+        break;
+      }
+    }
+    if (rises[count - 1]! < few && count > 4) break;
+  }
+  const [last, first] = [rises[0], rises.at(-1)!];
+  if (last === undefined || last === first) return undefined;
+  // The voice is long over, and only its last turn is still there.
+  const turn = (last - first) / (rises.length - 1);
+  if (samples.length - last > 2.5 * turn) return undefined;
+  let [sum, squares, n] = [0, 0, 0];
+  for (let i = Math.ceil(first); i < last; i++) [sum, squares, n] = [sum + samples[i]!, squares + samples[i]! ** 2, n + 1];
+  const reach = Math.sqrt(Math.max(0, 2 * (squares / n - (sum / n) ** 2)));
+  return reach > LEAST ? { hertz: rate / turn, reach } : undefined;
+}
+
 /** Times the voltage for each choice of loudness at the pin GAIN: MAX98357A, table "Gain Selection". */
 const gainOf = (volts: number | undefined, supply: number): number => (volts === undefined ? 9 : volts > supply * 0.9 ? 6 : volts < supply * 0.1 ? 12 : volts > supply / 2 ? 3 : 15);
 
@@ -20,7 +63,8 @@ const gainOf = (volts: number | undefined, supply: number): number => (volts ===
 export class I2sAmp extends Device {
   /** The tones of the next moments, each with the second from which on it is heard. */
   private tones: { at: number; hertz: number; volts: number }[] = [];
-  private ear = new Cone(1);
+  /** The last samples, for the tone that they make together. */
+  private wave = new Float32Array(0);
   /** The second up to which there are samples. */
   private until = -Infinity;
   private looked = 0;
@@ -65,21 +109,24 @@ export class I2sAmp extends Device {
       this.until = -Infinity;
     }
     if (at > this.until + QUIET) {
-      this.ear = new Cone(1);
+      this.wave = new Float32Array(0);
       this.looked = at;
     }
     const samples = new Float32Array(left.length);
+    const before = this.wave.length;
+    const all = new Float32Array(before + left.length);
+    all.set(this.wave);
     for (let i = 0; i < left.length; i++) {
       const volts = (plays === 'both' ? (left[i]! + right[i]!) / 2 : (plays === 'left' ? left : right)[i]!) * most;
       samples[i] = Math.max(-1, Math.min(1, volts / supply));
       const now = at + i / rate;
-      this.ear.hear(now, now + 1 / rate, samples[i]!);
+      all[before + i] = samples[i]!;
       if (now - this.looked < LOOK) continue;
-      const tone = this.ear.sound(now);
-      const loud = tone && tone.volume > LEAST;
-      this.tones.push({ at: this.looked, hertz: loud ? (tone.hertz ?? 0) : 0, volts: loud ? tone.volume * supply : 0 });
+      const tone = toneOf(all.subarray(Math.max(0, before + i + 1 - Math.round(TURNS * rate)), before + i + 1), rate);
+      this.tones.push({ at: this.looked, hertz: tone?.hertz ?? 0, volts: (tone?.reach ?? 0) * supply });
       this.looked = now;
     }
+    this.wave = all.slice(Math.max(0, all.length - Math.round(TURNS * rate)));
     this.until = at + left.length / rate;
     this.tape.push({ at, rate, samples });
     while (this.tape.length > 1 && this.tape[0]!.at < this.until - KEEP - 2) this.tape.shift();

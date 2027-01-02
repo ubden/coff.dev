@@ -1,0 +1,340 @@
+{
+ "id": "scores-on-every-phone",
+ "order": 1121,
+ "minutes": 35,
+ "topic": "wireless",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Skor her telefonda",
+  "en": "Scores on every phone"
+ },
+ "summary": {
+  "tr": "Hakem düğmeye basar, sayfayı açık tutan herkesin skoru o anda değişir. Kimse sayfayı yenilemez.",
+  "en": "The referee presses a button and the score changes at once for everybody who has the page open. Nobody reloads anything."
+ },
+ "project": {
+  "format": 1,
+  "name": "Scores on every phone",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "esp",
+    "item": "seeed/xiao-esp32s3",
+    "at": [
+     10.65,
+     14.31
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "red",
+    "item": "generic/push-button-6mm",
+    "at": [
+     37.59,
+     22.99
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "blue",
+    "item": "generic/push-button-6mm",
+    "at": [
+     50.29,
+     22.99
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     60.45,
+     34.74
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 220
+    }
+   },
+   {
+    "uid": "goal",
+    "item": "generic/led-5mm",
+    "at": [
+     69.58,
+     21.8
+    ],
+    "rot": 0,
+    "props": {
+     "color": "green"
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "a5"
+    ],
+    "to": [
+     "bb",
+     "a16"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "b6"
+    ],
+    "to": [
+     "bb",
+     "b21"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "a7"
+    ],
+    "to": [
+     "bb",
+     "a23"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "i5"
+    ],
+    "to": [
+     "bb",
+     "R-5"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "j14"
+    ],
+    "to": [
+     "bb",
+     "R-11"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "j19"
+    ],
+    "to": [
+     "bb",
+     "R-16"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "a28"
+    ],
+    "to": [
+     "bb",
+     "L-24"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "L-1"
+    ],
+    "to": [
+     "bb",
+     "R-1"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "İki takım, iki düğme",
+    "en": "Two teams, two buttons"
+   },
+   "text": {
+    "tr": "Soldaki düğme kırmızıya, sağdaki maviye bir sayı yazar. Yeşil LED her sayıda kısa yanar, böylece hakem bastığının işlendiğini bilir.",
+    "en": "The left button gives a point to red, the right one to blue. The green LED flashes for every point, so the referee knows that it counted."
+   },
+   "pins": [
+    [
+     "red",
+     "1"
+    ],
+    [
+     "blue",
+     "1"
+    ],
+    [
+     "goal",
+     "A"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Kapanmayan cevap",
+    "en": "An answer that never ends"
+   },
+   "text": {
+    "tr": "Sayfa EventSource ile /live adresini bir kez ister. Kart bu cevabı bitirmez: hat açık kalır ve her yeni skor oraya bir satır olarak yazılır. Buna SSE, sunucunun yolladığı olaylar denir.",
+    "en": "The page asks for /live once, with EventSource. The board never ends that answer: the line stays open, and every new score is written into it as one more line. This is called SSE, server-sent events."
+   }
+  },
+  {
+   "title": {
+    "tr": "Geç gelen de bilsin",
+    "en": "Late guests want to know too"
+   },
+   "text": {
+    "tr": "Sayfayı ikinci yarıda açan skoru hemen görmeli. Bu yüzden onConnect yeni gelene o anki skoru ayrıca yollar.",
+    "en": "Somebody who opens the page in the second half wants to see the score at once. So onConnect sends the present score to every newcomer."
+   }
+  },
+  {
+   "title": {
+    "tr": "Hakem ol",
+    "en": "Be the referee"
+   },
+   "text": {
+    "tr": "Telefonu macgunu1 şifresiyle Skor ağına bağla, 192.168.4.1 adresini aç ve düğmelere bas. Bir karta aynı anda dört telefon bağlanabilir; daha çok seyirci için kartı evin modemine bağla.",
+    "en": "Join the network Score with the password matchday1, open 192.168.4.1 and press the buttons. Four phones can join a board at the same time; for more spectators let the board join your router instead."
+   }
+  }
+ ],
+ "code": {
+  "tr": "#include <WiFi.h>\n#include <ESPAsyncWebServer.h>\n\nconst int BUTTONS[] = {D1, D2};             // kırmızı, mavi\nconst int GOAL_PIN = D3;\n\nAsyncWebServer server(80);\nAsyncEventSource live(\"/live\");\nint score[] = {0, 0};\nbool wasPressed[] = {false, false};\n\nconst char PAGE[] = R\"page(<!doctype html><meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width\">\n<h2>Kırmızı : Mavi</h2>\n<h1 id=\"score\" style=\"font-size:30vw\">...</h1>\n<script>\nnew EventSource(\"/live\").onmessage = (e) => { document.getElementById(\"score\").textContent = e.data; };\n</script>)page\";\n\nString scoreText() {\n  return String(score[0]) + \":\" + String(score[1]);\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  for (int pin : BUTTONS) pinMode(pin, INPUT_PULLUP);\n  pinMode(GOAL_PIN, OUTPUT);\n  WiFi.softAP(\"Skor\", \"macgunu1\");\n\n  live.onConnect([](AsyncEventSourceClient *guest) {\n    guest->send(scoreText().c_str());       // yalnız yeni gelene\n  });\n  server.addHandler(&live);\n  server.on(\"/\", HTTP_GET, [](AsyncWebServerRequest *request) { request->send(200, \"text/html\", PAGE); });\n  server.begin();\n}\n\nvoid loop() {\n  for (int team = 0; team < 2; team++) {\n    bool pressed = digitalRead(BUTTONS[team]) == LOW;\n    if (pressed && !wasPressed[team]) {\n      score[team]++;\n      live.send(scoreText().c_str());       // hattı açık olan herkese\n      Serial.println(scoreText());\n      digitalWrite(GOAL_PIN, HIGH);\n      delay(150);\n      digitalWrite(GOAL_PIN, LOW);\n    }\n    wasPressed[team] = pressed;\n  }\n  delay(20);\n}\n",
+  "en": "#include <WiFi.h>\n#include <ESPAsyncWebServer.h>\n\nconst int BUTTONS[] = {D1, D2};             // red, blue\nconst int GOAL_PIN = D3;\n\nAsyncWebServer server(80);\nAsyncEventSource live(\"/live\");\nint score[] = {0, 0};\nbool wasPressed[] = {false, false};\n\nconst char PAGE[] = R\"page(<!doctype html><meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width\">\n<h2>Red : Blue</h2>\n<h1 id=\"score\" style=\"font-size:30vw\">...</h1>\n<script>\nnew EventSource(\"/live\").onmessage = (e) => { document.getElementById(\"score\").textContent = e.data; };\n</script>)page\";\n\nString scoreText() {\n  return String(score[0]) + \":\" + String(score[1]);\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  for (int pin : BUTTONS) pinMode(pin, INPUT_PULLUP);\n  pinMode(GOAL_PIN, OUTPUT);\n  WiFi.softAP(\"Score\", \"matchday1\");\n\n  live.onConnect([](AsyncEventSourceClient *guest) {\n    guest->send(scoreText().c_str());       // only to the newcomer\n  });\n  server.addHandler(&live);\n  server.on(\"/\", HTTP_GET, [](AsyncWebServerRequest *request) { request->send(200, \"text/html\", PAGE); });\n  server.begin();\n}\n\nvoid loop() {\n  for (int team = 0; team < 2; team++) {\n    bool pressed = digitalRead(BUTTONS[team]) == LOW;\n    if (pressed && !wasPressed[team]) {\n      score[team]++;\n      live.send(scoreText().c_str());       // to everybody whose line is open\n      Serial.println(scoreText());\n      digitalWrite(GOAL_PIN, HIGH);\n      delay(150);\n      digitalWrite(GOAL_PIN, LOW);\n    }\n    wasPressed[team] = pressed;\n  }\n  delay(20);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "WebSocket varken SSE neden var?",
+    "en": "Why SSE when there is WebSocket?"
+   },
+   "answer": {
+    "tr": "Burada haber yalnız bir yöne gider: karttan telefona. SSE bunu düz bir HTTP cevabıyla yapar ve hat koparsa tarayıcı kendi kendine yeniden bağlanır. İki taraf da sık konuşacaksa, mesela oyunda, WebSocket daha uygundur.",
+    "en": "Here the news go one way only, from the board to the phone. SSE does that with a plain HTTP answer, and when the line breaks, the browser connects again by itself. When both sides talk a lot, as in a game, WebSocket fits better."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.5,
+   "visit": {
+    "address": "http://192.168.4.1/",
+    "network": "Score",
+    "password": "matchday1"
+   },
+   "page": "Red : Blue"
+  },
+  {
+   "hold": {
+    "red": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "red": {}
+   },
+   "run": 0.3
+  },
+  {
+   "hold": {
+    "blue": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "blue": {}
+   },
+   "run": 0.3
+  },
+  {
+   "hold": {
+    "red": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1,
+   "said": "2:1",
+   "lit": {
+    "goal": true
+   }
+  },
+  {
+   "hold": {
+    "red": {}
+   },
+   "run": 0.4,
+   "lit": {
+    "goal": false
+   }
+  },
+  {
+   "visit": {
+    "address": "http://192.168.4.1/live",
+    "network": "Score",
+    "password": "matchday1"
+   },
+   "run": 0.5,
+   "page": "2:1"
+  },
+  {
+   "hold": {
+    "red": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.3,
+   "said": "3:1",
+   "packets": [
+    "HTTP \"data: 3:1\""
+   ]
+  }
+ ]
+}

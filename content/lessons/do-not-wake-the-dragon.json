@@ -1,0 +1,150 @@
+{
+ "id": "do-not-wake-the-dragon",
+ "order": 1160,
+ "minutes": 20,
+ "topic": "sound",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Ejderhayı uyandırma",
+  "en": "Do not wake the dragon"
+ },
+ "summary": {
+  "tr": "Ejderha hazinenin başında uyuyor. Ona doğru yürü ama ses çıkarma: her gürültü onu biraz kızdırır, sessizlik yavaş yavaş yatıştırır.",
+  "en": "The dragon sleeps beside the treasure. Walk up to it without a sound: every noise makes it a little angrier, and silence calms it down bit by bit."
+ },
+ "project": {
+  "format": 1,
+  "name": "Do not wake the dragon",
+  "items": [
+   {
+    "uid": "board",
+    "item": "bbc/microbit-v2",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": []
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Ejderhayı yerleştir",
+    "en": "Put the dragon down"
+   },
+   "text": {
+    "tr": "Programı yükle, pil kutusunu tak ve kartı odanın öbür ucuna koy. Mikrofon ön yüzde, sağ üstteki işaretin yanındadır. Tel gerekmez.",
+    "en": "Upload the program, plug in the battery pack and put the board at the other end of the room. The microphone is on the front, beside the sign at the top right. No wires are needed."
+   }
+  },
+  {
+   "title": {
+    "tr": "Parmak ucunda yürü",
+    "en": "Walk on tiptoe"
+   },
+   "text": {
+    "tr": "A düğmesine basınca 15 saniyen başlar. Gürültü ışıkları alttan yakar. 25 ışığın hepsi yanarsa ejderha uyanır; süre dolana kadar uyursa elmas senindir. Masada sesi mikrofonun ayarından değiştir.",
+    "en": "Press button A and your 15 seconds begin. Noise fills the display with light from the bottom up. If all 25 are lit the dragon wakes; if it sleeps until the time is up, the diamond is yours. On this desk change the loudness in the settings of the microphone."
+   }
+  },
+  {
+   "title": {
+    "tr": "Delik bir kova",
+    "en": "A bucket with a hole"
+   },
+   "text": {
+    "tr": "Kızgınlık, dibi delik bir kova gibidir. Her 0,2 saniyede gürültü içine noise / 40 kadar doldurur, delikten hep 1 akar. Küçük bir tıkırtı akıp gider, ama uzun süren gürültü kovayı taşırır.",
+    "en": "The anger is like a bucket with a hole. Every 0.2 seconds noise pours in noise / 40, and 1 always runs out. A little clatter drains away, but a noise that goes on makes it overflow."
+   }
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "from microbit import *\nimport music\n\nWALK = 15000                       # yürüyüşün süresi, milisaniye\n\nwhile True:\n    display.show(Image.ASLEEP)\n    if not button_a.was_pressed():\n        continue\n\n    anger = 0\n    start = running_time()\n    while anger < 25 and running_time() - start < WALK:\n        noise = microphone.sound_level()       # 0 ile 255 arası\n        anger = max(0, anger + noise / 40 - 1)\n        for i in range(25):                    # kızgınlık alttan dolar\n            display.set_pixel(i % 5, 4 - i // 5, 9 if i < anger else 0)\n        sleep(200)\n\n    if anger >= 25:\n        print(\"Ejderha uyandı!\")\n        display.show(Image.ANGRY)\n        music.play(music.WAWAWAWAA)\n    else:\n        print(\"Hazine senin!\")\n        display.show(Image.DIAMOND)\n        music.play(music.POWER_UP)\n    sleep(1500)\n",
+  "en": "from microbit import *\nimport music\n\nWALK = 15000                       # length of the walk in milliseconds\n\nwhile True:\n    display.show(Image.ASLEEP)\n    if not button_a.was_pressed():\n        continue\n\n    anger = 0\n    start = running_time()\n    while anger < 25 and running_time() - start < WALK:\n        noise = microphone.sound_level()       # from 0 to 255\n        anger = max(0, anger + noise / 40 - 1)\n        for i in range(25):                    # the anger rises from the bottom\n            display.set_pixel(i % 5, 4 - i // 5, 9 if i < anger else 0)\n        sleep(200)\n\n    if anger >= 25:\n        print(\"The dragon is awake!\")\n        display.show(Image.ANGRY)\n        music.play(music.WAWAWAWAA)\n    else:\n        print(\"The treasure is yours!\")\n        display.show(Image.DIAMOND)\n        music.play(music.POWER_UP)\n    sleep(1500)\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Ejderhayı daha huysuz nasıl yaparsın?",
+    "en": "How do you make the dragon grumpier?"
+   },
+   "answer": {
+    "tr": "40 yerine 20 yaz: her ses iki kat çok kızdırır. Ya da 1 yerine 0.5 yaz: daha yavaş yatışır.",
+    "en": "Write 20 in place of 40, and each sound annoys it twice as much. Or write 0.5 in place of 1, and it calms down more slowly."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "board": {
+     "sense": {
+      "loudness": 5
+     }
+    }
+   },
+   "run": 0.5
+  },
+  {
+   "hold": {
+    "board": {
+     "pressed": [
+      "P5"
+     ],
+     "sense": {
+      "loudness": 5
+     }
+    }
+   },
+   "run": 0.2
+  },
+  {
+   "hold": {
+    "board": {
+     "sense": {
+      "loudness": 70
+     }
+    }
+   },
+   "run": 4,
+   "said": "The dragon is awake"
+  },
+  {
+   "hold": {
+    "board": {
+     "sense": {
+      "loudness": 5
+     }
+    }
+   },
+   "run": 4
+  },
+  {
+   "hold": {
+    "board": {
+     "pressed": [
+      "P5"
+     ],
+     "sense": {
+      "loudness": 5
+     }
+    }
+   },
+   "run": 0.2
+  },
+  {
+   "hold": {
+    "board": {
+     "sense": {
+      "loudness": 5
+     }
+    }
+   },
+   "run": 16,
+   "said": "The treasure is yours"
+  }
+ ]
+}

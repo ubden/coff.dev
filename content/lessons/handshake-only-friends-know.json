@@ -1,0 +1,234 @@
+{
+ "id": "handshake-only-friends-know",
+ "order": 1173,
+ "minutes": 15,
+ "topic": "sensors",
+ "level": "first",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Gizli tokalaşma",
+  "en": "A handshake only friends know"
+ },
+ "summary": {
+  "tr": "Sola eğ, sağa eğ, salla: hareketleri doğru sırada yapan kişiye kalp açılır, bilmeyene açılmaz.",
+  "en": "Tilt left, tilt right, shake: the heart opens for whoever makes the moves in the right order."
+ },
+ "project": {
+  "format": 1,
+  "name": "A handshake only friends know",
+  "items": [
+   {
+    "uid": "board",
+    "item": "bbc/microbit-v2",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": []
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Hareketlerin adı var",
+    "en": "Moves have names"
+   },
+   "text": {
+    "tr": "Kart nasıl tutulduğunu ivme sensöründen anlar ve hareketlere ad verir: \"left\", \"right\", \"shake\" gibi. PICTURES her adın yanına bir resim koyar; orada olmayan hareket sayılmaz.",
+    "en": "The board feels how it is held with its accelerometer and gives the moves names: \"left\", \"right\", \"shake\" and so on. PICTURES puts a picture next to each name, and a move that is not in there does not count."
+   }
+  },
+  {
+   "title": {
+    "tr": "Son üç hareket",
+    "en": "The last three moves"
+   },
+   "text": {
+    "tr": "Her hareket moves listesinin sonuna eklenir. moves[-3:] listenin son üçünü alır. Bu üçü SECRET ile aynıysa kalp açılır; arada yanlış yaptıysan baştan başla, eskiler kendiliğinden geride kalır.",
+    "en": "Each move goes to the end of the list moves. moves[-3:] takes the last three of them. If they are the same as SECRET the heart opens. After a mistake simply start again, the old moves fall behind by themselves."
+   }
+  },
+  {
+   "title": {
+    "tr": "Kendi sırrın",
+    "en": "Your own secret"
+   },
+   "text": {
+    "tr": "Kartı düz tut, sola yatır, sağa yatır, salla. Sonra arkadaşınla yeni bir sıra seç ve SECRET'a yaz. Hareket sayısını değiştirirsen 3 yerine de onu yaz.",
+    "en": "Hold the board level, tilt it left, tilt it right and shake it. Then agree on a new order with your friend and write it into SECRET. If you change how many moves there are, change the 3 as well."
+   }
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "from microbit import *\nimport music\n\nSECRET = [\"left\", \"right\", \"shake\"]\nPICTURES = {\n    \"left\": Image.ARROW_W,\n    \"right\": Image.ARROW_E,\n    \"shake\": Image.DIAMOND,\n}\nmoves = []\n\nwhile True:\n    for move in accelerometer.get_gestures():\n        if move in PICTURES:\n            moves.append(move)\n            display.show(PICTURES[move])\n            print(move)\n\n    if moves[-3:] == SECRET:\n        moves = []\n        sleep(300)\n        display.show(Image.HEART)\n        music.play(music.POWER_UP)\n        sleep(1500)\n        display.clear()\n    sleep(50)\n",
+  "en": "from microbit import *\nimport music\n\nSECRET = [\"left\", \"right\", \"shake\"]\nPICTURES = {\n    \"left\": Image.ARROW_W,\n    \"right\": Image.ARROW_E,\n    \"shake\": Image.DIAMOND,\n}\nmoves = []\n\nwhile True:\n    for move in accelerometer.get_gestures():\n        if move in PICTURES:\n            moves.append(move)\n            display.show(PICTURES[move])\n            print(move)\n\n    if moves[-3:] == SECRET:\n        moves = []\n        sleep(300)\n        display.show(Image.HEART)\n        music.play(music.POWER_UP)\n        sleep(1500)\n        display.clear()\n    sleep(50)\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Üç hareketle kaç farklı sır olur? Dört hareketle?",
+    "en": "How many different secrets can you make with three moves? And with four?"
+   },
+   "answer": {
+    "tr": "Her yerde üç seçenek var: 3 x 3 x 3 = 27. Dört hareketle 81. Meraklı biri 27 sırrı birkaç dakikada dener; uzun sır daha güvenlidir.",
+    "en": "There are three choices for each place: 3 x 3 x 3 = 27. With four moves it is 81. Somebody curious tries 27 in a few minutes, so a longer secret is safer."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "board": {
+     "sense": {
+      "roll": 0
+     }
+    }
+   },
+   "run": 0.4,
+   "lit": {
+    "board.2,2": false
+   },
+   "sounds": {
+    "board": false
+   }
+  },
+  {
+   "hold": {
+    "board": {
+     "sense": {
+      "roll": 60
+     }
+    }
+   },
+   "run": 0.5,
+   "said": "right",
+   "lit": {
+    "board.2,4": true,
+    "board.1,3": true
+   }
+  },
+  {
+   "hold": {
+    "board": {
+     "sense": {
+      "roll": -60
+     }
+    }
+   },
+   "run": 0.5,
+   "said": "left",
+   "lit": {
+    "board.1,1": true,
+    "board.1,3": false
+   }
+  },
+  {
+   "hold": {
+    "board": {
+     "sense": {
+      "roll": 0
+     }
+    }
+   },
+   "run": 0.2
+  },
+  {
+   "hold": {
+    "board": {
+     "sense": {
+      "shaking": 1
+     }
+    }
+   },
+   "run": 0.8,
+   "said": "shake",
+   "sounds": {
+    "board": false
+   },
+   "lit": {
+    "board.1,0": false,
+    "board.0,2": true
+   }
+  },
+  {
+   "hold": {
+    "board": {
+     "sense": {
+      "roll": 0
+     }
+    }
+   },
+   "run": 0.5
+  },
+  {
+   "hold": {
+    "board": {
+     "sense": {
+      "roll": -60
+     }
+    }
+   },
+   "run": 0.5,
+   "said": "left"
+  },
+  {
+   "hold": {
+    "board": {
+     "sense": {
+      "roll": 60
+     }
+    }
+   },
+   "run": 0.5,
+   "said": "right",
+   "sounds": {
+    "board": false
+   }
+  },
+  {
+   "hold": {
+    "board": {
+     "sense": {
+      "roll": 0
+     }
+    }
+   },
+   "run": 0.2
+  },
+  {
+   "hold": {
+    "board": {
+     "sense": {
+      "shaking": 1
+     }
+    }
+   },
+   "run": 1.1,
+   "said": "shake",
+   "lit": {
+    "board.1,0": true,
+    "board.1,4": true,
+    "board.0,2": false
+   }
+  },
+  {
+   "hold": {
+    "board": {
+     "sense": {
+      "roll": 0
+     }
+    }
+   },
+   "run": 3.5,
+   "lit": {
+    "board.1,0": false
+   },
+   "sounds": {
+    "board": false
+   }
+  }
+ ]
+}

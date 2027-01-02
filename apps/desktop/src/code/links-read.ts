@@ -120,6 +120,12 @@ const LIBRARY: [by: RegExp, value: RegExp, Want][] = [
   [/^LedControl/, /^data$/, want('out', [], /^max7219\.data/)],
   [/^LedControl/, /^clock$/, want('out', [], /^max7219\.clock/)],
   [/^LedControl/, /^select$/, want('out', [], /^max7219\.select/)],
+  // Digital sound: `dout` goes to an amplifier, `din` comes from a microphone, and `sd` is either.
+  [/^I2S/, /^(?:bclk|sck)$/, want('out', [], /^i2s-[\w-]+\.clock$/)],
+  [/^I2S/, /^ws$/, want('out', [], /^i2s-[\w-]+\.word$/)],
+  [/^I2S/, /^dout$/, want('out', [], /^i2s-amp\.data$/)],
+  [/^I2S/, /^din$/, want('digital', [], /^i2s-mic\.data$/)],
+  [/^I2S/, /^(?:sd|data)$/, want('digital', [], /^i2s-[\w-]+\.data$/)],
   [/^HX711/, /^data$/, want('digital', [], /^hx711\.data/)],
   [/^HX711/, /^clock$/, want('out', [], /^hx711\.clock/)],
   [/^(?:TwoWire|I2C|SoftI2C)/, /^(?:sda|pin)$/, want('sda', ['sda'])],

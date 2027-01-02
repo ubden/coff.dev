@@ -1,0 +1,245 @@
+{
+ "id": "plant-that-complains",
+ "order": 1171,
+ "minutes": 20,
+ "topic": "sensors",
+ "level": "first",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Söylenen çiçek",
+  "en": "A plant that complains"
+ },
+ "summary": {
+  "tr": "Toprak nemliyken gülümser, kurudukça önce nazikçe, sonra hiç durmadan su ister.",
+  "en": "It smiles while the soil is moist; as it dries the plant asks for water, politely at first and then without a break."
+ },
+ "project": {
+  "format": 1,
+  "name": "A plant that complains",
+  "items": [
+   {
+    "uid": "board",
+    "item": "bbc/microbit-v2",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "soil",
+    "item": "generic/capacitive-soil-moisture-sensor",
+    "at": [
+     64.3,
+     24.5
+    ],
+    "rot": 270
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "soil",
+     "AOUT"
+    ],
+    "to": [
+     "board",
+     "P0"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "soil",
+     "VCC"
+    ],
+    "to": [
+     "board",
+     "3V"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "soil",
+     "GND"
+    ],
+    "to": [
+     "board",
+     "GND"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Üç kablo",
+    "en": "Three wires"
+   },
+   "text": {
+    "tr": "Sensörün VCC ucunu 3V halkasına, GND ucunu GND'ye, AOUT ucunu 0 halkasına bağla. Sensör yaklaşık 5 mA çeker, 3V halkası bunun onlarca katını verebilir. Sensörü yalnız beyaz çizgisine kadar toprağa sok.",
+    "en": "Connect VCC of the sensor to the ring 3V, GND to GND and AOUT to ring 0. The sensor takes about 5 mA, and the 3V ring can give many times that. Push it into the soil only up to its white line."
+   },
+   "pins": [
+    [
+     "soil",
+     "VCC"
+    ],
+    [
+     "soil",
+     "GND"
+    ],
+    [
+     "soil",
+     "AOUT"
+    ],
+    [
+     "board",
+     "3V"
+    ],
+    [
+     "board",
+     "GND"
+    ],
+    [
+     "board",
+     "P0"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Kuruyu ve ıslağı öğret",
+    "en": "Teach it dry and wet"
+   },
+   "text": {
+    "tr": "Kuruyken sayı büyük, ıslakken küçüktür. Seri pencerede sayılara bak: sensör havadayken geleni DRY, su bardağındayken geleni WET yap. scale bundan yüzdeyi bulur.",
+    "en": "The number is large when it is dry and small when it is wet. Look at the numbers in the serial window: write the one in the air into DRY and the one in a glass of water into WET. scale makes percent out of them."
+   },
+   "pins": [
+    [
+     "soil",
+     "AOUT"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Sabrı azalır",
+    "en": "It loses patience"
+   },
+   "text": {
+    "tr": "Yüzde 40'ın altında üzülür ve arada bir su ister, 20'nin altında kızar ve susmaz. speech yazıyı İngilizce gibi okur, \"su\" desin diye ona \"sue\" yazdık. pin=None şart: ses de 0 halkasına gitseydi sensörü rahatsız ederdi.",
+    "en": "Below 40 percent it is sad and asks for water now and then, below 20 it is angry and does not stop. The module speech reads English words with the voice of a robot. pin=None matters here: if the voice also went to ring 0, it would disturb the sensor."
+   },
+   "pins": [
+    [
+     "board",
+     "P0"
+    ]
+   ]
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "from microbit import *\nimport speech\n\nDRY = 900  # sensör havadayken\nWET = 420  # sensör su bardağındayken\n\nwhile True:\n    reading = pin0.read_analog()\n    percent = scale(reading, from_=(DRY, WET), to=(0, 100))\n    print(reading, percent, \"%\")\n    if percent > 40:\n        display.show(Image.HAPPY)\n        sleep(1000)\n    elif percent > 20:\n        display.show(Image.SAD)\n        speech.say(\"sue\", pin=None)\n        sleep(5000)\n    else:\n        display.show(Image.ANGRY)\n        speech.say(\"sue sue\", pin=None)\n        sleep(500)\n",
+  "en": "from microbit import *\nimport speech\n\nDRY = 900  # with the sensor in the air\nWET = 420  # with the sensor in a glass of water\n\nwhile True:\n    reading = pin0.read_analog()\n    percent = scale(reading, from_=(DRY, WET), to=(0, 100))\n    print(reading, percent, \"%\")\n    if percent > 40:\n        display.show(Image.HAPPY)\n        sleep(1000)\n    elif percent > 20:\n        display.show(Image.SAD)\n        speech.say(\"water please\", pin=None)\n        sleep(5000)\n    else:\n        display.show(Image.ANGRY)\n        speech.say(\"water water\", pin=None)\n        sleep(500)\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Çiçeği yeni suladıysan yüzdeye neden hemen güvenmemelisin?",
+    "en": "Why should you not trust the percentage right after watering?"
+   },
+   "answer": {
+    "tr": "Su önce üstte birikir, köklere inmesi dakikalar alır. Sensör ıslak bir yere değiyorsa yüksek, suyun henüz ulaşmadığı bir yerdeyse düşük sayı verir. Yarım saat bekle, sonra bak.",
+    "en": "The water first stays at the top and needs some minutes to reach the roots. Until then the sensor tells too much where it is wet and too little where the water has not arrived. Wait half an hour and look again."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "soil": {
+     "sense": {
+      "moisture": 80
+     }
+    }
+   },
+   "run": 0.5,
+   "lit": {
+    "board.1,1": true,
+    "board.4,1": true,
+    "board.4,0": false
+   },
+   "sounds": {
+    "board": false
+   },
+   "said": [
+    "51",
+    "80 %"
+   ]
+  },
+  {
+   "hold": {
+    "soil": {
+     "sense": {
+      "moisture": 30
+     }
+    }
+   },
+   "run": 1,
+   "lit": {
+    "board.3,1": true,
+    "board.4,0": true,
+    "board.4,1": false
+   },
+   "said": "30 %",
+   "noted": "water please"
+  },
+  {
+   "run": 2,
+   "sounds": {
+    "board": false
+   }
+  },
+  {
+   "hold": {
+    "soil": {
+     "sense": {
+      "moisture": 5
+     }
+    }
+   },
+   "run": 4.5,
+   "lit": {
+    "board.0,0": true,
+    "board.3,0": true
+   },
+   "said": "5 %",
+   "noted": "water water"
+  },
+  {
+   "hold": {
+    "soil": {
+     "sense": {
+      "moisture": 80
+     }
+    }
+   },
+   "run": 2.5,
+   "lit": {
+    "board.0,0": false,
+    "board.4,1": true
+   },
+   "sounds": {
+    "board": false
+   }
+  }
+ ]
+}

@@ -1,0 +1,521 @@
+{
+ "id": "a-number-on-every-parcel",
+ "order": 1117,
+ "minutes": 35,
+ "topic": "wireless",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Her pakette bir numara",
+  "en": "A number on every parcel"
+ },
+ "summary": {
+  "tr": "Kapıdaki kart geçenleri sayar. Cevap gelmezse mesajı yeniden yollar, ama üstündeki numara sayesinde kimse iki kez sayılmaz.",
+  "en": "The board at the door reports everybody who passes. Without an answer it sends again, yet thanks to the number on the message nobody is counted twice."
+ },
+ "project": {
+  "format": 1,
+  "name": "A number on every parcel",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "esp",
+    "item": "seeed/xiao-esp32s3",
+    "at": [
+     10.65,
+     14.31
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "button",
+    "item": "generic/push-button-6mm",
+    "at": [
+     37.59,
+     22.99
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     50.29,
+     34.74
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 220
+    }
+   },
+   {
+    "uid": "sent",
+    "item": "generic/led-5mm",
+    "at": [
+     59.42,
+     21.8
+    ],
+    "rot": 0,
+    "props": {
+     "color": "green"
+    }
+   },
+   {
+    "uid": "count",
+    "item": "generic/tm1637-4-digit",
+    "at": [
+     124,
+     5.15
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "hall",
+    "item": "generic/esp32-c6-supermini",
+    "at": [
+     201,
+     10.915
+    ],
+    "rot": 180,
+    "code": "#include <WiFi.h>\n#include <WiFiUdp.h>\n#include <TM1637Display.h>\n\nconst int DEAF_PIN = 18;\nconst int PORT = 4210;\n\nTM1637Display display(20, 19);              // CLK, DIO\nWiFiUDP post;\nint people = 0;\nint last = 0;                               // number of the last parcel that was counted\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(DEAF_PIN, INPUT);                 // the module brings its own resistor\n  display.setBrightness(3);\n  display.showNumberDec(people);\n  WiFi.softAP(\"Hall\", \"countme88\");\n  post.begin(PORT);\n}\n\nvoid loop() {\n  if (post.parsePacket()) {\n    char text[12] = \"\";\n    post.read(text, sizeof(text) - 1);\n    int number = atoi(text);\n    if (number != last) {\n      last = number;\n      display.showNumberDec(++people);\n    } else {\n      Serial.printf(\"number %d again, I know it\\n\", number);\n    }\n    if (digitalRead(DEAF_PIN) == LOW) {     // held: the answer gets lost\n      post.beginPacket(post.remoteIP(), post.remotePort());\n      post.print(number);\n      post.endPacket();\n    }\n  }\n  delay(2);\n}\n"
+   },
+   {
+    "uid": "deaf",
+    "item": "seeed/grove-button",
+    "at": [
+     145,
+     52.05
+    ],
+    "rot": 270
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "a5"
+    ],
+    "to": [
+     "bb",
+     "a16"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "b6"
+    ],
+    "to": [
+     "bb",
+     "b19"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "i5"
+    ],
+    "to": [
+     "bb",
+     "R-5"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "j14"
+    ],
+    "to": [
+     "bb",
+     "R-11"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a24"
+    ],
+    "to": [
+     "bb",
+     "L-20"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "L-1"
+    ],
+    "to": [
+     "bb",
+     "R-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "hall",
+     "3V3"
+    ],
+    "to": [
+     "count",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "hall",
+     "GND"
+    ],
+    "to": [
+     "count",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "hall",
+     "GPIO20"
+    ],
+    "to": [
+     "count",
+     "CLK"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "hall",
+     "GPIO19"
+    ],
+    "to": [
+     "count",
+     "DIO"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "hall",
+     "3V3"
+    ],
+    "to": [
+     "deaf",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "hall",
+     "GND"
+    ],
+    "to": [
+     "deaf",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "hall",
+     "GPIO18"
+    ],
+    "to": [
+     "deaf",
+     "SIG"
+    ],
+    "color": "orange"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Kapı ve salon",
+    "en": "The door and the hall"
+   },
+   "text": {
+    "tr": "Soldaki kart kapıdadır: düğme bir kişinin geçmesi demektir. Sağdaki kart salondadır, sayıyı gösterir ve kendi ağını açar. Modem gerekmez.",
+    "en": "The board on the left is at the door: a press means that somebody walks in. The board on the right is in the hall, shows the count and opens its own network. No router is needed."
+   },
+   "pins": [
+    [
+     "button",
+     "1"
+    ],
+    [
+     "count",
+     "CLK"
+    ],
+    [
+     "count",
+     "DIO"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Alındı de",
+    "en": "Say that you have got it"
+   },
+   "text": {
+    "tr": "UDP mesajı vardığını kendi söylemez. Bu yüzden salon her mesaja aynı numarayla cevap verir. 300 ms içinde cevap yoksa kapı yeniden yollar.",
+    "en": "A UDP message does not tell whether it has arrived. So the hall answers every message with the same number. Without an answer in 300 ms the door sends again."
+   }
+  },
+  {
+   "title": {
+    "tr": "Kaybolan hangisi?",
+    "en": "Which one got lost?"
+   },
+   "text": {
+    "tr": "Salonun modüldeki düğmesini basılı tut: mesajı alır ama cevap veremez. Kapı bunu bilemez ve aynı mesajı tekrar tekrar yollar. Numara olmasaydı salon aynı kişiyi her seferinde yeniden sayardı.",
+    "en": "Hold the button of the hall: it still gets the message but cannot answer. The door cannot know that and sends the same message again and again. Without the number the hall would count the same person each time."
+   },
+   "pins": [
+    [
+     "deaf",
+     "SIG"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Bırak",
+    "en": "Let go"
+   },
+   "text": {
+    "tr": "Bırakınca cevap gider, yeşil LED yanar. Ekrandaki sayı ise yalnız bir artmıştır. Ağ penceresinde aynı numaralı satırları say.",
+    "en": "Let go: the answer goes out and the green LED comes on. The number on the display has gone up by one only. Count the lines with the same number in the Network window."
+   },
+   "pins": [
+    [
+     "sent",
+     "A"
+    ],
+    [
+     "count",
+     "VCC"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <WiFi.h>\n#include <WiFiUdp.h>\n\nconst int BUTTON_PIN = D1;\nconst int SENT_PIN = D2;\nconst int PORT = 4210;\nconst unsigned long PATIENCE = 300;         // ms\nIPAddress hall(192, 168, 4, 1);\n\nWiFiUDP post;\nint number = 0;\nbool wasPressed = false;\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(BUTTON_PIN, INPUT_PULLUP);\n  pinMode(SENT_PIN, OUTPUT);\n  WiFi.begin(\"Salon\", \"countme88\");\n  while (WiFi.status() != WL_CONNECTED) delay(200);\n  post.begin(PORT);\n  Serial.println(\"hazır\");\n}\n\nint readNumber() {\n  char text[12] = \"\";\n  post.read(text, sizeof(text) - 1);        // parseInt kullansaydık 1 saniye daha beklerdi\n  return atoi(text);\n}\n\nbool answered(int wanted) {\n  unsigned long start = millis();\n  while (millis() - start < PATIENCE) {\n    if (post.parsePacket() && readNumber() == wanted) return true;\n    delay(5);\n  }\n  return false;\n}\n\nvoid report(int parcel) {\n  int tries = 0;\n  do {\n    tries++;\n    post.beginPacket(hall, PORT);\n    post.print(parcel);\n    post.endPacket();\n  } while (!answered(parcel));\n  Serial.printf(\"%d numara vardı, deneme: %d\\n\", parcel, tries);\n}\n\nvoid loop() {\n  bool pressed = digitalRead(BUTTON_PIN) == LOW;\n  if (pressed && !wasPressed) {\n    digitalWrite(SENT_PIN, LOW);\n    report(++number);\n    digitalWrite(SENT_PIN, HIGH);\n  }\n  wasPressed = pressed;\n  delay(20);\n}\n",
+  "en": "#include <WiFi.h>\n#include <WiFiUdp.h>\n\nconst int BUTTON_PIN = D1;\nconst int SENT_PIN = D2;\nconst int PORT = 4210;\nconst unsigned long PATIENCE = 300;         // ms\nIPAddress hall(192, 168, 4, 1);\n\nWiFiUDP post;\nint number = 0;\nbool wasPressed = false;\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(BUTTON_PIN, INPUT_PULLUP);\n  pinMode(SENT_PIN, OUTPUT);\n  WiFi.begin(\"Hall\", \"countme88\");\n  while (WiFi.status() != WL_CONNECTED) delay(200);\n  post.begin(PORT);\n  Serial.println(\"ready\");\n}\n\nint readNumber() {\n  char text[12] = \"\";\n  post.read(text, sizeof(text) - 1);        // parseInt would wait for another second\n  return atoi(text);\n}\n\nbool answered(int wanted) {\n  unsigned long start = millis();\n  while (millis() - start < PATIENCE) {\n    if (post.parsePacket() && readNumber() == wanted) return true;\n    delay(5);\n  }\n  return false;\n}\n\nvoid report(int parcel) {\n  int tries = 0;\n  do {\n    tries++;\n    post.beginPacket(hall, PORT);\n    post.print(parcel);\n    post.endPacket();\n  } while (!answered(parcel));\n  Serial.printf(\"number %d arrived, tries: %d\\n\", parcel, tries);\n}\n\nvoid loop() {\n  bool pressed = digitalRead(BUTTON_PIN) == LOW;\n  if (pressed && !wasPressed) {\n    digitalWrite(SENT_PIN, LOW);\n    report(++number);\n    digitalWrite(SENT_PIN, HIGH);\n  }\n  wasPressed = pressed;\n  delay(20);\n}\n"
+ },
+ "others": {
+  "hall": "#include <WiFi.h>\n#include <WiFiUdp.h>\n#include <TM1637Display.h>\n\nconst int DEAF_PIN = 18;\nconst int PORT = 4210;\n\nTM1637Display display(20, 19);              // CLK, DIO\nWiFiUDP post;\nint people = 0;\nint last = 0;                               // sayılan son mesajın numarası\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(DEAF_PIN, INPUT);                 // modülün kendi direnci var\n  display.setBrightness(3);\n  display.showNumberDec(people);\n  WiFi.softAP(\"Salon\", \"countme88\");\n  post.begin(PORT);\n}\n\nvoid loop() {\n  if (post.parsePacket()) {\n    char text[12] = \"\";\n    post.read(text, sizeof(text) - 1);\n    int number = atoi(text);\n    if (number != last) {\n      last = number;\n      display.showNumberDec(++people);\n    } else {\n      Serial.printf(\"yine %d numara, bunu biliyorum\\n\", number);\n    }\n    if (digitalRead(DEAF_PIN) == LOW) {     // basılıyken cevap kaybolur\n      post.beginPacket(post.remoteIP(), post.remotePort());\n      post.print(number);\n      post.endPacket();\n    }\n  }\n  delay(2);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "TCP de böyle mi yapar?",
+    "en": "Is that how TCP does it?"
+   },
+   "answer": {
+    "tr": "Evet, aynı fikir: her bayta bir numara verir, cevap gelmeyeni yeniden yollar, iki kez geleni atar. Üstelik saymaya rastgele bir sayıdan başlar. Bizim kapımız 1'den başladığı için, yeniden açılınca ilk mesajı eski sanılabilir. Elinde TCP varken bunu kendin yazmazsın.",
+    "en": "Yes, the same idea: it numbers every byte, sends again what nobody confirmed and throws away what came twice. It also starts counting at a random number. Our door starts at 1, so after a restart its first message could be taken for an old one. You would not write this yourself when you can have TCP."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 5,
+   "said": "ready",
+   "lit": {
+    "count.0a": false,
+    "count.0b": false,
+    "count.0c": false,
+    "count.0d": false,
+    "count.0e": false,
+    "count.0f": false,
+    "count.0g": false,
+    "count.1a": false,
+    "count.1b": false,
+    "count.1c": false,
+    "count.1d": false,
+    "count.1e": false,
+    "count.1f": false,
+    "count.1g": false,
+    "count.2a": false,
+    "count.2b": false,
+    "count.2c": false,
+    "count.2d": false,
+    "count.2e": false,
+    "count.2f": false,
+    "count.2g": false,
+    "count.3a": true,
+    "count.3b": true,
+    "count.3c": true,
+    "count.3d": true,
+    "count.3e": true,
+    "count.3f": true,
+    "count.3g": false
+   }
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1,
+   "lit": {
+    "sent": true,
+    "count.0a": false,
+    "count.0b": false,
+    "count.0c": false,
+    "count.0d": false,
+    "count.0e": false,
+    "count.0f": false,
+    "count.0g": false,
+    "count.1a": false,
+    "count.1b": false,
+    "count.1c": false,
+    "count.1d": false,
+    "count.1e": false,
+    "count.1f": false,
+    "count.1g": false,
+    "count.2a": false,
+    "count.2b": false,
+    "count.2c": false,
+    "count.2d": false,
+    "count.2e": false,
+    "count.2f": false,
+    "count.2g": false,
+    "count.3a": false,
+    "count.3b": true,
+    "count.3c": true,
+    "count.3d": false,
+    "count.3e": false,
+    "count.3f": false,
+    "count.3g": false
+   },
+   "said": "number 1 arrived, tries: 1"
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 0.2
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    },
+    "deaf": {
+     "sense": {
+      "touch": 1
+     }
+    }
+   },
+   "run": 1,
+   "lit": {
+    "sent": false,
+    "count.0a": false,
+    "count.0b": false,
+    "count.0c": false,
+    "count.0d": false,
+    "count.0e": false,
+    "count.0f": false,
+    "count.0g": false,
+    "count.1a": false,
+    "count.1b": false,
+    "count.1c": false,
+    "count.1d": false,
+    "count.1e": false,
+    "count.1f": false,
+    "count.1g": false,
+    "count.2a": false,
+    "count.2b": false,
+    "count.2c": false,
+    "count.2d": false,
+    "count.2e": false,
+    "count.2f": false,
+    "count.2g": false,
+    "count.3a": true,
+    "count.3b": true,
+    "count.3c": false,
+    "count.3d": true,
+    "count.3e": true,
+    "count.3f": false,
+    "count.3g": true
+   },
+   "said": "number 2 again, I know it"
+  },
+  {
+   "hold": {
+    "button": {},
+    "deaf": {}
+   },
+   "run": 0.5,
+   "lit": {
+    "sent": true,
+    "count.0a": false,
+    "count.0b": false,
+    "count.0c": false,
+    "count.0d": false,
+    "count.0e": false,
+    "count.0f": false,
+    "count.0g": false,
+    "count.1a": false,
+    "count.1b": false,
+    "count.1c": false,
+    "count.1d": false,
+    "count.1e": false,
+    "count.1f": false,
+    "count.1g": false,
+    "count.2a": false,
+    "count.2b": false,
+    "count.2c": false,
+    "count.2d": false,
+    "count.2e": false,
+    "count.2f": false,
+    "count.2g": false,
+    "count.3a": true,
+    "count.3b": true,
+    "count.3c": false,
+    "count.3d": true,
+    "count.3e": true,
+    "count.3f": false,
+    "count.3g": true
+   },
+   "said": [
+    "number 2 arrived, tries: 5"
+   ]
+  }
+ ]
+}

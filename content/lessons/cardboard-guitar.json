@@ -1,0 +1,224 @@
+{
+ "id": "cardboard-guitar",
+ "order": 1169,
+ "minutes": 25,
+ "topic": "sound",
+ "level": "first",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Kartondan gitar",
+  "en": "A guitar made of cardboard"
+ },
+ "summary": {
+  "tr": "Üç folyo şeridi üç tel olur; dokundukça çalar, A düğmesi akoru değiştirir.",
+  "en": "Three strips of foil become three strings that play when you touch them, and button A changes the chord."
+ },
+ "project": {
+  "format": 1,
+  "name": "A guitar made of cardboard",
+  "items": [
+   {
+    "uid": "board",
+    "item": "bbc/microbit-v2",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": []
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Telleri yapıştır",
+    "en": "Glue the strings"
+   },
+   "text": {
+    "tr": "Kartondan bir gitar kes, üstüne üç ince alüminyum folyo şeridi yapıştır. Şeritler birbirine değmesin. Timsah kablolarla birini 0, birini 1, birini 2 halkasına bağla. Burada, simülatörde halkalara doğrudan dokunabilirsin.",
+    "en": "Cut a guitar out of cardboard and glue three thin strips of kitchen foil on it. They must not touch each other. Connect them to the rings 0, 1 and 2 with crocodile clips. Here in the simulator you can touch the rings themselves."
+   },
+   "pins": [
+    [
+     "board",
+     "P0"
+    ],
+    [
+     "board",
+     "P1"
+    ],
+    [
+     "board",
+     "P2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Tek parmak yeter",
+    "en": "One finger is enough"
+   },
+   "text": {
+    "tr": "CAPACITIVE ayarında halka, parmağının yakınlığını duyar; öteki elinle GND tutman gerekmez. Kart folyonun boş halini program başlarken öğrenir, o sırada tellere dokunma.",
+    "en": "With the setting CAPACITIVE a ring feels that your finger is near, and you need not hold GND with the other hand. The board learns how an untouched strip feels when the program starts, so keep your fingers off at that moment."
+   },
+   "pins": [
+    [
+     "board",
+     "P0"
+    ],
+    [
+     "board",
+     "P1"
+    ],
+    [
+     "board",
+     "P2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Üç akor",
+    "en": "Three chords"
+   },
+   "text": {
+    "tr": "Akor, birlikte güzel duran seslerdir: C akoru do, mi ve sol. A düğmesi sırayla C, F ve G akoruna geçer, harfi ışıklarda durur. Bu üçüyle binlerce şarkıya eşlik edilir.",
+    "en": "A chord is a set of notes that sound good together: C, E and G make the chord C. Button A goes on to F and G, and the letter stands on the lights. Thousands of songs need no more than these three."
+   }
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "from microbit import *\nimport music\n\nSTRINGS = [pin0, pin1, pin2]\nCHORDS = {\n    \"C\": [\"c4\", \"e4\", \"g4\"],\n    \"F\": [\"f4\", \"a4\", \"c5\"],\n    \"G\": [\"g4\", \"b4\", \"d5\"],\n}\nNAMES = [\"C\", \"F\", \"G\"]\n\nfor string in STRINGS:\n    string.set_touch_mode(string.CAPACITIVE)\n\nplace = 0\ndisplay.show(NAMES[place])\n\nwhile True:\n    if button_a.was_pressed():\n        place = (place + 1) % 3\n        display.show(NAMES[place])\n    for i in range(3):\n        if STRINGS[i].was_touched():\n            note = CHORDS[NAMES[place]][i]\n            # pin=None: yalnız hoparlör, 0 halkası tel olarak kalsın\n            music.play(note + \":4\", pin=None, wait=False)\n    sleep(10)\n",
+  "en": "from microbit import *\nimport music\n\nSTRINGS = [pin0, pin1, pin2]\nCHORDS = {\n    \"C\": [\"c4\", \"e4\", \"g4\"],\n    \"F\": [\"f4\", \"a4\", \"c5\"],\n    \"G\": [\"g4\", \"b4\", \"d5\"],\n}\nNAMES = [\"C\", \"F\", \"G\"]\n\nfor string in STRINGS:\n    string.set_touch_mode(string.CAPACITIVE)\n\nplace = 0\ndisplay.show(NAMES[place])\n\nwhile True:\n    if button_a.was_pressed():\n        place = (place + 1) % 3\n        display.show(NAMES[place])\n    for i in range(3):\n        if STRINGS[i].was_touched():\n            note = CHORDS[NAMES[place]][i]\n            # pin=None: only the speaker, ring 0 stays a string\n            music.play(note + \":4\", pin=None, wait=False)\n    sleep(10)\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Folyo şeritleri birbirine değerse ne olur?",
+    "en": "What happens when two strips of foil touch each other?"
+   },
+   "answer": {
+    "tr": "İkisi tek bir büyük folyo olur: birine dokununca iki halka da parmağı duyar. Kart bir anda tek ses çalar, ikinci ses birincisini hemen keser. Böylece iki telden de ince olanın sesi çıkar.",
+    "en": "They become one large piece of foil: a finger on one is felt at both rings. The board plays one note at a time, and the second cuts off the first at once. So both strings sound like the higher one."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.3,
+   "sounds": {
+    "board": false
+   },
+   "shows": {
+    "board": "C"
+   }
+  },
+  {
+   "hold": {
+    "board": {
+     "touched": [
+      "P0"
+     ]
+    }
+   },
+   "run": 0.2,
+   "sounds": {
+    "board": [
+     258,
+     266
+    ]
+   }
+  },
+  {
+   "hold": {
+    "board": {}
+   },
+   "run": 0.6,
+   "sounds": {
+    "board": false
+   }
+  },
+  {
+   "hold": {
+    "board": {
+     "pressed": [
+      "P5"
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "board": {}
+   },
+   "run": 0.1,
+   "shows": {
+    "board": "F"
+   }
+  },
+  {
+   "hold": {
+    "board": {
+     "touched": [
+      "P1"
+     ]
+    }
+   },
+   "run": 0.2,
+   "sounds": {
+    "board": [
+     435,
+     445
+    ]
+   }
+  },
+  {
+   "hold": {
+    "board": {}
+   },
+   "run": 0.6,
+   "sounds": {
+    "board": false
+   }
+  },
+  {
+   "hold": {
+    "board": {
+     "pressed": [
+      "P5"
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "board": {}
+   },
+   "run": 0.1,
+   "shows": {
+    "board": "G"
+   }
+  },
+  {
+   "hold": {
+    "board": {
+     "touched": [
+      "P2"
+     ]
+    }
+   },
+   "run": 0.2,
+   "sounds": {
+    "board": [
+     580,
+     594
+    ]
+   }
+  }
+ ]
+}

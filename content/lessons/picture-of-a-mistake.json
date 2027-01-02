@@ -1,0 +1,130 @@
+{
+ "id": "picture-of-a-mistake",
+ "order": 1189,
+ "minutes": 25,
+ "topic": "displays",
+ "level": "advanced",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Bir hatanın resmi",
+  "en": "The picture of a mistake"
+ },
+ "summary": {
+  "tr": "25 ışık 25 sınamadır: bir fonksiyon 1'den 25'e kadar denenir ve sönük kalan üç ışık hatanın nerede olduğunu söyler.",
+  "en": "25 lights are 25 tests of one function for the numbers 1 to 25, and the three that stay dark tell you where the mistake is."
+ },
+ "project": {
+  "format": 1,
+  "name": "The picture of a mistake",
+  "items": [
+   {
+    "uid": "board",
+    "item": "bbc/microbit-v2",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": []
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Hızlı ama doğru mu?",
+    "en": "Fast, but is it right?"
+   },
+   "text": {
+    "tr": "quick bir sayının asal olup olmadığını az bölmeyle bulur. slow bütün bölenleri tek tek sayar: yavaştır ama yanlış yapması zordur. İkisi aynı yanıtı verirse o sayının ışığı yanar.",
+    "en": "quick finds out with few divisions whether a number is prime. slow counts every divisor one by one: it takes longer, but it is hard to get wrong. If both give the same answer the light of that number comes on."
+   }
+  },
+  {
+   "title": {
+    "tr": "Karanlık üç ışık",
+    "en": "Three dark lights"
+   },
+   "text": {
+    "tr": "A'ya bas ve say: ilk sıra 1 ile 5, ikinci sıra 6 ile 10 arasıdır. Karanlık olanlar 4, 9 ve 25. Ortak yanları ne? 2 x 2, 3 x 3, 5 x 5: hepsi bir asal sayının karesi.",
+    "en": "Press A and count: the first row is 1 to 5, the second 6 to 10. The dark ones are 4, 9 and 25. What do they have in common? 2 x 2, 3 x 3, 5 x 5: each is the square of a prime."
+   }
+  },
+  {
+   "title": {
+    "tr": "Düzelt ve yeniden sına",
+    "en": "Mend it and test again"
+   },
+   "text": {
+    "tr": "quick döngüsü karekökten hemen önce durur, çünkü < yazılmış. mended'de <= var. B onu sınar: 25 ışık da yanar. Sınamaları saklarsan, yarın yeni bir hata yaptığında hemen görürsün.",
+    "en": "The loop of quick stops just before the square root because of a <. mended has <= instead. B tests it, and all 25 lights come on. Keep your tests: if you break something tomorrow, you will see it at once."
+   }
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "from microbit import *\n\n\ndef quick(n):\n    d = 2\n    while d * d < n:\n        if n % d == 0:\n            return False\n        d += 1\n    return n > 1\n\n\ndef mended(n):\n    d = 2\n    while d * d <= n:\n        if n % d == 0:\n            return False\n        d += 1\n    return n > 1\n\n\ndef slow(n):\n    divisors = [d for d in range(1, n + 1) if n % d == 0]\n    return len(divisors) == 2\n\n\ndef test(function):\n    display.clear()\n    wrong = []\n    for n in range(1, 26):\n        if function(n) == slow(n):\n            display.set_pixel((n - 1) % 5, (n - 1) // 5, 9)\n        else:\n            wrong.append(n)\n        sleep(40)\n    print(\"yanlış:\", wrong)\n\n\nwhile True:\n    if button_a.was_pressed():\n        test(quick)\n    if button_b.was_pressed():\n        test(mended)\n    sleep(20)\n",
+  "en": "from microbit import *\n\n\ndef quick(n):\n    d = 2\n    while d * d < n:\n        if n % d == 0:\n            return False\n        d += 1\n    return n > 1\n\n\ndef mended(n):\n    d = 2\n    while d * d <= n:\n        if n % d == 0:\n            return False\n        d += 1\n    return n > 1\n\n\ndef slow(n):\n    divisors = [d for d in range(1, n + 1) if n % d == 0]\n    return len(divisors) == 2\n\n\ndef test(function):\n    display.clear()\n    wrong = []\n    for n in range(1, 26):\n        if function(n) == slow(n):\n            display.set_pixel((n - 1) % 5, (n - 1) // 5, 9)\n        else:\n            wrong.append(n)\n        sleep(40)\n    print(\"wrong:\", wrong)\n\n\nwhile True:\n    if button_a.was_pressed():\n        test(quick)\n    if button_b.was_pressed():\n        test(mended)\n    sleep(20)\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "25 sınama geçti. Fonksiyon bütün sayılar için doğru mu?",
+    "en": "All 25 tests have passed. Is the function right for every number?"
+   },
+   "answer": {
+    "tr": "Kesin değil. Sınamalar hatanın varlığını gösterir, yokluğunu kanıtlamaz. Ama iyi seçilmiş sayılar, yani 1, kareler ve büyük bir asal, çoğu hatayı yakalar.",
+    "en": "Not for certain. Tests can show that there is a mistake, but they cannot prove that there is none. Still, well chosen numbers such as 1, squares and a large prime catch most mistakes."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.3,
+   "lit": {
+    "board.0,0": false,
+    "board.4,4": false
+   }
+  },
+  {
+   "hold": {
+    "board": {
+     "pressed": [
+      "P5"
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "board": {}
+   },
+   "run": 1.5,
+   "said": "wrong: [4, 9, 25]",
+   "shows": {
+    "board": "99909:99909:99999:99999:99990"
+   }
+  },
+  {
+   "hold": {
+    "board": {
+     "pressed": [
+      "P11"
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "board": {}
+   },
+   "run": 1.5,
+   "said": "wrong: []",
+   "shows": {
+    "board": "99999:99999:99999:99999:99999"
+   }
+  }
+ ]
+}

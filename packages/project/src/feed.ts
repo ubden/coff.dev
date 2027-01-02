@@ -51,11 +51,14 @@ function behind(project: Project, items: Items, uid: string, asked: Set<string>)
           // One board feeds another only over an input of that one: two outputs side by side say nothing.
           if (item.kind === 'board' && pin.kind !== 'supply') continue;
           if (!found.some((f) => f.uid === placed.uid && f.pin === pin.id)) found.push({ uid: placed.uid, pin: pin.id });
-        } else if (item.contacts || (item.pins.length === 2 && !givesPower(item)))
-          for (const other of item.pins) {
-            const next = other !== p && nets.of(placed.uid, other.id);
+        } else {
+          // Through a switch or a relay only what its contact touches, not the supply of its coil. Parts with two legs let it through as they are.
+          const others = item.contacts ? item.contacts.flatMap(([a, b]) => (a === p.id ? [b] : b === p.id ? [a] : [])) : item.pins.length === 2 && !givesPower(item) ? item.pins.filter((o) => o !== p).map((o) => o.id) : [];
+          for (const other of others) {
+            const next = nets.of(placed.uid, other);
             if (next) seen.add(next);
           }
+        }
       }
     }
   }

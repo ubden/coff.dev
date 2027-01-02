@@ -1,0 +1,252 @@
+{
+ "id": "never-without-your-bag",
+ "order": 1131,
+ "minutes": 35,
+ "topic": "wireless",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Çantanı unutma",
+  "en": "Never without your bag"
+ },
+ "summary": {
+  "tr": "Çantadaki kart sessizce seslenir. Cebindeki kart onu 10 saniye duymazsa öter: çantan geride kaldı.",
+  "en": "The board in your bag calls out quietly. If the board in your pocket does not hear it for 10 seconds, it beeps: your bag stayed behind."
+ },
+ "project": {
+  "format": 1,
+  "name": "Never without your bag",
+  "items": [
+   {
+    "uid": "pocket",
+    "item": "seeed/xiao-esp32s3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "buzzer",
+    "item": "seeed/grove-buzzer",
+    "at": [
+     45.78,
+     1.47
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bag",
+    "item": "dfrobot/beetle-esp32-c3",
+    "at": [
+     114.98,
+     -1.78
+    ],
+    "rot": 0,
+    "code": "import asyncio\nimport aioble\n\n\nasync def main():\n    while True:\n        # calls once a second; nobody may connect\n        await aioble.advertise(1_000_000, name='My bag', connectable=False, timeout_ms=60_000)\n\n\nasyncio.run(main())\n",
+    "language": "python"
+   },
+   {
+    "uid": "cell",
+    "item": "generic/battery-holder-18650",
+    "at": [
+     93.38,
+     -61.78
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "pocket",
+     "5V"
+    ],
+    "to": [
+     "buzzer",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "pocket",
+     "GND"
+    ],
+    "to": [
+     "buzzer",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "pocket",
+     "D10"
+    ],
+    "to": [
+     "buzzer",
+     "SIG"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "cell",
+     "+"
+    ],
+    "to": [
+     "bag",
+     "BAT"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "cell",
+     "-"
+    ],
+    "to": [
+     "bag",
+     "GND_2"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Cep ve çanta",
+    "en": "Pocket and bag"
+   },
+   "text": {
+    "tr": "Buzzer'lı kart cebindedir, pilli kart çantada. Koruma devreli bir 18650 kullan; artı ile eksi karışırsa kart yanar. İkisi birbirine bağlanmaz: çantadaki yalnız seslenir, cepteki yalnız dinler.",
+    "en": "The board with the buzzer is in your pocket, the one with the battery in the bag. Use an 18650 with a protection circuit; if plus and minus are swapped, the board burns. They never connect: the one in the bag only calls, the one in your pocket only listens."
+   },
+   "pins": [
+    [
+     "buzzer",
+     "SIG"
+    ],
+    [
+     "cell",
+     "+"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Sessizlik de haberdir",
+    "en": "Silence is news too"
+   },
+   "text": {
+    "tr": "Çanta \"gidiyorum\" diyemez, yalnız duyulmaz olur. Bu yüzden kart her duyuşta saati kaydeder ve \"en son ne zaman?\" diye sorar.",
+    "en": "The bag cannot say \"I am leaving\"; it just falls silent. So the board notes the time at every call and keeps asking \"when did I last hear it?\""
+   }
+  },
+  {
+   "title": {
+    "tr": "Neden 10 saniye?",
+    "en": "Why 10 seconds?"
+   },
+   "text": {
+    "tr": "Çanta saniyede bir seslenir. Bir ses başka telsizlere karışıp kaybolabilir, üçü beşi bile. On tanesinin birden kaybolması neredeyse olmaz: kısa süre boş yere öttürür, uzun süre geç haber verir.",
+    "en": "The bag calls once a second. One call can get lost among other radios, even three or four. Ten in a row hardly ever do: a short time gives false alarms, a long one warns you too late."
+   }
+  },
+  {
+   "title": {
+    "tr": "Uzaklaş",
+    "en": "Walk away"
+   },
+   "text": {
+    "tr": "Çantadaki kartı durdur ya da çantadan 40 metre uzaklaş. Seri ekran çantayı bulunca sinyalin gücünü de yazar: -50 yanında, -90 uzakta demektir.",
+    "en": "Stop the board in the bag, or walk 40 metres away from it. When the bag is found, the serial monitor also shows the strength of its signal: -50 is right beside you, -90 is far away."
+   }
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "import asyncio\nimport aioble\nfrom machine import Pin\nfrom time import ticks_diff, ticks_ms\n\nNAME = 'Cantam'\nPATIENCE = 10_000                           # ms\nbuzzer = Pin(9, Pin.OUT, value=0)\nlast_heard = None\n\n\nasync def listen():\n    global last_heard\n    # 0: sonsuza kadar; active: adını da sor\n    # window = interval: hiç ara vermeden dinle\n    async with aioble.scan(0, interval_us=100_000, window_us=100_000, active=True) as calls:\n        async for call in calls:\n            if call.name() != NAME:\n                continue\n            if last_heard is None or ticks_diff(ticks_ms(), last_heard) > PATIENCE:\n                print('çanta burada', call.rssi)\n            last_heard = ticks_ms()\n\n\nasync def watch():\n    told = False\n    while True:\n        await asyncio.sleep_ms(200)\n        if last_heard is None:\n            continue                        # henüz hiç görmedim, ötme\n        away = ticks_diff(ticks_ms(), last_heard) > PATIENCE\n        if away and not told:\n            print('çantan geride kaldı')\n        told = away\n        if away:\n            buzzer.on()\n            await asyncio.sleep_ms(200)\n            buzzer.off()\n\n\nasync def main():\n    await asyncio.gather(listen(), watch())\n\n\nasyncio.run(main())\n",
+  "en": "import asyncio\nimport aioble\nfrom machine import Pin\nfrom time import ticks_diff, ticks_ms\n\nNAME = 'My bag'\nPATIENCE = 10_000                           # ms\nbuzzer = Pin(9, Pin.OUT, value=0)\nlast_heard = None\n\n\nasync def listen():\n    global last_heard\n    # 0: for ever; active: ask for the name as well\n    # window = interval: listen without a break\n    async with aioble.scan(0, interval_us=100_000, window_us=100_000, active=True) as calls:\n        async for call in calls:\n            if call.name() != NAME:\n                continue\n            if last_heard is None or ticks_diff(ticks_ms(), last_heard) > PATIENCE:\n                print('the bag is here', call.rssi)\n            last_heard = ticks_ms()\n\n\nasync def watch():\n    told = False\n    while True:\n        await asyncio.sleep_ms(200)\n        if last_heard is None:\n            continue                        # never seen it yet, so keep quiet\n        away = ticks_diff(ticks_ms(), last_heard) > PATIENCE\n        if away and not told:\n            print('your bag stayed behind')\n        told = away\n        if away:\n            buzzer.on()\n            await asyncio.sleep_ms(200)\n            buzzer.off()\n\n\nasync def main():\n    await asyncio.gather(listen(), watch())\n\n\nasyncio.run(main())\n"
+ },
+ "others": {
+  "bag": "import asyncio\nimport aioble\n\n\nasync def main():\n    while True:\n        # saniyede bir seslenir, kimse bağlanamaz\n        await aioble.advertise(1_000_000, name='Cantam', connectable=False, timeout_ms=60_000)\n\n\nasyncio.run(main())\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Çantadaki pil ne kadar dayanır?",
+    "en": "How long does the battery in the bag last?"
+   },
+   "answer": {
+    "tr": "Bu programla 30 saat kadar, çünkü çip iki sesleniş arasında uyanık bekler ve hep 85 mA çeker. Mağazadaki etiketler aynı işi küçücük bir düğme pille bir yıl yapar: bir an uyanıp sonra derin uyurlar. Bağıran termometre örneği bunu gösterir.",
+    "en": "About 30 hours with this program, because the chip stays awake between two calls and takes 85 mA all the time. The tags from the shop do the same for a year on a tiny button cell: they wake up for a moment and sleep deeply in between. The thermometer that shouts shows how."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 3.5,
+   "said": "the bag is here",
+   "sounds": {
+    "buzzer": false
+   }
+  },
+  {
+   "hold": {
+    "bag": {
+     "stopped": true
+    }
+   },
+   "run": 5,
+   "unsaid": "stayed behind",
+   "sounds": {
+    "buzzer": false
+   }
+  },
+  {
+   "run": 7,
+   "until": [
+    "your bag stayed behind"
+   ]
+  },
+  {
+   "run": 0.1,
+   "sounds": {
+    "buzzer": [
+     500,
+     6000
+    ]
+   }
+  },
+  {
+   "hold": {
+    "bag": {}
+   },
+   "run": 3.5,
+   "said": "the bag is here",
+   "sounds": {
+    "buzzer": false
+   }
+  },
+  {
+   "run": 11,
+   "unsaid": "stayed behind",
+   "sounds": {
+    "buzzer": false
+   },
+   "lasts": {
+    "cell": [
+     28,
+     40
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,320 @@
+{
+ "id": "lock-for-one-note",
+ "order": 1158,
+ "minutes": 40,
+ "topic": "sound",
+ "level": "advanced",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Tek notaya açılan kilit",
+  "en": "The lock for one note"
+ },
+ "summary": {
+  "tr": "Kilit yalnız seçtiğin notayı duyunca açılır; başka sesler ne kadar gür olursa olsun kapalı kalır. Bunu birkaç toplama ve çarpma yapar.",
+  "en": "The lock opens only when it hears the note you chose; other sounds may be as loud as they like. A few additions and multiplications do it."
+ },
+ "project": {
+  "format": 1,
+  "name": "The lock for one note",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "esp",
+    "item": "generic/esp32-s3-supermini",
+    "at": [
+     7.815,
+     13.075
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "mic",
+    "item": "generic/inmp441-module",
+    "at": [
+     38.81,
+     20.15
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     57.91,
+     34.74
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 220
+    }
+   },
+   {
+    "uid": "open",
+    "item": "generic/led-5mm",
+    "at": [
+     67.04,
+     19.26
+    ],
+    "rot": 0,
+    "props": {
+     "color": "green"
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "i3"
+    ],
+    "to": [
+     "bb",
+     "R-2"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "i4"
+    ],
+    "to": [
+     "bb",
+     "R+3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "L-25"
+    ],
+    "to": [
+     "bb",
+     "R-25"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "j16"
+    ],
+    "to": [
+     "bb",
+     "R-14"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "j17"
+    ],
+    "to": [
+     "bb",
+     "R+15"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "a16"
+    ],
+    "to": [
+     "bb",
+     "L-14"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "a27"
+    ],
+    "to": [
+     "bb",
+     "L-22"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "a8"
+    ],
+    "to": [
+     "bb",
+     "a17"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "b7"
+    ],
+    "to": [
+     "bb",
+     "b18"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "i7"
+    ],
+    "to": [
+     "bb",
+     "i18"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "a10"
+    ],
+    "to": [
+     "bb",
+     "a22"
+    ],
+    "color": "orange"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Bağla",
+    "en": "Wire it up"
+   },
+   "text": {
+    "tr": "Mikrofonun üç sinyal teli GPIO4, 5 ve 11'e gider. GPIO7'deki yeşil LED kilidin dilidir: yanınca kapı açıktır.",
+    "en": "The three signal wires of the microphone go to GPIO4, 5 and 11. The green LED on GPIO7 plays the bolt: when it is lit, the door is open."
+   },
+   "pins": [
+    [
+     "mic",
+     "SCK"
+    ],
+    [
+     "mic",
+     "WS"
+    ],
+    [
+     "mic",
+     "SD"
+    ],
+    [
+     "esp",
+     "GPIO7"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Notayı çal",
+    "en": "Play the note"
+   },
+   "text": {
+    "tr": "Telefonuna bir ton üreteci kur, 500 Hz çal: kilit açılır. Konuş, çırp, bağır: açılmaz. Masadaki mikrofon hep 500 Hz duyar; seri monitöre 600 yazıp gönderince kilit aynı sese kapanır.",
+    "en": "Get a tone generator for your phone and play 500 Hz: the lock opens. Talk, clap, shout: it stays shut. The microphone on this desk always hears 500 Hz; type 600 into the serial monitor, and the lock closes to the very same sound."
+   }
+  },
+  {
+   "title": {
+    "tr": "Salıncak gibi",
+    "en": "Like a swing"
+   },
+   "text": {
+    "tr": "Salıncağı kendi ritminde itersen yükseldikçe yükselir, başka ritimde itişler birbirini götürür. Programda rhythm salıncağın ritmidir, sesin her sayısı küçük bir itiştir. 1600 itişten sonra salıncak ne kadar yükseldiyse ses o kadar o notadır.",
+    "en": "Push a swing in its own rhythm and it goes higher and higher; in another rhythm the pushes cancel out. In the program rhythm is the rhythm of the swing, and each number of the sound is a small push. How high it swings after 1600 pushes tells how much of the note there is."
+   }
+  },
+  {
+   "title": {
+    "tr": "Gürlük önemli değil",
+    "en": "Loudness does not count"
+   },
+   "text": {
+    "tr": "Sonuç, bütün sesin gücüne bölünür ve yüzde olur. Böylece fısıldanan doğru nota kilidi açar, bağırılan yanlış nota açmaz. Bu hesabın adı Goertzel'dir; her örnekte bir çarpma, iki toplama ister.",
+    "en": "The result is divided by the power of the whole sound and becomes a percentage. So the right note in a whisper opens the lock, and the wrong one shouted does not. The sum is named after Goertzel; it takes one multiplication and two additions for each sample."
+   }
+  }
+ ],
+ "code": {
+  "tr": "#include <ESP_I2S.h>\n\nconst int RATE = 16000, COUNT = 1600;       // saniyenin onda biri\nconst int LOCK = 7;\n\nI2SClass ear;\nint32_t samples[COUNT];\nfloat note = 500;                           // Hz\n\nfloat share() {                             // sesin yüzde kaçı bu nota?\n  float rhythm = 2 * cosf(2 * PI * note / RATE);\n  float now = 0, before = 0, all = 0;\n  for (int32_t sample : samples) {\n    float push = sample / 2147483648.0f;\n    float next = push + rhythm * now - before;      // salıncağı it\n    before = now;\n    now = next;\n    all += push * push;\n  }\n  float swing = now * now + before * before - rhythm * now * before;\n  return 200 * swing / (COUNT * all + 1e-9f);\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(LOCK, OUTPUT);\n  ear.setPins(4, 5, -1, 11);                // SCK, WS, -, SD\n  ear.begin(I2S_MODE_STD, RATE, I2S_DATA_BIT_WIDTH_32BIT, I2S_SLOT_MODE_MONO, I2S_STD_SLOT_LEFT);\n}\n\nvoid loop() {\n  if (Serial.available()) {\n    float typed = Serial.readStringUntil('\\n').toFloat();\n    if (typed > 0) note = typed;\n  }\n  ear.readBytes((char *)samples, sizeof(samples));\n  float percent = share();\n  digitalWrite(LOCK, percent > 60);\n  Serial.printf(\"%.0f Hz: %%%.0f\\n\", note, percent);\n}\n",
+  "en": "#include <ESP_I2S.h>\n\nconst int RATE = 16000, COUNT = 1600;       // a tenth of a second\nconst int LOCK = 7;\n\nI2SClass ear;\nint32_t samples[COUNT];\nfloat note = 500;                           // Hz\n\nfloat share() {                             // how much of the sound is this note, in percent?\n  float rhythm = 2 * cosf(2 * PI * note / RATE);\n  float now = 0, before = 0, all = 0;\n  for (int32_t sample : samples) {\n    float push = sample / 2147483648.0f;\n    float next = push + rhythm * now - before;      // push the swing\n    before = now;\n    now = next;\n    all += push * push;\n  }\n  float swing = now * now + before * before - rhythm * now * before;\n  return 200 * swing / (COUNT * all + 1e-9f);\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(LOCK, OUTPUT);\n  ear.setPins(4, 5, -1, 11);                // SCK, WS, -, SD\n  ear.begin(I2S_MODE_STD, RATE, I2S_DATA_BIT_WIDTH_32BIT, I2S_SLOT_MODE_MONO, I2S_STD_SLOT_LEFT);\n}\n\nvoid loop() {\n  if (Serial.available()) {\n    float typed = Serial.readStringUntil('\\n').toFloat();\n    if (typed > 0) note = typed;\n  }\n  ear.readBytes((char *)samples, sizeof(samples));\n  float percent = share();\n  digitalWrite(LOCK, percent > 60);\n  Serial.printf(\"%.0f Hz: %.0f %%\\n\", note, percent);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Kilit 500 ile 505 Hz'i ayırt eder mi?",
+    "en": "Can the lock tell 500 from 505 Hz?"
+   },
+   "answer": {
+    "tr": "Hayır. Saniyenin onda birini dinleyen program 10 Hz'e kadar olan farkları karıştırır. Bir saniye dinlerse 1 Hz'i bile ayırır ama daha geç açılır.",
+    "en": "No. A program that listens for a tenth of a second mixes up tones less than about 10 Hz apart. If it listens for a whole second it can tell 1 Hz, but it opens later."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "mic": {
+     "sense": {
+      "loudness": 0
+     }
+    }
+   },
+   "run": 0.5,
+   "lit": {
+    "open": false
+   }
+  },
+  {
+   "hold": {
+    "mic": {
+     "sense": {
+      "loudness": 60
+     }
+    }
+   },
+   "run": 0.6,
+   "said": "500 Hz: 100 %",
+   "lit": {
+    "open": true
+   }
+  },
+  {
+   "send": "600",
+   "run": 0.6,
+   "said": "600 Hz: 0 %",
+   "lit": {
+    "open": false
+   }
+  }
+ ]
+}

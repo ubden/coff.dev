@@ -1,0 +1,756 @@
+{
+ "id": "what-the-warmth-costs",
+ "order": 1211,
+ "minutes": 50,
+ "topic": "power",
+ "level": "advanced",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Sıcaklığın faturası",
+  "en": "What the warmth costs"
+ },
+ "summary": {
+  "tr": "Termostat ısıtıcının çektiği enerjiyi sayar ve seçtiğin sıcaklığın ayda kaça geldiğini gösterir.",
+  "en": "The thermostat counts the energy of its heater and shows what the temperature you chose costs in a month."
+ },
+ "project": {
+  "format": 1,
+  "name": "What the warmth costs",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-830",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "pico",
+    "item": "raspberry-pi/pico-w",
+    "at": [
+     16.79,
+     1.15
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "knob",
+    "item": "generic/potentiometer",
+    "at": [
+     59.07,
+     17.81
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 10000
+    }
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     66.71,
+     14.57
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 4700
+    }
+   },
+   {
+    "uid": "h1",
+    "item": "generic/resistor",
+    "at": [
+     117.51,
+     37.43
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 120
+    }
+   },
+   {
+    "uid": "h2",
+    "item": "generic/resistor",
+    "at": [
+     117.51,
+     32.35
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 120
+    }
+   },
+   {
+    "uid": "screen",
+    "item": "generic/ssd1306-128x64-i2c",
+    "at": [
+     16.9,
+     -51.8
+    ],
+    "rot": 180
+   },
+   {
+    "uid": "probe",
+    "item": "generic/ds18b20-probe",
+    "at": [
+     59.47,
+     -136
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "meter",
+    "item": "generic/ina219-module",
+    "at": [
+     97.85,
+     -46
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "relay",
+    "item": "generic/relay-module-5v-1",
+    "at": [
+     177.2,
+     16.2
+    ],
+    "rot": 90
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "j5"
+    ],
+    "to": [
+     "bb",
+     "R+3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "a3"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "R+18"
+    ],
+    "to": [
+     "bb",
+     "L+18"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "j3"
+    ],
+    "to": [
+     "bb",
+     "R-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "L+25"
+    ],
+    "to": [
+     "bb",
+     "L+26"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "L-25"
+    ],
+    "to": [
+     "bb",
+     "L-26"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "R+25"
+    ],
+    "to": [
+     "bb",
+     "R+26"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "R-25"
+    ],
+    "to": [
+     "bb",
+     "R-26"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "a26"
+    ],
+    "to": [
+     "bb",
+     "L+21"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "a24"
+    ],
+    "to": [
+     "bb",
+     "L-19"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "d25"
+    ],
+    "to": [
+     "bb",
+     "d22"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "e22"
+    ],
+    "to": [
+     "bb",
+     "f22"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "i10"
+    ],
+    "to": [
+     "bb",
+     "i22"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "j17"
+    ],
+    "to": [
+     "probe",
+     "DQ"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "probe",
+     "DQ"
+    ],
+    "to": [
+     "bb",
+     "j30"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "bb",
+     "j26"
+    ],
+    "to": [
+     "bb",
+     "R+21"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "probe",
+     "VDD"
+    ],
+    "to": [
+     "bb",
+     "R+20"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w18",
+    "from": [
+     "probe",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "R-24"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w19",
+    "from": [
+     "bb",
+     "j15"
+    ],
+    "to": [
+     "screen",
+     "SDA"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w20",
+    "from": [
+     "bb",
+     "i14"
+    ],
+    "to": [
+     "screen",
+     "SCL"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w21",
+    "from": [
+     "screen",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "R+11"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w22",
+    "from": [
+     "screen",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "R-12"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w23",
+    "from": [
+     "bb",
+     "i15"
+    ],
+    "to": [
+     "meter",
+     "SDA"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w24",
+    "from": [
+     "bb",
+     "j14"
+    ],
+    "to": [
+     "meter",
+     "SCL"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w25",
+    "from": [
+     "meter",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "R+32"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w26",
+    "from": [
+     "meter",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "R-33"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w27",
+    "from": [
+     "bb",
+     "b20"
+    ],
+    "to": [
+     "relay",
+     "IN"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w28",
+    "from": [
+     "bb",
+     "j1"
+    ],
+    "to": [
+     "relay",
+     "DC+"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w29",
+    "from": [
+     "relay",
+     "DC-"
+    ],
+    "to": [
+     "bb",
+     "R-50"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w30",
+    "from": [
+     "bb",
+     "i1"
+    ],
+    "to": [
+     "meter",
+     "VIN+2"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w31",
+    "from": [
+     "meter",
+     "VIN-2"
+    ],
+    "to": [
+     "relay",
+     "COM"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w32",
+    "from": [
+     "relay",
+     "NO"
+    ],
+    "to": [
+     "bb",
+     "a46"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w33",
+    "from": [
+     "bb",
+     "a50"
+    ],
+    "to": [
+     "bb",
+     "L-41"
+    ],
+    "color": "black"
+   }
+  ],
+  "scene": {
+   "place": "house",
+   "jobs": {
+    "heater": {
+     "uid": "relay"
+    }
+   }
+  }
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Küçük bir ısıtıcı",
+    "en": "A small heater"
+   },
+   "text": {
+    "tr": "Yan yana iki 120 Ω direnç 60 Ω eder; 5 V'ta 83 mA geçer ve 0,4 W ısı çıkar. Tek bir küçük direnç en çok 0,25 W taşır, bu yüzden iki tanedir; yine de ısınırlar, dokunma. Gerçek bir radyatör 1000 ya da 2000 W ister, ama hesabı aynıdır.",
+    "en": "Two 120 Ω resistors side by side make 60 Ω; 83 mA flow at 5 V and turn into 0.4 W of heat. A single small resistor stands 0.25 W at most, so there are two; they still get hot, do not touch them. A real radiator needs 1000 or 2000 W, but the sums are the same."
+   },
+   "pins": [
+    [
+     "h1",
+     "1"
+    ],
+    [
+     "h1",
+     "2"
+    ],
+    [
+     "h2",
+     "1"
+    ],
+    [
+     "h2",
+     "2"
+    ],
+    [
+     "relay",
+     "NO"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Gücü ölç, tahmin etme",
+    "en": "Measure the power, do not guess"
+   },
+   "text": {
+    "tr": "INA219 ısıtıcının yoluna girer. İçindeki 0,1 Ω'un üstündeki küçük gerilimden akımı bulur, çıkıştaki gerilimle çarpınca güç çıkar. Röle kapalıyken ikisi de ölçülür: 0 W.",
+    "en": "The INA219 sits in the way of the heater. It finds the current from the tiny voltage across its 0.1 Ω; times the voltage at its output that gives the power. While the relay is off it measures 0 W."
+   },
+   "pins": [
+    [
+     "meter",
+     "VIN+"
+    ],
+    [
+     "meter",
+     "VIN-"
+    ],
+    [
+     "relay",
+     "COM"
+    ],
+    [
+     "meter",
+     "SDA"
+    ],
+    [
+     "meter",
+     "SCL"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Watt, süreyle çarpılır",
+    "en": "Watts times time"
+   },
+   "text": {
+    "tr": "Enerji, güç çarpı süredir: 1000 W bir saatte 1 kWh eder. Program her turda gücü geçen süreyle çarpıp toplar. Fatura da tam olarak bunu sayar.",
+    "en": "Energy is power times time: 1000 W for an hour make 1 kWh. In each round the program multiplies the power by the time that went by and adds it up. That is exactly what the bill counts."
+   },
+   "pins": [
+    [
+     "pico",
+     "GP20"
+    ],
+    [
+     "pico",
+     "GP21"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Bir aylık tahmin",
+    "en": "A guess for the month"
+   },
+   "text": {
+    "tr": "Ekran bu hızla 30 günde ne kadar ödeyeceğini gösterir. SCALE modelin 0,4 W'ını 1000 W'lık gerçek bir radyatöre çevirir. PRICE yerine kendi faturandaki fiyatı yaz.",
+    "en": "The display shows what 30 days at this pace would cost. SCALE turns the 0.4 W of the model into a real radiator of 1000 W. Put the price from your own bill in PRICE."
+   },
+   "pins": [
+    [
+     "screen",
+     "SDA"
+    ],
+    [
+     "screen",
+     "SCL"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Bir derece kıs",
+    "en": "One degree less"
+   },
+   "text": {
+    "tr": "Dışarısı 5 °C, içerisi 21 °C ise duvarlar 16 derecelik farka göre ısı kaybeder. 20 °C'ye kısınca fark 15 olur: on altıda bir, yani yüzde 6 daha az ödersin. Potansiyometreyi çevirince sayaç sıfırdan başlar; iki sıcaklığı böyle karşılaştırırsın.",
+    "en": "With 5 °C outside and 21 °C inside, the walls lose heat for a difference of 16 degrees. At 20 °C it is 15: one sixteenth less, so you pay 6 percent less. The count starts afresh when you turn the knob, and that is how you compare two temperatures."
+   },
+   "pins": [
+    [
+     "knob",
+     "2"
+    ],
+    [
+     "pico",
+     "GP26"
+    ],
+    [
+     "probe",
+     "DQ"
+    ]
+   ]
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "from machine import ADC, I2C, Pin\nfrom time import sleep_ms, ticks_ms, ticks_diff\nimport onewire, ds18x20\nfrom ssd1306 import SSD1306_I2C\n\nPRICE = 0.30          # 1 kWh'nin fiyatı, kendi paranla\nSCALE = 2400          # modelin 0,4 W'ı gerçekte 1000 W olsun\n\ni2c = I2C(0, sda=Pin(20), scl=Pin(21))\nscreen = SSD1306_I2C(128, 64, i2c)\nbus = ds18x20.DS18X20(onewire.OneWire(Pin(18)))\nprobe = bus.scan()[0]\nknob = ADC(26)\nheater = Pin(15, Pin.OUT, value=0)\n\ndef read(register):\n    data = i2c.readfrom_mem(0x40, register, 2)\n    value = data[0] << 8 | data[1]\n    return value - 65536 if value > 32767 else value\n\ndef watts():\n    amps = read(1) * 0.00001 / 0.1           # 0,1 Ω'un üstündeki gerilim, adımı 0,01 mV\n    volts = (read(2) >> 3) * 0.004\n    return max(0, amps * volts)\n\nturned = -9999                               # potansiyometrenin son yeri\n\nwhile True:\n    if abs(knob.read_u16() - turned) > 3000:     # yeni hedef: sayaç sıfırdan\n        turned = knob.read_u16()\n        target = 15 + round(turned * 10 / 65535)\n        began = last = ticks_ms()\n        used = 0                                 # wattsaat\n\n    bus.convert_temp()\n    for _ in range(8):\n        sleep_ms(100)\n        now = ticks_ms()\n        power = watts() * SCALE\n        used += power * ticks_diff(now, last) / 3_600_000\n        last = now\n    warm = bus.read_temp(probe)\n\n    if warm < target - 0.3:\n        heater.on()\n    elif warm > target + 0.3:\n        heater.off()\n\n    hours = ticks_diff(last, began) / 3_600_000\n    month = used / 1000 / hours * 24 * 30 * PRICE\n    screen.fill(0)\n    screen.text('{:.1f} / {} C'.format(warm, target), 0, 0)\n    screen.text('{:.0f} W'.format(power), 0, 16)\n    screen.text('{:.1f} Wh'.format(used), 0, 32)\n    screen.text('{:.0f} / ay'.format(month), 0, 48)\n    screen.show()\n    print('{:.1f} C, {:.0f} W, {:.2f} Wh, {:.0f} ayda'.format(warm, power, used, month))\n",
+  "en": "from machine import ADC, I2C, Pin\nfrom time import sleep_ms, ticks_ms, ticks_diff\nimport onewire, ds18x20\nfrom ssd1306 import SSD1306_I2C\n\nPRICE = 0.30          # price of 1 kWh, in your own money\nSCALE = 2400          # the 0.4 W of the model stand for 1000 W\n\ni2c = I2C(0, sda=Pin(20), scl=Pin(21))\nscreen = SSD1306_I2C(128, 64, i2c)\nbus = ds18x20.DS18X20(onewire.OneWire(Pin(18)))\nprobe = bus.scan()[0]\nknob = ADC(26)\nheater = Pin(15, Pin.OUT, value=0)\n\ndef read(register):\n    data = i2c.readfrom_mem(0x40, register, 2)\n    value = data[0] << 8 | data[1]\n    return value - 65536 if value > 32767 else value\n\ndef watts():\n    amps = read(1) * 0.00001 / 0.1           # voltage across 0.1 Ω, in steps of 0.01 mV\n    volts = (read(2) >> 3) * 0.004\n    return max(0, amps * volts)\n\nturned = -9999                               # where the knob stood last\n\nwhile True:\n    if abs(knob.read_u16() - turned) > 3000:     # a new target: count from zero\n        turned = knob.read_u16()\n        target = 15 + round(turned * 10 / 65535)\n        began = last = ticks_ms()\n        used = 0                                 # watt-hours\n\n    bus.convert_temp()\n    for _ in range(8):\n        sleep_ms(100)\n        now = ticks_ms()\n        power = watts() * SCALE\n        used += power * ticks_diff(now, last) / 3_600_000\n        last = now\n    warm = bus.read_temp(probe)\n\n    if warm < target - 0.3:\n        heater.on()\n    elif warm > target + 0.3:\n        heater.off()\n\n    hours = ticks_diff(last, began) / 3_600_000\n    month = used / 1000 / hours * 24 * 30 * PRICE\n    screen.fill(0)\n    screen.text('{:.1f} / {} C'.format(warm, target), 0, 0)\n    screen.text('{:.0f} W'.format(power), 0, 16)\n    screen.text('{:.1f} Wh'.format(used), 0, 32)\n    screen.text('{:.0f} / month'.format(month), 0, 48)\n    screen.show()\n    print('{:.1f} C, {:.0f} W, {:.2f} Wh, {:.0f} a month'.format(warm, power, used, month))\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Isıtıcıyı hiç kapatmazsan ayda ne ödersin?",
+    "en": "What would a month cost if the heater never went off?"
+   },
+   "answer": {
+    "tr": "1000 W, 30 gün boyunca 720 kWh eder; 0,30'dan 216 tutar. Ekrandaki sayının 216'ya oranı, ısıtıcının zamanın yüzde kaçında açık olduğunu da söyler.",
+    "en": "1000 W for 30 days make 720 kWh, and at 0.30 that is 216. So the number on the display divided by 216 also tells for what share of the time the heater is on."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "knob": {
+     "turned": 0.5
+    },
+    "probe": {
+     "sense": {
+      "celsius": 24
+     }
+    }
+   },
+   "run": 2.5,
+   "said": "0 W, 0.00 Wh",
+   "pulled": {
+    "relay": false
+   },
+   "drawn": {
+    "screen": [
+     2,
+     20
+    ]
+   }
+  },
+  {
+   "hold": {
+    "probe": {
+     "sense": {
+      "celsius": 17
+     }
+    }
+   },
+   "run": 3,
+   "pulled": {
+    "relay": true
+   },
+   "milliamps": {
+    "h1.1": [
+     36,
+     43
+    ]
+   },
+   "changed": [
+    "screen"
+   ]
+  },
+  {
+   "hold": {
+    "knob": {
+     "turned": 1
+    }
+   },
+   "run": 3,
+   "pulled": {
+    "relay": true
+   },
+   "said": [
+    ", 99",
+    " Wh, 21"
+   ]
+  },
+  {
+   "hold": {
+    "probe": {
+     "sense": {
+      "celsius": 27
+     }
+    }
+   },
+   "run": 3,
+   "pulled": {
+    "relay": false
+   },
+   "said": ", 0 W",
+   "changed": [
+    "screen"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,163 @@
+{
+ "id": "chat-without-the-internet",
+ "order": 1122,
+ "minutes": 40,
+ "topic": "wireless",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "İnternetsiz sohbet",
+  "en": "A chat without the internet"
+ },
+ "summary": {
+  "tr": "Trende ya da çadırda: telefonlar kartın ağına girer ve birbirine yazar. Uzaklaşan telefon kaçırdıklarını dönünce alır.",
+  "en": "On a train or in a tent: phones join the network of the board and write to each other. A phone that was away gets what it missed when it is back."
+ },
+ "project": {
+  "format": 1,
+  "name": "A chat without the internet",
+  "items": [
+   {
+    "uid": "esp",
+    "item": "lilygo/t-display",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": []
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Yalnız bir kart",
+    "en": "Just one board"
+   },
+   "text": {
+    "tr": "Her şey bu kartın içinde: ağ, sayfa, mesajlar ve son mesajı gösteren ekran. Bir powerbank onu yanında taşımana yeter.",
+    "en": "Everything is inside this board: the network, the page, the messages and the display that shows the last one. With a power bank you can carry it along."
+   },
+   "pins": [
+    [
+     "esp",
+     "5V"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Mesajın numarası",
+    "en": "Every message has a number"
+   },
+   "text": {
+    "tr": "Sayfa her saniye \"4 numaradan sonrası var mı?\" diye sorar: /new?after=4. Kart yalnız yenileri yollar. Telefon iki dakika uzaklaşsa bile döndüğünde arada yazılanları alır.",
+    "en": "Once a second the page asks \"is there anything after number 4?\": /new?after=4. The board sends only the new ones. Even when a phone was gone for two minutes, it gets what was written in between."
+   }
+  },
+  {
+   "title": {
+    "tr": "On mesajlık defter",
+    "en": "A notebook for ten"
+   },
+   "text": {
+    "tr": "Kartın belleği küçüktür, bu yüzden yalnız son on mesajı tutar. 11. mesaj 1.'nin yerine yazılır: number % KEEP hep 0 ile 9 arasında kalır.",
+    "en": "The memory of the board is small, so it keeps the last ten messages only. Number 11 takes the place of number 1: number % KEEP always stays between 0 and 9."
+   }
+  },
+  {
+   "title": {
+    "tr": "Yazı yazıdır, program değil",
+    "en": "Text is text, not a program"
+   },
+   "text": {
+    "tr": "Biri mesaj yerine <script> yazarsa ne olur? textContent onu düz yazı olarak gösterir. innerHTML ise her telefonda çalıştırırdı. Başkasından gelen yazıyı hep böyle göster.",
+    "en": "What if somebody types <script> instead of a message? textContent shows it as plain text, while innerHTML would run it on every phone. Always show the words of others like this."
+   }
+  },
+  {
+   "title": {
+    "tr": "Yazışın",
+    "en": "Write to each other"
+   },
+   "text": {
+    "tr": "Telefonları cadirda1 şifresiyle Sohbet ağına bağla ve 192.168.4.1 adresini aç. Bilgisayarda oturan seri ekrandan yazabilir.",
+    "en": "Join the network Chat with the password campfire and open 192.168.4.1. Whoever sits at the computer can write in the serial monitor."
+   }
+  }
+ ],
+ "code": {
+  "tr": "#include <WiFi.h>\n#include <WebServer.h>\n#include <SPI.h>\n#include <Adafruit_ST7789.h>\n\nconst int KEEP = 10;\nconst int LIGHT_PIN = 4;\n\nAdafruit_ST7789 screen(5, 16, 23);          // CS, DC, RST\nWebServer server(80);\nString messages[KEEP];\nint last = 0;                               // son mesajın numarası\n\nconst char PAGE[] = R\"page(<!doctype html><meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width\">\n<div id=\"all\"></div>\n<form id=\"f\"><input id=\"name\" size=\"6\" placeholder=\"ad\"><input id=\"text\" placeholder=\"mesaj\"><button>Yolla</button></form>\n<script>\nconst at = (id) => document.getElementById(id);\nlet seen = 0;\nasync function look() {\n  try {\n    const lines = (await (await fetch(\"/new?after=\" + seen)).text()).split(\"\\n\");\n    seen = Number(lines.shift());\n    for (const line of lines.filter(Boolean)) {\n      const p = document.createElement(\"p\");\n      p.textContent = line;\n      at(\"all\").append(p);\n    }\n  } finally {\n    setTimeout(look, 1000);\n  }\n}\nat(\"f\").onsubmit = async (e) => {\n  e.preventDefault();\n  await fetch(\"/say\", { method: \"POST\", body: new URLSearchParams({ name: at(\"name\").value, text: at(\"text\").value }) });\n  at(\"text\").value = \"\";\n};\nlook();\n</script>)page\";\n\nvoid add(String name, String text) {\n  name = name.substring(0, 12);\n  text = text.substring(0, 100);\n  text.replace(\"\\n\", \" \");\n  messages[last % KEEP] = name + \": \" + text;\n  Serial.println(messages[last % KEEP]);\n  screen.fillScreen(ST77XX_BLACK);\n  screen.setCursor(0, 10);\n  screen.print(messages[last % KEEP]);\n  last++;\n}\n\nvoid sendNew() {\n  int after = constrain(server.arg(\"after\").toInt(), 0, last);\n  String answer = String(last) + \"\\n\";\n  for (int i = max(after, last - KEEP); i < last; i++) answer += messages[i % KEEP] + \"\\n\";\n  server.send(200, \"text/plain; charset=utf-8\", answer);\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(LIGHT_PIN, OUTPUT);\n  digitalWrite(LIGHT_PIN, HIGH);\n  SPI.begin(18, -1, 19);                    // SCK, MISO, MOSI\n  screen.init(135, 240);\n  screen.setRotation(1);\n  screen.setTextSize(2);\n  screen.fillScreen(ST77XX_BLACK);\n\n  WiFi.softAP(\"Sohbet\", \"cadirda1\");\n  server.on(\"/\", [] { server.send(200, \"text/html\", PAGE); });\n  server.on(\"/new\", sendNew);\n  server.on(\"/say\", HTTP_POST, [] { add(server.arg(\"name\"), server.arg(\"text\")); server.send(204); });\n  server.begin();\n}\n\nvoid loop() {\n  server.handleClient();\n  if (Serial.available()) add(\"masa\", Serial.readStringUntil('\\n'));\n  delay(2);\n}\n",
+  "en": "#include <WiFi.h>\n#include <WebServer.h>\n#include <SPI.h>\n#include <Adafruit_ST7789.h>\n\nconst int KEEP = 10;\nconst int LIGHT_PIN = 4;\n\nAdafruit_ST7789 screen(5, 16, 23);          // CS, DC, RST\nWebServer server(80);\nString messages[KEEP];\nint last = 0;                               // number of the last message\n\nconst char PAGE[] = R\"page(<!doctype html><meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width\">\n<div id=\"all\"></div>\n<form id=\"f\"><input id=\"name\" size=\"6\" placeholder=\"name\"><input id=\"text\" placeholder=\"message\"><button>Send</button></form>\n<script>\nconst at = (id) => document.getElementById(id);\nlet seen = 0;\nasync function look() {\n  try {\n    const lines = (await (await fetch(\"/new?after=\" + seen)).text()).split(\"\\n\");\n    seen = Number(lines.shift());\n    for (const line of lines.filter(Boolean)) {\n      const p = document.createElement(\"p\");\n      p.textContent = line;\n      at(\"all\").append(p);\n    }\n  } finally {\n    setTimeout(look, 1000);\n  }\n}\nat(\"f\").onsubmit = async (e) => {\n  e.preventDefault();\n  await fetch(\"/say\", { method: \"POST\", body: new URLSearchParams({ name: at(\"name\").value, text: at(\"text\").value }) });\n  at(\"text\").value = \"\";\n};\nlook();\n</script>)page\";\n\nvoid add(String name, String text) {\n  name = name.substring(0, 12);\n  text = text.substring(0, 100);\n  text.replace(\"\\n\", \" \");\n  messages[last % KEEP] = name + \": \" + text;\n  Serial.println(messages[last % KEEP]);\n  screen.fillScreen(ST77XX_BLACK);\n  screen.setCursor(0, 10);\n  screen.print(messages[last % KEEP]);\n  last++;\n}\n\nvoid sendNew() {\n  int after = constrain(server.arg(\"after\").toInt(), 0, last);\n  String answer = String(last) + \"\\n\";\n  for (int i = max(after, last - KEEP); i < last; i++) answer += messages[i % KEEP] + \"\\n\";\n  server.send(200, \"text/plain; charset=utf-8\", answer);\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(LIGHT_PIN, OUTPUT);\n  digitalWrite(LIGHT_PIN, HIGH);\n  SPI.begin(18, -1, 19);                    // SCK, MISO, MOSI\n  screen.init(135, 240);\n  screen.setRotation(1);\n  screen.setTextSize(2);\n  screen.fillScreen(ST77XX_BLACK);\n\n  WiFi.softAP(\"Chat\", \"campfire\");\n  server.on(\"/\", [] { server.send(200, \"text/html\", PAGE); });\n  server.on(\"/new\", sendNew);\n  server.on(\"/say\", HTTP_POST, [] { add(server.arg(\"name\"), server.arg(\"text\")); server.send(204); });\n  server.begin();\n}\n\nvoid loop() {\n  server.handleClient();\n  if (Serial.available()) add(\"desk\", Serial.readStringUntil('\\n'));\n  delay(2);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Neden sayfa bütün mesajları her seferinde istemiyor?",
+    "en": "Why does the page not ask for all messages every time?"
+   },
+   "answer": {
+    "tr": "On mesajla fark etmezdi. Ama o zaman sayfa hangisini gösterdiğini bilemez, ya hepsini silip yeniden çizer ya da iki kez gösterirdi. Numarayla sormak ikisini de çözer ve havada daha az bayt dolaşır.",
+    "en": "With ten messages it would hardly matter. But then the page would not know which ones it has shown already: it would have to wipe everything and draw it again, or show some twice. Asking by number solves both and sends fewer bytes through the air."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 1,
+   "visit": {
+    "address": "http://192.168.4.1/",
+    "network": "Chat",
+    "password": "campfire"
+   },
+   "page": "name"
+  },
+  {
+   "visit": {
+    "address": "http://192.168.4.1/say",
+    "network": "Chat",
+    "password": "campfire",
+    "method": "POST",
+    "body": "name=Ada&text=Who+has+a+torch%3F"
+   },
+   "run": 0.5,
+   "said": "Ada: Who has a torch?",
+   "drawn": {
+    "esp": [
+     1,
+     15
+    ]
+   }
+  },
+  {
+   "send": "I do",
+   "run": 1.2,
+   "said": "desk: I do",
+   "changed": [
+    "esp"
+   ]
+  },
+  {
+   "visit": {
+    "address": "http://192.168.4.1/new?after=0",
+    "network": "Chat",
+    "password": "campfire"
+   },
+   "run": 0.5,
+   "page": [
+    "2",
+    "Ada: Who has a torch?",
+    "desk: I do"
+   ]
+  },
+  {
+   "visit": {
+    "address": "http://192.168.4.1/new?after=1",
+    "network": "Chat",
+    "password": "campfire"
+   },
+   "run": 0.5,
+   "page": "2\ndesk: I do"
+  }
+ ]
+}

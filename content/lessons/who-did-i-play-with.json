@@ -1,0 +1,176 @@
+{
+ "id": "who-did-i-play-with",
+ "order": 1182,
+ "minutes": 30,
+ "topic": "wireless",
+ "level": "middle",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Bugün kiminle oynadım?",
+  "en": "Who did I play with?"
+ },
+ "summary": {
+  "tr": "Rozetin her saniye en güçlü duyduğu arkadaşı yazar; teneffüsün sonunda kiminle kaç saniye geçirdiğini söyler.",
+  "en": "Each second your badge notes the friend it hears loudest, and after the break it tells how long you were with whom."
+ },
+ "project": {
+  "format": 1,
+  "name": "Who did I play with?",
+  "items": [
+   {
+    "uid": "board",
+    "item": "bbc/microbit-v2",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "two",
+    "item": "bbc/microbit-v2",
+    "at": [
+     65.6,
+     0
+    ],
+    "rot": 0,
+    "code": "from microbit import *\nimport radio\n\nNAME = \"Can\"\nTOO_FAR = -70  # dBm; do not count what is weaker\n\nseconds = {}\nradio.on()\n\nwhile True:\n    # with B held it whispers, as if it were far away\n    radio.config(group=7, power=0 if button_b.is_pressed() else 6)\n    radio.send(NAME)\n\n    nearest = None\n    strongest = TOO_FAR\n    end = running_time() + 1000\n    while running_time() < end:\n        packet = radio.receive_full()\n        if packet:\n            message, strength, when = packet\n            if strength > strongest:\n                strongest = strength\n                nearest = str(message[3:], \"utf8\")  # the first three bytes are a header\n        sleep(10)\n\n    if nearest:\n        seconds[nearest] = seconds.get(nearest, 0) + 1\n\n    if button_a.was_pressed():\n        for name in seconds:\n            print(name, seconds[name], \"s\")\n            display.scroll(name + \" \" + str(seconds[name]))\n",
+    "language": "python"
+   },
+   {
+    "uid": "three",
+    "item": "bbc/microbit-v2",
+    "at": [
+     131.2,
+     0
+    ],
+    "rot": 0,
+    "code": "from microbit import *\nimport radio\n\nNAME = \"Ece\"\nTOO_FAR = -70  # dBm; do not count what is weaker\n\nseconds = {}\nradio.on()\n\nwhile True:\n    # with B held it whispers, as if it were far away\n    radio.config(group=7, power=0 if button_b.is_pressed() else 6)\n    radio.send(NAME)\n\n    nearest = None\n    strongest = TOO_FAR\n    end = running_time() + 1000\n    while running_time() < end:\n        packet = radio.receive_full()\n        if packet:\n            message, strength, when = packet\n            if strength > strongest:\n                strongest = strength\n                nearest = str(message[3:], \"utf8\")  # the first three bytes are a header\n        sleep(10)\n\n    if nearest:\n        seconds[nearest] = seconds.get(nearest, 0) + 1\n\n    if button_a.was_pressed():\n        for name in seconds:\n            print(name, seconds[name], \"s\")\n            display.scroll(name + \" \" + str(seconds[name]))\n",
+    "language": "python"
+   }
+  ],
+  "wires": []
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Yakın olan güçlü duyulur",
+    "en": "Near means loud"
+   },
+   "text": {
+    "tr": "Her kart saniyede bir adını yollar. Radyo dalgası uzaklaştıkça zayıflar; receive_full() mesajla birlikte gücünü de verir, dBm olarak. -45 yakın, -75 uzak demektir: sıfıra yakın sayı güçlüdür.",
+    "en": "Every board sends its name once a second. Radio waves get weaker on their way, and receive_full() gives the strength along with the message, in dBm. -45 is near, -75 is far: the closer to zero, the stronger."
+   }
+  },
+  {
+   "title": {
+    "tr": "Saniyeleri topla",
+    "en": "Collect the seconds"
+   },
+   "text": {
+    "tr": "Her saniyenin en güçlü adı bir saniye kazanır. seconds.get(nearest, 0) o arkadaşın sayısını bulur, daha yoksa 0 verir. A'ya bas, liste ışıklardan geçsin.",
+    "en": "The strongest name of each second wins a second. seconds.get(nearest, 0) looks up the count of that friend, or gives 0 if there is none yet. Press A and the list runs over the lights."
+   }
+  },
+  {
+   "title": {
+    "tr": "Burada uzaklık yok",
+    "en": "No distance in here"
+   },
+   "text": {
+    "tr": "Simülatörde bütün kartlar aynı uzaklıkta sayılır. Bir arkadaşın kartında B'yi basılı tut: kart en zayıf gücüyle fısıldar ve uzaktaymış gibi duyulur. Gerçekte B gerekmez. Vücudun da dalgayı zayıflatır; TOO_FAR için uygun sayıyı kendi kartlarınla ara.",
+    "en": "In the simulator all boards count as equally far away. Hold B on a friend's board: it whispers with its lowest power and sounds as if it were far off. In real life you do not need B. Your body weakens the waves, too, so find a good number for TOO_FAR with your own boards."
+   }
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "from microbit import *\nimport radio\n\nNAME = \"Ada\"\nTOO_FAR = -70  # dBm; bundan zayıfı sayma\n\nseconds = {}\nradio.on()\n\nwhile True:\n    # B basılıyken fısıldar: uzaktaymış gibi\n    radio.config(group=7, power=0 if button_b.is_pressed() else 6)\n    radio.send(NAME)\n\n    nearest = None\n    strongest = TOO_FAR\n    end = running_time() + 1000\n    while running_time() < end:\n        packet = radio.receive_full()\n        if packet:\n            message, strength, when = packet\n            if strength > strongest:\n                strongest = strength\n                nearest = str(message[3:], \"utf8\")  # ilk üç bayt başlıktır\n        sleep(10)\n\n    if nearest:\n        seconds[nearest] = seconds.get(nearest, 0) + 1\n\n    if button_a.was_pressed():\n        for name in seconds:\n            print(name, seconds[name], \"s\")\n            display.scroll(name + \" \" + str(seconds[name]))\n",
+  "en": "from microbit import *\nimport radio\n\nNAME = \"Ada\"\nTOO_FAR = -70  # dBm; do not count what is weaker\n\nseconds = {}\nradio.on()\n\nwhile True:\n    # with B held it whispers, as if it were far away\n    radio.config(group=7, power=0 if button_b.is_pressed() else 6)\n    radio.send(NAME)\n\n    nearest = None\n    strongest = TOO_FAR\n    end = running_time() + 1000\n    while running_time() < end:\n        packet = radio.receive_full()\n        if packet:\n            message, strength, when = packet\n            if strength > strongest:\n                strongest = strength\n                nearest = str(message[3:], \"utf8\")  # the first three bytes are a header\n        sleep(10)\n\n    if nearest:\n        seconds[nearest] = seconds.get(nearest, 0) + 1\n\n    if button_a.was_pressed():\n        for name in seconds:\n            print(name, seconds[name], \"s\")\n            display.scroll(name + \" \" + str(seconds[name]))\n"
+ },
+ "others": {
+  "two": "from microbit import *\nimport radio\n\nNAME = \"Can\"\nTOO_FAR = -70  # dBm; bundan zayıfı sayma\n\nseconds = {}\nradio.on()\n\nwhile True:\n    # B basılıyken fısıldar: uzaktaymış gibi\n    radio.config(group=7, power=0 if button_b.is_pressed() else 6)\n    radio.send(NAME)\n\n    nearest = None\n    strongest = TOO_FAR\n    end = running_time() + 1000\n    while running_time() < end:\n        packet = radio.receive_full()\n        if packet:\n            message, strength, when = packet\n            if strength > strongest:\n                strongest = strength\n                nearest = str(message[3:], \"utf8\")  # ilk üç bayt başlıktır\n        sleep(10)\n\n    if nearest:\n        seconds[nearest] = seconds.get(nearest, 0) + 1\n\n    if button_a.was_pressed():\n        for name in seconds:\n            print(name, seconds[name], \"s\")\n            display.scroll(name + \" \" + str(seconds[name]))\n",
+  "three": "from microbit import *\nimport radio\n\nNAME = \"Ece\"\nTOO_FAR = -70  # dBm; bundan zayıfı sayma\n\nseconds = {}\nradio.on()\n\nwhile True:\n    # B basılıyken fısıldar: uzaktaymış gibi\n    radio.config(group=7, power=0 if button_b.is_pressed() else 6)\n    radio.send(NAME)\n\n    nearest = None\n    strongest = TOO_FAR\n    end = running_time() + 1000\n    while running_time() < end:\n        packet = radio.receive_full()\n        if packet:\n            message, strength, when = packet\n            if strength > strongest:\n                strongest = strength\n                nearest = str(message[3:], \"utf8\")  # ilk üç bayt başlıktır\n        sleep(10)\n\n    if nearest:\n        seconds[nearest] = seconds.get(nearest, 0) + 1\n\n    if button_a.was_pressed():\n        for name in seconds:\n            print(name, seconds[name], \"s\")\n            display.scroll(name + \" \" + str(seconds[name]))\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Böyle bir listenin herkes için tutulmasını ister miydin?",
+    "en": "Would you want such a list to be kept about everybody?"
+   },
+   "answer": {
+    "tr": "Kimin kiminle olduğu özel bilgidir. Burada liste yalnız senin kartındadır ve pil çıkınca silinir. Telefonlardaki benzer uygulamalar da bu yüzden ad yerine sık sık değişen sayılar yollar.",
+    "en": "Who meets whom is private. Here the list is only on your own board and is gone without the battery. Similar apps on phones send numbers that change often, not names, for the same reason."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "three": {
+     "pressed": [
+      "P11"
+     ]
+    }
+   },
+   "run": 4.5
+  },
+  {
+   "hold": {
+    "three": {
+     "pressed": [
+      "P11"
+     ]
+    },
+    "two": {
+     "pressed": [
+      "P11"
+     ]
+    }
+   },
+   "run": 2
+  },
+  {
+   "hold": {
+    "three": {},
+    "two": {
+     "pressed": [
+      "P11"
+     ]
+    }
+   },
+   "run": 3
+  },
+  {
+   "hold": {
+    "two": {
+     "pressed": [
+      "P11"
+     ]
+    },
+    "board": {
+     "pressed": [
+      "P5"
+     ]
+    }
+   },
+   "run": 1.2,
+   "said": [
+    "Can 5 s"
+   ]
+  },
+  {
+   "hold": {
+    "two": {
+     "pressed": [
+      "P11"
+     ]
+    }
+   },
+   "run": 4,
+   "said": [
+    "Ece 3 s"
+   ]
+  }
+ ]
+}

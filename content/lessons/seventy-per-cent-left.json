@@ -1,0 +1,204 @@
+{
+ "id": "seventy-per-cent-left",
+ "order": 1128,
+ "minutes": 30,
+ "topic": "wireless",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Pilin yüzde kaç?",
+  "en": "Seventy per cent left"
+ },
+ "summary": {
+  "tr": "Kart pilinin doluluğunu bütün Bluetooth cihazlarının bildiği numarayla söyler; telefon onu sen uygulama yazmadan anlar.",
+  "en": "The board tells how full its battery is under the number that all Bluetooth devices know, so a phone understands it without any app of yours."
+ },
+ "project": {
+  "format": 1,
+  "name": "Seventy per cent left",
+  "items": [
+   {
+    "uid": "pico",
+    "item": "raspberry-pi/pico-w",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "knob",
+    "item": "seeed/grove-rotary-angle",
+    "at": [
+     49,
+     8.235
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "pico",
+     "3V3"
+    ],
+    "to": [
+     "knob",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "pico",
+     "GND6"
+    ],
+    "to": [
+     "knob",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "pico",
+     "GP26"
+    ],
+    "to": [
+     "knob",
+     "SIG"
+    ],
+    "color": "yellow"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Düğme pilin yerinde",
+    "en": "The knob plays the battery"
+   },
+   "text": {
+    "tr": "Gerçek pilin boşalmasını beklemek günler sürer, bu yüzden pili şimdilik döner düğme oynar. Sonra yerine LiPo pilden gelen iki 100 kΩ direnç koy: pin yarısını görür, 4,2 V yerine 2,1 V.",
+    "en": "Waiting for a real battery to run down takes days, so for now the knob plays its part. Later put two resistors of 100 kΩ from a LiPo in its place: the pin sees half, 2.1 V instead of 4.2 V."
+   },
+   "pins": [
+    [
+     "knob",
+     "SIG"
+    ],
+    [
+     "pico",
+     "GP26"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Gerilim düz inmez",
+    "en": "The voltage does not fall in a line"
+   },
+   "text": {
+    "tr": "LiPo 4,2 V ile başlar, sonra uzun süre 3,8 V çevresinde kalır ve sonunda birden düşer. Bu yüzden program bir tabloya bakar ve iki satırın arasını oranlar.",
+    "en": "A LiPo starts at 4.2 V, stays around 3.8 V for a long time and then drops quickly. So the program looks into a table and works out what lies between two lines."
+   }
+  },
+  {
+   "title": {
+    "tr": "Herkesin bildiği numara",
+    "en": "Numbers that everybody knows"
+   },
+   "text": {
+    "tr": "0x180F \"pil\" hizmetidir, 0x2A19 \"doluluk, 0 ile 100 arası tek bayt\" demektir. Kulaklık, fare ve saat de pilini bu numarayla söyler.",
+    "en": "0x180F is the service \"battery\", and 0x2A19 means \"how full, one byte from 0 to 100\". Headphones, mice and watches tell their battery under these numbers as well."
+   }
+  },
+  {
+   "title": {
+    "tr": "Telefonla bak",
+    "en": "Look with your phone"
+   },
+   "text": {
+    "tr": "nRF Connect uygulamasında Sensor cihazına bağlan. Battery Level yazısını uygulama kendi koyar, sen hiçbir yerde yazmadın. Düğmeyi çevir: değer kendiliğinden değişir.",
+    "en": "Connect to the device Sensor in the app nRF Connect. The app writes Battery Level by itself; you never typed that anywhere. Turn the knob and the value changes on its own."
+   }
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "import asyncio\nimport aioble\nimport bluetooth\nfrom machine import ADC, Pin\n\n# LiPo gerilimi, V ve doluluk, %\nTABLE = ((4.20, 100), (4.02, 80), (3.87, 60), (3.80, 40), (3.73, 20), (3.27, 0))\n\nbattery = bluetooth.UUID(0x180F)\nservice = aioble.Service(battery)\nlevel = aioble.Characteristic(service, bluetooth.UUID(0x2A19), read=True, notify=True)\naioble.register_services(service)\nsensor = ADC(Pin(26))\n\n\ndef percent(volts):\n    if volts >= TABLE[0][0]:\n        return 100\n    for (high, much), (low, little) in zip(TABLE, TABLE[1:]):\n        if volts >= low:\n            return round(little + (volts - low) / (high - low) * (much - little))\n    return 0\n\n\nasync def measure():\n    before = None\n    while True:\n        total = sum(sensor.read_u16() for _ in range(16))\n        volts = total / 16 / 65535 * 3.3 * 2    # pin yarısını görür\n        now = percent(volts)\n        if now != before:\n            print('{:.2f} V  {} %'.format(volts, now))\n            level.write(bytes([now]), send_update=True)   # yalnız değişince haber ver\n            before = now\n        await asyncio.sleep(1)\n\n\nasync def meet():\n    while True:\n        phone = await aioble.advertise(250_000, name='Sensor', services=[battery])\n        print('telefon bağlandı')\n        await phone.disconnected()\n\n\nasync def main():\n    await asyncio.gather(measure(), meet())\n\n\nasyncio.run(main())\n",
+  "en": "import asyncio\nimport aioble\nimport bluetooth\nfrom machine import ADC, Pin\n\n# voltage of a LiPo in V and how full it is in %\nTABLE = ((4.20, 100), (4.02, 80), (3.87, 60), (3.80, 40), (3.73, 20), (3.27, 0))\n\nbattery = bluetooth.UUID(0x180F)\nservice = aioble.Service(battery)\nlevel = aioble.Characteristic(service, bluetooth.UUID(0x2A19), read=True, notify=True)\naioble.register_services(service)\nsensor = ADC(Pin(26))\n\n\ndef percent(volts):\n    if volts >= TABLE[0][0]:\n        return 100\n    for (high, much), (low, little) in zip(TABLE, TABLE[1:]):\n        if volts >= low:\n            return round(little + (volts - low) / (high - low) * (much - little))\n    return 0\n\n\nasync def measure():\n    before = None\n    while True:\n        total = sum(sensor.read_u16() for _ in range(16))\n        volts = total / 16 / 65535 * 3.3 * 2    # the pin sees one half\n        now = percent(volts)\n        if now != before:\n            print('{:.2f} V  {} %'.format(volts, now))\n            level.write(bytes([now]), send_update=True)   # tell only what has changed\n            before = now\n        await asyncio.sleep(1)\n\n\nasync def meet():\n    while True:\n        phone = await aioble.advertise(250_000, name='Sensor', services=[battery])\n        print('a phone has joined')\n        await phone.disconnected()\n\n\nasync def main():\n    await asyncio.gather(measure(), meet())\n\n\nasyncio.run(main())\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Neden yüzde 100 değil de 99 bile görebilirim?",
+    "en": "Why do I sometimes see 99 instead of 100?"
+   },
+   "answer": {
+    "tr": "Kart ölçerken küçük hatalar olur: 3,3 V besleme birkaç binde oynar, dirençler de yüzde 1 sapabilir. 16 ölçümün ortalaması titremeyi azaltır ama bu sabit sapmayı düzeltmez.",
+    "en": "Small errors creep in: the 3.3 V supply is off by a few thousandths, and the resistors can be off by 1 per cent. The mean of 16 readings calms the flicker but not this constant error."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "knob": {
+     "turned": 0.636
+    }
+   },
+   "run": 1.5,
+   "bluetooth": {
+    "connect": "Sensor",
+    "hear": "2a19"
+   },
+   "said": "a phone has joined"
+  },
+  {
+   "hold": {
+    "knob": {
+     "turned": 0.587
+    }
+   },
+   "run": 1.5,
+   "values": {
+    "2a19": [
+     55,
+     65
+    ]
+   }
+  },
+  {
+   "hold": {
+    "knob": {
+     "turned": 0.565
+    }
+   },
+   "run": 1.5,
+   "values": {
+    "2a19": [
+     15,
+     25
+    ]
+   }
+  },
+  {
+   "hold": {
+    "knob": {
+     "turned": 0.45
+    }
+   },
+   "run": 1.5,
+   "values": {
+    "2a19": [
+     0,
+     0
+    ]
+   },
+   "said": "0 %"
+  }
+ ]
+}

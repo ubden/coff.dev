@@ -30,6 +30,13 @@ describe('where a board has its power from', () => {
     expect(fed(build({ ...PARTS, b: 'generic/battery-9v', s: 'generic/slide-switch' }, [...LED, 'b:+ s:1', 's:2 u:VIN', 'b:- u:GND2']))).toBe('none');
   });
 
+  it('is not the battery behind a relay that only switches it', () => {
+    const wires = ['u:5V k:VCC', 'u:GND1 k:GND', 'u:D2 k:D', 'b:+ k:COM', 'k:NO m:M1', 'm:M2 b:-'];
+    expect(fed(build({ u: 'arduino/uno-r3', k: 'dfrobot/dfr0473', b: 'generic/battery-9v', m: 'dfrobot/fit0016-gearmotor' }, wires))).toBe('computer');
+    // With the board behind its contact it is.
+    expect(fed(build({ u: 'arduino/uno-r3', k: 'dfrobot/dfr0473', b: 'generic/battery-9v' }, ['b:+ k:COM', 'k:NO u:VIN', 'b:- u:GND1']))).toBe('none');
+  });
+
   it('is not a part that the board feeds itself', () => {
     // The plus of a battery on a motor driver says nothing about the board.
     expect(fed(build({ u: 'arduino/uno-r3', b: 'generic/battery-9v', m: 'dfrobot/fit0016-gearmotor' }, ['b:+ m:M1', 'b:- u:GND1', 'm:M2 u:GND2']))).toBe('computer');

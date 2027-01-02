@@ -71,6 +71,15 @@ describe('programs of the lessons', () => {
 });
 
 describe('a wrong pin', () => {
+  it('of digital sound belongs to another of its three lines', () => {
+    for (const [id, from, to] of [['drums-out-of-noise', '18, 19, 5', '18, 5, 19'], ['lock-for-one-note', '4, 5, -1, 11', '5, 4, -1, 11'], ['three-tones-one-speaker', 'ws=Pin(14), sd=Pin(15)', 'ws=Pin(15), sd=Pin(14)']] as const) {
+      const { source, place, good } = broken(id, from, to);
+      const all = mismatches(source, place);
+      expect(all, id).toHaveLength(2);
+      expect(apply(source, all[0]!.fixes![0]!.edit), id).toBe(good);
+    }
+  });
+
   it('is empty while the part hangs on another one', () => {
     const { source, place, good } = broken('servo', 'SERVO_PIN = 9', 'SERVO_PIN = 10');
     const m = only(source, place);

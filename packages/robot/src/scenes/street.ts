@@ -145,6 +145,9 @@ class CarPark extends Model {
   /** Cars that have gone in and out. */
   private ins = 0;
   private outs = 0;
+  /** There is one lane for both ways: who drives out has it for itself, and who wants to come in waits outside until then. */
+  private leaves: string | undefined;
+  private readonly queue: string[] = [];
   protected override readonly routine = [[2, 'come'], [7, 'come'], [7, 'go'], [7, 'come'], [7, 'go']] as const;
   protected override readonly acts = { come: () => this.come(), go: () => this.go() };
   protected override readonly pushers = {
@@ -152,24 +155,48 @@ class CarPark extends Model {
   };
 
   private come(): void {
-    const car = this.figures.find((f) => f.away);
+    const car = this.figures.find((f) => f.away && !this.queue.includes(f.id));
     const spot = SPOTS.findIndex((_, i) => ![...this.spots.values()].includes(i));
     if (!car) return;
     if (spot < 0 && this.parked < SPOTS.length) return this.sorry('Önce bekleyen arabalar içeri girsin.', 'Let the cars that wait go in first.');
     if (spot < 0) return this.say('Otopark dolu, yeni araba gelmedi.', 'The car park is full, no new car came.');
     this.spots.set(car.id, spot);
+    this.queue.push(car.id);
+    this.enter();
+  }
+
+  /** The next car of those that wait at the road comes, as soon as the lane is free for it. */
+  private enter(): void {
+    const car = this.queue.length && !this.leaves ? this.figure(this.queue[0]!) : undefined;
+    if (!car?.away || this.figures.some((f) => !f.away && Math.abs(f.y - LANE) < 30 && f.x < -90 + 2 * HALF.car[0] + 20)) return;
+    this.queue.shift();
+    const spot = SPOTS[this.spots.get(car.id)!]!;
     Object.assign(car, { x: -90, y: LANE, turned: 0, away: false });
-    car.way = [[BAR.x - 86, LANE], [BAR.x + 90, LANE], () => void this.ins++, [SPOTS[spot]!, LANE], [SPOTS[spot]!, DEEP]];
+    car.way = [[BAR.x - 86, LANE], [BAR.x + 90, LANE], () => void this.ins++, [spot, LANE], [spot, DEEP]];
   }
 
   /** The car that has stood there the longest goes home. */
   private go(): void {
     const id = [...this.spots.keys()].find((id) => this.figure(id).idle && this.figure(id).x > BAR.x);
-    const car = id && this.figure(id);
-    if (!car) return this.sorry('Otoparkta çıkacak araba yok.', 'There is no parked car that could go out.');
+    if (!id) return this.sorry('Otoparkta çıkacak araba yok.', 'There is no parked car that could go out.');
+    if (this.leaves) return this.sorry('Önce çıkan araba geçsin.', 'Let the car that drives out pass first.');
+    this.leaves = id;
+  }
+
+  /** The car that wants to go out drives off as soon as nobody comes towards it behind the barrier. Who waits in front of it backs up. */
+  private yields(): void {
+    const car = this.leaves === undefined ? undefined : this.figure(this.leaves);
+    if (!car?.idle || car.x < BAR.x) return;
+    const others = this.figures.filter((f) => f !== car && !f.away && !f.idle);
+    if (others.some((f) => f.x > BAR.x - HALF.car[0] - 4)) return;
+    for (const f of this.figures) if (!f.away && f.x < BAR.x) {
+      this.queue.push(f.id);
+      f.way = [[-90, LANE], () => void (f.away = true)];
+    }
     car.way = [[car.x, LANE], [BAR.x + 86, LANE], [BAR.x - 90, LANE], () => void this.outs++, [-90, LANE], () => {
       car.away = true;
       this.spots.delete(car.id);
+      this.leaves = undefined;
     }];
   }
 
@@ -209,6 +236,8 @@ class CarPark extends Model {
   }
 
   protected step(h: number): void {
+    this.yields();
+    this.enter();
     const least = this.figures.some((f) => this.under(f)) ? 0.3 : 0;
     const was = this.arm.at;
     this.loads.set('arm', this.arm.step(h, this.power('arm'), this.hired('arm'), least));

@@ -1,0 +1,289 @@
+{
+ "id": "who-gives-the-address",
+ "order": 1113,
+ "minutes": 20,
+ "topic": "wireless",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Adresi kim verir?",
+  "en": "Who gives out the addresses?"
+ },
+ "summary": {
+  "tr": "Anahtar bir yanda kart modemden adres ister, öteki yanda kendi adresini getirir. Ağ penceresinde konuşmayı izle.",
+  "en": "With the switch on one side the board asks the router for an address, on the other side it brings its own. Watch the talk in the Network window."
+ },
+ "project": {
+  "format": 1,
+  "name": "Who gives out the addresses?",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "esp",
+    "item": "seeed/xiao-esp32c6",
+    "at": [
+     10.685,
+     14.625
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "switch",
+    "item": "generic/slide-switch",
+    "at": [
+     34.93,
+     23.66
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     55.37,
+     34.74
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 220
+    }
+   },
+   {
+    "uid": "ready",
+    "item": "generic/led-5mm",
+    "at": [
+     64.5,
+     21.8
+    ],
+    "rot": 0,
+    "props": {
+     "color": "green"
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "a5"
+    ],
+    "to": [
+     "bb",
+     "a15"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "b6"
+    ],
+    "to": [
+     "bb",
+     "b21"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "a16"
+    ],
+    "to": [
+     "bb",
+     "L-14"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "a26"
+    ],
+    "to": [
+     "bb",
+     "L-22"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "i5"
+    ],
+    "to": [
+     "bb",
+     "R-5"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "L-1"
+    ],
+    "to": [
+     "bb",
+     "R-1"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Anahtar ve LED",
+    "en": "The switch and the LED"
+   },
+   "text": {
+    "tr": "Anahtarın orta ucu D1'e, sağ ucu GND'ye gider. Solda pin 1, sağda 0 okunur. Yeşil LED kart ağdayken yanar.",
+    "en": "The middle leg of the switch goes to D1, the right one to GND. On the left the pin reads 1, on the right 0. The green LED shines while the board is in the network."
+   },
+   "pins": [
+    [
+     "switch",
+     "2"
+    ],
+    [
+     "switch",
+     "3"
+    ],
+    [
+     "esp",
+     "D1"
+    ],
+    [
+     "ready",
+     "A"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Sol: modem versin",
+    "en": "Left: let the router give one"
+   },
+   "text": {
+    "tr": "Ağ penceresini aç ve DHCP satırlarına bak. Kart \"bana adres verecek biri var mı?\" diye sorar, modem bir adres önerir, kart onu ister, modem onaylar. Telefonlar ve bilgisayarlar da her katıldığında bunu yapar.",
+    "en": "Open the Network window and look at the DHCP lines. The board asks \"is there somebody who gives me an address?\", the router offers one, the board takes it and the router agrees. Phones and computers do the same whenever they join."
+   }
+  },
+  {
+   "title": {
+    "tr": "Sağ: adresim hazır",
+    "en": "Right: I bring my own"
+   },
+   "text": {
+    "tr": "Anahtarı sağa al ve RESET'e bas. WiFi.config ile kart 192.168.1.60 olur ve yeni DHCP satırı gelmez. Sayfanın adresi artık hiç değişmez.",
+    "en": "Move the switch to the right and press RESET. WiFi.config makes the board 192.168.1.60, and no new DHCP lines come. The address of its page now never changes."
+   },
+   "pins": [
+    [
+     "switch",
+     "2"
+    ],
+    [
+     "switch",
+     "3"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "İki kişiye bir adres olmaz",
+    "en": "One address, one owner"
+   },
+   "text": {
+    "tr": "Modem boş adresleri kendi listesinden dağıtır; burada liste 100'den başlar. Kendin seçersen listenin dışından seç. Aynı adresi iki cihaz kullanırsa ikisi de ara sıra kaybolur.",
+    "en": "The router hands out free addresses from a list of its own; here the list begins at 100. If you choose one yourself, take it from outside that list. When two devices use the same address, both keep vanishing."
+   }
+  }
+ ],
+ "code": {
+  "tr": "#include <WiFi.h>\n#include <WebServer.h>\n\nconst int SWITCH_PIN = D1;\nconst int READY_PIN = D2;\n\nWebServer server(80);\nString story;\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(SWITCH_PIN, INPUT_PULLUP);\n  pinMode(READY_PIN, OUTPUT);\n  delay(10);                                // pin 1'e çıksın\n\n  bool ownAddress = digitalRead(SWITCH_PIN) == LOW;\n  if (ownAddress) {\n    IPAddress me(192, 168, 1, 60);\n    IPAddress router(192, 168, 1, 1);\n    IPAddress mask(255, 255, 255, 0);       // ilk üç sayısı aynı olanlar komşumdur\n    WiFi.config(me, router, mask);\n  }\n\n  WiFi.begin(\"Coff-WiFi\", \"coffcoff\");\n  while (WiFi.status() != WL_CONNECTED) delay(100);\n  digitalWrite(READY_PIN, HIGH);\n\n  story = WiFi.localIP().toString() + (ownAddress ? \", adresi kendim seçtim\" : \", adresi modem verdi\");\n  Serial.println(story);\n  server.on(\"/\", [] { server.send(200, \"text/plain; charset=utf-8\", story); });\n  server.begin();\n}\n\nvoid loop() {\n  server.handleClient();\n}\n",
+  "en": "#include <WiFi.h>\n#include <WebServer.h>\n\nconst int SWITCH_PIN = D1;\nconst int READY_PIN = D2;\n\nWebServer server(80);\nString story;\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(SWITCH_PIN, INPUT_PULLUP);\n  pinMode(READY_PIN, OUTPUT);\n  delay(10);                                // let the pin rise to 1\n\n  bool ownAddress = digitalRead(SWITCH_PIN) == LOW;\n  if (ownAddress) {\n    IPAddress me(192, 168, 1, 60);\n    IPAddress router(192, 168, 1, 1);\n    IPAddress mask(255, 255, 255, 0);       // the same first three numbers: a neighbour\n    WiFi.config(me, router, mask);\n  }\n\n  WiFi.begin(\"Coff-WiFi\", \"coffcoff\");\n  while (WiFi.status() != WL_CONNECTED) delay(100);\n  digitalWrite(READY_PIN, HIGH);\n\n  story = WiFi.localIP().toString() + (ownAddress ? \", I chose it myself\" : \", the router gave it to me\");\n  Serial.println(story);\n  server.on(\"/\", [] { server.send(200, \"text/plain; charset=utf-8\", story); });\n  server.begin();\n}\n\nvoid loop() {\n  server.handleClient();\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Evde hep aynı adresi istiyorum. En sağlam yol hangisi?",
+    "en": "I want the same address at home every time. What is the safest way?"
+   },
+   "answer": {
+    "tr": "Modemin ayarlarında kartın MAC numarasına bir adres ayırmak. Kart yine DHCP ile sorar ama hep aynı cevabı alır, modem de o adresi başkasına vermez.",
+    "en": "Reserve an address for the MAC number of the board in the settings of the router. The board still asks over DHCP but always gets the same answer, and the router gives that address to nobody else."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 5,
+   "lit": {
+    "ready": true
+   },
+   "said": "the router gave it to me",
+   "packets": [
+    "DHCP Is there somebody who gives me an address?",
+    "DHCP 192.168.1.100 is yours"
+   ]
+  },
+  {
+   "visit": {
+    "address": "http://192.168.1.100/"
+   },
+   "run": 0.5,
+   "page": "the router gave it"
+  },
+  {
+   "hold": {
+    "switch": {
+     "closed": [
+      1
+     ]
+    },
+    "esp": {
+     "pressed": [
+      "RESET"
+     ]
+    }
+   },
+   "run": 0.3
+  },
+  {
+   "hold": {
+    "switch": {
+     "closed": [
+      1
+     ]
+    },
+    "esp": {}
+   },
+   "run": 5,
+   "lit": {
+    "ready": true
+   },
+   "said": "192.168.1.60, I chose it myself"
+  },
+  {
+   "visit": {
+    "address": "http://192.168.1.60/"
+   },
+   "run": 0.5,
+   "page": "I chose it myself"
+  }
+ ]
+}

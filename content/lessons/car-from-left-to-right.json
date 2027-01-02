@@ -1,0 +1,544 @@
+{
+ "id": "car-from-left-to-right",
+ "order": 1150,
+ "minutes": 45,
+ "topic": "sound",
+ "level": "advanced",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Soldan sağa geçen araba",
+  "en": "A car from left to right"
+ },
+ "summary": {
+  "tr": "İki hoparlörün arasından bir araba geçer: korna yaklaşırken tiz, uzaklaşırken pes duyulur. Program yalnız sesin yolunu hesaplar, gerisi kendiliğinden olur.",
+  "en": "A car drives past between two speakers: its horn sounds higher while it comes and lower when it goes. The program only works out how far the sound has to travel; the rest happens by itself."
+ },
+ "project": {
+  "format": 1,
+  "name": "A car from left to right",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "left",
+    "item": "adafruit/max98357a-breakout",
+    "at": [
+     6.44,
+     16.99
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "right",
+    "item": "adafruit/max98357a-breakout",
+    "at": [
+     59.78,
+     16.99
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     29.97,
+     19.5
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 22000
+    }
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     40.13,
+     16.96
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 10000
+    }
+   },
+   {
+    "uid": "ls",
+    "item": "generic/speaker-8ohm",
+    "at": [
+     0.33,
+     -49.01
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "rs",
+    "item": "generic/speaker-8ohm",
+    "at": [
+     53.67,
+     -49.01
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "esp",
+    "item": "sparkfun/esp32-thing",
+    "at": [
+     33.3,
+     57.1
+    ],
+    "rot": 90
+   },
+   {
+    "uid": "battery",
+    "item": "generic/battery-aa-3",
+    "at": [
+     104,
+     17.845
+    ],
+    "rot": 180
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "esp",
+     "GND_1"
+    ],
+    "to": [
+     "bb",
+     "L-6"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "esp",
+     "3V3_1"
+    ],
+    "to": [
+     "bb",
+     "a11"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "esp",
+     "GPIO27"
+    ],
+    "to": [
+     "bb",
+     "b25"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "esp",
+     "GPIO26"
+    ],
+    "to": [
+     "bb",
+     "b24"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "esp",
+     "GPIO25"
+    ],
+    "to": [
+     "bb",
+     "b23"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "a4"
+    ],
+    "to": [
+     "bb",
+     "a25"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "a3"
+    ],
+    "to": [
+     "bb",
+     "a24"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "a2"
+    ],
+    "to": [
+     "bb",
+     "a23"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "e11"
+    ],
+    "to": [
+     "bb",
+     "f11"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "e15"
+    ],
+    "to": [
+     "bb",
+     "f15"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "e19"
+    ],
+    "to": [
+     "bb",
+     "f19"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "b6"
+    ],
+    "to": [
+     "bb",
+     "b11"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "b15"
+    ],
+    "to": [
+     "bb",
+     "b27"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "a19"
+    ],
+    "to": [
+     "bb",
+     "L-16"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "bb",
+     "a7"
+    ],
+    "to": [
+     "bb",
+     "L-5"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "bb",
+     "a28"
+    ],
+    "to": [
+     "bb",
+     "L-22"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "bb",
+     "a8"
+    ],
+    "to": [
+     "bb",
+     "L+6"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w18",
+    "from": [
+     "bb",
+     "a29"
+    ],
+    "to": [
+     "bb",
+     "L+24"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w19",
+    "from": [
+     "battery",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "L+25"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w20",
+    "from": [
+     "battery",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "L-25"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w21",
+    "from": [
+     "left",
+     "SPK+"
+    ],
+    "to": [
+     "ls",
+     "+"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w22",
+    "from": [
+     "left",
+     "SPK-"
+    ],
+    "to": [
+     "ls",
+     "-"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w23",
+    "from": [
+     "right",
+     "SPK+"
+    ],
+    "to": [
+     "rs",
+     "+"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w24",
+    "from": [
+     "right",
+     "SPK-"
+    ],
+    "to": [
+     "rs",
+     "-"
+    ],
+    "color": "purple"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Üç tel, iki yükselteç",
+    "en": "Three wires, two amplifiers"
+   },
+   "text": {
+    "tr": "İki yükselteç de aynı üç tele bağlanır. LRC telindeki işaret her sayının sola mı sağa mı ait olduğunu söyler. ESP32 sinyali verir, iki yükselteci de üç AA pil besler. GND'lerin hepsi birleşir.",
+    "en": "Both amplifiers hang on the same three wires. The signal on LRC tells whether a number belongs to the left or to the right. The ESP32 only sends the signal, three AA batteries feed both amplifiers, and all GNDs are joined."
+   },
+   "pins": [
+    [
+     "esp",
+     "GPIO25"
+    ],
+    [
+     "esp",
+     "GPIO26"
+    ],
+    [
+     "esp",
+     "GPIO27"
+    ],
+    [
+     "left",
+     "DIN"
+    ],
+    [
+     "right",
+     "DIN"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Kim sol, kim sağ?",
+    "en": "Who is left, who is right?"
+   },
+   "text": {
+    "tr": "Bunu SD pinindeki gerilim seçer. 1,4 V'un üstünde yükselteç sol sayıları çalar: soldaki SD 3,3 V'a gider. 0,77 ile 1,4 V arasında sağ sayıları çalar: 22 kΩ ile 10 kΩ, 3,3 V'u 1,03 V'a böler.",
+    "en": "The voltage on the pin SD decides. Above 1.4 V the amplifier plays the left numbers, so SD of the left one goes to 3.3 V. Between 0.77 and 1.4 V it plays the right ones: 22 kΩ and 10 kΩ divide the 3.3 V down to 1.03 V."
+   },
+   "pins": [
+    [
+     "left",
+     "SD"
+    ],
+    [
+     "right",
+     "SD"
+    ],
+    [
+     "r1",
+     "1"
+    ],
+    [
+     "r1",
+     "2"
+    ],
+    [
+     "r2",
+     "2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Arabayı geçir",
+    "en": "Let the car pass"
+   },
+   "text": {
+    "tr": "Karttaki 0 düğmesine bas ve iki hoparlörün ortasında, bir metre uzakta dur. Araba soldan gelir, önünden geçer, sağda kaybolur. Korna hep 500 Hz'dir ama gelirken 531, giderken 472 Hz duyarsın. Piyanoda yan yana iki beyaz tuş kadar fark.",
+    "en": "Press the button marked 0 on the board and stand in the middle, a metre away from the speakers. The car comes from the left, passes you and fades away on the right. The horn is always 500 Hz, yet you hear 531 Hz while it comes and 472 Hz when it goes. That is as far apart as two white keys side by side on a piano."
+   }
+  },
+  {
+   "title": {
+    "tr": "Ses neden değişir?",
+    "en": "Why does the sound change?"
+   },
+   "text": {
+    "tr": "Programda \"tizleştir\" diye bir satır yoktur. Yalnız şu hesap vardır: şimdi duyduğun ses, yolun süresi kadar önce çıktı (away / SOUND). Araba yaklaşırken bu süre kısalır, dalgalar sıkışır ve ses tizleşir. Buna Doppler etkisi denir.",
+    "en": "No line of the program says \"make it higher\". There is only this: what you hear now left the car earlier, by the time it took to get here (away / SOUND). While the car comes closer that time shrinks, the waves are squeezed together and the tone goes up. This is called the Doppler effect."
+   }
+  }
+ ],
+ "code": {
+  "tr": "#include <ESP_I2S.h>\n\nconst int RATE = 16000;\nconst int BUTTON = 0;                       // karttaki düğme\nconst float SOUND = 343, CAR = 20;          // metre/saniye; araba saatte 72 km gider\nconst float ROAD = 10;                      // yol senden 10 metre uzakta\nconst float HORN = 500;                     // Hz\n\nI2SClass out;\nlong played = 6 * RATE;                     // yolculuk 6 saniye sürer\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(BUTTON, INPUT_PULLUP);\n  out.setPins(26, 25, 27);                  // BCLK, LRC, DIN\n  out.begin(I2S_MODE_STD, RATE, I2S_DATA_BIT_WIDTH_16BIT, I2S_SLOT_MODE_STEREO);\n}\n\nvoid loop() {\n  if (digitalRead(BUTTON) == LOW && played >= 6 * RATE) {\n    played = 0;\n    Serial.println(\"Araba geliyor\");\n  }\n  int16_t piece[160] = {0};                 // sol, sağ, sol, sağ...\n  for (int i = 0; i < 160 && played < 6 * RATE; i += 2) {\n    float t = played++ / (float)RATE;\n    float x = CAR * t - 60;                 // 60 m soldan 60 m sağa\n    float away = sqrtf(x * x + ROAD * ROAD);\n    float turns = HORN * (t - away / SOUND);          // ses yola bu kadar önce çıktı\n    float horn = 9000 * ROAD / away * sinf(2 * PI * (turns - floorf(turns)));\n    piece[i] = horn * (1 - x / away) / 2;\n    piece[i + 1] = horn * (1 + x / away) / 2;\n  }\n  out.write((uint8_t *)piece, sizeof(piece));\n}\n",
+  "en": "#include <ESP_I2S.h>\n\nconst int RATE = 16000;\nconst int BUTTON = 0;                       // the button on the board\nconst float SOUND = 343, CAR = 20;          // metres a second; the car does 72 km an hour\nconst float ROAD = 10;                      // the road is 10 metres away from you\nconst float HORN = 500;                     // Hz\n\nI2SClass out;\nlong played = 6 * RATE;                     // the drive lasts 6 seconds\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(BUTTON, INPUT_PULLUP);\n  out.setPins(26, 25, 27);                  // BCLK, LRC, DIN\n  out.begin(I2S_MODE_STD, RATE, I2S_DATA_BIT_WIDTH_16BIT, I2S_SLOT_MODE_STEREO);\n}\n\nvoid loop() {\n  if (digitalRead(BUTTON) == LOW && played >= 6 * RATE) {\n    played = 0;\n    Serial.println(\"Here comes the car\");\n  }\n  int16_t piece[160] = {0};                 // left, right, left, right...\n  for (int i = 0; i < 160 && played < 6 * RATE; i += 2) {\n    float t = played++ / (float)RATE;\n    float x = CAR * t - 60;                 // from 60 m on the left to 60 m on the right\n    float away = sqrtf(x * x + ROAD * ROAD);\n    float turns = HORN * (t - away / SOUND);          // the sound set off that much earlier\n    float horn = 9000 * ROAD / away * sinf(2 * PI * (turns - floorf(turns)));\n    piece[i] = horn * (1 - x / away) / 2;\n    piece[i + 1] = horn * (1 + x / away) / 2;\n  }\n  out.write((uint8_t *)piece, sizeof(piece));\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Radar bir arabanın hızını nasıl ölçer?",
+    "en": "How does a radar measure the speed of a car?"
+   },
+   "answer": {
+    "tr": "Aynı etkiyle: gönderdiği radyo dalgası yaklaşan arabadan biraz daha sık geri gelir. Aradaki fark hızı verir.",
+    "en": "With the same effect: the radio waves it sends come back from an approaching car a little closer together. The difference gives the speed."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.3,
+   "sounds": {
+    "ls": false,
+    "rs": false
+   }
+  },
+  {
+   "hold": {
+    "esp": {
+     "pressed": [
+      "GPIO0"
+     ]
+    }
+   },
+   "run": 0.2,
+   "said": "Here comes the car"
+  },
+  {
+   "hold": {
+    "esp": {}
+   },
+   "run": 1.4,
+   "sounds": {
+    "ls": [
+     515,
+     545
+    ],
+    "rs": false
+   }
+  },
+  {
+   "run": 2.6,
+   "sounds": {
+    "ls": false,
+    "rs": [
+     463,
+     484
+    ]
+   }
+  }
+ ]
+}

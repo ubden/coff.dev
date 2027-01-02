@@ -1,0 +1,359 @@
+{
+ "id": "the-rock-that-answers",
+ "order": 1149,
+ "minutes": 30,
+ "topic": "sound",
+ "level": "middle",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Cevap veren kaya",
+  "en": "The rock that answers"
+ },
+ "summary": {
+  "tr": "Ekranda kayanın uzaklığını seç ve seslen: yankı, sesin gidip döndüğü kadar sonra gelir. Yakın kayada iki ses birbirine karışır.",
+  "en": "Pick how far away the rock is and shout: the echo comes after the time the sound needs to go there and back. With a rock close by, the two run together."
+ },
+ "project": {
+  "format": 1,
+  "name": "The rock that answers",
+  "items": [
+   {
+    "uid": "tt",
+    "item": "lilygo/t-display",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "amp",
+    "item": "adafruit/max98357a-breakout",
+    "at": [
+     -52.415,
+     17.175
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "speaker",
+    "item": "generic/speaker-8ohm",
+    "at": [
+     -111.05,
+     5.7
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "battery",
+    "item": "generic/battery-aaa-3",
+    "at": [
+     -106.475,
+     -32.19
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "battery",
+     "+"
+    ],
+    "to": [
+     "amp",
+     "Vin"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "battery",
+     "-"
+    ],
+    "to": [
+     "amp",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "tt",
+     "GND1"
+    ],
+    "to": [
+     "amp",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "tt",
+     "GPIO21"
+    ],
+    "to": [
+     "amp",
+     "DIN"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "tt",
+     "GPIO22"
+    ],
+    "to": [
+     "amp",
+     "BCLK"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "tt",
+     "GPIO17"
+    ],
+    "to": [
+     "amp",
+     "LRC"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "amp",
+     "SPK+"
+    ],
+    "to": [
+     "speaker",
+     "+"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "amp",
+     "SPK-"
+    ],
+    "to": [
+     "speaker",
+     "-"
+    ],
+    "color": "purple"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Bağla",
+    "en": "Wire it up"
+   },
+   "text": {
+    "tr": "Ekran ve iki düğme kartın üstündedir. Yükselteç GPIO21, 22 ve 17'den sayı, pillerden akım alır. TFT_eSPI kütüphanesinde User_Setup_Select.h dosyasından bu kartın ayarını (Setup25) seç.",
+    "en": "The display and two buttons are on the board. The amplifier gets its numbers from GPIO21, 22 and 17 and its power from the batteries. In the library TFT_eSPI choose the setup of this board (Setup25) in the file User_Setup_Select.h."
+   },
+   "pins": [
+    [
+     "tt",
+     "GPIO21"
+    ],
+    [
+     "tt",
+     "GPIO22"
+    ],
+    [
+     "tt",
+     "GPIO17"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Seslen",
+    "en": "Shout"
+   },
+   "text": {
+    "tr": "Kartın sağ düğmesine (GPIO35) bas: hoparlör \"huu\" diye seslenir. Kaya 80 metrededir; ses gidip dönerken 160 metre yol alır. Ses havada saniyede 343 metre gider: 160 / 343 = 0,47 saniye sonra yankı gelir, hem de daha kısık.",
+    "en": "Press the right button of the board (GPIO35): the speaker shouts \"hoo\". The rock is 80 metres away, so the sound travels 160 metres there and back. Sound covers 343 metres of air in a second: 160 / 343 = 0.47 seconds later the echo arrives, and it is quieter."
+   }
+  },
+  {
+   "title": {
+    "tr": "Kayayı taşı",
+    "en": "Move the rock"
+   },
+   "text": {
+    "tr": "Sol düğme (GPIO0) her basışta kayayı 10 metre uzaklaştırır, 100'den sonra 10'a döner. 10 metrede yankı 0,06 saniye sonra gelir; sen daha \"huu\" derken. Kulağın iki ses değil, uzayan tek bir ses duyar. Boş odaların çınlaması da budur.",
+    "en": "Each press on the left button (GPIO0) moves the rock 10 metres further, and after 100 it is back at 10. There the echo comes after 0.06 seconds, while you are still shouting. Your ear hears one longer sound and not two. That is what makes an empty room ring."
+   }
+  },
+  {
+   "title": {
+    "tr": "Yankının programı",
+    "en": "The program of an echo"
+   },
+   "text": {
+    "tr": "shout(t) seslenişin t anındaki hâlini verir. Yankı aynı işlevdir, yalnız daha geç ve daha kısık: shout(t - echoAfter()). İkisi toplanınca hoparlör hem seni hem kayayı çalar.",
+    "en": "shout(t) gives the shout at the moment t. The echo is the same function, only later and quieter: shout(t - echoAfter()). Add the two, and the speaker plays both you and the rock."
+   }
+  }
+ ],
+ "code": {
+  "tr": "#include <ESP_I2S.h>\n#include <TFT_eSPI.h>\n\nconst int RATE = 16000;\nconst int FURTHER = 0, SHOUT = 35;          // karttaki sol ve sağ düğme\nconst float SPEED = 343;                    // sesin havadaki hızı, metre/saniye\n\nI2SClass sound;\nTFT_eSPI screen = TFT_eSPI();\nint metres = 80;\nint played = 2 * RATE;                      // seslenişten beri çalınan örnek\n\nfloat echoAfter() { return 2 * metres / SPEED; }\n\nvoid show() {\n  screen.fillScreen(TFT_BLACK);\n  screen.setTextSize(4);\n  screen.setCursor(10, 20);\n  screen.printf(\"%d m\", metres);\n  screen.setTextSize(3);\n  screen.setCursor(10, 80);\n  screen.printf(\"%.2f s\", echoAfter());\n  Serial.printf(\"%d m, yankı %.2f s\\n\", metres, echoAfter());\n}\n\nfloat shout(float t) {                      // 0,2 saniyelik bir \"huu\"\n  if (t < 0 || t > 0.2f) return 0;\n  return sinf(2 * PI * 400 * t) * sinf(PI * t / 0.2f);\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(FURTHER, INPUT_PULLUP);\n  pinMode(SHOUT, INPUT);\n  screen.init();\n  screen.setRotation(1);\n  show();\n  sound.setPins(22, 17, 21);                // BCLK, LRC, DIN\n  sound.begin(I2S_MODE_STD, RATE, I2S_DATA_BIT_WIDTH_16BIT, I2S_SLOT_MODE_MONO);\n}\n\nvoid loop() {\n  static bool before = false;\n  bool further = digitalRead(FURTHER) == LOW;\n  if (further && !before) {\n    metres = metres < 100 ? metres + 10 : 10;\n    show();\n  }\n  before = further;\n  if (digitalRead(SHOUT) == LOW && played >= 2 * RATE) played = 0;\n\n  int16_t piece[80];\n  for (int16_t &sample : piece) {\n    float t = played++ / (float)RATE;\n    sample = 9000 * shout(t) + 4000 * shout(t - echoAfter());\n  }\n  sound.write((uint8_t *)piece, sizeof(piece));\n}\n",
+  "en": "#include <ESP_I2S.h>\n#include <TFT_eSPI.h>\n\nconst int RATE = 16000;\nconst int FURTHER = 0, SHOUT = 35;          // the left and the right button of the board\nconst float SPEED = 343;                    // speed of sound in air, metres a second\n\nI2SClass sound;\nTFT_eSPI screen = TFT_eSPI();\nint metres = 80;\nint played = 2 * RATE;                      // samples since the shout\n\nfloat echoAfter() { return 2 * metres / SPEED; }\n\nvoid show() {\n  screen.fillScreen(TFT_BLACK);\n  screen.setTextSize(4);\n  screen.setCursor(10, 20);\n  screen.printf(\"%d m\", metres);\n  screen.setTextSize(3);\n  screen.setCursor(10, 80);\n  screen.printf(\"%.2f s\", echoAfter());\n  Serial.printf(\"%d m, echo after %.2f s\\n\", metres, echoAfter());\n}\n\nfloat shout(float t) {                      // a \"hoo\" that lasts 0.2 seconds\n  if (t < 0 || t > 0.2f) return 0;\n  return sinf(2 * PI * 400 * t) * sinf(PI * t / 0.2f);\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(FURTHER, INPUT_PULLUP);\n  pinMode(SHOUT, INPUT);\n  screen.init();\n  screen.setRotation(1);\n  show();\n  sound.setPins(22, 17, 21);                // BCLK, LRC, DIN\n  sound.begin(I2S_MODE_STD, RATE, I2S_DATA_BIT_WIDTH_16BIT, I2S_SLOT_MODE_MONO);\n}\n\nvoid loop() {\n  static bool before = false;\n  bool further = digitalRead(FURTHER) == LOW;\n  if (further && !before) {\n    metres = metres < 100 ? metres + 10 : 10;\n    show();\n  }\n  before = further;\n  if (digitalRead(SHOUT) == LOW && played >= 2 * RATE) played = 0;\n\n  int16_t piece[80];\n  for (int16_t &sample : piece) {\n    float t = played++ / (float)RATE;\n    sample = 9000 * shout(t) + 4000 * shout(t - echoAfter());\n  }\n  sound.write((uint8_t *)piece, sizeof(piece));\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Gerçek bir kayanın uzaklığını nasıl bulursun?",
+    "en": "How do you find the distance of a real rock?"
+   },
+   "answer": {
+    "tr": "El çırp ve yankıya kadar geçen süreyi ölç. 343 ile çarp, yarısını al: 1 saniye için 171 metre.",
+    "en": "Clap your hands and measure the time until the echo. Multiply by 343 and take half: one second means 171 metres."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.4,
+   "said": "80 m, echo after 0.47 s",
+   "sounds": {
+    "speaker": false
+   },
+   "drawn": {
+    "tt": [
+     1,
+     30
+    ]
+   }
+  },
+  {
+   "hold": {
+    "tt": {
+     "pressed": [
+      "GPIO35"
+     ]
+    }
+   },
+   "run": 0.2,
+   "sounds": {
+    "speaker": [
+     392,
+     408
+    ]
+   }
+  },
+  {
+   "hold": {
+    "tt": {}
+   },
+   "run": 0.2,
+   "sounds": {
+    "speaker": false
+   }
+  },
+  {
+   "run": 0.25,
+   "sounds": {
+    "speaker": [
+     392,
+     408
+    ]
+   }
+  },
+  {
+   "run": 1.3,
+   "sounds": {
+    "speaker": false
+   }
+  },
+  {
+   "hold": {
+    "tt": {
+     "pressed": [
+      "GPIO0"
+     ]
+    }
+   },
+   "run": 0.1,
+   "said": "90 m"
+  },
+  {
+   "hold": {
+    "tt": {}
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "tt": {
+     "pressed": [
+      "GPIO0"
+     ]
+    }
+   },
+   "run": 0.1,
+   "said": "100 m"
+  },
+  {
+   "hold": {
+    "tt": {}
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "tt": {
+     "pressed": [
+      "GPIO0"
+     ]
+    }
+   },
+   "run": 0.1,
+   "said": "10 m, echo after 0.06 s"
+  },
+  {
+   "hold": {
+    "tt": {}
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "tt": {
+     "pressed": [
+      "GPIO35"
+     ]
+    }
+   },
+   "run": 0.3,
+   "sounds": {
+    "speaker": [
+     392,
+     408
+    ]
+   }
+  },
+  {
+   "hold": {
+    "tt": {}
+   },
+   "run": 0.4,
+   "sounds": {
+    "speaker": false
+   }
+  }
+ ]
+}

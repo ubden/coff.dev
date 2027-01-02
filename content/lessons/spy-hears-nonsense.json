@@ -1,0 +1,142 @@
+{
+ "id": "spy-hears-nonsense",
+ "order": 1183,
+ "minutes": 30,
+ "topic": "wireless",
+ "level": "middle",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Casus saçma şeyler duyar",
+  "en": "The spy hears nonsense"
+ },
+ "summary": {
+  "tr": "İki arkadaş harfleri gizli bir sayı kadar kaydırıp yollar; üçüncü kart her şeyi duyar ama anlamaz.",
+  "en": "Two friends shift each letter by a secret number before they send; a third board hears it all and understands nothing."
+ },
+ "project": {
+  "format": 1,
+  "name": "The spy hears nonsense",
+  "items": [
+   {
+    "uid": "board",
+    "item": "bbc/microbit-v2",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "spy",
+    "item": "bbc/microbit-v2",
+    "at": [
+     65.6,
+     0
+    ],
+    "rot": 0,
+    "code": "from microbit import *\nimport radio\n\nradio.on()\nradio.config(group=7)\ndisplay.show(Image.PITCHFORK)\n\nwhile True:\n    heard = radio.receive()\n    if heard:\n        print(heard)\n        display.scroll(heard)\n        display.show(Image.PITCHFORK)\n    sleep(20)\n",
+    "language": "python"
+   },
+   {
+    "uid": "two",
+    "item": "bbc/microbit-v2",
+    "at": [
+     131.2,
+     0
+    ],
+    "rot": 0,
+    "code": "from microbit import *\nimport radio\n\nKEY = 7\nMESSAGE = \"MEET AT FIVE\"\n\n\ndef shift(text, steps):\n    result = \"\"\n    for letter in text:\n        if letter != \" \":\n            letter = chr((ord(letter) - ord(\"A\") + steps) % 26 + ord(\"A\"))\n        result += letter\n    return result\n\n\nradio.on()\nradio.config(group=7)\ndisplay.show(Image.HAPPY)\n\nwhile True:\n    if button_a.was_pressed():\n        radio.send(shift(MESSAGE, KEY))\n    heard = radio.receive()\n    if heard:\n        text = shift(heard, -KEY)\n        print(text)\n        display.scroll(text)\n        display.show(Image.HAPPY)\n    sleep(20)\n",
+    "language": "python"
+   }
+  ],
+  "wires": []
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Radyo herkese konuşur",
+    "en": "Radio talks to everyone"
+   },
+   "text": {
+    "tr": "Soldaki ve sağdaki kart arkadaştır, ortadaki casustur. Casus yalnız aynı grubu dinler; bunun için ne şifre ne izin gerekir. Radyoda söylediğin her şeyi herkesin duyduğunu varsay.",
+    "en": "The left and the right board are friends, the one in the middle is a spy. All the spy does is listen to the same group, and that needs neither a password nor permission. Assume that everybody hears what you say by radio."
+   }
+  },
+  {
+   "title": {
+    "tr": "Harfleri kaydır",
+    "en": "Shift the letters"
+   },
+   "text": {
+    "tr": "KEY 7 ise her harf alfabede 7 ileri gider: A yerine H, B yerine I. Z'yi geçince % 26 başa döndürür. Arkadaşın aynı sayıyı geri sayar ve mesajı okur.",
+    "en": "With KEY 7 each letter moves 7 places on in the alphabet: H for A, I for B. Beyond Z the % 26 goes back to the start. Your friend counts the same number back and can read it."
+   }
+  },
+  {
+   "title": {
+    "tr": "Şimdi sen casussun",
+    "en": "Now you are the spy"
+   },
+   "text": {
+    "tr": "Sol kartta A'ya bas ve üç karta bak. Casusun ışıklarındaki yazıyı kâğıda yaz. Anahtarı bilmeden çözebilir misin?",
+    "en": "Press A on the left board and watch all three. Write down what runs over the lights of the spy. Can you read it without the key?"
+   }
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "from microbit import *\nimport radio\n\nKEY = 7\nMESSAGE = \"PARKA GEL\"\n\n\ndef shift(text, steps):\n    result = \"\"\n    for letter in text:\n        if letter != \" \":\n            letter = chr((ord(letter) - ord(\"A\") + steps) % 26 + ord(\"A\"))\n        result += letter\n    return result\n\n\nradio.on()\nradio.config(group=7)\ndisplay.show(Image.HAPPY)\n\nwhile True:\n    if button_a.was_pressed():\n        radio.send(shift(MESSAGE, KEY))\n    heard = radio.receive()\n    if heard:\n        text = shift(heard, -KEY)\n        print(text)\n        display.scroll(text)\n        display.show(Image.HAPPY)\n    sleep(20)\n",
+  "en": "from microbit import *\nimport radio\n\nKEY = 7\nMESSAGE = \"MEET AT FIVE\"\n\n\ndef shift(text, steps):\n    result = \"\"\n    for letter in text:\n        if letter != \" \":\n            letter = chr((ord(letter) - ord(\"A\") + steps) % 26 + ord(\"A\"))\n        result += letter\n    return result\n\n\nradio.on()\nradio.config(group=7)\ndisplay.show(Image.HAPPY)\n\nwhile True:\n    if button_a.was_pressed():\n        radio.send(shift(MESSAGE, KEY))\n    heard = radio.receive()\n    if heard:\n        text = shift(heard, -KEY)\n        print(text)\n        display.scroll(text)\n        display.show(Image.HAPPY)\n    sleep(20)\n"
+ },
+ "others": {
+  "spy": "from microbit import *\nimport radio\n\nradio.on()\nradio.config(group=7)\ndisplay.show(Image.PITCHFORK)\n\nwhile True:\n    heard = radio.receive()\n    if heard:\n        print(heard)\n        display.scroll(heard)\n        display.show(Image.PITCHFORK)\n    sleep(20)\n",
+  "two": "from microbit import *\nimport radio\n\nKEY = 7\nMESSAGE = \"PARKA GEL\"\n\n\ndef shift(text, steps):\n    result = \"\"\n    for letter in text:\n        if letter != \" \":\n            letter = chr((ord(letter) - ord(\"A\") + steps) % 26 + ord(\"A\"))\n        result += letter\n    return result\n\n\nradio.on()\nradio.config(group=7)\ndisplay.show(Image.HAPPY)\n\nwhile True:\n    if button_a.was_pressed():\n        radio.send(shift(MESSAGE, KEY))\n    heard = radio.receive()\n    if heard:\n        text = shift(heard, -KEY)\n        print(text)\n        display.scroll(text)\n        display.show(Image.HAPPY)\n    sleep(20)\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Bu şifre güvenli mi?",
+    "en": "Is this cipher safe?"
+   },
+   "answer": {
+    "tr": "Hayır. Yalnız 25 ayrı kaydırma vardır; casus hepsini birkaç dakikada dener ve anlamlı olanı seçer. Telefonların kullandığı şifrelerde anahtar sayısı 39 basamaklıdır, orada denemek işe yaramaz.",
+    "en": "No. There are only 25 different shifts; a spy tries them all in a few minutes and picks the one that makes sense. In the ciphers of your phone the number of keys has 39 digits, and trying is hopeless."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.3,
+   "lit": {
+    "spy.0,0": true,
+    "two.4,1": true
+   }
+  },
+  {
+   "hold": {
+    "board": {
+     "pressed": [
+      "P5"
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "board": {}
+   },
+   "run": 0.2
+  },
+  {
+   "run": 0.1
+  },
+  {
+   "run": 7,
+   "shows": {
+    "two": "MEET AT FIVE",
+    "spy": "TLLA HA MPCL"
+   }
+  }
+ ]
+}

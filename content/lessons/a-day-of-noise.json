@@ -1,0 +1,406 @@
+{
+ "id": "a-day-of-noise",
+ "order": 1155,
+ "minutes": 35,
+ "topic": "sound",
+ "level": "middle",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Kulağının günlük hakkı",
+  "en": "A day's worth of noise"
+ },
+ "summary": {
+  "tr": "Sekiz ışık kulağının bugünkü gürültü hakkıdır. Ses yükseldikçe ışıklar daha çabuk söner; her 3 desibelde süre yarıya iner.",
+  "en": "Eight lights are the noise your ears can take today. The louder it is, the faster they go out: with every 3 decibels the time is cut in half."
+ },
+ "project": {
+  "format": 1,
+  "name": "A day's worth of noise",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-830",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "pico",
+    "item": "raspberry-pi/pico-2",
+    "at": [
+     16.79,
+     1.15
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "mic",
+    "item": "generic/inmp441-module",
+    "at": [
+     62.85,
+     20.3
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bar",
+    "item": "generic/led-module-8-red",
+    "at": [
+     23.05,
+     72.6
+    ],
+    "rot": 180
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "j5"
+    ],
+    "to": [
+     "bb",
+     "R+4"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "j3"
+    ],
+    "to": [
+     "bb",
+     "R-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "a3"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "j26"
+    ],
+    "to": [
+     "bb",
+     "R-21"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "j27"
+    ],
+    "to": [
+     "bb",
+     "R+21"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "a26"
+    ],
+    "to": [
+     "bb",
+     "L-21"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "a20"
+    ],
+    "to": [
+     "bb",
+     "a27"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "b19"
+    ],
+    "to": [
+     "bb",
+     "b28"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "j20"
+    ],
+    "to": [
+     "bb",
+     "j28"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "a9"
+    ],
+    "to": [
+     "bar",
+     "D8"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "a10"
+    ],
+    "to": [
+     "bar",
+     "D7"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "a11"
+    ],
+    "to": [
+     "bar",
+     "D6"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "a12"
+    ],
+    "to": [
+     "bar",
+     "D5"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "a14"
+    ],
+    "to": [
+     "bar",
+     "D4"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "bb",
+     "a15"
+    ],
+    "to": [
+     "bar",
+     "D3"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "bb",
+     "a16"
+    ],
+    "to": [
+     "bar",
+     "D2"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "bb",
+     "a17"
+    ],
+    "to": [
+     "bar",
+     "D1"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w18",
+    "from": [
+     "bb",
+     "a18"
+    ],
+    "to": [
+     "bar",
+     "COM"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Bağla",
+    "en": "Wire it up"
+   },
+   "text": {
+    "tr": "Mikrofon 3,3 V ile çalışır ve üç telle sayı yollar. Işık modülünde her LED'in direnci hazırdır, bu yüzden Pico'nun sekiz pini ona doğrudan gider.",
+    "en": "The microphone runs on 3.3 V and sends numbers over three wires. In the light module every LED already has its resistor, so eight pins of the Pico go straight to it."
+   },
+   "pins": [
+    [
+     "mic",
+     "SCK"
+    ],
+    [
+     "mic",
+     "WS"
+    ],
+    [
+     "mic",
+     "SD"
+    ],
+    [
+     "bar",
+     "D1"
+    ],
+    [
+     "bar",
+     "D8"
+    ],
+    [
+     "bar",
+     "COM"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Günü hızlandır",
+    "en": "Speed up the day"
+   },
+   "text": {
+    "tr": "Burada bir saniye on dakika sayılır. Sesi 93 dB yap, yani çim biçme makinesinin yanı: sekiz ışık sekiz saniyeden önce söner, bu 76 dakika demektir. 57 dB'de ise bütün gün yanarlar.",
+    "en": "Here one second counts as ten minutes. Set the sound to 93 dB, as beside a lawn mower: all eight lights are out in less than eight seconds, which means 76 minutes. At 57 dB they stay on all day."
+   }
+  },
+  {
+   "title": {
+    "tr": "Kural: her 3 dB yarısı",
+    "en": "The rule: 3 dB halves it"
+   },
+   "text": {
+    "tr": "Kulak 85 dB'e günde 8 saat dayanır. 88 dB iki kat güçlü sestir ve süre 4 saate iner, 91'de 2 saate. 2 ** ((loud - 85) / 3) tam bunu söyler: hakkın kaç kat hızlı tükendiğini.",
+    "en": "Ears can take 85 dB for 8 hours a day. 88 dB is twice the power, and the time drops to 4 hours, at 91 to 2 hours. 2 ** ((loud - 85) / 3) says just that: how many times faster the share is used up."
+   }
+  },
+  {
+   "title": {
+    "tr": "Gerçek bir gün",
+    "en": "A real day"
+   },
+   "text": {
+    "tr": "FAST'e 1 yaz, kartı bir powerbank'e tak ve gününü ölç: okul zili, servis, kulaklık. Kulak sessizlikte dinlenir. Ama hakkını her gün aşarsan kaybolan duyma geri gelmez.",
+    "en": "Write 1 for FAST, plug the board into a power bank and measure your day: school bell, bus, headphones. Ears recover in silence. But if you overdo it every day, the hearing you lose does not come back."
+   }
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "from array import array\nfrom machine import I2S, Pin\nfrom math import log10, sqrt\n\nFAST = 600                       # burada bir saniye on dakika sayılır; gerçekte 1 yaz\nDAY = 8 * 3600                   # 85 dB'lik sese izin verilen süre, saniye\n\nlights = [Pin(n, Pin.OUT) for n in (13, 12, 11, 10, 9, 8, 7, 6)]\near = I2S(0, sck=Pin(14), ws=Pin(15), sd=Pin(16), mode=I2S.RX, bits=32, format=I2S.MONO, rate=16000, ibuf=16000)\nsamples = array(\"i\", [0] * 1600)   # saniyenin onda biri\nused = 0                           # 1 olunca bugünkü hak biter\nrounds = 0\n\n\ndef decibels():\n    ear.readinto(samples)\n    middle = sum(samples) / len(samples)\n    power = sum((s - middle) ** 2 for s in samples) / len(samples)\n    return 120 + 20 * log10(sqrt(2 * power) / 2 ** 31 + 1e-9)\n\n\nwhile True:\n    loud = decibels()\n    used += FAST * 0.1 * 2 ** ((loud - 85) / 3) / DAY\n    left = max(0, 8 - int(used * 8))\n    for i, light in enumerate(lights):\n        light.value(i < left)\n    rounds += 1\n    if rounds % 10 == 0:\n        print(\"{} dB, %{} kullanıldı\".format(round(loud), round(used * 100)))\n",
+  "en": "from array import array\nfrom machine import I2S, Pin\nfrom math import log10, sqrt\n\nFAST = 600                       # here a second counts as ten minutes; write 1 for real\nDAY = 8 * 3600                   # seconds that 85 dB are allowed\n\nlights = [Pin(n, Pin.OUT) for n in (13, 12, 11, 10, 9, 8, 7, 6)]\near = I2S(0, sck=Pin(14), ws=Pin(15), sd=Pin(16), mode=I2S.RX, bits=32, format=I2S.MONO, rate=16000, ibuf=16000)\nsamples = array(\"i\", [0] * 1600)   # a tenth of a second\nused = 0                           # at 1 the share of today is gone\nrounds = 0\n\n\ndef decibels():\n    ear.readinto(samples)\n    middle = sum(samples) / len(samples)\n    power = sum((s - middle) ** 2 for s in samples) / len(samples)\n    return 120 + 20 * log10(sqrt(2 * power) / 2 ** 31 + 1e-9)\n\n\nwhile True:\n    loud = decibels()\n    used += FAST * 0.1 * 2 ** ((loud - 85) / 3) / DAY\n    left = max(0, 8 - int(used * 8))\n    for i, light in enumerate(lights):\n        light.value(i < left)\n    rounds += 1\n    if rounds % 10 == 0:\n        print(\"{} dB, {}% used\".format(round(loud), round(used * 100)))\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "100 dB'lik bir konserde hakkın ne kadar sürer?",
+    "en": "How long does your share last at a concert of 100 dB?"
+   },
+   "answer": {
+    "tr": "15 dB fazlası beş kez yarıya inmek demektir: 8 saat 32'ye bölünür, 15 dakika kalır. Kulak tıkacı sesi 20 dB kadar kısar ve konseri kurtarır.",
+    "en": "15 dB more means halving five times: 8 hours divided by 32 leaves 15 minutes. Earplugs take away some 20 dB and save the concert."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "mic": {
+     "sense": {
+      "loudness": 30
+     }
+    }
+   },
+   "run": 2,
+   "said": "57 dB, 0% used",
+   "lit": {
+    "bar.D8": true
+   }
+  },
+  {
+   "hold": {
+    "mic": {
+     "sense": {
+      "loudness": 70
+     }
+    }
+   },
+   "run": 4,
+   "said": "93 dB",
+   "lit": {
+    "bar.D8": false,
+    "bar.D5": false,
+    "bar.D4": true
+   }
+  },
+  {
+   "hold": {
+    "mic": {
+     "sense": {
+      "loudness": 90
+     }
+    }
+   },
+   "run": 1,
+   "lit": {
+    "bar.D1": false
+   }
+  }
+ ]
+}

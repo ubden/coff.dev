@@ -1,0 +1,794 @@
+{
+ "id": "guard-on-the-floor",
+ "order": 1218,
+ "minutes": 45,
+ "topic": "sensors",
+ "level": "middle",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Yerdeki bekçi",
+  "en": "The guard on the floor"
+ },
+ "summary": {
+  "tr": "Yere su damlayınca pompa durur ve biri bakana kadar durur; bekçinin kendi teli koparsa da haber verir.",
+  "en": "Water on the floor stops the pump until somebody has looked, and the guard also shouts when its own wire breaks."
+ },
+ "project": {
+  "format": 1,
+  "name": "The guard on the floor",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "xiao",
+    "item": "seeed/xiao-samd21",
+    "at": [
+     5.725,
+     14.555
+    ],
+    "rot": 270,
+    "feed": "computer"
+   },
+   {
+    "uid": "floatWire",
+    "item": "generic/slide-switch",
+    "at": [
+     27.31,
+     28.74
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "guardWire",
+    "item": "generic/slide-switch",
+    "at": [
+     40.01,
+     28.74
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     29.97,
+     19.5
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 10000
+    }
+   },
+   {
+    "uid": "button",
+    "item": "generic/push-button-6mm",
+    "at": [
+     60.45,
+     22.99
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     62.99,
+     37.28
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 820
+    }
+   },
+   {
+    "uid": "alarm",
+    "item": "generic/led-5mm",
+    "at": [
+     72.12,
+     21.8
+    ],
+    "rot": 0,
+    "props": {
+     "color": "red"
+    }
+   },
+   {
+    "uid": "buzzer",
+    "item": "seeed/grove-passive-buzzer",
+    "at": [
+     52,
+     -47.83
+    ],
+    "rot": 180
+   },
+   {
+    "uid": "full",
+    "item": "generic/reed-switch",
+    "at": [
+     7.54,
+     80.3
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "guard",
+    "item": "generic/water-level-sensor",
+    "at": [
+     46,
+     80.3
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "relay",
+    "item": "dfrobot/dfr0473",
+    "at": [
+     110,
+     10.75
+    ],
+    "rot": 180
+   },
+   {
+    "uid": "pump",
+    "item": "generic/mini-water-pump",
+    "at": [
+     187.9,
+     -33.15
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "battery",
+    "item": "generic/battery-aa-4",
+    "at": [
+     100.2,
+     81.44
+    ],
+    "rot": 270
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "j4"
+    ],
+    "to": [
+     "bb",
+     "R+3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "j3"
+    ],
+    "to": [
+     "bb",
+     "R-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "R+25"
+    ],
+    "to": [
+     "bb",
+     "L+25"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "R-25"
+    ],
+    "to": [
+     "bb",
+     "L-25"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "b3"
+    ],
+    "to": [
+     "bb",
+     "b12"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "a11"
+    ],
+    "to": [
+     "full",
+     "1"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "full",
+     "2"
+    ],
+    "to": [
+     "bb",
+     "L-10"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "a2"
+    ],
+    "to": [
+     "bb",
+     "a17"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "b17"
+    ],
+    "to": [
+     "bb",
+     "b20"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "e20"
+    ],
+    "to": [
+     "bb",
+     "f20"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "j11"
+    ],
+    "to": [
+     "bb",
+     "j20"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "j15"
+    ],
+    "to": [
+     "bb",
+     "R+12"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "a16"
+    ],
+    "to": [
+     "guard",
+     "S"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "guard",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "L+18"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "guard",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "L-19"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "bb",
+     "a7"
+    ],
+    "to": [
+     "bb",
+     "a23"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "bb",
+     "a25"
+    ],
+    "to": [
+     "bb",
+     "L-21"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w18",
+    "from": [
+     "bb",
+     "a5"
+    ],
+    "to": [
+     "bb",
+     "a24"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w19",
+    "from": [
+     "bb",
+     "a29"
+    ],
+    "to": [
+     "bb",
+     "L-24"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w20",
+    "from": [
+     "bb",
+     "j5"
+    ],
+    "to": [
+     "buzzer",
+     "SIG"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w21",
+    "from": [
+     "buzzer",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "R+22"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w22",
+    "from": [
+     "buzzer",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "R-21"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w23",
+    "from": [
+     "bb",
+     "i7"
+    ],
+    "to": [
+     "relay",
+     "D"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w24",
+    "from": [
+     "bb",
+     "j2"
+    ],
+    "to": [
+     "relay",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w25",
+    "from": [
+     "relay",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "R-24"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w26",
+    "from": [
+     "battery",
+     "+"
+    ],
+    "to": [
+     "relay",
+     "COM"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w27",
+    "from": [
+     "relay",
+     "NO"
+    ],
+    "to": [
+     "pump",
+     "+"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w28",
+    "from": [
+     "battery",
+     "-"
+    ],
+    "to": [
+     "pump",
+     "-"
+    ],
+    "color": "black"
+   }
+  ],
+  "scene": {
+   "place": "tank",
+   "jobs": {
+    "spill": {
+     "uid": "guard"
+    },
+    "high": {
+     "uid": "full"
+    },
+    "level": null,
+    "low": null
+   }
+  }
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Her sensör bir gün bozulur",
+    "en": "Every sensor fails one day"
+   },
+   "text": {
+    "tr": "Şamandıra depo dolunca pompayı durdurur. Teli koparsa su hiç \"dolu\" olmaz ve pompa susmaz. Soldaki sürgülü anahtarla bu teli kes ve ne olduğuna bak.",
+    "en": "The float stops the pump when the tank is full. If its wire breaks the tank is never \"full\" and the pump never stops. Cut that wire with the left slide switch and see what happens."
+   },
+   "pins": [
+    [
+     "full",
+     "1"
+    ],
+    [
+     "full",
+     "2"
+    ],
+    [
+     "floatWire",
+     "1"
+    ],
+    [
+     "floatWire",
+     "2"
+    ],
+    [
+     "xiao",
+     "D1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "İkinci bir göz",
+    "en": "A second eye"
+   },
+   "text": {
+    "tr": "Yerdeki sensör bambaşka bir şey görür: suyun hiç olmaması gereken yerdeki suyu. Birinci sensör yanılsa da ikincisi yanılmaz.",
+    "en": "The sensor on the floor looks for something else: water where there should never be any. Even when the first sensor is wrong, the second one is not."
+   },
+   "pins": [
+    [
+     "guard",
+     "S"
+    ],
+    [
+     "guard",
+     "+"
+    ],
+    [
+     "guard",
+     "-"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Bekçinin teli de kopar",
+    "en": "The wire of the guard breaks too"
+   },
+   "text": {
+    "tr": "Kuru sensör 0 V verir. Kopuk bir tel de 0 V gibi okunsaydı bekçi sessizce ölürdü. 10 kΩ kopuk teli 3,3 V'a çeker: bu gerilimi su hiçbir zaman veremez.",
+    "en": "A dry sensor gives 0 V. If a broken wire read 0 V as well, the guard would die without a sound. The 10 kΩ pulls a broken wire up to 3.3 V, and water never gives that much."
+   },
+   "pins": [
+    [
+     "r1",
+     "1"
+    ],
+    [
+     "r1",
+     "2"
+    ],
+    [
+     "guardWire",
+     "1"
+    ],
+    [
+     "guardWire",
+     "2"
+    ],
+    [
+     "xiao",
+     "D0"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Kilitli kalır",
+    "en": "It stays locked"
+   },
+   "text": {
+    "tr": "Su çekilse de pompa kendiliğinden başlamaz; yoksa her dakika biraz daha su basardı. Yeri sil, arızayı bul, sonra düğmeye bas.",
+    "en": "The pump does not start again when the floor dries, or it would flood the room a little more every minute. Wipe the floor, find the fault, then press the button."
+   },
+   "pins": [
+    [
+     "button",
+     "1"
+    ],
+    [
+     "alarm",
+     "A"
+    ],
+    [
+     "buzzer",
+     "SIG"
+    ],
+    [
+     "relay",
+     "D"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "const int GUARD = A0, FULL = 1, SOUND = 10, ALARM = 3, BUTTON = 5, PUMP = 8;\nconst int WET = 60, NO_WIRE = 900;\nconst unsigned long REST = 4000;       // ms, dolunca pompa en az bu kadar dinlenir\n\nbool locked = false;\nunsigned long fullAt = 0;\n\nvoid lock(const char* words) {\n  locked = true;\n  digitalWrite(PUMP, LOW);\n  Serial.println(words);\n}\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(FULL, INPUT_PULLUP);\n  pinMode(BUTTON, INPUT_PULLUP);\n  pinMode(SOUND, OUTPUT);\n  pinMode(ALARM, OUTPUT);\n  pinMode(PUMP, OUTPUT);\n}\n\nvoid loop() {\n  delay(20);\n  int water = analogRead(GUARD);\n  bool trouble = water > WET;\n\n  if (locked) {\n    bool blink = millis() / 300 % 2;\n    digitalWrite(ALARM, blink);\n    if (blink) tone(SOUND, 2200); else noTone(SOUND);\n    if (digitalRead(BUTTON) == LOW && !trouble) {\n      locked = false;\n      digitalWrite(ALARM, LOW);\n      noTone(SOUND);\n      Serial.println(\"Yeniden başlıyor\");\n    }\n    return;\n  }\n\n  if (water > NO_WIRE) return lock(\"Kilitlendi: bekçinin teli kopuk\");\n  if (trouble) return lock(\"Kilitlendi: yerde su var\");\n\n  if (digitalRead(FULL) == LOW) fullAt = millis();\n  bool resting = fullAt && millis() - fullAt < REST;\n  digitalWrite(PUMP, !resting);\n}\n",
+  "en": "const int GUARD = A0, FULL = 1, SOUND = 10, ALARM = 3, BUTTON = 5, PUMP = 8;\nconst int WET = 60, NO_WIRE = 900;\nconst unsigned long REST = 4000;       // ms, the pump rests at least this long\n\nbool locked = false;\nunsigned long fullAt = 0;\n\nvoid lock(const char* words) {\n  locked = true;\n  digitalWrite(PUMP, LOW);\n  Serial.println(words);\n}\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(FULL, INPUT_PULLUP);\n  pinMode(BUTTON, INPUT_PULLUP);\n  pinMode(SOUND, OUTPUT);\n  pinMode(ALARM, OUTPUT);\n  pinMode(PUMP, OUTPUT);\n}\n\nvoid loop() {\n  delay(20);\n  int water = analogRead(GUARD);\n  bool trouble = water > WET;\n\n  if (locked) {\n    bool blink = millis() / 300 % 2;\n    digitalWrite(ALARM, blink);\n    if (blink) tone(SOUND, 2200); else noTone(SOUND);\n    if (digitalRead(BUTTON) == LOW && !trouble) {\n      locked = false;\n      digitalWrite(ALARM, LOW);\n      noTone(SOUND);\n      Serial.println(\"Starting again\");\n    }\n    return;\n  }\n\n  if (water > NO_WIRE) return lock(\"Locked: the wire of the guard is broken\");\n  if (trouble) return lock(\"Locked: water on the floor\");\n\n  if (digitalRead(FULL) == LOW) fullAt = millis();\n  bool resting = fullAt && millis() - fullAt < REST;\n  digitalWrite(PUMP, !resting);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Pompanın da bir süre sınırı olsa ne kazanırdın?",
+    "en": "What would a time limit for the pump add?"
+   },
+   "answer": {
+    "tr": "Depo normalde 30 saniyede doluyorsa 60 saniye çalışan pompa ya kuru çalışıyordur ya da su başka yere gidiyordur. Süre sınırı hiç sensör istemez, üçüncü bekçi olur.",
+    "en": "If the tank fills in 30 seconds, a pump that runs for 60 either runs dry or the water goes somewhere else. A time limit needs no sensor at all and makes a third guard."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "floatWire": {},
+    "guardWire": {},
+    "full": {},
+    "guard": {
+     "sense": {
+      "water": 0
+     }
+    }
+   },
+   "run": 0.4,
+   "pulled": {
+    "relay": true
+   },
+   "lit": {
+    "alarm": false
+   },
+   "milliamps": {
+    "pump.+": [
+     120,
+     260
+    ]
+   }
+  },
+  {
+   "hold": {
+    "full": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.2,
+   "pulled": {
+    "relay": false
+   }
+  },
+  {
+   "hold": {
+    "full": {}
+   },
+   "run": 2,
+   "pulled": {
+    "relay": false
+   }
+  },
+  {
+   "hold": {},
+   "run": 2.5,
+   "pulled": {
+    "relay": true
+   }
+  },
+  {
+   "hold": {
+    "floatWire": {
+     "closed": [
+      0
+     ]
+    },
+    "full": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.5,
+   "pulled": {
+    "relay": true
+   }
+  },
+  {
+   "hold": {
+    "guard": {
+     "sense": {
+      "water": 6
+     }
+    }
+   },
+   "run": 0.8,
+   "said": "water on the floor",
+   "pulled": {
+    "relay": false
+   },
+   "hertz": {
+    "xiao.D3": [
+     1.2,
+     2.1
+    ]
+   }
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.3,
+   "pulled": {
+    "relay": false
+   },
+   "unsaid": "Starting"
+  },
+  {
+   "hold": {
+    "button": {},
+    "guard": {
+     "sense": {
+      "water": 0
+     }
+    }
+   },
+   "run": 0.8,
+   "pulled": {
+    "relay": false
+   },
+   "unsaid": "Starting"
+  },
+  {
+   "hold": {
+    "floatWire": {},
+    "full": {},
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.2,
+   "said": "Starting again"
+  },
+  {
+   "hold": {
+    "button": {},
+    "guardWire": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.3,
+   "said": "the wire of the guard is broken",
+   "pulled": {
+    "relay": false
+   }
+  }
+ ]
+}

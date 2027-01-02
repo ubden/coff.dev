@@ -210,6 +210,19 @@ describe('car park and crossing', () => {
     go(m, 10, up);
     expect([tells(m, 'Free places'), tells(m, 'Cars that went out')]).toEqual([1, 1]);
   });
+  it('lets two cars pass each other, one after the other', () => {
+    const m = make('carpark', {}, ['arm', 'servo']);
+    const up = { arm: { share: 1, degrees: 90 } };
+    m.act('come');
+    go(m, 9, up);
+    // One wants out while another one comes: who comes waits at the road until the lane is free.
+    m.act('come');
+    go(m, 1, { arm: { share: 1, degrees: 0 } });
+    m.act('go');
+    m.act('come');
+    go(m, 30, up);
+    expect([tells(m, 'Cars that came in'), tells(m, 'Cars that went out'), tells(m, 'Free places')]).toEqual([3, 1, 1]);
+  });
   it('holds a car in front of the arm', () => {
     const m = make('carpark', {}, ['arm', 'servo']);
     m.act('come');

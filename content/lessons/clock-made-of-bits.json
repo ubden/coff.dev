@@ -1,0 +1,646 @@
+{
+ "id": "clock-made-of-bits",
+ "order": 1187,
+ "minutes": 25,
+ "topic": "displays",
+ "level": "middle",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Bitlerle saat",
+  "en": "A clock made of bits"
+ },
+ "summary": {
+  "tr": "Saatin her basamağı dört ışıklık bir sütundur: 8, 4, 2 ve 1; yananları topla, saati oku.",
+  "en": "Each digit of the time is a column of four lights worth 8, 4, 2 and 1: add up those that are on and read the time."
+ },
+ "project": {
+  "format": 1,
+  "name": "A clock made of bits",
+  "items": [
+   {
+    "uid": "board",
+    "item": "bbc/microbit-v2",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": []
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Sütunu oku",
+    "en": "Read a column"
+   },
+   "text": {
+    "tr": "Alttan yukarı ışıkların değeri 1, 2, 4 ve 8'dir. Alttaki ikisi yanıyorsa 1 + 2 = 3. Soldaki iki sütun saat, sağdaki ikisi dakikadır; ortadaki nokta her saniye göz kırpar.",
+    "en": "From the bottom up the lights are worth 1, 2, 4 and 8. If the lowest two are on, that is 1 + 2 = 3. The two columns on the left are the hours, the two on the right the minutes, and the dot in the middle blinks every second."
+   }
+  },
+  {
+   "title": {
+    "tr": "Tek bir bite bakmak",
+    "en": "Looking at one bit"
+   },
+   "text": {
+    "tr": "digit & 4 sayının içindeki 4'lük biti süzer: 6 & 4 = 4, çünkü 6 = 4 + 2. 3 & 4 = 0, çünkü 3 = 2 + 1. Sonuç 0 değilse ışık yanar.",
+    "en": "digit & 4 picks out the bit that is worth 4: 6 & 4 = 4, because 6 = 4 + 2. 3 & 4 = 0, because 3 = 2 + 1. If the result is not 0 the light is on."
+   }
+  },
+  {
+   "title": {
+    "tr": "Saati ayarla",
+    "en": "Set the time"
+   },
+   "text": {
+    "tr": "A saati, B dakikayı bir artırır. offset, kart açıldığından beri geçen dakikalara eklenir; % 1440 gece yarısında başa döndürür, çünkü bir gün 1440 dakikadır.",
+    "en": "A adds an hour and B a minute. offset is added to the minutes since the board was switched on, and % 1440 starts again at midnight, as a day has 1440 minutes."
+   }
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "from microbit import *\n\nWORTH = [8, 4, 2, 1]\noffset = 0\n\n\ndef column(x, digit):\n    for i in range(4):\n        display.set_pixel(x, i + 1, 9 if digit & WORTH[i] else 0)\n\n\nwhile True:\n    if button_a.was_pressed():\n        offset += 60\n    if button_b.was_pressed():\n        offset += 1\n\n    now = (running_time() // 60000 + offset) % 1440\n    hour = now // 60\n    minute = now % 60\n\n    column(0, hour // 10)\n    column(1, hour % 10)\n    column(3, minute // 10)\n    column(4, minute % 10)\n    display.set_pixel(2, 2, 5 if running_time() % 1000 < 500 else 0)\n    sleep(50)\n",
+  "en": "from microbit import *\n\nWORTH = [8, 4, 2, 1]\noffset = 0\n\n\ndef column(x, digit):\n    for i in range(4):\n        display.set_pixel(x, i + 1, 9 if digit & WORTH[i] else 0)\n\n\nwhile True:\n    if button_a.was_pressed():\n        offset += 60\n    if button_b.was_pressed():\n        offset += 1\n\n    now = (running_time() // 60000 + offset) % 1440\n    hour = now // 60\n    minute = now % 60\n\n    column(0, hour // 10)\n    column(1, hour % 10)\n    column(3, minute // 10)\n    column(4, minute % 10)\n    display.set_pixel(2, 2, 5 if running_time() % 1000 < 500 else 0)\n    sleep(50)\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Dört ışıkla en büyük hangi sayıyı gösterebilirsin?",
+    "en": "What is the largest number that four lights can show?"
+   },
+   "answer": {
+    "tr": "8 + 4 + 2 + 1 = 15. Saatin basamakları yalnız 9'a kadar gider, 10 ile 15 arası boşta kalır. Dakikayı tek sayı olarak 6 ışıkla da yazabilirdik: 32'den 1'e, toplam 63.",
+    "en": "8 + 4 + 2 + 1 = 15. The digits of a clock only go up to 9, so 10 to 15 stay unused. We could also write the minutes as one number with 6 lights: from 32 down to 1, up to 63 in all."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.2,
+   "lit": {
+    "board.4,0": false,
+    "board.4,1": false,
+    "board.4,4": false,
+    "board.2,2": true
+   }
+  },
+  {
+   "hold": {
+    "board": {
+     "pressed": [
+      "P5"
+     ]
+    }
+   },
+   "run": 0.08
+  },
+  {
+   "hold": {
+    "board": {}
+   },
+   "run": 0.08
+  },
+  {
+   "hold": {
+    "board": {
+     "pressed": [
+      "P5"
+     ]
+    }
+   },
+   "run": 0.08
+  },
+  {
+   "hold": {
+    "board": {}
+   },
+   "run": 0.08
+  },
+  {
+   "hold": {
+    "board": {
+     "pressed": [
+      "P5"
+     ]
+    }
+   },
+   "run": 0.08
+  },
+  {
+   "hold": {
+    "board": {}
+   },
+   "run": 0.08
+  },
+  {
+   "hold": {
+    "board": {
+     "pressed": [
+      "P5"
+     ]
+    }
+   },
+   "run": 0.08
+  },
+  {
+   "hold": {
+    "board": {}
+   },
+   "run": 0.08
+  },
+  {
+   "hold": {
+    "board": {
+     "pressed": [
+      "P5"
+     ]
+    }
+   },
+   "run": 0.08
+  },
+  {
+   "hold": {
+    "board": {}
+   },
+   "run": 0.08
+  },
+  {
+   "hold": {
+    "board": {
+     "pressed": [
+      "P5"
+     ]
+    }
+   },
+   "run": 0.08
+  },
+  {
+   "hold": {
+    "board": {}
+   },
+   "run": 0.08
+  },
+  {
+   "hold": {
+    "board": {
+     "pressed": [
+      "P5"
+     ]
+    }
+   },
+   "run": 0.08
+  },
+  {
+   "hold": {
+    "board": {}
+   },
+   "run": 0.08
+  },
+  {
+   "hold": {
+    "board": {
+     "pressed": [
+      "P5"
+     ]
+    }
+   },
+   "run": 0.08
+  },
+  {
+   "hold": {
+    "board": {}
+   },
+   "run": 0.08
+  },
+  {
+   "hold": {
+    "board": {
+     "pressed": [
+      "P5"
+     ]
+    }
+   },
+   "run": 0.08
+  },
+  {
+   "hold": {
+    "board": {}
+   },
+   "run": 0.08
+  },
+  {
+   "hold": {
+    "board": {
+     "pressed": [
+      "P5"
+     ]
+    }
+   },
+   "run": 0.08
+  },
+  {
+   "hold": {
+    "board": {}
+   },
+   "run": 0.08
+  },
+  {
+   "hold": {
+    "board": {
+     "pressed": [
+      "P5"
+     ]
+    }
+   },
+   "run": 0.08
+  },
+  {
+   "hold": {
+    "board": {}
+   },
+   "run": 0.08
+  },
+  {
+   "hold": {
+    "board": {
+     "pressed": [
+      "P5"
+     ]
+    }
+   },
+   "run": 0.08
+  },
+  {
+   "hold": {
+    "board": {}
+   },
+   "run": 0.08
+  },
+  {
+   "hold": {
+    "board": {
+     "pressed": [
+      "P5"
+     ]
+    }
+   },
+   "run": 0.08
+  },
+  {
+   "hold": {
+    "board": {}
+   },
+   "run": 0.08
+  },
+  {
+   "hold": {
+    "board": {
+     "pressed": [
+      "P11"
+     ]
+    }
+   },
+   "run": 0.08
+  },
+  {
+   "hold": {
+    "board": {}
+   },
+   "run": 0.08
+  },
+  {
+   "hold": {
+    "board": {
+     "pressed": [
+      "P11"
+     ]
+    }
+   },
+   "run": 0.08
+  },
+  {
+   "hold": {
+    "board": {}
+   },
+   "run": 0.08
+  },
+  {
+   "hold": {
+    "board": {
+     "pressed": [
+      "P11"
+     ]
+    }
+   },
+   "run": 0.08
+  },
+  {
+   "hold": {
+    "board": {}
+   },
+   "run": 0.08
+  },
+  {
+   "hold": {
+    "board": {
+     "pressed": [
+      "P11"
+     ]
+    }
+   },
+   "run": 0.08
+  },
+  {
+   "hold": {
+    "board": {}
+   },
+   "run": 0.08
+  },
+  {
+   "hold": {
+    "board": {
+     "pressed": [
+      "P11"
+     ]
+    }
+   },
+   "run": 0.08
+  },
+  {
+   "hold": {
+    "board": {}
+   },
+   "run": 0.08
+  },
+  {
+   "hold": {
+    "board": {
+     "pressed": [
+      "P11"
+     ]
+    }
+   },
+   "run": 0.08
+  },
+  {
+   "hold": {
+    "board": {}
+   },
+   "run": 0.08
+  },
+  {
+   "hold": {
+    "board": {
+     "pressed": [
+      "P11"
+     ]
+    }
+   },
+   "run": 0.08
+  },
+  {
+   "hold": {
+    "board": {}
+   },
+   "run": 0.08
+  },
+  {
+   "hold": {
+    "board": {
+     "pressed": [
+      "P11"
+     ]
+    }
+   },
+   "run": 0.08
+  },
+  {
+   "hold": {
+    "board": {}
+   },
+   "run": 0.08
+  },
+  {
+   "hold": {
+    "board": {
+     "pressed": [
+      "P11"
+     ]
+    }
+   },
+   "run": 0.08
+  },
+  {
+   "hold": {
+    "board": {}
+   },
+   "run": 0.08
+  },
+  {
+   "run": 0.2,
+   "lit": {
+    "board.4,0": true,
+    "board.3,0": false,
+    "board.4,1": true,
+    "board.3,1": true,
+    "board.2,1": false,
+    "board.4,3": false,
+    "board.3,3": false,
+    "board.4,4": true,
+    "board.1,4": true,
+    "board.2,4": false
+   }
+  },
+  {
+   "hold": {
+    "board": {
+     "pressed": [
+      "P5"
+     ]
+    }
+   },
+   "run": 0.08
+  },
+  {
+   "hold": {
+    "board": {}
+   },
+   "run": 0.08
+  },
+  {
+   "hold": {
+    "board": {
+     "pressed": [
+      "P5"
+     ]
+    }
+   },
+   "run": 0.08
+  },
+  {
+   "hold": {
+    "board": {}
+   },
+   "run": 0.08
+  },
+  {
+   "hold": {
+    "board": {
+     "pressed": [
+      "P5"
+     ]
+    }
+   },
+   "run": 0.08
+  },
+  {
+   "hold": {
+    "board": {}
+   },
+   "run": 0.08
+  },
+  {
+   "hold": {
+    "board": {
+     "pressed": [
+      "P5"
+     ]
+    }
+   },
+   "run": 0.08
+  },
+  {
+   "hold": {
+    "board": {}
+   },
+   "run": 0.08
+  },
+  {
+   "hold": {
+    "board": {
+     "pressed": [
+      "P5"
+     ]
+    }
+   },
+   "run": 0.08
+  },
+  {
+   "hold": {
+    "board": {}
+   },
+   "run": 0.08
+  },
+  {
+   "hold": {
+    "board": {
+     "pressed": [
+      "P5"
+     ]
+    }
+   },
+   "run": 0.08
+  },
+  {
+   "hold": {
+    "board": {}
+   },
+   "run": 0.08
+  },
+  {
+   "hold": {
+    "board": {
+     "pressed": [
+      "P5"
+     ]
+    }
+   },
+   "run": 0.08
+  },
+  {
+   "hold": {
+    "board": {}
+   },
+   "run": 0.08
+  },
+  {
+   "hold": {
+    "board": {
+     "pressed": [
+      "P5"
+     ]
+    }
+   },
+   "run": 0.08
+  },
+  {
+   "hold": {
+    "board": {}
+   },
+   "run": 0.08
+  },
+  {
+   "hold": {
+    "board": {
+     "pressed": [
+      "P5"
+     ]
+    }
+   },
+   "run": 0.08
+  },
+  {
+   "hold": {
+    "board": {}
+   },
+   "run": 0.08
+  },
+  {
+   "hold": {
+    "board": {
+     "pressed": [
+      "P5"
+     ]
+    }
+   },
+   "run": 0.08
+  },
+  {
+   "hold": {
+    "board": {}
+   },
+   "run": 0.08
+  },
+  {
+   "hold": {
+    "board": {
+     "pressed": [
+      "P5"
+     ]
+    }
+   },
+   "run": 0.08
+  },
+  {
+   "hold": {
+    "board": {}
+   },
+   "run": 0.08
+  },
+  {
+   "run": 0.2,
+   "lit": {
+    "board.4,0": false,
+    "board.3,0": false,
+    "board.4,1": false,
+    "board.3,1": false,
+    "board.4,4": true,
+    "board.1,4": true
+   }
+  }
+ ]
+}

@@ -1,0 +1,177 @@
+{
+ "id": "duel-by-radio",
+ "order": 1180,
+ "minutes": 20,
+ "topic": "wireless",
+ "level": "middle",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Telsiz düello",
+  "en": "A duel by radio"
+ },
+ "summary": {
+  "tr": "Hedef iki kartta birden belirir; her kart kendi sahibinin tepki süresini ölçer ve sonuçları radyoyla karşılaştırır.",
+  "en": "A target appears on both boards; each measures the reaction of its own player, and they compare by radio."
+ },
+ "project": {
+  "format": 1,
+  "name": "A duel by radio",
+  "items": [
+   {
+    "uid": "board",
+    "item": "bbc/microbit-v2",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "two",
+    "item": "bbc/microbit-v2",
+    "at": [
+     65.6,
+     0
+    ],
+    "rot": 0,
+    "code": "from microbit import *\nimport radio\nimport random\n\nradio.on()\nradio.config(group=7)\n\n\ndef wait_for_start():\n    while True:\n        if button_b.was_pressed():\n            pause = random.randint(1500, 4000)\n            radio.send(str(pause))\n            return pause\n        message = radio.receive()\n        if message:\n            return int(message)\n        sleep(5)\n\n\nwhile True:\n    display.show(Image.ASLEEP)\n    pause = wait_for_start()\n    display.clear()\n    sleep(pause)\n\n    display.show(Image.TARGET)\n    print(\"Now\")\n    start = running_time()\n    while not button_a.is_pressed():\n        pass\n    mine = running_time() - start\n    display.clear()\n    radio.send(str(mine))\n\n    theirs = None\n    while theirs is None:\n        theirs = radio.receive()\n    print(\"Me\", mine, \"other\", theirs)\n    if mine <= int(theirs):\n        display.show(Image.HAPPY)\n    else:\n        display.show(Image.SAD)\n    sleep(2000)\n    display.scroll(mine)\n",
+    "language": "python"
+   }
+  ],
+  "wires": []
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Birlikte başla",
+    "en": "Start together"
+   },
+   "text": {
+    "tr": "B'ye basan kart 1,5 ile 4 saniye arasında bir bekleme seçer ve ötekine yollar. İkisi de o kadar bekler. Süre her turda değiştiği için kimse önceden tahmin edemez.",
+    "en": "The board whose B is pressed picks a pause between 1.5 and 4 seconds and sends it to the other. Both wait that long. The pause changes every round, so nobody can guess it."
+   }
+  },
+  {
+   "title": {
+    "tr": "Herkes kendini ölçer",
+    "en": "Everyone measures themselves"
+   },
+   "text": {
+    "tr": "Hedefi görünce A'ya bas. Kart, hedefin yanmasından senin basmana kadar geçen süreyi ölçer. Radyo mesajı biraz geç gelse de ölçüm bozulmaz, çünkü yolda giden yalnız bir sayıdır.",
+    "en": "Press A when you see the target. Your board measures the time from the target to your finger. Even a slow radio message cannot spoil this, because all that travels is a number."
+   }
+  },
+  {
+   "title": {
+    "tr": "Kim kazandı?",
+    "en": "Who won?"
+   },
+   "text": {
+    "tr": "Kartlar sürelerini birbirine yollar. Küçük sayı kazanır: bir yüz güler, öteki üzülür. Sonra ışıklardan kendi süren geçer, milisaniye olarak; çoğu insan 200 ile 300 arasındadır.",
+    "en": "The boards send each other their times. The smaller number wins: one face smiles, the other is sad. Then your own time scrolls by in milliseconds; most people need 200 to 300."
+   }
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "from microbit import *\nimport radio\nimport random\n\nradio.on()\nradio.config(group=7)\n\n\ndef wait_for_start():\n    while True:\n        if button_b.was_pressed():\n            pause = random.randint(1500, 4000)\n            radio.send(str(pause))\n            return pause\n        message = radio.receive()\n        if message:\n            return int(message)\n        sleep(5)\n\n\nwhile True:\n    display.show(Image.ASLEEP)\n    pause = wait_for_start()\n    display.clear()\n    sleep(pause)\n\n    display.show(Image.TARGET)\n    print(\"Şimdi\")\n    start = running_time()\n    while not button_a.is_pressed():\n        pass\n    mine = running_time() - start\n    display.clear()\n    radio.send(str(mine))\n\n    theirs = None\n    while theirs is None:\n        theirs = radio.receive()\n    print(\"Ben\", mine, \"öteki\", theirs)\n    if mine <= int(theirs):\n        display.show(Image.HAPPY)\n    else:\n        display.show(Image.SAD)\n    sleep(2000)\n    display.scroll(mine)\n",
+  "en": "from microbit import *\nimport radio\nimport random\n\nradio.on()\nradio.config(group=7)\n\n\ndef wait_for_start():\n    while True:\n        if button_b.was_pressed():\n            pause = random.randint(1500, 4000)\n            radio.send(str(pause))\n            return pause\n        message = radio.receive()\n        if message:\n            return int(message)\n        sleep(5)\n\n\nwhile True:\n    display.show(Image.ASLEEP)\n    pause = wait_for_start()\n    display.clear()\n    sleep(pause)\n\n    display.show(Image.TARGET)\n    print(\"Now\")\n    start = running_time()\n    while not button_a.is_pressed():\n        pass\n    mine = running_time() - start\n    display.clear()\n    radio.send(str(mine))\n\n    theirs = None\n    while theirs is None:\n        theirs = radio.receive()\n    print(\"Me\", mine, \"other\", theirs)\n    if mine <= int(theirs):\n        display.show(Image.HAPPY)\n    else:\n        display.show(Image.SAD)\n    sleep(2000)\n    display.scroll(mine)\n"
+ },
+ "others": {
+  "two": "from microbit import *\nimport radio\nimport random\n\nradio.on()\nradio.config(group=7)\n\n\ndef wait_for_start():\n    while True:\n        if button_b.was_pressed():\n            pause = random.randint(1500, 4000)\n            radio.send(str(pause))\n            return pause\n        message = radio.receive()\n        if message:\n            return int(message)\n        sleep(5)\n\n\nwhile True:\n    display.show(Image.ASLEEP)\n    pause = wait_for_start()\n    display.clear()\n    sleep(pause)\n\n    display.show(Image.TARGET)\n    print(\"Şimdi\")\n    start = running_time()\n    while not button_a.is_pressed():\n        pass\n    mine = running_time() - start\n    display.clear()\n    radio.send(str(mine))\n\n    theirs = None\n    while theirs is None:\n        theirs = radio.receive()\n    print(\"Ben\", mine, \"öteki\", theirs)\n    if mine <= int(theirs):\n        display.show(Image.HAPPY)\n    else:\n        display.show(Image.SAD)\n    sleep(2000)\n    display.scroll(mine)\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Bu oyunda nasıl hile yapılır, program bunu nasıl yakalar?",
+    "en": "How can you cheat in this game, and how could the program catch you?"
+   },
+   "answer": {
+    "tr": "A'ya baştan basılı tutarsan süren 0 çıkar. Hedefi göstermeden hemen önce button_a.is_pressed() diye bak; basılıysa 9999 yolla. Kimse 100 milisaniyeden hızlı değildir, o sayının altı da şüphelidir.",
+    "en": "Hold A from the start and your time is 0. Look at button_a.is_pressed() just before the target appears and send 9999 if it is down. Nobody is faster than 100 milliseconds, so anything below that is suspicious, too."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.3,
+   "lit": {
+    "board.1,0": true,
+    "two.1,0": true
+   }
+  },
+  {
+   "hold": {
+    "two": {
+     "pressed": [
+      "P11"
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "two": {}
+   },
+   "run": 1,
+   "lit": {
+    "board.1,0": false,
+    "two.1,0": false
+   }
+  },
+  {
+   "run": 3.5,
+   "until": [
+    "Now"
+   ]
+  },
+  {
+   "run": 0.2,
+   "lit": {
+    "board.2,2": false,
+    "board.0,2": true,
+    "two.0,2": true
+   }
+  },
+  {
+   "hold": {
+    "board": {
+     "pressed": [
+      "P5"
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "board": {}
+   },
+   "run": 0.05
+  },
+  {
+   "hold": {
+    "two": {
+     "pressed": [
+      "P5"
+     ]
+    }
+   },
+   "run": 0.15,
+   "said": "Me 2",
+   "lit": {
+    "board.4,0": false,
+    "board.4,1": true,
+    "two.4,0": true,
+    "two.4,1": false
+   }
+  },
+  {
+   "hold": {
+    "two": {}
+   },
+   "run": 0.2
+  }
+ ]
+}

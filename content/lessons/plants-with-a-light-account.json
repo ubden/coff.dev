@@ -1,0 +1,492 @@
+{
+ "id": "plants-with-a-light-account",
+ "order": 1224,
+ "minutes": 50,
+ "topic": "light",
+ "level": "advanced",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Bitkinin ışık hesabı",
+  "en": "A light account for plants"
+ },
+ "summary": {
+  "tr": "Gün boyu güneşin verdiği ışığı biriktirir; akşam lamba yalnız eksik kalanı tamamlar ve bitki uyur.",
+  "en": "It saves up the light that the sun gives all day; in the evening the lamp pays only what is missing, and then the plants sleep."
+ },
+ "project": {
+  "format": 1,
+  "name": "A light account for plants",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "feather",
+    "item": "adafruit/feather-rp2040",
+    "at": [
+     -2.38,
+     14.45
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "light",
+    "item": "generic/bh1750-gy-302",
+    "at": [
+     8.75,
+     -42
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "screen",
+    "item": "generic/ssd1306-128x64-i2c",
+    "at": [
+     44.35,
+     -51.8
+    ],
+    "rot": 180
+   },
+   {
+    "uid": "lamp",
+    "item": "dfrobot/dfr0473",
+    "at": [
+     110,
+     10.75
+    ],
+    "rot": 180
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "b2"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "b4"
+    ],
+    "to": [
+     "bb",
+     "L-3"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "L+25"
+    ],
+    "to": [
+     "bb",
+     "R+25"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "L-25"
+    ],
+    "to": [
+     "bb",
+     "R-25"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "j16"
+    ],
+    "to": [
+     "light",
+     "SDA"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "j15"
+    ],
+    "to": [
+     "light",
+     "SCL"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "light",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "R+6"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "light",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "R-2"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "light",
+     "ADDR"
+    ],
+    "to": [
+     "bb",
+     "R-8"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "h16"
+    ],
+    "to": [
+     "screen",
+     "SDA"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "h15"
+    ],
+    "to": [
+     "screen",
+     "SCL"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "screen",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "R+19"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "screen",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "R-20"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "j14"
+    ],
+    "to": [
+     "lamp",
+     "D"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "lamp",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "R+24"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "lamp",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "R-22"
+    ],
+    "color": "black"
+   }
+  ],
+  "scene": {
+   "place": "shelf",
+   "jobs": {
+    "lamp": {
+     "uid": "lamp"
+    },
+    "pump": null
+   },
+   "set": {
+    "hour": 7
+   },
+   "weather": "cloudy",
+   "day": 240
+  }
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Işık da birikir",
+    "en": "Light adds up"
+   },
+   "text": {
+    "tr": "Bitki için ışığın gücü kadar süresi de önemlidir. 2000 lükste 5 saat ile 1000 lükste 10 saat aynı kazançtır: 10 kilolüks saat (klx h).",
+    "en": "For a plant it matters how bright the light is and also how long it lasts. 5 hours at 2000 lux earn the same as 10 hours at 1000 lux: 10 kilolux hours (klx h)."
+   },
+   "pins": [
+    [
+     "light",
+     "SDA"
+    ],
+    [
+     "light",
+     "SCL"
+    ],
+    [
+     "feather",
+     "SDA"
+    ],
+    [
+     "feather",
+     "SCL"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Günlük hedef",
+    "en": "The goal of a day"
+   },
+   "text": {
+    "tr": "Gölge seven bir salon bitkisine günde yaklaşık 40 klx h yeter. Kapalı bir kış günü rafa bunun küçük bir parçası düşer, açık bir günde yarısından fazlası.",
+    "en": "A house plant that likes shade is happy with about 40 klx h a day. On a grey winter day the shelf gets only a small part of that, on a clear day more than half."
+   },
+   "pins": [
+    [
+     "screen",
+     "SDA"
+    ],
+    [
+     "screen",
+     "SCL"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Akşam fatura gelir",
+    "en": "The bill comes in the evening"
+   },
+   "text": {
+    "tr": "Işık 60 lüksün altına inince lamba yanar. Lambanın ışığını da aynı sensör sayar. Hesap dolunca lamba söner: güneşli günde az, kapalı günde çok yanar.",
+    "en": "When the light falls below 60 lux the lamp goes on. The same sensor counts the light of the lamp too. Once the account is full the lamp goes off: little on a sunny day, much on a grey one."
+   },
+   "pins": [
+    [
+     "lamp",
+     "D"
+    ],
+    [
+     "feather",
+     "D5"
+    ],
+    [
+     "lamp",
+     "COM"
+    ],
+    [
+     "lamp",
+     "NO"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Uyku da gerek",
+    "en": "Plants need sleep as well"
+   },
+   "text": {
+    "tr": "Hesap dolmasa da lamba 8 saatten fazla yanmaz. Bitki gece büyümesini tamamlar; sürekli ışık onu güçlendirmez, yorar.",
+    "en": "Even when the account is not full the lamp never burns for more than 8 hours. Plants do a part of their growing at night, and light without an end does not make them stronger."
+   },
+   "pins": [
+    [
+     "lamp",
+     "VCC"
+    ],
+    [
+     "lamp",
+     "GND"
+    ]
+   ]
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "from machine import I2C, Pin\nfrom time import sleep_ms, ticks_diff, ticks_ms\nfrom ssd1306 import SSD1306_I2C\n\nHOUR = 10_000                    # ms; evde 3_600_000\nGOAL = 40                        # klx h\nLONGEST = 8                      # saat, lamba en çok\n\ni2c = I2C(1, sda=Pin(2), scl=Pin(3), freq=400_000)\nscreen = SSD1306_I2C(128, 64, i2c)\ni2c.writeto(0x23, b'\\x10')       # BH1750: durmadan ölç\nrelay = Pin(7, Pin.OUT, value=0)\n\ndef show(words):\n    screen.fill(0)\n    screen.text(words, 0, 0)\n    screen.text('{:.0f} + {:.0f} klx h'.format(sun, paid), 0, 16)\n    wide = int(min(sun, GOAL) * 128 / GOAL)\n    screen.fill_rect(0, 36, wide, 14, 1)                                       # güneş: dolu\n    screen.rect(wide, 36, int(min(paid, GOAL - min(sun, GOAL)) * 128 / GOAL), 14, 1)    # lamba: çerçeve\n    screen.show()\n\nstate = 'GECE'\nsun = paid = burned = 0\nbefore = ticks_ms()\nsleep_ms(180)\n\nwhile True:\n    data = i2c.readfrom(0x23, 2)\n    lux = (data[0] << 8 | data[1]) / 1.2\n    now = ticks_ms()\n    hours = ticks_diff(now, before) / HOUR\n    before = now\n    gain = lux / 1000 * hours\n\n    if state == 'GUNDUZ':\n        sun += gain\n        if lux < 60:\n            state = 'AKSAM'\n            burned = 0\n            print('Güneş {:.0f} klx h'.format(sun))\n    elif state == 'AKSAM':\n        if sun + paid < GOAL and burned < LONGEST:\n            relay.on()\n            paid += gain\n            burned += hours\n        else:\n            relay.off()\n            state = 'GECE'\n            print('Lamba {:.0f} klx h'.format(paid))\n            sleep_ms(1000)       # lambanın ışığı sensörden gitsin\n    elif lux > 120:\n        state = 'GUNDUZ'\n        sun = paid = 0\n        print('Yeni gün')\n    show(state)\n    sleep_ms(120)\n",
+  "en": "from machine import I2C, Pin\nfrom time import sleep_ms, ticks_diff, ticks_ms\nfrom ssd1306 import SSD1306_I2C\n\nHOUR = 10_000                    # ms; 3_600_000 at home\nGOAL = 40                        # klx h\nLONGEST = 8                      # hours, the lamp at most\n\ni2c = I2C(1, sda=Pin(2), scl=Pin(3), freq=400_000)\nscreen = SSD1306_I2C(128, 64, i2c)\ni2c.writeto(0x23, b'\\x10')       # BH1750: measure all the time\nrelay = Pin(7, Pin.OUT, value=0)\n\ndef show(words):\n    screen.fill(0)\n    screen.text(words, 0, 0)\n    screen.text('{:.0f} + {:.0f} klx h'.format(sun, paid), 0, 16)\n    wide = int(min(sun, GOAL) * 128 / GOAL)\n    screen.fill_rect(0, 36, wide, 14, 1)                                       # the sun: full\n    screen.rect(wide, 36, int(min(paid, GOAL - min(sun, GOAL)) * 128 / GOAL), 14, 1)    # the lamp: a frame\n    screen.show()\n\nstate = 'NIGHT'\nsun = paid = burned = 0\nbefore = ticks_ms()\nsleep_ms(180)\n\nwhile True:\n    data = i2c.readfrom(0x23, 2)\n    lux = (data[0] << 8 | data[1]) / 1.2\n    now = ticks_ms()\n    hours = ticks_diff(now, before) / HOUR\n    before = now\n    gain = lux / 1000 * hours\n\n    if state == 'DAY':\n        sun += gain\n        if lux < 60:\n            state = 'EVENING'\n            burned = 0\n            print('The sun gave {:.0f} klx h'.format(sun))\n    elif state == 'EVENING':\n        if sun + paid < GOAL and burned < LONGEST:\n            relay.on()\n            paid += gain\n            burned += hours\n        else:\n            relay.off()\n            state = 'NIGHT'\n            print('The lamp added {:.0f} klx h'.format(paid))\n            sleep_ms(1000)       # until the light of the lamp has left the sensor\n    elif lux > 120:\n        state = 'DAY'\n        sun = paid = 0\n        print('A new day')\n    show(state)\n    sleep_ms(120)\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Neden lamba gündüz bulutta yanmıyor?",
+    "en": "Why does the lamp not burn by day when it is cloudy?"
+   },
+   "answer": {
+    "tr": "Öğlen güneşin ne kadar daha vereceğini kimse bilmez. Akşama kadar beklersen yalnız gerçekten eksik olanı ödersin. Sabırsız bir program bulutta lambayı yakar, sonra güneş açar ve elektrik boşa gider.",
+    "en": "At noon nobody knows how much the sun will still give. If you wait for the evening you pay only what is really missing. An impatient program lights the lamp under a cloud, then the sun comes out and the electricity was for nothing."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "light": {
+     "sense": {
+      "lux": 54000
+     }
+    }
+   },
+   "run": 4,
+   "said": "A new day",
+   "pulled": {
+    "lamp": false
+   },
+   "drawn": {
+    "screen": [
+     5,
+     40
+    ]
+   }
+  },
+  {
+   "hold": {
+    "light": {
+     "sense": {
+      "lux": 50
+     }
+    }
+   },
+   "run": 0.8,
+   "said": "The sun gave 2",
+   "pulled": {
+    "lamp": true
+   }
+  },
+  {
+   "hold": {
+    "light": {
+     "sense": {
+      "lux": 54000
+     }
+    }
+   },
+   "run": 2,
+   "pulled": {
+    "lamp": true
+   },
+   "changed": [
+    "screen"
+   ]
+  },
+  {
+   "hold": {},
+   "run": 1.9,
+   "said": "The lamp added",
+   "pulled": {
+    "lamp": false
+   }
+  },
+  {
+   "hold": {
+    "light": {
+     "sense": {
+      "lux": 5
+     }
+    }
+   },
+   "run": 1,
+   "pulled": {
+    "lamp": false
+   },
+   "unsaid": "new day"
+  },
+  {
+   "hold": {
+    "light": {
+     "sense": {
+      "lux": 900
+     }
+    }
+   },
+   "run": 0.8,
+   "said": "A new day",
+   "pulled": {
+    "lamp": false
+   }
+  },
+  {
+   "hold": {
+    "light": {
+     "sense": {
+      "lux": 20
+     }
+    }
+   },
+   "run": 0.8,
+   "said": "The sun gave 0",
+   "pulled": {
+    "lamp": true
+   }
+  }
+ ]
+}

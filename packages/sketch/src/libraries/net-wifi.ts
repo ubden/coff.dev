@@ -55,7 +55,7 @@ const family = (m: Machine): Family => m.world.chip.family;
 const isEsp = (m: Machine): boolean => family(m) === 'esp32' || family(m) === 'esp8266';
 
 /** How strong a network comes in. It is never the same twice. */
-const strength = (m: Machine, point: AccessPoint): number => Math.round(m.world.net.signal(hostOf(m), point) + (m.world.chance() - 0.5) * 6);
+const strength = (m: Machine, point: AccessPoint): number => Math.round(m.world.net.told(hostOf(m), point) + (m.world.chance() - 0.5) * 6);
 
 /** Tells the functions that want to know. */
 function happened(m: Machine, event: number, reason = 0, guest?: Host): void {

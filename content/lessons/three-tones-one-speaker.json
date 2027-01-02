@@ -1,0 +1,460 @@
+{
+ "id": "three-tones-one-speaker",
+ "order": 1141,
+ "minutes": 30,
+ "topic": "sound",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Tek hoparlörde üç ses",
+  "en": "Three tones from one speaker"
+ },
+ "summary": {
+  "tr": "Her düğme bir ses ekler; üçüne birden basınca tek bir hoparlörden bir akor duyulur, çünkü sesler toplanabilen sayılardır.",
+  "en": "Every button adds a tone; press all three and one single speaker plays a chord, because sounds are numbers that you can add."
+ },
+ "project": {
+  "format": 1,
+  "name": "Three tones from one speaker",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-830",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "pico",
+    "item": "raspberry-pi/pico",
+    "at": [
+     16.79,
+     1.15
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "low",
+    "item": "generic/push-button-6mm",
+    "at": [
+     64.17,
+     23.14
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "middle",
+    "item": "generic/push-button-6mm",
+    "at": [
+     79.41,
+     23.14
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "high",
+    "item": "generic/push-button-6mm",
+    "at": [
+     94.65,
+     23.14
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "amp",
+    "item": "adafruit/max98357a-breakout",
+    "at": [
+     116.84,
+     17.14
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "speaker",
+    "item": "generic/speaker-8ohm",
+    "at": [
+     110.73,
+     -48.86
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "battery",
+    "item": "generic/battery-aaa-3",
+    "at": [
+     51.6,
+     66.6
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "a3"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "L-25"
+    ],
+    "to": [
+     "bb",
+     "L-26"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "j20"
+    ],
+    "to": [
+     "bb",
+     "j25"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "j19"
+    ],
+    "to": [
+     "bb",
+     "j31"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "j17"
+    ],
+    "to": [
+     "bb",
+     "j37"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "a27"
+    ],
+    "to": [
+     "bb",
+     "L-21"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "a33"
+    ],
+    "to": [
+     "bb",
+     "L-27"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "a39"
+    ],
+    "to": [
+     "bb",
+     "L-31"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "a17"
+    ],
+    "to": [
+     "bb",
+     "b47"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "a19"
+    ],
+    "to": [
+     "bb",
+     "b46"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "a20"
+    ],
+    "to": [
+     "bb",
+     "b48"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "b51"
+    ],
+    "to": [
+     "bb",
+     "L-41"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "battery",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "a52"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "battery",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "a51"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "amp",
+     "SPK+"
+    ],
+    "to": [
+     "speaker",
+     "+"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "amp",
+     "SPK-"
+    ],
+    "to": [
+     "speaker",
+     "-"
+    ],
+    "color": "purple"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Kablolar",
+    "en": "The wiring"
+   },
+   "text": {
+    "tr": "Yükselteç sayıları GP13, GP14 ve GP15'ten alır. Pico'da LRC hep BCLK'den sonraki pine gider: 13 ve 14. Düğmeler GP16, GP17 ve GP18'e bağlı. Yükselteci piller besler; pilin eksisi, düğmeler ve Pico aynı eksi rayda buluşur.",
+    "en": "The amplifier gets its numbers from GP13, GP14 and GP15. On a Pico, LRC always goes to the pin after BCLK: 13 and 14. The buttons sit on GP16, GP17 and GP18. Batteries feed the amplifier; their minus, the buttons and the Pico meet on the same minus rail."
+   },
+   "pins": [
+    [
+     "amp",
+     "BCLK"
+    ],
+    [
+     "amp",
+     "LRC"
+    ],
+    [
+     "amp",
+     "DIN"
+    ],
+    [
+     "amp",
+     "GND"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Bir düğme, bir ses",
+    "en": "One button, one tone"
+   },
+   "text": {
+    "tr": "Program her ses için 480 örneklik bir liste yapar. 48000 örnek bir saniye sürer, 480 örnek saniyenin yüzde biri. Bu sürede 4 dalga varsa ses 400 Hz olur, 5 dalga varsa 500, 6 dalga varsa 600.",
+    "en": "The program makes a list of 480 samples for each tone. 48000 samples last a second, so 480 last a hundredth of it. 4 waves in that time make a tone of 400 Hz, 5 waves 500 Hz and 6 waves 600 Hz."
+   }
+  },
+  {
+   "title": {
+    "tr": "Üçü birden",
+    "en": "All three at once"
+   },
+   "text": {
+    "tr": "sum üç listeyi örnek örnek toplar. Hoparlörün tek bir zarı vardır ve her an tek bir yerde durur, ama toplamı izleyince kulağın üç sesi yine ayırır. Havada da böyle olur: orkestradaki bütün sesler kulak zarında toplanır.",
+    "en": "sum adds the three lists sample by sample. The speaker has only one cone, and at any moment it stands in only one place. But when it follows the sum, your ear picks out the three tones again. Air does the same: all the sounds of an orchestra add up at your eardrum."
+   }
+  },
+  {
+   "title": {
+    "tr": "Neden güzel duyulur?",
+    "en": "Why does it sound good?"
+   },
+   "text": {
+    "tr": "4, 5 ve 6 küçük sayılardır: her yüzde bir saniyede üç dalga yeniden birlikte başlar. Kulak böyle sesleri uyumlu bulur. Bu üçlünün adı majör akordur.",
+    "en": "4, 5 and 6 are small numbers: every hundredth of a second the three waves start together again. The ear likes tones that fit like this. These three are called a major chord."
+   }
+  },
+  {
+   "title": {
+    "tr": "Toplam taşmasın",
+    "en": "The sum has to fit"
+   },
+   "text": {
+    "tr": "Bir örnek en çok 32767 olabilir. Her ses 3000'e çıkar, üçünün toplamı en çok 9000 eder ve rahatça sığar. Her biri 15000 olsaydı toplam sığmaz, hoparlör çok yüksek sesle cızırdardı. Yeni bir sayı denerken önce kısık sesle başla.",
+    "en": "A sample can be 32767 at most. Each tone climbs to 3000, so three of them make 9000 at most, which fits easily. If each were 15000, the sum would not fit and the speaker would crackle very loudly. Start quietly whenever you try a new number."
+   }
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "from array import array\nfrom math import pi, sin\nfrom machine import I2S, Pin\n\nRATE = 48000                # saniyede çalınan örnek\nCOUNT = 480                 # saniyenin yüzde biri\nTURNS = 4, 5, 6             # o sürede kaç dalga: 400, 500 ve 600 Hz\nLOUD = 3000\n\nkeys = [Pin(number, Pin.IN, Pin.PULL_UP) for number in (16, 17, 18)]\nwaves = [[int(LOUD * sin(2 * pi * turns * i / COUNT)) for i in range(COUNT)] for turns in TURNS]\naudio = I2S(0, sck=Pin(13), ws=Pin(14), sd=Pin(15), mode=I2S.TX, bits=16, format=I2S.MONO, rate=RATE, ibuf=8000)\n\nbefore = None\nwhile True:\n    down = [not key.value() for key in keys]\n    if down != before:\n        before = down\n        playing = [wave for wave, pressed in zip(waves, down) if pressed]\n        total = array('h', [sum(wave[i] for wave in playing) for i in range(COUNT)])\n        print(len(playing), 'ses, en büyük sayı', max(total))\n    audio.write(total)\n",
+  "en": "from array import array\nfrom math import pi, sin\nfrom machine import I2S, Pin\n\nRATE = 48000                # samples played in a second\nCOUNT = 480                 # a hundredth of a second\nTURNS = 4, 5, 6             # waves in that time: 400, 500 and 600 Hz\nLOUD = 3000\n\nkeys = [Pin(number, Pin.IN, Pin.PULL_UP) for number in (16, 17, 18)]\nwaves = [[int(LOUD * sin(2 * pi * turns * i / COUNT)) for i in range(COUNT)] for turns in TURNS]\naudio = I2S(0, sck=Pin(13), ws=Pin(14), sd=Pin(15), mode=I2S.TX, bits=16, format=I2S.MONO, rate=RATE, ibuf=8000)\n\nbefore = None\nwhile True:\n    down = [not key.value() for key in keys]\n    if down != before:\n        before = down\n        playing = [wave for wave, pressed in zip(waves, down) if pressed]\n        total = array('h', [sum(wave[i] for wave in playing) for i in range(COUNT)])\n        print(len(playing), 'tones, biggest number', max(total))\n    audio.write(total)\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Aynı düğmelerle hüzünlü bir akor nasıl çalarsın?",
+    "en": "How do you get a sad chord out of the same buttons?"
+   },
+   "answer": {
+    "tr": "COUNT = 1200 ve TURNS = 10, 12, 15 yaz. Sesler 400, 480 ve 600 Hz olur; buna minör akor denir. Yalnız ortadaki ses değişti.",
+    "en": "Write COUNT = 1200 and TURNS = 10, 12, 15. The tones are then 400, 480 and 600 Hz, which is called a minor chord. Only the middle tone has changed."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 1.5,
+   "sounds": {
+    "speaker": false
+   },
+   "said": "0 tones, biggest number 0"
+  },
+  {
+   "hold": {
+    "low": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.4,
+   "said": "1 tones, biggest number 3000",
+   "sounds": {
+    "speaker": [
+     396,
+     404
+    ]
+   },
+   "milliamps": {
+    "amp.Vin": [
+     4,
+     8
+    ]
+   }
+  },
+  {
+   "hold": {
+    "low": {
+     "closed": [
+      0
+     ]
+    },
+    "middle": {
+     "closed": [
+      0
+     ]
+    },
+    "high": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.4,
+   "said": "3 tones, biggest number 8710",
+   "sounds": {
+    "speaker": [
+     390,
+     610
+    ]
+   }
+  },
+  {
+   "hold": {
+    "low": {},
+    "middle": {},
+    "high": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.4,
+   "sounds": {
+    "speaker": [
+     594,
+     606
+    ]
+   }
+  },
+  {
+   "hold": {
+    "high": {}
+   },
+   "run": 0.4,
+   "sounds": {
+    "speaker": false
+   }
+  }
+ ]
+}

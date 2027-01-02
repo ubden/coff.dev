@@ -1,0 +1,373 @@
+{
+ "id": "what-loud-costs",
+ "order": 1164,
+ "minutes": 35,
+ "topic": "sound",
+ "level": "middle",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Gürültünün faturası",
+  "en": "What loud costs"
+ },
+ "summary": {
+  "tr": "BOOT her basışta sesi 10 desibel yükseltir, ölçer de pilden çekilen akımı yazar: kulak \"iki kat\" der, pil \"on kat\" der.",
+  "en": "Each press on BOOT makes the tone 10 decibels louder while a meter reads the current: your ear says \"twice as loud\", the battery says \"ten times as much\"."
+ },
+ "project": {
+  "format": 1,
+  "name": "What loud costs",
+  "items": [
+   {
+    "uid": "esp",
+    "item": "unexpected-maker/feathers3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 180
+   },
+   {
+    "uid": "amp",
+    "item": "adafruit/max98357a-breakout",
+    "at": [
+     84.86,
+     0.775
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "speaker",
+    "item": "generic/speaker-8ohm",
+    "at": [
+     78.75,
+     -63.225
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "meter",
+    "item": "generic/ina219-module",
+    "at": [
+     51.16,
+     45.3
+    ],
+    "rot": 90
+   },
+   {
+    "uid": "battery",
+    "item": "generic/battery-aaa-3",
+    "at": [
+     120.86,
+     37.3
+    ],
+    "rot": 180
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "battery",
+     "+"
+    ],
+    "to": [
+     "meter",
+     "VIN+"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "meter",
+     "VIN-"
+    ],
+    "to": [
+     "amp",
+     "Vin"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "battery",
+     "-"
+    ],
+    "to": [
+     "amp",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "esp",
+     "GND"
+    ],
+    "to": [
+     "amp",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "esp",
+     "GND"
+    ],
+    "to": [
+     "meter",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "esp",
+     "3V3_1"
+    ],
+    "to": [
+     "meter",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "esp",
+     "GPIO18"
+    ],
+    "to": [
+     "meter",
+     "SCL"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "esp",
+     "GPIO17"
+    ],
+    "to": [
+     "meter",
+     "SDA"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "esp",
+     "GPIO5"
+    ],
+    "to": [
+     "amp",
+     "LRC"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "esp",
+     "GPIO6"
+    ],
+    "to": [
+     "amp",
+     "BCLK"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "esp",
+     "GPIO12"
+    ],
+    "to": [
+     "amp",
+     "DIN"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "amp",
+     "SPK+"
+    ],
+    "to": [
+     "speaker",
+     "+"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "amp",
+     "SPK-"
+    ],
+    "to": [
+     "speaker",
+     "-"
+    ],
+    "color": "purple"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Ölçeri araya koy",
+    "en": "Put the meter in between"
+   },
+   "text": {
+    "tr": "Pilden çıkan akım önce INA219'un içinden geçer, sonra yükseltece gider. Karta değil yalnız yükseltece giden akımı böyle ölçersin.",
+    "en": "The current from the battery first runs through the INA219 and then to the amplifier. This way you measure only what the amplifier takes, not the board."
+   },
+   "pins": [
+    [
+     "meter",
+     "VIN+"
+    ],
+    [
+     "meter",
+     "VIN-"
+    ],
+    [
+     "amp",
+     "Vin"
+    ],
+    [
+     "meter",
+     "VCC"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "BOOT'a bas",
+    "en": "Press BOOT"
+   },
+   "text": {
+    "tr": "Ses -40 dB'den başlar, her basışta 10 dB yükselir. Seri ekrandaki akımı yaz: -40 ve -30 dB'de 3, -20 dB'de 6, -10 dB'de 40 miliamper kadardır.",
+    "en": "The tone starts at -40 dB and grows by 10 dB with each press. Write down the current from the serial window: about 3 milliamps at -40 and -30 dB, 6 at -20 dB and 40 at -10 dB."
+   }
+  },
+  {
+   "title": {
+    "tr": "On kat",
+    "en": "Ten times"
+   },
+   "text": {
+    "tr": "Yükselteç hiç ses yokken de 3 miliamper kadar çeker. Onu çıkar: -20 dB'de 3,6, -10 dB'de 38 kalır. 10 dB her zaman on kat güç demektir, kulağınsa buna yalnız \"iki kat yüksek\" der.",
+    "en": "The amplifier takes about 3 milliamps even in silence. Take that away: 3.6 is left at -20 dB and 38 at -10 dB. 10 dB always mean ten times the power, but your ear only calls it \"twice as loud\"."
+   }
+  },
+  {
+   "title": {
+    "tr": "Neden 25 ölçüm?",
+    "en": "Why 25 readings?"
+   },
+   "text": {
+    "tr": "Yükselteç akımı dalgayla birlikte çeker, saniyede bin kez artar ve azalır. Tek bir ölçüm tepeye ya da çukura rastlayabilir. Program yarım saniyede 25 kez ölçer ve ortalamayı yazar.",
+    "en": "The amplifier draws its current along with the wave, more and less a thousand times a second. A single reading may hit a top or a gap. The program reads 25 times in half a second and prints the average."
+   }
+  },
+  {
+   "title": {
+    "tr": "Neden 0 dB yok?",
+    "en": "Why is there no 0 dB?"
+   },
+   "text": {
+    "tr": "Bir adım daha atsan akım yine on katına çıkmak isterdi, bir watttan fazla eder. Hoparlör ise 0,5 watt kaldırır: sesi bozulur, bobini ısınır. Kulağın da rahat etsin diye program -10 dB'de durur.",
+    "en": "One more step would want ten times the current again, more than a watt. The speaker can take 0.5 watts: it would distort and its coil would get hot. For the sake of your ears too, the program stops at -10 dB."
+   }
+  }
+ ],
+ "code": {
+  "tr": "#include <Adafruit_INA219.h>\n#include <ESP_I2S.h>\n#include <Wire.h>\n\nconst int BUTTON = 0;                       // karttaki BOOT düğmesi\n\nI2SClass sound;\nAdafruit_INA219 meter;\nint level = -40;                            // en yüksek sesin kaç dB altında\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(BUTTON, INPUT_PULLUP);\n  Wire.begin(17, 18);                       // SDA, SCL\n  meter.begin();\n  meter.setCalibration_16V_400mA();\n  sound.setPins(6, 5, 12);                  // BCLK, LRC, DIN\n  sound.begin(I2S_MODE_STD, 16000, I2S_DATA_BIT_WIDTH_16BIT, I2S_SLOT_MODE_MONO);\n}\n\nvoid loop() {\n  static bool before = false;\n  static long n = 0;\n  static float sum = 0;\n  bool pressed = digitalRead(BUTTON) == LOW;\n  if (pressed && !before) level = level < -10 ? level + 10 : -40;\n  before = pressed;\n\n  float height = 32767 * powf(10, level / 20.0f);\n  int16_t piece[320];                       // saniyenin ellide biri\n  for (int16_t &sample : piece) sample = height * sinf(2 * PI * 500 * (n++ % 32) / 16000);\n  sound.write((uint8_t *)piece, sizeof(piece));\n\n  sum += meter.getCurrent_mA();\n  if (n % 8000 == 0) {                      // yarım saniye, 25 ölçüm\n    Serial.printf(\"%d dB: %.1f mA\\n\", level, sum / 25);\n    sum = 0;\n  }\n}\n",
+  "en": "#include <Adafruit_INA219.h>\n#include <ESP_I2S.h>\n#include <Wire.h>\n\nconst int BUTTON = 0;                       // the BOOT button on the board\n\nI2SClass sound;\nAdafruit_INA219 meter;\nint level = -40;                            // dB below the loudest\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(BUTTON, INPUT_PULLUP);\n  Wire.begin(17, 18);                       // SDA, SCL\n  meter.begin();\n  meter.setCalibration_16V_400mA();\n  sound.setPins(6, 5, 12);                  // BCLK, LRC, DIN\n  sound.begin(I2S_MODE_STD, 16000, I2S_DATA_BIT_WIDTH_16BIT, I2S_SLOT_MODE_MONO);\n}\n\nvoid loop() {\n  static bool before = false;\n  static long n = 0;\n  static float sum = 0;\n  bool pressed = digitalRead(BUTTON) == LOW;\n  if (pressed && !before) level = level < -10 ? level + 10 : -40;\n  before = pressed;\n\n  float height = 32767 * powf(10, level / 20.0f);\n  int16_t piece[320];                       // a fiftieth of a second\n  for (int16_t &sample : piece) sample = height * sinf(2 * PI * 500 * (n++ % 32) / 16000);\n  sound.write((uint8_t *)piece, sizeof(piece));\n\n  sum += meter.getCurrent_mA();\n  if (n % 8000 == 0) {                      // half a second, 25 readings\n    Serial.printf(\"%d dB: %.1f mA\\n\", level, sum / 25);\n    sum = 0;\n  }\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Piller kaç saat dayanır?",
+    "en": "How many hours do the batteries last?"
+   },
+   "answer": {
+    "tr": "AAA pil 1000 miliamper saat kadardır. 1000'i akıma böl: -10 dB'de 24 saat, -20 dB'de 150 saat çıkar. Sesi biraz kısmak, daha büyük pil almaktan çok daha fazla süre kazandırır.",
+    "en": "An AAA battery holds about 1000 milliamp hours. Divide 1000 by the current: 24 hours at -10 dB, 150 hours at -20 dB. Turning it down a little gains you far more time than buying a bigger battery."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 1.2,
+   "said": "-40 dB: 2."
+  },
+  {
+   "hold": {
+    "esp": {
+     "pressed": [
+      "GPIO0"
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "esp": {}
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "esp": {
+     "pressed": [
+      "GPIO0"
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "esp": {}
+   },
+   "run": 1.2,
+   "said": "-20 dB: 6."
+  },
+  {
+   "hold": {
+    "esp": {
+     "pressed": [
+      "GPIO0"
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "esp": {}
+   },
+   "run": 1.2,
+   "said": "-10 dB: 41.",
+   "sounds": {
+    "speaker": [
+     490,
+     510
+    ]
+   }
+  }
+ ]
+}

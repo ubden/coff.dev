@@ -1,0 +1,268 @@
+{
+ "id": "heart-on-the-handlebar",
+ "order": 1129,
+ "minutes": 40,
+ "topic": "wireless",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Gidonda nabız",
+  "en": "Heart on the handlebar"
+ },
+ "summary": {
+  "tr": "Spor mağazasındaki göğüs kayışını dinleyen bisiklet ekranı: nabzını renkle gösterir, çok hızlanınca öter.",
+  "en": "A bicycle display that listens to a chest strap from the sports shop: it shows your pulse in colour and beeps when it gets too fast."
+ },
+ "project": {
+  "format": 1,
+  "name": "Heart on the handlebar",
+  "items": [
+   {
+    "uid": "bike",
+    "item": "lilygo/t-display",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "buzzer",
+    "item": "seeed/grove-buzzer",
+    "at": [
+     53.91,
+     16.7
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "strap",
+    "item": "generic/esp32-c3-supermini",
+    "at": [
+     123.11,
+     14.49
+    ],
+    "rot": 0,
+    "code": "#include <NimBLEDevice.h>\n\nconst int KNOB_PIN = 3;\nNimBLECharacteristic *measurement;\n\nvoid setup() {\n  NimBLEDevice::init(\"Strap\");\n  NimBLEServer *server = NimBLEDevice::createServer();\n  server->advertiseOnDisconnect(true);\n  NimBLEService *heart = server->createService(\"180D\");\n  measurement = heart->createCharacteristic(\"2A37\", NIMBLE_PROPERTY::NOTIFY);\n  NimBLEAdvertising *advertising = NimBLEDevice::getAdvertising();\n  advertising->setName(\"Strap\");\n  advertising->addServiceUUID(\"180D\");\n  advertising->start();\n}\n\nvoid loop() {\n  int turned = analogRead(KNOB_PIN);\n  int beats = map(turned, 0, 4095, 50, 200);\n  if (turned < 200) {\n    uint8_t message[] = {0b100, 72};                  // not on the skin, 72 is an old number\n    measurement->setValue(message, 2);\n  } else if (beats < 150) {\n    uint8_t message[] = {0b110, (uint8_t)beats};\n    measurement->setValue(message, 2);\n  } else {                                            // some straps take two bytes, this one does when you hurry\n    uint8_t message[] = {0b111, (uint8_t)beats, 0};\n    measurement->setValue(message, 3);\n  }\n  measurement->notify();\n  delay(1000);\n}\n"
+   },
+   {
+    "uid": "heart",
+    "item": "seeed/grove-rotary-angle",
+    "at": [
+     169.11,
+     14.785
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bike",
+     "5V"
+    ],
+    "to": [
+     "buzzer",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bike",
+     "GND5"
+    ],
+    "to": [
+     "buzzer",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bike",
+     "GPIO27"
+    ],
+    "to": [
+     "buzzer",
+     "SIG"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "strap",
+     "3V3"
+    ],
+    "to": [
+     "heart",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "strap",
+     "GND"
+    ],
+    "to": [
+     "heart",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "strap",
+     "GPIO3"
+    ],
+    "to": [
+     "heart",
+     "SIG"
+    ],
+    "color": "green"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Ekran ve kayış",
+    "en": "The display and the strap"
+   },
+   "text": {
+    "tr": "Soldaki kart gidondaki ekrandır. Sağdaki kart kayışın yerini tutar: düğmesi kalbin hızıdır, tam sola çevirirsen kayış tenine değmiyor demektir.",
+    "en": "The board on the left is the display on the handlebar. The board on the right plays the strap: its knob is the speed of the heart, and turned fully left the strap has lost your skin."
+   },
+   "pins": [
+    [
+     "buzzer",
+     "SIG"
+    ],
+    [
+     "heart",
+     "SIG"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Adıyla değil, işiyle bul",
+    "en": "Find it by its job, not its name"
+   },
+   "text": {
+    "tr": "Her markanın adı başkadır, ama hepsi 180D hizmetini, yani \"kalp atışı\"nı duyurur. Ekran bu numarayı arar, bu yüzden hangi kayışı alırsan al çalışır.",
+    "en": "Every brand has another name, but all of them announce the service 180D, \"heart rate\". The display looks for that number, so it works with whatever strap you buy."
+   }
+  },
+  {
+   "title": {
+    "tr": "İlk bayt bir listedir",
+    "en": "The first byte is a list"
+   },
+   "text": {
+    "tr": "Mesajın ilk baytında her bit bir soruya cevap verir. Bit 0: nabız iki bayt mı? Bit 2: teni ölçebiliyor muyum? Bit 1: şimdi tene değiyor muyum? Buna bakmayan program bazı kayışlarda saçma sayılar gösterir.",
+    "en": "In the first byte of the message every bit answers a question. Bit 0: does the pulse take two bytes? Bit 2: can I tell whether I touch skin? Bit 1: do I touch it now? A program that ignores this shows nonsense with some straps."
+   }
+  },
+  {
+   "title": {
+    "tr": "Sür ve dinle",
+    "en": "Ride and listen"
+   },
+   "text": {
+    "tr": "Düğmeyi çevir: 120'ye kadar yeşil, 150'ye kadar sarı, üstü kırmızıdır; 170'i geçince öter. Çoğu kayış aynı anda tek bir cihazla konuşur, bu yüzden telefonundaki spor uygulamasını kapat.",
+    "en": "Turn the knob: green up to 120, yellow up to 150, red above, and beyond 170 it beeps. Many straps talk to one device only, so close the sports app on your phone."
+   }
+  }
+ ],
+ "code": {
+  "tr": "#include <NimBLEDevice.h>\n#include <SPI.h>\n#include <Adafruit_ST7789.h>\n\nconst int LIGHT_PIN = 4;\nconst int BUZZER_PIN = 27;\nconst int TOO_FAST = 170;\nconst int NO_SKIN = 0;\nconst int NO_STRAP = -1;\n\nAdafruit_ST7789 screen(5, 16, 23);          // CS, DC, RST\nNimBLEClient *strap;\nvolatile int pulse = NO_STRAP;\nint shown = -2;\n\nvoid heard(NimBLERemoteCharacteristic *from, uint8_t *data, size_t length, bool notify) {\n  bool twoBytes = data[0] & 0b001;\n  bool onSkin = data[0] & 0b010;\n  bool knowsSkin = data[0] & 0b100;\n  int beats = twoBytes ? data[1] | data[2] << 8 : data[1];\n  pulse = knowsSkin && !onSkin ? NO_SKIN : beats;\n}\n\nbool findStrap() {\n  NimBLEScanResults found = NimBLEDevice::getScan()->getResults(1000);   // milisaniye\n  for (int i = 0; i < found.getCount(); i++) {\n    const NimBLEAdvertisedDevice *device = found.getDevice(i);\n    if (!device->isAdvertisingService(NimBLEUUID(\"180D\"))) continue;\n    if (!strap->connect(device)) return false;\n    return strap->getService(\"180D\")->getCharacteristic(\"2A37\")->subscribe(true, heard);\n  }\n  return false;\n}\n\nvoid draw() {\n  uint16_t colour = pulse < 1 ? ST77XX_WHITE : pulse <= 120 ? ST77XX_GREEN : pulse <= 150 ? ST77XX_YELLOW : ST77XX_RED;\n  screen.fillScreen(ST77XX_BLACK);\n  screen.setTextColor(colour);\n  screen.setCursor(10, 30);\n  screen.setTextSize(10);\n  if (pulse > 0) screen.print(pulse);\n  else screen.print(\"--\");\n  screen.setCursor(10, 115);\n  screen.setTextSize(2);\n  screen.print(pulse == NO_STRAP ? \"kayis yok\" : pulse == NO_SKIN ? \"tene degmiyor\" : \"vurus/dakika\");\n  Serial.printf(\"nabız %d\\n\", pulse);\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(BUZZER_PIN, OUTPUT);\n  pinMode(LIGHT_PIN, OUTPUT);\n  digitalWrite(LIGHT_PIN, HIGH);\n  SPI.begin(18, -1, 19);                    // SCK, MISO, MOSI\n  screen.init(135, 240);\n  screen.setRotation(1);\n  NimBLEDevice::init(\"Gidon\");\n  strap = NimBLEDevice::createClient();\n}\n\nvoid loop() {\n  if (!strap->isConnected()) {\n    pulse = NO_STRAP;\n    findStrap();\n  }\n  if (pulse != shown) {\n    shown = pulse;\n    draw();\n  }\n  digitalWrite(BUZZER_PIN, pulse > TOO_FAST);\n  delay(50);\n}\n",
+  "en": "#include <NimBLEDevice.h>\n#include <SPI.h>\n#include <Adafruit_ST7789.h>\n\nconst int LIGHT_PIN = 4;\nconst int BUZZER_PIN = 27;\nconst int TOO_FAST = 170;\nconst int NO_SKIN = 0;\nconst int NO_STRAP = -1;\n\nAdafruit_ST7789 screen(5, 16, 23);          // CS, DC, RST\nNimBLEClient *strap;\nvolatile int pulse = NO_STRAP;\nint shown = -2;\n\nvoid heard(NimBLERemoteCharacteristic *from, uint8_t *data, size_t length, bool notify) {\n  bool twoBytes = data[0] & 0b001;\n  bool onSkin = data[0] & 0b010;\n  bool knowsSkin = data[0] & 0b100;\n  int beats = twoBytes ? data[1] | data[2] << 8 : data[1];\n  pulse = knowsSkin && !onSkin ? NO_SKIN : beats;\n}\n\nbool findStrap() {\n  NimBLEScanResults found = NimBLEDevice::getScan()->getResults(1000);   // milliseconds\n  for (int i = 0; i < found.getCount(); i++) {\n    const NimBLEAdvertisedDevice *device = found.getDevice(i);\n    if (!device->isAdvertisingService(NimBLEUUID(\"180D\"))) continue;\n    if (!strap->connect(device)) return false;\n    return strap->getService(\"180D\")->getCharacteristic(\"2A37\")->subscribe(true, heard);\n  }\n  return false;\n}\n\nvoid draw() {\n  uint16_t colour = pulse < 1 ? ST77XX_WHITE : pulse <= 120 ? ST77XX_GREEN : pulse <= 150 ? ST77XX_YELLOW : ST77XX_RED;\n  screen.fillScreen(ST77XX_BLACK);\n  screen.setTextColor(colour);\n  screen.setCursor(10, 30);\n  screen.setTextSize(10);\n  if (pulse > 0) screen.print(pulse);\n  else screen.print(\"--\");\n  screen.setCursor(10, 115);\n  screen.setTextSize(2);\n  screen.print(pulse == NO_STRAP ? \"no strap\" : pulse == NO_SKIN ? \"not on the skin\" : \"beats a minute\");\n  Serial.printf(\"pulse %d\\n\", pulse);\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(BUZZER_PIN, OUTPUT);\n  pinMode(LIGHT_PIN, OUTPUT);\n  digitalWrite(LIGHT_PIN, HIGH);\n  SPI.begin(18, -1, 19);                    // SCK, MISO, MOSI\n  screen.init(135, 240);\n  screen.setRotation(1);\n  NimBLEDevice::init(\"Handlebar\");\n  strap = NimBLEDevice::createClient();\n}\n\nvoid loop() {\n  if (!strap->isConnected()) {\n    pulse = NO_STRAP;\n    findStrap();\n  }\n  if (pulse != shown) {\n    shown = pulse;\n    draw();\n  }\n  digitalWrite(BUZZER_PIN, pulse > TOO_FAST);\n  delay(50);\n}\n"
+ },
+ "others": {
+  "strap": "#include <NimBLEDevice.h>\n\nconst int KNOB_PIN = 3;\nNimBLECharacteristic *measurement;\n\nvoid setup() {\n  NimBLEDevice::init(\"Kayis\");\n  NimBLEServer *server = NimBLEDevice::createServer();\n  server->advertiseOnDisconnect(true);\n  NimBLEService *heart = server->createService(\"180D\");\n  measurement = heart->createCharacteristic(\"2A37\", NIMBLE_PROPERTY::NOTIFY);\n  NimBLEAdvertising *advertising = NimBLEDevice::getAdvertising();\n  advertising->setName(\"Kayis\");\n  advertising->addServiceUUID(\"180D\");\n  advertising->start();\n}\n\nvoid loop() {\n  int turned = analogRead(KNOB_PIN);\n  int beats = map(turned, 0, 4095, 50, 200);\n  if (turned < 200) {\n    uint8_t message[] = {0b100, 72};                  // tene değmiyorum, 72 eski sayıdır\n    measurement->setValue(message, 2);\n  } else if (beats < 150) {\n    uint8_t message[] = {0b110, (uint8_t)beats};\n    measurement->setValue(message, 2);\n  } else {                                            // bazı kayışlar iki bayt yollar, bu da hızlanınca öyle yapar\n    uint8_t message[] = {0b111, (uint8_t)beats, 0};\n    measurement->setValue(message, 3);\n  }\n  measurement->notify();\n  delay(1000);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Nabız hiçbir zaman 255'i geçmez. Neden iki baytlık biçim var?",
+    "en": "A pulse never goes beyond 255. Why is there a format with two bytes?"
+   },
+   "answer": {
+    "tr": "İnsanda öyle, ama bu numara yalnız insan için değil: bir farenin kalbi dakikada 600 kez atar. Kuralı yazanlar yer bırakmış, kayışı yapan seçer, okuyan ikisini de bilmek zorundadır.",
+    "en": "Not in people, but the number is not only for people: the heart of a mouse beats 600 times a minute. Those who wrote the rule left room, the maker of the strap chooses, and whoever reads has to know both."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "heart": {
+     "turned": 0.4
+    }
+   },
+   "run": 4,
+   "said": "pulse 110",
+   "drawn": {
+    "bike": [
+     3,
+     30
+    ]
+   }
+  },
+  {
+   "hold": {
+    "heart": {
+     "turned": 0.9
+    }
+   },
+   "run": 1.5,
+   "said": "pulse 185",
+   "changed": [
+    "bike"
+   ],
+   "sounds": {
+    "buzzer": [
+     500,
+     6000
+    ]
+   }
+  },
+  {
+   "hold": {
+    "heart": {
+     "turned": 0
+    }
+   },
+   "run": 1.5,
+   "said": "pulse 0",
+   "changed": [
+    "bike"
+   ],
+   "sounds": {
+    "buzzer": false
+   }
+  },
+  {
+   "hold": {
+    "strap": {
+     "unplugged": true
+    }
+   },
+   "run": 0.5
+  },
+  {
+   "run": 7,
+   "said": "pulse -1",
+   "changed": [
+    "bike"
+   ]
+  }
+ ]
+}

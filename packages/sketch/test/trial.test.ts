@@ -209,6 +209,8 @@ describe('a finger on a pin', () => {
     expect(wrong({ u: ESP }, [], check, code)).toEqual([]);
     expect(wrong({ u: ESP }, [], [{ hold: { u: { touched: ['GPIO5'] } }, run: 0.3, said: 'finger' }], code).join()).toMatch(/was not printed/);
     expect(wrong({ u: ESP }, [], [{ hold: { u: { touched: ['GPIO99'] } }, run: 0.3 }], code).join()).toContain('u has no pin GPIO99');
+    const logo = 'void setup() { Serial.begin(115200); pinMode(26, INPUT); }\nvoid loop() { Serial.println(digitalRead(26) ? "nobody" : "finger"); delay(50); }';
+    expect(wrong({ u: 'bbc/microbit-v2' }, [], [{ hold: { u: { touched: ['LOGO'] } }, run: 0.3, said: 'finger' }], logo)).toEqual([]);
   });
 });
 

@@ -1,0 +1,699 @@
+{
+ "id": "alarm-wire-nobody-can-fool",
+ "order": 1216,
+ "minutes": 50,
+ "topic": "sensors",
+ "level": "advanced",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Kandırılamayan alarm teli",
+  "en": "An alarm wire nobody can fool"
+ },
+ "summary": {
+  "tr": "Telin ucundaki dirençler ele verir: pencere açılınca da tel kesilince de iki tel birleştirilince de farklı bir gerilim okunur.",
+  "en": "Resistors at the far end give it away: an open window, a cut wire and two joined wires each give their own voltage."
+ },
+ "project": {
+  "format": 1,
+  "name": "An alarm wire nobody can fool",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     56,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "esp",
+    "item": "espressif/esp32-c6-devkitc-1",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     60.57,
+     37.28
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 10000
+    }
+   },
+   {
+    "uid": "cut",
+    "item": "generic/slide-switch",
+    "at": [
+     73.15,
+     28.74
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     88.51,
+     37.28
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 4700
+    }
+   },
+   {
+    "uid": "window",
+    "item": "generic/reed-switch",
+    "at": [
+     88.81,
+     32.1
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r3",
+    "item": "generic/resistor",
+    "at": [
+     108.83,
+     37.28
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 4700
+    }
+   },
+   {
+    "uid": "trick",
+    "item": "generic/push-button-6mm",
+    "at": [
+     113.91,
+     22.99
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "button",
+    "item": "generic/push-button-6mm",
+    "at": [
+     126.61,
+     22.99
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r4",
+    "item": "generic/resistor",
+    "at": [
+     63.11,
+     19.5
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 470
+    }
+   },
+   {
+    "uid": "red",
+    "item": "generic/led-5mm",
+    "at": [
+     72.24,
+     4.02
+    ],
+    "rot": 0,
+    "props": {
+     "color": "red"
+    }
+   },
+   {
+    "uid": "r5",
+    "item": "generic/resistor",
+    "at": [
+     85.97,
+     19.5
+    ],
+    "rot": 180,
+    "props": {
+     "ohms": 470
+    }
+   },
+   {
+    "uid": "green",
+    "item": "generic/led-5mm",
+    "at": [
+     84.94,
+     4.02
+    ],
+    "rot": 0,
+    "props": {
+     "color": "green"
+    }
+   },
+   {
+    "uid": "buzzer",
+    "item": "generic/buzzer-passive",
+    "at": [
+     109.63,
+     -1.28
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r6",
+    "item": "generic/resistor",
+    "at": [
+     101.21,
+     22.04
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 150
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "esp",
+     "3V3"
+    ],
+    "to": [
+     "bb",
+     "R+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "esp",
+     "GND4"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "L-25"
+    ],
+    "to": [
+     "bb",
+     "R-25"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "R+25"
+    ],
+    "to": [
+     "bb",
+     "L+25"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a1"
+    ],
+    "to": [
+     "bb",
+     "L+2"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "esp",
+     "GPIO2"
+    ],
+    "to": [
+     "bb",
+     "c5"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "a5"
+    ],
+    "to": [
+     "bb",
+     "a8"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "b8"
+    ],
+    "to": [
+     "bb",
+     "a22"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "a24"
+    ],
+    "to": [
+     "bb",
+     "L-20"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "a7"
+    ],
+    "to": [
+     "bb",
+     "a12"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "a16"
+    ],
+    "to": [
+     "bb",
+     "a20"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "c24"
+    ],
+    "to": [
+     "bb",
+     "L-21"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "esp",
+     "GPIO18"
+    ],
+    "to": [
+     "bb",
+     "d27"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "a29"
+    ],
+    "to": [
+     "bb",
+     "L-24"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "esp",
+     "GPIO21"
+    ],
+    "to": [
+     "bb",
+     "f2"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "esp",
+     "GPIO22"
+    ],
+    "to": [
+     "bb",
+     "f15"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "esp",
+     "GPIO19"
+    ],
+    "to": [
+     "bb",
+     "h17"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w18",
+    "from": [
+     "bb",
+     "g7"
+    ],
+    "to": [
+     "bb",
+     "R-9"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w19",
+    "from": [
+     "bb",
+     "f12"
+    ],
+    "to": [
+     "bb",
+     "R-12"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w20",
+    "from": [
+     "bb",
+     "g24"
+    ],
+    "to": [
+     "bb",
+     "R-24"
+    ],
+    "color": "black"
+   }
+  ],
+  "scene": {
+   "place": "hallway",
+   "jobs": {
+    "button": {
+     "uid": "button"
+    }
+   }
+  }
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Basit tel kolay kanar",
+    "en": "A plain wire is easy to fool"
+   },
+   "text": {
+    "tr": "Yalnız bir mıknatıslı anahtar olsaydı hırsız iki teli birbirine bağlar, sonra pencereyi açardı; alarm hiçbir şey görmezdi. Bu yüzden telin en ucuna, evin içine dirençler konur.",
+    "en": "With nothing but a magnet switch, a thief joins the two wires and then opens the window, and the alarm sees nothing. That is why resistors sit at the very end of the wire, inside the house."
+   },
+   "pins": [
+    [
+     "window",
+     "1"
+    ],
+    [
+     "window",
+     "2"
+    ],
+    [
+     "r2",
+     "1"
+    ],
+    [
+     "r2",
+     "2"
+    ],
+    [
+     "r3",
+     "1"
+    ],
+    [
+     "r3",
+     "2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Dört gerilim",
+    "en": "Four voltages"
+   },
+   "text": {
+    "tr": "10 kΩ ile tel 3,3 V'u paylaşır. Pencere kapalıyken yalnız 4,7 kΩ kalır: 1,1 V; açılınca ikinci 4,7 kΩ da eklenir: 1,6 V. Kopuk tel 3,3 V, birleştirilmiş tel 0 V verir.",
+    "en": "The 10 kΩ and the wire share the 3.3 V. With the window shut only 4.7 kΩ count: 1.1 V; an open window adds the second 4.7 kΩ: 1.6 V. A cut wire gives 3.3 V, two joined wires 0 V."
+   },
+   "pins": [
+    [
+     "r1",
+     "1"
+    ],
+    [
+     "r1",
+     "2"
+    ],
+    [
+     "esp",
+     "GPIO2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Kapalıyken de nöbette",
+    "en": "On guard even when it is off"
+   },
+   "text": {
+    "tr": "Evdeyken alarmı kapatırsın ve pencereyi rahatça açarsın. Ama telle oynanırsa siren yine çalar: bunu hiçbir ev sahibi yapmaz.",
+    "en": "When you are at home you switch the alarm off and open the window as you like. But the siren still sounds when somebody plays with the wire: no owner ever does that."
+   },
+   "pins": [
+    [
+     "green",
+     "A"
+    ],
+    [
+     "red",
+     "A"
+    ],
+    [
+     "button",
+     "1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Hırsız ol",
+    "en": "Be the thief"
+   },
+   "text": {
+    "tr": "Sürgülü anahtar teli keser, soldaki düğme iki teli birleştirir. İkisini de dene ve seri ekrana bak.",
+    "en": "The slide switch cuts the wire, the left button joins the two wires. Try both and watch the serial window."
+   },
+   "pins": [
+    [
+     "cut",
+     "1"
+    ],
+    [
+     "cut",
+     "2"
+    ],
+    [
+     "trick",
+     "1"
+    ],
+    [
+     "trick",
+     "3"
+    ]
+   ]
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "from machine import ADC, PWM, Pin\nfrom time import sleep_ms\n\nline = ADC(Pin(2), atten=ADC.ATTN_11DB)\nbutton = Pin(18, Pin.IN, Pin.PULL_UP)\nred = Pin(21, Pin.OUT, value=0)\ngreen = Pin(22, Pin.OUT, value=0)\nsiren = PWM(Pin(19), freq=900, duty_u16=0)\n\ndef state():\n    volts = sum(line.read_uv() for _ in range(8)) / 8_000_000\n    if volts < 0.5:\n        return 'TELLER BİRLEŞTİRİLMİŞ'\n    if volts < 1.35:\n        return 'kapalı'\n    if volts < 2.3:\n        return 'AÇIK'\n    return 'TEL KESİK'\n\nSHUT, OPEN = 'kapalı', 'AÇIK'\narmed = True\nalarm = False\nbefore = now = SHUT\nwas_down = False\n\nwhile True:\n    sleep_ms(40)\n    seen = state()\n    if seen == before and seen != now:          # iki kez aynı: sahi\n        now = seen\n        print('Pencere: ' + now)\n        if now not in (SHUT, OPEN) or (now == OPEN and armed):\n            alarm = True\n    before = seen\n\n    down = button.value() == 0\n    if down and not was_down:\n        armed = not armed and not alarm\n        alarm = False\n        print('Alarm kuruldu' if armed else 'Alarm kapalı')\n    was_down = down\n\n    red.value(alarm)\n    green.value(armed and not alarm)\n    siren.duty_u16(32768 if alarm else 0)\n",
+  "en": "from machine import ADC, PWM, Pin\nfrom time import sleep_ms\n\nline = ADC(Pin(2), atten=ADC.ATTN_11DB)\nbutton = Pin(18, Pin.IN, Pin.PULL_UP)\nred = Pin(21, Pin.OUT, value=0)\ngreen = Pin(22, Pin.OUT, value=0)\nsiren = PWM(Pin(19), freq=900, duty_u16=0)\n\ndef state():\n    volts = sum(line.read_uv() for _ in range(8)) / 8_000_000\n    if volts < 0.5:\n        return 'WIRES JOINED'\n    if volts < 1.35:\n        return 'shut'\n    if volts < 2.3:\n        return 'OPEN'\n    return 'WIRE CUT'\n\nSHUT, OPEN = 'shut', 'OPEN'\narmed = True\nalarm = False\nbefore = now = SHUT\nwas_down = False\n\nwhile True:\n    sleep_ms(40)\n    seen = state()\n    if seen == before and seen != now:          # the same twice: it is true\n        now = seen\n        print('Window: ' + now)\n        if now not in (SHUT, OPEN) or (now == OPEN and armed):\n            alarm = True\n    before = seen\n\n    down = button.value() == 0\n    if down and not was_down:\n        armed = not armed and not alarm\n        alarm = False\n        print('Armed' if armed else 'Not armed')\n    was_down = down\n\n    red.value(alarm)\n    green.value(armed and not alarm)\n    siren.duty_u16(32768 if alarm else 0)\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Hırsız telin dirençlerini ölçüp aynısını bağlarsa ne olur?",
+    "en": "What if the thief measures the resistors and puts in the same?"
+   },
+   "answer": {
+    "tr": "O zaman alarmı gerçekten kandırır. Bu yüzden iyi sistemler direnç yerine her saniye yeni bir şifreli soru soran küçük çipler kullanır: dünkü cevap bugün işe yaramaz.",
+    "en": "Then the alarm is really fooled. That is why good systems use small chips instead of resistors. They get a new secret question every second, and the answer of yesterday is useless today."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "cut": {},
+    "window": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.5,
+   "lit": {
+    "green": true,
+    "red": false
+   },
+   "sounds": {
+    "buzzer": false
+   },
+   "volts": {
+    "esp.GPIO2": [
+     1,
+     1.15
+    ]
+   }
+  },
+  {
+   "hold": {
+    "window": {}
+   },
+   "run": 0.4,
+   "said": "OPEN",
+   "lit": {
+    "red": true,
+    "green": false
+   },
+   "sounds": {
+    "buzzer": [
+     850,
+     950
+    ]
+   },
+   "volts": {
+    "esp.GPIO2": [
+     1.5,
+     1.7
+    ]
+   }
+  },
+  {
+   "hold": {
+    "window": {
+     "closed": [
+      0
+     ]
+    },
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.3,
+   "said": "Not armed",
+   "sounds": {
+    "buzzer": false
+   }
+  },
+  {
+   "hold": {
+    "button": {},
+    "window": {}
+   },
+   "run": 0.4,
+   "said": "OPEN",
+   "lit": {
+    "red": false
+   }
+  },
+  {
+   "hold": {
+    "window": {
+     "closed": [
+      0
+     ]
+    },
+    "trick": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.4,
+   "said": "WIRES JOINED",
+   "lit": {
+    "red": true
+   },
+   "sounds": {
+    "buzzer": [
+     850,
+     950
+    ]
+   }
+  },
+  {
+   "hold": {
+    "trick": {},
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.3,
+   "said": "Not armed",
+   "lit": {
+    "red": false
+   }
+  },
+  {
+   "hold": {
+    "button": {},
+    "cut": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.4,
+   "said": "WIRE CUT",
+   "sounds": {
+    "buzzer": [
+     850,
+     950
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,135 @@
+{
+ "id": "lights-that-can-see",
+ "order": 1168,
+ "minutes": 10,
+ "topic": "light",
+ "level": "first",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Gören ışıklar",
+  "en": "Lights that can see"
+ },
+ "summary": {
+  "tr": "Kartta ışık sensörü yok ama 25 LED hem yanar hem görür: oda karardıkça lamba kendiliğinden parlar.",
+  "en": "The board has no light sensor, but its 25 LEDs can shine and see: the darker the room, the brighter the lamp."
+ },
+ "project": {
+  "format": 1,
+  "name": "Lights that can see",
+  "items": [
+   {
+    "uid": "board",
+    "item": "bbc/microbit-v2",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": []
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Tersine çalışan LED",
+    "en": "An LED the other way round"
+   },
+   "text": {
+    "tr": "LED elektrikten ışık yapar. Üstüne ışık düşünce bunun tersi olur: azıcık elektrik verir. Kart bunu, LED'lerin gözle görülmeyecek kadar kısa süre söndüğü anlarda ölçer.",
+    "en": "An LED turns electricity into light. When light falls on it the reverse happens: it gives a tiny bit of electricity. The board measures this in the short moments when its LEDs are off, too short for your eyes."
+   }
+  },
+  {
+   "title": {
+    "tr": "Az ışık, çok parlaklık",
+    "en": "Less light, more glow"
+   },
+   "text": {
+    "tr": "read_light_level 0 ile 255 arasında bir sayı verir. scale bu sayıyı ters çevirir: 0 gelince 9, 60 gelince 0. Daha aydınlıkta sonuç eksiye düşer, max onu 0'da tutar.",
+    "en": "read_light_level gives a number from 0 to 255. scale turns it round: 0 becomes 9 and 60 becomes 0. In brighter light the result would fall below zero, and max keeps it at 0."
+   }
+  },
+  {
+   "title": {
+    "tr": "Elinle gece yap",
+    "en": "Make night with your hand"
+   },
+   "text": {
+    "tr": "Işıkları elinle ört, lamba yansın. Odan çok aydınlık ya da loş ise 60 sayısını değiştir. Üstüne kâğıttan bir abajur koyarsan gece lamban hazır.",
+    "en": "Cover the lights with your hand and the lamp comes on. If your room is very bright or rather dim, change the 60. Put a paper shade over it and your night light is ready."
+   }
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "from microbit import *\n\nwhile True:\n    light = display.read_light_level()\n    power = max(0, scale(light, from_=(0, 60), to=(9, 0)))\n    row = str(power) * 5 + \":\"\n    display.show(Image(row * 5))\n    sleep(200)\n",
+  "en": "from microbit import *\n\nwhile True:\n    light = display.read_light_level()\n    power = max(0, scale(light, from_=(0, 60), to=(9, 0)))\n    row = str(power) * 5 + \":\"\n    display.show(Image(row * 5))\n    sleep(200)\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "LED'ler ışığı görüyorsa bu lamba neden kendi ışığıyla kendini söndürmez?",
+    "en": "If the LEDs see light, why does the lamp not switch itself off with its own glow?"
+   },
+   "answer": {
+    "tr": "Çünkü kart, LED'ler sönükken ölçer. O anda lambanın kendi ışığı yoktur, yalnız odanınki vardır. Bu, saniyede pek çok kez olur ve göz onu fark etmez.",
+    "en": "Because the board measures while the LEDs are off. At that moment there is no light of its own, only that of the room. It happens many times a second, and your eyes do not notice."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "board": {
+     "sense": {
+      "lux": 300
+     }
+    }
+   },
+   "run": 0.5,
+   "shows": {
+    "board": "00000:00000:00000:00000:00000"
+   }
+  },
+  {
+   "hold": {
+    "board": {
+     "sense": {
+      "lux": 100
+     }
+    }
+   },
+   "run": 0.5,
+   "shows": {
+    "board": "55555:55555:55555:55555:55555"
+   }
+  },
+  {
+   "hold": {
+    "board": {
+     "sense": {
+      "lux": 0
+     }
+    }
+   },
+   "run": 0.5,
+   "shows": {
+    "board": "99999:99999:99999:99999:99999"
+   }
+  },
+  {
+   "hold": {
+    "board": {
+     "sense": {
+      "lux": 300
+     }
+    }
+   },
+   "run": 0.5,
+   "lit": {
+    "board.2,2": false
+   }
+  }
+ ]
+}

@@ -1,0 +1,408 @@
+{
+ "id": "a-bell-that-nods",
+ "order": 1132,
+ "minutes": 35,
+ "topic": "wireless",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Başını sallayan zil",
+  "en": "A bell that nods"
+ },
+ "summary": {
+  "tr": "Düğmeye bastın, ama mesaj zile ulaştı mı? Yeşil ışık \"ulaştı\", kırmızı ışık \"kimse almadı\" der. Kartlar birbirini kendileri bulur.",
+  "en": "You pressed the button, but did the message reach the bell? Green says \"it arrived\", red says \"nobody took it\". The boards find each other by themselves."
+ },
+ "project": {
+  "format": 1,
+  "name": "A bell that nods",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "esp",
+    "item": "seeed/xiao-esp32c3",
+    "at": [
+     10.71,
+     14.65
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "button",
+    "item": "generic/push-button-6mm",
+    "at": [
+     37.59,
+     22.99
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     47.75,
+     34.74
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 220
+    }
+   },
+   {
+    "uid": "yes",
+    "item": "generic/led-5mm",
+    "at": [
+     56.88,
+     21.8
+    ],
+    "rot": 0,
+    "props": {
+     "color": "green"
+    }
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     47.75,
+     19.5
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 220
+    }
+   },
+   {
+    "uid": "no",
+    "item": "generic/led-5mm",
+    "at": [
+     56.88,
+     6.56
+    ],
+    "rot": 0,
+    "props": {
+     "color": "red"
+    }
+   },
+   {
+    "uid": "bell",
+    "item": "wemos/d1-mini",
+    "at": [
+     124,
+     10
+    ],
+    "rot": 0,
+    "code": "#include <ESP8266WiFi.h>\n#include <espnow.h>\n\nconst int BUZZER_PIN = D1;\nvolatile unsigned long quietAt = 0;\n\nvoid heard(uint8_t *from, uint8_t *data, uint8_t length) {\n  if (length == 5 && memcmp(data, \"bell?\", 5) == 0) {\n    if (!esp_now_is_peer_exist(from)) esp_now_add_peer(from, ESP_NOW_ROLE_COMBO, 0, NULL, 0);\n    esp_now_send(from, (uint8_t *)\"here\", 4);\n  }\n  if (length == 4 && memcmp(data, \"ring\", 4) == 0) quietAt = millis() + 700;\n}\n\nvoid setup() {\n  pinMode(BUZZER_PIN, OUTPUT);\n  WiFi.mode(WIFI_STA);\n  esp_now_init();\n  esp_now_set_self_role(ESP_NOW_ROLE_COMBO);\n  esp_now_register_recv_cb(heard);\n}\n\nvoid loop() {\n  digitalWrite(BUZZER_PIN, millis() < quietAt);\n  delay(10);\n}\n"
+   },
+   {
+    "uid": "buzzer",
+    "item": "seeed/grove-buzzer",
+    "at": [
+     177.4,
+     23.15
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "a5"
+    ],
+    "to": [
+     "bb",
+     "a16"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "b6"
+    ],
+    "to": [
+     "bb",
+     "b18"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "i7"
+    ],
+    "to": [
+     "bb",
+     "i18"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "i5"
+    ],
+    "to": [
+     "bb",
+     "R-5"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "j14"
+    ],
+    "to": [
+     "bb",
+     "R-11"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "a23"
+    ],
+    "to": [
+     "bb",
+     "L-19"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "j23"
+    ],
+    "to": [
+     "bb",
+     "R-23"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "L-1"
+    ],
+    "to": [
+     "bb",
+     "R-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bell",
+     "5V"
+    ],
+    "to": [
+     "buzzer",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bell",
+     "GND"
+    ],
+    "to": [
+     "buzzer",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bell",
+     "D1"
+    ],
+    "to": [
+     "buzzer",
+     "SIG"
+    ],
+    "color": "yellow"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Kapı ve zil",
+    "en": "The door and the bell"
+   },
+   "text": {
+    "tr": "Breadboard'daki kart kapıda durur: düğme, yeşil ve kırmızı LED. Zil başka odada bir ESP8266'dır. ESP-NOW iki çip ailesi arasında da çalışır, modem gerekmez.",
+    "en": "The board on the breadboard is at the door: a button, a green and a red LED. The bell is an ESP8266 in another room. ESP-NOW works between both families of chips and needs no router."
+   },
+   "pins": [
+    [
+     "button",
+     "1"
+    ],
+    [
+     "yes",
+     "A"
+    ],
+    [
+     "no",
+     "A"
+    ],
+    [
+     "buzzer",
+     "SIG"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Önce tanışma",
+    "en": "First they meet"
+   },
+   "text": {
+    "tr": "Kapı herkese \"zil kim?\" diye seslenir. Zil yalnız sorana cevap verir; mesajın zarfında onun adresi yazar. Böylece programa adres yazman gerekmez.",
+    "en": "The door calls to everybody \"who is the bell?\". The bell answers only the one who asked, whose address stands on the envelope of the message. So you never type an address into the program."
+   }
+  },
+  {
+   "title": {
+    "tr": "Baş sallama",
+    "en": "The nod"
+   },
+   "text": {
+    "tr": "Herkese giden mesajda kimse \"aldım\" demez. Tek adrese giden mesajda karşıdaki telsiz kendiliğinden başını sallar. Gelmezse kart birkaç kez daha dener, sonra sent fonksiyonuna sonucu söyler.",
+    "en": "Nobody confirms a message to everybody. When it goes to one address, the radio over there nods by itself. Without that nod the board tries a few more times and then tells the function sent how it went."
+   }
+  },
+  {
+   "title": {
+    "tr": "Zilin fişini çek",
+    "en": "Unplug the bell"
+   },
+   "text": {
+    "tr": "Düğmeye bas: kırmızı yanar. Baş sallama yalnız telsizin mesajı aldığını söyler. Buzzer'ın kablosu kopuksa yine yeşil yanar; bunu da bilmek istersen zil çaldıktan sonra kendi mesajını yollamalıdır.",
+    "en": "Press the button and the red light comes on. The nod only says that the radio got the message. If the wire of the buzzer is broken you still see green; to know that as well, the bell would have to send a message of its own after ringing."
+   }
+  }
+ ],
+ "code": {
+  "tr": "#include <WiFi.h>\n#include <esp_now.h>\n\nconst int BUTTON_PIN = D1;\nconst int YES_PIN = D2;\nconst int NO_PIN = D10;\n\nuint8_t everyone[] = {0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF};\nuint8_t bell[6];\nvolatile bool bellFound = false;\nvolatile int answer = -1;                   // -1 henüz yok, 0 kayıp, 1 ulaştı\nunsigned long lightsOutAt = 0;\nbool wasPressed = false;\n\nvoid addPeer(const uint8_t *address) {\n  esp_now_peer_info_t peer = {};\n  memcpy(peer.peer_addr, address, 6);\n  esp_now_add_peer(&peer);\n}\n\nvoid heard(const esp_now_recv_info_t *from, const uint8_t *data, int length) {\n  if (bellFound || length != 4 || memcmp(data, \"here\", 4) != 0) return;\n  memcpy(bell, from->src_addr, 6);          // zarfın üstündeki adres\n  bellFound = true;\n}\n\nvoid sent(const wifi_tx_info_t *to, esp_now_send_status_t status) {\n  if (memcmp(to->des_addr, everyone, 6) != 0) answer = status == ESP_NOW_SEND_SUCCESS;\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(BUTTON_PIN, INPUT_PULLUP);\n  pinMode(YES_PIN, OUTPUT);\n  pinMode(NO_PIN, OUTPUT);\n  WiFi.mode(WIFI_STA);\n  esp_now_init();\n  esp_now_register_recv_cb(heard);\n  esp_now_register_send_cb(sent);\n  addPeer(everyone);\n  while (!bellFound) {\n    esp_now_send(everyone, (const uint8_t *)\"bell?\", 5);\n    delay(300);\n  }\n  addPeer(bell);\n  Serial.println(\"zili buldum\");\n}\n\nvoid loop() {\n  bool pressed = digitalRead(BUTTON_PIN) == LOW;\n  if (pressed && !wasPressed) esp_now_send(bell, (const uint8_t *)\"ring\", 4);\n  wasPressed = pressed;\n\n  if (answer >= 0) {\n    Serial.println(answer ? \"ulaştı\" : \"kimse almadı\");\n    digitalWrite(answer ? YES_PIN : NO_PIN, HIGH);\n    lightsOutAt = millis() + 1000;\n    answer = -1;\n  }\n  if (millis() > lightsOutAt) {\n    digitalWrite(YES_PIN, LOW);\n    digitalWrite(NO_PIN, LOW);\n  }\n  delay(20);\n}\n",
+  "en": "#include <WiFi.h>\n#include <esp_now.h>\n\nconst int BUTTON_PIN = D1;\nconst int YES_PIN = D2;\nconst int NO_PIN = D10;\n\nuint8_t everyone[] = {0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF};\nuint8_t bell[6];\nvolatile bool bellFound = false;\nvolatile int answer = -1;                   // -1 none yet, 0 lost, 1 arrived\nunsigned long lightsOutAt = 0;\nbool wasPressed = false;\n\nvoid addPeer(const uint8_t *address) {\n  esp_now_peer_info_t peer = {};\n  memcpy(peer.peer_addr, address, 6);\n  esp_now_add_peer(&peer);\n}\n\nvoid heard(const esp_now_recv_info_t *from, const uint8_t *data, int length) {\n  if (bellFound || length != 4 || memcmp(data, \"here\", 4) != 0) return;\n  memcpy(bell, from->src_addr, 6);          // the address on the envelope\n  bellFound = true;\n}\n\nvoid sent(const wifi_tx_info_t *to, esp_now_send_status_t status) {\n  if (memcmp(to->des_addr, everyone, 6) != 0) answer = status == ESP_NOW_SEND_SUCCESS;\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(BUTTON_PIN, INPUT_PULLUP);\n  pinMode(YES_PIN, OUTPUT);\n  pinMode(NO_PIN, OUTPUT);\n  WiFi.mode(WIFI_STA);\n  esp_now_init();\n  esp_now_register_recv_cb(heard);\n  esp_now_register_send_cb(sent);\n  addPeer(everyone);\n  while (!bellFound) {\n    esp_now_send(everyone, (const uint8_t *)\"bell?\", 5);\n    delay(300);\n  }\n  addPeer(bell);\n  Serial.println(\"I have found the bell\");\n}\n\nvoid loop() {\n  bool pressed = digitalRead(BUTTON_PIN) == LOW;\n  if (pressed && !wasPressed) esp_now_send(bell, (const uint8_t *)\"ring\", 4);\n  wasPressed = pressed;\n\n  if (answer >= 0) {\n    Serial.println(answer ? \"it arrived\" : \"nobody took it\");\n    digitalWrite(answer ? YES_PIN : NO_PIN, HIGH);\n    lightsOutAt = millis() + 1000;\n    answer = -1;\n  }\n  if (millis() > lightsOutAt) {\n    digitalWrite(YES_PIN, LOW);\n    digitalWrite(NO_PIN, LOW);\n  }\n  delay(20);\n}\n"
+ },
+ "others": {
+  "bell": "#include <ESP8266WiFi.h>\n#include <espnow.h>\n\nconst int BUZZER_PIN = D1;\nvolatile unsigned long quietAt = 0;\n\nvoid heard(uint8_t *from, uint8_t *data, uint8_t length) {\n  if (length == 5 && memcmp(data, \"bell?\", 5) == 0) {\n    if (!esp_now_is_peer_exist(from)) esp_now_add_peer(from, ESP_NOW_ROLE_COMBO, 0, NULL, 0);\n    esp_now_send(from, (uint8_t *)\"here\", 4);\n  }\n  if (length == 4 && memcmp(data, \"ring\", 4) == 0) quietAt = millis() + 700;\n}\n\nvoid setup() {\n  pinMode(BUZZER_PIN, OUTPUT);\n  WiFi.mode(WIFI_STA);\n  esp_now_init();\n  esp_now_set_self_role(ESP_NOW_ROLE_COMBO);\n  esp_now_register_recv_cb(heard);\n}\n\nvoid loop() {\n  digitalWrite(BUZZER_PIN, millis() < quietAt);\n  delay(10);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Neden her mesajı herkese yollayıp geçmiyoruz?",
+    "en": "Why not simply send everything to everybody?"
+   },
+   "answer": {
+    "tr": "O zaman kaybolan mesajı kimse fark etmez, çünkü baş sallayan yoktur. Tek adrese yollamanın bedeli önce tanışmaktır. Bir ESP32 en çok 20 adresi aklında tutar.",
+    "en": "Then nobody would notice a lost message, because nobody nods. The price of a single address is that you have to meet first. An ESP32 remembers 20 addresses at most."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 2,
+   "said": "I have found the bell",
+   "lit": {
+    "yes": false,
+    "no": false
+   },
+   "packets": [
+    "ESP-NOW \"bell?\"",
+    "ESP-NOW \"here\""
+   ]
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.3,
+   "said": "it arrived",
+   "lit": {
+    "yes": true,
+    "no": false
+   },
+   "sounds": {
+    "buzzer": [
+     500,
+     6000
+    ]
+   }
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 1.5,
+   "lit": {
+    "yes": false
+   },
+   "sounds": {
+    "buzzer": false
+   }
+  },
+  {
+   "hold": {
+    "bell": {
+     "unplugged": true
+    }
+   },
+   "run": 0.5
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.3,
+   "noted": "Nobody got the message",
+   "said": "nobody took it",
+   "lit": {
+    "yes": false,
+    "no": true
+   }
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 1.5,
+   "lit": {
+    "no": false
+   }
+  }
+ ]
+}

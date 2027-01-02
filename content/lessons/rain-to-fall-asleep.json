@@ -1,0 +1,265 @@
+{
+ "id": "rain-to-fall-asleep",
+ "order": 1151,
+ "minutes": 30,
+ "topic": "sound",
+ "level": "middle",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Uyku yağmuru",
+  "en": "Rain to fall asleep by"
+ },
+ "summary": {
+  "tr": "Kaç dakika istediğini yaz: odaya yağmur yağar, yavaş yavaş hafifler ve fark etmeden diner. Yağmurun tamamı rastgele sayılardan yapılır.",
+  "en": "Type how many minutes you want: rain falls in the room, grows softer little by little and stops without you noticing. All of the rain is made of random numbers."
+ },
+ "project": {
+  "format": 1,
+  "name": "Rain to fall asleep by",
+  "items": [
+   {
+    "uid": "esp",
+    "item": "wemos/c3-mini",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "amp",
+    "item": "adafruit/max98357a-breakout",
+    "at": [
+     61.535,
+     9.625
+    ],
+    "rot": 90
+   },
+   {
+    "uid": "speaker",
+    "item": "generic/speaker-8ohm",
+    "at": [
+     107.95,
+     -1.85
+    ],
+    "rot": 90
+   },
+   {
+    "uid": "battery",
+    "item": "generic/battery-aaa-3",
+    "at": [
+     -20.5,
+     46.3
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "battery",
+     "+"
+    ],
+    "to": [
+     "amp",
+     "Vin"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "battery",
+     "-"
+    ],
+    "to": [
+     "amp",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "esp",
+     "GND"
+    ],
+    "to": [
+     "amp",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "esp",
+     "GPIO10"
+    ],
+    "to": [
+     "amp",
+     "LRC"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "esp",
+     "GPIO8"
+    ],
+    "to": [
+     "amp",
+     "BCLK"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "esp",
+     "GPIO6"
+    ],
+    "to": [
+     "amp",
+     "DIN"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "amp",
+     "SPK+"
+    ],
+    "to": [
+     "speaker",
+     "+"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "amp",
+     "SPK-"
+    ],
+    "to": [
+     "speaker",
+     "-"
+    ],
+    "color": "purple"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Bağla",
+    "en": "Wire it up"
+   },
+   "text": {
+    "tr": "Yükselteç üç sinyal telini GPIO10, 8 ve 6'dan, akımını üç pilden alır. Hoparlörü yataktan en az iki metre uzağa koy: uyku sesi fısıltı kadar kısık olmalı.",
+    "en": "The amplifier gets its three signals from GPIO10, 8 and 6 and its power from three batteries. Put the speaker at least two metres away from the bed: a sound to sleep by should be as quiet as a whisper."
+   },
+   "pins": [
+    [
+     "esp",
+     "GPIO10"
+    ],
+    [
+     "esp",
+     "GPIO8"
+    ],
+    [
+     "esp",
+     "GPIO6"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Dakikayı yaz",
+    "en": "Type the minutes"
+   },
+   "text": {
+    "tr": "Seri monitöre 20 yaz ve gönder. Hemen denemek istersen 0.1 yaz: yağmur altı saniyede diner.",
+    "en": "Type 20 into the serial monitor and send it. To try it at once type 0.1, and the rain is over in six seconds."
+   }
+  },
+  {
+   "title": {
+    "tr": "Yağmuru kur",
+    "en": "Make the rain"
+   },
+   "text": {
+    "tr": "Uzaktaki binlerce damla hışırtıdır: her örnekte rastgele bir sayıya doğru dörtte bir yol gidilir, böylece tiz cızırtı yumuşar. Yakına düşen damla ise ortalama 900 örnekte bir, saniyede 18 kez gelen ve hemen sönen bir vuruştur.",
+    "en": "Thousands of drops far away are a hiss: with every sample the program goes a quarter of the way to a random number, and that takes the harshness out. A drop close by is a tap that dies at once. It comes once in 900 samples on average, 18 times a second."
+   }
+  },
+  {
+   "title": {
+    "tr": "Fark ettirmeden sus",
+    "en": "Stop without being noticed"
+   },
+   "text": {
+    "tr": "Kulak sesi oranlarla duyar. Ses bu yüzden her dakika aynı miktar değil, aynı oranda azalır: 20 dakikada 40 desibel, yani dakikada 2 desibel. Birden susan ses uyandırır, bunu kimse fark etmez.",
+    "en": "The ear hears in ratios. So the sound does not lose the same amount every minute but the same share: 40 decibels in 20 minutes, which is 2 decibels a minute. A sound that stops suddenly wakes you up, but nobody notices this."
+   }
+  }
+ ],
+ "code": {
+  "tr": "#include <ESP_I2S.h>\n\nconst int RATE = 16000;\nconst int SAMPLES = 160;                     // saniyenin yüzde biri\n\nI2SClass sound;\nlong total = 0, left = 0;                    // yüzde bir saniye olarak\nint hiss = 0, drop = 0;\n\nvoid setup() {\n  Serial.begin(115200);\n  sound.setPins(8, 10, 6);                   // BCLK, LRC, DIN\n  sound.begin(I2S_MODE_STD, RATE, I2S_DATA_BIT_WIDTH_16BIT, I2S_SLOT_MODE_MONO);\n  Serial.println(\"Kaç dakika yağsın?\");\n}\n\nvoid loop() {\n  if (Serial.available()) {\n    float minutes = Serial.readStringUntil('\\n').toFloat();\n    total = left = minutes * 60 * 100;\n    Serial.printf(\"%.1f dakika yağmur\\n\", minutes);\n  }\n  if (left == 0) return;\n\n  float volume = powf(10, -2.0f * (total - left) / total);   // sonunda 40 dB daha kısık\n  int16_t piece[SAMPLES];\n  for (int16_t &sample : piece) {\n    hiss += (random(-12000, 12001) - hiss) / 4;              // uzaktaki damlalar\n    drop = random(900) ? drop * 7 / 8 : random(-15000, 15001);   // yakına düşen bir damla\n    sample = (hiss + drop) * volume;\n  }\n  sound.write((uint8_t *)piece, sizeof(piece));\n\n  if (--left == 0) Serial.println(\"İyi geceler\");\n}\n",
+  "en": "#include <ESP_I2S.h>\n\nconst int RATE = 16000;\nconst int SAMPLES = 160;                     // a hundredth of a second\n\nI2SClass sound;\nlong total = 0, left = 0;                    // in hundredths of a second\nint hiss = 0, drop = 0;\n\nvoid setup() {\n  Serial.begin(115200);\n  sound.setPins(8, 10, 6);                   // BCLK, LRC, DIN\n  sound.begin(I2S_MODE_STD, RATE, I2S_DATA_BIT_WIDTH_16BIT, I2S_SLOT_MODE_MONO);\n  Serial.println(\"How many minutes of rain?\");\n}\n\nvoid loop() {\n  if (Serial.available()) {\n    float minutes = Serial.readStringUntil('\\n').toFloat();\n    total = left = minutes * 60 * 100;\n    Serial.printf(\"%.1f minutes of rain\\n\", minutes);\n  }\n  if (left == 0) return;\n\n  float volume = powf(10, -2.0f * (total - left) / total);   // 40 dB softer in the end\n  int16_t piece[SAMPLES];\n  for (int16_t &sample : piece) {\n    hiss += (random(-12000, 12001) - hiss) / 4;              // the drops far away\n    drop = random(900) ? drop * 7 / 8 : random(-15000, 15001);   // one drop close by\n    sample = (hiss + drop) * volume;\n  }\n  sound.write((uint8_t *)piece, sizeof(piece));\n\n  if (--left == 0) Serial.println(\"Good night\");\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Yağmuru fırtınaya nasıl çevirirsin?",
+    "en": "How do you turn the rain into a storm?"
+   },
+   "answer": {
+    "tr": "random(900) içindeki sayıyı küçült: 200 yazınca yakına saniyede 80 damla düşer.",
+    "en": "Make the number in random(900) smaller: with 200, 80 drops a second fall close by."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.5,
+   "said": "How many minutes",
+   "sounds": {
+    "speaker": false
+   }
+  },
+  {
+   "send": "0.1",
+   "run": 0.6,
+   "said": "0.1 minutes of rain",
+   "milliamps": {
+    "amp.Vin": [
+     4,
+     60
+    ]
+   }
+  },
+  {
+   "run": 4,
+   "milliamps": {
+    "amp.Vin": [
+     2.5,
+     4
+    ]
+   },
+   "unsaid": "Good night"
+  },
+  {
+   "run": 2,
+   "said": "Good night",
+   "sounds": {
+    "speaker": false
+   }
+  }
+ ]
+}

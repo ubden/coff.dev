@@ -1,0 +1,139 @@
+{
+ "id": "flower-you-can-rewind",
+ "order": 1166,
+ "minutes": 10,
+ "topic": "displays",
+ "level": "first",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Geri sarılan çiçek",
+  "en": "A flower you can rewind"
+ },
+ "summary": {
+  "tr": "Beş resim arka arkaya gelince film olur: A ile çiçek açar, B ile tohuma geri döner.",
+  "en": "Five pictures in a row make a film: A lets the flower open, B takes it back to a seed."
+ },
+ "project": {
+  "format": 1,
+  "name": "A flower you can rewind",
+  "items": [
+   {
+    "uid": "board",
+    "item": "bbc/microbit-v2",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": []
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Film bir listedir",
+    "en": "A film is a list"
+   },
+   "text": {
+    "tr": "FILM listesinde beş resim var: tohum, filiz, yaprak, tomurcuk, çiçek. Köşeli parantez listeyi açar ve kapatır, resimlerin arasına virgül konur.",
+    "en": "The list FILM holds five pictures: seed, sprout, leaves, bud, flower. Square brackets open and close the list, and commas stand between the pictures."
+   }
+  },
+  {
+   "title": {
+    "tr": "A: ileri oynat",
+    "en": "A: play it"
+   },
+   "text": {
+    "tr": "display.show bir liste alınca resimleri sırayla gösterir. delay=300, her resim 300 milisaniye dursun demektir. Son resim ışıklarda kalır.",
+    "en": "When display.show gets a list it shows the pictures one after the other. delay=300 keeps each one for 300 milliseconds. The last one stays on the lights."
+   }
+  },
+  {
+   "title": {
+    "tr": "B: geri sar",
+    "en": "B: rewind it"
+   },
+   "text": {
+    "tr": "reversed(FILM) aynı listeyi sondan başa okur. Yeni resim çizmeden ikinci bir filmin oldu.",
+    "en": "reversed(FILM) reads the same list from the end to the beginning. You have a second film without drawing a single new picture."
+   }
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "from microbit import *\n\nFILM = [\n    Image(\"00000:00000:00000:00000:00300\"),\n    Image(\"00000:00000:00000:00500:00500\"),\n    Image(\"00000:00000:00500:00500:05550\"),\n    Image(\"00000:00900:09990:00500:05550\"),\n    Image(\"09990:99399:09990:00500:05550\"),\n]\n\ndisplay.show(FILM[0])\n\nwhile True:\n    if button_a.was_pressed():\n        display.show(FILM, delay=300)\n    if button_b.was_pressed():\n        display.show(reversed(FILM), delay=300)\n    sleep(20)\n",
+  "en": "from microbit import *\n\nFILM = [\n    Image(\"00000:00000:00000:00000:00300\"),\n    Image(\"00000:00000:00000:00500:00500\"),\n    Image(\"00000:00000:00500:00500:05550\"),\n    Image(\"00000:00900:09990:00500:05550\"),\n    Image(\"09990:99399:09990:00500:05550\"),\n]\n\ndisplay.show(FILM[0])\n\nwhile True:\n    if button_a.was_pressed():\n        display.show(FILM, delay=300)\n    if button_b.was_pressed():\n        display.show(reversed(FILM), delay=300)\n    sleep(20)\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Sinemada saniyede 24 resim geçer. Bir resim kaç milisaniye durur?",
+    "en": "A cinema shows 24 pictures a second. How long does each one stay?"
+   },
+   "answer": {
+    "tr": "1000 / 24, yani 42 milisaniye kadar. Göz bu hızda resimleri tek tek seçemez, hareket görür.",
+    "en": "1000 / 24, so about 42 milliseconds. At this speed the eye cannot tell the pictures apart and sees a movement."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.3,
+   "shows": {
+    "board": "00000:00000:00000:00000:00300"
+   }
+  },
+  {
+   "hold": {
+    "board": {
+     "pressed": [
+      "P5"
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "board": {}
+   },
+   "run": 0.4,
+   "shows": {
+    "board": "00000:00000:00000:00500:00500"
+   }
+  },
+  {
+   "run": 1.3,
+   "shows": {
+    "board": "09990:99399:09990:00500:05550"
+   }
+  },
+  {
+   "hold": {
+    "board": {
+     "pressed": [
+      "P11"
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "board": {}
+   },
+   "run": 0.4,
+   "shows": {
+    "board": "00000:00900:09990:00500:05550"
+   }
+  },
+  {
+   "run": 1.3,
+   "shows": {
+    "board": "00000:00000:00000:00000:00300"
+   }
+  }
+ ]
+}

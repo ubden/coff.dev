@@ -1,0 +1,504 @@
+{
+ "id": "fan-you-cannot-hear",
+ "order": 1208,
+ "minutes": 45,
+ "topic": "motors",
+ "level": "advanced",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Sesi duyulmayan vantilatör",
+  "en": "A fan you cannot hear"
+ },
+ "summary": {
+  "tr": "Vantilatör ılık odada yavaş döner, ısındıkça hızlanır; PWM ıslığı insan kulağının duyamayacağı kadar tizdir.",
+  "en": "The fan turns slowly in a warm room and faster as it grows hot, and its PWM whistles too high for human ears."
+ },
+ "project": {
+  "format": 1,
+  "name": "A fan you cannot hear",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-830",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "pico",
+    "item": "raspberry-pi/pico-2",
+    "at": [
+     16.79,
+     1.15
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     61.63,
+     14.57
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 4700
+    }
+   },
+   {
+    "uid": "probe",
+    "item": "generic/ds18b20-probe",
+    "at": [
+     71.47,
+     -134
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "driver",
+    "item": "adafruit/mosfet-driver",
+    "at": [
+     191.1,
+     18.41
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "motor",
+    "item": "generic/dc-motor-130",
+    "at": [
+     193.8,
+     66.19
+    ],
+    "rot": 180
+   },
+   {
+    "uid": "battery",
+    "item": "generic/battery-aa-4",
+    "at": [
+     165.05,
+     -81.2
+    ],
+    "rot": 90
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "j5"
+    ],
+    "to": [
+     "bb",
+     "R+3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "a3"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "R+18"
+    ],
+    "to": [
+     "bb",
+     "L+18"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "j3"
+    ],
+    "to": [
+     "bb",
+     "R-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "probe",
+     "VDD"
+    ],
+    "to": [
+     "bb",
+     "R+23"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "j24"
+    ],
+    "to": [
+     "bb",
+     "R+19"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "probe",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "R-27"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "j20"
+    ],
+    "to": [
+     "probe",
+     "DQ"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "i20"
+    ],
+    "to": [
+     "bb",
+     "j28"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "b20"
+    ],
+    "to": [
+     "driver",
+     "In"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "battery",
+     "+"
+    ],
+    "to": [
+     "driver",
+     "V+"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "battery",
+     "-"
+    ],
+    "to": [
+     "driver",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "L-22"
+    ],
+    "to": [
+     "driver",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "driver",
+     "OUT+"
+    ],
+    "to": [
+     "motor",
+     "M1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "driver",
+     "OUT-"
+    ],
+    "to": [
+     "motor",
+     "M2"
+    ],
+    "color": "blue"
+   }
+  ],
+  "scene": {
+   "place": "room",
+   "set": {
+    "warm": 30,
+    "hour": 12
+   },
+   "weather": "clear"
+  }
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Motorun akımı MOSFET'ten",
+    "en": "The MOSFET carries the motor"
+   },
+   "text": {
+    "tr": "Duran bir motor kalkarken bir an 1 A'den fazla çeker. Bu akım pillerden çıkar, modüldeki MOSFET'ten geçer. Pico yalnız In ucuna işaret verir; GND'ler ortaktır.",
+    "en": "A motor that starts from rest draws more than 1 A for a moment. It comes out of the batteries and goes through the MOSFET of the module. The Pico only sends a signal to In; the grounds are joined."
+   },
+   "pins": [
+    [
+     "driver",
+     "In"
+    ],
+    [
+     "driver",
+     "V+"
+    ],
+    [
+     "driver",
+     "OUT+"
+    ],
+    [
+     "driver",
+     "OUT-"
+    ],
+    [
+     "motor",
+     "M1"
+    ],
+    [
+     "motor",
+     "M2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Neden 25.000 kez?",
+    "en": "Why 25,000 times?"
+   },
+   "text": {
+    "tr": "PWM motoru hızla açıp kapatır ve motorun sargısı bu ritimle titrer. 1000 Hz'de ince bir ıslık duyarsın. İnsan kulağı 20.000 Hz'in üstünü duymaz; 25.000 Hz'de ıslık kaybolur.",
+    "en": "PWM switches the motor on and off quickly, and its winding shakes in that rhythm. At 1000 Hz you hear a thin whistle. People hear nothing above 20,000 Hz; at 25,000 Hz the whistle is gone."
+   },
+   "pins": [
+    [
+     "pico",
+     "GP15"
+    ],
+    [
+     "driver",
+     "In"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Önce bir itiş",
+    "en": "First a push"
+   },
+   "text": {
+    "tr": "Duran bir pervaneyi döndürmek, dönen bir pervaneyi döndürmeye devam etmekten zordur. Program bu yüzden 0,4 saniye yüzde 70 güç verir, sonra en düşük hıza iner. Tam güç vermez, çünkü kalkış akımı modülün taşıdığı 1,5 A'i geçerdi.",
+    "en": "It is harder to get a resting fan going than to keep a turning one going. So the program gives 70 percent of the power for 0.4 seconds and then goes down to the slowest speed. It does not give all of it, because the starting current would pass the 1.5 A that the module carries."
+   },
+   "pins": [
+    [
+     "motor",
+     "M1"
+    ],
+    [
+     "motor",
+     "M2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Kanadın yükü",
+    "en": "The load of the blades"
+   },
+   "text": {
+    "tr": "Kanatsız motor az güçle de hızlı döner; onu asıl kanadın ittiği hava yavaşlatır. Motora tıkla ve yükünü yüzde 20 yap. Güç yüzde 20 iken dakikada 4500, yüzde 100 iken 16.000 kez döner.",
+    "en": "Without blades a motor spins fast even with little power; it is the air pushed by the blades that slows it down. Click on the motor and set its load to 20 percent. It then makes 4500 turns a minute with 20 percent of the power and 16,000 with all of it."
+   },
+   "pins": [
+    [
+     "motor",
+     "M1"
+    ],
+    [
+     "motor",
+     "M2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Hız derece derece",
+    "en": "Speed by the degree"
+   },
+   "text": {
+    "tr": "25 °C'de güç yüzde 20, 30 °C'de yüzde 100'dür, arası orantılıdır. Vantilatör 25 °C'de başlar ama ancak 24 °C'nin altında durur. Hız da yavaş yavaş değişir; kulak en çok ani değişimi fark eder.",
+    "en": "The power is 20 percent at 25 °C and 100 percent at 30 °C, and in between it follows the warmth. The fan starts at 25 °C but only stops below 24 °C. The speed also changes slowly, because a sudden change is what the ear notices most."
+   },
+   "pins": [
+    [
+     "probe",
+     "DQ"
+    ],
+    [
+     "r1",
+     "2"
+    ],
+    [
+     "pico",
+     "GP16"
+    ]
+   ]
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "from machine import Pin, PWM\nfrom time import sleep_ms\nimport onewire, ds18x20\n\nfan = PWM(Pin(15))\nfan.freq(25_000)\nbus = ds18x20.DS18X20(onewire.OneWire(Pin(16)))\nprobe = bus.scan()[0]\n\nSTART, STOP, HOT = 25, 24, 30     # °C\nSLOWEST = 0.2\npower = 0                         # 0 ile 1 arası\n\ndef give(share):\n    global power\n    power = share\n    fan.duty_u16(int(share * 65535))\n\nwhile True:\n    bus.convert_temp()\n    for _ in range(30):           # sensör ölçerken hız yavaşça hedefe yürür\n        sleep_ms(25)\n        if power:\n            give(power + max(-0.01, min(0.01, wanted - power)))\n    warm = bus.read_temp(probe)\n\n    wanted = SLOWEST + (1 - SLOWEST) * (warm - START) / (HOT - START)\n    wanted = max(SLOWEST, min(1, wanted))\n    if power == 0 and warm >= START:\n        print('İtiş')\n        give(0.7)                 # tam güçte kalkış akımı modüle fazla gelir\n        sleep_ms(400)\n        give(SLOWEST)\n    elif power and warm < STOP:\n        give(0)\n    print(round(warm, 1), '°C', round(power * 100), '%')\n",
+  "en": "from machine import Pin, PWM\nfrom time import sleep_ms\nimport onewire, ds18x20\n\nfan = PWM(Pin(15))\nfan.freq(25_000)\nbus = ds18x20.DS18X20(onewire.OneWire(Pin(16)))\nprobe = bus.scan()[0]\n\nSTART, STOP, HOT = 25, 24, 30     # °C\nSLOWEST = 0.2\npower = 0                         # 0 to 1\n\ndef give(share):\n    global power\n    power = share\n    fan.duty_u16(int(share * 65535))\n\nwhile True:\n    bus.convert_temp()\n    for _ in range(30):           # while the sensor measures, the speed walks to its goal\n        sleep_ms(25)\n        if power:\n            give(power + max(-0.01, min(0.01, wanted - power)))\n    warm = bus.read_temp(probe)\n\n    wanted = SLOWEST + (1 - SLOWEST) * (warm - START) / (HOT - START)\n    wanted = max(SLOWEST, min(1, wanted))\n    if power == 0 and warm >= START:\n        print('Push')\n        give(0.7)                 # at full power the starting current is too much for the module\n        sleep_ms(400)\n        give(SLOWEST)\n    elif power and warm < STOP:\n        give(0)\n    print(round(warm, 1), '°C', round(power * 100), '%')\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Pervane toz toplar ve ağırlaşırsa ne olabilir?",
+    "en": "What can happen when the fan gets heavy with dust?"
+   },
+   "answer": {
+    "tr": "Yüzde 20 güç onu döndürmeye yetmez, motor durduğu yerde akım çeker ve ısınır. Bilgisayar vantilatörlerinin üçüncü kablosu bu yüzden devri geri bildirir: dönmeyen vantilatör hemen fark edilir.",
+    "en": "Then 20 percent of the power may not keep it turning, and the motor stands still, draws current and gets hot. That is why computer fans have a third wire that reports the speed: a fan that stopped is noticed at once."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "motor": {
+     "sense": {
+      "load": 20
+     }
+    },
+    "probe": {
+     "sense": {
+      "celsius": 24.5
+     }
+    }
+   },
+   "run": 1,
+   "rpm": {
+    "motor": [
+     0,
+     1
+    ]
+   },
+   "unsaid": "Push",
+   "said": "24.5 °C 0 %"
+  },
+  {
+   "hold": {
+    "probe": {
+     "sense": {
+      "celsius": 25.5
+     }
+    }
+   },
+   "run": 3,
+   "until": [
+    "Push"
+   ],
+   "said": "Push"
+  },
+  {
+   "hold": {},
+   "run": 0.35,
+   "rpm": {
+    "motor": [
+     12000,
+     16000
+    ]
+   }
+  },
+  {
+   "hold": {
+    "probe": {
+     "sense": {
+      "celsius": 24.5
+     }
+    }
+   },
+   "run": 1.7,
+   "rpm": {
+    "motor": [
+     3800,
+     5500
+    ]
+   },
+   "hertz": {
+    "pico.GP15": [
+     24800,
+     25200
+    ]
+   }
+  },
+  {
+   "hold": {
+    "probe": {
+     "sense": {
+      "celsius": 23
+     }
+    }
+   },
+   "run": 1.6,
+   "rpm": {
+    "motor": [
+     0,
+     1
+    ]
+   }
+  }
+ ]
+}

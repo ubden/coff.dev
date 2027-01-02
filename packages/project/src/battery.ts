@@ -39,10 +39,24 @@ const LITHIUM: Omit<CellKind, 'cells'> = {
   volts: [4.18, 4.06, 3.97, 3.88, 3.8, 3.74, 3.69, 3.65, 3.59, 3.46, 2.85],
   ohms: [0.1, 0.16],
 };
+// Smaller and larger cells of the same kind: at the same share of their capacity in an hour they behave alike.
+const sized = ({ capacity, ...cell }: Omit<CellKind, 'cells'>, times: number, ohms: readonly [number, number]): Omit<CellKind, 'cells'> => ({ ...cell, ohms, capacity: capacity.map(([milliamps, mAh]) => [milliamps * times, mAh * times]) });
+// Alkaline AAA cells: 1142 mAh at 50 mA down to 0.9 V (Varta Industrial PRO 4003), and the upper end of the ohms that Energizer names for a new cell.
+const AAA = sized(AA, 0.462, [0.3, 0.9]);
+// Flat lithium cells with a guard of their own inside, which adds some ohms: PKCELL 503035 and 803860, 500 and 2000 mAh at a fifth of that in an hour.
+const FLAT = (mAh: number) => sized(LITHIUM, mAh / 2600, [0.15, 0.24]);
 
 const KINDS: Readonly<Record<string, CellKind>> = {
   'generic/battery-9v': BLOCK,
+  'generic/battery-aa-1': { ...AA, cells: 1 },
+  'generic/battery-aa-2': { ...AA, cells: 2 },
+  'generic/battery-aa-3': { ...AA, cells: 3 },
   'generic/battery-aa-4': { ...AA, cells: 4 },
+  'generic/battery-aaa-3': { ...AAA, cells: 3 },
+  'generic/battery-aaa-4': { ...AAA, cells: 4 },
+  'adafruit/1578-lipo-500mah': { ...FLAT(500), cells: 1 },
+  'adafruit/2011-lipo-2000mah': { ...FLAT(2000), cells: 1 },
+  'sparkfun/lipo-7v4-1000mah': { ...FLAT(1000), cells: 2 },
   'generic/battery-holder-18650': { ...LITHIUM, cells: 1 },
   'generic/battery-holder-18650-2s': { ...LITHIUM, cells: 2 },
 };

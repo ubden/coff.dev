@@ -365,7 +365,7 @@ export const able = (desk: Desk, spot: Spot, can: string): boolean => {
   if (can === 'touch') return does.touch;
   // On an ESP32 only dacWrite() uses it, so the chip does not count it.
   if (can === 'dac') return does.dac || spot.ids.some((id) => desk.place.item.pins.find((p) => p.id === id)?.functions?.some((f) => f.startsWith('DAC')));
-  if (can === 'interrupt') return desk.board.chip.family !== 'avr' || spot.ids.some((id) => desk.place.item.pins.find((p) => p.id === id)?.functions?.some((f) => /^INT\d/.test(f)));
+  if (can === 'interrupt') return desk.board.chip.family !== 'avr' || spot.ids.some((id) => desk.place.item.pins.find((p) => p.id === id)?.functions?.some((f) => /^INT\d*$/.test(f)));
   if (can === 'out') return spot.pin.kind !== 'input';
   if (can === 'sda' || can === 'scl') {
     const { family, lines } = desk.board.chip;

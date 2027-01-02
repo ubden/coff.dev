@@ -1,0 +1,307 @@
+{
+ "id": "do-not-touch-the-wire",
+ "order": 1170,
+ "minutes": 35,
+ "topic": "sound",
+ "level": "first",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Tele değmeden geç",
+  "en": "Do not touch the wire"
+ },
+ "summary": {
+  "tr": "Halkayı eğri büğrü bir telin üstünden değdirmeden geçir; kart dokunuşlarını ve süreni sayıp puan verir.",
+  "en": "Lead a loop along a bent wire without touching it; the board counts your touches and your time."
+ },
+ "project": {
+  "format": 1,
+  "name": "Do not touch the wire",
+  "items": [
+   {
+    "uid": "board",
+    "item": "bbc/microbit-v2",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-170",
+    "at": [
+     75.6,
+     10.2
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r",
+    "item": "generic/resistor",
+    "at": [
+     87.69,
+     35.59
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 1000
+    }
+   },
+   {
+    "uid": "lamp",
+    "item": "generic/led-5mm",
+    "at": [
+     96.82,
+     20.11
+    ],
+    "rot": 0,
+    "props": {
+     "color": "red"
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "board",
+     "P1"
+    ],
+    "to": [
+     "bb",
+     "a5"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "a10"
+    ],
+    "to": [
+     "board",
+     "GND"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Yolu bük",
+    "en": "Bend the track"
+   },
+   "text": {
+    "tr": "Kalın, çıplak bir bakır teli inişli çıkışlı bük, iki ucunu bir köpüğe sapla ve 0 halkasına bağla. İkinci bir telden halka yap, GND'ye bağla. Ucuna da bir folyo parçası koyup 2 halkasına bağla: bitiş çizgisi orası.",
+    "en": "Bend a thick bare copper wire into hills and valleys, stick both ends into foam and connect it to ring 0. Make a loop out of a second wire and connect it to GND. At the far end put a piece of foil on ring 2: that is the finish."
+   },
+   "pins": [
+    [
+     "board",
+     "P0"
+    ],
+    [
+     "board",
+     "P2"
+    ],
+    [
+     "board",
+     "GND"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Kırmızı ışık",
+    "en": "The red light"
+   },
+   "text": {
+    "tr": "LED 1 halkasından 1 kΩ dirençle beslenir, içinden 1,5 mA kadar akım geçer. Kartın pinleri rahatça en çok 2 mA verir, daha küçük direnç kullanma.",
+    "en": "The LED hangs on ring 1 behind a 1 kΩ resistor, and about 1.5 mA flow through it. The pins of this board are comfortable with 2 mA at most, so do not take a smaller resistor."
+   },
+   "pins": [
+    [
+     "lamp",
+     "A"
+    ],
+    [
+     "lamp",
+     "K"
+    ],
+    [
+     "r",
+     "1"
+    ],
+    [
+     "board",
+     "P1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Değince devre kapanır",
+    "en": "A touch closes the circuit"
+   },
+   "text": {
+    "tr": "Halka tele değince 0 halkası GND'ye bağlanır. Kart bunu dokunuş sayar: kırmızı ışık yanar, kalın bir ses çıkar. Burada, simülatörde tele değmek için 0 halkasına, bitiş için 2 halkasına tıkla.",
+    "en": "When the loop touches the wire, ring 0 is joined to GND. The board counts that as a touch: the red light comes on and a low tone sounds. Here in the simulator click ring 0 for a touch and ring 2 for the finish."
+   },
+   "pins": [
+    [
+     "board",
+     "P0"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Az puan iyidir",
+    "en": "A small number is good"
+   },
+   "text": {
+    "tr": "A ile başla. Puanın geçen saniyelerdir, her dokunuş 5 saniye ekler. Acele etmek mi, yavaş gitmek mi daha az puan getiriyor?",
+    "en": "Start with A. Your score is the time in seconds, and each touch adds 5. Which gives the smaller number, hurrying or taking your time?"
+   }
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "from microbit import *\nimport music\n\nPENALTY = 5  # saniye\n\nwhile True:\n    display.show(Image.ARROW_W)  # A'yı gösterir\n    while not button_a.was_pressed():\n        sleep(20)\n\n    touches = 0\n    display.show(0)\n    pin0.was_touched()  # eski dokunuşu unut\n    start = running_time()\n    while not pin2.is_touched():\n        if pin0.was_touched():\n            touches += 1\n            display.show(min(touches, 9))\n            pin1.write_digital(1)\n            music.pitch(150, 300, pin=None)\n            pin1.write_digital(0)\n\n    score = (running_time() - start) // 1000 + PENALTY * touches\n    print(\"Puan:\", score)\n    music.play(music.POWER_UP, pin=None)\n    display.scroll(score)\n",
+  "en": "from microbit import *\nimport music\n\nPENALTY = 5  # seconds\n\nwhile True:\n    display.show(Image.ARROW_W)  # points at A\n    while not button_a.was_pressed():\n        sleep(20)\n\n    touches = 0\n    display.show(0)\n    pin0.was_touched()  # forget an old touch\n    start = running_time()\n    while not pin2.is_touched():\n        if pin0.was_touched():\n            touches += 1\n            display.show(min(touches, 9))\n            pin1.write_digital(1)\n            music.pitch(150, 300, pin=None)\n            pin1.write_digital(0)\n\n    score = (running_time() - start) // 1000 + PENALTY * touches\n    print(\"Score:\", score)\n    music.play(music.POWER_UP, pin=None)\n    display.scroll(score)\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Ali 12 saniyede 3 dokunuşla, Ayşe 24 saniyede hiç dokunmadan bitirdi. Kim kazandı?",
+    "en": "Ali took 12 seconds with 3 touches, Ayşe 24 seconds without any. Who wins?"
+   },
+   "answer": {
+    "tr": "Ali: 12 + 3 x 5 = 27. Ayşe: 24. Ayşe kazandı. PENALTY 3 olsaydı Ali 21 puanla öne geçerdi; kuralı koyan oyunu da değiştirir.",
+    "en": "Ali has 12 + 3 x 5 = 27 points, Ayşe 24, so she wins. With a PENALTY of 3 Ali would be ahead with 21. Whoever makes the rules changes the game."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.3,
+   "lit": {
+    "lamp": false,
+    "board.2,0": true
+   },
+   "sounds": {
+    "board": false
+   }
+  },
+  {
+   "hold": {
+    "board": {
+     "pressed": [
+      "P5"
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "board": {}
+   },
+   "run": 1,
+   "shows": {
+    "board": "0"
+   },
+   "lit": {
+    "lamp": false
+   }
+  },
+  {
+   "hold": {
+    "board": {
+     "touched": [
+      "P0"
+     ]
+    }
+   },
+   "run": 0.2,
+   "lit": {
+    "lamp": true
+   },
+   "sounds": {
+    "board": [
+     145,
+     155
+    ]
+   },
+   "shows": {
+    "board": "1"
+   }
+  },
+  {
+   "run": 0.6,
+   "lit": {
+    "lamp": false
+   },
+   "sounds": {
+    "board": false
+   },
+   "shows": {
+    "board": "1"
+   }
+  },
+  {
+   "hold": {
+    "board": {}
+   },
+   "run": 0.3
+  },
+  {
+   "hold": {
+    "board": {
+     "touched": [
+      "P0"
+     ]
+    }
+   },
+   "run": 0.2,
+   "lit": {
+    "lamp": true
+   },
+   "shows": {
+    "board": "2"
+   }
+  },
+  {
+   "hold": {
+    "board": {}
+   },
+   "run": 0.8,
+   "lit": {
+    "lamp": false
+   },
+   "unsaid": "Score"
+  },
+  {
+   "hold": {
+    "board": {
+     "touched": [
+      "P2"
+     ]
+    }
+   },
+   "run": 0.2,
+   "said": "Score: 13"
+  },
+  {
+   "hold": {
+    "board": {}
+   },
+   "run": 2.5,
+   "shows": {
+    "board": "13"
+   }
+  }
+ ]
+}

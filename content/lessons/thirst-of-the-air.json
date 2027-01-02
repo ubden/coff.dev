@@ -1,0 +1,530 @@
+{
+ "id": "thirst-of-the-air",
+ "order": 1220,
+ "minutes": 45,
+ "topic": "sensors",
+ "level": "advanced",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Havanın susuzluğu",
+  "en": "The thirst of the air"
+ },
+ "summary": {
+  "tr": "Aynı yüzde 85 nem serin havada küf, sıcak havada büyüme demektir; vantilatör yüzdeye değil havanın susuzluğuna bakar.",
+  "en": "The same 85 percent mean mould in cool air and growth in warm air; the fan follows the thirst of the air and not the percent."
+ },
+ "project": {
+  "format": 1,
+  "name": "The thirst of the air",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "xiao",
+    "item": "seeed/xiao-esp32s3",
+    "at": [
+     5.57,
+     14.31
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "air",
+    "item": "generic/gy-sht31-d",
+    "at": [
+     9.6,
+     81.5
+    ],
+    "rot": 90
+   },
+   {
+    "uid": "screen",
+    "item": "generic/ssd1306-128x64-i2c",
+    "at": [
+     36.35,
+     80.3
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "driver",
+    "item": "adafruit/mosfet-driver",
+    "at": [
+     110,
+     18.26
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "fan",
+    "item": "generic/dc-motor-130",
+    "at": [
+     112.7,
+     66.04
+    ],
+    "rot": 180
+   },
+   {
+    "uid": "battery",
+    "item": "generic/battery-aa-4",
+    "at": [
+     83.95,
+     -81.35
+    ],
+    "rot": 90
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "j4"
+    ],
+    "to": [
+     "bb",
+     "R+3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "j3"
+    ],
+    "to": [
+     "bb",
+     "R-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "R+25"
+    ],
+    "to": [
+     "bb",
+     "L+25"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "R-25"
+    ],
+    "to": [
+     "bb",
+     "L-25"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a6"
+    ],
+    "to": [
+     "air",
+     "SDA"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "a7"
+    ],
+    "to": [
+     "air",
+     "SCL"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "air",
+     "VIN"
+    ],
+    "to": [
+     "bb",
+     "L+8"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "air",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "L-6"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "b6"
+    ],
+    "to": [
+     "screen",
+     "SDA"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "c7"
+    ],
+    "to": [
+     "screen",
+     "SCL"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "screen",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "L+16"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "screen",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "L-7"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "i6"
+    ],
+    "to": [
+     "driver",
+     "In"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "battery",
+     "+"
+    ],
+    "to": [
+     "driver",
+     "V+"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "battery",
+     "-"
+    ],
+    "to": [
+     "driver",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "bb",
+     "L-23"
+    ],
+    "to": [
+     "driver",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "driver",
+     "OUT+"
+    ],
+    "to": [
+     "fan",
+     "M1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w18",
+    "from": [
+     "driver",
+     "OUT-"
+    ],
+    "to": [
+     "fan",
+     "M2"
+    ],
+    "color": "blue"
+   }
+  ],
+  "scene": {
+   "place": "greenhouse",
+   "set": {
+    "warm": 14,
+    "hour": 17
+   },
+   "day": 180
+  }
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Yüzde tek başına aldatır",
+    "en": "Percent alone is misleading"
+   },
+   "text": {
+    "tr": "Sıcak hava çok su taşıyabilir, soğuk hava az. 15 °C'de yüzde 85 nemli hava neredeyse doludur; 30 °C'de yüzde 85 nemli hava ise iki kattan fazla su daha alabilir.",
+    "en": "Warm air can carry much water, cold air only a little. At 15 °C air with 85 percent is almost full; at 30 °C the same 85 percent still have room for more than twice as much."
+   },
+   "pins": [
+    [
+     "air",
+     "SDA"
+    ],
+    [
+     "air",
+     "SCL"
+    ],
+    [
+     "xiao",
+     "D4"
+    ],
+    [
+     "xiao",
+     "D5"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Kalan yer: VPD",
+    "en": "The room that is left: VPD"
+   },
+   "text": {
+    "tr": "Program havanın taşıyabileceği su ile taşıdığı suyun farkını basınç olarak hesaplar. Seracılar buna VPD der ve kilopaskal (kPa) ile ölçer. Bitkiler 0,4 ile 1,5 kPa arasında rahat terler.",
+    "en": "The program works out how much water the air could still take, given as a pressure. Growers call it VPD and measure it in kilopascals (kPa). Plants sweat well between 0.4 and 1.5 kPa."
+   },
+   "pins": [
+    [
+     "screen",
+     "SDA"
+    ],
+    [
+     "screen",
+     "SCL"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Az ise hava ıslaktır",
+    "en": "Too little means wet air"
+   },
+   "text": {
+    "tr": "0,4 kPa'nın altında yapraklarda su damlaları kalır ve küf başlar. Vantilatör o zaman çalışır ve nemli havayı dışarı üfler. 0,6 kPa'ya çıkınca durur.",
+    "en": "Below 0.4 kPa drops stay on the leaves and mould begins. That is when the fan starts and blows the damp air out. It stops again at 0.6 kPa."
+   },
+   "pins": [
+    [
+     "driver",
+     "In"
+    ],
+    [
+     "xiao",
+     "D9"
+    ],
+    [
+     "fan",
+     "M1"
+    ],
+    [
+     "fan",
+     "M2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Motorun gücü",
+    "en": "Power for the motor"
+   },
+   "text": {
+    "tr": "Motor pillerden beslenir ve akımı MOSFET modülünden geçer. XIAO'nun pini yalnız In ucuna işaret verir.",
+    "en": "The motor is fed by the batteries and its current goes through the MOSFET module. The pin of the XIAO only gives a signal to In."
+   },
+   "pins": [
+    [
+     "battery",
+     "+"
+    ],
+    [
+     "driver",
+     "V+"
+    ],
+    [
+     "driver",
+     "GND"
+    ]
+   ]
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "from machine import I2C, Pin\nfrom math import exp\nfrom time import sleep_ms\nfrom ssd1306 import SSD1306_I2C\n\nWET, FINE = 0.4, 0.6              # kPa\ni2c = I2C(0, sda=Pin(5), scl=Pin(6))\nscreen = SSD1306_I2C(128, 64, i2c)\nfan = Pin(8, Pin.OUT, value=0)\n\ndef air():\n    i2c.writeto(0x44, b'\\x24\\x00')\n    sleep_ms(20)\n    d = i2c.readfrom(0x44, 6)\n    return -45 + 175 * (d[0] << 8 | d[1]) / 65535, (d[3] << 8 | d[4]) / 655.35\n\nwhile True:\n    try:\n        warm, damp = air()\n    except OSError:\n        fan.off()\n        print('Sensör yok')\n        sleep_ms(1000)\n        continue\n\n    most = 0.6108 * exp(17.27 * warm / (warm + 237.3))    # kPa, bu sıcaklıkta havanın taşıyabileceği su\n    thirst = most * (1 - damp / 100)\n    if thirst < WET:\n        fan.on()\n    elif thirst > FINE:\n        fan.off()\n\n    screen.fill(0)\n    screen.text('{:.1f} C  {:.0f} %'.format(warm, damp), 0, 0)\n    screen.text('{:.2f} kPa'.format(thirst), 0, 20)\n    screen.rect(0, 40, 128, 12, 1)\n    screen.fill_rect(0, 40, min(128, int(thirst * 64)), 12, 1)\n    screen.show()\n    print('{:.1f} °C, {:.0f} %: {:.2f} kPa'.format(warm, damp, thirst))\n    sleep_ms(400)\n",
+  "en": "from machine import I2C, Pin\nfrom math import exp\nfrom time import sleep_ms\nfrom ssd1306 import SSD1306_I2C\n\nWET, FINE = 0.4, 0.6              # kPa\ni2c = I2C(0, sda=Pin(5), scl=Pin(6))\nscreen = SSD1306_I2C(128, 64, i2c)\nfan = Pin(8, Pin.OUT, value=0)\n\ndef air():\n    i2c.writeto(0x44, b'\\x24\\x00')\n    sleep_ms(20)\n    d = i2c.readfrom(0x44, 6)\n    return -45 + 175 * (d[0] << 8 | d[1]) / 65535, (d[3] << 8 | d[4]) / 655.35\n\nwhile True:\n    try:\n        warm, damp = air()\n    except OSError:\n        fan.off()\n        print('No sensor')\n        sleep_ms(1000)\n        continue\n\n    most = 0.6108 * exp(17.27 * warm / (warm + 237.3))    # kPa, the water that air can carry at this warmth\n    thirst = most * (1 - damp / 100)\n    if thirst < WET:\n        fan.on()\n    elif thirst > FINE:\n        fan.off()\n\n    screen.fill(0)\n    screen.text('{:.1f} C  {:.0f} %'.format(warm, damp), 0, 0)\n    screen.text('{:.2f} kPa'.format(thirst), 0, 20)\n    screen.rect(0, 40, 128, 12, 1)\n    screen.fill_rect(0, 40, min(128, int(thirst * 64)), 12, 1)\n    screen.show()\n    print('{:.1f} °C, {:.0f} %: {:.2f} kPa'.format(warm, damp, thirst))\n    sleep_ms(400)\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Kışın ısıtılan evde dudakların neden kurur?",
+    "en": "Why do your lips get dry in a heated house in winter?"
+   },
+   "answer": {
+    "tr": "Dışarıdan giren 0 °C'lik hava az su taşır. 21 °C'ye ısınınca taşıyabileceği su dört katına çıkar ama içindeki su aynı kalır: hava susar ve suyu derinden alır.",
+    "en": "Air that comes in at 0 °C carries little water. Warmed to 21 °C it could carry four times as much, but there is no more in it: the air is thirsty and takes the water from your skin."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "air": {
+     "sense": {
+      "celsius": 15,
+      "humidity": 85
+     }
+    }
+   },
+   "run": 1.2,
+   "said": "0.26 kPa",
+   "rpm": {
+    "fan": [
+     12000,
+     20000
+    ]
+   },
+   "drawn": {
+    "screen": [
+     4,
+     30
+    ]
+   }
+  },
+  {
+   "hold": {
+    "air": {
+     "sense": {
+      "celsius": 30,
+      "humidity": 85
+     }
+    }
+   },
+   "run": 1.5,
+   "said": "0.64 kPa",
+   "rpm": {
+    "fan": [
+     0,
+     300
+    ]
+   },
+   "changed": [
+    "screen"
+   ]
+  },
+  {
+   "hold": {
+    "air": {
+     "sense": {
+      "celsius": 24,
+      "humidity": 83
+     }
+    }
+   },
+   "run": 1,
+   "said": "0.51 kPa",
+   "rpm": {
+    "fan": [
+     0,
+     300
+    ]
+   }
+  },
+  {
+   "hold": {
+    "air": {
+     "sense": {
+      "celsius": 20,
+      "humidity": 88
+     }
+    }
+   },
+   "run": 1,
+   "said": "0.28 kPa",
+   "rpm": {
+    "fan": [
+     12000,
+     20000
+    ]
+   }
+  },
+  {
+   "hold": {
+    "air": {
+     "sense": {
+      "celsius": 24,
+      "humidity": 83
+     }
+    }
+   },
+   "run": 1,
+   "rpm": {
+    "fan": [
+     12000,
+     20000
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,266 @@
+{
+ "id": "sort-like-a-computer",
+ "order": 1188,
+ "minutes": 20,
+ "topic": "displays",
+ "level": "middle",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Bilgisayar gibi sırala",
+  "en": "Sort like a computer"
+ },
+ "summary": {
+  "tr": "Beş çubuğu sırala, ama her seferinde yalnız yan yana iki çubuğa karar ver: bırak ya da yer değiştir.",
+  "en": "Sort five bars, but decide about two neighbours at a time: leave them or swap them."
+ },
+ "project": {
+  "format": 1,
+  "name": "Sort like a computer",
+  "items": [
+   {
+    "uid": "board",
+    "item": "bbc/microbit-v2",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": []
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Yalnız iki parlak çubuk",
+    "en": "Only the two bright bars"
+   },
+   "text": {
+    "tr": "Bilgisayar bütün sırayı bir bakışta göremez, her adımda iki sayıyı karşılaştırır. Parlak iki çubuğa bak: soldaki kısaysa A ile bırak, uzunsa B ile yerlerini değiştir.",
+    "en": "A computer cannot take in the whole row at a glance; in each step it compares two numbers. Look at the two bright bars: if the left one is shorter press A to leave them, if it is taller press B to swap."
+   }
+  },
+  {
+   "title": {
+    "tr": "Kabarcık gibi",
+    "en": "Like a bubble"
+   },
+   "text": {
+    "tr": "Her adımdan sonra parlak çift bir sağa kayar, sonda başa döner. Büyük çubuklar kabarcık gibi sağa taşınır; yöntemin adı bu yüzden kabarcık sıralamasıdır.",
+    "en": "After each step the bright pair moves one place to the right, and from the end it goes back to the start. Tall bars drift to the right like bubbles in water, and so the method is called bubble sort."
+   }
+  },
+  {
+   "title": {
+    "tr": "Kaç adım?",
+    "en": "How many steps?"
+   },
+   "text": {
+    "tr": "Sıra düzelince adım sayın görünür. START'taki sayıların yerini değiştir ve yine say. En çok adım hangi başlangıçta gerekiyor?",
+    "en": "When the row is in order you see how many steps it took. Change the order of the numbers in START and count again. Which start needs the most steps?"
+   }
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "from microbit import *\n\nSTART = [3, 5, 1, 4, 2]\n\n\ndef draw(bars, place):\n    display.clear()\n    for x in range(5):\n        power = 9 if x == place or x == place + 1 else 3\n        for height in range(bars[x]):\n            display.set_pixel(x, 4 - height, power)\n\n\nwhile True:\n    bars = list(START)\n    place = 0\n    steps = 0\n    while bars != sorted(bars):\n        draw(bars, place)\n        leave = button_a.was_pressed()\n        swap = button_b.was_pressed()\n        if swap:\n            bars[place], bars[place + 1] = bars[place + 1], bars[place]\n        if leave or swap:\n            steps += 1\n            place = (place + 1) % 4\n        sleep(20)\n    draw(bars, -2)\n    print(bars, \"adım:\", steps)\n    sleep(1000)\n    display.scroll(steps)\n",
+  "en": "from microbit import *\n\nSTART = [3, 5, 1, 4, 2]\n\n\ndef draw(bars, place):\n    display.clear()\n    for x in range(5):\n        power = 9 if x == place or x == place + 1 else 3\n        for height in range(bars[x]):\n            display.set_pixel(x, 4 - height, power)\n\n\nwhile True:\n    bars = list(START)\n    place = 0\n    steps = 0\n    while bars != sorted(bars):\n        draw(bars, place)\n        leave = button_a.was_pressed()\n        swap = button_b.was_pressed()\n        if swap:\n            bars[place], bars[place + 1] = bars[place + 1], bars[place]\n        if leave or swap:\n            steps += 1\n            place = (place + 1) % 4\n        sleep(20)\n    draw(bars, -2)\n    print(bars, \"steps:\", steps)\n    sleep(1000)\n    display.scroll(steps)\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Bilgisayar \"sıra tamam\" olduğunu nereden anlar?",
+    "en": "How does a computer know that the row is in order?"
+   },
+   "answer": {
+    "tr": "Bir tur boyunca hiç yer değiştirmediyse iş bitmiştir. Bizim program kolaya kaçar: listeyi sorted() ile hazır sıralanmış haliyle karşılaştırır. Gerçek bir sıralama programı bunu yapamaz.",
+    "en": "If it did not swap anything during a whole round, the job is done. Our program takes the easy way: it compares the list with one that sorted() has put in order. A real sorting program cannot do that."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.3,
+   "shows": {
+    "board": "09000:09030:99030:99033:99333"
+   }
+  },
+  {
+   "hold": {
+    "board": {
+     "pressed": [
+      "P5"
+     ]
+    }
+   },
+   "run": 0.08
+  },
+  {
+   "hold": {
+    "board": {}
+   },
+   "run": 0.08
+  },
+  {
+   "hold": {
+    "board": {
+     "pressed": [
+      "P11"
+     ]
+    }
+   },
+   "run": 0.08
+  },
+  {
+   "hold": {
+    "board": {}
+   },
+   "run": 0.08
+  },
+  {
+   "hold": {
+    "board": {
+     "pressed": [
+      "P11"
+     ]
+    }
+   },
+   "run": 0.08
+  },
+  {
+   "hold": {
+    "board": {}
+   },
+   "run": 0.08
+  },
+  {
+   "hold": {
+    "board": {
+     "pressed": [
+      "P11"
+     ]
+    }
+   },
+   "run": 0.08
+  },
+  {
+   "hold": {
+    "board": {}
+   },
+   "run": 0.08
+  },
+  {
+   "run": 0.1,
+   "shows": {
+    "board": "00003:00303:90303:90333:99333"
+   },
+   "unsaid": "steps"
+  },
+  {
+   "hold": {
+    "board": {
+     "pressed": [
+      "P11"
+     ]
+    }
+   },
+   "run": 0.08
+  },
+  {
+   "hold": {
+    "board": {}
+   },
+   "run": 0.08
+  },
+  {
+   "hold": {
+    "board": {
+     "pressed": [
+      "P5"
+     ]
+    }
+   },
+   "run": 0.08
+  },
+  {
+   "hold": {
+    "board": {}
+   },
+   "run": 0.08
+  },
+  {
+   "hold": {
+    "board": {
+     "pressed": [
+      "P11"
+     ]
+    }
+   },
+   "run": 0.08
+  },
+  {
+   "hold": {
+    "board": {}
+   },
+   "run": 0.08
+  },
+  {
+   "hold": {
+    "board": {
+     "pressed": [
+      "P5"
+     ]
+    }
+   },
+   "run": 0.08
+  },
+  {
+   "hold": {
+    "board": {}
+   },
+   "run": 0.08
+  },
+  {
+   "hold": {
+    "board": {
+     "pressed": [
+      "P5"
+     ]
+    }
+   },
+   "run": 0.08
+  },
+  {
+   "hold": {
+    "board": {}
+   },
+   "run": 0.08
+  },
+  {
+   "hold": {
+    "board": {
+     "pressed": [
+      "P11"
+     ]
+    }
+   },
+   "run": 0.08,
+   "said": "[1, 2, 3, 4, 5] steps: 10"
+  },
+  {
+   "hold": {
+    "board": {}
+   },
+   "run": 0.3,
+   "shows": {
+    "board": "00003:00033:00333:03333:33333"
+   }
+  },
+  {
+   "run": 1.5,
+   "shows": {
+    "board": "10"
+   }
+  }
+ ]
+}

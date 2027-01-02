@@ -1,0 +1,394 @@
+{
+ "id": "how-old-is-this-number",
+ "order": 1126,
+ "minutes": 40,
+ "topic": "wireless",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Bu sayı kaç saniyelik?",
+  "en": "How old is this number?"
+ },
+ "summary": {
+  "tr": "Üç odanın sıcaklığı tek sayfada. Bir oda susarsa sayfa eski sayıyı göstermez, kaç saniyedir haber gelmediğini söyler.",
+  "en": "The temperature of three rooms on one page. When a room falls silent, the page does not show the old number but says for how long there was no news."
+ },
+ "project": {
+  "format": 1,
+  "name": "How old is this number?",
+  "items": [
+   {
+    "uid": "pico",
+    "item": "raspberry-pi/pico-w",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "alarm",
+    "item": "seeed/grove-led",
+    "at": [
+     49,
+     14.235
+    ],
+    "rot": 0,
+    "props": {
+     "color": "red"
+    }
+   },
+   {
+    "uid": "kitchen",
+    "item": "generic/esp32-c3-supermini",
+    "at": [
+     114,
+     -24.06
+    ],
+    "rot": 0,
+    "code": "#include <WiFi.h>\n#include <PubSubClient.h>\n\nWiFiClient line;\nPubSubClient post(line);\n\nvoid setup() {\n  WiFi.begin(\"Coff-WiFi\", \"coffcoff\");\n  while (WiFi.status() != WL_CONNECTED) delay(200);\n  post.setServer(\"broker.hivemq.com\", 1883);\n}\n\nvoid loop() {\n  if (!post.connected() && !post.connect(\"coff-4711-kitchen\")) delay(1000);\n  post.loop();\n  int millivolts = analogReadMilliVolts(4);\n  float celsius = (millivolts - 500) / 10.0;   // 10 mV per degree\n  post.publish(\"coff-house-4711/rooms/kitchen\", String(celsius, 1).c_str());\n  delay(2000);\n}\n"
+   },
+   {
+    "uid": "kitchenT",
+    "item": "adafruit/tmp235-stemma",
+    "at": [
+     157,
+     -20.74
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bath",
+    "item": "generic/esp32-c3-supermini",
+    "at": [
+     114,
+     14.36
+    ],
+    "rot": 0,
+    "code": "#include <WiFi.h>\n#include <PubSubClient.h>\n\nWiFiClient line;\nPubSubClient post(line);\n\nvoid setup() {\n  WiFi.begin(\"Coff-WiFi\", \"coffcoff\");\n  while (WiFi.status() != WL_CONNECTED) delay(200);\n  post.setServer(\"broker.hivemq.com\", 1883);\n}\n\nvoid loop() {\n  if (!post.connected() && !post.connect(\"coff-4711-bath\")) delay(1000);\n  post.loop();\n  int millivolts = analogReadMilliVolts(4);\n  float celsius = (millivolts - 500) / 10.0;   // 10 mV per degree\n  post.publish(\"coff-house-4711/rooms/bath\", String(celsius, 1).c_str());\n  delay(2000);\n}\n"
+   },
+   {
+    "uid": "bathT",
+    "item": "adafruit/tmp235-stemma",
+    "at": [
+     157,
+     17.68
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "cellar",
+    "item": "generic/esp32-c3-supermini",
+    "at": [
+     114,
+     52.78
+    ],
+    "rot": 0,
+    "code": "#include <WiFi.h>\n#include <PubSubClient.h>\n\nWiFiClient line;\nPubSubClient post(line);\n\nvoid setup() {\n  WiFi.begin(\"Coff-WiFi\", \"coffcoff\");\n  while (WiFi.status() != WL_CONNECTED) delay(200);\n  post.setServer(\"broker.hivemq.com\", 1883);\n}\n\nvoid loop() {\n  if (!post.connected() && !post.connect(\"coff-4711-cellar\")) delay(1000);\n  post.loop();\n  int millivolts = analogReadMilliVolts(4);\n  float celsius = (millivolts - 500) / 10.0;   // 10 mV per degree\n  post.publish(\"coff-house-4711/rooms/cellar\", String(celsius, 1).c_str());\n  delay(2000);\n}\n"
+   },
+   {
+    "uid": "cellarT",
+    "item": "adafruit/tmp235-stemma",
+    "at": [
+     157,
+     56.1
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "pico",
+     "3V3"
+    ],
+    "to": [
+     "alarm",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "pico",
+     "GND6"
+    ],
+    "to": [
+     "alarm",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "pico",
+     "GP22"
+    ],
+    "to": [
+     "alarm",
+     "SIG"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "kitchen",
+     "3V3"
+    ],
+    "to": [
+     "kitchenT",
+     "V+"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "kitchen",
+     "GND"
+    ],
+    "to": [
+     "kitchenT",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "kitchen",
+     "GPIO4"
+    ],
+    "to": [
+     "kitchenT",
+     "OUT"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bath",
+     "3V3"
+    ],
+    "to": [
+     "bathT",
+     "V+"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bath",
+     "GND"
+    ],
+    "to": [
+     "bathT",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bath",
+     "GPIO4"
+    ],
+    "to": [
+     "bathT",
+     "OUT"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "cellar",
+     "3V3"
+    ],
+    "to": [
+     "cellarT",
+     "V+"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "cellar",
+     "GND"
+    ],
+    "to": [
+     "cellarT",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "cellar",
+     "GPIO4"
+    ],
+    "to": [
+     "cellarT",
+     "OUT"
+    ],
+    "color": "yellow"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Üç oda, bir pano",
+    "en": "Three rooms, one panel"
+   },
+   "text": {
+    "tr": "Her odada küçük bir kart ve TMP235 sensörü var: 0 °C'de 0,5 V verir, her derecede 10 mV artar. Soldaki Pico W sayfayı verir, kırmızı ışık susan bir oda varsa yanar.",
+    "en": "In every room there is a small board with a TMP235 sensor: it gives 0.5 V at 0 °C and 10 mV more per degree. The Pico W serves the page, and its red light is on when a room is silent."
+   },
+   "pins": [
+    [
+     "kitchenT",
+     "OUT"
+    ],
+    [
+     "bathT",
+     "OUT"
+    ],
+    [
+     "cellarT",
+     "OUT"
+    ],
+    [
+     "alarm",
+     "SIG"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Bir abonelik yeter",
+    "en": "One subscription is enough"
+   },
+   "text": {
+    "tr": "rooms/+ aboneliği rooms altındaki her odayı dinler. Dördüncü bir oda eklersen panonun programına dokunmazsın: adı konunun son parçasıdır.",
+    "en": "The subscription rooms/+ listens to every room below rooms. If you add a fourth one, you need not touch the program of the panel: the name is the last part of the topic."
+   }
+  },
+  {
+   "title": {
+    "tr": "Sayıyla birlikte saat",
+    "en": "The number and its moment"
+   },
+   "text": {
+    "tr": "Kart her haberle birlikte ticks_ms değerini saklar. Sayfa istendiğinde farkı hesaplar. 10 saniyeden eski bir sayı artık \"şu anki sıcaklık\" değildir.",
+    "en": "With every message the board keeps ticks_ms. When the page is asked for, it works out the difference. A number older than 10 seconds is no longer \"the temperature now\"."
+   }
+  },
+  {
+   "title": {
+    "tr": "Burada retain yok",
+    "en": "No retain here"
+   },
+   "text": {
+    "tr": "Oda kartları mesajlarını retain olmadan yollar. Saklanan bir mesaj, panoyu yeniden başlatınca dünkü sıcaklığı taze gibi getirirdi.",
+    "en": "The boards in the rooms send without retain. After a restart of the panel a kept message would bring yesterday's temperature and look fresh."
+   }
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "import network\nimport socket\nfrom machine import Pin\nfrom time import sleep_ms, ticks_diff, ticks_ms\nfrom umqtt.simple import MQTTClient\n\nOLD = 10                                    # saniye\nPAGE = ('HTTP/1.0 200 OK\\r\\nContent-Type: text/html\\r\\n\\r\\n'\n        '<!doctype html><meta charset=\"utf-8\"><meta http-equiv=\"refresh\" content=\"2\">'\n        '<meta name=\"viewport\" content=\"width=device-width\"><h1>Odalar</h1>{}')\n\nrooms = {}                                  # ad: (sıcaklık, geldiği an)\n\n\ndef heard(topic, words):\n    name = topic.decode().split('/')[-1]\n    if name not in rooms:\n        print('yeni oda', name)\n    rooms[name] = float(words), ticks_ms()\n\n\ndef age(name):\n    return ticks_diff(ticks_ms(), rooms[name][1]) // 1000\n\n\ndef line(name):\n    if age(name) > OLD:\n        return '<p style=\"color:gray\">{}: {} saniyedir ses yok</p>'.format(name, age(name))\n    return '<p>{}: <b>{} °C</b></p>'.format(name, rooms[name][0])\n\n\nalarm = Pin(22, Pin.OUT, value=0)\nwifi = network.WLAN(network.STA_IF)\nwifi.active(True)\nwifi.connect('Coff-WiFi', 'coffcoff')\nwhile not wifi.isconnected():\n    sleep_ms(200)\n\npost = MQTTClient('coff-4711-panel', 'broker.hivemq.com', keepalive=30)\npost.set_callback(heard)\npost.connect()\npost.subscribe('coff-house-4711/rooms/+')   # sunucu herkese açık: kendi sayını yaz\n\ndoor = socket.socket()\ndoor.bind(('0.0.0.0', 80))\ndoor.listen(2)\ndoor.settimeout(0.1)\nprint('http://' + wifi.ifconfig()[0])\nlast_sign = ticks_ms()\n\nwhile True:\n    for _ in range(4):\n        post.check_msg()\n    alarm.value(any(age(name) > OLD for name in rooms))\n    if ticks_diff(ticks_ms(), last_sign) > 10000:\n        post.ping()\n        last_sign = ticks_ms()\n    try:\n        phone, _ = door.accept()\n        phone.settimeout(1)                 # gelip de susanı bekleme\n        phone.recv(1024)\n        phone.send(PAGE.format(''.join(line(name) for name in sorted(rooms))))\n        phone.close()\n    except OSError:\n        pass                                # 0,1 saniyede kimse gelmedi\n",
+  "en": "import network\nimport socket\nfrom machine import Pin\nfrom time import sleep_ms, ticks_diff, ticks_ms\nfrom umqtt.simple import MQTTClient\n\nOLD = 10                                    # seconds\nPAGE = ('HTTP/1.0 200 OK\\r\\nContent-Type: text/html\\r\\n\\r\\n'\n        '<!doctype html><meta charset=\"utf-8\"><meta http-equiv=\"refresh\" content=\"2\">'\n        '<meta name=\"viewport\" content=\"width=device-width\"><h1>Rooms</h1>{}')\n\nrooms = {}                                  # name: (temperature, moment it came)\n\n\ndef heard(topic, words):\n    name = topic.decode().split('/')[-1]\n    if name not in rooms:\n        print('new room', name)\n    rooms[name] = float(words), ticks_ms()\n\n\ndef age(name):\n    return ticks_diff(ticks_ms(), rooms[name][1]) // 1000\n\n\ndef line(name):\n    if age(name) > OLD:\n        return '<p style=\"color:gray\">{}: no news for {} s</p>'.format(name, age(name))\n    return '<p>{}: <b>{} °C</b></p>'.format(name, rooms[name][0])\n\n\nalarm = Pin(22, Pin.OUT, value=0)\nwifi = network.WLAN(network.STA_IF)\nwifi.active(True)\nwifi.connect('Coff-WiFi', 'coffcoff')\nwhile not wifi.isconnected():\n    sleep_ms(200)\n\npost = MQTTClient('coff-4711-panel', 'broker.hivemq.com', keepalive=30)\npost.set_callback(heard)\npost.connect()\npost.subscribe('coff-house-4711/rooms/+')   # the server is open to all: use a number of your own\n\ndoor = socket.socket()\ndoor.bind(('0.0.0.0', 80))\ndoor.listen(2)\ndoor.settimeout(0.1)\nprint('http://' + wifi.ifconfig()[0])\nlast_sign = ticks_ms()\n\nwhile True:\n    for _ in range(4):\n        post.check_msg()\n    alarm.value(any(age(name) > OLD for name in rooms))\n    if ticks_diff(ticks_ms(), last_sign) > 10000:\n        post.ping()\n        last_sign = ticks_ms()\n    try:\n        phone, _ = door.accept()\n        phone.settimeout(1)                 # do not wait for one who comes and says nothing\n        phone.recv(1024)\n        phone.send(PAGE.format(''.join(line(name) for name in sorted(rooms))))\n        phone.close()\n    except OSError:\n        pass                                # nobody came within 0.1 seconds\n"
+ },
+ "others": {
+  "kitchen": "#include <WiFi.h>\n#include <PubSubClient.h>\n\nWiFiClient line;\nPubSubClient post(line);\n\nvoid setup() {\n  WiFi.begin(\"Coff-WiFi\", \"coffcoff\");\n  while (WiFi.status() != WL_CONNECTED) delay(200);\n  post.setServer(\"broker.hivemq.com\", 1883);\n}\n\nvoid loop() {\n  if (!post.connected() && !post.connect(\"coff-4711-mutfak\")) delay(1000);\n  post.loop();\n  int millivolts = analogReadMilliVolts(4);\n  float celsius = (millivolts - 500) / 10.0;   // derece başına 10 mV\n  post.publish(\"coff-house-4711/rooms/mutfak\", String(celsius, 1).c_str());\n  delay(2000);\n}\n",
+  "bath": "#include <WiFi.h>\n#include <PubSubClient.h>\n\nWiFiClient line;\nPubSubClient post(line);\n\nvoid setup() {\n  WiFi.begin(\"Coff-WiFi\", \"coffcoff\");\n  while (WiFi.status() != WL_CONNECTED) delay(200);\n  post.setServer(\"broker.hivemq.com\", 1883);\n}\n\nvoid loop() {\n  if (!post.connected() && !post.connect(\"coff-4711-banyo\")) delay(1000);\n  post.loop();\n  int millivolts = analogReadMilliVolts(4);\n  float celsius = (millivolts - 500) / 10.0;   // derece başına 10 mV\n  post.publish(\"coff-house-4711/rooms/banyo\", String(celsius, 1).c_str());\n  delay(2000);\n}\n",
+  "cellar": "#include <WiFi.h>\n#include <PubSubClient.h>\n\nWiFiClient line;\nPubSubClient post(line);\n\nvoid setup() {\n  WiFi.begin(\"Coff-WiFi\", \"coffcoff\");\n  while (WiFi.status() != WL_CONNECTED) delay(200);\n  post.setServer(\"broker.hivemq.com\", 1883);\n}\n\nvoid loop() {\n  if (!post.connected() && !post.connect(\"coff-4711-kiler\")) delay(1000);\n  post.loop();\n  int millivolts = analogReadMilliVolts(4);\n  float celsius = (millivolts - 500) / 10.0;   // derece başına 10 mV\n  post.publish(\"coff-house-4711/rooms/kiler\", String(celsius, 1).c_str());\n  delay(2000);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Oda susunca son sayıyı göstermek daha mı kötü?",
+    "en": "Is it worse to show the last number when a room is silent?"
+   },
+   "answer": {
+    "tr": "Evet. Kazan dairesi 20 °C yazıyorsa için rahat olur, oysa kart saatler önce sönmüş olabilir. Hastanede ve uçakta da kural budur: veri yoksa ekran çizgi gösterir, eski sayıyı değil.",
+    "en": "Yes. If the boiler room says 20 °C you feel safe, although its board may have died hours ago. Hospitals and aircraft follow the same rule: without data a display shows dashes, not the old number."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "kitchenT": {
+     "sense": {
+      "celsius": 21.5
+     }
+    },
+    "bathT": {
+     "sense": {
+      "celsius": 24
+     }
+    },
+    "cellarT": {
+     "sense": {
+      "celsius": 12
+     }
+    }
+   },
+   "run": 9,
+   "noted": "this lab stands in for it",
+   "said": "new room"
+  },
+  {
+   "visit": {
+    "address": "http://192.168.1.103/"
+   },
+   "run": 0.3,
+   "page": [
+    "bath: <b>24",
+    "cellar: <b>12",
+    "kitchen: <b>21"
+   ],
+   "lit": {
+    "alarm": false
+   }
+  },
+  {
+   "hold": {
+    "bath": {
+     "unplugged": true
+    },
+    "kitchenT": {
+     "sense": {
+      "celsius": 26
+     }
+    }
+   },
+   "run": 0.5
+  },
+  {
+   "run": 12,
+   "lit": {
+    "alarm": true
+   }
+  },
+  {
+   "visit": {
+    "address": "http://192.168.1.103/"
+   },
+   "run": 0.3,
+   "page": [
+    "bath: no news for",
+    "kitchen: <b>26"
+   ]
+  }
+ ]
+}

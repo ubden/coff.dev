@@ -1,0 +1,160 @@
+{
+ "id": "fireflies-that-agree",
+ "order": 1184,
+ "minutes": 30,
+ "topic": "wireless",
+ "level": "advanced",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Anlaşan ateş böcekleri",
+  "en": "Fireflies that agree"
+ },
+ "summary": {
+  "tr": "Dört kart karışık zamanlarda parlar; kimse şef olmadığı halde yarım dakika geçmeden hepsi aynı anda parlar.",
+  "en": "Four boards flash at different times; within half a minute they all flash together, although none is the leader."
+ },
+ "project": {
+  "format": 1,
+  "name": "Fireflies that agree",
+  "items": [
+   {
+    "uid": "board",
+    "item": "bbc/microbit-v2",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "two",
+    "item": "bbc/microbit-v2",
+    "at": [
+     65.6,
+     0
+    ],
+    "rot": 0,
+    "code": "from microbit import *\nimport radio\nimport random\n\nPERIOD = 1500  # milliseconds\nLIGHT = Image(\"09990:99999:99999:99999:09990\")\n\nradio.on()\nradio.config(group=7)\n\nclock = random.randrange(PERIOD)\nlast = running_time()\nflashes = 0\n\nwhile True:\n    now = running_time()\n    clock += now - last\n    last = now\n\n    while radio.receive():\n        clock += clock // 8  # somebody flashed: hurry up\n\n    if clock >= PERIOD:\n        clock = 0\n        flashes += 1\n        radio.send(\"flash\")\n        display.show(LIGHT)\n        print(\"Flash\", flashes)\n    elif clock > 200:\n        display.clear()\n    sleep(5)\n",
+    "language": "python"
+   },
+   {
+    "uid": "three",
+    "item": "bbc/microbit-v2",
+    "at": [
+     0,
+     62
+    ],
+    "rot": 0,
+    "code": "from microbit import *\nimport radio\nimport random\n\nPERIOD = 1500  # milliseconds\nLIGHT = Image(\"09990:99999:99999:99999:09990\")\n\nradio.on()\nradio.config(group=7)\n\nclock = random.randrange(PERIOD)\nlast = running_time()\nflashes = 0\n\nwhile True:\n    now = running_time()\n    clock += now - last\n    last = now\n\n    while radio.receive():\n        clock += clock // 8  # somebody flashed: hurry up\n\n    if clock >= PERIOD:\n        clock = 0\n        flashes += 1\n        radio.send(\"flash\")\n        display.show(LIGHT)\n        print(\"Flash\", flashes)\n    elif clock > 200:\n        display.clear()\n    sleep(5)\n",
+    "language": "python"
+   },
+   {
+    "uid": "four",
+    "item": "bbc/microbit-v2",
+    "at": [
+     65.6,
+     62
+    ],
+    "rot": 0,
+    "code": "from microbit import *\nimport radio\nimport random\n\nPERIOD = 1500  # milliseconds\nLIGHT = Image(\"09990:99999:99999:99999:09990\")\n\nradio.on()\nradio.config(group=7)\n\nclock = random.randrange(PERIOD)\nlast = running_time()\nflashes = 0\n\nwhile True:\n    now = running_time()\n    clock += now - last\n    last = now\n\n    while radio.receive():\n        clock += clock // 8  # somebody flashed: hurry up\n\n    if clock >= PERIOD:\n        clock = 0\n        flashes += 1\n        radio.send(\"flash\")\n        display.show(LIGHT)\n        print(\"Flash\", flashes)\n    elif clock > 200:\n        display.clear()\n    sleep(5)\n",
+    "language": "python"
+   }
+  ],
+  "wires": []
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Her böceğin bir saati var",
+    "en": "Each firefly has a clock"
+   },
+   "text": {
+    "tr": "clock 0'dan 1500 milisaniyeye kadar sayar, sonra kart parlar, \"flash\" yollar ve baştan başlar. Başlangıç şansa bağlıdır, bu yüzden ilk parlamalar karışıktır.",
+    "en": "clock counts from 0 to 1500 milliseconds, then the board flashes, sends \"flash\" and starts again. Where it begins is left to chance, so the first flashes are all mixed up."
+   }
+  },
+  {
+   "title": {
+    "tr": "Tek kural",
+    "en": "The only rule"
+   },
+   "text": {
+    "tr": "Başkası parlayınca saat sekizde biri kadar ileri atlar. Parlamasına az kalan çok atlar ve hemen parlar; yeni parlamış olan hemen hemen hiç atlamaz. Böylece birlikte parlayanlar bir daha ayrılmaz.",
+    "en": "When somebody else flashes, the clock jumps ahead by an eighth of its value. Who is about to flash jumps far and flashes at once; who has just flashed hardly jumps at all. So boards that flash together never part again."
+   }
+  },
+  {
+   "title": {
+    "tr": "İzle ve boz",
+    "en": "Watch and disturb"
+   },
+   "text": {
+    "tr": "On beş parlama kadar izle. Sonra birini yeniden başlat: ritmi bozulur, ama grup onu yine içine alır. Güneydoğu Asya'da binlerce ateş böceği, kalbinde ise hücreler buna benzer biçimde anlaşır.",
+    "en": "Watch for about fifteen flashes. Then restart one of them: it falls out of step, but the group takes it in again. Thousands of fireflies in Southeast Asia and the cells that pace your heart agree in a similar way."
+   }
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "from microbit import *\nimport radio\nimport random\n\nPERIOD = 1500  # milisaniye\nLIGHT = Image(\"09990:99999:99999:99999:09990\")\n\nradio.on()\nradio.config(group=7)\n\nclock = random.randrange(PERIOD)\nlast = running_time()\nflashes = 0\n\nwhile True:\n    now = running_time()\n    clock += now - last\n    last = now\n\n    while radio.receive():\n        clock += clock // 8  # başkası parladı: acele et\n\n    if clock >= PERIOD:\n        clock = 0\n        flashes += 1\n        radio.send(\"flash\")\n        display.show(LIGHT)\n        print(\"Parlama\", flashes)\n    elif clock > 200:\n        display.clear()\n    sleep(5)\n",
+  "en": "from microbit import *\nimport radio\nimport random\n\nPERIOD = 1500  # milliseconds\nLIGHT = Image(\"09990:99999:99999:99999:09990\")\n\nradio.on()\nradio.config(group=7)\n\nclock = random.randrange(PERIOD)\nlast = running_time()\nflashes = 0\n\nwhile True:\n    now = running_time()\n    clock += now - last\n    last = now\n\n    while radio.receive():\n        clock += clock // 8  # somebody flashed: hurry up\n\n    if clock >= PERIOD:\n        clock = 0\n        flashes += 1\n        radio.send(\"flash\")\n        display.show(LIGHT)\n        print(\"Flash\", flashes)\n    elif clock > 200:\n        display.clear()\n    sleep(5)\n"
+ },
+ "others": {
+  "two": "from microbit import *\nimport radio\nimport random\n\nPERIOD = 1500  # milisaniye\nLIGHT = Image(\"09990:99999:99999:99999:09990\")\n\nradio.on()\nradio.config(group=7)\n\nclock = random.randrange(PERIOD)\nlast = running_time()\nflashes = 0\n\nwhile True:\n    now = running_time()\n    clock += now - last\n    last = now\n\n    while radio.receive():\n        clock += clock // 8  # başkası parladı: acele et\n\n    if clock >= PERIOD:\n        clock = 0\n        flashes += 1\n        radio.send(\"flash\")\n        display.show(LIGHT)\n        print(\"Parlama\", flashes)\n    elif clock > 200:\n        display.clear()\n    sleep(5)\n",
+  "three": "from microbit import *\nimport radio\nimport random\n\nPERIOD = 1500  # milisaniye\nLIGHT = Image(\"09990:99999:99999:99999:09990\")\n\nradio.on()\nradio.config(group=7)\n\nclock = random.randrange(PERIOD)\nlast = running_time()\nflashes = 0\n\nwhile True:\n    now = running_time()\n    clock += now - last\n    last = now\n\n    while radio.receive():\n        clock += clock // 8  # başkası parladı: acele et\n\n    if clock >= PERIOD:\n        clock = 0\n        flashes += 1\n        radio.send(\"flash\")\n        display.show(LIGHT)\n        print(\"Parlama\", flashes)\n    elif clock > 200:\n        display.clear()\n    sleep(5)\n",
+  "four": "from microbit import *\nimport radio\nimport random\n\nPERIOD = 1500  # milisaniye\nLIGHT = Image(\"09990:99999:99999:99999:09990\")\n\nradio.on()\nradio.config(group=7)\n\nclock = random.randrange(PERIOD)\nlast = running_time()\nflashes = 0\n\nwhile True:\n    now = running_time()\n    clock += now - last\n    last = now\n\n    while radio.receive():\n        clock += clock // 8  # başkası parladı: acele et\n\n    if clock >= PERIOD:\n        clock = 0\n        flashes += 1\n        radio.send(\"flash\")\n        display.show(LIGHT)\n        print(\"Parlama\", flashes)\n    elif clock > 200:\n        display.clear()\n    sleep(5)\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Saat her parlamada sabit 100 milisaniye atlasaydı ne olurdu?",
+    "en": "What if the clock jumped by a fixed 100 milliseconds at each flash?"
+   },
+   "answer": {
+    "tr": "Her kart ötekileri aynı 100 kadar ileri iterdi, aralarındaki fark olduğu gibi kalırdı. Yalnız 100 milisaniyeden yakın olanlar birleşirdi. Anlaşmayı sağlayan, atlamanın saatle birlikte büyümesidir. Dene: clock += 100.",
+    "en": "Each board would push the others on by the same 100, so the gaps between them would stay as they are. Only boards less than 100 milliseconds apart would join. They agree because the jump grows with the clock. Try it: clock += 100."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 1.5,
+   "until": [
+    "Flash 1"
+   ]
+  },
+  {
+   "run": 0.05,
+   "lit": {
+    "four.2,2": true,
+    "board.2,2": false,
+    "two.2,2": false,
+    "three.2,2": false
+   }
+  },
+  {
+   "run": 22,
+   "until": [
+    "Flash 14"
+   ]
+  },
+  {
+   "run": 0.05,
+   "lit": {
+    "board.2,2": true,
+    "two.2,2": true,
+    "three.2,2": true,
+    "four.2,2": true
+   }
+  },
+  {
+   "run": 0.4,
+   "lit": {
+    "board.2,2": false,
+    "two.2,2": false,
+    "three.2,2": false,
+    "four.2,2": false
+   }
+  }
+ ]
+}

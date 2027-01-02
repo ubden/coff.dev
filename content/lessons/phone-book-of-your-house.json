@@ -1,0 +1,225 @@
+{
+ "id": "phone-book-of-your-house",
+ "order": 1114,
+ "minutes": 25,
+ "topic": "wireless",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Evin telefon rehberi",
+  "en": "The phone book of your house"
+ },
+ "summary": {
+  "tr": "Kart kendi ağında adları numaraya çevirir: telefonuna 192.168.4.1 yerine lamp.home yazarsın.",
+  "en": "In its own network the board turns names into numbers: on your phone you type lamp.home instead of 192.168.4.1."
+ },
+ "project": {
+  "format": 1,
+  "name": "The phone book of your house",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "esp",
+    "item": "seeed/xiao-esp32c5",
+    "at": [
+     10.295,
+     14.235
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     37.59,
+     34.74
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 220
+    }
+   },
+   {
+    "uid": "lamp",
+    "item": "generic/led-5mm",
+    "at": [
+     46.72,
+     21.8
+    ],
+    "rot": 0,
+    "props": {
+     "color": "yellow"
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "a6"
+    ],
+    "to": [
+     "bb",
+     "a14"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "a19"
+    ],
+    "to": [
+     "bb",
+     "L-16"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "i5"
+    ],
+    "to": [
+     "bb",
+     "R-5"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "L-1"
+    ],
+    "to": [
+     "bb",
+     "R-1"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Lamba",
+    "en": "The lamp"
+   },
+   "text": {
+    "tr": "D2, 220 Ω üzerinden sarı LED'i yakar; içinden 6 mA kadar akım geçer. İş bu kadar, gerisi ağda.",
+    "en": "D2 lights the yellow LED through 220 Ω, with about 6 mA. That is all of the circuit, the rest happens in the network."
+   },
+   "pins": [
+    [
+     "esp",
+     "D2"
+    ],
+    [
+     "lamp",
+     "A"
+    ],
+    [
+     "lamp",
+     "K"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Adlar insanlar içindir",
+    "en": "Names are for people"
+   },
+   "text": {
+    "tr": "Paketler yalnız numaraya gider. Telefon lamp.home yazısını görünce önce \"lamp.home hangi adreste?\" diye sorar. Bu soruya DNS denir ve ağın rehberine gider. Bu ağda rehber kartın kendisidir.",
+    "en": "Packets only travel to numbers. When your phone sees lamp.home, it first asks \"where is lamp.home?\". That question is called DNS and goes to the phone book of the network. In this network the board itself is the phone book."
+   }
+  },
+  {
+   "title": {
+    "tr": "Ağa bağlan ve adı yaz",
+    "en": "Join and type the name"
+   },
+   "text": {
+    "tr": "Telefonu evegeldim şifresiyle Ev ağına bağla ve http://lamp.home yaz. Ağ penceresinde önce DNS sorusunu ve cevabını, ancak sonra sayfa isteğini görürsün.",
+    "en": "Join the network House with the password iamhome1 and type http://lamp.home. In the Network window you see the DNS question and its answer first, and only then the request for the page."
+   }
+  },
+  {
+   "title": {
+    "tr": "Başka ad yok",
+    "en": "No other names"
+   },
+   "text": {
+    "tr": "Rehberde tek satır var. Başka bir ad sorulursa kart \"böyle biri yok\" der. Telefonunda \"özel DNS\" açıksa deneme süresince kapat, yoksa telefon bu rehbere hiç sormaz.",
+    "en": "The book has one line. Asked for any other name, the board says \"nobody here is called that\". If \"private DNS\" is switched on in your phone, switch it off for this test, or the phone never asks this book."
+   }
+  }
+ ],
+ "code": {
+  "tr": "#include <WiFi.h>\n#include <WebServer.h>\n#include <DNSServer.h>\n\nconst int LAMP_PIN = D2;\n\nDNSServer phoneBook;\nWebServer server(80);\nbool lampOn = false;\n\nvoid showPage() {\n  String page = \"<!doctype html><meta charset='utf-8'><meta name='viewport' content='width=device-width'>\";\n  page += lampOn ? \"<h1>Lamba yanıyor</h1>\" : \"<h1>Lamba sönük</h1>\";\n  page += \"<form action='/switch' method='post'><button>Değiştir</button></form>\";\n  server.send(200, \"text/html\", page);\n}\n\nvoid switchLamp() {\n  lampOn = !lampOn;\n  digitalWrite(LAMP_PIN, lampOn);\n  server.sendHeader(\"Location\", \"/\");\n  server.send(303);\n}\n\nvoid setup() {\n  pinMode(LAMP_PIN, OUTPUT);\n  WiFi.softAP(\"Ev\", \"evegeldim\");\n\n  phoneBook.setErrorReplyCode(DNSReplyCode::NonExistentDomain);\n  // 53: DNS'in kapısı. Rehber soruları arka planda kendi cevaplar\n  phoneBook.start(53, \"lamp.home\", WiFi.softAPIP());\n\n  server.on(\"/\", showPage);\n  server.on(\"/switch\", HTTP_POST, switchLamp);\n  server.begin();\n}\n\nvoid loop() {\n  server.handleClient();\n  delay(2);\n}\n",
+  "en": "#include <WiFi.h>\n#include <WebServer.h>\n#include <DNSServer.h>\n\nconst int LAMP_PIN = D2;\n\nDNSServer phoneBook;\nWebServer server(80);\nbool lampOn = false;\n\nvoid showPage() {\n  String page = \"<!doctype html><meta charset='utf-8'><meta name='viewport' content='width=device-width'>\";\n  page += lampOn ? \"<h1>The lamp is on</h1>\" : \"<h1>The lamp is off</h1>\";\n  page += \"<form action='/switch' method='post'><button>Switch</button></form>\";\n  server.send(200, \"text/html\", page);\n}\n\nvoid switchLamp() {\n  lampOn = !lampOn;\n  digitalWrite(LAMP_PIN, lampOn);\n  server.sendHeader(\"Location\", \"/\");\n  server.send(303);\n}\n\nvoid setup() {\n  pinMode(LAMP_PIN, OUTPUT);\n  WiFi.softAP(\"House\", \"iamhome1\");\n\n  phoneBook.setErrorReplyCode(DNSReplyCode::NonExistentDomain);\n  // 53: the door of DNS. The book answers by itself, in the background\n  phoneBook.start(53, \"lamp.home\", WiFi.softAPIP());\n\n  server.on(\"/\", showPage);\n  server.on(\"/switch\", HTTP_POST, switchLamp);\n  server.begin();\n}\n\nvoid loop() {\n  server.handleClient();\n  delay(2);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Reklam engelleyen ev rehberleri nasıl çalışır?",
+    "en": "How do phone books that block adverts work?"
+   },
+   "answer": {
+    "tr": "Aynen böyle, yalnız tersine: bütün adları internetteki büyük rehbere sorarlar, ama reklam dağıtan adların listesi gelince \"böyle biri yok\" derler. Reklam hiç yüklenmez, çünkü telefon onun nerede olduğunu öğrenemez.",
+    "en": "Just like this one, only the other way round: they pass all names on to the big phone books of the internet, but for the names on a list of advert servers they say \"nobody is called that\". The advert never loads, because the phone never learns where it is."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 1,
+   "visit": {
+    "address": "http://lamp.home/",
+    "network": "House",
+    "password": "iamhome1"
+   },
+   "page": "The lamp is off",
+   "lit": {
+    "lamp": false
+   },
+   "packets": [
+    "DNS Where is lamp.home?",
+    "DNS lamp.home is at 192.168.4.1",
+    "HTTP Asks for / (GET)."
+   ]
+  },
+  {
+   "visit": {
+    "address": "http://lamp.home/switch",
+    "network": "House",
+    "password": "iamhome1",
+    "method": "POST"
+   },
+   "run": 0.5,
+   "lit": {
+    "lamp": true
+   }
+  },
+  {
+   "visit": {
+    "address": "http://lamp.home/",
+    "network": "House",
+    "password": "iamhome1"
+   },
+   "run": 0.5,
+   "page": "The lamp is on"
+  }
+ ]
+}

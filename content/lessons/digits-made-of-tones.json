@@ -1,0 +1,435 @@
+{
+ "id": "digits-made-of-tones",
+ "order": 1159,
+ "minutes": 45,
+ "topic": "sound",
+ "level": "advanced",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Telefon tuşlarının dili",
+  "en": "How a telephone dials"
+ },
+ "summary": {
+  "tr": "Her tuş aynı anda iki ton çalar, biri satırın, biri sütunun. Tek tel sesi öteki karta taşır ve o, hangi tuşa bastığını sesten anlar.",
+  "en": "Every key plays two tones at once, one for its row and one for its column. A single wire carries the sound to the other board, which works out the key from it."
+ },
+ "project": {
+  "format": 1,
+  "name": "How a telephone dials",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "pico",
+    "item": "raspberry-pi/pico",
+    "at": [
+     18.15,
+     1
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     60.45,
+     16.96
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 10000
+    }
+   },
+   {
+    "uid": "show",
+    "item": "generic/tm1637-4-digit",
+    "at": [
+     27,
+     -42
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "esp",
+    "item": "generic/nodemcu-32s",
+    "at": [
+     110,
+     -0.375
+    ],
+    "rot": 0,
+    "code": "#include <Keypad.h>\n\nconst int DAC = 25;\nconst int ROWS[4] = {697, 770, 852, 941};         // Hz\nconst int COLUMNS[4] = {1209, 1336, 1477, 1633};  // Hz\n\nchar keys[4][4] = {{'1', '2', '3', 'A'}, {'4', '5', '6', 'B'}, {'7', '8', '9', 'C'}, {'*', '0', '#', 'D'}};\nbyte rowPins[] = {23, 22, 21, 19};\nbyte columnPins[] = {18, 5, 17, 16};\nKeypad keypad = Keypad(makeKeymap(keys), rowPins, columnPins, 4, 4);\n\nvoid dial(int low, int high) {\n  unsigned long next = micros();\n  for (int i = 0; i < 1200; i++) {                // 0.15 seconds at 8000 Hz\n    float t = i / 8000.0;\n    int sum = 128 + 50 * sinf(2 * PI * low * t) + 50 * sinf(2 * PI * high * t);\n    while ((long)(micros() - next) < 0) {}\n    next += 125;\n    dacWrite(DAC, sum);\n  }\n  dacWrite(DAC, 128);\n  delay(100);\n}\n\nvoid setup() {\n  dacWrite(DAC, 128);\n}\n\nvoid loop() {\n  char key = keypad.getKey();\n  if (!key) return;\n  for (int i = 0; i < 16; i++) {\n    if (keys[i / 4][i % 4] == key) dial(ROWS[i / 4], COLUMNS[i % 4]);\n  }\n}\n"
+   },
+   {
+    "uid": "keys",
+    "item": "generic/keypad-4x4",
+    "at": [
+     185.4,
+     -27.35
+    ],
+    "rot": 90
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "j5"
+    ],
+    "to": [
+     "bb",
+     "R+4"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "j3"
+    ],
+    "to": [
+     "bb",
+     "R-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "a3"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "L-25"
+    ],
+    "to": [
+     "esp",
+     "GND_1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "j10"
+    ],
+    "to": [
+     "bb",
+     "j23"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "j27"
+    ],
+    "to": [
+     "esp",
+     "GPIO25"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "j20"
+    ],
+    "to": [
+     "show",
+     "CLK"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "j19"
+    ],
+    "to": [
+     "show",
+     "DIO"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "R+24"
+    ],
+    "to": [
+     "show",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "R-25"
+    ],
+    "to": [
+     "show",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "esp",
+     "GPIO23"
+    ],
+    "to": [
+     "keys",
+     "R1"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "esp",
+     "GPIO22"
+    ],
+    "to": [
+     "keys",
+     "R2"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "esp",
+     "GPIO21"
+    ],
+    "to": [
+     "keys",
+     "R3"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "esp",
+     "GPIO19"
+    ],
+    "to": [
+     "keys",
+     "R4"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "esp",
+     "GPIO18"
+    ],
+    "to": [
+     "keys",
+     "C1"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "esp",
+     "GPIO5"
+    ],
+    "to": [
+     "keys",
+     "C2"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "esp",
+     "GPIO17"
+    ],
+    "to": [
+     "keys",
+     "C3"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w18",
+    "from": [
+     "esp",
+     "GPIO16"
+    ],
+    "to": [
+     "keys",
+     "C4"
+    ],
+    "color": "white"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "İki kart, tek ses teli",
+    "en": "Two boards, one wire of sound"
+   },
+   "text": {
+    "tr": "ESP32 sesi GPIO25'ten gerçek bir gerilim dalgası olarak verir, Pico onu GP26'da ölçer. Aradaki 10 kΩ iki pini birbirinden korur, GND'ler birleşiktir. Bu devreyi gerçek telefon hattına bağlama: orada 48 V, çalarken daha da fazlası vardır.",
+    "en": "The ESP32 puts out the sound on GPIO25 as a real wave of voltage, and the Pico measures it on GP26. The 10 kΩ between them protect both pins, and the GNDs are joined. Do not connect this to a real telephone line: it carries 48 V, and more when it rings."
+   },
+   "pins": [
+    [
+     "esp",
+     "GPIO25"
+    ],
+    [
+     "r1",
+     "1"
+    ],
+    [
+     "r1",
+     "2"
+    ],
+    [
+     "pico",
+     "GP26"
+    ],
+    [
+     "esp",
+     "GND_1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Numara çevir",
+    "en": "Dial a number"
+   },
+   "text": {
+    "tr": "5'e bas: ikinci satırın tonu 770 Hz, ikinci sütununki 1336 Hz. ESP32 ikisini toplayıp 0,15 saniye çalar, Pico'nun ekranında 5 çıkar. Yıldız E, kare F olarak görünür.",
+    "en": "Press 5: the tone of the second row is 770 Hz, that of the second column 1336 Hz. The ESP32 adds them and plays them for 0.15 seconds, and 5 appears on the display of the Pico. The star shows as E, the hash as F."
+   },
+   "pins": [
+    [
+     "keys",
+     "R2"
+    ],
+    [
+     "keys",
+     "C2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Ekrandaki sayı nasıl bulunur?",
+    "en": "How is the key found?"
+   },
+   "text": {
+    "tr": "Pico 26 milisaniye dinler: 205 ölçüm. Sonra sekiz tonun her biri için \"bu seste ne kadar var?\" diye hesaplar. Üstteki dördün en güçlüsü satırı, alttaki dördün en güçlüsü sütunu söyler.",
+    "en": "The Pico listens for 26 milliseconds: 205 samples. Then it works out for each of the eight tones how much of it is in the sound. The strongest of the first four names the row, the strongest of the other four the column."
+   }
+  },
+  {
+   "title": {
+    "tr": "Aynı tuşa iki kez",
+    "en": "The same key twice"
+   },
+   "text": {
+    "tr": "Bir tuşun sesi birkaç kez dinlenir ama sayı bir kez yazılır: last, son duyulan tuşu saklar. 55 yazabilmek için arada sessizlik gerekir; ESP32 bu yüzden her tondan sonra 0,1 saniye susar.",
+    "en": "The sound of one key is heard several times but written down once: last keeps the key that was heard before. To dial 55 there has to be silence in between, and that is why the ESP32 pauses for 0.1 seconds after each tone."
+   }
+  }
+ ],
+ "code": {
+  "tr": "#include <TM1637Display.h>\n\nconst int SOUND = 26;\nconst int COUNT = 205;                      // 8000 Hz'te 26 milisaniye\nconst int TONES[8] = {697, 770, 852, 941, 1209, 1336, 1477, 1633};\nconst byte KEYS[16] = {1, 2, 3, 10, 4, 5, 6, 11, 7, 8, 9, 12, 14, 0, 15, 13};  // yıldız E, kare F olur\n\nTM1637Display show(16, 17);               // CLK, DIO\nint samples[COUNT];\nbyte digits[4] = {0, 0, 0, 0};\nint last = -1;\n\nbool listen() {                             // ses var mı?\n  unsigned long next = micros();\n  int lowest = 1023, highest = 0;\n  for (int i = 0; i < COUNT; i++) {\n    while ((long)(micros() - next) < 0) {}\n    next += 125;\n    samples[i] = analogRead(SOUND);\n    lowest = min(lowest, samples[i]);\n    highest = max(highest, samples[i]);\n  }\n  return highest - lowest > 100;\n}\n\nfloat strength(int hertz, float middle) {   // bu ton seste ne kadar var?\n  float rhythm = 2 * cos(2 * PI * hertz / 8000), now = 0, before = 0;\n  for (int sample : samples) {\n    float next = sample - middle + rhythm * now - before;\n    before = now;\n    now = next;\n  }\n  return sqrt(now * now + before * before - rhythm * now * before) * 2 / COUNT;\n}\n\nint strongest(int first, float middle) {    // dört tondan en güçlüsü, yoksa -1\n  int best = -1;\n  float most = 40;\n  for (int i = 0; i < 4; i++) {\n    float s = strength(TONES[first + i], middle);\n    if (s > most) {\n      most = s;\n      best = i;\n    }\n  }\n  return best;\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  show.setBrightness(4);\n  show.clear();\n}\n\nvoid loop() {\n  if (!listen()) {\n    last = -1;\n    return;\n  }\n  float middle = 0;\n  for (int sample : samples) middle += sample / (float)COUNT;\n  int row = strongest(0, middle), column = strongest(4, middle);\n  int key = row < 0 || column < 0 ? -1 : KEYS[row * 4 + column];\n  if (key >= 0 && key != last) {\n    for (int i = 0; i < 3; i++) digits[i] = digits[i + 1];\n    digits[3] = show.encodeDigit(key);\n    show.setSegments(digits);\n    Serial.print(TONES[row]);\n    Serial.print(\" + \");\n    Serial.print(TONES[4 + column]);\n    Serial.print(\" Hz = \");\n    Serial.println(key, HEX);\n  }\n  last = key;\n}\n",
+  "en": "#include <TM1637Display.h>\n\nconst int SOUND = 26;\nconst int COUNT = 205;                      // 26 milliseconds at 8000 Hz\nconst int TONES[8] = {697, 770, 852, 941, 1209, 1336, 1477, 1633};\nconst byte KEYS[16] = {1, 2, 3, 10, 4, 5, 6, 11, 7, 8, 9, 12, 14, 0, 15, 13};  // star shows as E, hash as F\n\nTM1637Display show(16, 17);               // CLK, DIO\nint samples[COUNT];\nbyte digits[4] = {0, 0, 0, 0};\nint last = -1;\n\nbool listen() {                             // is there a sound?\n  unsigned long next = micros();\n  int lowest = 1023, highest = 0;\n  for (int i = 0; i < COUNT; i++) {\n    while ((long)(micros() - next) < 0) {}\n    next += 125;\n    samples[i] = analogRead(SOUND);\n    lowest = min(lowest, samples[i]);\n    highest = max(highest, samples[i]);\n  }\n  return highest - lowest > 100;\n}\n\nfloat strength(int hertz, float middle) {   // how much of this tone is in the sound?\n  float rhythm = 2 * cos(2 * PI * hertz / 8000), now = 0, before = 0;\n  for (int sample : samples) {\n    float next = sample - middle + rhythm * now - before;\n    before = now;\n    now = next;\n  }\n  return sqrt(now * now + before * before - rhythm * now * before) * 2 / COUNT;\n}\n\nint strongest(int first, float middle) {    // the strongest of four tones, or -1\n  int best = -1;\n  float most = 40;\n  for (int i = 0; i < 4; i++) {\n    float s = strength(TONES[first + i], middle);\n    if (s > most) {\n      most = s;\n      best = i;\n    }\n  }\n  return best;\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  show.setBrightness(4);\n  show.clear();\n}\n\nvoid loop() {\n  if (!listen()) {\n    last = -1;\n    return;\n  }\n  float middle = 0;\n  for (int sample : samples) middle += sample / (float)COUNT;\n  int row = strongest(0, middle), column = strongest(4, middle);\n  int key = row < 0 || column < 0 ? -1 : KEYS[row * 4 + column];\n  if (key >= 0 && key != last) {\n    for (int i = 0; i < 3; i++) digits[i] = digits[i + 1];\n    digits[3] = show.encodeDigit(key);\n    show.setSegments(digits);\n    Serial.print(TONES[row]);\n    Serial.print(\" + \");\n    Serial.print(TONES[4 + column]);\n    Serial.print(\" Hz = \");\n    Serial.println(key, HEX);\n  }\n  last = key;\n}\n"
+ },
+ "others": {
+  "esp": "#include <Keypad.h>\n\nconst int DAC = 25;\nconst int ROWS[4] = {697, 770, 852, 941};         // Hz\nconst int COLUMNS[4] = {1209, 1336, 1477, 1633};  // Hz\n\nchar keys[4][4] = {{'1', '2', '3', 'A'}, {'4', '5', '6', 'B'}, {'7', '8', '9', 'C'}, {'*', '0', '#', 'D'}};\nbyte rowPins[] = {23, 22, 21, 19};\nbyte columnPins[] = {18, 5, 17, 16};\nKeypad keypad = Keypad(makeKeymap(keys), rowPins, columnPins, 4, 4);\n\nvoid dial(int low, int high) {\n  unsigned long next = micros();\n  for (int i = 0; i < 1200; i++) {                // 8000 Hz'te 0,15 saniye\n    float t = i / 8000.0;\n    int sum = 128 + 50 * sinf(2 * PI * low * t) + 50 * sinf(2 * PI * high * t);\n    while ((long)(micros() - next) < 0) {}\n    next += 125;\n    dacWrite(DAC, sum);\n  }\n  dacWrite(DAC, 128);\n  delay(100);\n}\n\nvoid setup() {\n  dacWrite(DAC, 128);\n}\n\nvoid loop() {\n  char key = keypad.getKey();\n  if (!key) return;\n  for (int i = 0; i < 16; i++) {\n    if (keys[i / 4][i % 4] == key) dial(ROWS[i / 4], COLUMNS[i % 4]);\n  }\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Neden tuş başına tek ton yetmez?",
+    "en": "Why is one tone for each key not enough?"
+   },
+   "answer": {
+    "tr": "Islık ya da konuşma tek bir tonu kolayca taklit eder. Biri bu dörtlüden, biri öteki dörtlüden iki tonun aynı anda çıkması ise rastlantıyla pek olmaz.",
+    "en": "A whistle or a voice can easily hit a single tone. Two at once, one from each group of four, hardly ever happen by chance."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.3,
+   "unsaid": "Hz"
+  },
+  {
+   "hold": {
+    "keys": {
+     "closed": [
+      5
+     ]
+    }
+   },
+   "run": 0.5,
+   "said": "770 + 1336 Hz = 5",
+   "lit": {
+    "show.3f": true,
+    "show.3b": false
+   }
+  },
+  {
+   "hold": {
+    "keys": {}
+   },
+   "run": 0.3
+  },
+  {
+   "hold": {
+    "keys": {
+     "closed": [
+      2
+     ]
+    }
+   },
+   "run": 0.5,
+   "said": "697 + 1477 Hz = 3",
+   "lit": {
+    "show.2f": true,
+    "show.2b": false,
+    "show.3b": true,
+    "show.3f": false
+   }
+  }
+ ]
+}

@@ -1,0 +1,360 @@
+{
+ "id": "the-lamp-does-not-wait",
+ "order": 1111,
+ "minutes": 25,
+ "topic": "wireless",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Lamba WiFi'yi beklemez",
+  "en": "The lamp does not wait for the WiFi"
+ },
+ "summary": {
+  "tr": "Modem susunca düğmeyle yanan lamba yine çalışır; kart ağı arka planda arar ve kendi kendine bulur.",
+  "en": "When the router goes silent, the button still switches the lamp. The board looks for the network on the side and finds it again by itself."
+ },
+ "project": {
+  "format": 1,
+  "name": "The lamp does not wait for the WiFi",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "esp",
+    "item": "seeed/xiao-esp32c3",
+    "at": [
+     10.71,
+     14.65
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "button",
+    "item": "generic/push-button-6mm",
+    "at": [
+     37.59,
+     22.99
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     47.75,
+     34.74
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 220
+    }
+   },
+   {
+    "uid": "lamp",
+    "item": "generic/led-5mm",
+    "at": [
+     56.88,
+     21.8
+    ],
+    "rot": 0,
+    "props": {
+     "color": "yellow"
+    }
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     47.75,
+     19.5
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 1000
+    }
+   },
+   {
+    "uid": "net",
+    "item": "generic/led-5mm",
+    "at": [
+     56.88,
+     6.56
+    ],
+    "rot": 0,
+    "props": {
+     "color": "green"
+    }
+   },
+   {
+    "uid": "router",
+    "item": "generic/wifi-router",
+    "at": [
+     144,
+     -18.85
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "a5"
+    ],
+    "to": [
+     "bb",
+     "a16"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "b6"
+    ],
+    "to": [
+     "bb",
+     "b18"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "i7"
+    ],
+    "to": [
+     "bb",
+     "i18"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "i5"
+    ],
+    "to": [
+     "bb",
+     "R-5"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "j14"
+    ],
+    "to": [
+     "bb",
+     "R-11"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "a23"
+    ],
+    "to": [
+     "bb",
+     "L-19"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "j23"
+    ],
+    "to": [
+     "bb",
+     "R-23"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "L-1"
+    ],
+    "to": [
+     "bb",
+     "R-1"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Lamba, düğme ve ağ ışığı",
+    "en": "Lamp, button and network light"
+   },
+   "text": {
+    "tr": "Düğme D1'i GND'ye bağlar. Sarı LED lambadır, 220 Ω ile içinden yaklaşık 6 mA akım geçer. Yeşil LED yalnız ağ varken yanar.",
+    "en": "The button connects D1 to GND. The yellow LED is the lamp, with 220 Ω about 6 mA flow through it. The green LED shines only while there is a network."
+   },
+   "pins": [
+    [
+     "esp",
+     "D1"
+    ],
+    [
+     "button",
+     "1"
+    ],
+    [
+     "button",
+     "2"
+    ],
+    [
+     "lamp",
+     "A"
+    ],
+    [
+     "net",
+     "A"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "while içinde takılma",
+    "en": "Do not get stuck in a while"
+   },
+   "text": {
+    "tr": "Çoğu örnek \"bağlanana kadar bekle\" der: while (WiFi.status() != WL_CONNECTED). Modem bozuksa o satır hiç bitmez ve düğme çalışmaz. Burada loop hep döner, ağa yalnızca bir göz atar.",
+    "en": "Most examples say \"wait until connected\": while (WiFi.status() != WL_CONNECTED). With a broken router that line never ends and the button is dead. Here loop keeps turning and only has a look at the network."
+   }
+  },
+  {
+   "title": {
+    "tr": "Beş saniyede bir dene",
+    "en": "Try every five seconds"
+   },
+   "text": {
+    "tr": "Ağ yoksa keepWiFi beş saniyede bir WiFi.begin çağırır ve hemen geri döner. Bağlanma işi telsizin kendi içinde sürer.",
+    "en": "Without a network, keepWiFi calls WiFi.begin every five seconds and returns at once. The joining itself goes on inside the radio."
+   }
+  },
+  {
+   "title": {
+    "tr": "Modemin fişini çek",
+    "en": "Pull the plug of the router"
+   },
+   "text": {
+    "tr": "Modeme dokun ve fişini çek. Yeşil LED söner, lamba ise düğmeye basınca yine yanar. Fişi tak: yeşil LED sen bir şey yapmadan geri gelir.",
+    "en": "Touch the router and pull its plug. The green LED goes dark, but the lamp still follows the button. Plug it in again: the green LED comes back without your help."
+   },
+   "pins": [
+    [
+     "lamp",
+     "A"
+    ],
+    [
+     "net",
+     "A"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <WiFi.h>\n\nconst int BUTTON_PIN = D1;\nconst int LAMP_PIN = D2;\nconst int NET_PIN = D10;\nconst unsigned long TRY_EVERY = 5000;       // ms\n\nbool lampOn = false;\nbool wasPressed = false;\nbool wasOnline = false;\nunsigned long lastTry = 0;\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(BUTTON_PIN, INPUT_PULLUP);\n  pinMode(LAMP_PIN, OUTPUT);\n  pinMode(NET_PIN, OUTPUT);\n  WiFi.mode(WIFI_STA);\n  WiFi.setAutoReconnect(false);             // yeniden denemeyi biz yapıyoruz\n  WiFi.begin(\"Coff-WiFi\", \"coffcoff\");\n}\n\nvoid lampByButton() {\n  bool pressed = digitalRead(BUTTON_PIN) == LOW;\n  if (pressed && !wasPressed) {\n    lampOn = !lampOn;\n    digitalWrite(LAMP_PIN, lampOn);\n  }\n  wasPressed = pressed;\n}\n\nvoid keepWiFi() {\n  bool online = WiFi.status() == WL_CONNECTED;\n  digitalWrite(NET_PIN, online);\n  if (online != wasOnline) {\n    Serial.println(online ? \"ağ var\" : \"ağ gitti\");\n    wasOnline = online;\n    lastTry = millis();\n  }\n  if (!online && millis() - lastTry >= TRY_EVERY) {\n    lastTry = millis();\n    Serial.println(\"yeniden deniyorum\");\n    WiFi.begin(\"Coff-WiFi\", \"coffcoff\");    // beklemeden geri döner\n  }\n}\n\nvoid loop() {\n  lampByButton();\n  keepWiFi();\n  delay(20);                                // düğmenin titremesi geçsin\n}\n",
+  "en": "#include <WiFi.h>\n\nconst int BUTTON_PIN = D1;\nconst int LAMP_PIN = D2;\nconst int NET_PIN = D10;\nconst unsigned long TRY_EVERY = 5000;       // ms\n\nbool lampOn = false;\nbool wasPressed = false;\nbool wasOnline = false;\nunsigned long lastTry = 0;\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(BUTTON_PIN, INPUT_PULLUP);\n  pinMode(LAMP_PIN, OUTPUT);\n  pinMode(NET_PIN, OUTPUT);\n  WiFi.mode(WIFI_STA);\n  WiFi.setAutoReconnect(false);             // we do the trying ourselves\n  WiFi.begin(\"Coff-WiFi\", \"coffcoff\");\n}\n\nvoid lampByButton() {\n  bool pressed = digitalRead(BUTTON_PIN) == LOW;\n  if (pressed && !wasPressed) {\n    lampOn = !lampOn;\n    digitalWrite(LAMP_PIN, lampOn);\n  }\n  wasPressed = pressed;\n}\n\nvoid keepWiFi() {\n  bool online = WiFi.status() == WL_CONNECTED;\n  digitalWrite(NET_PIN, online);\n  if (online != wasOnline) {\n    Serial.println(online ? \"network is there\" : \"network is gone\");\n    wasOnline = online;\n    lastTry = millis();\n  }\n  if (!online && millis() - lastTry >= TRY_EVERY) {\n    lastTry = millis();\n    Serial.println(\"trying again\");\n    WiFi.begin(\"Coff-WiFi\", \"coffcoff\");    // returns without waiting\n  }\n}\n\nvoid loop() {\n  lampByButton();\n  keepWiFi();\n  delay(20);                                // let the button settle\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Kart bunu zaten kendi yapmaz mı?",
+    "en": "Does the board not do this by itself?"
+   },
+   "answer": {
+    "tr": "ESP32'de setAutoReconnect açıkken çoğu kez yapar. Ama modem uzun süre kapalı kalırsa bazı sürümler vazgeçer. Kendi denemen ne zaman denendiğini de bilmeni sağlar.",
+    "en": "With setAutoReconnect switched on, an ESP32 mostly does. But some versions give up when the router stays off for long. With your own trying you also know when it happens."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 5,
+   "lit": {
+    "net": true,
+    "lamp": false
+   },
+   "said": "network is there"
+  },
+  {
+   "hold": {
+    "router": {
+     "sense": {
+      "unplugged": 1
+     }
+    }
+   },
+   "run": 8,
+   "lit": {
+    "net": false,
+    "lamp": false
+   },
+   "noted": "was unplugged",
+   "said": "network is gone"
+  },
+  {
+   "hold": {
+    "router": {
+     "sense": {
+      "unplugged": 1
+     }
+    },
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1,
+   "lit": {
+    "net": false,
+    "lamp": true
+   }
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 5,
+   "lit": {
+    "net": false,
+    "lamp": true
+   },
+   "said": "trying again"
+  },
+  {
+   "hold": {
+    "router": {}
+   },
+   "run": 9,
+   "lit": {
+    "net": true,
+    "lamp": true
+   },
+   "said": "network is there"
+  }
+ ]
+}

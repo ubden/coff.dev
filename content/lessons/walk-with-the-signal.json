@@ -1,0 +1,236 @@
+{
+ "id": "walk-with-the-signal",
+ "order": 1110,
+ "minutes": 20,
+ "topic": "wireless",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Evde sinyal turu",
+  "en": "A walk with the signal"
+ },
+ "summary": {
+  "tr": "Modemin sinyalini ekranda çubuklarla gör ve evde gezerek en zayıf köşeyi bul.",
+  "en": "See the signal of your router as bars on a display and walk around to find the weakest corner of your home."
+ },
+ "project": {
+  "format": 1,
+  "name": "A walk with the signal",
+  "items": [
+   {
+    "uid": "pico",
+    "item": "raspberry-pi/pico-w",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "oled",
+    "item": "generic/ssd1306-128x64-i2c",
+    "at": [
+     61,
+     6.25
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "router",
+    "item": "generic/wifi-router",
+    "at": [
+     158.3,
+     -25.85
+    ],
+    "rot": 0,
+    "props": {
+     "metres": 2
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "pico",
+     "3V3"
+    ],
+    "to": [
+     "oled",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "pico",
+     "GND6"
+    ],
+    "to": [
+     "oled",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "pico",
+     "GP20"
+    ],
+    "to": [
+     "oled",
+     "SDA"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "pico",
+     "GP21"
+    ],
+    "to": [
+     "oled",
+     "SCL"
+    ],
+    "color": "yellow"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Ekranı bağla",
+    "en": "Connect the display"
+   },
+   "text": {
+    "tr": "Ekran 3,3 V ile çalışır, SDA ile SCL üzerinden konuşur. Gerçekte gezerken Pico'yu bir USB powerbank ile besle.",
+    "en": "The display runs on 3.3 V and talks over SDA and SCL. For a real walk feed the Pico from a USB power bank."
+   },
+   "pins": [
+    [
+     "oled",
+     "VCC"
+    ],
+    [
+     "oled",
+     "GND"
+    ],
+    [
+     "oled",
+     "SDA"
+    ],
+    [
+     "oled",
+     "SCL"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Sayı neden eksi?",
+    "en": "Why is the number negative?"
+   },
+   "text": {
+    "tr": "dBm, sinyalin 1 miliwatt'a göre gücüdür ve antene bundan çok daha azı ulaşır. Sayı 3 düşünce güç yarıya iner: -60, -57'nin yarısıdır. -50 çok iyi, -80 zayıf, -90 neredeyse yok.",
+    "en": "dBm is the strength compared with 1 milliwatt, and far less than that reaches the antenna. Every step of 3 down is half the power: -60 is half of -57. -50 is very good, -80 is weak, -90 is almost nothing."
+   }
+  },
+  {
+   "title": {
+    "tr": "On altı ölçüm, tek sayı",
+    "en": "Sixteen readings, one number"
+   },
+   "text": {
+    "tr": "Dalgalar duvarlardan yansır, bu yüzden tek bir ölçüm birkaç sayı oynar. Program bir saniyede on altı kez ölçüp ortalamasını gösterir.",
+    "en": "Waves bounce off the walls, so a single reading jumps up and down a little. The program measures sixteen times in about a second and shows the mean."
+   }
+  },
+  {
+   "title": {
+    "tr": "Gez",
+    "en": "Walk around"
+   },
+   "text": {
+    "tr": "Modemden uzaklaş ya da modeme dokunup araya duvar koy. Bir tuğla duvar sayıyı 5 ile 10 arası düşürür; 10 düşmesi gücün onda dokuzunun gitmesidir. Modemi evin ortasına koymak çoğu kez en ucuz çözümdür.",
+    "en": "Move away from the router, or touch the router and put a wall between. A brick wall takes 5 to 10 off the number, and 10 less means that nine tenths of the power are gone. Putting the router in the middle of your home is often the cheapest cure."
+   },
+   "pins": [
+    [
+     "pico",
+     "3V3"
+    ]
+   ]
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "import network\nfrom machine import I2C, Pin\nfrom ssd1306 import SSD1306_I2C\nfrom time import sleep_ms\n\nREADINGS = 16\nLEVELS = (-85, -75, -67, -58, -50)   # dBm, her çubuk için sınır\n\nscreen = SSD1306_I2C(128, 64, I2C(0, sda=Pin(20), scl=Pin(21)))\nwifi = network.WLAN(network.STA_IF)\nwifi.active(True)\nwifi.connect('Coff-WiFi', 'coffcoff')\n\n\ndef mean_signal():\n    total = 0\n    for _ in range(READINGS):\n        total += wifi.status('rssi')\n        sleep_ms(60)\n    return round(total / READINGS)\n\n\ndef draw(dbm):\n    screen.fill(0)\n    screen.text('{} dBm'.format(dbm), 0, 0)\n    for i, limit in enumerate(LEVELS):\n        height = 10 + 9 * i\n        if dbm >= limit:\n            screen.fill_rect(8 + 24 * i, 64 - height, 16, height, 1)\n        else:\n            screen.hline(8 + 24 * i, 63, 16, 1)\n    screen.show()\n\n\nwhile True:\n    if wifi.isconnected():\n        dbm = mean_signal()\n        draw(dbm)\n        print(dbm)\n    else:\n        screen.fill(0)\n        screen.text('ag yok', 0, 0)\n        screen.show()\n        sleep_ms(300)\n",
+  "en": "import network\nfrom machine import I2C, Pin\nfrom ssd1306 import SSD1306_I2C\nfrom time import sleep_ms\n\nREADINGS = 16\nLEVELS = (-85, -75, -67, -58, -50)   # dBm, the limit for each bar\n\nscreen = SSD1306_I2C(128, 64, I2C(0, sda=Pin(20), scl=Pin(21)))\nwifi = network.WLAN(network.STA_IF)\nwifi.active(True)\nwifi.connect('Coff-WiFi', 'coffcoff')\n\n\ndef mean_signal():\n    total = 0\n    for _ in range(READINGS):\n        total += wifi.status('rssi')\n        sleep_ms(60)\n    return round(total / READINGS)\n\n\ndef draw(dbm):\n    screen.fill(0)\n    screen.text('{} dBm'.format(dbm), 0, 0)\n    for i, limit in enumerate(LEVELS):\n        height = 10 + 9 * i\n        if dbm >= limit:\n            screen.fill_rect(8 + 24 * i, 64 - height, 16, height, 1)\n        else:\n            screen.hline(8 + 24 * i, 63, 16, 1)\n    screen.show()\n\n\nwhile True:\n    if wifi.isconnected():\n        dbm = mean_signal()\n        draw(dbm)\n        print(dbm)\n    else:\n        screen.fill(0)\n        screen.text('no WiFi', 0, 0)\n        screen.show()\n        sleep_ms(300)\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Sinyal tam, sayfa yine de yavaş. Nasıl olur?",
+    "en": "The signal is full, yet pages are slow. How can that be?"
+   },
+   "answer": {
+    "tr": "Çubuklar yalnız kartla modem arasındaki telsizi gösterir. Modemden sonrası, yani internet hattı ve karşıdaki sunucu bu sayıda görünmez.",
+    "en": "The bars only show the radio between your board and the router. What comes after it, the internet line and the server at the other end, is not in this number."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 5,
+   "drawn": {
+    "oled": [
+     15,
+     40
+    ]
+   },
+   "said": "-5"
+  },
+  {
+   "hold": {
+    "router": {
+     "sense": {
+      "walls": 25
+     }
+    }
+   },
+   "run": 4,
+   "said": "-8",
+   "drawn": {
+    "oled": [
+     3,
+     8
+    ]
+   },
+   "changed": [
+    "oled"
+   ]
+  },
+  {
+   "hold": {
+    "router": {
+     "sense": {
+      "walls": 50
+     }
+    }
+   },
+   "run": 9,
+   "noted": [
+    "too far away",
+    "signal is too weak"
+   ],
+   "drawn": {
+    "oled": [
+     0.5,
+     3
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,663 @@
+{
+ "id": "three-sensors-one-hose",
+ "order": 1223,
+ "minutes": 40,
+ "topic": "sensors",
+ "level": "middle",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Üç sensör, bir hortum",
+  "en": "Three sensors, one hose"
+ },
+ "summary": {
+  "tr": "Üç saksıyı aynı pompa sular; program ortadaki ölçüme uyar, yerinden çıkan tek bir sensör rafı su altında bırakamaz.",
+  "en": "One pump waters three pots; the program follows the reading in the middle, so one sensor that fell out cannot flood the shelf."
+ },
+ "project": {
+  "format": 1,
+  "name": "Three sensors, one hose",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-830",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "nucleo",
+    "item": "stmicroelectronics/nucleo-f303k8",
+    "at": [
+     14.135,
+     0.055
+    ],
+    "rot": 90,
+    "feed": "computer"
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     61.63,
+     19.65
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 470
+    }
+   },
+   {
+    "uid": "warn",
+    "item": "generic/led-5mm",
+    "at": [
+     70.76,
+     4.17
+    ],
+    "rot": 0,
+    "props": {
+     "color": "yellow"
+    }
+   },
+   {
+    "uid": "soil1",
+    "item": "dfrobot/sen0193",
+    "at": [
+     19.05,
+     80.6
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "soil2",
+    "item": "dfrobot/sen0193",
+    "at": [
+     49.05,
+     80.6
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "soil3",
+    "item": "dfrobot/sen0193",
+    "at": [
+     79.05,
+     80.6
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "relay",
+    "item": "dfrobot/dfr0473",
+    "at": [
+     191.1,
+     10.9
+    ],
+    "rot": 180
+   },
+   {
+    "uid": "pump",
+    "item": "generic/mini-water-pump",
+    "at": [
+     287,
+     -33
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "battery",
+    "item": "generic/battery-aa-4",
+    "at": [
+     181.3,
+     81.59
+    ],
+    "rot": 270
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "a2"
+    ],
+    "to": [
+     "bb",
+     "L+2"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "a14"
+    ],
+    "to": [
+     "bb",
+     "L-12"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "j12"
+    ],
+    "to": [
+     "bb",
+     "R-10"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "L-25"
+    ],
+    "to": [
+     "bb",
+     "L-26"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "R-25"
+    ],
+    "to": [
+     "bb",
+     "R-26"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "L+25"
+    ],
+    "to": [
+     "bb",
+     "L+26"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "L+50"
+    ],
+    "to": [
+     "bb",
+     "R+50"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "a4"
+    ],
+    "to": [
+     "soil1",
+     "A"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "a5"
+    ],
+    "to": [
+     "soil2",
+     "A"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "a6"
+    ],
+    "to": [
+     "soil3",
+     "A"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "soil1",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "L+11"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "soil2",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "L+21"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "soil3",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "L+30"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "soil1",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "L-10"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "soil2",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "L-19"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "soil3",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "L-29"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "bb",
+     "i4"
+    ],
+    "to": [
+     "bb",
+     "i24"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w18",
+    "from": [
+     "bb",
+     "f29"
+    ],
+    "to": [
+     "bb",
+     "R-17"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w19",
+    "from": [
+     "bb",
+     "i7"
+    ],
+    "to": [
+     "relay",
+     "D"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w20",
+    "from": [
+     "relay",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "R+49"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w21",
+    "from": [
+     "relay",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "R-50"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w22",
+    "from": [
+     "battery",
+     "+"
+    ],
+    "to": [
+     "relay",
+     "COM"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w23",
+    "from": [
+     "relay",
+     "NO"
+    ],
+    "to": [
+     "pump",
+     "+"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w24",
+    "from": [
+     "battery",
+     "-"
+    ],
+    "to": [
+     "pump",
+     "-"
+    ],
+    "color": "black"
+   }
+  ],
+  "scene": {
+   "place": "shelf",
+   "jobs": {
+    "soil1": {
+     "uid": "soil1"
+    },
+    "soil2": {
+     "uid": "soil2"
+    },
+    "soil3": {
+     "uid": "soil3"
+    },
+    "lamp": null,
+    "red": {
+     "uid": "warn"
+    }
+   },
+   "day": 600
+  }
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Kime inanmalı?",
+    "en": "Which one to believe?"
+   },
+   "text": {
+    "tr": "En kurusuna uysan, toprağından çıkan bir sensör hep \"kuru\" der ve pompa hiç durmaz. En ıslağına uysan, su damlayan tek sensör bütün bitkileri susuz bırakır.",
+    "en": "If you follow the driest, a sensor that fell out of its pot says \"dry\" for ever and the pump never stops. If you follow the wettest, one sensor with a drop on it lets all plants dry out."
+   },
+   "pins": [
+    [
+     "soil1",
+     "A"
+    ],
+    [
+     "soil2",
+     "A"
+    ],
+    [
+     "soil3",
+     "A"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Ortalama da kanar",
+    "en": "The average is fooled too"
+   },
+   "text": {
+    "tr": "60, 60 ve 0 değerlerinin ortalaması 40'tır: tek bozuk sayı sonucu 20 aşağı çeker. Sıraya dizince ortada duran sayı ise yine 60'tır. Buna ortanca denir.",
+    "en": "The average of 60, 60 and 0 is 40: a single wrong number pulls it down by 20. Put them in order and the one in the middle is still 60. It is called the median."
+   },
+   "pins": [
+    [
+     "nucleo",
+     "A0"
+    ],
+    [
+     "nucleo",
+     "A1"
+    ],
+    [
+     "nucleo",
+     "A2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Yudum yudum sula",
+    "en": "Water in sips"
+   },
+   "text": {
+    "tr": "Pompa 1,5 saniye çalışır, sonra 4 saniye bekler. Su toprağa inmeden ölçersen hâlâ kuru görünür ve fazla verirsin.",
+    "en": "The pump runs for 1.5 seconds and then waits for 4. If you measure before the water has sunk in, the soil still looks dry and you give too much."
+   },
+   "pins": [
+    [
+     "relay",
+     "D"
+    ],
+    [
+     "relay",
+     "COM"
+    ],
+    [
+     "relay",
+     "NO"
+    ],
+    [
+     "pump",
+     "+"
+    ],
+    [
+     "pump",
+     "-"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Ayrı düşeni söyle",
+    "en": "Name the odd one out"
+   },
+   "text": {
+    "tr": "Bir sensör ortancadan 35'ten fazla ayrılırsa sarı ışık yanar ve numarası yazılır. Program çalışmaya devam eder ama bozuk sensör gizli kalmaz.",
+    "en": "When a sensor is more than 35 away from the median, the yellow light comes on and its number is printed. The program goes on working, but the bad sensor does not stay a secret."
+   },
+   "pins": [
+    [
+     "warn",
+     "A"
+    ],
+    [
+     "r1",
+     "1"
+    ],
+    [
+     "nucleo",
+     "D9"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "const int SOIL[] = {A0, A1, A2};\nconst int PUMP = D6, WARN = D9;\nconst int IN_AIR = 787, IN_WATER = 394;          // sensörün havada ve suda verdiği sayı\nconst int THIRSTY = 35, FAR_OFF = 35;            // %\nconst unsigned long SIP = 1500, SOAK = 4000;     // ms\n\nunsigned long pumpedAt = 0;\nint odd = 0;\n\nint median(int a, int b, int c) {\n  return max(min(a, b), min(max(a, b), c));\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(PUMP, OUTPUT);\n  pinMode(WARN, OUTPUT);\n}\n\nvoid loop() {\n  int wet[3];\n  for (int i = 0; i < 3; i++) {\n    int reading = analogRead(SOIL[i]);\n    wet[i] = constrain(map(reading, IN_AIR, IN_WATER, 0, 100), 0, 100);\n  }\n  int middle = median(wet[0], wet[1], wet[2]);\n\n  int found = 0;\n  for (int i = 0; i < 3; i++) if (abs(wet[i] - middle) > FAR_OFF) found = i + 1;\n  if (found != odd && found) {\n    Serial.print(\"Şu sensöre bak: \");\n    Serial.println(found);\n  }\n  odd = found;\n  digitalWrite(WARN, odd > 0);\n\n  if (middle < THIRSTY && millis() - pumpedAt > SOAK) {\n    Serial.print(\"Ortanca %\");\n    Serial.print(middle);\n    Serial.println(\": bir yudum su\");\n    digitalWrite(PUMP, HIGH);\n    delay(SIP);\n    digitalWrite(PUMP, LOW);\n    pumpedAt = millis();\n  }\n  delay(100);\n}\n",
+  "en": "const int SOIL[] = {A0, A1, A2};\nconst int PUMP = D6, WARN = D9;\nconst int IN_AIR = 787, IN_WATER = 394;          // what a sensor gives in air and in water\nconst int THIRSTY = 35, FAR_OFF = 35;            // %\nconst unsigned long SIP = 1500, SOAK = 4000;     // ms\n\nunsigned long pumpedAt = 0;\nint odd = 0;\n\nint median(int a, int b, int c) {\n  return max(min(a, b), min(max(a, b), c));\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(PUMP, OUTPUT);\n  pinMode(WARN, OUTPUT);\n}\n\nvoid loop() {\n  int wet[3];\n  for (int i = 0; i < 3; i++) {\n    int reading = analogRead(SOIL[i]);\n    wet[i] = constrain(map(reading, IN_AIR, IN_WATER, 0, 100), 0, 100);\n  }\n  int middle = median(wet[0], wet[1], wet[2]);\n\n  int found = 0;\n  for (int i = 0; i < 3; i++) if (abs(wet[i] - middle) > FAR_OFF) found = i + 1;\n  if (found != odd && found) {\n    Serial.print(\"Look at sensor \");\n    Serial.println(found);\n  }\n  odd = found;\n  digitalWrite(WARN, odd > 0);\n\n  if (middle < THIRSTY && millis() - pumpedAt > SOAK) {\n    Serial.print(\"Median \");\n    Serial.print(middle);\n    Serial.println(\"%: a sip of water\");\n    digitalWrite(PUMP, HIGH);\n    delay(SIP);\n    digitalWrite(PUMP, LOW);\n    pumpedAt = millis();\n  }\n  delay(100);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "İki sensör birden bozulursa?",
+    "en": "And if two sensors fail at once?"
+   },
+   "answer": {
+    "tr": "Ortanca o zaman bozuk bir sayı olur. İki arızaya dayanmak için beş sensör gerekir: çoğunluk her zaman sağlam kalmalıdır. Uçaklarda da bu yüzden aynı şeyi ölçen üç sensör vardır.",
+    "en": "Then the median is one of the wrong numbers. To stand two faults you need five sensors: the healthy ones must always be more. That is also why airliners carry three sensors for the same thing."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "soil1": {
+     "sense": {
+      "moisture": 60
+     }
+    },
+    "soil2": {
+     "sense": {
+      "moisture": 55
+     }
+    },
+    "soil3": {
+     "sense": {
+      "moisture": 65
+     }
+    }
+   },
+   "run": 4.5,
+   "pulled": {
+    "relay": false
+   },
+   "lit": {
+    "warn": false
+   },
+   "unsaid": "sip"
+  },
+  {
+   "hold": {
+    "soil1": {
+     "sense": {
+      "moisture": 0
+     }
+    }
+   },
+   "run": 1,
+   "said": "Look at sensor 1",
+   "pulled": {
+    "relay": false
+   },
+   "lit": {
+    "warn": true
+   },
+   "unsaid": "sip"
+  },
+  {
+   "hold": {
+    "soil1": {
+     "sense": {
+      "moisture": 20
+     }
+    },
+    "soil2": {
+     "sense": {
+      "moisture": 25
+     }
+    },
+    "soil3": {
+     "sense": {
+      "moisture": 22
+     }
+    }
+   },
+   "run": 0.6,
+   "said": "a sip of water",
+   "pulled": {
+    "relay": true
+   },
+   "lit": {
+    "warn": false
+   },
+   "milliamps": {
+    "pump.+": [
+     120,
+     260
+    ]
+   }
+  },
+  {
+   "hold": {},
+   "run": 2,
+   "pulled": {
+    "relay": false
+   },
+   "milliamps": {
+    "pump.+": [
+     -2,
+     2
+    ]
+   }
+  },
+  {
+   "hold": {
+    "soil3": {
+     "sense": {
+      "moisture": 100
+     }
+    }
+   },
+   "run": 4,
+   "said": [
+    "Look at sensor 3",
+    "a sip of water"
+   ],
+   "pulled": {
+    "relay": true
+   },
+   "lit": {
+    "warn": true
+   }
+  }
+ ]
+}

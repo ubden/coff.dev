@@ -1,0 +1,192 @@
+{
+ "id": "thermometer-you-can-hear",
+ "order": 1162,
+ "minutes": 20,
+ "topic": "sound",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Sesle okunan termometre",
+  "en": "A thermometer for your ears"
+ },
+ "summary": {
+  "tr": "A'ya bas ve say: kalın sesler onlukları, ince sesler birlikleri söyler. İki kalın, üç ince: 23 derece. Karanlıkta da, görmeden de okunur.",
+  "en": "Press A and count: deep beeps are the tens, high beeps the ones. Two deep and three high make 23 degrees. You can read it in the dark, or without seeing at all."
+ },
+ "project": {
+  "format": 1,
+  "name": "A thermometer for your ears",
+  "items": [
+   {
+    "uid": "board",
+    "item": "bbc/microbit-v2",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": []
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "A'ya bas ve say",
+    "en": "Press A and count"
+   },
+   "text": {
+    "tr": "Kablo gerekmez, hoparlör ve sıcaklık ölçer kartın üstündedir. Kalın sesleri say: onluklar. İnce sesleri say: birlikler.",
+    "en": "No wires are needed: the speaker and the thermometer are on the board. Count the deep beeps: the tens. Count the high beeps: the ones."
+   },
+   "pins": [
+    [
+     "board",
+     "P5"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Sıfırın sesi",
+    "en": "The sound of zero"
+   },
+   "text": {
+    "tr": "20 derecede birlik yoktur. Hiç ses çıkmasa bozuldu sanırdın, bu yüzden sıfır tek bir uzun sestir. Sıcaklığı 20 yap ve dinle.",
+    "en": "At 20 degrees there are no ones. If nothing sounded, you would think it is broken, so zero is one long tone. Set the temperature to 20 and listen."
+   }
+  },
+  {
+   "title": {
+    "tr": "Sıfırın altı",
+    "en": "Below zero"
+   },
+   "text": {
+    "tr": "Sıcaklığı eksiye indir: önce aşağı kayan bir ses duyarsın, sayı ondan sonra gelir. Eksi işaretinin sesi budur.",
+    "en": "Turn the temperature below zero: first you hear a sound that slides down, then the number. That is the minus sign for your ears."
+   }
+  },
+  {
+   "title": {
+    "tr": "Kart neyi ölçer?",
+    "en": "What does the board measure?"
+   },
+   "text": {
+    "tr": "Ölçer işlemcinin içindedir, işlemci de biraz ısınır. Gerçek kart odadan birkaç derece fazla gösterebilir. Odanın sıcaklığını bir termometreyle ölç, farkı programda çıkar.",
+    "en": "The sensor sits inside the processor, and the processor gets a little warm. A real board may show a few degrees more than the room. Measure the room with a thermometer and take the difference away in the program."
+   }
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "from microbit import *\nimport music\n\nDEEP = 262                         # Hz\nHIGH = 1047\n\n\ndef count_out(number, hertz):\n    if number == 0:\n        music.pitch(hertz, 900)    # uzun ses: sıfır\n    for i in range(number):\n        music.pitch(hertz, 150)\n        sleep(200)\n    sleep(500)\n\n\nwhile True:\n    if button_a.was_pressed():\n        degrees = temperature()\n        print(degrees)\n        if degrees < 0:            # inen ses: sıfırın altında\n            for hertz in range(900, 300, -50):\n                music.pitch(hertz, 30)\n            sleep(500)\n        count_out(abs(degrees) // 10, DEEP)\n        count_out(abs(degrees) % 10, HIGH)\n    sleep(50)\n",
+  "en": "from microbit import *\nimport music\n\nDEEP = 262                         # Hz\nHIGH = 1047\n\n\ndef count_out(number, hertz):\n    if number == 0:\n        music.pitch(hertz, 900)    # a long tone means none\n    for i in range(number):\n        music.pitch(hertz, 150)\n        sleep(200)\n    sleep(500)\n\n\nwhile True:\n    if button_a.was_pressed():\n        degrees = temperature()\n        print(degrees)\n        if degrees < 0:            # a falling sound: below zero\n            for hertz in range(900, 300, -50):\n                music.pitch(hertz, 30)\n            sleep(500)\n        count_out(abs(degrees) // 10, DEEP)\n        count_out(abs(degrees) % 10, HIGH)\n    sleep(50)\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Neden 23 kez bip demiyor?",
+    "en": "Why does it not simply beep 23 times?"
+   },
+   "answer": {
+    "tr": "23 bip sekiz saniye sürer ve saymayı kolayca şaşırırsın. Basamaklara bölünce 5 ses yeter. Rakamla yazarken de aynısını yaparız: 23 çizgi çekmez, bir 2 ve bir 3 yazarız.",
+    "en": "23 beeps take eight seconds, and it is easy to lose count. Split into digits, 5 beeps are enough. We do the same when we write: not 23 strokes, but a 2 and a 3."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "board": {
+     "sense": {
+      "celsius": 23
+     }
+    }
+   },
+   "run": 0.5,
+   "sounds": {
+    "board": false
+   }
+  },
+  {
+   "hold": {
+    "board": {
+     "pressed": [
+      "P5"
+     ],
+     "sense": {
+      "celsius": 23
+     }
+    }
+   },
+   "run": 0.15,
+   "said": "23",
+   "sounds": {
+    "board": [
+     255,
+     270
+    ]
+   }
+  },
+  {
+   "hold": {
+    "board": {
+     "sense": {
+      "celsius": 23
+     }
+    }
+   },
+   "run": 1.25,
+   "sounds": {
+    "board": [
+     1020,
+     1075
+    ]
+   }
+  },
+  {
+   "run": 2,
+   "sounds": {
+    "board": false
+   }
+  },
+  {
+   "hold": {
+    "board": {
+     "pressed": [
+      "P5"
+     ],
+     "sense": {
+      "celsius": -5
+     }
+    }
+   },
+   "run": 0.15,
+   "said": "-5"
+  },
+  {
+   "hold": {
+    "board": {
+     "sense": {
+      "celsius": -5
+     }
+    }
+   },
+   "run": 0.15,
+   "sounds": {
+    "board": [
+     300,
+     620
+    ]
+   }
+  },
+  {
+   "run": 0.95,
+   "sounds": {
+    "board": [
+     255,
+     270
+    ]
+   }
+  }
+ ]
+}

@@ -69,3 +69,10 @@ describe('a text that is too long for its list', () => {
     expect(() => trial('char f[5]; strcpy(f, "12345678901234567890"); Serial.println(f);')).toThrow('does not fit');
   });
 });
+
+describe('a name that is made in the brackets of a condition', () => {
+  it('is made anew in every round of a while', () => {
+    expect(says('while (int got = next()) { if (got == 4) continue; if (got == 2) break; Serial.println(got); }\nSerial.println(left);', 'int left = 6;\nint next() { return --left; }')).toEqual(['5', '3', '2']);
+    expect(says('int i = 3; while (bool more = i > 0) Serial.println(i-- + more);')).toEqual(['4', '3', '2']);
+  });
+});

@@ -124,6 +124,10 @@ describe('pins behind #', () => {
     const place = desk(UNO, { b: 'generic/push-button-6mm' }, [['board.D2', 'b.1'], ['board.GND', 'b.3']]);
     const text = 'void hit() {\n}\n\nvoid setup() {\n  attachInterrupt(|, hit, FALLING);\n}\n\nvoid loop() {\n}\n';
     expect(list(text, place).choose('2')).toContain('attachInterrupt(digitalPinToInterrupt(2)|, hit, FALLING);');
+    // A Mega writes INT without a number at its pins.
+    const large = list(text, desk('arduino/mega-2560-rev3', {}, []));
+    expect(large.find('18').group?.en).not.toBe('Not for this job');
+    expect(large.find('9').group?.en).toBe('Not for this job');
   });
 });
 

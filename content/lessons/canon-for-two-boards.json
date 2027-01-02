@@ -1,0 +1,193 @@
+{
+ "id": "canon-for-two-boards",
+ "order": 1179,
+ "minutes": 20,
+ "topic": "sound",
+ "level": "middle",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "İki kartla kanon",
+  "en": "A canon for two"
+ },
+ "summary": {
+  "tr": "İki kart aynı şarkıyı çalar, ama ikincisi sekiz vuruş geç başlar: tek bir ezgiden çok sesli müzik çıkar.",
+  "en": "Two boards play the same song, but the second starts eight beats later: one tune turns into harmony."
+ },
+ "project": {
+  "format": 1,
+  "name": "A canon for two",
+  "items": [
+   {
+    "uid": "board",
+    "item": "bbc/microbit-v2",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "two",
+    "item": "bbc/microbit-v2",
+    "at": [
+     65.6,
+     0
+    ],
+    "rot": 0,
+    "code": "from microbit import *\nimport music\nimport radio\n\nCALL = [\"c4:4\", \"d4:4\", \"e4:4\", \"c4:4\"]\nASLEEP = [\"e4:4\", \"f4:4\", \"g4:8\"]\nMORNING = [\"g4:2\", \"a4:2\", \"g4:2\", \"f4:2\", \"e4:4\", \"c4:4\"]\nDING_DONG = [\"c4:4\", \"g3:4\", \"c4:8\"]\nSONG = CALL * 2 + ASLEEP * 2 + MORNING * 2 + DING_DONG * 2\n\nradio.on()\nradio.config(group=7)\n\nwhile True:\n    if button_a.was_pressed():\n        radio.send(\"go\")\n        display.show(1)\n        music.play(SONG)\n        display.clear()\n    if radio.receive() == \"go\":\n        display.show(2)\n        sleep(8 * 500)  # eight beats\n        music.play(SONG)\n        display.clear()\n    sleep(5)\n",
+    "language": "python"
+   }
+  ],
+  "wires": []
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Şarkı bir listedir",
+    "en": "A song is a list"
+   },
+   "text": {
+    "tr": "\"c4:4\" do sesi demektir: c notanın adı, ilk 4 oktavı, ikinci 4 uzunluğu, yani bir vuruş. \"Tembel Çocuk\" ezgisinin her parçası iki kez söylenir; listede bunu * 2 yapar.",
+    "en": "\"c4:4\" is a C: the first 4 is the octave, the second 4 the length, which is one beat. In \"Frère Jacques\" each line is sung twice, and * 2 does the same to a list."
+   }
+  },
+  {
+   "title": {
+    "tr": "\"go\" mesajı",
+    "en": "The message \"go\""
+   },
+   "text": {
+    "tr": "Aynı programı iki karta yükle. A'ya bastığın kart hemen başlar ve radyoyla \"go\" yollar. Öteki 8 vuruş bekler: bir vuruş 500 milisaniye, toplam 4 saniye.",
+    "en": "Put the same program on both boards. The one whose A you press starts at once and sends \"go\" by radio. The other waits 8 beats: a beat is 500 milliseconds, so 4 seconds in all."
+   }
+  },
+  {
+   "title": {
+    "tr": "Neden güzel duyuluyor?",
+    "en": "Why does it sound good?"
+   },
+   "text": {
+    "tr": "İkinci kart \"c d e\" çalarken birincisi \"e f g\" çalar. Şarkı, bu sesler üst üste gelince uyumlu duyulsun diye böyle yazılmıştır. 8 yerine 7 yaz ve farkı dinle.",
+    "en": "While the second board plays \"c d e\", the first is at \"e f g\". The song is written so that these notes fit on top of each other. Write 7 instead of 8 and hear the difference."
+   }
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "from microbit import *\nimport music\nimport radio\n\nCALL = [\"c4:4\", \"d4:4\", \"e4:4\", \"c4:4\"]\nASLEEP = [\"e4:4\", \"f4:4\", \"g4:8\"]\nMORNING = [\"g4:2\", \"a4:2\", \"g4:2\", \"f4:2\", \"e4:4\", \"c4:4\"]\nDING_DONG = [\"c4:4\", \"g3:4\", \"c4:8\"]\nSONG = CALL * 2 + ASLEEP * 2 + MORNING * 2 + DING_DONG * 2\n\nradio.on()\nradio.config(group=7)\n\nwhile True:\n    if button_a.was_pressed():\n        radio.send(\"go\")\n        display.show(1)\n        music.play(SONG)\n        display.clear()\n    if radio.receive() == \"go\":\n        display.show(2)\n        sleep(8 * 500)  # sekiz vuruş\n        music.play(SONG)\n        display.clear()\n    sleep(5)\n",
+  "en": "from microbit import *\nimport music\nimport radio\n\nCALL = [\"c4:4\", \"d4:4\", \"e4:4\", \"c4:4\"]\nASLEEP = [\"e4:4\", \"f4:4\", \"g4:8\"]\nMORNING = [\"g4:2\", \"a4:2\", \"g4:2\", \"f4:2\", \"e4:4\", \"c4:4\"]\nDING_DONG = [\"c4:4\", \"g3:4\", \"c4:8\"]\nSONG = CALL * 2 + ASLEEP * 2 + MORNING * 2 + DING_DONG * 2\n\nradio.on()\nradio.config(group=7)\n\nwhile True:\n    if button_a.was_pressed():\n        radio.send(\"go\")\n        display.show(1)\n        music.play(SONG)\n        display.clear()\n    if radio.receive() == \"go\":\n        display.show(2)\n        sleep(8 * 500)  # eight beats\n        music.play(SONG)\n        display.clear()\n    sleep(5)\n"
+ },
+ "others": {
+  "two": "from microbit import *\nimport music\nimport radio\n\nCALL = [\"c4:4\", \"d4:4\", \"e4:4\", \"c4:4\"]\nASLEEP = [\"e4:4\", \"f4:4\", \"g4:8\"]\nMORNING = [\"g4:2\", \"a4:2\", \"g4:2\", \"f4:2\", \"e4:4\", \"c4:4\"]\nDING_DONG = [\"c4:4\", \"g3:4\", \"c4:8\"]\nSONG = CALL * 2 + ASLEEP * 2 + MORNING * 2 + DING_DONG * 2\n\nradio.on()\nradio.config(group=7)\n\nwhile True:\n    if button_a.was_pressed():\n        radio.send(\"go\")\n        display.show(1)\n        music.play(SONG)\n        display.clear()\n    if radio.receive() == \"go\":\n        display.show(2)\n        sleep(8 * 500)  # sekiz vuruş\n        music.play(SONG)\n        display.clear()\n    sleep(5)\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Üçüncü bir ses nasıl eklenir?",
+    "en": "How would you add a third voice?"
+   },
+   "answer": {
+    "tr": "Üçüncü karta aynı programı yükle, ama sleep satırına 16 * 500 yaz. Şarkı 32 vuruştur, bu yüzden dördüncü bir ses de 24 vuruş sonra girebilir.",
+    "en": "Put the same program on a third board, but write 16 * 500 into the line with sleep. The song has 32 beats, so a fourth voice can join after 24."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.3,
+   "sounds": {
+    "board": false,
+    "two": false
+   }
+  },
+  {
+   "hold": {
+    "board": {
+     "pressed": [
+      "P5"
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "board": {}
+   },
+   "run": 0.15,
+   "sounds": {
+    "board": [
+     258,
+     266
+    ],
+    "two": false
+   },
+   "shows": {
+    "board": "1",
+    "two": "2"
+   }
+  },
+  {
+   "run": 0.5,
+   "sounds": {
+    "board": [
+     290,
+     297
+    ],
+    "two": false
+   }
+  },
+  {
+   "run": 3.5,
+   "sounds": {
+    "board": [
+     326,
+     333
+    ],
+    "two": [
+     258,
+     266
+    ]
+   }
+  },
+  {
+   "run": 0.5,
+   "sounds": {
+    "board": [
+     345,
+     353
+    ],
+    "two": [
+     290,
+     297
+    ]
+   }
+  },
+  {
+   "run": 0.5,
+   "sounds": {
+    "board": [
+     388,
+     396
+    ],
+    "two": [
+     326,
+     333
+    ]
+   }
+  },
+  {
+   "run": 11.3,
+   "sounds": {
+    "board": false
+   }
+  },
+  {
+   "run": 4.2,
+   "sounds": {
+    "board": false,
+    "two": false
+   }
+  }
+ ]
+}

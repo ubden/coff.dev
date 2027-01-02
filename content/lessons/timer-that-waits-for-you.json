@@ -1,0 +1,147 @@
+{
+ "id": "timer-that-waits-for-you",
+ "order": 1174,
+ "minutes": 15,
+ "topic": "sensors",
+ "level": "first",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Yalnız fırçalarken sayan saat",
+  "en": "A timer that waits for you"
+ },
+ "summary": {
+  "tr": "Fırçana bağlı kart yalnız fırçalarken sayar: durursan süre de durur, iki dakika gerçekten iki dakika olur.",
+  "en": "Strapped to your toothbrush, the board only counts while you brush: stop, and the time stops as well."
+ },
+ "project": {
+  "format": 1,
+  "name": "A timer that waits for you",
+  "items": [
+   {
+    "uid": "board",
+    "item": "bbc/microbit-v2",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": []
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Hareket var mı?",
+    "en": "Is it moving?"
+   },
+   "text": {
+    "tr": "Duran bir kart hep yerçekimini duyar: 1000 civarında bir sayı. Fırçalarken sayı hızla inip çıkar. moving() 0,2 saniye boyunca bakar; en büyükle en küçüğün farkı 300'ü geçerse fırçalıyorsundur.",
+    "en": "A board at rest always feels gravity: a number of about 1000. While you brush, the number jumps up and down. moving() looks for 0.2 seconds; if the largest and the smallest are more than 300 apart, you are brushing."
+   }
+  },
+  {
+   "title": {
+    "tr": "25 ışık, iki dakika",
+    "en": "25 lights, two minutes"
+   },
+   "text": {
+    "tr": "Diş hekimleri iki dakika önerir. 120 saniye 25 ışığa bölününce ışık başına 4,8 saniye düşer. Her 30 saniyede kısa bir bip gelir: ağzının öbür çeyreğine geç.",
+    "en": "Dentists recommend two minutes. 120 seconds shared by 25 lights make 4.8 seconds for each. Every 30 seconds there is a short beep: go on with the next quarter of your mouth."
+   }
+  },
+  {
+   "title": {
+    "tr": "Fırçaya bağla",
+    "en": "Strap it to the brush"
+   },
+   "text": {
+    "tr": "Kartı ve pil kutusunu fırçanın sapının ucuna lastikle bağla ve küçük bir kilitli poşete koy: su, kartı bozar. Burada, simülatörde kartın sallanma ayarını aç.",
+    "en": "Strap the board and its battery box to the far end of the handle and put them in a small zip bag, because water damages the board. Here in the simulator turn up how much the board is shaken."
+   }
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "from microbit import *\nimport music\n\nGOAL = 120000  # milisaniye\nQUARTER = 30000\n\n\ndef moving():\n    values = []\n    for _ in range(10):\n        values.append(accelerometer.get_strength())\n        sleep(20)\n    return max(values) - min(values) > 300\n\n\nbrushed = 0\n\nwhile True:\n    if moving():\n        brushed += 200\n        for light in range(25 * brushed // GOAL):\n            display.set_pixel(light % 5, light // 5, 7)\n        if brushed == GOAL:\n            music.play(music.ENTERTAINER)\n            display.clear()\n            brushed = 0\n        elif brushed % QUARTER == 0:\n            music.pitch(880, 150)\n",
+  "en": "from microbit import *\nimport music\n\nGOAL = 120000  # milliseconds\nQUARTER = 30000\n\n\ndef moving():\n    values = []\n    for _ in range(10):\n        values.append(accelerometer.get_strength())\n        sleep(20)\n    return max(values) - min(values) > 300\n\n\nbrushed = 0\n\nwhile True:\n    if moving():\n        brushed += 200\n        for light in range(25 * brushed // GOAL):\n            display.set_pixel(light % 5, light // 5, 7)\n        if brushed == GOAL:\n            music.play(music.ENTERTAINER)\n            display.clear()\n            brushed = 0\n        elif brushed % QUARTER == 0:\n            music.pitch(880, 150)\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Süreyi neden running_time() ile ölçmedik?",
+    "en": "Why did we not measure the time with running_time()?"
+   },
+   "answer": {
+    "tr": "running_time kart açıldığından beri geçen süreyi verir, fırça lavaboda dururken de ilerler. Bu programda süre yalnız hareket olunca 200 milisaniye artar; duruş kendiliğinden sayılmaz.",
+    "en": "running_time tells how long the board has been on, and it goes on while the brush lies on the sink. Here the time grows by 200 milliseconds only when there is movement, so a rest is not counted."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "board": {
+     "sense": {
+      "shaking": 0
+     }
+    }
+   },
+   "run": 2,
+   "lit": {
+    "board.0,0": false
+   }
+  },
+  {
+   "hold": {
+    "board": {
+     "sense": {
+      "shaking": 1
+     }
+    }
+   },
+   "run": 4.5,
+   "lit": {
+    "board.0,0": false
+   }
+  },
+  {
+   "run": 0.8,
+   "lit": {
+    "board.0,0": true,
+    "board.0,1": false
+   }
+  },
+  {
+   "hold": {
+    "board": {
+     "sense": {
+      "shaking": 0
+     }
+    }
+   },
+   "run": 6,
+   "lit": {
+    "board.0,0": true,
+    "board.0,1": false
+   }
+  },
+  {
+   "hold": {
+    "board": {
+     "sense": {
+      "shaking": 1
+     }
+    }
+   },
+   "run": 4.8,
+   "lit": {
+    "board.0,1": true,
+    "board.0,2": false
+   },
+   "sounds": {
+    "board": false
+   }
+  }
+ ]
+}

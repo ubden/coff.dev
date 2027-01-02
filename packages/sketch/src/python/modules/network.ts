@@ -122,7 +122,7 @@ function connect(m: Runner, w: Wlan, name: Value, key: Value): Value {
 }
 
 /** How strong a network comes in. It is never the same twice. */
-const strength = (m: Runner, point: AccessPoint): number => Math.round(netOf(m).signal(host(m), point) + (m.world.chance() - 0.5) * 6);
+const strength = (m: Runner, point: AccessPoint): number => Math.round(netOf(m).told(host(m), point) + (m.world.chance() - 0.5) * 6);
 
 function status(m: Runner, w: Wlan, what: Value): Value {
   const family = familyOf(m);

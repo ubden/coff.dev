@@ -28,6 +28,8 @@ const lessons = readdirSync(resolve(root, 'content/lessons')).flatMap((file) => 
 /** What a person is told for these lessons, and rightly so: pins that are worked out from other numbers or stand in a list, a blue LED at 3.3 V, a display that pulls a line up to 5 V, a joystick that gives 5 V, a second board that talks with 5 V, registers of another chip. */
 const TOLD: Record<string, { left?: number[]; fresh?: string[]; problem?: string }> = {
   'binary-counter': { left: [5, 11], fresh: ['led-dim'] },
+  'guitar-string-made-of-chance': { left: [1], problem: 'I2S.h' },
+  'two-claps-not-a-word': { left: [1], problem: 'PDM.h' },
   'breathing-light': { fresh: ['led-dim'] },
   'lcd-uptime': { fresh: ['bus-volts'] },
   'alarm-clock': { fresh: ['too-many-volts', 'bus-volts'] },

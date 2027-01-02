@@ -1,0 +1,286 @@
+{
+ "id": "two-claps-not-a-word",
+ "order": 1156,
+ "minutes": 30,
+ "topic": "sound",
+ "level": "middle",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Konuşmaya kanmayan lamba",
+  "en": "The lamp that ignores talking"
+ },
+ "summary": {
+  "tr": "İki kez el çırpınca lamba yanar, konuşunca yanmaz: program sesin yüksekliğine bakmakla kalmaz, ne kadar sürdüğünü de ölçer.",
+  "en": "Clap twice and the lamp goes on; talk and nothing happens, because the program looks not only at how loud a sound is but also at how short."
+ },
+ "project": {
+  "format": 1,
+  "name": "The lamp that ignores talking",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "nano",
+    "item": "arduino/nano-rp2040-connect",
+    "at": [
+     20.945,
+     3.555
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     57.91,
+     22.04
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 470
+    }
+   },
+   {
+    "uid": "lamp",
+    "item": "generic/led-5mm",
+    "at": [
+     67.04,
+     6.56
+    ],
+    "rot": 0,
+    "props": {
+     "color": "yellow"
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "i14"
+    ],
+    "to": [
+     "bb",
+     "i22"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "f27"
+    ],
+    "to": [
+     "bb",
+     "e27"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "a27"
+    ],
+    "to": [
+     "bb",
+     "L-22"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "a17"
+    ],
+    "to": [
+     "bb",
+     "L-14"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Yalnız bir lamba",
+    "en": "Just one lamp"
+   },
+   "text": {
+    "tr": "Mikrofon bu kartın üstündedir, ona tel gerekmez. D2'den 470 Ω üzerinden LED'e, oradan GND'ye git. Akım (3,3 - 2) / 470 = 3 mA olur; bu kartın pini en çok 4 mA vermek ister.",
+    "en": "The microphone is on the board and needs no wires. Go from D2 through 470 Ω to the LED and on to GND. The current is (3.3 - 2) / 470 = 3 mA; a pin of this board should give no more than 4 mA."
+   },
+   "pins": [
+    [
+     "nano",
+     "D2"
+    ],
+    [
+     "r1",
+     "1"
+    ],
+    [
+     "lamp",
+     "K"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "İki kez çırp",
+    "en": "Clap twice"
+   },
+   "text": {
+    "tr": "Ellerini yarım saniye arayla iki kez çırp: lamba yanar. Yine çırp: söner. Şimdi yüksek sesle konuş. Seri monitör \"Çırpma değil\" der ve lamba yerinden oynamaz.",
+    "en": "Clap your hands twice, half a second apart, and the lamp goes on. Clap again and it goes off. Now talk loudly. The serial monitor says \"Not a clap\" and the lamp stays as it is."
+   }
+  },
+  {
+   "title": {
+    "tr": "Kısa mı, uzun mu?",
+    "en": "Short or long?"
+   },
+   "text": {
+    "tr": "Çırpma saniyenin yirmide biri kadar sürer, bir hece bunun üç dört katı. Program sesin başladığı anı began'a yazar. 50 ms sessizlik olunca sesi bitmiş sayar ve uzunluğuna bakar: 120 ms'den kısaysa çırpmadır.",
+    "en": "A clap lasts about a twentieth of a second, a syllable three or four times as long. The program notes in began when the sound started. After 50 ms of silence it counts as over, and its length decides: less than 120 ms is a clap."
+   }
+  },
+  {
+   "title": {
+    "tr": "Mikrofon haber verir",
+    "en": "The microphone reports"
+   },
+   "text": {
+    "tr": "heard() işlevini sen çağırmazsın. Mikrofon 256 sayı biriktirince kendisi çağırır, saniyede 62 kez. O yalnız en büyük sayıyı bırakır; loop da istediği an ona bakar.",
+    "en": "You never call heard() yourself. The microphone does it whenever 256 numbers are ready, 62 times a second. It only leaves the largest of them behind, and loop looks at it whenever it likes."
+   }
+  }
+ ],
+ "code": {
+  "tr": "#include <PDM.h>\n\nconst int LAMP = 2;\nconst int LOUD = 1000;                      // en büyük sayı 32767\nconst unsigned long SHORT = 120;            // ms\nconst unsigned long PAIR = 700;             // iki çırpmanın arası en çok, ms\n\nshort samples[256];\nvolatile int peak = 0;\n\nvoid heard() {                              // saniyede 62 kez çağrılır\n  int bytes = PDM.available();\n  PDM.read(samples, bytes);\n  int highest = 0;\n  for (int i = 0; i < bytes / 2; i++) highest = max(highest, abs(samples[i]));\n  peak = highest;\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(LAMP, OUTPUT);\n  PDM.onReceive(heard);\n  PDM.begin(1, 16000);\n}\n\nvoid loop() {\n  static bool hearing = false, on = false;\n  static unsigned long began = 0, last = 0, clapped = 0;\n  unsigned long now = millis();\n\n  if (peak > LOUD) {\n    if (!hearing) began = now;\n    hearing = true;\n    last = now;\n  } else if (hearing && now - last > 50) {  // ses bitti\n    hearing = false;\n    unsigned long length = last - began;\n    if (length > SHORT) {\n      Serial.print(\"Çırpma değil, ms: \");\n      Serial.println(length);\n      clapped = 0;\n    } else if (clapped && now - clapped < PAIR) {\n      on = !on;\n      digitalWrite(LAMP, on);\n      Serial.println(\"İki çırpma\");\n      clapped = 0;\n    } else {\n      clapped = now;\n    }\n  }\n}\n",
+  "en": "#include <PDM.h>\n\nconst int LAMP = 2;\nconst int LOUD = 1000;                      // 32767 is the largest\nconst unsigned long SHORT = 120;            // ms\nconst unsigned long PAIR = 700;             // longest time between two claps, ms\n\nshort samples[256];\nvolatile int peak = 0;\n\nvoid heard() {                              // called 62 times a second\n  int bytes = PDM.available();\n  PDM.read(samples, bytes);\n  int highest = 0;\n  for (int i = 0; i < bytes / 2; i++) highest = max(highest, abs(samples[i]));\n  peak = highest;\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(LAMP, OUTPUT);\n  PDM.onReceive(heard);\n  PDM.begin(1, 16000);\n}\n\nvoid loop() {\n  static bool hearing = false, on = false;\n  static unsigned long began = 0, last = 0, clapped = 0;\n  unsigned long now = millis();\n\n  if (peak > LOUD) {\n    if (!hearing) began = now;\n    hearing = true;\n    last = now;\n  } else if (hearing && now - last > 50) {  // the sound is over\n    hearing = false;\n    unsigned long length = last - began;\n    if (length > SHORT) {\n      Serial.print(\"Not a clap, ms: \");\n      Serial.println(length);\n      clapped = 0;\n    } else if (clapped && now - clapped < PAIR) {\n      on = !on;\n      digitalWrite(LAMP, on);\n      Serial.println(\"Two claps\");\n      clapped = 0;\n    } else {\n      clapped = now;\n    }\n  }\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Neden bir değil, iki çırpma?",
+    "en": "Why two claps and not one?"
+   },
+   "answer": {
+    "tr": "Yere düşen bir kitap ya da çarpan bir kapı da kısa ve gürdür. Ama ikisinin yarım saniye arayla gelmesi pek olmaz.",
+    "en": "A book that falls or a door that slams is short and loud too. But two of them half a second apart are rare."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.5,
+   "lit": {
+    "lamp": false
+   }
+  },
+  {
+   "hold": {
+    "nano": {
+     "sense": {
+      "loudness": 80
+     }
+    }
+   },
+   "run": 0.05
+  },
+  {
+   "hold": {
+    "nano": {
+     "sense": {
+      "loudness": 20
+     }
+    }
+   },
+   "run": 0.3,
+   "lit": {
+    "lamp": false
+   }
+  },
+  {
+   "hold": {
+    "nano": {
+     "sense": {
+      "loudness": 80
+     }
+    }
+   },
+   "run": 0.05
+  },
+  {
+   "hold": {
+    "nano": {
+     "sense": {
+      "loudness": 20
+     }
+    }
+   },
+   "run": 0.3,
+   "said": "Two claps",
+   "lit": {
+    "lamp": true
+   }
+  },
+  {
+   "hold": {
+    "nano": {
+     "sense": {
+      "loudness": 80
+     }
+    }
+   },
+   "run": 0.3
+  },
+  {
+   "hold": {
+    "nano": {
+     "sense": {
+      "loudness": 20
+     }
+    }
+   },
+   "run": 0.15,
+   "said": "Not a clap"
+  },
+  {
+   "hold": {
+    "nano": {
+     "sense": {
+      "loudness": 80
+     }
+    }
+   },
+   "run": 0.3
+  },
+  {
+   "hold": {
+    "nano": {
+     "sense": {
+      "loudness": 20
+     }
+    }
+   },
+   "run": 0.3,
+   "unsaid": "Two claps",
+   "lit": {
+    "lamp": true
+   }
+  }
+ ]
+}

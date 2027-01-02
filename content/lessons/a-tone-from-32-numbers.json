@@ -1,0 +1,296 @@
+{
+ "id": "a-tone-from-32-numbers",
+ "order": 1140,
+ "minutes": 25,
+ "topic": "sound",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "32 sayıdan bir ses",
+  "en": "A tone made of 32 numbers"
+ },
+ "summary": {
+  "tr": "Bir sesin art arda çalınan sayılar olduğunu gör: 32 sayı bir dalga eder, düğmeye basınca her ikinci sayı atlanır ve ses iki kat tizleşir.",
+  "en": "See that a sound is a row of numbers: 32 of them make one wave, and while you hold the button every second one is skipped and the tone is twice as high."
+ },
+ "project": {
+  "format": 1,
+  "name": "A tone made of 32 numbers",
+  "items": [
+   {
+    "uid": "esp",
+    "item": "espressif/esp32-devkitc-v4",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "amp",
+    "item": "adafruit/max98357a-breakout",
+    "at": [
+     -52.415,
+     25.675
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "speaker",
+    "item": "generic/speaker-8ohm",
+    "at": [
+     -111.05,
+     14.2
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "battery",
+    "item": "generic/battery-aaa-3",
+    "at": [
+     -106.475,
+     -23.69
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "battery",
+     "+"
+    ],
+    "to": [
+     "amp",
+     "Vin"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "battery",
+     "-"
+    ],
+    "to": [
+     "amp",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "esp",
+     "GND1"
+    ],
+    "to": [
+     "amp",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "esp",
+     "GPIO25"
+    ],
+    "to": [
+     "amp",
+     "LRC"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "esp",
+     "GPIO26"
+    ],
+    "to": [
+     "amp",
+     "BCLK"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "esp",
+     "GPIO27"
+    ],
+    "to": [
+     "amp",
+     "DIN"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "amp",
+     "SPK+"
+    ],
+    "to": [
+     "speaker",
+     "+"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "amp",
+     "SPK-"
+    ],
+    "to": [
+     "speaker",
+     "-"
+    ],
+    "color": "purple"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Üç telden sayı gider",
+    "en": "Numbers travel over three wires"
+   },
+   "text": {
+    "tr": "Yükselteç kartı sayıları üç telden alır: BCLK her bitte bir vurur, LRC sıranın hangi kulakta olduğunu söyler, DIN sayıyı taşır. Bu yola I2S denir. Kart her sayıyı bir gerilime çevirir ve hoparlörü sürecek kadar güçlendirir.",
+    "en": "The amplifier gets its numbers over three wires: BCLK ticks once for every bit, LRC says which ear comes next and DIN carries the number. This is called I2S. The board turns each number into a voltage that is strong enough for a speaker."
+   },
+   "pins": [
+    [
+     "amp",
+     "LRC"
+    ],
+    [
+     "amp",
+     "BCLK"
+    ],
+    [
+     "amp",
+     "DIN"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Yükseltecin kendi pili",
+    "en": "Batteries for the amplifier"
+   },
+   "text": {
+    "tr": "Yükselteç en yüksek seste bir an 650 mA çekebilir, kartın 5V pini ise en çok 500 mA verir. Bu yüzden onu üç pil besler. Pilin eksisi kartın GND'sine de bağlanır; ortak GND olmazsa yükselteç sayıları okuyamaz.",
+    "en": "At full loudness the amplifier can draw 650 mA for a moment, but the 5V pin of the board gives 500 mA at most. So three batteries feed it. Their minus also goes to GND of the board: without a common GND the amplifier cannot read the numbers."
+   },
+   "pins": [
+    [
+     "amp",
+     "Vin"
+    ],
+    [
+     "amp",
+     "GND"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Bir dalga, 32 sayı",
+    "en": "One wave, 32 numbers"
+   },
+   "text": {
+    "tr": "sin, 0'dan 8000'e çıkan, -8000'e inen ve yine 0'a dönen 32 sayı hesaplar. Bunlara örnek denir. Saniyede 16000 örnek çalınır: 16000 / 32 = 500 dalga. Duyduğun ses 500 Hz'dir.",
+    "en": "sin works out 32 numbers that climb from 0 to 8000, fall to -8000 and come back to 0. They are called samples. 16000 samples are played in a second: 16000 / 32 = 500 waves. What you hear is a tone of 500 Hz."
+   }
+  },
+  {
+   "title": {
+    "tr": "BOOT'a bas",
+    "en": "Hold the BOOT button"
+   },
+   "text": {
+    "tr": "Basılıyken program her ikinci örneği alır. Dalga 16 örnekte biter, saniyeye 1000 dalga sığar ve ses iki kat tizleşir. Müzikçiler buna bir oktav der.",
+    "en": "While you hold it, the program takes every second sample. A wave is over after 16 samples, 1000 waves fit into a second and the tone is twice as high. Musicians call that step an octave."
+   }
+  },
+  {
+   "title": {
+    "tr": "Önce kısık sesle",
+    "en": "Start quietly"
+   },
+   "text": {
+    "tr": "Bir örnek en çok 32767 olabilir. LOUD 8000 iken hoparlöre yaklaşık 0,1 W gider; bu odada rahatça duyulur. Sesi yavaş yavaş aç ve çalan hoparlörü kulağına dayama.",
+    "en": "A sample can be 32767 at most. With LOUD at 8000 the speaker gets about 0.1 W, which is easy to hear in a room. Turn it up in small steps and never hold a playing speaker to your ear."
+   }
+  }
+ ],
+ "code": {
+  "tr": "#include <ESP_I2S.h>\n\nconst int RATE = 16000;                // saniyede çalınan örnek\nconst int COUNT = 32;                  // bir dalgadaki örnek\nconst int LOUD = 8000;                 // en çok 32767\nconst int BUTTON = 0;                  // karttaki BOOT düğmesi\n\nI2SClass sound;\nint16_t wave[COUNT];\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(BUTTON, INPUT_PULLUP);\n  for (int i = 0; i < COUNT; i++) {\n    wave[i] = LOUD * sin(2 * PI * i / COUNT);\n    Serial.println(wave[i]);\n  }\n  sound.setPins(26, 25, 27);           // BCLK, LRC, DIN\n  sound.begin(I2S_MODE_STD, RATE, I2S_DATA_BIT_WIDTH_16BIT, I2S_SLOT_MODE_MONO);\n}\n\nvoid loop() {\n  int step = digitalRead(BUTTON) == LOW ? 2 : 1;\n  int16_t piece[COUNT];\n  for (int i = 0; i < COUNT; i++) piece[i] = wave[i * step % COUNT];\n  sound.write((uint8_t *)piece, sizeof(piece));\n}\n",
+  "en": "#include <ESP_I2S.h>\n\nconst int RATE = 16000;                // samples played in a second\nconst int COUNT = 32;                  // samples in one wave\nconst int LOUD = 8000;                 // 32767 at most\nconst int BUTTON = 0;                  // the BOOT button on the board\n\nI2SClass sound;\nint16_t wave[COUNT];\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(BUTTON, INPUT_PULLUP);\n  for (int i = 0; i < COUNT; i++) {\n    wave[i] = LOUD * sin(2 * PI * i / COUNT);\n    Serial.println(wave[i]);\n  }\n  sound.setPins(26, 25, 27);           // BCLK, LRC, DIN\n  sound.begin(I2S_MODE_STD, RATE, I2S_DATA_BIT_WIDTH_16BIT, I2S_SLOT_MODE_MONO);\n}\n\nvoid loop() {\n  int step = digitalRead(BUTTON) == LOW ? 2 : 1;\n  int16_t piece[COUNT];\n  for (int i = 0; i < COUNT; i++) piece[i] = wave[i * step % COUNT];\n  sound.write((uint8_t *)piece, sizeof(piece));\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "250 Hz'lik pes bir ses için hangi sayıyı değiştirirsin?",
+    "en": "Which number do you change for a low tone of 250 Hz?"
+   },
+   "answer": {
+    "tr": "COUNT'u 64 yap. Dalga o zaman iki kat uzun sürer: 16000 / 64 = 250.",
+    "en": "Make COUNT 64. One wave then takes twice as long: 16000 / 64 = 250."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.4,
+   "said": [
+    "8000",
+    "-8000"
+   ],
+   "sounds": {
+    "speaker": [
+     490,
+     510
+    ]
+   },
+   "milliamps": {
+    "amp.Vin": [
+     18,
+     35
+    ]
+   }
+  },
+  {
+   "hold": {
+    "esp": {
+     "pressed": [
+      "GPIO0"
+     ]
+    }
+   },
+   "run": 0.3,
+   "sounds": {
+    "speaker": [
+     980,
+     1020
+    ]
+   }
+  },
+  {
+   "hold": {
+    "esp": {}
+   },
+   "run": 0.3,
+   "sounds": {
+    "speaker": [
+     490,
+     510
+    ]
+   }
+  }
+ ]
+}

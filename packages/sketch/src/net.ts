@@ -211,6 +211,13 @@ export class Net {
     const metres = mine ? (Math.hypot(mine[0] - point.at[0], mine[1] - point.at[1]) / 100) * point.wish.metres : 2;
     return signalAt(channel, metres, point.walls);
   }
+  private readonly heard = new WeakMap<Host, number>();
+  /** The same as a chip tells it. Of a router that has just lost its power it still knows the last number, until it notices. */
+  told(host: Host, point: AccessPoint): number {
+    const now = this.signal(host, point);
+    if (now > -Infinity) this.heard.set(host, now);
+    return now > -Infinity ? now : (this.heard.get(host) ?? HEARS);
+  }
   /** The channel on which the two can talk. Undefined when one of them does not know the band of the other. */
   channelFor(host: Host, point: AccessPoint): number | undefined {
     if (!(point instanceof Router) || point.wish.bands.includes('2.4')) return point.channel;

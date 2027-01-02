@@ -1,0 +1,251 @@
+{
+ "id": "how-fast-is-the-toy-car",
+ "order": 1192,
+ "minutes": 30,
+ "topic": "sensors",
+ "level": "middle",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Oyuncak araba kaçla gidiyor?",
+  "en": "How fast is the toy car?"
+ },
+ "summary": {
+  "tr": "Yoldaki iki mıknatıslı anahtar arabanın geçişini duyar; 20 santimetreyi kaç saniyede aldığından hızı çıkar.",
+  "en": "Two magnet switches in the track feel the car go by; the time it needs for 20 centimetres gives its speed."
+ },
+ "project": {
+  "format": 1,
+  "name": "How fast is the toy car?",
+  "items": [
+   {
+    "uid": "board",
+    "item": "bbc/microbit-v2",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "first",
+    "item": "generic/reed-switch",
+    "at": [
+     -18.66,
+     76
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "second",
+    "item": "generic/reed-switch",
+    "at": [
+     49.34,
+     76
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "first",
+     "1"
+    ],
+    "to": [
+     "board",
+     "P1"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "second",
+     "1"
+    ],
+    "to": [
+     "board",
+     "P2"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "first",
+     "2"
+    ],
+    "to": [
+     "board",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "second",
+     "2"
+    ],
+    "to": [
+     "board",
+     "GND"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Mıknatısı duyan cam",
+    "en": "Glass that feels a magnet"
+   },
+   "text": {
+    "tr": "Reed anahtarın cam borusunda iki ince demir dil vardır; mıknatıs yaklaşınca birbirine değerler. Arabanın altına küçük bir mıknatıs bantla, iki anahtarı yolun altına tam 20 cm arayla koy.",
+    "en": "Inside the glass of a reed switch are two thin iron tongues that touch when a magnet comes near. Tape a small magnet under the car and put the two switches under the track, exactly 20 cm apart."
+   },
+   "pins": [
+    [
+     "first",
+     "1"
+    ],
+    [
+     "first",
+     "2"
+    ],
+    [
+     "second",
+     "1"
+    ],
+    [
+     "second",
+     "2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Açıkken 1, kapalıyken 0",
+    "en": "1 when open, 0 when closed"
+   },
+   "text": {
+    "tr": "PULL_UP kartın içindeki dirençle pini 3,3 V'a çeker. Anahtar kapanınca pin GND'ye bağlanır ve 0 okunur. Ayrı bir direnç gerekmez, akım 0,3 mA'den azdır.",
+    "en": "PULL_UP holds the pin at 3.3 V with a resistor inside the board. When the switch closes, the pin is joined to GND and reads 0. You need no resistor of your own, and the current is less than 0.3 mA."
+   },
+   "pins": [
+    [
+     "board",
+     "P1"
+    ],
+    [
+     "board",
+     "P2"
+    ],
+    [
+     "board",
+     "GND"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Hızı hesapla",
+    "en": "Work out the speed"
+   },
+   "text": {
+    "tr": "Hız = yol / süre. 20 cm yarım saniye sürerse 0,4 metre/saniye, yani saatte 1,4 km. Araba gerçeğinin 64'te biriyse aynı görüntü gerçek arabada 92 km/saat olurdu: ışıklarda bu sayı geçer.",
+    "en": "Speed = way / time. If 20 cm take half a second, that is 0.4 metres a second or 1.4 km an hour. If the car is 64 times smaller than a real one, the same scene in full size would be 92 km an hour: that is the number on the lights."
+   }
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "from microbit import *\n\nWAY = 0.20  # metre\nSCALE = 64\n\npin1.set_pull(pin1.PULL_UP)\npin2.set_pull(pin2.PULL_UP)\n\nwhile True:\n    display.show(Image.ARROW_E)\n    while pin1.read_digital() == 1:\n        pass\n    start = running_time()\n    display.show(Image.CLOCK3)\n\n    while pin2.read_digital() == 1 and running_time() - start < 5000:\n        pass\n    seconds = (running_time() - start) / 1000\n\n    if seconds < 5:\n        speed = WAY / seconds * 3.6  # 3,6 metre/saniyeyi km/saate çevirir\n        print(\"{:.2f} s, {:.1f} km/h, {:.0f} km/h\".format(seconds, speed, speed * SCALE))\n        display.scroll(round(speed * SCALE))\n    else:\n        display.show(Image.SAD)\n        sleep(1000)\n",
+  "en": "from microbit import *\n\nWAY = 0.20  # metres\nSCALE = 64\n\npin1.set_pull(pin1.PULL_UP)\npin2.set_pull(pin2.PULL_UP)\n\nwhile True:\n    display.show(Image.ARROW_E)\n    while pin1.read_digital() == 1:\n        pass\n    start = running_time()\n    display.show(Image.CLOCK3)\n\n    while pin2.read_digital() == 1 and running_time() - start < 5000:\n        pass\n    seconds = (running_time() - start) / 1000\n\n    if seconds < 5:\n        speed = WAY / seconds * 3.6  # 3.6 turns metres a second into km an hour\n        print(\"{:.2f} s, {:.1f} km/h, {:.0f} km/h\".format(seconds, speed, speed * SCALE))\n        display.scroll(round(speed * SCALE))\n    else:\n        display.show(Image.SAD)\n        sleep(1000)\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Anahtarları 2 cm arayla koysaydık ölçüm neden kötü olurdu?",
+    "en": "Why would it be a bad idea to put the switches only 2 cm apart?"
+   },
+   "answer": {
+    "tr": "Mıknatıs anahtarı hep aynı noktada kapatmaz, yarım santimetre oynayabilir. Bu 20 cm'de küçük bir hatadır, 2 cm'de ise dörtte bir. Uzun yol, küçük hata demektir.",
+    "en": "The magnet does not always close the switch at the same point; it may be half a centimetre off. In 20 cm that is a small error, in 2 cm it is a quarter. A long way means a small error."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.3,
+   "lit": {
+    "board.2,0": true
+   }
+  },
+  {
+   "hold": {
+    "first": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.05
+  },
+  {
+   "hold": {
+    "first": {}
+   },
+   "run": 0.45,
+   "lit": {
+    "board.2,0": false,
+    "board.2,3": true
+   }
+  },
+  {
+   "hold": {
+    "second": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.05,
+   "said": [
+    "0.50 s, 1.4 km/h, 92 km/h"
+   ]
+  },
+  {
+   "hold": {
+    "second": {}
+   },
+   "run": 2.5,
+   "lit": {
+    "board.2,0": true
+   }
+  },
+  {
+   "hold": {
+    "first": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.05
+  },
+  {
+   "hold": {
+    "first": {}
+   },
+   "run": 5.3,
+   "unsaid": "km/h",
+   "lit": {
+    "board.3,1": true,
+    "board.4,0": true
+   }
+  }
+ ]
+}

@@ -1,0 +1,446 @@
+{
+ "id": "baby-phone-by-radio",
+ "order": 1161,
+ "minutes": 45,
+ "topic": "sound",
+ "level": "advanced",
+ "added": "2027-01-02",
+ "title": {
+  "tr": "Bebek telsizi",
+  "en": "A baby phone of your own"
+ },
+ "summary": {
+  "tr": "Bebek odasındaki kart ağlama sesini internet ve modem olmadan salondaki hoparlöre taşır. Oda sessizse radyo da susar.",
+  "en": "The board in the nursery carries the crying to a speaker in the living room, without internet or a router. When the room is quiet, so is the radio."
+ },
+ "project": {
+  "format": 1,
+  "name": "A baby phone of your own",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-170",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "baby",
+    "item": "seeed/xiao-esp32s3",
+    "at": [
+     0.39,
+     4.96
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "mic",
+    "item": "generic/inmp441-module",
+    "at": [
+     28.55,
+     10.8
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "living",
+    "item": "wemos/s3-mini",
+    "at": [
+     79.7,
+     0.65
+    ],
+    "rot": 0,
+    "code": "#include <ESP_I2S.h>\n#include <WiFi.h>\n#include <esp_now.h>\n\nconst int PART = 240;\n\nI2SClass mouth;\nint16_t piece[PART];\nint16_t silence[PART] = {0};\nvolatile bool fresh = false;\nunsigned long last = 0;\n\nvoid received(const esp_now_recv_info_t *from, const uint8_t *data, int length) {\n  for (int i = 0; i < min(length, PART); i++) piece[i] = (int8_t)data[i] * 80;\n  fresh = true;\n}\n\nvoid setup() {\n  mouth.setPins(35, 36, 18);                // BCLK, LRC, DIN\n  mouth.begin(I2S_MODE_STD, 8000, I2S_DATA_BIT_WIDTH_16BIT, I2S_SLOT_MODE_MONO);\n  WiFi.mode(WIFI_STA);\n  esp_now_init();\n  esp_now_register_recv_cb(received);\n}\n\nvoid loop() {\n  if (!fresh) return;\n  fresh = false;\n  if (millis() - last > 200) mouth.write((uint8_t *)silence, sizeof(silence));   // some room for packets that are late\n  last = millis();\n  mouth.write((uint8_t *)piece, sizeof(piece));\n}\n"
+   },
+   {
+    "uid": "amp",
+    "item": "adafruit/max98357a-breakout",
+    "at": [
+     141.435,
+     10.275
+    ],
+    "rot": 90
+   },
+   {
+    "uid": "speaker",
+    "item": "generic/speaker-8ohm",
+    "at": [
+     187.85,
+     -1.2
+    ],
+    "rot": 90
+   },
+   {
+    "uid": "battery",
+    "item": "generic/battery-aaa-3",
+    "at": [
+     59.3,
+     46.95
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "i2"
+    ],
+    "to": [
+     "bb",
+     "i10"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "f10"
+    ],
+    "to": [
+     "bb",
+     "e10"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "b10"
+    ],
+    "to": [
+     "bb",
+     "b13"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "j10"
+    ],
+    "to": [
+     "bb",
+     "i13"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "j3"
+    ],
+    "to": [
+     "bb",
+     "j14"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "a2"
+    ],
+    "to": [
+     "bb",
+     "a14"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "b3"
+    ],
+    "to": [
+     "bb",
+     "b15"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "i4"
+    ],
+    "to": [
+     "bb",
+     "i15"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "battery",
+     "+"
+    ],
+    "to": [
+     "amp",
+     "Vin"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "battery",
+     "-"
+    ],
+    "to": [
+     "amp",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "living",
+     "GND_2"
+    ],
+    "to": [
+     "amp",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "living",
+     "GPIO36"
+    ],
+    "to": [
+     "amp",
+     "LRC"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "living",
+     "GPIO35"
+    ],
+    "to": [
+     "amp",
+     "BCLK"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "living",
+     "GPIO18"
+    ],
+    "to": [
+     "amp",
+     "DIN"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "amp",
+     "SPK+"
+    ],
+    "to": [
+     "speaker",
+     "+"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "amp",
+     "SPK-"
+    ],
+    "to": [
+     "speaker",
+     "-"
+    ],
+    "color": "purple"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Bebek odası",
+    "en": "The nursery"
+   },
+   "text": {
+    "tr": "INMP441 mikrofonu XIAO'ya bağla, L/R pini GND'ye gider. Kartın küçük antenini de tak: anten yoksa radyo yan odaya bile zor ulaşır.",
+    "en": "Connect the INMP441 microphone to the XIAO, with L/R at GND. Clip on the small antenna of the board too: without it the radio hardly reaches the next room."
+   },
+   "pins": [
+    [
+     "mic",
+     "SCK"
+    ],
+    [
+     "mic",
+     "WS"
+    ],
+    [
+     "mic",
+     "SD"
+    ],
+    [
+     "mic",
+     "L/R"
+    ],
+    [
+     "mic",
+     "VDD"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Salon",
+    "en": "The living room"
+   },
+   "text": {
+    "tr": "Yükselteç gücünü pilden alır, kartla ortak olan yalnız GND'dir. İki programı da yükle: her kartın kendi programı var.",
+    "en": "The amplifier gets its power from the battery; only GND is shared with the board. Upload both programs: each board has its own."
+   },
+   "pins": [
+    [
+     "amp",
+     "Vin"
+    ],
+    [
+     "amp",
+     "GND"
+    ],
+    [
+     "amp",
+     "LRC"
+    ],
+    [
+     "amp",
+     "BCLK"
+    ],
+    [
+     "amp",
+     "DIN"
+    ],
+    [
+     "living",
+     "GND_2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Sesi pakete sığdır",
+    "en": "Fit the sound into packets"
+   },
+   "text": {
+    "tr": "Bir ESP-NOW paketi en çok 250 bayt taşır. Saniyede 8000 sayı alıp her birini tek bayta indirince bir pakete 30 milisaniye ses girer. Telefon santralleri de sesi yıllarca böyle, saniyede 8000 bayt olarak yolladı.",
+    "en": "An ESP-NOW packet carries 250 bytes at most. With 8000 numbers a second, each cut down to one byte, 30 milliseconds of sound fit into a packet. Digital telephone lines sent voices the same way, 8000 bytes a second."
+   }
+  },
+  {
+   "title": {
+    "tr": "Sessizken sus",
+    "en": "Silent when it is quiet"
+   },
+   "text": {
+    "tr": "Mikrofonun sesini aç: LOUD sınırını geçince kart seri monitöre \"Yayında\" yazar ve paketler yola çıkar. Ses kesilince bir saniye daha gönderir, yoksa ağlama parça parça gelirdi. Bütün akşam hışırtı dinlemezsin, radyo da boşuna çalışmaz.",
+    "en": "Turn up the sound at the microphone: above the limit LOUD the board writes \"On air\" in the serial monitor and the packets leave. After the sound it sends for one more second, or it would chop the crying into pieces. You do not have to listen to hiss all evening, and the radio does not work for nothing."
+   }
+  },
+  {
+   "title": {
+    "tr": "Geç kalan paketler",
+    "en": "Packets that are late"
+   },
+   "text": {
+    "tr": "Radyoda her paket tam zamanında gelmez. Salondaki kart bu yüzden önce 30 milisaniye sessizlik çalar. Bir paket biraz gecikirse arada çalacak ses kalmış olur.",
+    "en": "By radio, not every packet comes exactly on time. That is why the board in the living room plays 30 milliseconds of silence first. If a packet is a little late, there is still something left to play."
+   }
+  }
+ ],
+ "code": {
+  "tr": "#include <ESP_I2S.h>\n#include <WiFi.h>\n#include <esp_now.h>\n\nconst int PART = 240;                       // bir pakette 240 sayı, 30 milisaniye\nconst int LOUD = 100;                       // en büyük sayı 32767; 100, 70 desibel kadardır\nuint8_t everyone[] = {0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF};\n\nI2SClass ear;\nint32_t heard[PART];\nint8_t packet[PART];                        // her sayı tek bayta sığar\nunsigned long until = 0;\n\nvoid setup() {\n  Serial.begin(115200);\n  ear.setPins(3, 2, -1, 9);                 // SCK, WS, -, SD\n  ear.begin(I2S_MODE_STD, 8000, I2S_DATA_BIT_WIDTH_32BIT, I2S_SLOT_MODE_MONO, I2S_STD_SLOT_LEFT);\n  WiFi.mode(WIFI_STA);\n  esp_now_init();\n  esp_now_peer_info_t peer = {};\n  memcpy(peer.peer_addr, everyone, 6);\n  esp_now_add_peer(&peer);\n}\n\nvoid loop() {\n  ear.readBytes((char *)heard, sizeof(heard));\n  int loudest = 0;\n  for (int i = 0; i < PART; i++) {\n    int number = heard[i] >> 16;\n    loudest = max(loudest, abs(number));\n    packet[i] = constrain(number / 32, -127, 127);\n  }\n  if (loudest > LOUD) until = millis() + 1000;   // ses kesilse de bir saniye daha gönder\n  static bool before = false;\n  bool sending = millis() < until;\n  if (sending != before) Serial.println(sending ? \"Yayında\" : \"Sustu\");\n  before = sending;\n  if (sending) esp_now_send(everyone, (uint8_t *)packet, PART);\n}\n",
+  "en": "#include <ESP_I2S.h>\n#include <WiFi.h>\n#include <esp_now.h>\n\nconst int PART = 240;                       // 240 numbers in a packet, 30 milliseconds\nconst int LOUD = 100;                       // 32767 is the largest; 100 is about 70 decibels\nuint8_t everyone[] = {0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF};\n\nI2SClass ear;\nint32_t heard[PART];\nint8_t packet[PART];                        // every number fits in one byte\nunsigned long until = 0;\n\nvoid setup() {\n  Serial.begin(115200);\n  ear.setPins(3, 2, -1, 9);                 // SCK, WS, -, SD\n  ear.begin(I2S_MODE_STD, 8000, I2S_DATA_BIT_WIDTH_32BIT, I2S_SLOT_MODE_MONO, I2S_STD_SLOT_LEFT);\n  WiFi.mode(WIFI_STA);\n  esp_now_init();\n  esp_now_peer_info_t peer = {};\n  memcpy(peer.peer_addr, everyone, 6);\n  esp_now_add_peer(&peer);\n}\n\nvoid loop() {\n  ear.readBytes((char *)heard, sizeof(heard));\n  int loudest = 0;\n  for (int i = 0; i < PART; i++) {\n    int number = heard[i] >> 16;\n    loudest = max(loudest, abs(number));\n    packet[i] = constrain(number / 32, -127, 127);\n  }\n  if (loudest > LOUD) until = millis() + 1000;   // keep sending for a second after the sound\n  static bool before = false;\n  bool sending = millis() < until;\n  if (sending != before) Serial.println(sending ? \"On air\" : \"Silent\");\n  before = sending;\n  if (sending) esp_now_send(everyone, (uint8_t *)packet, PART);\n}\n"
+ },
+ "others": {
+  "living": "#include <ESP_I2S.h>\n#include <WiFi.h>\n#include <esp_now.h>\n\nconst int PART = 240;\n\nI2SClass mouth;\nint16_t piece[PART];\nint16_t silence[PART] = {0};\nvolatile bool fresh = false;\nunsigned long last = 0;\n\nvoid received(const esp_now_recv_info_t *from, const uint8_t *data, int length) {\n  for (int i = 0; i < min(length, PART); i++) piece[i] = (int8_t)data[i] * 80;\n  fresh = true;\n}\n\nvoid setup() {\n  mouth.setPins(35, 36, 18);                // BCLK, LRC, DIN\n  mouth.begin(I2S_MODE_STD, 8000, I2S_DATA_BIT_WIDTH_16BIT, I2S_SLOT_MODE_MONO);\n  WiFi.mode(WIFI_STA);\n  esp_now_init();\n  esp_now_register_recv_cb(received);\n}\n\nvoid loop() {\n  if (!fresh) return;\n  fresh = false;\n  if (millis() - last > 200) mouth.write((uint8_t *)silence, sizeof(silence));   // geciken paketler için pay\n  last = millis();\n  mouth.write((uint8_t *)piece, sizeof(piece));\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Bu sesi başkası da dinleyebilir mi?",
+    "en": "Can somebody else listen in?"
+   },
+   "answer": {
+    "tr": "Evet. Paketler şifresizdir ve herkese gider, yakındaki her ESP32 onları alabilir. Gerçek bir bebek telsizinde alıcının adresi yazılır ve ESP-NOW'ın şifrelemesi açılır. Bu proje öğrenmek içindir, bebeğin güvenliğini ona bırakma.",
+    "en": "Yes. The packets are not encrypted and go to everyone, so any ESP32 nearby can take them. A real baby phone would name the address of the receiver and switch on the encryption of ESP-NOW. This project is for learning, do not trust it with the safety of a baby."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "mic": {
+     "sense": {
+      "loudness": 20
+     }
+    }
+   },
+   "run": 0.6,
+   "unsaid": "On air",
+   "sounds": {
+    "speaker": false
+   }
+  },
+  {
+   "hold": {
+    "mic": {
+     "sense": {
+      "loudness": 70
+     }
+    }
+   },
+   "run": 0.8,
+   "said": "On air",
+   "sounds": {
+    "speaker": [
+     485,
+     515
+    ]
+   }
+  },
+  {
+   "hold": {
+    "mic": {
+     "sense": {
+      "loudness": 20
+     }
+    }
+   },
+   "run": 1.5,
+   "said": "Silent",
+   "sounds": {
+    "speaker": false
+   }
+  }
+ ]
+}
